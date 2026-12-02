@@ -26,7 +26,8 @@ window.PXChart=function(wrap){
   textBox.style.cssText="position:absolute;display:none;z-index:3;width:200px";
   wrap.appendChild(textBox);
   const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#D37736",drawings:[],sel:-1,pending:null,hover:null,
-    ind:{sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true},
+    gex:null,
+    ind:{gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true},
     magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1};
   const L={l:6,r:66,t:8,b:22};
 
@@ -77,8 +78,37 @@ window.PXChart=function(wrap){
     for(let i=1;i<items.length;i++) if(items[i].y<items[i-1].y+gap) items[i].hide=true;
     return items.filter(o=>!o.hide&&(maxOff==null||Math.abs(o.y-o.y0)<=maxOff)); }
 
+  /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
+  const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(Math.max(70,Math.min(190,st.W*0.17))):0;
+  function drawGexPanel(C){
+    const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
+    ctx.fillStyle=C.bg; ctx.fillRect(x0,0,gw,st.H); line(x0+.5,L.t,x0+.5,mh,C.line,1);
+    const rows=g.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]); const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
+    const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p)));
+    const ks=rows.map(r=>r.K).sort((a,b)=>a-b), stp=ks.length>1?Math.min(...ks.slice(1).map((k,i)=>k-ks[i]).filter(d=>d>0)):1;
+    const bh=Math.max(1.5,Math.min(9,Math.abs(yOf(R[0])-yOf(R[0]+stp))*0.72));
+    const cx=net?x0+gw/2:x0+gw/2, half=gw/2-6;
+    ctx.save(); ctx.beginPath(); ctx.rect(x0,L.t,gw,mh-L.t); ctx.clip();
+    line(cx,L.t,cx,mh,C.line,1);
+    for(const r of rows){ const y=yOf(r.K);
+      if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; ctx.fillStyle=v>=0?C.up:C.dn; ctx.globalAlpha=.85; ctx.fillRect(v>=0?cx:cx-len,y-bh/2,len,bh); }
+      else { const lc=r.c/mx*half, lp=-r.p/mx*half; ctx.globalAlpha=.85; ctx.fillStyle=C.up; ctx.fillRect(cx,y-bh/2,lc,bh); ctx.fillStyle=C.dn; ctx.fillRect(cx-lp,y-bh/2,lp,bh); } }
+    ctx.globalAlpha=1;
+    if(g.flip!=null&&g.flip>=R[0]&&g.flip<=R[1]){ const y=yOf(g.flip); line(x0,y,W,y,C.gold,1.2,[5,3]); }
+    if(g.spot){ const y=yOf(g.spot); line(x0,y,W,y,C.ink,1,[2,3]); }
+    // the three biggest strikes get their price
+    ctx.font="10.5px ui-monospace,Menlo,monospace";
+    for(const r of [...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)){ const y=yOf(r.K), v=net?r.c+r.p:r.c+r.p; ctx.fillStyle=v>=0?C.up:C.dn; const t=fmt(r.K,r.K>=100?0:1); const tw=ctx.measureText(t).width; ctx.fillText(t,v>=0?x0+3:W-tw-3,y-bh/2-2); }
+    ctx.restore();
+    // header and footer, on a soft background so bars never run under the text
+    ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
+    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText((net?"Net":"Gross")+" GEX",x0+5,L.t+12);
+    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText(String(g.label||"").slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
+    if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
+    ctx.fillStyle=C.fade; const ft=net?"calls − puts":"calls | puts"; ctx.fillText(ft,x0+5,mh-6);
+  }
   function draw(){
-    const W=st.W,H=st.H; if(!W||!H) return;
+    const W=st.W,H=st.H; if(!W||!H) return; L.r=66+gexW();
     ctx.setTransform(st.dpr,0,0,st.dpr,0,0); ctx.clearRect(0,0,W,H);
     const C={bg:css(wrap,"--card"),line:css(wrap,"--line"),ink:css(wrap,"--ink"),fade:css(wrap,"--inkFade"),up:css(wrap,"--green"),dn:css(wrap,"--red"),gold:css(wrap,"--gold"),light:css(wrap,"--inkLight")};
     ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
@@ -109,7 +139,7 @@ window.PXChart=function(wrap){
     // planned-trade zones (order ticket): shaded from ~25 bars back to the right edge
     if(st.zones.length){ const x0=xOf(Math.max(a,b.length-26)); for(const zn of st.zones){ const y1=yOf(zn.p1), y2=yOf(zn.p2), top=Math.max(L.t,Math.min(y1,y2)), bot=Math.min(mh,Math.max(y1,y2)); if(bot>top){ ctx.fillStyle=zn.c; ctx.fillRect(x0,top,W-L.r-x0,bot-top); } } }
     // option trades (Phoenix): max-profit zone from today to expiry, break-evens dashed, expiry marked
-    st._optTags=[];
+    st._optTags=[]; const titleYs=[];
     if(st.ind.opts&&st.opts.length){ const n=b.length-1, xNow=xOf(n)+w*0.6;
       for(const o of st.opts){ const x1=Math.min(W-L.r-2,xOf(tIdx(o.expT))); const oi=o.openT?tIdx(o.openT):null, x0=oi!=null&&oi<=n?Math.max(L.l,xOf(oi)-w*0.5):xNow; if(x1<=x0) continue; const g=o.c||"63,191,119";
         const yA=o.hi==null||!isFinite(o.hi)?L.t:Math.max(L.t,yOf(o.hi)), yB=o.lo==null||!isFinite(o.lo)?mh:Math.min(mh,yOf(o.lo));
@@ -119,7 +149,7 @@ window.PXChart=function(wrap){
         ctx.font="11px ui-monospace,Menlo,monospace"; label("Exp "+dl,Math.max(x0,x1-ctx.measureText("Exp "+dl).width-10),mh-12,C.ink,C.bg);
         if(oi!=null&&oi<=n){ line(x0,yA,x0,yB,`rgba(${g},.9)`,2); }
         if(o.title&&yB>yA){ ctx.font="11px ui-monospace,Menlo,monospace"; let t=o.title; const room=x1-x0-10; while(t.length>4&&ctx.measureText(t).width>room) t=t.slice(0,-2); if(t!==o.title) t=t.replace(/.$/,"…");
-          const ty=yB-yA>34?Math.max(yA+12,L.t+30):Math.max(L.t+30,yA-10); ctx.fillStyle=`rgba(${g},1)`; ctx.fillText(t,x0+5,ty+4); } } }
+          let ty=yB-yA>34?Math.max(yA+12,L.t+30):Math.max(L.t+30,yA-10); while(titleYs.some(v=>Math.abs(v-ty)<13)) ty+=14; titleYs.push(ty); ctx.fillStyle=`rgba(${g},1)`; ctx.fillText(t,x0+5,ty+4); } } }
     // candles
     for(let i=a;i<=z;i++){ const x=xOf(i), k=b[i], up=k.c>=k.o, col=up?C.up:C.dn; line(x,yOf(k.h),x,yOf(k.l),col,1); const y1=yOf(Math.max(k.o,k.c)), y2=yOf(Math.min(k.o,k.c)); ctx.fillStyle=col; ctx.fillRect(x-w*0.36,y1,Math.max(1,w*0.72),Math.max(1,y2-y1)); }
     // Phoenix levels
@@ -145,6 +175,7 @@ window.PXChart=function(wrap){
     for(const t of (st._optTags||[])) AT.push({y:yOf(t.p),txt:t.txt,bg:t.bg,pr:2});
     AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:last.c>=last.o?C.up:C.dn,pr:9});
     for(const o of spread(AT,17,L.t+8,mh-8)) label(o.txt,st.W-L.r+2,o.y,o.bg,"#fff");
+    drawGexPanel(C);
     // RSI pane
     if(st.ind.rsi){ const top=mh+6, bot=H-L.b, ry=v=>top+(100-v)/100*(bot-top); line(L.l,top-3,W-L.r,top-3,C.line,1);
       for(const v of [30,70]){ line(L.l,ry(v),W-L.r,ry(v),C.line,1,[3,3]); ctx.fillStyle=C.fade; ctx.fillText(String(v),W-L.r+6,ry(v)+4); }
@@ -196,6 +227,7 @@ window.PXChart=function(wrap){
   cv.addEventListener("pointerdown",e=>{
     cv.focus(); cv.setPointerCapture(e.pointerId); const P=pos(e); st.pointers.set(e.pointerId,P);
     if(st.pointers.size===2){ const [p1,p2]=[...st.pointers.values()]; st.pinch={d:Math.abs(p1.x-p2.x)||1,n:st.n,start:st.start,cx:(p1.x+p2.x)/2}; st.drag=null; return; }
+    if(P.x>st.W-gexW()) return;
     if(P.x>st.W-L.r){ st.drag={mode:"yscale",y:P.y,R:[...R]}; st.yMode="manual"; return; }
     if(st.tool!=="cursor"){
       const pt=ptAt(P.x,P.y);
@@ -243,7 +275,7 @@ window.PXChart=function(wrap){
   return {
     setData(sym,tf,bars,msg){ const symChanged=sym!==st.sym; st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(symChanged) load(); fit(); resize(); },
     setMsg(m){ st.msg=m; st.bars=[]; draw(); },
-    setLevels(lv){ st.levels=lv||[]; draw(); }, setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; fit(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
+    setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; draw(); }, setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; fit(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
     setInd(k,v){ st.ind[k]=v; if(k==="opts") fit(); else draw(); }, ind:()=>({...st.ind}),
     setTool, tool:()=>st.tool, setColor(c){ st.color=c; if(st.sel>=0){ st.drawings[st.sel].c=c; save(); draw(); } },
     setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; },

@@ -494,6 +494,10 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
         <div class="seg" id="tfSeg"><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button></div>
         <div class="seg icons" id="toolSeg"><button data-tool="cursor" class="on" title="Select, pan and zoom" aria-label="Cursor">&#8598;</button><button data-tool="trend" title="Trend line" aria-label="Trend line">&#9585;</button><button data-tool="ray" title="Ray" aria-label="Ray">&#10140;</button><button data-tool="hline" title="Horizontal level" aria-label="Level">&#8213;</button><button data-tool="rect" title="Zone" aria-label="Zone">&#9645;</button><button data-tool="fib" title="Fibonacci retracement" aria-label="Fibonacci">Fib</button><button data-tool="measure" title="Measure" aria-label="Measure">&#8597;</button><button data-tool="long" title="Long position: entry, stop, 2R" aria-label="Long position">R</button><button data-tool="text" title="Text note" aria-label="Note">T</button></div>
         <button id="indBtn">Indicators &#9662;</button>
+        <select id="gexSel" style="max-width:150px" title="Dealer gamma by strike, shown right of the price axis">
+          <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>
+          <option value="d0">GEX · 0DTE</option><option value="d7">GEX · ≤7d</option><option value="d30">GEX · ≤30d</option><option value="m1">GEX · monthly</option></select>
+        <button id="gexMode" class="mini" title="Net: calls minus puts per strike. Gross: calls right, puts left">Net</button>
         <button id="moreBtn" title="Colours, magnet, undo, zoom">&#8943;</button>
         <span class="sp"></span>
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
@@ -983,8 +987,8 @@ setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:
 /* ================= CHART WORKSPACE ================= */
 const TF = {"5m":{step:"FIVE_MINS",periods:["ONE_WEEK","THREE_DAYS","ONE_DAY"],ms:3e5},"15m":{step:"FIFTEEN_MINS",periods:["ONE_MONTH","TWO_WEEKS","ONE_WEEK"],ms:9e5},"1h":{step:"ONE_HOUR",periods:["THREE_MONTHS","ONE_MONTH"],ms:36e5},"1D":{step:"ONE_DAY",periods:["ONE_YEAR","SIX_MONTHS"],ms:864e5},"1W":{step:"ONE_WEEK",periods:["FIVE_YEARS","TWO_YEARS"],ms:6048e5}};
 const chart = window.PXChart($("cwrap"));
-const IND_LABELS = {opts:"Options trades (Phoenix)",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
-let indState = {opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
+const IND_LABELS = {gexbars:"GEX by strike (side panel)",opts:"Options trades (Phoenix)",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
+let indState = {gexbars:true,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
 try{ Object.assign(indState, JSON.parse(localStorage.getItem("pxt_ind")||"{}")); }catch(e){}
 for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels") chart.setInd(k, indState[k]); chart.setInd("levels",true);
 $("indMenu").innerHTML = Object.keys(IND_LABELS).map(k=>`<label><input type="checkbox" data-ind="${k}" ${indState[k]?"checked":""}> ${IND_LABELS[k]}</label>`).join("");
@@ -1020,7 +1024,59 @@ function s5Calc(sym){
   const checks=Object.assign({}, r.checks||{}); checks.R01=spx.colour==="GREEN";
   return {r,atr,wall,em,stop,entry,tp,R1,pts,hv,tier,a2:sz(2000),a10:sz(10000),checks,spx};
 }
+/* ---------- GEX by strike, next to the price chart ----------
+   Dealer gamma exposure per strike, in $M per 1% move: gamma × open interest × 100 × spot² × 1%.
+   Calls count positive, puts negative (the usual dealer-short-puts / long-calls assumption).
+   Sources: Phoenix's daily MME profile (all expiries, the 26 MME names, no IBKR calls),
+   or live from IBKR for a DTE window. Open interest is IBKR's figure from the last close. */
+S.gex={src:(()=>{ try{ return localStorage.getItem("pxt_gexsrc")||"auto"; }catch(e){ return "auto"; } })(), mode:(()=>{ try{ return localStorage.getItem("pxt_gexmode")||"net"; }catch(e){ return "net"; } })(), data:{}, exps:{}};
+const GEX_LABEL={phx:"Phoenix · all expiries",d0:"0DTE / nearest",d7:"≤ 7 days",d30:"≤ 30 days",m1:"next monthly"};
+function gexSrcFor(sym){ const s=S.gex.src; if(s!=="auto") return s; if(!Object.keys(S.mme.rows||{}).length) return "off"; /* wait for the MME map before choosing */ return S.mme.rows[sym]?"phx":(S.live?"d0":"off"); }
+function gexFlip(rows){ const r=[...rows].sort((a,b)=>a.K-b.K); let cum=0, prev=null;
+  for(const x of r){ const c0=cum; cum+=x.c+x.p; if(prev&&Math.sign(c0)!==Math.sign(cum)&&c0!==0) return +(prev.K+(x.K-prev.K)*Math.abs(c0)/(Math.abs(c0)+Math.abs(x.c+x.p))).toFixed(2); prev=x; } return null; }
+async function gexLive(sym,src){
+  const cid=S.conid; if(!cid) throw new Error("no contract");
+  if(!S.gex.exps[sym]){ const p=await ib("get_option_parameters",{underlying_contract_id:cid},{prio:"low",sym}); S.gex.exps[sym]=(p&&p.expirations||[]).filter(e=>!e.trading_class||e.trading_class===sym); }
+  const today=nySession().d.replace(/-/g,""), dte=e=>Math.round(yearsTo(e.date)*365);
+  let ex=S.gex.exps[sym].filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+  if(src==="d0") ex=ex.slice(0,1); else if(src==="d7") ex=ex.filter(e=>dte(e)<=7).slice(0,6); else if(src==="d30") ex=ex.filter(e=>dte(e)<=31).slice(0,8); else if(src==="m1") ex=ex.filter(e=>e.regular).slice(0,1);
+  if(!ex.length) ex=(S.gex.exps[sym]||[]).filter(e=>e.date>=today).slice(0,1);
+  if(!ex.length) throw new Error("no listed options");
+  const spot=S.spot, lo=+(spot*0.88).toFixed(2), hi=+(spot*1.12).toFixed(2), byK={}; let n=0;
+  for(const e of ex){ if(S.sym!==sym) throw {code:"stale"};
+    const ch=await ib("get_option_data",{expiration_id:e.id,min_strike:lo,max_strike:hi},{prio:"low",sym});
+    let rows=((ch&&ch.contracts)||[]).map(r=>({K:+r.strike,c:r.call_contract_id_ex,p:r.put_contract_id_ex})).filter(r=>isFinite(r.K));
+    if(rows.length>110){ rows.sort((a,b)=>Math.abs(a.K-spot)-Math.abs(b.K-spot)); rows=rows.slice(0,110); }
+    const ids=rows.flatMap(r=>[r.c,r.p]).filter(Boolean), q={};
+    for(let i=0;i<ids.length;i+=50) Object.assign(q, await ib("get_price_snapshot",{contract_id_exs:ids.slice(i,i+50),market_data_names:["option_greeks","option_open_interest"]},{prio:"low",sym})||{});
+    const T=Math.max(yearsTo(e.date),0.5/365), iv=S.q?.["implied-vol-underlying"]?.annual_iv||0.3;
+    for(const r of rows){ const o=byK[r.K]=byK[r.K]||{K:r.K,c:0,p:0};
+      for(const [id,t] of [[r.c,"C"],[r.p,"P"]]){ const z=q[id]||{}, g=z["option-greeks"]||{}, oiO=z["option-open-interest"]||{}, oi=+(t==="C"?oiO.callInterest:oiO.putInterest)||0;
+        const gam=g.gamma!=null&&isFinite(+g.gamma)?+g.gamma:bs(t,spot,r.K,T,iv).gamma; const v=gam*oi*100*spot*spot*0.01/1e6;
+        if(t==="C") o.c+=v; else o.p-=v; } }
+    n++; }
+  const rows=Object.values(byK).filter(r=>r.c||r.p).sort((a,b)=>a.K-b.K), total=rows.reduce((a,r)=>a+r.c+r.p,0);
+  const exL=ex.length===1?ymdLabel(ex[0].date):`${n} expiries to ${ymdLabel(ex[ex.length-1].date)}`;
+  return {rows,total,spot,flip:gexFlip(rows),label:"IBKR · "+exL,at:Date.now()}; }
+function gexPhx(sym){ const prof=S.mme.prof[sym]; if(!prof||!prof.length) return null; const r0=S.mme.rows[sym]||{};
+  const rows=prof.map(p=>({K:+p.strike,c:(+p.call_gex_B||0)*1000,p:-Math.abs((+p.put_gex_B||0)*1000)})).filter(r=>isFinite(r.K)).sort((a,b)=>a.K-b.K);
+  return {rows,total:rows.reduce((a,r)=>a+r.c+r.p,0),spot:S.spot||+r0.spot,flip:r0.flip!=null?+r0.flip:gexFlip(rows),label:"Phoenix · all exp · "+(r0.asof||S.mme.date||"daily").toString().slice(0,10),at:Date.now()}; }
+function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.gex.data[key];
+  if(src==="off"||!indState.gexbars) return updateGex();
+  if(d&&(d.loading||Date.now()-d.at<(src==="phx"?3600e3:10*60e3))) return updateGex();
+  if(src==="phx"){ if(S.mme.prof[sym]===undefined){ S.gex.data[key]={loading:true,at:Date.now()}; PXCore.get("mme_one",sym).then(r=>{ S.mme.prof[sym]=(r[0]&&r[0].profile)||[]; }).catch(()=>{ S.mme.prof[sym]=[]; }).finally(()=>{ delete S.gex.data[key]; if(S.sym===sym) loadGex(); }); return updateGex(); }
+    S.gex.data[key]=gexPhx(sym)||{rows:[],at:Date.now(),label:"no Phoenix profile"}; return updateGex(); }
+  if(!S.live||!S.conid) return updateGex();
+  S.gex.data[key]={loading:true,at:Date.now()}; updateGex();
+  gexLive(sym,src).then(g=>{ S.gex.data[key]=g; }).catch(e=>{ S.gex.data[key]=e&&e.code==="stale"?undefined:{rows:[],at:Date.now(),err:errText(e)}; if(!S.gex.data[key]) delete S.gex.data[key]; }).finally(()=>{ if(S.sym===sym) updateGex(); }); }
+function updateGex(){ if(!chart||!chart.setGex) return; const sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src];
+  const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Gross":"Net";
+  if(sel) sel.title=src==="off"?"GEX off":d&&d.loading?"Loading GEX…":d&&d.err?"GEX: "+d.err:d?d.label:"";
+  chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot}:null); }
+document.addEventListener("change",e=>{ if(e.target.id!=="gexSel") return; S.gex.src=e.target.value; try{ localStorage.setItem("pxt_gexsrc",S.gex.src); }catch(x){} if(S.gex.src!=="off"&&!indState.gexbars){ indState.gexbars=true; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} chart.setInd&&chart.setInd("gexbars",true); } loadGex(); });
+document.addEventListener("click",e=>{ if(e.target.id!=="gexMode") return; S.gex.mode=S.gex.mode==="gross"?"net":"gross"; try{ localStorage.setItem("pxt_gexmode",S.gex.mode); }catch(x){} updateGex(); });
 function updateChart(){
+  loadGex();
   const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?S.mme.rows[sym]:null;
   if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"GEX support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"GEX resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#E8C34A",w:1.6,dash:[8,5],label:"G-Flip "+f2(+g.flip)});
     for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
