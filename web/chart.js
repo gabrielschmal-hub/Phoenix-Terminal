@@ -80,13 +80,17 @@ window.PXChart=function(wrap){
 
   /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
   const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(84,st.W*0.24):Math.max(150,Math.min(280,st.W*0.24))):0;
+  function gexBins(){ const g=st.gex; if(!g||!g.rows||!g.rows.length) return null;
+    const ks=g.rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b), stp=d.length?d[Math.floor(d.length/2)]:1;
+    const px=Math.abs(yOf(R[0])-yOf(R[0]+stp)), f=px>=9?1:Math.ceil(9/Math.max(px,0.01)); const bin=stp*f;
+    const by={}; for(const r of g.rows){ if(r.K<R[0]-bin||r.K>R[1]+bin) continue; const k=Math.round(r.K/bin); const o=by[k]=by[k]||{K:k*bin,c:0,p:0,n:0}; o.c+=r.c; o.p+=r.p; o.n++; }
+    return {bin,f,rows:Object.values(by).sort((a,b)=>a.K-b.K)}; }
   function drawGexPanel(C){
     const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
     ctx.fillStyle=C.bg; ctx.fillRect(x0,0,gw,st.H); line(x0+.5,L.t,x0+.5,mh,C.line,1);
-    const rows=g.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]); const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
+    const gb=gexBins(), rows=gb?gb.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]):[]; const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
     const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p)));
-    const ks=rows.map(r=>r.K).sort((a,b)=>a-b), stp=ks.length>1?Math.min(...ks.slice(1).map((k,i)=>k-ks[i]).filter(d=>d>0)):1;
-    const bh=Math.max(2,Math.min(13,Math.abs(yOf(R[0])-yOf(R[0]+stp))*0.8));
+    const bh=Math.max(3,Math.min(16,Math.abs(yOf(R[0])-yOf(R[0]+(gb?gb.bin:1)))*0.8));
     const cx=net?x0+gw/2:x0+gw/2, half=gw/2-6;
     ctx.save(); ctx.beginPath(); ctx.rect(x0,L.t,gw,mh-L.t); ctx.clip();
     line(cx,L.t,cx,mh,C.line,1);
@@ -103,7 +107,7 @@ window.PXChart=function(wrap){
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
     ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
-    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText(String(g.label||"").slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
+    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
     if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
@@ -127,8 +131,8 @@ window.PXChart=function(wrap){
     ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,W-L.l-L.r,mh); ctx.clip();
     // volume profile: shares traded at each price over the bars on screen, at the right edge of the candles.
     // Rows use the option strike spacing when GEX is shown, so each row lines up with a GEX strike.
-    if(st.ind.vp){ const gr=st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?st.gex.rows.map(r=>r.K).sort((x,y)=>x-y):null;
-      let step=null; if(gr&&gr.length>3){ const d=gr.slice(1).map((k,i)=>+(k-gr[i]).toFixed(4)).filter(x=>x>0).sort((x,y)=>x-y); step=d[Math.floor(d.length/2)]; }
+    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null;
+      let step=gb?gb.bin:null;
       const span=R[1]-R[0]; if(!step||span/step>90||span/step<12){ const raw=span/45, mg=10**Math.floor(Math.log10(raw)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=raw)||raw; }
       const vp={}, base=Math.floor(R[0]/step);
       for(let i=Math.max(0,a);i<=Math.min(z,b.length-1);i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue;
