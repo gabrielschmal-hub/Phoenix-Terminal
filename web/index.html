@@ -370,6 +370,10 @@ ul.cal{margin:4px 0 0 16px;padding:0;font-size:13.5px}ul.cal li{margin:3px 0}
 h1,h2,h3,.etfh h2{font-family:var(--serif)}
 .num,.ordg b,.qf b{font-family:var(--mono)}
 .wl .nodata,#wl .nodata{color:var(--inkFade)}#wl button.phx .num{opacity:.85}
+.gbadge{display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;border:1px solid;font:12px var(--sans);line-height:1.25;align-self:center;cursor:help}
+.gbadge b{font:700 12.5px var(--sans);letter-spacing:.02em;text-transform:uppercase}.gbadge span{font:11.5px var(--mono);opacity:.9}
+.gbadge.pos{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent)}
+.gbadge.neg{color:var(--red);border-color:color-mix(in srgb,var(--red) 55%,transparent);background:color-mix(in srgb,var(--red) 10%,transparent)}
 .quote{position:relative}.qtrade{margin-left:auto;display:flex;gap:6px;align-self:center}
 .qb{min-height:30px;min-width:54px;padding:0 12px;border-radius:8px;font:600 13px var(--sans);border:1px solid transparent;cursor:pointer;color:#fff}
 .qb.buy{background:var(--green)}.qb.sell{background:var(--red)}.qb:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -772,7 +776,19 @@ function renderWl(){
   $("wl").innerHTML = WATCH.map(s=>{ const w=S.wl[s]||{}, q=S.live?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
     return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${esc(s)}</b><span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}</button>`; }).join("");
 }
+/* Gamma regime: live price against the gamma flip. Above the flip dealers are long gamma (they sell rallies and buy dips:
+   moves tend to be damped); below it they are short gamma (they chase moves: moves tend to run). Recomputed on every price update. */
+S.gstate={};
+function gammaState(sym){ const px=sym===S.sym?S.spot:(S.wl[sym]||{}).last; if(!(px>0)) return null;
+  const src=gexSrcFor(sym), d=S.gex&&S.gex.data[sym+":"+src], m=S.mme.rows[sym];
+  const flip=d&&d.flip!=null?+d.flip:(m&&m.flip!=null?+m.flip:null); if(!(flip>0)) return null;
+  const from=d&&d.flip!=null?(src==="phx"?"Phoenix, all expiries":String(d.label||"").replace(/^IBKR · /,"IBKR, ")):"Phoenix MME map";
+  return {pos:px>=flip, flip, px, dist:(px/flip-1)*100, from}; }
+function gammaBadge(sym){ const g=gammaState(sym); if(!g) return "";
+  const prev=S.gstate[sym]; S.gstate[sym]=g.pos; if(prev!=null&&prev!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"POSITIVE":"NEGATIVE"} gamma at ${f2(g.px)}`);
+  return `<div class="gbadge ${g.pos?"pos":"neg"}" title="Price ${f2(g.px)} against the gamma flip ${f2(g.flip)} (${esc(g.from)}). ${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."} Updates with every price."><b>${g.pos?"▲ Positive gamma":"▼ Negative gamma"}</b><span>${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip ${f2(g.flip)}</span></div>`; }
 function renderQuote(){
+  setTimeout(()=>{ try{ updateGex(); }catch(e){} },0);   /* the GEX panel's spot line and regime follow every price */
   const q=S.q||{}, ch=q.change||{}, ba=q["bid-ask"]||{}, iv=q["implied-vol-underlying"]?.annual_iv, pct=q["implied-volatility-percentile"]?.high_52w;
   const f=(l,v,c="")=>`<div class="qf"><span>${l}</span><b class="${c}">${v}</b></div>`;
   const pw=S.wl[S.sym]||{}, lastQ=S.live?S.spot:(pw.last??null), pctQ=S.live?ch.change_pct:pw.pct;
@@ -780,7 +796,7 @@ function renderQuote(){
   const priceBlk=sq&&sq.phase!=="reg"&&sq.reg!=null?f(`Close${dLab?" "+dLab:""}`,f2(sq.reg))+f("Day %",sq.regPct==null?"--":sg(sq.regPct)+"%",cls(sq.regPct))+(sq.ext!=null?`<div class="qf ext"><span>${sq.phase==="post"?"After hours":sq.phase==="pre"?"Pre-market":"Extended"}</span><b>${f2(sq.ext)}</b></div><div class="qf ext"><span>${sq.phase==="post"?"AH %":"Pre %"}</span><b class="${cls(sq.extPct)}">${sg(sq.extPct)}%</b></div>`:"")
     :f("Last",lastQ==null?"—":f2(lastQ))+(S.live?f("Chg",ch.change==null?"--":sg(ch.change),cls(ch.change)):"")+f("Chg %",pctQ==null?"--":sg(pctQ)+"%",cls(pctQ));
   $("quote").innerHTML = `<h1>${esc(S.sym)}</h1>`+priceBlk+(S.live?f("Bid",f2(ba.bid),"up")+f("Ask",f2(ba.ask),"dn")+f("IV",iv?f2(iv*100,1)+"%":f2(atmIv()*100,1)+"%")+(pct!=null?f("IV pct 52w",f0(pct*100)):"")+f("Volume",q.volume?.volume?f2(q.volume.volume/1e6,1)+"M":"--"):"")
-    +`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
+    +gammaBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
   const st=q["top-status"]?.status; const b=$("srcBadge");
   if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"PHOENIX 5-MIN QUOTE":"NO LIVE PRICE"; }
   else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="LIVE"; }
@@ -1078,7 +1094,8 @@ function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.ge
 function updateGex(){ if(!chart||!chart.setGex) return; const sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src];
   const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Puts | Calls":"Net";
   if(sel) sel.title=src==="off"?"GEX off":d&&d.loading?"Loading GEX…":d&&d.err?"GEX: "+d.err:d?d.label:"";
-  chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot}:null); }
+  const gs=gammaState(sym); chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot,flip:gs?gs.flip:d.flip,regime:gs?(gs.pos?"pos":"neg"):null}:null);
+  if(S.tab==="chart"||S.tab==="mme"||S.tab==="options") { const q=$("quote"); if(q&&!q.querySelector(".gbadge")&&gs) renderQuote(); } }
 document.addEventListener("change",e=>{ if(e.target.id!=="gexSel") return; S.gex.src=e.target.value; try{ localStorage.setItem("pxt_gexsrc",S.gex.src); }catch(x){} if(S.gex.src!=="off"&&!indState.gexbars){ indState.gexbars=true; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} chart.setInd&&chart.setInd("gexbars",true); } loadGex(); });
 document.addEventListener("click",e=>{ if(e.target.id!=="gexMode") return; S.gex.mode=S.gex.mode==="gross"?"net":"gross"; try{ localStorage.setItem("pxt_gexmode2",S.gex.mode); }catch(x){} updateGex(); });
 function paintRailSum(){ const a=$("ibDot"), b=$("sbDot"), c=$("chkSum"), sa=$("sumIb"), sb=$("sumSb"), sc=$("sumChk"), btn=$("sumBtn"); if(!sa) return;

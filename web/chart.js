@@ -107,6 +107,7 @@ window.PXChart=function(wrap){
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
     ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
+    if(g.regime){ const t=g.regime==="pos"?"+γ":"−γ"; ctx.font="700 12px ui-monospace,Menlo,monospace"; const tw=ctx.measureText(t).width; ctx.fillStyle=g.regime==="pos"?C.up:C.dn; ctx.fillText(t,W-tw-6,L.t+12); }
     ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
     if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
@@ -292,7 +293,7 @@ window.PXChart=function(wrap){
   return {
     setData(sym,tf,bars,msg){ const symChanged=sym!==st.sym; st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(symChanged) load(); fit(); resize(); },
     setMsg(m){ st.msg=m; st.bars=[]; draw(); },
-    setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; draw(); }, setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; fit(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
+    setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot,g.flip,g.regime]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; draw(); }, setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; fit(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
     setInd(k,v){ st.ind[k]=v; if(k==="opts") fit(); else draw(); }, ind:()=>({...st.ind}),
     setTool, tool:()=>st.tool, setColor(c){ st.color=c; if(st.sel>=0){ st.drawings[st.sel].c=c; save(); draw(); } },
     setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; },
