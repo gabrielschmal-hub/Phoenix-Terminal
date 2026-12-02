@@ -497,7 +497,7 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
         <select id="gexSel" style="max-width:150px" title="Dealer gamma by strike, shown right of the price axis">
           <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>
           <option value="d0">GEX · 0DTE</option><option value="d7">GEX · ≤7d</option><option value="d30">GEX · ≤30d</option><option value="m1">GEX · monthly</option></select>
-        <button id="gexMode" class="mini" title="Net: calls minus puts per strike. Gross: calls right, puts left">Net</button>
+        <button id="gexMode" class="mini" title="Calls | Puts: calls green to the right, puts red to the left. Net: calls minus puts per strike">Calls | Puts</button>
         <button id="moreBtn" title="Colours, magnet, undo, zoom">&#8943;</button>
         <span class="sp"></span>
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
@@ -987,10 +987,10 @@ setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:
 /* ================= CHART WORKSPACE ================= */
 const TF = {"5m":{step:"FIVE_MINS",periods:["ONE_WEEK","THREE_DAYS","ONE_DAY"],ms:3e5},"15m":{step:"FIFTEEN_MINS",periods:["ONE_MONTH","TWO_WEEKS","ONE_WEEK"],ms:9e5},"1h":{step:"ONE_HOUR",periods:["THREE_MONTHS","ONE_MONTH"],ms:36e5},"1D":{step:"ONE_DAY",periods:["ONE_YEAR","SIX_MONTHS"],ms:864e5},"1W":{step:"ONE_WEEK",periods:["FIVE_YEARS","TWO_YEARS"],ms:6048e5}};
 const chart = window.PXChart($("cwrap"));
-const IND_LABELS = {gexbars:"GEX by strike (side panel)",opts:"Options trades (Phoenix)",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
-let indState = {gexbars:true,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
+const IND_LABELS = {gexbars:"GEX by strike (side panel)",gexwalls:"Extra GEX walls and ±1 EM lines",opts:"My options trades",optsAll:"Phoenix picks and test trades",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
+let indState = {gexbars:true,gexwalls:false,optsAll:false,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
 try{ Object.assign(indState, JSON.parse(localStorage.getItem("pxt_ind")||"{}")); }catch(e){}
-for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels") chart.setInd(k, indState[k]); chart.setInd("levels",true);
+for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels"&&k!=="gexwalls"&&k!=="optsAll") chart.setInd(k, indState[k]); chart.setInd("levels",true);
 $("indMenu").innerHTML = Object.keys(IND_LABELS).map(k=>`<label><input type="checkbox" data-ind="${k}" ${indState[k]?"checked":""}> ${IND_LABELS[k]}</label>`).join("");
 chart.onTool(t=>{ for(const b of $("toolSeg").children) b.classList.toggle("on", b.dataset.tool===t); });
 
@@ -1029,7 +1029,7 @@ function s5Calc(sym){
    Calls count positive, puts negative (the usual dealer-short-puts / long-calls assumption).
    Sources: Phoenix's daily MME profile (all expiries, the 26 MME names, no IBKR calls),
    or live from IBKR for a DTE window. Open interest is IBKR's figure from the last close. */
-S.gex={src:(()=>{ try{ return localStorage.getItem("pxt_gexsrc")||"auto"; }catch(e){ return "auto"; } })(), mode:(()=>{ try{ return localStorage.getItem("pxt_gexmode")||"net"; }catch(e){ return "net"; } })(), data:{}, exps:{}};
+S.gex={src:(()=>{ try{ return localStorage.getItem("pxt_gexsrc")||"auto"; }catch(e){ return "auto"; } })(), mode:(()=>{ try{ return localStorage.getItem("pxt_gexmode2")||"gross"; }catch(e){ return "gross"; } })(), data:{}, exps:{}};
 const GEX_LABEL={phx:"Phoenix · all expiries",d0:"0DTE / nearest",d7:"≤ 7 days",d30:"≤ 30 days",m1:"next monthly"};
 function gexSrcFor(sym){ const s=S.gex.src; if(s!=="auto") return s; if(!Object.keys(S.mme.rows||{}).length) return "off"; /* wait for the MME map before choosing */ return S.mme.rows[sym]?"phx":(S.live?"d0":"off"); }
 function gexFlip(rows){ const r=[...rows].sort((a,b)=>a.K-b.K); let cum=0, prev=null;
@@ -1070,17 +1070,17 @@ function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.ge
   S.gex.data[key]={loading:true,at:Date.now()}; updateGex();
   gexLive(sym,src).then(g=>{ S.gex.data[key]=g; }).catch(e=>{ S.gex.data[key]=e&&e.code==="stale"?undefined:{rows:[],at:Date.now(),err:errText(e)}; if(!S.gex.data[key]) delete S.gex.data[key]; }).finally(()=>{ if(S.sym===sym) updateGex(); }); }
 function updateGex(){ if(!chart||!chart.setGex) return; const sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src];
-  const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Gross":"Net";
+  const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Calls | Puts":"Net";
   if(sel) sel.title=src==="off"?"GEX off":d&&d.loading?"Loading GEX…":d&&d.err?"GEX: "+d.err:d?d.label:"";
   chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot}:null); }
 document.addEventListener("change",e=>{ if(e.target.id!=="gexSel") return; S.gex.src=e.target.value; try{ localStorage.setItem("pxt_gexsrc",S.gex.src); }catch(x){} if(S.gex.src!=="off"&&!indState.gexbars){ indState.gexbars=true; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} chart.setInd&&chart.setInd("gexbars",true); } loadGex(); });
-document.addEventListener("click",e=>{ if(e.target.id!=="gexMode") return; S.gex.mode=S.gex.mode==="gross"?"net":"gross"; try{ localStorage.setItem("pxt_gexmode",S.gex.mode); }catch(x){} updateGex(); });
+document.addEventListener("click",e=>{ if(e.target.id!=="gexMode") return; S.gex.mode=S.gex.mode==="gross"?"net":"gross"; try{ localStorage.setItem("pxt_gexmode2",S.gex.mode); }catch(x){} updateGex(); });
 function updateChart(){
   loadGex();
   const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?S.mme.rows[sym]:null;
-  if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"GEX support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"GEX resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#E8C34A",w:1.6,dash:[8,5],label:"G-Flip "+f2(+g.flip)});
-    for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
-    if(g.em&&g.spot){ lv.push({p:+g.spot+ +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"+1 EM"}); lv.push({p:+g.spot- +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"−1 EM"}); } }
+  if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"Support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"Resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#E8C34A",w:1.6,dash:[8,5],label:"Flip "+f2(+g.flip)});
+    if(indState.gexwalls) for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); if(indState.gexwalls) for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
+    if(indState.gexwalls&&g.em&&g.spot){ lv.push({p:+g.spot+ +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"+1 EM"}); lv.push({p:+g.spot- +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"−1 EM"}); } }
   if(r){ lv.push({p:+r.wall,c:"#3FBF77",w:1.6,label:"MME wall "+f2(+r.wall)}); lv.push({p:+r.band_hi,c:"#3FBF77",dash:[5,4],label:"Band top (wall + 0.25 EM)"}); lv.push({p:+r.flip,c:"#B07CE8",w:1.4,label:"Flip "+f2(+r.flip)});
     lv.push({p:+r.stop,c:"#D9534F",dash:[5,4],label:"Engine stop (wall − 1 EM) "+f2(+r.stop)});
     const s5=s5Calc(sym); if(s5) lv.push({p:s5.stop,c:"#E0904F",dash:[2,3],label:"S5 stop (wall − 2 ATR) "+f2(s5.stop)}); }
@@ -1102,7 +1102,7 @@ $("tfSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(
 $("toolSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) chart.setTool(b.dataset.tool); });
 $("colSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; chart.setColor(b.dataset.col); for(const x of $("colSeg").children) x.classList.toggle("on",x===b); });
 $("indBtn").addEventListener("click",()=>{ $("indMenu").hidden=!$("indMenu").hidden; });
-$("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k) return; indState[k]=e.target.checked; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} if(k==="ticket"||k==="gex"||k==="levels") updateChart(); else chart.setInd(k,e.target.checked); });
+$("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k) return; indState[k]=e.target.checked; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} if(k==="ticket"||k==="gex"||k==="levels"||k==="gexwalls"||k==="optsAll") updateChart(); else { chart.setInd(k,e.target.checked); if(k==="gexbars") updateGex(); } });
 $("magBtn").addEventListener("click",e=>{ const on=!e.currentTarget.classList.contains("on"); e.currentTarget.classList.toggle("on",on); chart.setMagnet(on); });
 $("stickyBtn").addEventListener("click",e=>{ const on=!e.currentTarget.classList.contains("on"); e.currentTarget.classList.toggle("on",on); chart.setSticky(on); });
 $("undoBtn").addEventListener("click",()=>chart.undo());
@@ -2122,10 +2122,10 @@ function optGeom(legs,structure,credit){ const L=legs||{}, sp=num(L.short_put), 
   const st=structure||(sp!=null&&sc!=null?"IC":sp!=null?"PCS":sc!=null?"CCS":""), be=[]; if(sp!=null) be.push(sp-cr); if(sc!=null) be.push(sc+cr);
   return {st,lo:sp!=null?sp:null,hi:sc!=null?sc:null,be,sp,lp,sc,lc,cr}; }
 function optOverlays(sym){ const d=S.optOne[sym]; if(!d||d.loading) return []; const out=[];
-  for(const t of (d.trades||[])){ const g=optGeom(t.legs,t.structure,t.credit); if(!t.expiry) continue;
+  for(const t of (d.trades||[])){ if(t.role!=="mine"&&!indState.optsAll) continue; const g=optGeom(t.legs,t.structure,t.credit); if(!t.expiry) continue;
     const od=t.opened?new Date(Date.parse(t.opened+"T12:00:00Z")).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):"";
     out.push({id:"t"+t.id,openT:t.opened?Date.parse(t.opened+"T14:30:00Z"):null,expT:Date.parse(t.expiry+"T21:00:00Z"),lo:g.lo,hi:g.hi,be:g.be,c:t.role==="mine"?"211,119,54":"63,191,119",title:`${t.role==="mine"?"My trade":"Test trade"} · ${g.st} ${g.sp??""}${g.sp!=null&&g.sc!=null?"/":""}${g.sc??""} · ${f2(g.cr)} cr${od?" · opened "+od:""}${t.pnl!=null?" · "+(+t.pnl>=0?"+$":"−$")+f0(Math.abs(+t.pnl)):""}`}); }
-  for(const p of (d.picks||[])){ const g=optGeom(p.legs,p.structure,p.credit); if(!p.expiry) continue; const ex=String(p.expiry);
+  for(const p of (indState.optsAll?(d.picks||[]):[])){ const g=optGeom(p.legs,p.structure,p.credit); if(!p.expiry) continue; const ex=String(p.expiry);
     out.push({id:"p"+ex,expT:Date.parse((ex.length===8?ex.slice(0,4)+"-"+ex.slice(4,6)+"-"+ex.slice(6):ex)+"T21:00:00Z"),lo:g.lo,hi:g.hi,be:g.be,c:"79,163,224",title:`Phoenix pick · ${STRN[g.st]||g.st} · ${f2(g.cr)} cr`}); }
   return out; }
 function loadOptOne(sym){ if(!S.mcp||S.optOne[sym]) return; S.optOne[sym]={loading:true};

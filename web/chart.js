@@ -79,14 +79,14 @@ window.PXChart=function(wrap){
     return items.filter(o=>!o.hide&&(maxOff==null||Math.abs(o.y-o.y0)<=maxOff)); }
 
   /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
-  const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(Math.max(70,Math.min(190,st.W*0.17))):0;
+  const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(84,st.W*0.24):Math.max(150,Math.min(280,st.W*0.24))):0;
   function drawGexPanel(C){
     const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
     ctx.fillStyle=C.bg; ctx.fillRect(x0,0,gw,st.H); line(x0+.5,L.t,x0+.5,mh,C.line,1);
     const rows=g.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]); const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
     const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p)));
     const ks=rows.map(r=>r.K).sort((a,b)=>a-b), stp=ks.length>1?Math.min(...ks.slice(1).map((k,i)=>k-ks[i]).filter(d=>d>0)):1;
-    const bh=Math.max(1.5,Math.min(9,Math.abs(yOf(R[0])-yOf(R[0]+stp))*0.72));
+    const bh=Math.max(2,Math.min(13,Math.abs(yOf(R[0])-yOf(R[0]+stp))*0.8));
     const cx=net?x0+gw/2:x0+gw/2, half=gw/2-6;
     ctx.save(); ctx.beginPath(); ctx.rect(x0,L.t,gw,mh-L.t); ctx.clip();
     line(cx,L.t,cx,mh,C.line,1);
@@ -102,10 +102,10 @@ window.PXChart=function(wrap){
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
-    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText((net?"Net":"Gross")+" GEX",x0+5,L.t+12);
+    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  calls | puts",x0+5,L.t+12);
     ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText(String(g.label||"").slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
     if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
-    ctx.fillStyle=C.fade; const ft=net?"calls − puts":"calls | puts"; ctx.fillText(ft,x0+5,mh-6);
+    ctx.fillStyle=C.fade; const ft=net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
   function draw(){
     const W=st.W,H=st.H; if(!W||!H) return; L.r=66+gexW();
