@@ -497,7 +497,7 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
         <select id="gexSel" style="max-width:150px" title="Dealer gamma by strike, shown right of the price axis">
           <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>
           <option value="d0">GEX · 0DTE</option><option value="d7">GEX · ≤7d</option><option value="d30">GEX · ≤30d</option><option value="m1">GEX · monthly</option></select>
-        <button id="gexMode" class="mini" title="Calls | Puts: calls green to the right, puts red to the left. Net: calls minus puts per strike">Calls | Puts</button>
+        <button id="gexMode" class="mini" title="Puts | Calls: puts red on the left, calls green on the right. Net: calls minus puts per strike">Puts | Calls</button>
         <button id="moreBtn" title="Colours, magnet, undo, zoom">&#8943;</button>
         <span class="sp"></span>
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
@@ -987,8 +987,8 @@ setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:
 /* ================= CHART WORKSPACE ================= */
 const TF = {"5m":{step:"FIVE_MINS",periods:["ONE_WEEK","THREE_DAYS","ONE_DAY"],ms:3e5},"15m":{step:"FIFTEEN_MINS",periods:["ONE_MONTH","TWO_WEEKS","ONE_WEEK"],ms:9e5},"1h":{step:"ONE_HOUR",periods:["THREE_MONTHS","ONE_MONTH"],ms:36e5},"1D":{step:"ONE_DAY",periods:["ONE_YEAR","SIX_MONTHS"],ms:864e5},"1W":{step:"ONE_WEEK",periods:["FIVE_YEARS","TWO_YEARS"],ms:6048e5}};
 const chart = window.PXChart($("cwrap"));
-const IND_LABELS = {gexbars:"GEX by strike (side panel)",gexwalls:"Extra GEX walls and ±1 EM lines",opts:"My options trades",optsAll:"Phoenix picks and test trades",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
-let indState = {gexbars:true,gexwalls:false,optsAll:false,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
+const IND_LABELS = {vp:"Volume profile (by price)",gexbars:"GEX by strike (side panel)",gexwalls:"Extra GEX walls and ±1 EM lines",opts:"My options trades",optsAll:"Phoenix picks and test trades",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
+let indState = {vp:true,gexbars:true,gexwalls:false,optsAll:false,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
 try{ Object.assign(indState, JSON.parse(localStorage.getItem("pxt_ind")||"{}")); }catch(e){}
 for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels"&&k!=="gexwalls"&&k!=="optsAll") chart.setInd(k, indState[k]); chart.setInd("levels",true);
 $("indMenu").innerHTML = Object.keys(IND_LABELS).map(k=>`<label><input type="checkbox" data-ind="${k}" ${indState[k]?"checked":""}> ${IND_LABELS[k]}</label>`).join("");
@@ -1070,7 +1070,7 @@ function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.ge
   S.gex.data[key]={loading:true,at:Date.now()}; updateGex();
   gexLive(sym,src).then(g=>{ S.gex.data[key]=g; }).catch(e=>{ S.gex.data[key]=e&&e.code==="stale"?undefined:{rows:[],at:Date.now(),err:errText(e)}; if(!S.gex.data[key]) delete S.gex.data[key]; }).finally(()=>{ if(S.sym===sym) updateGex(); }); }
 function updateGex(){ if(!chart||!chart.setGex) return; const sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src];
-  const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Calls | Puts":"Net";
+  const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Puts | Calls":"Net";
   if(sel) sel.title=src==="off"?"GEX off":d&&d.loading?"Loading GEX…":d&&d.err?"GEX: "+d.err:d?d.label:"";
   chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot}:null); }
 document.addEventListener("change",e=>{ if(e.target.id!=="gexSel") return; S.gex.src=e.target.value; try{ localStorage.setItem("pxt_gexsrc",S.gex.src); }catch(x){} if(S.gex.src!=="off"&&!indState.gexbars){ indState.gexbars=true; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} chart.setInd&&chart.setInd("gexbars",true); } loadGex(); });

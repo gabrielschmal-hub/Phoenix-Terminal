@@ -27,7 +27,7 @@ window.PXChart=function(wrap){
   wrap.appendChild(textBox);
   const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#D37736",drawings:[],sel:-1,pending:null,hover:null,
     gex:null,
-    ind:{gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true},
+    ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true},
     magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1};
   const L={l:6,r:66,t:8,b:22};
 
@@ -102,7 +102,7 @@ window.PXChart=function(wrap){
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
-    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  calls | puts",x0+5,L.t+12);
+    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
     ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText(String(g.label||"").slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
     if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
@@ -125,6 +125,19 @@ window.PXChart=function(wrap){
       const t=intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
       ctx.fillStyle=C.fade; ctx.fillText(t,Math.min(x-20,W-L.r-90),H-6); }
     ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,W-L.l-L.r,mh); ctx.clip();
+    // volume profile: shares traded at each price over the bars on screen, at the right edge of the candles.
+    // Rows use the option strike spacing when GEX is shown, so each row lines up with a GEX strike.
+    if(st.ind.vp){ const gr=st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?st.gex.rows.map(r=>r.K).sort((x,y)=>x-y):null;
+      let step=null; if(gr&&gr.length>3){ const d=gr.slice(1).map((k,i)=>+(k-gr[i]).toFixed(4)).filter(x=>x>0).sort((x,y)=>x-y); step=d[Math.floor(d.length/2)]; }
+      const span=R[1]-R[0]; if(!step||span/step>90||span/step<12){ const raw=span/45, mg=10**Math.floor(Math.log10(raw)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=raw)||raw; }
+      const vp={}, base=Math.floor(R[0]/step);
+      for(let i=Math.max(0,a);i<=Math.min(z,b.length-1);i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue;
+        const k0=Math.round(x.l/step), k1=Math.round(x.h/step), n=k1-k0+1; for(let k=k0;k<=k1;k++) vp[k]=(vp[k]||0)+v/n; }
+      const ks=Object.keys(vp).map(Number).filter(k=>k>=base-1&&k*step<=R[1]+step); const mx=Math.max(0,...ks.map(k=>vp[k]));
+      if(mx>0){ const maxW=Math.min(220,(W-L.l-L.r)*0.24), xr=W-L.r, poc=ks.reduce((p,k)=>vp[k]>vp[p]?k:p,ks[0]);
+        const hpx=Math.max(1.5,Math.abs(yOf(0)-yOf(step))*0.82);
+        for(const k of ks){ const y=yOf(k*step), wv=vp[k]/mx*maxW; ctx.globalAlpha=k===poc?0.55:0.28; ctx.fillStyle=k===poc?C.gold:C.light||C.fade; ctx.fillRect(xr-wv,y-hpx/2,wv,hpx); }
+        ctx.globalAlpha=1; st._poc=poc*step; } else st._poc=null; }
     // volume
     if(st.ind.vol){ let mv=0; for(let i=a;i<=z;i++) mv=Math.max(mv,b[i].v||0); if(mv>0) for(let i=a;i<=z;i++){ const h=(b[i].v||0)/mv*mh*0.18; ctx.fillStyle=b[i].c>=b[i].o?C.up:C.dn; ctx.globalAlpha=0.22; ctx.fillRect(xOf(i)-w*0.35,mh-h,Math.max(1,w*0.7),h); } ctx.globalAlpha=1; }
     // indicators
