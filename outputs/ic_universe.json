@@ -1,0 +1,816 @@
+{
+ "asof": "2026-12-02 05:24 UTC",
+ "date": "2026-12-02",
+ "names": {
+  "AAPL": {
+   "group": "mme",
+   "spot": 351.88,
+   "file": "AAPL"
+  },
+  "AMD": {
+   "group": "mme",
+   "spot": 460.2,
+   "file": "AMD"
+  },
+  "AMZN": {
+   "group": "mme",
+   "spot": 262.57,
+   "file": "AMZN"
+  },
+  "AVGO": {
+   "group": "mme",
+   "spot": 339.5,
+   "file": "AVGO"
+  },
+  "GOOG": {
+   "group": "mme",
+   "spot": 294.3,
+   "file": "GOOG"
+  },
+  "HOOD": {
+   "group": "mme",
+   "spot": 73.24,
+   "file": "HOOD"
+  },
+  "IBM": {
+   "group": "mme",
+   "spot": 232.82,
+   "file": "IBM"
+  },
+  "INTC": {
+   "group": "mme",
+   "spot": 61.8,
+   "file": "INTC"
+  },
+  "LRCX": {
+   "group": "mme",
+   "spot": 192.12,
+   "file": "LRCX"
+  },
+  "MSFT": {
+   "group": "mme",
+   "spot": 476.1,
+   "file": "MSFT"
+  },
+  "NVDA": {
+   "group": "mme",
+   "spot": 156.9,
+   "file": "NVDA"
+  },
+  "ORCL": {
+   "group": "mme",
+   "spot": 108.71,
+   "file": "ORCL"
+  },
+  "PLTR": {
+   "group": "mme",
+   "spot": 181.75,
+   "file": "PLTR"
+  },
+  "QCOM": {
+   "group": "mme",
+   "spot": 170.66,
+   "file": "QCOM"
+  },
+  "SOFI": {
+   "group": "mme",
+   "spot": 13.85,
+   "file": "SOFI"
+  },
+  "TSLA": {
+   "group": "mme",
+   "spot": 422.55,
+   "file": "TSLA"
+  },
+  "SPCX": {
+   "group": "mme",
+   "spot": 136.66,
+   "file": "SPCX"
+  },
+  "NFLX": {
+   "group": "stock",
+   "spot": 61.02,
+   "file": "NFLX"
+  },
+  "TMUS": {
+   "group": "mme",
+   "spot": 163.94,
+   "file": "TMUS"
+  },
+  "VZ": {
+   "group": "mme",
+   "spot": 47.28,
+   "file": "VZ"
+  },
+  "HD": {
+   "group": "stock",
+   "spot": 346.2,
+   "file": "HD"
+  },
+  "MCD": {
+   "group": "stock",
+   "spot": 272.28,
+   "file": "MCD"
+  },
+  "JPM": {
+   "group": "stock",
+   "spot": 316.0,
+   "file": "JPM"
+  },
+  "V": {
+   "group": "stock",
+   "spot": 410.81,
+   "file": "V"
+  },
+  "MA": {
+   "group": "stock",
+   "spot": 636.96,
+   "file": "MA"
+  },
+  "BAC": {
+   "group": "stock",
+   "spot": 48.78,
+   "file": "BAC"
+  },
+  "JNJ": {
+   "group": "stock",
+   "spot": 276.65,
+   "file": "JNJ"
+  },
+  "ABBV": {
+   "group": "stock",
+   "spot": 289.01,
+   "file": "ABBV"
+  },
+  "UNH": {
+   "group": "stock",
+   "spot": 345.9,
+   "file": "UNH"
+  },
+  "MRK": {
+   "group": "stock",
+   "spot": 135.18,
+   "file": "MRK"
+  },
+  "WMT": {
+   "group": "stock",
+   "spot": 127.7,
+   "file": "WMT"
+  },
+  "COST": {
+   "group": "stock",
+   "spot": 1095.93,
+   "file": "COST"
+  },
+  "KO": {
+   "group": "stock",
+   "spot": 94.08,
+   "file": "KO"
+  },
+  "PG": {
+   "group": "mme",
+   "spot": 170.38,
+   "file": "PG"
+  },
+  "PM": {
+   "group": "mme",
+   "spot": 184.04,
+   "file": "PM"
+  },
+  "XOM": {
+   "group": "stock",
+   "spot": 158.15,
+   "file": "XOM"
+  },
+  "CVX": {
+   "group": "stock",
+   "spot": 206.56,
+   "file": "CVX"
+  },
+  "COP": {
+   "group": "mme",
+   "spot": 135.0,
+   "file": "COP"
+  },
+  "SLB": {
+   "group": "mme",
+   "spot": 46.18,
+   "file": "SLB"
+  },
+  "GE": {
+   "group": "stock",
+   "spot": 325.98,
+   "file": "GE"
+  },
+  "RTX": {
+   "group": "mme",
+   "spot": 194.69,
+   "file": "RTX"
+  },
+  "BA": {
+   "group": "stock",
+   "spot": 173.14,
+   "file": "BA"
+  },
+  "NEM": {
+   "group": "mme",
+   "spot": 100.87,
+   "file": "NEM"
+  },
+  "FCX": {
+   "group": "mme",
+   "spot": 49.87,
+   "file": "FCX"
+  },
+  "NEE": {
+   "group": "mme",
+   "spot": 84.71,
+   "file": "NEE"
+  },
+  "QQQ": {
+   "group": "etf",
+   "spot": 668.99,
+   "file": "QQQ"
+  },
+  "SPY": {
+   "group": "etf",
+   "spot": 738.71,
+   "file": "SPY"
+  },
+  "IWM": {
+   "group": "etf",
+   "spot": 275.64,
+   "file": "IWM"
+  },
+  "DIA": {
+   "group": "etf",
+   "spot": 494.01,
+   "file": "DIA"
+  },
+  "GLD": {
+   "group": "etf",
+   "spot": 328.28,
+   "file": "GLD"
+  },
+  "SLV": {
+   "group": "etf",
+   "spot": 38.66,
+   "file": "SLV"
+  },
+  "TLT": {
+   "group": "etf",
+   "spot": 79.9,
+   "file": "TLT"
+  },
+  "IEF": {
+   "group": "etf",
+   "spot": 91.66,
+   "file": "IEF"
+  },
+  "LQD": {
+   "group": "etf",
+   "spot": 104.0,
+   "file": "LQD"
+  },
+  "EEM": {
+   "group": "etf",
+   "spot": 60.11,
+   "file": "EEM"
+  },
+  "FXI": {
+   "group": "etf",
+   "spot": 31.8,
+   "file": "FXI"
+  },
+  "XLF": {
+   "group": "etf",
+   "spot": 56.81,
+   "file": "XLF"
+  },
+  "XLE": {
+   "group": "etf",
+   "spot": 63.27,
+   "file": "XLE"
+  },
+  "XLK": {
+   "group": "etf",
+   "spot": 164.36,
+   "file": "XLK"
+  },
+  "XLP": {
+   "group": "etf",
+   "spot": 90.61,
+   "file": "XLP"
+  },
+  "XLU": {
+   "group": "etf",
+   "spot": 42.99,
+   "file": "XLU"
+  },
+  "SMH": {
+   "group": "etf",
+   "spot": 465.0,
+   "file": "SMH"
+  },
+  "SOXX": {
+   "group": "etf",
+   "spot": 143.77,
+   "file": "SOXX"
+  },
+  "XBI": {
+   "group": "etf",
+   "spot": 156.71,
+   "file": "XBI"
+  },
+  "KRE": {
+   "group": "etf",
+   "spot": 68.89,
+   "file": "KRE"
+  },
+  "GDX": {
+   "group": "etf",
+   "spot": 77.69,
+   "file": "GDX"
+  },
+  "USO": {
+   "group": "etf",
+   "spot": 143.46,
+   "file": "USO"
+  },
+  "ARKK": {
+   "group": "etf",
+   "spot": 67.24,
+   "file": "ARKK"
+  },
+  "WFC": {
+   "group": "stock",
+   "spot": 80.59,
+   "file": "WFC"
+  },
+  "C": {
+   "group": "stock",
+   "spot": 113.22,
+   "file": "C"
+  },
+  "MS": {
+   "group": "stock",
+   "spot": 173.62,
+   "file": "MS"
+  },
+  "AXP": {
+   "group": "stock",
+   "spot": 308.02,
+   "file": "AXP"
+  },
+  "PYPL": {
+   "group": "stock",
+   "spot": 59.12,
+   "file": "PYPL"
+  },
+  "COIN": {
+   "group": "stock",
+   "spot": 108.25,
+   "file": "COIN"
+  },
+  "OXY": {
+   "group": "stock",
+   "spot": 53.45,
+   "file": "OXY"
+  },
+  "PFE": {
+   "group": "stock",
+   "spot": 28.34,
+   "file": "PFE"
+  },
+  "PEP": {
+   "group": "stock",
+   "spot": 140.12,
+   "file": "PEP"
+  },
+  "TGT": {
+   "group": "stock",
+   "spot": 167.79,
+   "file": "TGT"
+  },
+  "SBUX": {
+   "group": "stock",
+   "spot": 105.41,
+   "file": "SBUX"
+  },
+  "NKE": {
+   "group": "stock",
+   "spot": 35.37,
+   "file": "NKE"
+  },
+  "DIS": {
+   "group": "stock",
+   "spot": 128.42,
+   "file": "DIS"
+  },
+  "ADBE": {
+   "group": "stock",
+   "spot": 221.47,
+   "file": "ADBE"
+  },
+  "NOW": {
+   "group": "stock",
+   "spot": 90.24,
+   "file": "NOW"
+  },
+  "CSCO": {
+   "group": "stock",
+   "spot": 95.92,
+   "file": "CSCO"
+  },
+  "UBER": {
+   "group": "stock",
+   "spot": 65.99,
+   "file": "UBER"
+  },
+  "ABNB": {
+   "group": "stock",
+   "spot": 174.98,
+   "file": "ABNB"
+  },
+  "SHOP": {
+   "group": "stock",
+   "spot": 134.78,
+   "file": "SHOP"
+  },
+  "VLO": {
+   "group": "stock",
+   "spot": 339.99,
+   "file": "VLO"
+  },
+  "MPC": {
+   "group": "stock",
+   "spot": 368.5,
+   "file": "MPC"
+  },
+  "TXN": {
+   "group": "stock",
+   "spot": 291.12,
+   "file": "TXN"
+  },
+  "TTE": {
+   "group": "stock",
+   "spot": 85.2,
+   "file": "TTE"
+  },
+  "KMI": {
+   "group": "stock",
+   "spot": 30.8,
+   "file": "KMI"
+  },
+  "BHP": {
+   "group": "stock",
+   "spot": 67.18,
+   "file": "BHP"
+  },
+  "TTWO": {
+   "group": "stock",
+   "spot": 212.25,
+   "file": "TTWO"
+  },
+  "VSAT": {
+   "group": "stock",
+   "spot": 56.26,
+   "file": "VSAT"
+  },
+  "HAS": {
+   "group": "stock",
+   "spot": 112.32,
+   "file": "HAS"
+  },
+  "UNG": {
+   "group": "stock",
+   "spot": 9.69,
+   "file": "UNG"
+  },
+  "BNO": {
+   "group": "stock",
+   "spot": 56.49,
+   "file": "BNO"
+  },
+  "SHEL": {
+   "group": "stock",
+   "spot": 93.6,
+   "file": "SHEL"
+  },
+  "IGV": {
+   "group": "stock",
+   "spot": 95.45,
+   "file": "IGV"
+  },
+  "NVS": {
+   "group": "stock",
+   "spot": 150.0,
+   "file": "NVS"
+  },
+  "KWEB": {
+   "group": "stock",
+   "spot": 21.72,
+   "file": "KWEB"
+  },
+  "WCN": {
+   "group": "stock",
+   "spot": 179.58,
+   "file": "WCN"
+  },
+  "BIIB": {
+   "group": "stock",
+   "spot": 249.31,
+   "file": "BIIB"
+  },
+  "ALAB": {
+   "group": "mme",
+   "spot": 217.66,
+   "file": "ALAB"
+  },
+  "ARM": {
+   "group": "mme",
+   "spot": 170.61,
+   "file": "ARM"
+  },
+  "CRWD": {
+   "group": "mme",
+   "spot": 230.6,
+   "file": "CRWD"
+  },
+  "IBIT": {
+   "group": "mme",
+   "spot": 33.72,
+   "file": "IBIT"
+  },
+  "META": {
+   "group": "mme",
+   "spot": 646.16,
+   "file": "META"
+  },
+  "DELL": {
+   "group": "mme",
+   "spot": 349.08,
+   "file": "DELL"
+  },
+  "MRVL": {
+   "group": "mme",
+   "spot": 145.84,
+   "file": "MRVL"
+  },
+  "MU": {
+   "group": "mme",
+   "spot": 727.69,
+   "file": "MU"
+  },
+  "SNDK": {
+   "group": "mme",
+   "spot": 91.98,
+   "file": "SNDK"
+  },
+  "SNOW": {
+   "group": "mme",
+   "spot": 272.2,
+   "file": "SNOW"
+  },
+  "TJX": {
+   "group": "mme",
+   "spot": 139.07,
+   "file": "TJX"
+  },
+  "BRK.B": {
+   "group": "mme",
+   "spot": 573.98,
+   "file": "BRK-B"
+  },
+  "LLY": {
+   "group": "stock",
+   "spot": 1379.07,
+   "file": "LLY"
+  },
+  "WMB": {
+   "group": "mme",
+   "spot": 64.31,
+   "file": "WMB"
+  },
+  "CAT": {
+   "group": "stock",
+   "spot": 549.05,
+   "file": "CAT"
+  },
+  "GEV": {
+   "group": "mme",
+   "spot": 750.55,
+   "file": "GEV"
+  },
+  "LIN": {
+   "group": "mme",
+   "spot": 511.75,
+   "file": "LIN"
+  },
+  "SHW": {
+   "group": "mme",
+   "spot": 341.5,
+   "file": "SHW"
+  },
+  "ECL": {
+   "group": "mme",
+   "spot": 302.9,
+   "file": "ECL"
+  },
+  "SO": {
+   "group": "mme",
+   "spot": 92.9,
+   "file": "SO"
+  },
+  "CEG": {
+   "group": "mme",
+   "spot": 251.42,
+   "file": "CEG"
+  },
+  "DUK": {
+   "group": "mme",
+   "spot": 129.01,
+   "file": "DUK"
+  },
+  "AEP": {
+   "group": "mme",
+   "spot": 125.97,
+   "file": "AEP"
+  },
+  "WELL": {
+   "group": "mme",
+   "spot": 240.34,
+   "file": "WELL"
+  },
+  "PLD": {
+   "group": "mme",
+   "spot": 125.01,
+   "file": "PLD"
+  },
+  "EQIX": {
+   "group": "mme",
+   "spot": 980.59,
+   "file": "EQIX"
+  },
+  "AMT": {
+   "group": "mme",
+   "spot": 181.52,
+   "file": "AMT"
+  },
+  "SPG": {
+   "group": "mme",
+   "spot": 227.22,
+   "file": "SPG"
+  },
+  "OKTA": {
+   "group": "mme",
+   "spot": 206.37,
+   "file": "OKTA"
+  },
+  "HYG": {
+   "group": "etf",
+   "spot": 76.24,
+   "file": "HYG"
+  },
+  "EFA": {
+   "group": "etf",
+   "spot": 101.0,
+   "file": "EFA"
+  },
+  "XLV": {
+   "group": "etf",
+   "spot": 179.41,
+   "file": "XLV"
+  },
+  "XLI": {
+   "group": "etf",
+   "spot": 163.09,
+   "file": "XLI"
+  },
+  "XLY": {
+   "group": "etf",
+   "spot": 117.32,
+   "file": "XLY"
+  },
+  "XLB": {
+   "group": "etf",
+   "spot": 51.62,
+   "file": "XLB"
+  },
+  "GS": {
+   "group": "stock",
+   "spot": 826.42,
+   "file": "GS"
+  },
+  "LOW": {
+   "group": "stock",
+   "spot": 226.84,
+   "file": "LOW"
+  },
+  "CRM": {
+   "group": "stock",
+   "spot": 184.17,
+   "file": "CRM"
+  },
+  "DE": {
+   "group": "stock",
+   "spot": 632.4,
+   "file": "DE"
+  },
+  "TER": {
+   "group": "stock",
+   "spot": 219.3,
+   "file": "TER"
+  },
+  "ACA": {
+   "group": "stock",
+   "spot": 149.5,
+   "file": "ACA"
+  },
+  "EXPD": {
+   "group": "stock",
+   "spot": 192.56,
+   "file": "EXPD"
+  },
+  "LXP": {
+   "group": "stock",
+   "spot": 61.18,
+   "file": "LXP"
+  },
+  "LYV": {
+   "group": "stock",
+   "spot": 174.96,
+   "file": "LYV"
+  },
+  "BIP": {
+   "group": "stock",
+   "spot": 43.51,
+   "file": "BIP"
+  },
+  "ATAT": {
+   "group": "stock",
+   "spot": 38.05,
+   "file": "ATAT"
+  },
+  "KSS": {
+   "group": "stock",
+   "spot": 22.25,
+   "file": "KSS"
+  },
+  "R": {
+   "group": "stock",
+   "spot": 276.1,
+   "file": "R"
+  },
+  "REGN": {
+   "group": "stock",
+   "spot": 934.73,
+   "file": "REGN"
+  },
+  "VNT": {
+   "group": "stock",
+   "spot": 42.85,
+   "file": "VNT"
+  },
+  "RL": {
+   "group": "stock",
+   "spot": 366.65,
+   "file": "RL"
+  },
+  "TGTX": {
+   "group": "stock",
+   "spot": 63.21,
+   "file": "TGTX"
+  },
+  "UNP": {
+   "group": "stock",
+   "spot": 290.04,
+   "file": "UNP"
+  },
+  "ECO": {
+   "group": "stock",
+   "spot": 86.0,
+   "file": "ECO"
+  },
+  "FRO": {
+   "group": "stock",
+   "spot": 45.5,
+   "file": "FRO"
+  },
+  "HNGE": {
+   "group": "stock",
+   "spot": 105.78,
+   "file": "HNGE"
+  },
+  "CON": {
+   "group": "stock",
+   "spot": 41.84,
+   "file": "CON"
+  },
+  "KNSA": {
+   "group": "stock",
+   "spot": 95.0,
+   "file": "KNSA"
+  }
+ }
+}

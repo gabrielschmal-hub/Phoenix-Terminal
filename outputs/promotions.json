@@ -1,0 +1,24 @@
+{
+ "asof": "2026-12-02 05:10 UTC",
+ "open_trades": 1,
+ "eligible": [],
+ "evaluations": [
+  {
+   "ticker": "GOOG",
+   "trade_id": "tr_1785772777546_711",
+   "entry": 325.86,
+   "stop": null,
+   "last": 296.6,
+   "checks": {
+    "P1_plus_1R": false,
+    "P2_fundamental_confirm": false,
+    "P3_score_streak": false,
+    "P4_industry": false,
+    "P5_stage2_age": false
+   },
+   "eligible": false,
+   "invest_score": null,
+   "notes": "P1 unknown: entry/stop/price missing; no new quarter since entry yet; invest-score streak 0/4wk; stage2 0wk"
+  }
+ ]
+}

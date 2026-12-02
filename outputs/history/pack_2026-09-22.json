@@ -1,0 +1,692 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-09-22",
+ "asof": "2026-09-22 15:01 UTC",
+ "market": {
+  "regime": "POLICY_TIGHTENING",
+  "regime_held_weeks": 4,
+  "spx": {
+   "last": 7767.58,
+   "chg_1d_pct": 0.04,
+   "vs_50d_pct": 1.86,
+   "vs_200d_pct": 8.0
+  },
+  "vix": 14.52,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": 83.79,
+   "regime": "positive",
+   "flip": null,
+   "dist_to_flip_pct": -1.28,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7767.58
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7767.58,
+   "d1_pct": 0.04,
+   "w1_pct": 2.4,
+   "m1_pct": 1.21
+  },
+  "ndx": {
+   "last": 27238.42,
+   "d1_pct": 0.43,
+   "w1_pct": 4.84,
+   "m1_pct": 4.04
+  },
+  "dow": {
+   "last": 51850.24,
+   "d1_pct": -0.38,
+   "w1_pct": -0.47,
+   "m1_pct": -2.68
+  },
+  "rut": {
+   "last": 2901.88,
+   "d1_pct": 0.92,
+   "w1_pct": 1.1,
+   "m1_pct": -3.84
+  },
+  "gold": {
+   "last": 4367.7,
+   "d1_pct": -0.37,
+   "w1_pct": 0.81,
+   "m1_pct": -6.69
+  },
+  "wti": {
+   "last": 90.96,
+   "d1_pct": -5.03,
+   "w1_pct": -14.05,
+   "m1_pct": 4.48
+  },
+  "btc": {
+   "last": 86088.0,
+   "d1_pct": -0.59,
+   "w1_pct": 13.85,
+   "m1_pct": 9.9
+  },
+  "dxy": {
+   "last": 100.5,
+   "d1_pct": 0.07,
+   "w1_pct": 0.86,
+   "m1_pct": 1.72
+  },
+  "vix": {
+   "last": 14.52,
+   "d1_pct": -2.35,
+   "w1_pct": -15.58,
+   "m1_pct": -4.03
+  },
+  "usdjpy": {
+   "last": 157.27,
+   "d1_pct": 0.14,
+   "w1_pct": 1.87,
+   "m1_pct": -1.02
+  },
+  "tnx": {
+   "last": 4.95,
+   "d1_bp": -1,
+   "w1_bp": -5,
+   "m1_bp": 21
+  },
+  "us02": {
+   "last": 4.76,
+   "d1_bp": 0,
+   "w1_bp": 9,
+   "m1_bp": 52
+  },
+  "real10": {
+   "last": 2.68,
+   "d1_bp": 0,
+   "w1_bp": 6,
+   "m1_bp": 28
+  },
+  "hy": {
+   "last": 2.68,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.35,
+   "prev_print": 3.3
+  },
+  "curve_2s10s_bp": 19,
+  "curve_2s10s_chg_1m_bp": -31,
+  "absent": [],
+  "rows": 252
+ },
+ "regime_gates": {
+  "regime": "POLICY_TIGHTENING",
+  "held_weeks": 4,
+  "since": "2026-08-31",
+  "drivers": [
+   {
+    "key": "cpi_yoy",
+    "label": "CPI y/y",
+    "value": 3.35,
+    "op": ">",
+    "threshold": 2.5,
+    "clear_by": 0.85,
+    "ok": true
+   },
+   {
+    "key": "dd",
+    "label": "Drawdown",
+    "value": -0.24,
+    "op": ">",
+    "threshold": -12,
+    "clear_by": 11.76,
+    "ok": true
+   },
+   {
+    "key": "us02_3m",
+    "label": "2Y yield 3m change (bp)",
+    "value": 57.0,
+    "op": ">",
+    "threshold": 40,
+    "clear_by": 17.0,
+    "ok": true
+   },
+   {
+    "key": "real_3m",
+    "label": "Real 10Y 3m change (bp)",
+    "value": 46.0,
+    "op": ">",
+    "threshold": 25,
+    "clear_by": 21.0,
+    "ok": true
+   }
+  ],
+  "watch": [
+   {
+    "if": "CPI y/y falls below 2.5",
+    "now": 3.35,
+    "threshold": 2.5,
+    "distance": 0.85,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Drawdown falls below -12",
+    "now": -0.24,
+    "threshold": -12,
+    "distance": 11.76,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "2Y yield 3m change (bp) falls below 40",
+    "now": 57.0,
+    "threshold": 40,
+    "distance": 17.0,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   }
+  ],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": -0.10999999999999988
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 327,
+  "top": [
+   {
+    "ticker": "HPE",
+    "industry": "Computer processing hardware",
+    "trade_score": 71,
+    "atr14_pct": 6.84,
+    "mcap_B": 64.09,
+    "breakout": false,
+    "days_on_list": 44,
+    "profitability": "profitable",
+    "pos_vs_high": -1.3,
+    "surge": 87,
+    "dollar_vol_M": 1488.6,
+    "stop_pct_2_5atr": 17.1
+   },
+   {
+    "ticker": "DELL",
+    "industry": "Computer processing hardware",
+    "trade_score": 70,
+    "atr14_pct": 6.42,
+    "mcap_B": 271.44,
+    "breakout": false,
+    "days_on_list": 44,
+    "profitability": "profitable",
+    "pos_vs_high": -1.5,
+    "surge": 97,
+    "dollar_vol_M": 5325.0,
+    "stop_pct_2_5atr": 16.05
+   },
+   {
+    "ticker": "AYA",
+    "industry": "Precious metals",
+    "trade_score": 68,
+    "atr14_pct": 5.48,
+    "mcap_B": 2.83,
+    "breakout": true,
+    "days_on_list": 32,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 87,
+    "dollar_vol_M": 38.3,
+    "stop_pct_2_5atr": 13.7
+   },
+   {
+    "ticker": "ILMN",
+    "industry": "Medical specialties",
+    "trade_score": 67,
+    "atr14_pct": 4.33,
+    "mcap_B": 24.42,
+    "breakout": true,
+    "days_on_list": 43,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 113,
+    "dollar_vol_M": 822.5,
+    "stop_pct_2_5atr": 10.82
+   },
+   {
+    "ticker": "PLSE",
+    "industry": "Medical specialties",
+    "trade_score": 67,
+    "atr14_pct": 8.43,
+    "mcap_B": 1.78,
+    "breakout": false,
+    "days_on_list": 1,
+    "profitability": "lossmaking",
+    "pos_vs_high": -1.7,
+    "surge": 109,
+    "dollar_vol_M": 33.7,
+    "stop_pct_2_5atr": 21.07
+   },
+   {
+    "ticker": "SWKS",
+    "industry": "Semiconductors",
+    "trade_score": 67,
+    "atr14_pct": 6.43,
+    "mcap_B": 11.46,
+    "breakout": false,
+    "days_on_list": 1,
+    "profitability": "profitable",
+    "pos_vs_high": -3.1,
+    "surge": 77,
+    "dollar_vol_M": 634.7,
+    "stop_pct_2_5atr": 16.07
+   },
+   {
+    "ticker": "ATRC",
+    "industry": "Medical specialties",
+    "trade_score": 66,
+    "atr14_pct": 3.75,
+    "mcap_B": 1.44,
+    "breakout": true,
+    "days_on_list": 27,
+    "profitability": "unknown",
+    "pos_vs_high": 0.0,
+    "surge": 84,
+    "dollar_vol_M": 77.3,
+    "stop_pct_2_5atr": 9.38
+   },
+   {
+    "ticker": "BWLP",
+    "industry": "Marine shipping",
+    "trade_score": 66,
+    "atr14_pct": 3.11,
+    "mcap_B": 2.86,
+    "breakout": false,
+    "days_on_list": 18,
+    "profitability": "profitable",
+    "pos_vs_high": -3.3,
+    "surge": 54,
+    "dollar_vol_M": 12.2,
+    "stop_pct_2_5atr": 7.77
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-06-30",
+  "accumulating": [],
+  "distributing": [],
+  "notable": [
+   {
+    "ticker": "GOOGL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 37764088383,
+    "sector": null
+   },
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 17725353519,
+    "sector": null
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 10462232091,
+    "sector": null
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 6425268898,
+    "sector": null
+   },
+   {
+    "ticker": "SPGI",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 5735017808,
+    "sector": null
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5368591200,
+    "sector": null
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4458616003,
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4389741007,
+    "sector": null
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "WFC",
+    "member": "A. Mitchell McConnell, Jr.",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-09-21",
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "member": "Pete Sessions",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-09-18",
+    "sector": null
+   },
+   {
+    "ticker": "ABBV",
+    "member": "Pete Sessions",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-09-18",
+    "sector": null
+   },
+   {
+    "ticker": "ACN",
+    "member": "Scott Scott Franklin",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "PG",
+    "member": "David J. Taylor",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "GOOG",
+    "member": "Scott Scott Franklin",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "AAPL",
+    "member": "Scott Scott Franklin",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "MCD",
+    "member": "Scott Scott Franklin",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "EA",
+    "member": "Alan Armstrong",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   },
+   {
+    "ticker": "JPM",
+    "member": "Scott Scott Franklin",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-17",
+    "sector": null
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-09-22",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 9530,
+     "last_30d": 74,
+     "newest_tx": "2026-09-14",
+     "newest_filed": "2026-09-18"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 6448,
+     "last_30d": 0,
+     "newest_tx": "2026-06-24",
+     "newest_filed": "2026-08-12"
+    },
+    "Senate eFD": {
+     "rows": 995,
+     "last_30d": 3,
+     "newest_tx": "2026-09-01",
+     "newest_filed": "2026-09-21"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.97,
+    "stop": 301.26,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "PLTR",
+    "entry": 184.45,
+    "stop": 164.45,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.96,
+    "stop": 301.99,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "OKTA",
+    "entry": 182.82,
+    "stop": 163.14,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "OKTA",
+    "entry": 182.73,
+    "stop": 162.61,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 6.03,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": true
+ },
+ "news": {
+  "date": "2026-09-21",
+  "asof": "2026-09-22 14:21 UTC",
+  "headline": "Two sigma on the Nasdaq and the S&P \u2014 and crude broke below $100 as Washington opened a door to Tehran",
+  "standfirst": "The first clean session after a week of central-bank decisions produced the biggest move in weeks: the Nasdaq rose 2.26% and the S&P 1.49%, both above two sigma. Meta\u2019s Muse agent revived the CPU-demand trade \u2014 Intel +12.17%, AMD +9.95% and past $1 trillion, Meta itself +11.34% \u2014 one week after an essay asked AI companies to slow down. WTI broke below $100 to $97.79 after Trump said he would probably meet Iran\u2019s president at the UN and satellite data showed Saudi flows through Hormuz up fourfold on August, and the ten-year fell back to 4.951%. Every position in the book rose; GOOG crossed +1R for the first time and OKTA gained 4.91% into Wednesday\u2019s investor summit. Heat 3.05R against 3.0R.",
+  "themes": [
+   {
+    "kicker": "What's next",
+    "right": "Oktane Wednesday \u00b7 UN General Assembly this week",
+    "title": "One company event, one diplomatic event, then five weeks of nothing",
+    "items": [
+     {
+      "tone": "c-cb",
+      "tag": "OKTA",
+      "html": "<b>Oktane</b> \u2014 keynote and investor summit webcast",
+      "when": "Wed \u00b7 2026-09-23",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "UNGA",
+      "html": "<b>UN General Assembly</b> \u2014 Pezeshkian in New York; Trump open to a meeting",
+      "when": "this week \u00b7 2026-09-22",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-fomc",
+      "tag": "FOMC",
+      "html": "<b>Next Fed decision</b>, the same day Alphabet reports",
+      "when": "Wed \u00b7 2026-10-28",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "AAPL",
+      "html": "<b>Apple Q4 earnings</b>",
+      "when": "Thu \u00b7 2026-10-29",
+      "kind": "calendar"
+     }
+    ],
+    "note": "<b>Oktane is tomorrow and it is held in both books.</b> OKTA goes in at 191.33 \u2014 +0.43R, 4.71% above the 182.73 fill, 15.01% above the 162.61 stop and <b>4.1% above the street's average target</b>. Management needs to show that AI security is growing as a share of bookings from the roughly 30% it reached in the August quarter, and give numbers behind the re-rating that took Goldman from $126 to $203. The CEO spent last week on television setting the event up. If it disappoints, the cushion absorbs it; if it delivers, this is the first holding with a scheduled reason to break higher."
+   }
+  ],
+  "ondeck": "<b>Oktane is tomorrow and it is held in both books.</b> OKTA goes in at 191.33 \u2014 +0.43R, 4.71% above the 182.73 fill, 15.01% above the 162.61 stop and <b>4.1% above the street's average target</b>. Management needs to show that AI security is growing as a share of bookings from the roughly 30% it reached in the August quarter, and give numbers behind the re-rating that took Goldman from $126 to $203. The CEO spent last week on television setting the event up. If it disappoints, the cushion absorbs it; if it delivers, this is the first holding with a scheduled reason to break higher.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-09-22 14:21 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-09-22 14:21 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-09-22 14:43 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-09-22 14:51 UTC",
+   "quarter": "2026-06-30"
+  },
+  "congress_trades": {
+   "asof": "2026-09-22 14:49 UTC",
+   "status": {
+    "written": "2026-09-22",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 9530,
+      "last_30d": 74,
+      "newest_tx": "2026-09-14",
+      "newest_filed": "2026-09-18"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 6448,
+      "last_30d": 0,
+      "newest_tx": "2026-06-24",
+      "newest_filed": "2026-08-12"
+     },
+     "Senate eFD": {
+      "rows": 995,
+      "last_30d": 3,
+      "newest_tx": "2026-09-01",
+      "newest_filed": "2026-09-21"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-09-22 14:21 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-09-21",
+  "changes": [
+   {
+    "kind": "gex",
+    "what": "index gamma",
+    "was": "negative",
+    "now": "positive",
+    "why": "dealers switch between dampening and amplifying moves"
+   },
+   {
+    "kind": "screener",
+    "what": "new in the top setups",
+    "was": null,
+    "now": "DELL, ILMN, PLSE, SWKS, ATRC",
+    "why": "names the engine ranked highest that were not there yesterday"
+   }
+  ]
+ }
+}

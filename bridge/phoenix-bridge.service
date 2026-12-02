@@ -1,0 +1,15 @@
+# systemd unit for a Linux box / Raspberry Pi: sudo cp phoenix-bridge.service /etc/systemd/system/ && sudo systemctl enable --now phoenix-bridge
+[Unit]
+Description=Phoenix Bridge (IBKR <-> Phoenix Terminal)
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/phoenix-bridge
+EnvironmentFile=/opt/phoenix-bridge/bridge.env
+ExecStart=/usr/bin/python3 /opt/phoenix-bridge/phoenix_bridge.py
+Restart=always
+RestartSec=10
+User=phoenix
+
+[Install]
+WantedBy=multi-user.target

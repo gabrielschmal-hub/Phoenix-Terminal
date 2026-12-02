@@ -1,0 +1,35 @@
+name: Terminal checks
+
+# Runs on every change to the terminal: scripts parse, the database views match px-core.js, the bridge self-test passes.
+
+on:
+  push:
+    paths: ["web/**", "bridge/**", "tools/**", "supabase/migrations/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Scripts parse
+        run: |
+          for f in web/chart.js web/px-core.js web/px-books.js web/px-standalone.js web/config.js web/sw.js; do node --check "$f"; done
+          node -e 'const s=require("fs").readFileSync("web/index.html","utf8"); const m=[...s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)]; for(const x of m) new Function(x[1]); console.log(m.length+" inline scripts ok")'
+      - name: Database views match px-core.js
+        run: |
+          node tools/gen_views_sql.js
+          git diff --exit-code supabase/migrations/ || { echo "Run: node tools/gen_views_sql.js and commit the migration"; exit 1; }
+      - name: No secret keys in the site
+        run: |
+          ! grep -rEn "service_role|sb_secret_|eyJhbGciOi" web/ || { echo "A secret key is in web/. Remove it."; exit 1; }
+          grep -q "orders_enabled" bridge/phoenix_bridge.py
+          ! grep -n "ORDER_SENDING_ENABLED *= *true" web/index.html
+      - name: Bridge self-test
+        run: pip install -q -r bridge/requirements.txt && python bridge/phoenix_bridge.py --selftest

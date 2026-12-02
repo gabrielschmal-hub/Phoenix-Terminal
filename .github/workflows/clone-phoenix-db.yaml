@@ -1,0 +1,99 @@
+name: One-time · copy Phoenix's database into Phoenix Terminal
+
+# Copies Phoenix's Supabase database (tables, functions, rules, data) into the NEW Supabase project,
+# then adds the terminal's own tables and the scheduled jobs. Phoenix itself is only read.
+# Run it once, from GitHub → Actions → this workflow → Run workflow, typing COPY.
+#
+# Secrets it needs (Settings → Secrets and variables → Actions):
+#   OLD_DB_URL         Phoenix's connection string (Session pooler URI, with its database password). Delete it after the copy.
+#   NEW_DB_URL         the new project's connection string (Session pooler URI)
+#   NEW_PROJECT_REF    the new project's reference (the part before .supabase.co)
+#   NEW_FN_JWT         the new project's legacy service_role JWT (eyJ…): scheduled jobs use it to call the functions
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type COPY to copy Phoenix's database into the new project"
+        required: true
+      replace:
+        description: "Replace data already in the new project (only for a second attempt)"
+        type: boolean
+        default: false
+
+concurrency: { group: clone-phoenix-db, cancel-in-progress: false }
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OLD: ${{ secrets.OLD_DB_URL }}
+      NEW: ${{ secrets.NEW_DB_URL }}
+      REF: ${{ secrets.NEW_PROJECT_REF }}
+      FNJWT: ${{ secrets.NEW_FN_JWT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Safety checks
+        run: |
+          set -e
+          [ "${{ inputs.confirm }}" = "COPY" ] || { echo "Type COPY to run."; exit 1; }
+          [ -n "$OLD" ] && [ -n "$NEW" ] && [ -n "$REF" ] && [ -n "$FNJWT" ] || { echo "A secret is missing (OLD_DB_URL, NEW_DB_URL, NEW_PROJECT_REF, NEW_FN_JWT)."; exit 1; }
+          case "$REF$NEW" in *tinribrtctphlmfytgqo*) echo "The NEW project points at Phoenix's own database. Stopping: this would overwrite Phoenix."; exit 1;; esac
+          case "$OLD" in *tinribrtctphlmfytgqo*) ;; *) echo "OLD_DB_URL is not Phoenix's project (tinribrtctphlmfytgqo)."; exit 1;; esac
+
+      - name: Install the Postgres 17 tools
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSo /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> $GITHUB_PATH
+
+      - name: Is the new project empty?
+        run: |
+          n=$(psql "$NEW" -tAc "select count(*) from information_schema.tables where table_schema='public' and table_name='snapshots'")
+          if [ "$n" != "0" ] && [ "${{ inputs.replace }}" != "true" ]; then
+            echo "The new project already has Phoenix's tables. Run again with 'Replace data' ticked to start over."; exit 1; fi
+          if [ "$n" != "0" ]; then
+            psql "$NEW" -v ON_ERROR_STOP=1 -c "drop schema public cascade; create schema public; grant usage on schema public to anon, authenticated, service_role; grant all on schema public to postgres, service_role;"
+          fi
+
+      - name: Copy the structure (tables, functions, rules)
+        run: |
+          set -o pipefail
+          psql "$NEW" -v ON_ERROR_STOP=1 -c "create extension if not exists pg_cron; create extension if not exists pg_net; create extension if not exists pgcrypto with schema extensions;"
+          pg_dump "$OLD" --schema=public --schema-only --no-owner --no-privileges --no-comments \
+            | sed -e '/^CREATE SCHEMA public;/d' -e '/^SET transaction_timeout/d' > schema.sql
+          psql "$NEW" -v ON_ERROR_STOP=1 -q -f schema.sql
+          echo "tables: $(psql "$NEW" -tAc "select count(*) from information_schema.tables where table_schema='public'")"
+
+      - name: Copy the data (notifications switched off while copying)
+        run: |
+          set -o pipefail
+          psql "$NEW" -v ON_ERROR_STOP=1 -c "alter table public.push_outbox disable trigger user; alter table public.portfolios disable trigger user; alter table public.signal_log disable trigger user;"
+          pg_dump "$OLD" --schema=public --data-only --no-owner --no-privileges \
+            | sed -e '/^SET transaction_timeout/d' > data.sql
+          psql "$NEW" -v ON_ERROR_STOP=1 -q -f data.sql
+          # devices subscribed to Phoenix's app subscribe again from the terminal (More → Notifications)
+          psql "$NEW" -v ON_ERROR_STOP=1 -c "truncate public.push_subs; update public.push_outbox set status='sent' where status='pending';"
+          psql "$NEW" -v ON_ERROR_STOP=1 -c "alter table public.push_outbox enable trigger user; alter table public.portfolios enable trigger user; alter table public.signal_log enable trigger user;"
+
+      - name: Terminal tables, views and scheduled jobs
+        run: |
+          for f in supabase/migrations/*.sql; do echo "== $f"; psql "$NEW" -v ON_ERROR_STOP=1 -q -f "$f"; done
+          psql "$NEW" -v ON_ERROR_STOP=1 -v jwt="$FNJWT" -q <<'SQL'
+          delete from vault.secrets where name = 'phoenix_fn_jwt';
+          select vault.create_secret(:'jwt', 'phoenix_fn_jwt');
+          SQL
+          sed "s/__NEW_REF__/$REF/g" supabase/setup/cron_and_repoint.sql > repoint.sql
+          psql "$NEW" -v ON_ERROR_STOP=1 -q -f repoint.sql
+
+      - name: Compare row counts
+        run: |
+          q="select relname||' '||n_live_tup from pg_stat_user_tables where schemaname='public' order by relname"
+          psql "$NEW" -tAc "analyze"
+          psql "$OLD" -tAc "$q" > old.txt; psql "$NEW" -tAc "$q" > new.txt
+          echo "table · Phoenix · Terminal"; join old.txt new.txt -a1 -a2 | column -t
+          echo; echo "Done. Delete the OLD_DB_URL secret now: the copy is finished."

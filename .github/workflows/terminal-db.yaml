@@ -1,0 +1,26 @@
+name: Terminal database update
+
+# Applies supabase/migrations/*.sql to the terminal's database whenever one changes (every file is safe to run twice).
+# Secret: NEW_DB_URL (the terminal project's Session pooler connection string).
+
+on:
+  push:
+    paths: ["supabase/migrations/**"]
+  workflow_dispatch:
+
+concurrency: { group: terminal-db, cancel-in-progress: false }
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse Phoenix's own database
+        env: { NEW: "${{ secrets.NEW_DB_URL }}" }
+        run: |
+          [ -n "$NEW" ] || { echo "NEW_DB_URL is not set"; exit 1; }
+          case "$NEW" in *tinribrtctphlmfytgqo*) echo "NEW_DB_URL points at Phoenix. Stopping."; exit 1;; esac
+      - name: Apply
+        env: { NEW: "${{ secrets.NEW_DB_URL }}" }
+        run: for f in supabase/migrations/*.sql; do echo "== $f"; psql "$NEW" -v ON_ERROR_STOP=1 -q -f "$f"; done

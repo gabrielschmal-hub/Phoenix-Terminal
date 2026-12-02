@@ -1,0 +1,691 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-09-15",
+ "asof": "2026-09-15 13:18 UTC",
+ "market": {
+  "regime": "POLICY_TIGHTENING",
+  "regime_held_weeks": 3,
+  "spx": {
+   "last": 7619.98,
+   "chg_1d_pct": -0.48,
+   "vs_50d_pct": 0.13,
+   "vs_200d_pct": 6.32
+  },
+  "vix": 17.01,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -26.94,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": 0.4,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7619.98
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7619.98,
+   "d1_pct": -0.48,
+   "w1_pct": -1.28,
+   "m1_pct": -2.3
+  },
+  "ndx": {
+   "last": 26186.41,
+   "d1_pct": -0.56,
+   "w1_pct": -1.21,
+   "m1_pct": -2.3
+  },
+  "dow": {
+   "last": 52421.2,
+   "d1_pct": -0.29,
+   "w1_pct": -1.86,
+   "m1_pct": -2.64
+  },
+  "rut": {
+   "last": 2892.24,
+   "d1_pct": -0.4,
+   "w1_pct": -2.8,
+   "m1_pct": -5.26
+  },
+  "gold": {
+   "last": 4351.9,
+   "d1_pct": -1.29,
+   "w1_pct": -2.79,
+   "m1_pct": -1.55
+  },
+  "wti": {
+   "last": 101.39,
+   "d1_pct": 1.34,
+   "w1_pct": 10.83,
+   "m1_pct": 24.79
+  },
+  "btc": {
+   "last": 78163.0,
+   "d1_pct": 1.28,
+   "w1_pct": -1.89,
+   "m1_pct": 23.28
+  },
+  "dxy": {
+   "last": 99.46,
+   "d1_pct": 0.34,
+   "w1_pct": 0.3,
+   "m1_pct": -0.5
+  },
+  "vix": {
+   "last": 17.1,
+   "d1_pct": 7.95,
+   "w1_pct": 17.69,
+   "m1_pct": 16.88
+  },
+  "usdjpy": {
+   "last": 153.42,
+   "d1_pct": -0.68,
+   "w1_pct": -1.44,
+   "m1_pct": -3.71
+  },
+  "tnx": {
+   "last": 4.96,
+   "d1_bp": -1,
+   "w1_bp": 18,
+   "m1_bp": 32
+  },
+  "us02": {
+   "last": 4.63,
+   "d1_bp": 0,
+   "w1_bp": 26,
+   "m1_bp": 48
+  },
+  "real10": {
+   "last": 2.6,
+   "d1_bp": 0,
+   "w1_bp": 17,
+   "m1_bp": 21
+  },
+  "hy": {
+   "last": 2.65,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.35,
+   "prev_print": 3.3
+  },
+  "curve_2s10s_bp": 33,
+  "curve_2s10s_chg_1m_bp": -16,
+  "absent": [],
+  "rows": 251
+ },
+ "regime_gates": {
+  "regime": "POLICY_TIGHTENING",
+  "held_weeks": 3,
+  "since": "2026-08-31",
+  "drivers": [
+   {
+    "key": "cpi_yoy",
+    "label": "CPI y/y",
+    "value": 3.35,
+    "op": ">",
+    "threshold": 2.5,
+    "clear_by": 0.85,
+    "ok": true
+   },
+   {
+    "key": "us02_3m",
+    "label": "2Y yield 3m change (bp)",
+    "value": 39.0,
+    "op": ">",
+    "threshold": 40,
+    "clear_by": -1.0,
+    "ok": false
+   },
+   {
+    "key": "real_3m",
+    "label": "Real 10Y 3m change (bp)",
+    "value": 32.0,
+    "op": ">",
+    "threshold": 25,
+    "clear_by": 7.0,
+    "ok": true
+   },
+   {
+    "key": "dd",
+    "label": "Drawdown",
+    "value": -2.13,
+    "op": ">",
+    "threshold": -12,
+    "clear_by": 9.87,
+    "ok": true
+   }
+  ],
+  "watch": [
+   {
+    "if": "CPI y/y falls below 2.5",
+    "now": 3.35,
+    "threshold": 2.5,
+    "distance": 0.85,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Real 10Y 3m change (bp) falls below 25",
+    "now": 32.0,
+    "threshold": 25,
+    "distance": 7.0,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Drawdown falls below -12",
+    "now": -2.13,
+    "threshold": -12,
+    "distance": 9.87,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   }
+  ],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": -0.10999999999999988
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 457,
+  "top": [
+   {
+    "ticker": "EA",
+    "industry": "Packaged software",
+    "trade_score": 71,
+    "atr14_pct": 0.13,
+    "mcap_B": 50.9,
+    "breakout": true,
+    "days_on_list": 28,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 202,
+    "dollar_vol_M": 5513.2,
+    "stop_pct_2_5atr": 0.33
+   },
+   {
+    "ticker": "BOX",
+    "industry": "Information technology services",
+    "trade_score": 69,
+    "atr14_pct": 3.57,
+    "mcap_B": 3.37,
+    "breakout": false,
+    "days_on_list": 19,
+    "profitability": "profitable",
+    "pos_vs_high": -7.8,
+    "surge": 27,
+    "dollar_vol_M": 102.2,
+    "stop_pct_2_5atr": 8.92
+   },
+   {
+    "ticker": "HESM",
+    "industry": "Integrated oil",
+    "trade_score": 69,
+    "atr14_pct": 2.11,
+    "mcap_B": 7.67,
+    "breakout": false,
+    "days_on_list": 36,
+    "profitability": "profitable",
+    "pos_vs_high": -1.6,
+    "surge": 27,
+    "dollar_vol_M": 53.8,
+    "stop_pct_2_5atr": 5.27
+   },
+   {
+    "ticker": "OKTA",
+    "industry": "Packaged software",
+    "trade_score": 69,
+    "atr14_pct": 6.09,
+    "mcap_B": 20.15,
+    "breakout": false,
+    "days_on_list": 28,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 49,
+    "dollar_vol_M": 688.4,
+    "stop_pct_2_5atr": 15.22
+   },
+   {
+    "ticker": "CRWD",
+    "industry": "Packaged software",
+    "trade_score": 68,
+    "atr14_pct": 6.46,
+    "mcap_B": 171.94,
+    "breakout": false,
+    "days_on_list": 28,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 19,
+    "dollar_vol_M": 2405.3,
+    "stop_pct_2_5atr": 16.15
+   },
+   {
+    "ticker": "LFST",
+    "industry": "Medical/Nursing services",
+    "trade_score": 68,
+    "atr14_pct": 3.32,
+    "mcap_B": 3.57,
+    "breakout": false,
+    "days_on_list": 37,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 17,
+    "dollar_vol_M": 52.6,
+    "stop_pct_2_5atr": 8.3
+   },
+   {
+    "ticker": "SCSC",
+    "industry": "Electronics distributors",
+    "trade_score": 68,
+    "atr14_pct": 3.34,
+    "mcap_B": 1.0,
+    "breakout": false,
+    "days_on_list": 29,
+    "profitability": "unknown",
+    "pos_vs_high": 0.0,
+    "surge": 18,
+    "dollar_vol_M": 18.9,
+    "stop_pct_2_5atr": 8.35
+   },
+   {
+    "ticker": "DBX",
+    "industry": "Packaged software",
+    "trade_score": 67,
+    "atr14_pct": 3.02,
+    "mcap_B": 5.81,
+    "breakout": false,
+    "days_on_list": 28,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": -9,
+    "dollar_vol_M": 121.0,
+    "stop_pct_2_5atr": 7.55
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-06-30",
+  "accumulating": [],
+  "distributing": [],
+  "notable": [
+   {
+    "ticker": "GOOGL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 37764088383,
+    "sector": null
+   },
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 17725353519,
+    "sector": null
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 10462232091,
+    "sector": null
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 6425268898,
+    "sector": null
+   },
+   {
+    "ticker": "SPGI",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 5735017808,
+    "sector": null
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5368591200,
+    "sector": null
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4458616003,
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4389741007,
+    "sector": null
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "MSFT",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "member": "John W. Rose",
+    "side": "sell",
+    "amount": "$250,001 - $500,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "AMCR",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "JNJ",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "LIN",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "MTZ",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-12",
+    "sector": null
+   },
+   {
+    "ticker": "JNJ",
+    "member": "John Boozman",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-11",
+    "sector": null
+   },
+   {
+    "ticker": "FSLR",
+    "member": "John Boozman",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-11",
+    "sector": null
+   },
+   {
+    "ticker": "IVV",
+    "member": "John Boozman",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-11",
+    "sector": null
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-09-15",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 9509,
+     "last_30d": 121,
+     "newest_tx": "2026-08-28",
+     "newest_filed": "2026-09-12"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 6438,
+     "last_30d": 0,
+     "newest_tx": "2026-06-24",
+     "newest_filed": "2026-08-12"
+    },
+    "Senate eFD": {
+     "rows": 991,
+     "last_30d": 8,
+     "newest_tx": "2026-08-27",
+     "newest_filed": "2026-09-11"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "BAC",
+    "entry": 64.38,
+    "stop": 60.39,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.97,
+    "stop": 301.26,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "PLTR",
+    "entry": 184.45,
+    "stop": 164.45,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.96,
+    "stop": 301.99,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "OKTA",
+    "entry": 182.82,
+    "stop": 163.14,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 6.02,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": true
+ },
+ "news": {
+  "date": "2026-09-14",
+  "asof": "2026-09-15 12:52 UTC",
+  "headline": "Two stops at the original line \u2014 and seven cents decided one of them",
+  "standfirst": "PLTR stopped out Thursday on a low of 164.55 against a 164.62 stop, and BAC followed Monday at 60.39 after Brian Moynihan guided third-quarter investment banking fees down at least 10%. Both at the original line, \u2212$40.00 together. OKTA came on the same afternoon at 182.73 and closed 186.45 \u2014 your position +2.04%, the stock +11.98%, because the fill came after most of the move. Heat round-tripped 4.04R \u2192 2.05R \u2192 3.05R in one session and sits at the 3.0R cap. Underneath it: the ten-year touched 5.00% for the first time since October 2023, a Wednesday hike went above 90% priced, and Saudi Arabia shut the pipeline built to bypass Hormuz. Two of the three positions now open move on the same AI-safety story.",
+  "themes": [
+   {
+    "kicker": "The book",
+    "right": "3 open \u00b7 2 closed \u00b7 heat 3.05R / 3.0R",
+    "title": "Two stops at the original line, one entry the same afternoon, and heat right back where it started",
+    "items": [],
+    "note": "<b>PLTR and BAC both closed at their original stops</b>, PLTR on Thursday 10 September and BAC on Monday, realising <b>\u2212$40.00</b> \u2014 a clean \u22121.00R each, <b>2.0% of the account</b>."
+   },
+   {
+    "kicker": "The wire \u00b7 your positions",
+    "right": "3 names \u00b7 company news only",
+    "title": "What is actually happening at the companies you own",
+    "items": [],
+    "note": "<b>Street:</b> Strong Buy \u00b7 62 analysts, average target <b>$422.34</b> \u2014 22.2% above the 345.71 close."
+   },
+   {
+    "kicker": "What actually mattered",
+    "right": "one session, filtered",
+    "title": "The book is concentrated in a story, and two of its three names have already outrun the street",
+    "items": [],
+    "note": "<b>1. GOOG and OKTA both rose on Monday for the same reason</b>, and only the third name is unattached to it. They sit in different industries, so no screener and no sector check would flag this \u2014 it is concentration in a <i>narrative</i>, not a sector. The AI-safety trade arrived in a single session on an essay; it can leave the same way, and if it does two thirds of the book moves down together. There is no date on the calendar for it."
+   },
+   {
+    "kicker": "The war \u00b7 the day",
+    "right": "Brent above $105 \u00b7 pipeline shut five to six weeks",
+    "title": "The pipeline built to survive a closed Hormuz was shut by drones from Iraq",
+    "items": [],
+    "note": "<b>Saudi Arabia suspended the East-West pipeline on 13 September</b> after a drone strike the kingdom traced to Maysan province in south-eastern Iraq, near the Iranian border. The 1,200km line normally carries <b>4\u20135m barrels a day</b> against a 7m maximum, running crude west to Yanbu on the Red Sea. It exists <i>precisely</i> to bypass the Strait of Hormuz \u2014 and Hormuz flows are already down to roughly <b>6\u20139m bpd</b> from more than a fifth of global supply in peacetime. Repairs are estimated at <b>five to six weeks</b>."
+   },
+   {
+    "kicker": "What's next",
+    "right": "FOMC Wednesday \u00b7 BoJ and expiry Friday",
+    "title": "A decision tomorrow, then two central banks and an expiry inside three days",
+    "items": [],
+    "note": "<b>The Fed is tomorrow and the surprise is one-sided.</b> Above 90% priced means a hike is already in the price and a hold is not, so the larger move comes from the outcome nobody is positioned for \u2014 amplified by a dealer book that is short gamma. There is nothing to do before 2pm ET on Wednesday, and no room to do it: heat is at the cap."
+   }
+  ],
+  "ondeck": null,
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-09-15 12:52 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-09-15 12:52 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-09-15 13:05 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-09-15 13:12 UTC",
+   "quarter": "2026-06-30"
+  },
+  "congress_trades": {
+   "asof": "2026-09-15 13:10 UTC",
+   "status": {
+    "written": "2026-09-15",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 9509,
+      "last_30d": 121,
+      "newest_tx": "2026-08-28",
+      "newest_filed": "2026-09-12"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 6438,
+      "last_30d": 0,
+      "newest_tx": "2026-06-24",
+      "newest_filed": "2026-08-12"
+     },
+     "Senate eFD": {
+      "rows": 991,
+      "last_30d": 8,
+      "newest_tx": "2026-08-27",
+      "newest_filed": "2026-09-11"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-09-15 12:52 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-09-14",
+  "changes": [
+   {
+    "kind": "gex",
+    "what": "index gamma",
+    "was": "positive",
+    "now": "negative",
+    "why": "dealers switch between dampening and amplifying moves"
+   },
+   {
+    "kind": "screener",
+    "what": "new in the top setups",
+    "was": null,
+    "now": "EA, BOX, HESM, OKTA, CRWD, LFST",
+    "why": "names the engine ranked highest that were not there yesterday"
+   }
+  ]
+ }
+}

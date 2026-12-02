@@ -1,0 +1,652 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-09-09",
+ "asof": "2026-09-09 09:56 UTC",
+ "market": {
+  "regime": "POLICY_TIGHTENING",
+  "regime_held_weeks": 2,
+  "spx": {
+   "last": 7673.52,
+   "chg_1d_pct": -0.58,
+   "vs_50d_pct": 0.99,
+   "vs_200d_pct": 7.37
+  },
+  "vix": 15.9,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -1.72,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": -0.29,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7673.52
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7673.52,
+   "d1_pct": -0.58,
+   "w1_pct": -0.16,
+   "m1_pct": -1.08
+  },
+  "ndx": {
+   "last": 26421.41,
+   "d1_pct": -0.32,
+   "w1_pct": 0.19,
+   "m1_pct": -1.01
+  },
+  "dow": {
+   "last": 52786.07,
+   "d1_pct": -1.18,
+   "w1_pct": -0.75,
+   "m1_pct": -2.31
+  },
+  "rut": {
+   "last": 2960.2,
+   "d1_pct": -0.52,
+   "w1_pct": 0.13,
+   "m1_pct": -2.45
+  },
+  "gold": {
+   "last": 4393.9,
+   "d1_pct": -0.81,
+   "w1_pct": -0.84,
+   "m1_pct": 1.23
+  },
+  "wti": {
+   "last": 93.03,
+   "d1_pct": 1.69,
+   "w1_pct": 8.48,
+   "m1_pct": 18.99
+  },
+  "btc": {
+   "last": 78439.0,
+   "d1_pct": -1.55,
+   "w1_pct": -0.14,
+   "m1_pct": 20.9
+  },
+  "dxy": {
+   "last": 98.84,
+   "d1_pct": -0.32,
+   "w1_pct": -0.59,
+   "m1_pct": -0.76
+  },
+  "vix": {
+   "last": 15.72,
+   "d1_pct": 8.19,
+   "w1_pct": 5.36,
+   "m1_pct": 5.5
+  },
+  "usdjpy": {
+   "last": 153.85,
+   "d1_pct": -1.16,
+   "w1_pct": -3.91,
+   "m1_pct": -2.87
+  },
+  "tnx": {
+   "last": 4.81,
+   "d1_bp": 2,
+   "w1_bp": 5,
+   "m1_bp": 15
+  },
+  "us02": {
+   "last": 4.37,
+   "d1_bp": 0,
+   "w1_bp": 3,
+   "m1_bp": 18
+  },
+  "real10": {
+   "last": 2.43,
+   "d1_bp": 0,
+   "w1_bp": -1,
+   "m1_bp": 3
+  },
+  "hy": {
+   "last": 2.68,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.3,
+   "prev_print": 3.46
+  },
+  "curve_2s10s_bp": 44,
+  "curve_2s10s_chg_1m_bp": -3,
+  "absent": [],
+  "rows": 251
+ },
+ "regime_gates": {
+  "regime": "POLICY_TIGHTENING",
+  "held_weeks": 2,
+  "since": "2026-08-31",
+  "drivers": [
+   {
+    "key": "cpi_yoy",
+    "label": "CPI y/y",
+    "value": 3.3,
+    "op": ">",
+    "threshold": 2.5,
+    "clear_by": 0.8,
+    "ok": true
+   },
+   {
+    "key": "real_3m",
+    "label": "Real 10Y 3m change (bp)",
+    "value": 33.0,
+    "op": ">",
+    "threshold": 25,
+    "clear_by": 8.0,
+    "ok": true
+   },
+   {
+    "key": "dd",
+    "label": "Drawdown",
+    "value": -1.44,
+    "op": ">",
+    "threshold": -12,
+    "clear_by": 10.56,
+    "ok": true
+   },
+   {
+    "key": "us02_3m",
+    "label": "2Y yield 3m change (bp)",
+    "value": 29.0,
+    "op": ">",
+    "threshold": 40,
+    "clear_by": -11.0,
+    "ok": false
+   }
+  ],
+  "watch": [
+   {
+    "if": "CPI y/y falls below 2.5",
+    "now": 3.3,
+    "threshold": 2.5,
+    "distance": 0.8,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Real 10Y 3m change (bp) falls below 25",
+    "now": 33.0,
+    "threshold": 25,
+    "distance": 8.0,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Drawdown falls below -12",
+    "now": -1.44,
+    "threshold": -12,
+    "distance": 10.56,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   }
+  ],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": -0.16000000000000014
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 560,
+  "top": [
+   {
+    "ticker": "DK",
+    "industry": "Oil refining/Marketing",
+    "trade_score": 73,
+    "atr14_pct": 6.1,
+    "mcap_B": 2.63,
+    "breakout": false,
+    "days_on_list": 29,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 39,
+    "dollar_vol_M": 120.2,
+    "stop_pct_2_5atr": 15.25
+   },
+   {
+    "ticker": "DLO",
+    "industry": "Packaged software",
+    "trade_score": 72,
+    "atr14_pct": 3.54,
+    "mcap_B": 3.6,
+    "breakout": false,
+    "days_on_list": 14,
+    "profitability": "profitable",
+    "pos_vs_high": -3.7,
+    "surge": 7,
+    "dollar_vol_M": 41.2,
+    "stop_pct_2_5atr": 8.85
+   },
+   {
+    "ticker": "OKTA",
+    "industry": "Packaged software",
+    "trade_score": 71,
+    "atr14_pct": 5.88,
+    "mcap_B": 20.15,
+    "breakout": false,
+    "days_on_list": 22,
+    "profitability": "profitable",
+    "pos_vs_high": -1.8,
+    "surge": 43,
+    "dollar_vol_M": 611.0,
+    "stop_pct_2_5atr": 14.7
+   },
+   {
+    "ticker": "AYA",
+    "industry": "Precious metals",
+    "trade_score": 70,
+    "atr14_pct": 6.0,
+    "mcap_B": 2.83,
+    "breakout": true,
+    "days_on_list": 19,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 89,
+    "dollar_vol_M": 30.4,
+    "stop_pct_2_5atr": 15.0
+   },
+   {
+    "ticker": "EA",
+    "industry": "Packaged software",
+    "trade_score": 70,
+    "atr14_pct": 0.13,
+    "mcap_B": 50.9,
+    "breakout": true,
+    "days_on_list": 22,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 202,
+    "dollar_vol_M": 5513.2,
+    "stop_pct_2_5atr": 0.33
+   },
+   {
+    "ticker": "PBR",
+    "industry": "Integrated oil",
+    "trade_score": 69,
+    "atr14_pct": 3.27,
+    "mcap_B": 103.1,
+    "breakout": false,
+    "days_on_list": 8,
+    "profitability": "profitable",
+    "pos_vs_high": -1.3,
+    "surge": 49,
+    "dollar_vol_M": 399.6,
+    "stop_pct_2_5atr": 8.18
+   },
+   {
+    "ticker": "CF",
+    "industry": "Chemicals: agricultural",
+    "trade_score": 67,
+    "atr14_pct": 4.24,
+    "mcap_B": 15.92,
+    "breakout": false,
+    "days_on_list": 20,
+    "profitability": "profitable",
+    "pos_vs_high": -0.6,
+    "surge": 3,
+    "dollar_vol_M": 333.3,
+    "stop_pct_2_5atr": 10.6
+   },
+   {
+    "ticker": "PHVS",
+    "industry": "Biotechnology",
+    "trade_score": 67,
+    "atr14_pct": 5.11,
+    "mcap_B": 2.31,
+    "breakout": false,
+    "days_on_list": 31,
+    "profitability": "lossmaking",
+    "pos_vs_high": 0.0,
+    "surge": 19,
+    "dollar_vol_M": 33.6,
+    "stop_pct_2_5atr": 12.78
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-06-30",
+  "accumulating": [],
+  "distributing": [],
+  "notable": [
+   {
+    "ticker": "GOOGL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 37764088383,
+    "sector": null
+   },
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 17725353519,
+    "sector": null
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 10462232091,
+    "sector": null
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 6425268898,
+    "sector": null
+   },
+   {
+    "ticker": "SPGI",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 5735017808,
+    "sector": null
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5368591200,
+    "sector": null
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4458616003,
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4389741007,
+    "sector": null
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "AMGN",
+    "member": "David J. Taylor",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "MSFT",
+    "member": "David J. Taylor",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "AVGO",
+    "member": "David J. Taylor",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "VRTX",
+    "member": "David J. Taylor",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "AEP",
+    "member": "David J. Taylor",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "FITB",
+    "member": "David J. Taylor",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-05",
+    "sector": null
+   },
+   {
+    "ticker": "ACN",
+    "member": "Gilbert Cisneros",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-04",
+    "sector": null
+   },
+   {
+    "ticker": "BABA",
+    "member": "Gilbert Cisneros",
+    "side": "sell",
+    "amount": "$100,001 - $250,000",
+    "filed": "2026-09-04",
+    "sector": null
+   },
+   {
+    "ticker": "MTSI",
+    "member": "Gilbert Cisneros",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-09-04",
+    "sector": null
+   },
+   {
+    "ticker": "MSFT",
+    "member": "Gilbert Cisneros",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-09-04",
+    "sector": null
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-09-09",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 9362,
+     "last_30d": 47,
+     "newest_tx": "2026-08-28",
+     "newest_filed": "2026-09-05"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 6438,
+     "last_30d": 0,
+     "newest_tx": "2026-06-24",
+     "newest_filed": "2026-08-12"
+    },
+    "Senate eFD": {
+     "rows": 975,
+     "last_30d": 4,
+     "newest_tx": "2026-08-13",
+     "newest_filed": "2026-09-02"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "BAC",
+    "entry": 64.38,
+    "stop": 60.39,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "BAC",
+    "entry": 64.16,
+    "stop": 59.65,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "PLTR",
+    "entry": 184.67,
+    "stop": 164.62,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.97,
+    "stop": 301.26,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "PLTR",
+    "entry": 184.45,
+    "stop": 164.45,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.96,
+    "stop": 301.99,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 7.19,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": true
+ },
+ "news": {
+  "date": "2026-09-08",
+  "asof": "2026-09-09 09:27 UTC",
+  "headline": "Dealer gamma flipped negative \u2014 and the heat figure in yesterday's brief was wrong",
+  "standfirst": "One real change and one correction. Net gamma went from +$36.13B to \u2212$3.98B, so dealer hedging now amplifies moves rather than damping them, with spot sitting 0.04% from the flip \u2014 on it, not near it. The correction is the book: this brief reported heat of 7.19R yesterday and called it 2.4 times the cap. That number pools both accounts and divides by one account's capital. Recomputed with the engine's own formula, your heat is 4.04R against a 3.0R cap \u2014 over it, but by a hair, and no position size or stop has changed since August. Underneath, the 2s10s curve flattened to 44bp, the yen rallied 3.87% on the week with the BoJ 97% priced to hike, and crude closed +20.56% on the month with CPI two sessions away.",
+  "themes": [],
+  "ondeck": "Apple's product event is today, Wednesday 9 September; August CPI lands Friday 11 September at 08:30 ET and is the regime's tightest gate; the Bank of Japan meets next week with a hike 97%% priced; the FOMC meets 15\u201316 September; triple witching is 18 September.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-09-09 09:26 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-09-09 09:27 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-09-09 09:41 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-09-09 09:50 UTC",
+   "quarter": "2026-06-30"
+  },
+  "congress_trades": {
+   "asof": "2026-09-09 09:48 UTC",
+   "status": {
+    "written": "2026-09-09",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 9362,
+      "last_30d": 47,
+      "newest_tx": "2026-08-28",
+      "newest_filed": "2026-09-05"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 6438,
+      "last_30d": 0,
+      "newest_tx": "2026-06-24",
+      "newest_filed": "2026-08-12"
+     },
+     "Senate eFD": {
+      "rows": 975,
+      "last_30d": 4,
+      "newest_tx": "2026-08-13",
+      "newest_filed": "2026-09-02"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-09-09 09:27 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-09-08",
+  "changes": []
+ }
+}

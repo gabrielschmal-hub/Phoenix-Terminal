@@ -1,0 +1,668 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-10-16",
+ "asof": "2026-10-16 17:16 UTC",
+ "market": {
+  "regime": "ENERGY_GRIND",
+  "regime_held_weeks": 2,
+  "spx": {
+   "last": 7691.34,
+   "chg_1d_pct": -0.68,
+   "vs_50d_pct": -0.2,
+   "vs_200d_pct": 5.77
+  },
+  "vix": 17.18,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -46.43,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": 0.79,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7691.34
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7691.41,
+   "d1_pct": -0.68,
+   "w1_pct": -1.54,
+   "m1_pct": 0.7
+  },
+  "ndx": {
+   "last": 26317.93,
+   "d1_pct": -1.48,
+   "w1_pct": -3.83,
+   "m1_pct": -0.38
+  },
+  "dow": {
+   "last": 52104.36,
+   "d1_pct": -0.14,
+   "w1_pct": 0.87,
+   "m1_pct": 0.63
+  },
+  "rut": {
+   "last": 2738.01,
+   "d1_pct": -1.06,
+   "w1_pct": -2.46,
+   "m1_pct": -4.75
+  },
+  "gold": {
+   "last": 4188.0,
+   "d1_pct": 0.43,
+   "w1_pct": -0.67,
+   "m1_pct": -4.81
+  },
+  "wti": {
+   "last": 97.52,
+   "d1_pct": -0.46,
+   "w1_pct": 6.17,
+   "m1_pct": -4.31
+  },
+  "btc": {
+   "last": 81443.0,
+   "d1_pct": -0.85,
+   "w1_pct": -1.34,
+   "m1_pct": 6.6
+  },
+  "dxy": {
+   "last": 101.88,
+   "d1_pct": -0.12,
+   "w1_pct": -0.32,
+   "m1_pct": 1.66
+  },
+  "vix": {
+   "last": 17.12,
+   "d1_pct": 4.01,
+   "w1_pct": 15.36,
+   "m1_pct": 10.88
+  },
+  "usdjpy": {
+   "last": 158.24,
+   "d1_pct": 0.18,
+   "w1_pct": 0.11,
+   "m1_pct": 1.43
+  },
+  "tnx": {
+   "last": 5.12,
+   "d1_bp": 4,
+   "w1_bp": -12,
+   "m1_bp": 18
+  },
+  "us02": {
+   "last": 4.82,
+   "d1_bp": 0,
+   "w1_bp": 2,
+   "m1_bp": 15
+  },
+  "real10": {
+   "last": 2.84,
+   "d1_bp": 0,
+   "w1_bp": -7,
+   "m1_bp": 23
+  },
+  "hy": {
+   "last": 3.23,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 1
+  },
+  "cpi_yoy": {
+   "last": 3.72,
+   "prev_print": 3.35
+  },
+  "curve_2s10s_bp": 30,
+  "curve_2s10s_chg_1m_bp": 3,
+  "absent": [],
+  "rows": 252
+ },
+ "regime_gates": {
+  "regime": "ENERGY_GRIND",
+  "held_weeks": 2,
+  "since": "2026-10-05",
+  "drivers": [
+   {
+    "key": "cpi_chg_3m",
+    "label": "CPI 3m change",
+    "value": 0.42,
+    "op": ">",
+    "threshold": 0.3,
+    "clear_by": 0.12,
+    "ok": true
+   },
+   {
+    "key": "wti_vs_2yr",
+    "label": "WTI vs 2yr",
+    "value": 33.36,
+    "op": ">",
+    "threshold": 0,
+    "clear_by": 33.36,
+    "ok": true
+   },
+   {
+    "key": "wti_12m",
+    "label": "WTI 12m",
+    "value": 69.5,
+    "op": ">",
+    "threshold": 25,
+    "clear_by": 44.5,
+    "ok": true
+   }
+  ],
+  "watch": [
+   {
+    "if": "CPI 3m change falls below 0.3",
+    "now": 0.42,
+    "threshold": 0.3,
+    "distance": 0.12,
+    "then": "ENERGY_GRIND no longer qualifies"
+   },
+   {
+    "if": "WTI vs 2yr falls below 0",
+    "now": 33.36,
+    "threshold": 0,
+    "distance": 33.36,
+    "then": "ENERGY_GRIND no longer qualifies"
+   },
+   {
+    "if": "WTI 12m falls below 25",
+    "now": 69.5,
+    "threshold": 25,
+    "distance": 44.5,
+    "then": "ENERGY_GRIND no longer qualifies"
+   }
+  ],
+  "runner_up": {
+   "regime": "POLICY_TIGHTENING",
+   "score": 51.7,
+   "behind_by": 20.2
+  }
+ },
+ "screener": {
+  "n_candidates": 268,
+  "top": [
+   {
+    "ticker": "CRL",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 68,
+    "atr14_pct": 4.02,
+    "mcap_B": 8.75,
+    "breakout": false,
+    "days_on_list": 68,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 17,
+    "dollar_vol_M": 287.5,
+    "stop_pct_2_5atr": 10.05
+   },
+   {
+    "ticker": "TBBB",
+    "industry": "Food retail",
+    "trade_score": 60,
+    "atr14_pct": 2.86,
+    "mcap_B": 5.03,
+    "breakout": false,
+    "days_on_list": 25,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 16,
+    "dollar_vol_M": 42.4,
+    "stop_pct_2_5atr": 7.15
+   },
+   {
+    "ticker": "BP",
+    "industry": "Integrated oil",
+    "trade_score": 59,
+    "atr14_pct": 2.27,
+    "mcap_B": 102.37,
+    "breakout": false,
+    "days_on_list": 67,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 9,
+    "dollar_vol_M": 415.5,
+    "stop_pct_2_5atr": 5.67
+   },
+   {
+    "ticker": "BTE",
+    "industry": "Integrated oil",
+    "trade_score": 59,
+    "atr14_pct": 3.27,
+    "mcap_B": 2.98,
+    "breakout": false,
+    "days_on_list": 46,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 17,
+    "dollar_vol_M": 88.1,
+    "stop_pct_2_5atr": 8.18
+   },
+   {
+    "ticker": "PAGS",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 59,
+    "atr14_pct": 4.75,
+    "mcap_B": 2.44,
+    "breakout": false,
+    "days_on_list": 1,
+    "profitability": "profitable",
+    "pos_vs_high": -1.7,
+    "surge": 71,
+    "dollar_vol_M": 45.1,
+    "stop_pct_2_5atr": 11.88
+   },
+   {
+    "ticker": "SHEL",
+    "industry": "Integrated oil",
+    "trade_score": 58,
+    "atr14_pct": 1.67,
+    "mcap_B": 221.21,
+    "breakout": false,
+    "days_on_list": 67,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 11,
+    "dollar_vol_M": 653.5,
+    "stop_pct_2_5atr": 4.17
+   },
+   {
+    "ticker": "SHOP",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 58,
+    "atr14_pct": 4.08,
+    "mcap_B": 140.12,
+    "breakout": false,
+    "days_on_list": 1,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 9,
+    "dollar_vol_M": 1530.4,
+    "stop_pct_2_5atr": 10.2
+   },
+   {
+    "ticker": "HURN",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 57,
+    "atr14_pct": 3.68,
+    "mcap_B": 1.47,
+    "breakout": false,
+    "days_on_list": 1,
+    "profitability": "unknown",
+    "pos_vs_high": -5.3,
+    "surge": -11,
+    "dollar_vol_M": 41.9,
+    "stop_pct_2_5atr": 9.2
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-06-30",
+  "accumulating": [],
+  "distributing": [],
+  "notable": [
+   {
+    "ticker": "GOOGL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 37764088383,
+    "sector": null
+   },
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 17725353519,
+    "sector": null
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 10462232091,
+    "sector": null
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 6425268898,
+    "sector": null
+   },
+   {
+    "ticker": "SPGI",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 5735017808,
+    "sector": null
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5368591200,
+    "sector": null
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4458616003,
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4389741007,
+    "sector": null
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "AZO",
+    "member": "Richard W. Allen",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-10-14",
+    "sector": null
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Daniel Meuser",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-10-14",
+    "sector": null
+   },
+   {
+    "ticker": "BRK.B",
+    "member": "Richard Dean Dr McCormick",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-10-14",
+    "sector": null
+   },
+   {
+    "ticker": "COST",
+    "member": "Richard W. Allen",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-10-14",
+    "sector": null
+   },
+   {
+    "ticker": "EMR",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-10-13",
+    "sector": null
+   },
+   {
+    "ticker": "HD",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-10-13",
+    "sector": null
+   },
+   {
+    "ticker": "ROK",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-10-13",
+    "sector": null
+   },
+   {
+    "ticker": "CB",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-10-13",
+    "sector": null
+   },
+   {
+    "ticker": "LIN",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-10-13",
+    "sector": null
+   },
+   {
+    "ticker": "LMT",
+    "member": "Kevin Hern",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-10-13",
+    "sector": null
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-10-16",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 9749,
+     "last_30d": 109,
+     "newest_tx": "2026-10-08",
+     "newest_filed": "2026-10-14"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 6448,
+     "last_30d": 0,
+     "newest_tx": "2026-06-24",
+     "newest_filed": "2026-08-12"
+    },
+    "Senate eFD": {
+     "rows": 998,
+     "last_30d": 0,
+     "newest_tx": "2026-09-04",
+     "newest_filed": "2026-10-01"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet",
+    "Senate eFD"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AAPL",
+    "entry": 321.97,
+    "stop": 301.26,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "OKTA",
+    "entry": 182.73,
+    "stop": 162.61,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   },
+   {
+    "ticker": "AMZN",
+    "entry": 251.84,
+    "stop": 244.99,
+    "last": null,
+    "R": null,
+    "managed": false,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 4.08,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": true
+ },
+ "news": {
+  "date": "2026-10-15",
+  "asof": "2026-10-16 16:36 UTC",
+  "headline": "AMZN stopped out in the gap \u2014 and the stock closed higher on the day",
+  "standfirst": "Amazon gapped below its breakeven stop at the open and was taken out 95 cents under it, at 250.89 against a 251.84 line \u2014 realising \u22122.85, or \u22120.14R, rather than nothing \u2014 before falling to 248.65 and recovering six dollars to close 254.76, up 0.27% and above the stop. Behind it, the week's argument resolved: PPI came in at nearly three times forecast and retail sales rose 0.8% against 0.3% expected, but the control group managed only 0.1% and ex-petrol the gain was 0.2%, so the ten-year fell about 12 basis points to roughly 5.07% and the thirty-year to 5.41% \u2014 a fifth consecutive session of the long end easing, and 26 basis points below its 7 October level. Hike odds for 28 October fell back from about 50% to roughly 27%. The Russell rose 1.38% and the Dow 1.08% while the Nasdaq managed 0.08%; over the week the Dow is the only index up. WTI jumped 3.03% to $97.97 on a US inventory draw while Brent fell to $105.92, collapsing the spread to $7.95. In the book GOOG recovered to +0.37%, OKTA fell 1.60% after being down 4.2% at its low, and AAPL was the only holding that did not bounce. A net of -12.67. Heat 3.05R against 3.0R, unchanged even after a position closed \u2014 the stop sat at the fill and carried no risk. The foldable opens for pre-order on Friday.",
+  "themes": [
+   {
+    "kicker": "What's next",
+    "right": "the pre-order today \u00b7 the Fed on the 28th",
+    "title": "The pre-order opens in a few hours, and it is the only checkable thing on the list",
+    "items": [
+     {
+      "tone": "c-er",
+      "tag": "AAPL",
+      "html": "<b>iPhone Duo pre-orders open</b>, 5am Pacific \u2014 sell-through and shipping-date slippage are visible within hours, and BofA calls it the indicator of premium demand",
+      "when": "Fri \u00b7 2026-10-16",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-er",
+      "tag": "AAPL",
+      "html": "<b>iPhone Duo on sale</b> in the US and 70-plus countries from <b>$1,999</b>, with 28 more countries on the 30th",
+      "when": "Fri \u00b7 2026-10-23",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-fomc",
+      "tag": "FOMC",
+      "html": "<b>Fed decision</b> and <b>Alphabet Q3</b> on the same day \u2014 hike odds went 22% to 50% to about 27% in three sessions",
+      "when": "Wed \u00b7 2026-10-28",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "AAPL \u00b7 AMZN",
+      "html": "<b>Apple Q4 and Amazon Q3 earnings</b> \u2014 the first iPhone 18 quarter against two contradictory supply-chain reports",
+      "when": "Thu \u00b7 2026-10-29",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "CPI",
+      "html": "<b>October CPI</b> \u2014 with crude three dollars higher than when this week began",
+      "when": "Tue \u00b7 2026-11-10",
+      "kind": "calendar"
+     }
+    ],
+    "note": "<b>Friday is the first thing in three weeks that produces evidence rather than sourcing.</b> <b>iPhone Duo pre-orders open at 5am Pacific</b>, with sale on the <b>23rd</b> at <b>$1,999</b> for 256GB rising to $3,199 for 2TB, and 28 further countries on the 30th. Three parties now disagree about iPhone 18 demand and all three are working from supply-chain contacts: <b>Nikkei</b> says Pro production is being cut; <b>Securities Times</b> says Pro supply targets are unchanged and <b>Duo orders were raised 30%</b> toward 10 million units; <b>Bank of America</b>, Buy at <b>$370</b>, reports Pro delivery times shorter than a year ago. Pre-order sell-through and how fast shipping dates slip are checkable facts, and they arrive thirteen days before Apple has to explain the quarter."
+   }
+  ],
+  "ondeck": "<b>Friday is the first thing in three weeks that produces evidence rather than sourcing.</b> <b>iPhone Duo pre-orders open at 5am Pacific</b>, with sale on the <b>23rd</b> at <b>$1,999</b> for 256GB rising to $3,199 for 2TB, and 28 further countries on the 30th. Three parties now disagree about iPhone 18 demand and all three are working from supply-chain contacts: <b>Nikkei</b> says Pro production is being cut; <b>Securities Times</b> says Pro supply targets are unchanged and <b>Duo orders were raised 30%</b> toward 10 million units; <b>Bank of America</b>, Buy at <b>$370</b>, reports Pro delivery times shorter than a year ago. Pre-order sell-through and how fast shipping dates slip are checkable facts, and they arrive thirteen days before Apple has to explain the quarter.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-10-16 16:36 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-10-16 16:36 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-10-16 16:56 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-10-16 17:05 UTC",
+   "quarter": "2026-06-30"
+  },
+  "congress_trades": {
+   "asof": "2026-10-16 17:03 UTC",
+   "status": {
+    "written": "2026-10-16",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 9749,
+      "last_30d": 109,
+      "newest_tx": "2026-10-08",
+      "newest_filed": "2026-10-14"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 6448,
+      "last_30d": 0,
+      "newest_tx": "2026-06-24",
+      "newest_filed": "2026-08-12"
+     },
+     "Senate eFD": {
+      "rows": 998,
+      "last_30d": 0,
+      "newest_tx": "2026-09-04",
+      "newest_filed": "2026-10-01"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet",
+     "Senate eFD"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-10-16 16:36 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-10-15",
+  "changes": [
+   {
+    "kind": "portfolio",
+    "what": "open heat",
+    "was": 6.19,
+    "now": 4.08,
+    "why": "committed risk moved materially"
+   },
+   {
+    "kind": "portfolio",
+    "what": "PLTR",
+    "was": "open",
+    "now": "closed",
+    "why": "the position left the book"
+   },
+   {
+    "kind": "screener",
+    "what": "new in the top setups",
+    "was": null,
+    "now": "CRL, PAGS, SHOP, HURN",
+    "why": "names the engine ranked highest that were not there yesterday"
+   }
+  ]
+ }
+}
