@@ -82,6 +82,17 @@ jobs:
           psql "$NEW" -v ON_ERROR_STOP=1 -c "truncate public.push_subs; update public.push_outbox set status='sent' where status='pending';"
           psql "$NEW" -v ON_ERROR_STOP=1 -c "alter table public.push_outbox enable trigger user; alter table public.portfolios enable trigger user; alter table public.signal_log enable trigger user;"
 
+      - name: Copy Phoenix's permissions (the dump leaves them out)
+        run: |
+          set -o pipefail
+          # close the copied functions first, then grant exactly what Phoenix grants
+          psql "$OLD" -tA -c "select format('revoke all on function public.%I(%s) from public, anon, authenticated, service_role;', p.proname, pg_get_function_identity_arguments(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public'" > grants.sql
+          psql "$OLD" -tA -c "select format('grant %s on table public.%I to %I;', string_agg(privilege_type, ', '), table_name, grantee) from information_schema.role_table_grants where table_schema='public' and grantee in ('anon','authenticated','service_role') group by table_name, grantee" >> grants.sql
+          psql "$OLD" -tA -c "select format('grant %s on sequence public.%I to %I;', q.p, c.relname, v.r) from pg_class c join pg_namespace n on n.oid=c.relnamespace cross join (values ('anon'),('authenticated'),('service_role')) v(r) cross join lateral (select string_agg(x, ', ') p from unnest(array['USAGE','SELECT','UPDATE']) x where has_sequence_privilege(v.r, c.oid, x)) q where n.nspname='public' and c.relkind='S' and q.p is not null" >> grants.sql
+          psql "$OLD" -tA -c "select format('grant execute on function public.%I(%s) to %I;', p.proname, pg_get_function_identity_arguments(p.oid), v.r) from pg_proc p join pg_namespace n on n.oid=p.pronamespace cross join (values ('anon'),('authenticated'),('service_role')) v(r) where n.nspname='public' and has_function_privilege(v.r, p.oid, 'execute')" >> grants.sql
+          psql "$NEW" -v ON_ERROR_STOP=1 -q -f grants.sql
+          echo "permission lines: $(wc -l < grants.sql)"
+
       - name: Terminal tables, views and scheduled jobs
         run: |
           for f in supabase/migrations/*.sql; do echo "== $f"; psql "$NEW" -v ON_ERROR_STOP=1 -q -f "$f"; done
