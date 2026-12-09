@@ -9,8 +9,9 @@
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-// Which repo to start workflows in. Phoenix Terminal sets the function secret GH_REPO (e.g. "gabrielschmal-hub/Phoenix-Terminal").
-const REPO = Deno.env.get("GH_REPO") || "gabrielschmal-hub/Project-Phoenix-";
+// Which repo to start workflows in: the function secret GH_REPO ("gabrielschmal-hub/Phoenix-Terminal").
+// No fallback: without it the terminal must never start Phoenix's own workflows.
+const REPO = Deno.env.get("GH_REPO") || "";
 const ALLOWED: Record<string, Record<string, string>> = {
   "daily.yaml": { scheduled: "true" },   // the morning run: opens the options forward test (18 Nov 2026)
   "mme-test.yaml": { force: "false" },
@@ -26,6 +27,7 @@ Deno.serve(async (req) => {
   let wf = "";
   try { wf = String((await req.json())?.workflow ?? ""); } catch { /* no body */ }
   if (!(wf in ALLOWED)) return json({ ok: false, error: "workflow not allowed" }, 400);
+  if (!REPO || /project-phoenix-/i.test(REPO)) return json({ ok: false, error: "GH_REPO is not set to the terminal's repo" }, 500);
   const lane = "sched_" + wf.replace(".yaml", "").replace(/-/g, "_");
   const token = Deno.env.get("GH_DISPATCH_TOKEN");
   const beat = (ok: boolean, note: string) =>
