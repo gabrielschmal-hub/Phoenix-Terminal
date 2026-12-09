@@ -41,6 +41,12 @@
     const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
     if (!r.ok) throw { code: r.status === 401 || r.status === 403 ? "denied" : "tool_error", message: (j && (j.message || j.hint)) || ("HTTP " + r.status) };
     return j; }
+  async function fn(name, body) {
+    const t = await token(); if (!t) throw { code: "signed_out", message: "Signed out: sign in again" };
+    const r = await fetch(URL0 + "/functions/v1/" + name, { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify(body || {}) });
+    const txt = await r.text(); let j = null; try { j = JSON.parse(txt); } catch (e) {}
+    if (!r.ok) throw { code: "tool_error", message: (j && j.error) || ("HTTP " + r.status) };
+    return j; }
   async function rest(path, opt) {
     const t = await token(); const r = await fetch(URL0 + "/rest/v1/" + path, Object.assign({}, opt, { headers: Object.assign({ apikey: KEY, Authorization: "Bearer " + (t || KEY), "Content-Type": "application/json" }, (opt && opt.headers) || {}) }));
     if (!r.ok) throw { code: "tool_error", message: "HTTP " + r.status }; const txt = await r.text(); return txt ? JSON.parse(txt) : null; }
@@ -154,7 +160,7 @@
   function signOut() { const t = sess && sess.access_token; save(null);
     if (t) fetch(URL0 + "/auth/v1/logout", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + t } }).catch(() => {});
     location.reload(); }
-  window.PXS = {
+  window.PXS = { fn,
     moreHtml: () => `<div class="kick">Account</div><p style="font-size:13.5px;margin:2px 0">Signed in as ${esc((sess && sess.email) || "")}</p>
       <div class="moregrid" style="margin-top:6px"><button data-pxs="push">Notifications on this device</button><button data-pxs="out">Sign out</button></div><p id="pxsMsg" class="mut" style="font-size:12.5px;margin:6px 0 0"></p>`,
     pushOn, signOut, rpc, signStreet };
