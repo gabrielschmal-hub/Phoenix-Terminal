@@ -1502,6 +1502,24 @@ function renderMarkets(){
 
 /* ---------- Research ---------- */
 async function loadResearch(){ if(!S.mcp) return; try{ S.research=(await PXCore.get("research"))[0]?.reports||[]; }catch(e){ S.research={err:errText(e)}; } if(S.tab==="research") renderResearch(); }
+/* Street research: public reports from the big banks, asset managers and central banks (street_research.py).
+   PDFs live in a private bucket; on the Vercel site they open through a signed link for signed-in people,
+   inside claude.ai the entry links to the institution's own page. */
+S.street=null; S.stInst="all"; S.stQ="";
+function loadStreet(){ if(!S.mcp||S.street&&(S.street.loading||Date.now()-S.street.at<30*60e3)) return; S.street={...(S.street||{}),loading:true,at:Date.now()};
+  PXCore.get("street").then(r=>{ S.street={rows:r||[],at:Date.now()}; if(S.tab==="research") renderResearch(); }).catch(e=>{ S.street={err:errText(e),at:Date.now()}; if(S.tab==="research") renderResearch(); }); }
+function streetHtml(){ loadStreet(); const st=S.street; if(!st||st.loading&&!st.rows) return `<div class="panel"><div class="empty">Reading Street research…</div></div>`; if(st.err) return `<div class="panel"><div class="warn">Street research: ${esc(st.err)}</div></div>`;
+  const R=st.rows||[], insts=[...new Set(R.map(r=>r.institution))].sort(), q=S.stQ.toLowerCase();
+  const list=R.filter(r=>(S.stInst==="all"||r.institution===S.stInst)&&(!q||String((r.title||"")+" "+(r.institution||"")).toLowerCase().includes(q))).slice(0,120);
+  const canSign=!!(window.PXS&&PXS.signStreet);
+  const row=r=>{ const link=r.storage_path&&canSign?`<button class="mini" data-street="${esc(r.storage_path)}">Open</button>`:"", src=String(r.parent_url||r.url||""), srcOk=/^https:\/\//.test(src);
+    return `<tr><td class="num">${esc(r.published||"")}</td><td><b>${esc(r.institution||"")}</b></td><td>${esc(r.title||"(untitled)")}${r.summary?`<div class="mut" style="font-size:12.5px">${esc(String(r.summary).slice(0,240))}</div>`:""}</td><td class="mut">${esc(r.subtype||"")}${r.words?` · ${f0(r.words)} words`:""}</td><td style="white-space:nowrap">${link} ${srcOk?`<a href="${esc(src)}" target="_blank" rel="noopener">Source ↗</a>`:""}</td></tr>`; };
+  return `<div class="panel" style="padding:12px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Street research</b><span class="mut" style="font-size:12px">${R.length} public reports from banks, asset managers and central banks${canSign?"":" · PDFs open on the terminal's own site; here each links to its source"}</span><span style="flex:1"></span>
+    <select id="stInst"><option value="all">All institutions</option>${insts.map(i=>`<option ${i===S.stInst?"selected":""}>${esc(i)}</option>`).join("")}</select><input id="stQ" placeholder="Search titles" value="${esc(S.stQ)}" style="max-width:200px"></div>
+    <div class="chain" style="max-height:none"><table class="gtable"><thead><tr><th style="text-align:left">Date</th><th style="text-align:left">From</th><th style="text-align:left">Title</th><th style="text-align:left">Kind</th><th></th></tr></thead><tbody>${list.map(row).join("")||`<tr><td colspan="5" class="mut">Nothing matches.</td></tr>`}</tbody></table></div></div>`; }
+document.addEventListener("change",e=>{ if(e.target.id==="stInst"){ S.stInst=e.target.value; renderResearch(); } });
+document.addEventListener("input",e=>{ if(e.target.id==="stQ"){ S.stQ=e.target.value; clearTimeout(S._stT); S._stT=setTimeout(()=>{ renderResearch(); const i=$("stQ"); if(i){ i.focus(); i.setSelectionRange(i.value.length,i.value.length); } },350); } });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-street]"); if(!b) return; const w=window.open("","_blank"); PXS.signStreet(b.dataset.street).then(u=>{ if(w) w.location=u; else location.href=u; }).catch(x=>{ if(w) w.close(); toastMsg("Could not open the PDF: "+(x.message||x)); }); });
 function renderResearch(){
   const host=$("rsTab"); if(!host) return;
   if(!S.mcp){ host.innerHTML=`<div class="panel"><div class="empty">Research appears when Supabase is connected.</div></div>`; return; }
@@ -1510,6 +1528,7 @@ function renderResearch(){
   const q=S.rsQ.toLowerCase(), list=S.research.filter(r=>(S.rsAll||r.ticker===S.sym)&&(!q||String(r.search||r.title||"").toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   host.innerHTML=`<div class="panel" style="padding:12px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Research</b><span class="mut" style="font-size:12px">${S.research.length} reports in Phoenix's library</span><span style="flex:1"></span><div class="pills"><button data-rs="one" class="${S.rsAll?"":"on"}">${esc(S.sym)}</button><button data-rs="all" class="${S.rsAll?"on":""}">All</button></div><input id="rsQ" placeholder="Search…" value="${esc(S.rsQ)}" style="width:140px" autocomplete="off"></div></div>
   ${list.length?`<div class="rgrid">${list.map(r=>`<div class="rcard"><h4><span class="tk" data-go="${esc(r.ticker||"")}">${esc(r.ticker||r.kind||"")}</span><span class="mut" style="font-size:12px">${esc(r.date||"")} · ${esc(r.depth||"")}</span></h4><p><b>${esc(r.verdict||"")}</b> · ${esc(r.headline||"")}</p><p class="mut" style="font-size:12px">${esc(r.sector||"")} · ${esc(r.industry||"")}</p>${r.url?`<a href="${PHX_SITE+encodeURI(r.url)}" target="_blank" rel="noopener">Open report ↗</a>`:""}</div>`).join("")}</div>`:`<div class="panel"><div class="empty">No research report for ${esc(S.sym)} yet${S.rsAll?"":" — tap All to see the library"}.</div></div>`}`;
+  host.insertAdjacentHTML("beforeend", streetHtml());
 }
 
 /* ---------- Checks: one view of every source and every cross-check ---------- */
@@ -1600,10 +1619,32 @@ function renderOptPick(){
 /* ---------- Tests: MME · S5 (mme_ft) and the options forward test (ic_forward) ---------- */
 function renderTests(){
   const host=$("tsTab"); if(!host) return; const ns=needSb("The forward tests"); if(ns){ host.innerHTML=ns; return; }
-  const head=`<div class="panel" style="padding:10px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Forward tests</b><div class="pills"><button data-tsub="mme" class="${S.tsSub==="mme"?"on":""}">MME · S5</button><button data-tsub="opt" class="${S.tsSub==="opt"?"on":""}">Options</button></div><span class="sp"></span><span class="mut" style="font-size:12px">paper tests run by Phoenix · read-only</span></div></div>`;
+  const head=`<div class="panel" style="padding:10px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Forward tests</b><div class="pills"><button data-tsub="mme" class="${S.tsSub==="mme"?"on":""}">MME · S5</button><button data-tsub="mmex" class="${S.tsSub==="mmex"?"on":""}">MME-X · 23/5</button><button data-tsub="opt" class="${S.tsSub==="opt"?"on":""}">Options</button></div><span class="sp"></span><span class="mut" style="font-size:12px">paper tests run by Phoenix · read-only</span></div></div>`;
   if(S.tsSub==="mme"){ host.innerHTML=head+`<div class="panel"><div id="ftBody"></div></div>`; renderPhoenix(); return; }
+  if(S.tsSub==="mmex"){ host.innerHTML=head+mmeXHtml(); return; }
   loadOptTest(); const w=loading(S.ict,"the options forward test"); host.innerHTML=head+(w||icTestHtml()); if(!w) drawIcDaily();
 }
+/* MME-X: the extended-hours arm (06:00-23:00 Italy, every 15 min). Trades are arm "X" in mme_ft_trades;
+   the day log and equity are mme_ft_days kind x_day, the morning review x_review. */
+S.mx=null;
+function loadMmeX(){ if(!S.mcp||S.mx&&(S.mx.loading||Date.now()-S.mx.at<5*60e3)) return; S.mx={...(S.mx||{}),loading:true,at:Date.now()};
+  PXCore.get("mme_x").then(r=>{ S.mx={rows:r||[],at:Date.now()}; if(S.tab==="tests"&&S.tsSub==="mmex") renderTests(); }).catch(e=>{ S.mx={err:errText(e),at:Date.now()}; if(S.tab==="tests") renderTests(); }); }
+function mmeXHtml(){ loadMmeX(); if(!S.mx||S.mx.loading&&!S.mx.rows) return `<div class="panel"><div class="empty">Reading MME-X…</div></div>`; if(S.mx.err) return `<div class="panel"><div class="warn">${esc(S.mx.err)}</div></div>`;
+  const days=(S.mx.rows||[]).filter(r=>r.kind==="x_day"), rev=(S.mx.rows||[]).filter(r=>r.kind==="x_review"), d0=days[0], D=(d0&&d0.data)||{}, L=D.last||{}, E=(D.equity||{}).X||{};
+  const trades=(S.px.trades||[]).filter(t=>t.arm==="X"), open=trades.filter(t=>t.status==="open"), done=trades.filter(t=>t.status==="closed");
+  const eq=Object.entries(E).map(([a,v])=>`<div class="tile ${(v.equity-+a)>=0?"up":"dn"}"><span>$${f0(+a)} account</span><b>$${f2(v.equity)}</b> <span class="${cls(v.equity-+a)}" style="display:inline">${sg(v.equity-+a)}</span><em class="stamp">${f0(v.n_open)} open · ${f0(v.n_closed)} closed · ${f0(v.wins)} wins · ΣR ${f2(v.sum_r)}</em></div>`).join("");
+  const ses=Object.entries(D.by_session||{}).map(([k,v])=>`<tr><td><b>${esc({pre:"Pre-market",regular:"Regular",post:"After hours",overnight:"Overnight"}[k]||k)}</b></td><td style="text-align:right">${f0(v.checks)}</td><td style="text-align:right">${f0(v.fresh)}</td><td style="text-align:right">${f0(v.stale)}</td><td style="text-align:right">${f0(v.entries)}</td><td style="text-align:right">${f0(v.exits)}</td></tr>`).join("");
+  const log=(D.log||[]).slice().reverse().map(l=>`<li><b class="num">${esc(l.at)}</b> · ${esc(l.session)}${(l.entries||[]).length?` · <span class="up">bought ${l.entries.map(esc).join(", ")}</span>`:""}${(l.exits||[]).length?` · <span class="dn">sold ${l.exits.map(x=>esc(typeof x==="string"?x:x.ticker||"")).join(", ")}</span>`:""}</li>`).join("");
+  const trow=t=>`<tr><td><span class="tk" data-go="${esc(t.ticker)}">${esc(t.ticker)}</span></td><td>$${f0(t.acct)}</td><td class="num">${esc(t.d_open)}</td><td style="text-align:right">${f2(+t.fill)}</td><td style="text-align:right">${f2(+t.stop)}</td><td style="text-align:right">${f2(+t.qty,2)}</td><td style="text-align:right" class="${cls(+t.pnl)}">${t.pnl==null?"--":sg(+t.pnl)}</td><td>${esc(t.status)}${t.exit_reason?" · "+esc(t.exit_reason):""}</td></tr>`;
+  const lastAt=L.at?new Date(L.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}):"";
+  return `<div class="panel" style="padding:12px 14px"><div class="tools"><b style="font:700 16px var(--serif)">MME-X · extended hours</b><span class="mut" style="font-size:12px">${esc(D.rules||"MME-X")} · arm C's rules on the live quote, 06:00–23:00 Italy, every 15 min · experimental, no backtest</span></div>
+    <p style="font-size:13.5px;margin:6px 0">Last check <b>${esc(lastAt)}</b> (Milan) · ${esc(L.session||"")} session · ${L.data_ok?"data OK":"<span class='dn'>data not OK</span>"} · ${f0((L.candidates||{}).priced)} names priced, ${f0((L.candidates||{}).pass)} passed${L.review&&L.review.waiting?` · review: ${esc(L.review.waiting)}`:""}</p>
+    <div class="mkgrid" style="margin:8px 0">${eq||`<div class="empty">No equity yet.</div>`}</div></div>
+  <div class="panel" style="padding:12px 14px"><div class="kick">Open (${open.length})</div>${open.length?`<div class="chain" style="max-height:none"><table class="gtable"><thead><tr><th style="text-align:left">Ticker</th><th style="text-align:left">Account</th><th style="text-align:left">Opened</th><th>Fill</th><th>Stop</th><th>Qty</th><th>P&amp;L</th><th style="text-align:left">Status</th></tr></thead><tbody>${open.map(trow).join("")}</tbody></table></div>`:`<p class="mut">None open.</p>`}
+    ${done.length?`<div class="kick" style="margin-top:10px">Closed (${done.length})</div><div class="chain" style="max-height:none"><table class="gtable"><tbody>${done.slice(-20).reverse().map(trow).join("")}</tbody></table></div>`:""}</div>
+  <div class="panel" style="padding:12px 14px"><div class="kick">${esc(d0?d0.d:"")} · checks by session</div><div class="chain" style="max-height:none"><table class="gtable"><thead><tr><th style="text-align:left">Session</th><th>Checks</th><th>Fresh quotes</th><th>Stale</th><th>Entries</th><th>Exits</th></tr></thead><tbody>${ses||`<tr><td colspan="6" class="mut">No checks yet today.</td></tr>`}</tbody></table></div>
+    ${log?`<div class="kick" style="margin-top:10px">Today's actions</div><ul style="margin:4px 0 0 18px;font-size:13.5px">${log}</ul>`:""}
+    ${rev[0]?`<p class="mut" style="font-size:12.5px;margin-top:8px">Morning review for ${esc(rev[0].d)}: ${rev[0].data&&rev[0].data.done?"done":"not done yet"}${rev[0].data&&(rev[0].data.raised||[]).length?" · raised: "+rev[0].data.raised.map(esc).join(", "):""}</p>`:""}</div>`; }
 const ROLE={proposed:"Proposed (the book)",calibration:"Calibration",rules_b:"Rules B",winner:"Winner",mine:"Mine",coach:"Coach",coach_board:"Coach board",grenade:"Grenade"};
 function icTestHtml(){
   const R=S.ict.recap||{}, T=S.ict.trades||[], dl=(R.daily||[]).slice(-1)[0]||{}, P=R.periods||{}, C=R.compare||{};

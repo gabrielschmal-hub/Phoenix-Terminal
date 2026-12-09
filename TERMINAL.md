@@ -65,7 +65,7 @@ New repo → **Settings → Secrets and variables → Actions → New repository
 | `FINNHUB_API_KEY`, `FRED_API_KEY` | the same values Phoenix uses |
 | `NEW_DB_URL`, `NEW_PROJECT_REF`, `NEW_FN_JWT` | the new connection string, the new reference, the new service_role key |
 | `OLD_DB_URL` | Phoenix's connection string. **Temporary:** delete it after step 6. |
-| `OLD_SUPABASE_URL`, `OLD_SUPABASE_SERVICE_ROLE_KEY` | Phoenix's URL and service key, only for the daily comparison. Delete them when Phoenix is retired. |
+| `OLD_SUPABASE_URL`, `OLD_SUPABASE_SERVICE_ROLE_KEY` | Phoenix's URL and service key, for copying the stored files in step 6 and for the daily comparison. Delete them when Phoenix is retired. |
 
 Leave `NTFY_TOPIC` and `MME_EMAIL` out during the parallel run: otherwise every alert reaches you twice. The terminal's own web push works without them.
 
@@ -76,14 +76,15 @@ The workflow:
 - refuses to run if the new project is Phoenix's
 - copies the tables, functions and rules, then the data, with notifications switched off during the copy
 - adds the terminal's tables and `terminal_view`
-- creates the scheduled jobs pointing at the new project
+- copies Phoenix's scheduled jobs as they are today (MME-X and the 5-minute fast lane included), pointed at the new project, plus the terminal's own jobs
+- creates the private storage buckets `street` and `phoenix-archive`, with the same read rule as Phoenix, and copies their files (about 160)
 - prints a row count for both databases side by side
 
 Check that the counts match, then **delete the `OLD_DB_URL` secret**.
 
 ### 7. Functions, scheduler and Actions
 1. **Function secrets:** Supabase (new project) → **Edge Functions → Secrets** → add these three:
-   - `GH_REPO` = `gabrielschmal-hub/phoenix-terminal`
+   - `GH_REPO` = `gabrielschmal-hub/Phoenix-Terminal`
    - `GH_DISPATCH_TOKEN` = a fine-grained GitHub token for **phoenix-terminal** with *Actions: Read and write*
    - `FINNHUB_API_KEY`
 2. **Deploy the functions:** Actions → **Phoenix Supabase Deploy** → Run workflow.

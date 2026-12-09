@@ -4,16 +4,17 @@
 // Supabase's pg_cron is exact, so pg_cron calls this function (with the vault JWT) and this function asks GitHub to run
 // the workflow now (workflow_dispatch). Only the workflows listed below can be started.
 //
-// Secrets: GH_DISPATCH_TOKEN, a fine-grained GitHub token for that repo with "Actions: read and write".
+// Secret: GH_DISPATCH_TOKEN, a fine-grained GitHub token for the Phoenix repo with "Actions: read and write".
 // Every call stamps a heartbeat (lane "sched_<workflow>") so a failure shows in Phoenix's health checks.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
-// Which repo to start workflows in. Phoenix Terminal sets the function secret GH_REPO (e.g. "gabrielschmal-hub/phoenix-terminal").
+// Which repo to start workflows in. Phoenix Terminal sets the function secret GH_REPO (e.g. "gabrielschmal-hub/Phoenix-Terminal").
 const REPO = Deno.env.get("GH_REPO") || "gabrielschmal-hub/Project-Phoenix-";
 const ALLOWED: Record<string, Record<string, string>> = {
   "daily.yaml": { scheduled: "true" },   // the morning run: opens the options forward test (18 Nov 2026)
   "mme-test.yaml": { force: "false" },
+  "mme-x.yaml": {},                     // MME-X, the 23/5 arm: every 15 min, 06-23 Italy (6 Dec 2026)
 };
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,

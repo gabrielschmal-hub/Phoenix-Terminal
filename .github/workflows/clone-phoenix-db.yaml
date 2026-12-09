@@ -9,6 +9,8 @@ name: One-time · copy Phoenix's database into Phoenix Terminal
 #   NEW_DB_URL         the new project's connection string (Session pooler URI)
 #   NEW_PROJECT_REF    the new project's reference (the part before .supabase.co)
 #   NEW_FN_JWT         the new project's legacy service_role JWT (eyJ…): scheduled jobs use it to call the functions
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY                 the new project (already set for the pipeline)
+#   OLD_SUPABASE_URL, OLD_SUPABASE_SERVICE_ROLE_KEY         Phoenix's, to copy stored files (also used by the daily comparison).
 
 on:
   workflow_dispatch:
@@ -90,10 +92,42 @@ jobs:
           sed "s/__NEW_REF__/$REF/g" supabase/setup/cron_and_repoint.sql > repoint.sql
           psql "$NEW" -v ON_ERROR_STOP=1 -q -f repoint.sql
 
+      - name: Copy Phoenix's scheduled jobs (as they are today, pointed at the new project)
+        run: |
+          set -o pipefail
+          psql "$OLD" -tA -c "select format('select cron.schedule(%L, %L, %L);', jobname, schedule, replace(command,'tinribrtctphlmfytgqo','__NEW_REF__')) from cron.job where jobname like 'phoenix-%' order by jobname" \
+            | sed "s/__NEW_REF__/$REF/g" > cron_from_phoenix.sql
+          grep -q tinribrtctphlmfytgqo cron_from_phoenix.sql && { echo "A job still points at Phoenix. Stopping."; exit 1; } || true
+          psql "$NEW" -v ON_ERROR_STOP=1 -q -f cron_from_phoenix.sql
+          echo "jobs: $(psql "$NEW" -tAc "select count(*) from cron.job")"
+          psql "$NEW" -tAc "select jobname||'  '||schedule from cron.job order by jobname"
+
+      - name: Storage buckets and their read rule
+        run: |
+          psql "$NEW" -v ON_ERROR_STOP=1 -q <<'SQL'
+          insert into storage.buckets (id, name, public) values ('street','street',false), ('phoenix-archive','phoenix-archive',false)
+            on conflict (id) do nothing;
+          drop policy if exists street_read on storage.objects;
+          create policy street_read on storage.objects for select to authenticated
+            using (bucket_id = 'street' and public.px_is_allowed());
+          SQL
+
+      - name: Copy the stored files (street research, archive)
+        env:
+          OLD_SUPABASE_URL: ${{ secrets.OLD_SUPABASE_URL }}
+          OLD_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.OLD_SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -z "$OLD_SUPABASE_URL" ] || [ -z "$OLD_SUPABASE_SERVICE_ROLE_KEY" ]; then
+            echo "::warning::OLD_SUPABASE_URL / OLD_SUPABASE_SERVICE_ROLE_KEY not set: files not copied. Add them and run the 'One-time · copy Phoenix's stored files' workflow."; exit 0; fi
+          pip install -q requests
+          python tools/copy_storage.py
+
       - name: Compare row counts
         run: |
           q="select relname||' '||n_live_tup from pg_stat_user_tables where schemaname='public' order by relname"
           psql "$NEW" -tAc "analyze"
           psql "$OLD" -tAc "$q" > old.txt; psql "$NEW" -tAc "$q" > new.txt
           echo "table · Phoenix · Terminal"; join old.txt new.txt -a1 -a2 | column -t
-          echo; echo "Done. Delete the OLD_DB_URL secret now: the copy is finished."
+          echo; echo "Done. Delete the OLD_DB_URL secret now: the copy is finished. (Keep OLD_SUPABASE_* for the daily comparison.)"

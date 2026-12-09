@@ -1,7 +1,7 @@
 -- Phoenix Terminal: runs once, after the copy of Phoenix's database (see .github/workflows/clone-phoenix-db.yaml).
 -- The workflow replaces __NEW_REF__ with the new project's reference before running this file.
 -- 1. functions that call Phoenix's own project URL now call the new one
--- 2. the scheduled jobs (pg_cron) are created in the new project
+-- 2. the scheduled jobs: cleared here, then copied from Phoenix by the workflow; the terminal's own jobs below
 -- 3. housekeeping for the IBKR bridge table
 
 -- 1 ---------------------------------------------------------------------------------------
@@ -27,31 +27,8 @@ begin
   end loop;
 end $$;
 
-select cron.schedule('phoenix-expire-freeze',     '* * * * *',            $$select public.expire_freeze()$$);
-select cron.schedule('phoenix-prune-intraday',    '15 2 * * *',           $$delete from public.prices_intraday where ts < now() - interval '7 days'$$);
-select cron.schedule('phoenix-screener-watchers', '40 21 * * 1-5',        $$select public.refresh_screener_watchers(60)$$);
-select cron.schedule('phoenix-mme-live',          '2-57/5 13-21 * * 1-5', $$select public.px_mme_live_watch()$$);
-select cron.schedule('phoenix-sched-daily',       '0 5 * * 1-5',          $$select public.px_dispatch('daily.yaml')$$);
-select cron.schedule('phoenix-sched-mme-s',       '5 14 * * 1-5',         $$select public.px_dispatch('mme-test.yaml')$$);
-select cron.schedule('phoenix-sched-mme-w',       '5 15 * * 1-5',         $$select public.px_dispatch('mme-test.yaml')$$);
-select cron.schedule('phoenix-sched-mme-shadow',  '5 16-20 * * 1-5',      $$select public.px_dispatch('mme-test.yaml')$$);
-select cron.schedule('phoenix-sched-watchdog',    '*/10 5-17 * * 1-5',    $$select public.px_sched_watchdog()$$);
-select cron.schedule('phoenix-mme-hourly',        '35 14-20 * * 1-5',     $$select public.px_mme_hourly()$$);
-select cron.schedule('phoenix-mme-close',         '7 20,21 * * 1-5',      $$select public.px_mme_hourly()$$);
-select cron.schedule('phoenix-fast-lane',         '*/5 13-21 * * 1-5',    $$
-  select net.http_post(
-    url     := 'https://__NEW_REF__.supabase.co/functions/v1/quotes',
-    headers := jsonb_build_object('Content-Type','application/json',
-      'Authorization','Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'phoenix_fn_jwt')),
-    body    := '{}'::jsonb);
-$$);
-select cron.schedule('phoenix-screener-scan',     '2-59/5 13-21 * * 1-5', $$
-  select net.http_post(
-    url     := 'https://__NEW_REF__.supabase.co/functions/v1/screener_scan',
-    headers := jsonb_build_object('Content-Type','application/json',
-      'Authorization','Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'phoenix_fn_jwt')),
-    body    := '{}'::jsonb);
-$$);
+-- Phoenix's own scheduled jobs are copied from Phoenix's database by the workflow (cron_from_phoenix.sql),
+-- so whatever Phoenix runs on the day of the copy, the terminal runs too.
 
 -- 3 ---------------------------------------------------------------------------------------
 select cron.schedule('terminal-ibkr-requests-prune', '20 3 * * *',

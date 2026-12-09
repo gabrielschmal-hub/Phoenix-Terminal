@@ -43,6 +43,8 @@ begin
       (select jsonb_agg(jsonb_build_array(x->>'ticker',x->'mcap_B',x->>'industry',x->'daily_pct',round(l.chg_pct::numeric,2),l.quote_ts,x->>'name')) from s, jsonb_array_elements(p->'stocks') x left join prices_live l on l.ticker=x->>'ticker') rows,
       (select jsonb_agg(jsonb_build_array(y->>'industry',y->>'sector',y->'d1',y->'w1',y->'m1',y->'m3',y->'mcap_B')) from i, jsonb_array_elements(p->'industries') y) inds,
       (select p->>'asof' from i) ind_asof$q$
+    when 'mme_x' then $q$select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20$q$
+    when 'street' then $q$select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400$q$
     when 'parity' then $q$select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300$q$
     when 'triggers' then $q$select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600$q$
     when 'signals' then $q$select ts, ticker, kind, price, trigger, note from signals_intraday where ts > now() - interval '5 days' order by ts desc limit 300$q$

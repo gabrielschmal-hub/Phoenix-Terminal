@@ -1,7 +1,7 @@
 {
  "schema": "phoenix.signals.index/1",
- "asof": "2026-12-02 05:10 UTC",
- "days": 82,
+ "asof": "2026-12-09 05:10 UTC",
+ "days": 87,
  "first": "2026-08-10",
  "last": null,
  "log": [
@@ -571,6 +571,41 @@
    "trade": 561,
    "invest": 70,
    "regime": "ENERGY_GRIND"
+  },
+  {
+   "date": "2026-12-03",
+   "file": "signals_2026-12-03.json",
+   "trade": 587,
+   "invest": 69,
+   "regime": "ENERGY_GRIND"
+  },
+  {
+   "date": "2026-12-04",
+   "file": "signals_2026-12-04.json",
+   "trade": 584,
+   "invest": 68,
+   "regime": "ENERGY_GRIND"
+  },
+  {
+   "date": "2026-12-07",
+   "file": "signals_2026-12-07.json",
+   "trade": 608,
+   "invest": 68,
+   "regime": "ENERGY_GRIND"
+  },
+  {
+   "date": "2026-12-08",
+   "file": "signals_2026-12-08.json",
+   "trade": 606,
+   "invest": 73,
+   "regime": "POLICY_TIGHTENING"
+  },
+  {
+   "date": "2026-12-09",
+   "file": "signals_2026-12-09.json",
+   "trade": 617,
+   "invest": 72,
+   "regime": "POLICY_TIGHTENING"
   },
   {
    "date": null,

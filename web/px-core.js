@@ -44,9 +44,9 @@ const T = {
 };
 
 /* ---------- views: one contract, two ways to fetch ---------- */
-const LOW = new Set(["heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
+const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -94,6 +94,8 @@ const VIEWS = {
       (select jsonb_agg(jsonb_build_array(y->>'industry',y->>'sector',y->'d1',y->'w1',y->'m1',y->'m3',y->'mcap_B')) from i, jsonb_array_elements(p->'industries') y) inds,
       (select p->>'asof' from i) ind_asof`,
               post:r=>r.map(o=>({...o,rows:(o.rows||[]).map(a=>({t:a[0],mc:+a[1]||0,ind:a[2],d1p:a[3]==null?null:+a[3],d1:a[4]==null?null:+a[4],qt:a[5],n:a[6]})),inds:(o.inds||[]).map(a=>({ind:a[0],sec:a[1],d1:+a[2],w1:+a[3],m1:+a[4],m3:+a[5],mc:+a[6]||0}))})) },
+  mme_x:    { sql:()=>"select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20" },
+  street:   { sql:()=>"select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400" },
   parity:   { sql:()=>`select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300` },
   triggers: { sql:()=>"select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600",
               phx:A=>A.rows("/rest/v1/screener_triggers?select=ticker,trigger,atr_pct,opp_score,rank,asof,updated_at&order=rank.asc.nullslast&limit=600") },
