@@ -672,7 +672,7 @@ nav.topnav{justify-content:flex-end;min-height:34px}
   .sidenav #tabSeg>button .chev{transition:opacity .25s ease}
 }
 /* ===== v17 · Portfolio polish and one type family ===== */
-:root{--mono:var(--sans);--serif:var(--disp)}
+:root,:root[data-theme=light],:root[data-theme=dark]{--mono:var(--sans);--serif:var(--disp)}
 body{font-variant-numeric:tabular-nums}
 .mc .brief h2{font-family:ui-serif,"New York",Lora,Georgia,serif}
 .panel:has(>.pfsw:only-child){padding:8px 10px!important}
@@ -756,6 +756,28 @@ body{font-variant-numeric:tabular-nums}
   .etf .fgrid>div{border-left:0!important;padding:0 8px 0 0!important}
 }
 .pxchips .chip,.chip{text-align:left}
+/* ===== v20 · Bigger logos on the page, account views, touch full screen ===== */
+main h1 .tlogo,#quote h1 .tlogo{width:40px!important;height:40px!important;border-radius:10px!important;vertical-align:-6px;margin-right:12px}
+main h1 i.tlogo,#quote h1 i.tlogo{font-size:15px!important;line-height:40px!important}
+main .tlogo:not(h1 .tlogo){width:20px;height:20px;border-radius:5px;vertical-align:-5px}
+main i.tlogo:not(h1 i.tlogo){font-size:9.5px;line-height:20px}
+.pfacct{padding:16px 22px 14px!important}
+.pfacct .comm{margin:0 0 4px!important;padding:18px 20px!important}
+.pfacct .comm h4{font:600 17px var(--disp)!important;margin-bottom:6px}
+.pfacct .comm p{color:var(--ink);font-size:14.5px;line-height:1.6}
+.sm-stats{background:transparent!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;margin:14px 0 4px!important;gap:0!important;padding:12px 0}
+.sm-stat{background:transparent!important;border-left:1px solid var(--line);padding:0 16px!important}
+.sm-stat:first-child{border-left:0;padding-left:0!important}
+.sm-stat .k{text-transform:none!important;letter-spacing:0!important;font-size:12.5px!important;color:var(--inkLight)!important}
+.sm-stat .v{font:600 22px var(--disp)!important;letter-spacing:-.01em}
+.sm-stat:first-child .v,.sm-stat:nth-child(4) .v{color:var(--ink)!important}
+.sm-stat:last-child .v{text-transform:lowercase}.sm-stat:last-child .v::first-letter{text-transform:uppercase}
+.sm-stat .d{color:var(--inkLight)!important}
+.pfacct>p.mut{margin:10px 0 4px!important}
+html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
+.chartbox.max{z-index:95!important;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:var(--card)}
+.chartbox.max .ctools{flex-wrap:wrap;padding:8px 10px!important}
+@media(max-width:700px){ .sm-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px} .sm-stat{border-left:0!important;padding:0 8px 0 0!important} }
 </style>
 </head>
 <body>
@@ -1619,10 +1641,13 @@ $("zinBtn").addEventListener("click",()=>chart.zoom(0.8)); $("zoutBtn").addEvent
 $("fsBtn").addEventListener("click",async()=>{
   const box=$("chartBox");
   if(document.fullscreenElement){ try{ await document.exitFullscreen(); }catch(e){} return; }
-  if(box.classList.contains("max")){ box.classList.remove("max"); $("fsBtn").innerHTML="&#10530; Full screen"; return; }
-  try{ if(box.requestFullscreen){ await box.requestFullscreen(); return; } }catch(e){}
-  box.classList.add("max"); $("fsBtn").textContent="Exit full screen";
+  if(box.classList.contains("max")){ fsOff(); return; }
+  const touch=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1;
+  try{ if(!touch&&box.requestFullscreen){ await box.requestFullscreen(); return; } }catch(e){}
+  box.classList.add("max"); document.documentElement.classList.add("fsOn"); $("fsBtn").innerHTML="Exit"; setTimeout(()=>chart.resize(),60);
 });
+function fsOff(){ const box=$("chartBox"); box.classList.remove("max"); document.documentElement.classList.remove("fsOn"); $("fsBtn").innerHTML="&#10530;<span class=\"hide-s\"> Full screen</span>"; setTimeout(()=>{ chart.resize(); if(typeof fsState==="function") fsState(); },60); }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("chartBox").classList.contains("max")&&!$("modal").classList.contains("show")) fsOff(); });
 document.addEventListener("fullscreenchange",()=>{ $("fsBtn").innerHTML=document.fullscreenElement?"Exit":"&#10530;<span class=\"hide-s\"> Full screen</span>"; setTimeout(()=>chart.resize(),50); });
 
 /* ================= PHOENIX (Supabase, read-only) =================
@@ -2192,7 +2217,7 @@ function renderPortfolio0(){
   if(String(S.pfAcct).startsWith("pf:")){ if(S.mcp){ loadPfEngine(); loadScreener(); } const P=pfById(S.pfAcct.slice(3));
     if(!P){ host.innerHTML=`<div class="panel">${sw}</div>`+(S.pfAcct==="pf:ibkr"?`<div class="panel">${S.ibHtml.pos||'<div class="empty">'+(S.mcp&&!S.mcp.phoenixOnly?"Reading IBKR…":"IBKR positions appear when the page is opened on claude.ai.")+'</div>'}${S.ibHtml.ord||""}</div>`:`<div class="panel"><div class="empty">${S.pfe&&S.pfe.loading?"Reading the portfolio…":"This portfolio isn't available."}</div></div>`); return; }
     host.innerHTML=`<div class="panel">${sw}</div>`+etfHtml(P)+(P.id==="ibkr"?`<div class="panel">${S.ibHtml.ord||""}</div>`:""); drawEtf(P); return; }
-  if(S.pfAcct==="ibkr"){ host.innerHTML=`<div class="panel">${sw}<div style="padding:8px 0">${S.ibHtml.pos||'<div class="empty">'+(S.mcp&&!S.mcp.phoenixOnly?"Reading IBKR…":"IBKR positions appear when the page is opened on claude.ai.")+'</div>'}${S.ibHtml.ord||""}</div></div>`; return; }
+  if(S.pfAcct==="ibkr"){ host.innerHTML=`<div class="panel">${sw}</div><div class="panel"><div style="padding:8px 0">${S.ibHtml.pos||'<div class="empty">'+(S.mcp&&!S.mcp.phoenixOnly?"Reading IBKR…":"IBKR positions appear when the page is opened on claude.ai.")+'</div>'}${S.ibHtml.ord||""}</div></div>`; return; }
   if(!S.mcp){ host.innerHTML=`<div class="panel">${sw}<div class="empty">Your Phoenix book appears when Supabase is connected.</div></div>`; return; }
   loadPfEngine(); loadReturns(); loadScreener();
   if(S.pfAcct==="engine"){ host.innerHTML=`<div class="panel">${sw}</div>`+(loading(S.pfe,"Phoenix's portfolio engine")||engineHtml()); return; }
@@ -2208,8 +2233,8 @@ function renderPortfolio0(){
     return `<tr><td><span class="tk" data-go="${esc(r.ticker)}">${esc(r.ticker)}</span>${r.managed?' <span class="chip">managed</span>':""}</td><td style="text-align:right">${f2(r.qty,r.qty%1?1:0)}</td><td style="text-align:right">${f2(r.entry)}</td><td style="text-align:right">${f2(L)}</td><td style="text-align:right" class="${cls(u)}">${u==null?"--":f2(u)}</td><td style="text-align:right" class="${cls(rnow)}">${rnow==null?"--":f2(rnow)+"R"}</td><td style="text-align:right">${f2(r.stop)}</td><td style="text-align:right">${L!=null&&r.stop?f2((L/r.stop-1)*100,1)+"%":"--"}</td><td>${m?`<span class="chip ${esc(m.regime)}">${esc(m.regime==="red"?"neg. gamma":"pos. gamma")}${m.status?" · "+esc(m.status):""}</span>`:'<span class="mut">—</span>'}</td><td class="mut" style="white-space:normal;min-width:160px;font-size:12px">${esc(t.setup||"")} ${esc(String(t.thesis||"").slice(0,90))}</td></tr>`; }).join("");
   const cl=s.closed.slice().sort((a,b)=>String(b.exitDate).localeCompare(String(a.exitDate)));
   const plans=raw.filter(t=>t._status==="plan");
-  host.innerHTML=`<div class="panel">${sw}
-    ${comm?`<div class="comm"><h4>${esc(comm.headline||"Commentary")}</h4><p>${esc(comm.body||"")}</p><p class="mut" style="font-size:12px;margin-top:6px">${esc(fmtWhen(comm.asof||comm.created_at))}</p></div>`:""}
+  host.innerHTML=`<div class="panel">${sw}</div><div class="panel pfacct">
+    ${comm?`<div class="comm"><h4>${esc(comm.headline||"Commentary")}</h4><p>${esc(comm.body||"").replace(/&lt;(\/?)(b|i|em|strong)&gt;/g,"<$1$2>")}</p><p class="mut" style="font-size:12px;margin-top:6px">${esc(fmtWhen(comm.asof||comm.created_at))}</p></div>`:""}
     <div class="sm-stats" style="margin-top:10px">${B.strip(s)}</div>
     <p class="mut" style="font-size:12px;margin:8px 14px 10px">Phoenix rules · 1R ${F.pfPct(B.RULES.riskCons,0)} (${F.pfPct(B.RULES.riskAggr,0)} aggressive) · stop ${B.RULES.atrMult}×ATR · max position ${B.RULES.maxPosPct*100}% · heat ≤ ${B.RULES.maxHeatR}R · cool-off after ${B.RULES.coolOff} losses for ${B.RULES.coolOffDays} days · starting balance ${F.pfUsd(s.SB,0)}</p></div>
   ${pfCard("mind","Market &amp; your positions","dial · dealer levels · promotion checks",S.pfe&&S.pfe.pp&&S.pfe.pp.dial?`dial ${esc(S.pfe.pp.dial.score)} · ${esc(S.pfe.pp.dial.state)}`:"",mind)}
