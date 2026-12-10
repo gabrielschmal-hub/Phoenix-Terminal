@@ -1,0 +1,270 @@
+# Phoenix Terminal — handover README
+
+*Written 10 Dec 2026, to continue in a new chat. Next chat's focus: **improving the terminal: looks, design and features**.*
+
+Paste or attach this file at the start of the new chat. Everything below is the state as of 10 Dec 2026, 17:15 Rome time.
+
+---
+
+## 1. What Phoenix Terminal is
+
+- **Phoenix Terminal** is Gabriel's in-house trading terminal, in Phoenix style. It is "Phoenix 2.0": it replaces `phoenix_app.html` and will replace Phoenix itself.
+- It shows Phoenix's engine output (MME map, signals, briefs, screener, forward tests, research) together with live IBKR data: quotes, charts, option chains, positions.
+- It is **independent of Phoenix**: its own repo, Supabase project, scheduled jobs, Finnhub key, GitHub engine and website.
+- Plan: run it **in parallel with Phoenix for a few weeks**, then switch off Phoenix. The switch needs both Gabriel's and Aldemar's dated go.
+
+### It runs in two places
+
+| Where | What it is | Data source |
+|---|---|---|
+| **Website** · https://phoenix-terminal.vercel.app | Standalone site (Vercel), sign-in with Supabase Auth (email + password, or an email link). Only the 2 emails in `allowed_users` (Gabriel and his dad) can sign in. | The terminal's own Supabase project. IBKR through the **bridge**, which is not running yet, so without it the site uses its own fallbacks (section 5). |
+| **claude.ai artifact** · https://claude.ai/artifact/6M7tt99bFRjBqEwAWtaxdk | Private artifact `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, latest version `1796918495-db31` ("Draft 20"). | IBKR through the claude.ai IBKR connector (live). Supabase through the Supabase connector: **still Phoenix's project** (`tinribrtctphlmfytgqo`) during the parallel run. |
+
+- The old artifact `97d99782…` (url `KkZe12GfumRukM9SoeCpFj`) is **public** and stale. Don't update it; it can't be written to.
+- The artifact build = `web/index.html` from the repo minus 5 website-only tags (`config.js`, `px-standalone.js`, manifest, apple-touch-icon, apple-mobile-web-app-capable meta), and with `SB_PROJECT` set back to `tinribrtctphlmfytgqo`. The script that does this is in section 9.
+
+---
+
+## 2. Safety rules (verbatim, still in force)
+
+- **"prevent order taking. This is super important, no trades should be allowed unless expressed otherwise and approved multiple times."** The terminal is **read-only**. Gabriel chose "Stay read-only for now".
+- Orders are behind six locks:
+  1. `ORDERS_ENABLED=1` in the bridge's environment
+  2. `order_controls.orders_enabled = true`
+  3. `system_state` not frozen
+  4. at least 2 PIN approvals, 30 s apart
+  5. `paper_only` on, so DU accounts only
+  6. size and age limits (`max_order_usd` 2000, `max_age_min` 10)
+
+  Currently `orders_enabled=false` and `paper_only=true`.
+- **Production changes need both Gabriel's and Aldemar's dated go.**
+- **Keys never go in the repo, Drive or chat.** Publishable keys are fine: the Supabase publishable key is in `web/config.js`.
+- **Phoenix's own repo and database are only ever read**, never changed ("dont change phoenix yet or github yet"). Phoenix's repo is `gabrielschmal-hub/Project-Phoenix-`.
+- **Push to GitHub** only to `gabrielschmal-hub/Phoenix-Terminal`; that is approved. Nothing goes to Phoenix's repo.
+
+---
+
+## 3. Where everything lives
+
+| Thing | ID / location |
+|---|---|
+| Terminal repo | `gabrielschmal-hub/Phoenix-Terminal`, **private** (it was public 2–10 Dec by mistake; it contains the trade books), branch `main` |
+| Phoenix repo (read only) | `gabrielschmal-hub/Project-Phoenix-` |
+| Terminal Supabase | project **`xxvtefgkkyrzglkgsspb`** ("phoenix-terminal", eu-west-1). Publishable key `sb_publishable_hqnUixV2d829RcRhTsU-qw_2OqyzCPx` |
+| Phoenix Supabase (read only) | `tinribrtctphlmfytgqo` (eu-west-1) |
+| Phoenix Wealth Supabase | `jbhhgxgkypjotyaqehzu`, **paused** 9 Dec. Restore within 90 days (by about 2 Mar 2027). Plan: move it into the terminal later. |
+| Website | Vercel project `phoenix-terminal` (team "Phoenix", Hobby), auto-deploys on every push to `main`. Publishes `web/`, plus `research/`, `wire/` and `outputs/charts/*.json` copied into `web/` at build (`vercel.json`). |
+| Free-plan limits | Supabase: 2 active projects, 500 MB per database. GitHub Actions: 2,000 min/month shared by the private repos. Check usage, since both Phoenix and the terminal run engines. |
+
+### Secrets (names only)
+
+- **Repo secrets (Phoenix-Terminal):**
+  - `SUPABASE_URL` (terminal project), `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_PROJECT_REF`, `NEW_PROJECT_REF`
+  - `NEW_DB_URL`, `NEW_FN_JWT`
+  - `OLD_SUPABASE_URL` and `OLD_SUPABASE_SERVICE_ROLE_KEY` (Phoenix's; kept for the daily comparison)
+  - `SUPABASE_ACCESS_TOKEN` (scoped: Edge Functions read/write, Project settings read-only)
+  - `FINNHUB_API_KEY` (**the terminal's own key**, separate from Phoenix's), `FRED_API_KEY`
+  - `OLD_DB_URL`: was to be deleted after the copy. Check that it's gone.
+- **Supabase function secrets (terminal project):**
+  - `GH_REPO` = `gabrielschmal-hub/Phoenix-Terminal`
+  - `GH_DISPATCH_TOKEN` (fine-grained token: Phoenix-Terminal only, Actions read/write)
+  - `FINNHUB_API_KEY` (the terminal's own)
+- **Vault:** `phoenix_fn_jwt` (used by the scheduled jobs to call the functions).
+- Phoenix's database password was reset on 9 Dec. Nothing in Phoenix uses it, and Phoenix kept running.
+
+---
+
+## 4. Architecture
+
+### Files in `web/` (about 3,500 lines)
+
+- **`index.html`** (2,560 lines): the whole app. Tabs: Mission Control, Screener, Stocks (chart), Options, MME, Tests, Portfolio, Research. Global state lives in `S`; `window.PXT` is a test handle (`PXT.S`).
+- **`chart.js`**: canvas chart.
+  - candles, indicators, drawings
+  - option overlays from the open date, with break-even tags
+  - GEX panel right of the price axis: `gexW`, `gexBins`, `drawGexPanel`; puts red on the left, calls green on the right, label "Puts | Calls"; scales with zoom
+  - volume profile by price (`st.ind.vp`), point of control in gold, same bins as GEX
+- **`px-core.js`**: data layer.
+  - `VIEWS`: about 31 named SQL views, e.g. `quotes`, `intra`, `mme_x`, `street`, `heatmap`, `my_opts`, `parity`
+  - cache settings `CACHE_MIN` and `LOW`
+  - adapters: MCP (artifact), REST (website) and mirror (shared copy)
+- **`px-standalone.js`**: website only.
+  - Supabase Auth (password or email OTP)
+  - shims `window.claude.use`:
+    - `mcp`: IBKR tools through the bridge RPCs `ibkr_request`/`ibkr_result`
+    - `db`: the `terminal_kv` table
+    - `user`
+  - `window.PXS` helpers: `fn` (call an edge function), `rpc`, `signStreet` (signed links to the private "street" bucket), `pushOn`, `signOut`
+- **`px-books.js`**: trade book normalisation.
+- **`config.js`**: `window.PX_CONFIG` with `supaUrl`, `supaKey`, `vapidPublic`.
+
+### Website data path
+
+- `PXCore.useRest` calls the RPC **`terminal_view(p_name, p_tk, p_tks)`**. It is generated from `VIEWS` by `tools/gen_views_sql.js` into `supabase/migrations/20261201000300_terminal_views.sql`, and checks `px_require_allowed()`.
+- **After changing `VIEWS`, run `node tools/gen_views_sql.js`.** The `terminal-db.yaml` workflow applies migrations on push.
+
+### Supabase (terminal project)
+
+- **Tables:** all 41 of Phoenix's tables (copied 9 Dec, with permissions and policies matching Phoenix), plus the terminal's own:
+  - `terminal_kv`: per-user saved data
+  - `ibkr_requests`
+  - `order_controls`, `order_requests`, `order_log`
+  - `parity_log`
+- **Storage:** private buckets `street` (88 files, read policy `street_read`) and `phoenix-archive` (76).
+- **Edge functions:**
+  - `quotes`: 5-minute Finnhub prices into `prices_live`/`prices_intraday`
+  - `screener_scan`
+  - `gh_dispatch`: starts workflows in Phoenix-Terminal. It refuses to run unless `GH_REPO` names the terminal's repo.
+  - `push`: web push
+  - **`chain`** (new): CBOE 15-min delayed option chains for signed-in allowed users. **Not yet verified from Supabase's servers.** If the Options tab shows "CBOE HTTP 403", move the chain download to a GitHub workflow.
+- **Scheduled jobs (pg_cron), all pointed at the terminal project:**
+  - Phoenix's 14 `phoenix-*` jobs: expire-freeze, fast-lane `*/5 4-22 * * 1-5`, mme-live, mme-hourly, mme-close, mme-x `1-59/15 4-22 * * 1-5`, sched-daily **`20 5 * * 1-5`** (moved 20 min after Phoenix's), sched-mme-s/w/shadow, sched-watchdog, screener-scan, screener-watchers, prune-intraday
+  - plus `terminal-ibkr-requests-expire`, `terminal-ibkr-requests-prune`, `terminal-orders-expire`
+- New Supabase projects **don't grant table access by default**. Every new table needs explicit `grant`s; see `20261209000100_terminal_grants.sql`.
+
+### Engine (GitHub Actions in Phoenix-Terminal)
+
+- It is Phoenix's engine (`phoenix.py`, `trading/`, `street_research.py` and others) running against the terminal's Supabase. Workflows: daily, phoenix-fast, mme-test, mme-x, signal_log, street-research, smart_money, briefing_gex, and so on.
+- The daily run commits `outputs/` (including `outputs/charts/*.json`), which redeploys the site.
+- Terminal-only workflows:
+  - `clone-phoenix-db.yaml`: one-time copy, already run
+  - `copy-storage.yaml`
+  - `terminal-db.yaml`: applies migrations on push
+  - `terminal-checks.yaml`
+  - `parity.yaml` with `tools/parity_check.py`: the daily comparison against Phoenix
+  - `supabase-deploy.yaml`: deploys functions on push
+- On 10 Dec Gabriel uploaded a new `phoenix.py` to Phoenix-Terminal directly. **During the parallel run, keep engine changes in step between the two repos.**
+
+### IBKR bridge (`bridge/`): not running yet
+
+- `phoenix_bridge.py` runs next to IBKR's Client Portal Gateway on Gabriel's computer.
+- It serves the 9 read tools, shaped like the connector's results.
+- Its order code sits behind the six locks above.
+- Setup is "step 9" in `TERMINAL.md`. **When it runs, IBKR data always takes priority over every fallback.**
+
+---
+
+## 5. Website without IBKR (built 9 Dec)
+
+`OWN()` is true on the website when IBKR isn't connected. The fallbacks:
+
+| Part | Source |
+|---|---|
+| Stock chart 1D/1W | engine chart files `/charts/SYM.json` (`ownFile`, `ownSeries`) + today's bar from `prices_live` (`ownToday`) |
+| Chart 5m/15m/1h | `prices_intraday` ticks bucketed (view `intra`; only names on the 5-minute watch list) |
+| Price header / sidebar | `prices_live` (5-min Finnhub), refreshed every 5 min |
+| Option chain + builder | CBOE delayed through the `chain` function (`ownExps`, `loadChainOwn`, `cboeInfo`, `cboeRows`) |
+| GEX windows 0DTE/7D/30D/monthly | `gexCboe` (gamma × OI × 100 × spot² × 0.01 / 1e6, $M per 1%) |
+| Mission Control tiles | `loadMkOwn`: SPX and TLT direct; NDX/RUT/DOW/GOLD/OIL/DXY moved by their ETF's % change (QQQ, IWM, DIA, GLD, USO, UUP), labelled "est. from …" |
+
+Limits:
+- European listings (CSSPX, SGLD, DBXP) have no 5-minute price on Finnhub's free plan.
+- `prices_live` covers about 145 active watch tickers.
+
+---
+
+## 6. Features as of 10 Dec (most recent first)
+
+- **Core v4 replaces the Phoenix long-term book** (`CORE4` const; `allPfs()` id `core4`; `core4AdviceHtml`). Source: artifact "Core v4 · Portfolio Report · 8 Dec 2026" (`a0e5aa1c-769e-4b98-b33b-d0000d8a0c12`).
+  - €17,000: CSSPX 54% (target 52, plus the CVX 2% parked), MA 5, AXP 4, GOOGL 3, JNJ 3, KO 3, CVX 0 (target 2, gated ≤ $168), SGLD 13, DBXP 15.
+  - Block bands: equities 72 ±5, gold 13 ±3, liquidity 15 ±3.
+  - Buy/trim gates in USD: MA 845/1040, AXP 451/556, GOOGL 364/448, JNJ 266/328, KO 94/116, CVX 168/208.
+  - Thesis-break triggers per stock.
+- **Sidebar watchlists**:
+  - MME and Core v4 built in; user lists to create, add (+ on the header), remove (× on the row), delete and fold
+  - saved in `terminal_kv` doc `watchlists`, plus localStorage `pxt_wlists`
+  - `renderWl`, `wlAll`, `wlSave`
+  - The ticker search no longer adds to the MME list.
+- **Ticker logos**:
+  - `logoHtml(t)` uses the Ticker Logos CDN (`https://cdn.tickerlogos.com/{domain}`, no key; a `LOGO_DOM` map of about 100 tickers)
+  - unknown or failed tickers fall back to a letter badge
+  - a MutationObserver adds logos to every `.tk` element
+  - the attribution "Logos by AllInvestView" in the sidebar is required by the service
+  - the CSP in `vercel.json` allows the host
+- **Gamma badge** (positive/negative vs the flip, live, with a toast when price crosses the flip). **GEX by strike** beside the chart with a DTE filter (`#gexSel`: off/auto/phx/d0/d7/d30/m1) and a Puts | Calls / Net mode. **Volume profile.**
+- **Compact sidebar status row** (`#sumBtn`), longer watchlist.
+- **MME-X** sub-tab under Tests; **Street research** table under Research (filters, signed PDF links).
+- **Symbol sync**: Stocks, Options, MME and Research follow the selected ticker.
+- **Option overlays from the open date.** The META iron condor 550/570 · 680/700 (exp 18 Dec 2026, opened 28 Oct) shows across the terminal ("My option trades").
+- **Ladder fit/drag; data timestamps**; Mission Control heat map as a market-cap treemap (`squarify`, `heatHtml`).
+- **Shared copy** for artifact viewers: the owner's page writes view results to the artifact db `phx/<key>`.
+
+---
+
+## 7. Open items and known issues
+
+1. **Verify CBOE from Supabase:** Options tab on META on the website should say "CBOE delayed quotes (15 min)".
+2. **Email sign-in codes:** templates can't be edited on Supabase's built-in email. To get a 6-digit code (needed for the iPhone home-screen app), set custom SMTP (Gmail app password) in the terminal project, then add `{{ .Token }}` to the Magic Link and Confirm signup templates. Built-in email allows only a few messages per hour.
+   - Auth URL config: Site URL `https://phoenix-terminal.vercel.app`, redirect `https://phoenix-terminal.vercel.app/**`.
+   - Gabriel and his dad were recreated with passwords on 9 Dec.
+3. **Bridge (step 9)** not set up, so there is no live IBKR on the website and no IBKR positions there.
+4. **Notifications** (web push) on the new site not yet re-subscribed; `push_subs` was emptied in the copy.
+5. **Parallel run → switch:** watch `parity_log` and the parity workflow. Then the switch, with both owners' dated go. After the switch: point the artifact's `SB_PROJECT` at `xxvtefgkkyrzglkgsspb`, delete the `OLD_SUPABASE_*` secrets, and retire `parity.yaml`.
+6. **Phoenix Wealth:** resume it or fold it into the terminal before about 2 Mar 2027. `api/ping.js` and `wealth/` still reference it.
+7. **GitHub Actions minutes:** both repos are private. Check usage after a few days.
+8. Legacy files in the repo still point at Phoenix but aren't used by the site: `phoenix_app.html`, `portfolio_builder.html`, `MacroFlow_Command_Dashboard.html`.
+9. European ETFs (CSSPX, SGLD, DBXP) show "—" in the sidebar; portfolio moves use the S&P 500 and gold as proxies. A free source for EU listings would fix this.
+
+---
+
+## 8. Ideas for the next chat (looks, design, features)
+
+Raw list, not yet agreed:
+
+- **Branding:** many labels still say "Phoenix …" (badges "PHOENIX 5-MIN QUOTE", "Phoenix view", "Phoenix daily brief"). Decide the terminal's own voice and name.
+- **Design system:** colours and type are inline CSS in `index.html`. The site is navy with orange accents; serif headings, monospace numbers. Consider extracting CSS variables and components, and tightening spacing on mobile.
+- **Sidebar:** drag to reorder lists and tickers, rename lists, a sort selector (by % change), mini sparklines, a scrollable list per group.
+- **Logos:** wider coverage (map more tickers, or a keyed service such as Brandfetch or logo.dev with a free publishable key), logos for European ETFs.
+- **Mission Control:** layout polish, a customisable tile set, an IV expected-range cone (offered earlier, not built).
+- **"Speculative upside" valuation chart:** multiple bands × earnings with estimates going forward. Not built: needs EPS history and estimates; Phoenix has only about 6 quarters.
+- **Core v4 page:** show the gates as a visual (price vs buy/trim bar), drift vs bands, the €300 monthly-buy suggestion, the thesis tracker with dated review lines.
+- **Mobile/PWA:** the home-screen app needs the email code (open item 2).
+
+---
+
+## 9. How to work on it (for the next chat)
+
+### Setup
+
+```bash
+# clone (the session needs the repo added: owner gabrielschmal-hub, repo Phoenix-Terminal)
+git clone https://github.com/gabrielschmal-hub/Phoenix-Terminal pt-repo && cd pt-repo
+node --check web/px-core.js web/chart.js web/px-standalone.js
+node tools/gen_views_sql.js        # after any change to VIEWS
+```
+
+### Browser tests (Playwright + Chrome, mocked data)
+
+The tests are in `tools/webtest/`:
+- `mock.js` / `mock12.js`: mocked connectors and data
+- `v14std.py`: website with IBKR connected
+- `v20own.py`: website without IBKR (CBOE, own data)
+- `v21run.py`: watchlists, Core v4, logos
+- `v12test.py` and `v15gex.py`: artifact mode
+
+The scripts use hard-coded paths (`/tmp/mock.js`, `/tmp/ownweb`, `/home/claude/phoenix-terminal`), so copy the mocks to `/tmp` and adjust the paths first. The website tests serve a copy of `web/` (plus a few `outputs/charts/*.json` in `charts/`) on localhost and intercept `https://test-ref.supabase.co/**`.
+
+### Artifact build from the repo page
+
+```python
+s=open('web/index.html').read()
+for l in ['<script src="config.js"></script>\n','<script src="px-standalone.js"></script>\n',
+          '<link rel="manifest" href="/manifest.webmanifest">\n','<link rel="apple-touch-icon" href="/icons/phoenix-180.png">\n',
+          '<meta name="apple-mobile-web-app-capable" content="yes">\n']: s=s.replace(l,'',1)
+s=s.replace('SB_PROJECT = "xxvtefgkkyrzglkgsspb";   // the terminal\'s own project (Phoenix: tinribrtctphlmfytgqo)','SB_PROJECT = "tinribrtctphlmfytgqo";')
+open('artifact/index.html','w').write(s)   # publish index.html + px-core.js (+ chart.js, px-books.js if changed)
+```
+
+Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, using the live version as `base_version`.
+
+### Deploy
+
+- Push to `main`. Vercel redeploys the site, and `supabase-deploy.yaml` redeploys functions when `supabase/functions/**` changes.
+- `terminal-db.yaml` applies migrations.
+- Commit messages end with the Co-Authored-By / Claude-Session lines.
+
+### Habits that worked
+
+- Test with mocks before publishing.
+- Screenshot every visual change.
+- Check the effect on Phoenix whenever a terminal job touches a shared outside service. The two projects once shared a Finnhub key and pushed each other over its limit.

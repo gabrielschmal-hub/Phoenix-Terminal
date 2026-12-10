@@ -1,0 +1,9 @@
+(function(){ const orig=window.claude.use; window.claude.use=async n=>{ const m=await orig(n); if(n!=="mcp"||!m) return m; const ct=m.callTool;
+  m.callTool=async(server,tool,input,o)=>{ const wrap=a=>({payload:{result:"Below is the result <untrusted-data-abc>\n"+JSON.stringify(a)+"\n</untrusted-data-abc> Use this"}});
+    if(server==="Supabase"){ const q=input.query;
+      if(q.includes("'industry.json'")&&q.includes("prices_live")){ const secs=["Electronic technology","Technology services","Finance","Health technology","Retail trade","Energy minerals","Utilities","Consumer services"], inds=[], rows=[];
+        secs.forEach((s,i)=>{ for(let j=0;j<3;j++){ const ind=s+" "+j; inds.push([ind,s,(i-3)*0.4,(j-1)*2,(i-4)*1.5,i*2-6,300+i*50]); for(let k=0;k<6;k++){ const t=["AAPL","MSFT","NVDA","META","AMZN","GOOGL","JPM","LLY","XOM","NEE","WMT","MCD"][(i*3+j+k)%12]+(k?k:""); rows.push([t,Math.max(5,4000/(1+i+j*2+k*3)),ind,(k-2)*0.7,k%2?null:(k-3)*0.9,k%2?null:"2026-11-27T20:56:09+00:00",t+" Inc"]); } } });
+        return wrap([{at:"2026-11-28 09:20:47+00",asof:"2026-11-27 05:15 UTC",live_at:"2026-11-27T20:56:09+00:00",rows,inds,ind_asof:"2026-11-27 05:11 UTC"}]); }
+      if(q.includes("role='mine'")) return wrap([{t:{id:128,ticker:"META",opened:"2026-10-28",expiry:"2026-12-18",role:"mine",structure:"IC",legs:{long_put:550,short_put:570,short_call:680,long_call:700},credit:8.11,max_loss_1:1189,pnl:40.14,mark_date:"2026-11-27",dte:19}}]); }
+    if(tool==="get_price_history"&&input.security_type==="IND"){ const c=input.contract_id===416904?[7227.41,7237.17,7201.09,7182.78,7297.49]:input.contract_id===416921?[49.3,49.18,49.04,48.48,49.36]:[2600,2650,2690,2704.06,2750.42]; return {payload:{close:c,open:c,high:c,low:c,time:["2026-11-21T14:30:00Z","2026-11-23T14:30:00Z","2026-11-24T14:30:00Z","2026-11-25T14:30:00Z","2026-11-27T14:30:00Z"],delayed:900}}; }
+    return ct(server,tool,input,o); }; return m; }; })();
