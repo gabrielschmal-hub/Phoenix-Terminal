@@ -671,6 +671,31 @@ nav.topnav{justify-content:flex-end;min-height:34px}
   .sidenav.col #tabSeg>button:not(.on){transition:height .42s var(--eOut),margin-top .42s var(--eOut),opacity .2s ease}
   .sidenav #tabSeg>button .chev{transition:opacity .25s ease}
 }
+/* ===== v17 · Portfolio polish and one type family ===== */
+:root{--mono:var(--sans);--serif:var(--disp)}
+body{font-variant-numeric:tabular-nums}
+.mc .brief h2{font-family:ui-serif,"New York",Lora,Georgia,serif}
+.panel:has(>.pfsw:only-child){padding:8px 10px!important}
+.pfsw{padding:0!important;align-items:center;row-gap:6px}
+.pfsw .mini{margin:0;min-height:32px}
+.pfsep{margin:0 2px 0 10px;line-height:32px}
+.etf .fgrid{background:transparent;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;gap:0;margin:16px 22px 0!important;padding:12px 0}
+.etf .fgrid>div{background:transparent;padding:0 14px;border-left:1px solid var(--line)}
+.etf .fgrid>div:first-child{border-left:0;padding-left:0}
+.etf .fgrid b{font:600 19px var(--disp);letter-spacing:-.01em}
+.etf .fgrid span{color:var(--inkLight)}
+.etfv b{font:700 30px var(--disp)!important;letter-spacing:-.02em}
+.advrow summary{color:var(--inkLight)!important;font-size:12.5px;cursor:pointer;list-style:none}
+.advrow summary::-webkit-details-marker{display:none}
+.advrow summary::before{content:"\203A";display:inline-block;margin-right:6px;transition:transform .2s var(--eOut,ease)}
+.advrow details[open]>summary::before{transform:rotate(90deg)}
+.advrow td{padding-top:0!important;border-top:0!important}
+@media(max-width:1320px){
+  .etf .gtable th:nth-child(2),.etf .gtable tr:not(.advrow)>td:nth-child(2){display:none}
+}
+@media(max-width:1180px){
+  .etf .gtable th:nth-child(11),.etf .gtable tr:not(.advrow)>td:nth-child(11),.etf .gtable th:nth-child(7),.etf .gtable tr:not(.advrow)>td:nth-child(7){display:none}
+}
 </style>
 </head>
 <body>
@@ -1096,7 +1121,7 @@ function renderTabs(){
   $("optTab").classList.toggle("nolive",!S.live&&!OWN()); $("optTab").classList.toggle("curveview",S.view==="curve"&&S.legs.length>0);
   if(S.tab==="options"&&((S.live&&S.conid)||OWN())&&!S.loadingChain&&(S.expsFor!==S.sym||(S.exps.length&&S.chainFor!==S.sym+":"+S.expId))){ S.loadingChain=true; setTimeout(()=>ensureOptions().finally(()=>S.loadingChain=false),0); }
   syncHash();
-  syncInds();
+  syncInds(); if(window.NAV&&!NAV.open&&S._lastTab!==S.tab) navTrack(480);
   if(S._lastTab!==S.tab){ tabEnter(S._lastTab,S.tab); S._lastTab=S.tab; const on=$("tabSeg").querySelector(".on"), ps=$("tabSeg"); if(on&&ps.scrollWidth>ps.clientWidth) ps.scrollTo({left:on.offsetLeft-ps.clientWidth/2+on.offsetWidth/2,behavior:"smooth"}); }
   for(const b of $("viewSeg").children) b.classList.toggle("on",b.dataset.v===S.view);
   moveInd($("viewSeg"));
@@ -2166,7 +2191,7 @@ for(const [id,key,fn] of [["scQ","scQ",()=>renderScreener()],["icQ","icQ",()=>re
 
 /* ================= v7: MISSION CONTROL, ORDER TICKETS (locked), PORTFOLIOS AS ETF PAGES ================= */
 Object.assign(S,{mcBrief:"daily",mcPf:null,pfModels:[],pfRef:null,dbNote:"",hist:{},qt:{},mo:{},inbox:null,order:null,ordTyped:"",ordConfirm:false,fit:{},fitQ:"",fitRank:null,ibPos:null,ibOrd:null,editDraft:null});
-const PAL=["#D37736","#4FA3E0","#3FBF77","#E8C34A","#B07CE8","#D9534F","#3FBFB0","#94A8BA","#E0904F","#6F8FD8"];
+const PAL=["#0A66E4","#64B5F6","#5E5CE6","#30B0C7","#E8B931","#AF52DE","#A2845E","#8E8E93","#F2994A","#1A3A6B"];
 const KIND=t=>/^(GLD|GLDM|IAU|SGLD|GOLD|GLDA)/.test(t)?"gold":/^(IBIT|BTCE|BTC|FBTC|ETHE)/.test(t)?"crypto":/^(DBXP|IBGS)$/.test(t)?"liq":/^(TLT|IEF|SHY|BND|AGG|IEI|VGLT)$/.test(t)?"bonds":/^(XEON|BIL|SGOV|SHV)$/.test(t)?"cash":/^(SPY|VOO|IVV|VWCE|VT|QQQ|IWM|DIA|VTI|ACWI|CSPX|CSSPX|SXR8)$/.test(t)?"index":"stock";
 const KIND_L={gold:"Gold",crypto:"Crypto",bonds:"Bonds",cash:"Cash",liq:"Liquidity (1–3y govt bonds)",index:"Equity index",stock:"Single stock"};
 /* Core v4 (approved model, 8 Dec 2026): targets, bands and price gates from the Core v4 report.
@@ -2365,7 +2390,7 @@ function etfHtml(P){
       <div class="etfv"><b>${money(C.tot,P.ccy)}</b><span class="${cls(C.d)}">${pc1(C.d)} today</span></div></div>
     <div class="fgrid" style="margin:10px 14px 0;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))"><div><span>Day</span><b class="${cls(C.d)}">${pc1(C.d)}</b></div><div><span>Week</span><b class="${cls(C.w)}">${pc1(C.w)}</b></div><div><span>Month</span><b class="${cls(C.m)}">${pc1(C.m)}</b></div><div><span>3 months</span><b class="${cls(C.m3)}">${pc1(C.m3)}</b></div><div><span>P&amp;L</span><b class="${cls(C.pnl)}">${moneyS(C.pnl,P.ccy)}</b></div><div><span>Volatility</span><b>${C.vol==null?"--":f0(C.vol*100)+"%"}</b></div><div><span>Max drawdown</span><b class="dn">${C.dd==null?"--":pc1(C.dd)}</b></div><div><span>Holdings</span><b>${C.rows.length}</b></div></div>
     <div class="etfg"><div><p class="lbl">Value, last 90 sessions, rebased to 100 · <b style="color:var(--gold)">━</b> portfolio <b style="color:var(--inkFade)">┅</b> S&amp;P 500</p><div class="eqfig" style="margin:0;height:220px"><svg id="etfSvg"></svg></div></div>
-      <div><p class="lbl">Allocation</p><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${donut(C.rows,130)}<div style="flex:1;min-width:140px">${Object.entries(byKind).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="pf-conc-row" style="grid-template-columns:96px 1fr 42px"><span class="ct">${esc(k)}</span><div class="cbar"><div class="cfill" style="width:${f0(v*100)}%;background:var(--gold)"></div></div><span class="cv">${pc(v)}</span></div>`).join("")}</div></div></div></div>
+      <div><p class="lbl">Allocation</p><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${donut(C.rows,130)}<div style="flex:1;min-width:140px">${Object.entries(byKind).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="pf-conc-row" style="grid-template-columns:96px 1fr 42px"><span class="ct">${esc(k)}</span><div class="cbar"><div class="cfill" style="width:${f0(v*100)}%;background:var(--inkLight)"></div></div><span class="cv">${pc(v)}</span></div>`).join("")}</div></div></div></div>
     <div class="chain" style="max-height:none"><table class="gtable"><thead><tr><th style="text-align:left">Holding</th><th style="text-align:left">Horizon</th><th>Weight</th><th>Target</th><th>Drift</th><th>Value</th><th>Last</th><th>Day</th><th>Week</th><th>Month</th><th>3M</th><th>P&amp;L</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <p class="mut" style="font-size:12px;margin:6px 14px 12px">Prices: ${esc(src||"reading…")}. Buy and Sell open a ticket preview; order sending is locked, so nothing is sent.</p></div>
   ${reb.length?`<details class="panel pfc" open><summary><span>Back to target</span><span class="mut num">${reb.length} trades</span></summary><div class="pfb"><table class="gtable"><thead><tr><th style="text-align:left">Holding</th><th style="text-align:left">Action</th><th>Amount</th><th>Shares at last</th></tr></thead><tbody>${reb.map(x=>`<tr><td><b>${esc(x.t)}</b></td><td class="${x.amt>0?"up":"dn"}">${x.amt>0?"Buy":"Sell"}</td><td style="text-align:right">${money(Math.abs(x.amt),P.ccy)}</td><td style="text-align:right">${f2(Math.abs(x.amt)/x.px,2)}</td></tr>`).join("")}</tbody></table><p class="mut" style="font-size:12px">What it would take to bring every weight back to target. Phoenix only acts on drifts outside its ±5-point band.</p></div></details>`:""}
