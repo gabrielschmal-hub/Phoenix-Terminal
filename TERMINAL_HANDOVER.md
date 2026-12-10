@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+- **Motion v14** (10 Dec, commit 69f3fae): CSS block "v14 · Motion" at the end of `<style>` plus helpers before `renderTabs()` (`moveInd`, `syncInds`, `tabEnter`, `dismissModal`). Sliding highlight on `#tabSeg` and `#viewSeg` (an `<i class="ind">` added at run time), pages slide in from the side of their tab (`--dx`), Mission Control cards rise in order, buttons give on press, the modal pops in (slides up on phone) and closes with an animation (only the Close button, backdrop and Escape; other closes stay instant), the last price flashes green/red on change (`S._tick`). Everything is off under `prefers-reduced-motion`. Timings are in the "Phoenix design rules" doc, Motion section.
+- **Design system v13** (10 Dec, commit a033fea): Apple-style light theme. Tokens in the CSS block "v13 · Phoenix design system" (light default, dark variant, theme key `pxt_theme2`); one blue accent (`--accent` #0A66E4) for the single primary button per screen; green/red only on numbers. Mission Control rebuilt on a 12-column grid (`.mc`, `ordersActionHtml()`), calmer heat map (`heatCol`), chart label collision fixes in `chart.js`. Rules: doc "Phoenix design rules" (claude.ai artifact HDEmmfHsu57i1eX6HZMJBa); mockups: design canvas WkAypCC7TmXZLUjb7PpKwz, "apple" page.
 - **Core v4 replaces the Phoenix long-term book** (`CORE4` const; `allPfs()` id `core4`; `core4AdviceHtml`). Source: artifact "Core v4 · Portfolio Report · 8 Dec 2026" (`a0e5aa1c-769e-4b98-b33b-d0000d8a0c12`).
   - €17,000: CSSPX 54% (target 52, plus the CVX 2% parked), MA 5, AXP 4, GOOGL 3, JNJ 3, KO 3, CVX 0 (target 2, gated ≤ $168), SGLD 13, DBXP 15.
   - Block bands: equities 72 ±5, gold 13 ±3, liquidity 15 ±3.
@@ -212,7 +214,7 @@ Limits:
 Raw list, not yet agreed:
 
 - **Branding:** many labels still say "Phoenix …" (badges "PHOENIX 5-MIN QUOTE", "Phoenix view", "Phoenix daily brief"). Decide the terminal's own voice and name.
-- **Design system:** colours and type are inline CSS in `index.html`. The site is navy with orange accents; serif headings, monospace numbers. Consider extracting CSS variables and components, and tightening spacing on mobile.
+- **Design (next steps agreed in direction, 10 Dec):** move navigation into the sidebar as in the Apple-style mockups; logo (no feathers, must work at 16 px); restyle the More sheet buttons; Analysis button wraps at 1280 px; option-chain caption still says "Gold line"; polish Portfolio and Tests inline styles; phone parity and a dark-mode check.
 - **Sidebar:** drag to reorder lists and tickers, rename lists, a sort selector (by % change), mini sparklines, a scrollable list per group.
 - **Logos:** wider coverage (map more tickers, or a keyed service such as Brandfetch or logo.dev with a free publishable key), logos for European ETFs.
 - **Mission Control:** layout polish, a customisable tile set, an IV expected-range cone (offered earlier, not built).
