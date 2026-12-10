@@ -656,6 +656,21 @@ nav.topnav{justify-content:flex-end;min-height:34px}
   .wl .wlg{width:auto;flex:none;border:0;padding:0 8px 0 2px;align-self:center;font-size:11px}
   .wl .wlg .sp,.wl .wlg .x{display:none}
 }
+/* ===== v16 · Folding page list: only the current page shows until you tap it ===== */
+@media(min-width:1101px){
+  .sidenav #tabSeg{gap:0}
+  .sidenav #tabSeg>button{height:34px;min-height:0!important;margin-top:1px;overflow:hidden}
+  .sidenav #tabSeg>button.moreTab{display:none!important}
+  .sidenav.col #tabSeg>button:not(.on){height:0;margin-top:0;opacity:0;pointer-events:none}
+  .sidenav #tabSeg>button .chev{margin-left:auto;width:7px;height:7px;border-right:1.6px solid var(--inkLight);border-bottom:1.6px solid var(--inkLight);transform:translateY(-2px) rotate(45deg);opacity:0;flex:none}
+  .sidenav.col #tabSeg>button.on .chev{opacity:1}
+  .hasInd>.ind.track{transition:none!important}
+}
+@media(min-width:1101px) and (prefers-reduced-motion:no-preference){
+  .sidenav #tabSeg>button{transition:height .42s var(--eOut),margin-top .42s var(--eOut),opacity .28s ease,background-color .2s,color .2s,transform .16s var(--eOut)}
+  .sidenav.col #tabSeg>button:not(.on){transition:height .42s var(--eOut),margin-top .42s var(--eOut),opacity .2s ease}
+  .sidenav #tabSeg>button .chev{transition:opacity .25s ease}
+}
 </style>
 </head>
 <body>
@@ -1053,6 +1068,27 @@ function dismissModal(){ const m=$("modal"); if(!m.classList.contains("show")) r
   m.classList.add("closing"); setTimeout(()=>{ if(m.classList.contains("closing")) m.classList.remove("show","closing"); },190); }
 addEventListener("resize",()=>syncInds());
 new MutationObserver(()=>$("modal").classList.remove("closing")).observe($("sheet"),{childList:true});
+/* v16 folding page list (desktop sidebar only) */
+var NAV={t:null,open:true};
+function navWide(){ return matchMedia("(min-width:1101px)").matches; }
+function navTrack(ms){ const seg=$("tabSeg"), ind=seg&&seg.querySelector(":scope>.ind"); if(!ind) return; ind.classList.add("track"); const t0=performance.now();
+  (function f(){ moveInd(seg); if(performance.now()-t0<ms) requestAnimationFrame(f); else { ind.classList.remove("track"); moveInd(seg); } })(); }
+function navSet(open){ const n=document.querySelector(".sidenav"); if(!n) return; NAV.open=open; n.classList.toggle("col",!open); $("tabSeg").setAttribute("aria-expanded",String(open));
+  const on=$("tabSeg").querySelector(":scope>button.on"); if(on) on.title=open?"":"Show all pages"; navTrack(480); }
+function navLater(){ clearTimeout(NAV.t); if(!navWide()) return; NAV.t=setTimeout(()=>{ if(NAV.hover) return; navSet(false); },5000); }
+(function(){ const seg=$("tabSeg"), n=document.querySelector(".sidenav"); if(!seg||!n) return;
+  for(const b of seg.querySelectorAll(":scope>button[data-t]")){ const c=document.createElement("i"); c.className="chev"; c.setAttribute("aria-hidden","true"); b.appendChild(c); }
+  seg.addEventListener("click",e=>{ if(!navWide()) return; const b=e.target.closest("button"); if(!b) return;
+    if(!NAV.open){ e.stopPropagation(); e.preventDefault(); navSet(true); navLater(); return; }
+    navLater(); },true);
+  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  if(fine){ n.addEventListener("mouseenter",()=>{ NAV.hover=true; clearTimeout(NAV.t); }); n.addEventListener("mouseleave",()=>{ NAV.hover=false; navLater(); }); }
+  n.addEventListener("focusin",()=>{ if(!NAV.open&&navWide()) navSet(true); clearTimeout(NAV.t); });
+  n.addEventListener("focusout",()=>navLater());
+  addEventListener("resize",()=>{ if(!navWide()&&!NAV.open) navSet(true); });
+  navLater();
+})();
+
 function renderTabs(){
   for(const b of $("tabSeg").children) b.classList.toggle("on",b.dataset.t===S.tab);
   for(const [t,id] of [["markets","mkTab"],["screener","scTab"],["chart","chartTab"],["options","optTab"],["mme","mmeTab"],["tests","tsTab"],["portfolio","pfTab"],["research","rsTab"]]) $(id).style.display=S.tab===t?"flex":"none";
