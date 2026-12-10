@@ -79,7 +79,7 @@ window.PXChart=function(wrap){
     return items.filter(o=>!o.hide&&(maxOff==null||Math.abs(o.y-o.y0)<=maxOff)); }
 
   /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
-  const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(84,st.W*0.24):Math.max(150,Math.min(280,st.W*0.24))):0;
+  const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(64,st.W*0.17):Math.max(150,Math.min(280,st.W*0.24))):0;
   function gexBins(){ const g=st.gex; if(!g||!g.rows||!g.rows.length) return null;
     const ks=g.rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b), stp=d.length?d[Math.floor(d.length/2)]:1;
     const px=Math.abs(yOf(R[0])-yOf(R[0]+stp)), f=px>=9?1:Math.ceil(9/Math.max(px,0.01)); const bin=stp*f;
@@ -102,15 +102,15 @@ window.PXChart=function(wrap){
     if(g.spot){ const y=yOf(g.spot); line(x0,y,W,y,C.ink,1,[2,3]); }
     // the three biggest strikes get their price
     ctx.font="10.5px ui-monospace,Menlo,monospace";
-    for(const r of [...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)){ const y=yOf(r.K), v=net?r.c+r.p:r.c+r.p; ctx.fillStyle=v>=0?C.up:C.dn; const t=fmt(r.K,r.K>=100?0:1); const tw=ctx.measureText(t).width; ctx.fillText(t,v>=0?x0+3:W-tw-3,y-bh/2-2); }
+    for(const r of [...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)){ const y=yOf(r.K), v=net?r.c+r.p:r.c+r.p; const t=fmt(r.K,r.K>=100?0:1); const tw=ctx.measureText(t).width; ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; ctx.fillStyle=v>=0?C.up:C.dn; ctx.fillText(t,x0+5,y+4); }
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
-    ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
-    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
+    ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,gw<110?18:g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
+    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(gw<110?"GEX":net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
     if(g.regime){ const t=g.regime==="pos"?"+γ":"−γ"; ctx.font="700 12px ui-monospace,Menlo,monospace"; const tw=ctx.measureText(t).width; ctx.fillStyle=g.regime==="pos"?C.up:C.dn; ctx.fillText(t,W-tw-6,L.t+12); }
-    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
-    if(g.total!=null){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
-    ctx.fillStyle=C.fade; const ft=net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
+    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; if(gw>=110) ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
+    if(g.total!=null&&gw>=110){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
+    ctx.fillStyle=C.fade; const ft=gw<110?"":net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
   function draw(){
     const W=st.W,H=st.H; if(!W||!H) return; L.r=66+gexW();
@@ -122,7 +122,7 @@ window.PXChart=function(wrap){
     // grid + price axis
     ctx.font="11px ui-monospace,Menlo,monospace"; const steps=Math.max(3,Math.floor(mh/60)), span=R[1]-R[0];
     const raw=span/steps, mag=10**Math.floor(Math.log10(raw)), nice=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw)||raw;
-    for(let p=Math.ceil(R[0]/nice)*nice;p<=R[1];p+=nice){ const y=yOf(p); line(L.l,y,W-L.r,y,C.line,1); ctx.fillStyle=C.fade; ctx.fillText(fmt(p,dec()),W-L.r+6,y+4); }
+    const GL=[]; for(let p=Math.ceil(R[0]/nice)*nice;p<=R[1];p+=nice){ const y=yOf(p); line(L.l,y,W-L.r,y,C.line,1); GL.push({y,t:fmt(p,dec())}); }
     // time axis
     const a=Math.max(0,Math.floor(st.start)), z=Math.min(b.length-1,Math.ceil(st.start+st.n));
     const every=Math.max(1,Math.round(90/w)); const intra=avgDt()<864e5*0.9;
@@ -172,11 +172,11 @@ window.PXChart=function(wrap){
     for(let i=a;i<=z;i++){ const x=xOf(i), k=b[i], up=k.c>=k.o, col=up?C.up:C.dn; line(x,yOf(k.h),x,yOf(k.l),col,1); const y1=yOf(Math.max(k.o,k.c)), y2=yOf(Math.min(k.o,k.c)); ctx.fillStyle=col; ctx.fillRect(x-w*0.36,y1,Math.max(1,w*0.72),Math.max(1,y2-y1)); }
     // Phoenix levels
     const LL=[];
-    if(st.ind.levels) for(const lv of st.levels){ const y=yOf(lv.p); if(y<L.t||y>mh) continue; line(L.l,y,W-L.r,y,lv.c,lv.w||1.2,lv.dash); if(lv.label) LL.push({y:y-9,x:L.l+4,txt:lv.label,c:lv.c,pr:lv.w||1}); }
+    if(st.ind.levels) for(const lv of st.levels){ const y=yOf(lv.p); if(y<L.t||y>mh) continue; line(L.l,y,W-L.r,y,lv.c,lv.w||1.2,lv.dash); if(lv.label) LL.push({y:y-9<L.t+26?y+11:y-9,x:L.l+4,txt:lv.label,c:lv.c,pr:lv.w||1}); }
     // trade marks
     if(st.ind.trades) for(const m of st.marks){
       const i=tIdx(m.t), x=xOf(i);
-      if(m.kind==="line"){ const x0=Math.max(L.l,x), y=yOf(m.p); if(y>=L.t&&y<=mh){ line(x0,y,W-L.r,y,m.c,1.4,m.dash); if(m.label) LL.push({y:y-9,x:x0+4,txt:m.label,c:m.c,pr:3}); } continue; }
+      if(m.kind==="line"){ const x0=Math.max(L.l,x), y=yOf(m.p); if(y>=L.t&&y<=mh){ line(x0,y,W-L.r,y,m.c,1.4,m.dash); if(m.label) LL.push({y:y-9<L.t+26?y+11:y-9,x:x0+4,txt:m.label,c:m.c,pr:3}); } continue; }
       const y=yOf(m.p); if(x<L.l||x>W-L.r) continue;
       ctx.fillStyle=m.c; ctx.beginPath(); if(m.kind==="buy"){ ctx.moveTo(x,y+4); ctx.lineTo(x-7,y+16); ctx.lineTo(x+7,y+16); } else { ctx.moveTo(x,y-4); ctx.lineTo(x-7,y-16); ctx.lineTo(x+7,y-16); } ctx.closePath(); ctx.fill();
       label(m.label,x+9,m.kind==="buy"?y+12:y-12,"rgba(0,0,0,.55)","#fff");
@@ -192,7 +192,9 @@ window.PXChart=function(wrap){
     if(st.ind.levels) for(const lv of st.levels) AT.push({y:yOf(lv.p),txt:fmt(lv.p,dec()),bg:lv.c,pr:1});
     for(const t of (st._optTags||[])) AT.push({y:yOf(t.p),txt:t.txt,bg:t.bg,pr:2});
     AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:last.c>=last.o?C.up:C.dn,pr:9});
-    for(const o of spread(AT,17,L.t+8,mh-8)) label(o.txt,st.W-L.r+2,o.y,o.bg,"#fff");
+    const ATs=spread(AT,17,L.t+8,mh-8); ctx.font="11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade;
+    for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<14)) ctx.fillText(g.t,W-L.r+6,g.y+4);
+    for(const o of ATs) label(o.txt,st.W-L.r+2,o.y,o.bg,"#fff");
     drawGexPanel(C);
     // RSI pane
     if(st.ind.rsi){ const top=mh+6, bot=H-L.b, ry=v=>top+(100-v)/100*(bot-top); line(L.l,top-3,W-L.r,top-3,C.line,1);
@@ -204,7 +206,8 @@ window.PXChart=function(wrap){
     if(hv&&hv.x>=L.l&&hv.x<=W-L.r){ line(hv.x,L.t,hv.x,H-L.b,C.fade,1,[4,4]); if(hv.y<mh){ line(L.l,hv.y,W-L.r,hv.y,C.fade,1,[4,4]); label(fmt(pOf(hv.y),dec()),W-L.r+2,hv.y,C.ink,C.bg); } }
     if(k){ const prev=b[Math.max(0,b.indexOf(k)-1)], ch=(k.c/prev.c-1)*100; ctx.font="12px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink;
       const d=new Date(k.t), ds=intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})+" NY":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
-      const txt=`${st.sym} ${st.tf}  ${ds}  O ${fmt(k.o,dec())} H ${fmt(k.h,dec())} L ${fmt(k.l,dec())} C ${fmt(k.c,dec())}  ${ch>=0?"+":""}${fmt(ch,2)}%`;
+      const room=W-L.r-L.l-14, pc=`${ch>=0?"+":""}${fmt(ch,2)}%`; let txt=`${st.sym} ${st.tf}  ${ds}  O ${fmt(k.o,dec())} H ${fmt(k.h,dec())} L ${fmt(k.l,dec())} C ${fmt(k.c,dec())}  ${pc}`;
+      if(ctx.measureText(txt).width>room) txt=`${st.sym} ${st.tf}  ${ds}  C ${fmt(k.c,dec())}  ${pc}`; if(ctx.measureText(txt).width>room) txt=`C ${fmt(k.c,dec())}  ${pc}`;
       ctx.fillStyle=C.bg; ctx.globalAlpha=.8; ctx.fillRect(L.l,L.t,Math.min(W-L.r-L.l,ctx.measureText(txt).width+10),18); ctx.globalAlpha=1; ctx.fillStyle=ch>=0?C.up:C.dn; ctx.fillText(txt,L.l+4,L.t+13); }
   }
 

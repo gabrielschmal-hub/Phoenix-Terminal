@@ -476,6 +476,100 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
 .optchip{cursor:pointer;border:1px solid rgba(211,119,54,.5)!important;background:rgba(211,119,54,.08)!important}.optchip.pick{border-color:rgba(79,163,224,.6)!important;background:rgba(79,163,224,.08)!important}
 @media(max-width:700px){.ladplot{height:300px}.ltag{width:64px;font-size:11px}.lbg{min-width:70px}}
 .wl button{flex:none}
+
+/* ===== v13 · Phoenix design system (see "Phoenix design rules"): Apple-style, light by default ===== */
+:root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  --serif:ui-serif,"New York","Lora",Georgia,serif;--mono:ui-monospace,"SF Mono","DM Mono",Menlo,monospace;
+  --r-card:18px;--r-ctl:999px;--r-in:10px;--gap:16px}
+:root,:root[data-theme=light]{--bg:#F5F4F0;--card:#FFFFFF;--card2:#F5F4F0;--rail:#ECEBE6;--line:rgba(60,60,67,.13);--line2:rgba(60,60,67,.22);--fill:rgba(120,120,128,.12);
+  --ink:#1D1D1F;--inkMed:#3A3A3C;--inkLight:#6E6E73;--inkFade:#6E6E73;--gold:#0A66E4;--accent:#0A66E4;--accentT:rgba(10,102,228,.12);
+  --green:#1F8F4E;--red:#D63B32;--pillUp:#34A853;--pillDn:#E5483D;--amber:#A8650A;--greenBg:rgba(31,143,78,.12);--redBg:rgba(214,59,50,.10);--amberBg:rgba(168,101,10,.12);--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);color-scheme:light}
+:root[data-theme=dark]{--bg:#000000;--card:#1C1C1E;--card2:#2C2C2E;--rail:#161618;--line:rgba(84,84,88,.55);--line2:rgba(120,120,128,.5);--fill:rgba(120,120,128,.24);
+  --ink:#F5F5F7;--inkMed:#D1D1D6;--inkLight:#AEAEB2;--inkFade:#98989D;--gold:#3B8BFF;--accent:#3B8BFF;--accentT:rgba(59,139,255,.18);
+  --green:#30D158;--red:#FF453A;--pillUp:#2DB34F;--pillDn:#E5483D;--amber:#FFB340;--greenBg:rgba(48,209,88,.14);--redBg:rgba(255,69,58,.14);--amberBg:rgba(255,179,64,.14);--shadow:none;color-scheme:dark}
+body{background:var(--bg);font:15px/1.5 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:0}
+h1,h2,h3,.etfh h2,.ana h2,.sheet h3,.tcard h4,.rcard h4,.comm h4,.fcard2 h3,details.sec>summary,details.pfc>summary,details.sub>summary,.cm-name,.ordh b,.pxv>b{font-family:var(--disp);letter-spacing:-.01em}
+.num,.qf b,.stats b,.pstrip b,.sm-stat .v,.fgrid b,.tile b,.ordg b,.ladstats b,.pf-m .mv,.pf-per .v,.fmet-v,.mm-strip b{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.chain td,.lado td,td.k{font-family:var(--mono);font-size:13px}
+button,select,input{font:500 13.5px var(--sans);color:var(--ink);letter-spacing:0}
+button{background:var(--fill);border:0;border-radius:var(--r-ctl);min-height:34px;padding:0 14px}
+button:hover{border-color:transparent;filter:brightness(.97)}
+button.on,.seg button.on,.qbtn.on,.pf-tf button.on,.wi .mini.on,.lbg button.on{background:var(--card)!important;color:var(--ink)!important;box-shadow:0 1px 3px rgba(0,0,0,.14)!important;border-color:transparent!important}
+select,input{background:var(--card);border:1px solid var(--line2);border-radius:var(--r-in)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accentT);outline-offset:1px}
+/* the one filled control: the primary action */
+.review,#buildBtn,.revsend{background:var(--accent);color:#fff;font-weight:600}
+.qb.buy,.qb.sell,#fsBtn,.send{background:var(--fill);color:var(--ink);border:0}.qb.buy{color:var(--green)}.qb.sell{color:var(--red)}
+.qb{border-radius:var(--r-ctl);min-height:36px;padding:0 18px}
+/* surfaces: white cards on a warm page, no borders */
+.panel,.card,.tcard,.rcard,.fcard2,.mme-graph,.tile,.ordp,.ocard,.pf-cm,.pf-m,.pf-per>div,.lock,.sheet{background:var(--card);border:0;border-radius:var(--r-card);box-shadow:var(--shadow)}
+.panel .tile,.panel .tcard,.panel .rcard,.panel .pf-m,.panel .ocard,.pf-council .pf-cm{box-shadow:none;background:var(--card2)}
+main{padding:20px 28px 28px;gap:var(--gap)}
+.tabsec{gap:var(--gap)}
+/* labels: sentence case, grey, never orange */
+.kick,.lbl,.mm-read b,.mm-note b.h,.fband .fb-k,th,.stats span,.pstrip span,.qf span,.fld span{font:500 12.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--inkLight)}
+:not(svg):not(svg *)[style*="color:var(--gold)"]:not(.nt-chip){color:var(--inkLight)!important}
+.tk{color:var(--ink);text-decoration:none;font-weight:600}.tk:hover{color:var(--accent)}
+a{color:var(--accent)}
+.chip,.chips2 span,.nt-chip,.optchip{border:0!important;background:var(--fill)!important;border-radius:999px;padding:3px 10px;color:var(--ink)}
+.chip.green,.chips2 .up{color:var(--green)}.chip.red,.chips2 .dn{color:var(--red)}.chip.amber{color:var(--amber)}
+.badge{border:0}.b-live{background:var(--greenBg)}.b-warn{background:var(--amberBg)}.b-bad{background:var(--redBg)}
+.comm,.pf-note,.fitc,.fband,.pxv,.optpick,.ladentry{border:0!important;border-radius:14px;background:var(--card2)}
+.warn{border:0;border-radius:14px;background:var(--redBg)}.info{border:0;border-radius:14px;background:var(--amberBg)}
+td{font-family:var(--sans);font-size:13.5px;border-bottom:1px solid var(--line)}
+.tmap{background:var(--card);border-radius:12px}.tm-sec,.tm-c{border:2px solid var(--card)}.tm-h{color:var(--inkLight);font:600 11px var(--sans)}.tm-c b{font-weight:600}.tm-c i{font-family:var(--sans)}
+.heat div{border-radius:10px}
+th{background:var(--card)}
+/* rail */
+.app{grid-template-columns:236px minmax(0,1fr)}.app.anaOpen{grid-template-columns:236px minmax(0,1fr) 300px}
+.rail{background:var(--rail);border:0;padding:18px 12px}
+.brand b{font:700 17px var(--disp)}.brand small{font:500 11px var(--sans);letter-spacing:0;text-transform:none}
+.wl button{border-radius:8px!important;border-left:0!important;min-height:32px}
+.wl button.cur{background:var(--accentT)!important}.wl button.cur b{color:var(--accent)}
+#wl button[data-s]{grid-template-columns:minmax(62px,1fr) auto 50px;gap:4px}#wl button[data-s] b{font:600 13px var(--sans)}
+.wlg{font:600 11.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--inkLight);border-top:0}.wlg .car{color:var(--inkLight)}
+/* navigation: one segmented control */
+#tabSeg{background:var(--fill);border:0;padding:3px}
+#tabSeg button{background:transparent;font:500 13.5px var(--sans);color:var(--ink);min-height:32px;padding:0 14px}
+/* quote header */
+.quote h1{font:700 32px/1.1 var(--disp)}.qf b{font-weight:600}
+/* charts keep their colours from the tokens; the flip line is the accent */
+/* Mission Control */
+.mc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.mc>*{min-width:0}.mc .s12{grid-column:span 12}.mc .s7{grid-column:span 7}.mc .s5{grid-column:span 5}.mc .s4{grid-column:span 4}
+.mc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}.mc-head small{display:block;font:400 13px var(--sans);color:var(--inkLight)}.mc-head h1{margin:0;font:700 32px/1.1 var(--disp)}
+.mc .panel{padding:20px 22px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+.mc .brief h2{font:600 30px/1.18 var(--serif);letter-spacing:-.005em;margin:2px 0 2px}.mc .brief .sf{font-size:15px;color:var(--inkLight);margin:0}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:10px}.chd b{font:600 15px var(--sans)}.chd span{font:400 13px var(--sans);color:var(--inkLight)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 64px 92px 84px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.mrow:first-child{border-top:0}
+.mrow>span:first-child{font:500 14px var(--sans)}.mrow .v{text-align:right;font:400 14px var(--sans)}.mrow svg{width:64px;height:24px}
+.pill{display:inline-block;text-align:right;min-width:76px;box-sizing:border-box;padding:3px 8px;border-radius:7px;color:#fff;font:600 13px var(--sans)}.pill.up{background:var(--pillUp)}.pill.dn{background:var(--pillDn)}
+.act{display:flex;align-items:center;gap:18px;padding:16px 20px!important;flex-direction:row!important}
+.act .ic{width:44px;height:44px;flex:none;border-radius:12px;background:var(--accentT);display:flex;align-items:center;justify-content:center;color:var(--accent);font:600 20px var(--sans)}
+.act .tx{flex:1;min-width:0}.act .tx b{font:600 15px var(--sans)}.act .tx div{font:400 14px var(--sans);color:var(--inkLight)}
+.act .review{min-height:44px;padding:0 22px}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}.stat3 b{display:block;font:600 26px/1.15 var(--disp);margin-top:2px}.stat3 p{margin:2px 0 0;font-size:13px;color:var(--inkLight)}
+.stamp{color:var(--inkLight)}.stamp.old{color:var(--amber)}
+@media(max-width:1100px){.app,.app.anaOpen{grid-template-columns:minmax(0,1fr)}.mc .s7,.mc .s5,.mc .s4{grid-column:span 12}}
+.pills{background:var(--fill);border:0;border-radius:999px;padding:3px}.pills button{font:500 13px var(--sans);color:var(--ink);background:transparent;min-height:30px;padding:0 14px}
+.mc .brief>.pills{float:none;align-self:flex-start;margin:0 0 2px!important}
+.pill{white-space:nowrap}
+.lock{background:var(--card)}.lockbox{border:0;background:var(--accentT)}
+/* ---- fixes kept from the first round ---- */
+.pxchips .chip,.chip{white-space:normal;max-width:100%}
+.railsum #sumBtn{flex-wrap:wrap;white-space:normal;row-gap:2px;padding:4px 8px;line-height:1.3}
+@media(max-width:700px){
+  main{padding:12px 12px 96px}
+  .toast{bottom:96px}
+  #tabSeg{background:var(--card)!important;border-radius:32px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+  #tabSeg button{font-size:12px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;min-height:44px}
+  .wl .wlg{width:auto;flex:none;border:0;padding:0 6px 0 2px;align-self:center;font-size:10.5px}
+  .wl .wlg .sp,.wl .wlg .x{display:none}
+  .mrow{grid-template-columns:minmax(0,1fr) 84px 80px}.mrow svg{display:none}
+  .act{flex-wrap:wrap}.act .review{width:100%}
+  .stat3{grid-template-columns:1fr}
+  .mc-head h1{font-size:28px}.mc .brief h2{font-size:22px}
+}
 </style>
 </head>
 <body>
@@ -1237,7 +1331,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#sumBtn")){ const c=
 function updateChart(){
   loadGex();
   const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?S.mme.rows[sym]:null;
-  if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"Support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"Resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#E8C34A",w:1.6,dash:[8,5],label:"Flip "+f2(+g.flip)});
+  if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"Support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"Resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#0A66E4",w:1.6,dash:[8,5],label:"Flip "+f2(+g.flip)});
     if(indState.gexwalls) for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); if(indState.gexwalls) for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
     if(indState.gexwalls&&g.em&&g.spot){ lv.push({p:+g.spot+ +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"+1 EM"}); lv.push({p:+g.spot- +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"−1 EM"}); } }
   if(r){ lv.push({p:+r.wall,c:"#3FBF77",w:1.6,label:"MME wall "+f2(+r.wall)}); lv.push({p:+r.band_hi,c:"#3FBF77",dash:[5,4],label:"Band top (wall + 0.25 EM)"}); lv.push({p:+r.flip,c:"#B07CE8",w:1.4,label:"Flip "+f2(+r.flip)});
@@ -1577,7 +1671,7 @@ function squarify(items,x,y,w,h){ const out=[], tot=items.reduce((a,b)=>a+b.v,0)
     for(const it of row){ const len=it.a/th; if(w>=h) out.push({...it,x,y:y+off,w:th,h:len}); else out.push({...it,x:x+off,y,w:len,h:th}); off+=len; }
     if(w>=h){ x+=th; w-=th; } else { y+=th; h-=th; } rest=rest.slice(row.length); }
   return out; }
-function heatCol(v){ if(v==null||!isFinite(v)) return "#3a3f4a"; const a=Math.min(1,Math.abs(v)/3); return v>=0?`rgb(${Math.round(48-20*a)},${Math.round(70+90*a)},${Math.round(60+20*a)})`:`rgb(${Math.round(80+150*a)},${Math.round(62-20*a)},${Math.round(68-20*a)})`; }
+function heatCol(v){ if(v==null||!isFinite(v)) return "#8E8C86"; const a=Math.min(1,Math.abs(v)/3), mix=(c)=>`rgb(${c.map((x,i)=>Math.round([118,115,108][i]+(x-[118,115,108][i])*a)).join(",")})`; return v>=0?mix([31,128,72]):mix([196,52,43]); }
 S.hm=null;
 function loadHeat(){ if(!S.mcp||S.hm&&(S.hm.loading||Date.now()-S.hm.at<10*60e3)) return; S.hm={...(S.hm||{}),loading:true,at:Date.now()};
   PXCore.get("heatmap").then(r=>{ S.hm={...(r&&r[0]||{}),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }).catch(e=>{ S.hm={err:errText(e),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }); }
@@ -1604,29 +1698,38 @@ function renderMarkets(){
   const a=(S.brief&&S.brief.auto)||{}, w=(S.brief&&S.brief.wire&&S.brief.wire.gabriel)||null;
   const sec=k=>a[k]&&(a[k].note||a[k].title)?`<div class="kick">${esc(a[k].kicker||k)}</div>${a[k].title?`<b style="font:700 16px var(--serif)">${esc(a[k].title)}</b>`:""}<p class="sf" style="font-size:14.5px">${richText(a[k].note||"")}</p>`:"";
   const bp=`<div class="pills" style="float:right;margin:-4px 0 6px 10px"><button data-mcbrief="daily" class="${S.mcBrief==="daily"?"on":""}">Daily</button><button data-mcbrief="weekly" class="${S.mcBrief==="weekly"?"on":""}">Weekly</button></div>`;
-  const brief=S.mcBrief==="weekly"?`<div class="panel brief" style="padding:16px 18px">${bp}${weeklyBriefHtml()}</div>`:`<div class="panel brief" style="padding:16px 18px">${bp}<div class="kick" style="margin-top:0">Phoenix daily brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>${ordersBriefHtml()}
+  const brief=S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}</div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
     ${a.markets&&a.markets.items?`<div class="chips2">${a.markets.items.map(it=>`<span class="${it.tone==="up"?"up":it.tone==="dn"?"dn":""}">${richText(it.html)}</span>`).join("")}</div>`:""}
-    ${sec("stance")}${sec("macro")}
+    ${sec("stance")||sec("macro")?`<details class="sub" style="margin:4px -22px 0;border-top:1px solid var(--line)"><summary>Stance and macro</summary><div style="padding:0 22px 6px">${sec("stance")}${sec("macro")}</div></details>`:""}
     ${w?`<details class="sub" style="margin:8px -18px 0"><summary>Your wire · ${esc(w.date||"")}</summary><div style="padding:0 18px 10px">${w.headline?`<b style="font:700 16px var(--serif)">${richText(w.headline)}</b>`:""}${w.recap?`<p class="sf" style="font-size:14.5px">${richText(w.recap.note)}</p>${(w.recap.items||[]).map(it=>`<p style="margin:4px 0;font-size:14px">${richText(it.html)}</p>`).join("")}`:""}${w.file?`<p><a href="${PHX_SITE+encodeURI(w.file)}" target="_blank" rel="noopener">Open the full wire ↗</a></p>`:""}</div></details>`:""}</div>`;
   const md=S.mk.macro_daily||{}, ins=md.instruments||{}, order=md.order||Object.keys(ins), NM={SPX:"S&P 500",NDX:"Nasdaq 100",DOW:"Dow",RUT:"Russell 2000",GOLD:"Gold",OIL:"WTI oil",DXY:"Dollar",BTC:"Bitcoin",US10Y:"10Y yield",TLT:"TLT",HYOAS:"HY spread"};
   const lastS=lastSessionDate(), ses=nySession().k;
-  const tiles=order.map(k=>{ const lv=S.mkLive[k], b=lv?lv.bars:((ins[k]||{}).bars||[]); if(b.length<2) return ""; const l=b[b.length-1].c, p=b[b.length-2].c, ch=(l/p-1)*100, ld=b[b.length-1].date;
+  let mkSrc=""; const tiles=order.map(k=>{ const lv=S.mkLive[k], b=lv?lv.bars:((ins[k]||{}).bars||[]); if(b.length<2) return ""; const l=b[b.length-1].c, p=b[b.length-2].c, ch=(l/p-1)*100, ld=b[b.length-1].date;
     const isLive=lv&&lv.live&&ses==="reg", crypto=k==="BTC", stale=!isLive&&!crypto&&ld<lastS;
     const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?"IBKR":"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
     const dec=k==="US10Y"||k==="HYOAS"?2:l>1000?0:2, unit=k==="US10Y"||k==="HYOAS"?"%":"";
-    return `<div class="tile ${ch>=0?"up":"dn"}"><span>${esc(NM[k]||k)}</span><b>${f2(l,dec)}${unit}</b> <span class="${cls(ch)}" style="display:inline">${ch>=0?"+":""}${f2(ch,2)}%</span>${spark(b.slice(-60))}${stampHtml(st,stale)}</div>`; }).join("");
+    if(!mkSrc) mkSrc=stampHtml(st,stale);
+    return `<div class="mrow" title="${esc(st)}"><span>${esc(NM[k]||k)}${stale?' <span class="stamp old" style="display:inline;font-size:11px">· '+esc(dShort(ld))+'</span>':''}</span>${spark(b.slice(-60))}<span class="v">${f2(l,dec)}${unit}</span><span style="text-align:right"><span class="pill ${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span></span></div>`; }).join("");
   const mc=S.mk.macro||{}, ds=S.mk.dayscore||{}, vx=S.mk.vix||{}, mAt=parseTs(S.mk.at), asOf=(x,d)=>stampHtml("Phoenix · "+(x&&(x.asof||x.date)?String(x.asof||x.date).slice(0,16):d?"updated "+new Date(d).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}):"date not on file"),!!(d&&Date.now()-d>4*864e5));
-  const regime=`<div class="panel" style="padding:12px 14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
-    <div><div class="kick" style="margin-top:0">Regime</div><b style="font:700 22px var(--serif)">${esc(String(mc.regime||"—").replace(/_/g," "))}</b><p class="mut" style="font-size:12px;margin:4px 0">confidence ${esc(mc.confidence??"—")} · ${esc(mc.secondary_tag||"")}</p>${asOf(mc,mAt)}</div>
-    <div><div class="kick" style="margin-top:0">Day score</div><b style="font:700 22px var(--mono)">${f2(+ds.score,1)}</b> <b class="${ds.score>=60?"up":ds.score>=40?"":"dn"}">${esc(ds.verdict||"")}</b><p class="mut" style="font-size:12px;margin:4px 0">${esc((ds.flags||[]).join(" · "))}</p>${asOf(ds,mAt)}</div>
-    <div><div class="kick" style="margin-top:0">VIX term</div><b style="font:700 22px var(--mono)">${f2(+vx.spot)}</b><p class="mut" style="font-size:12px;margin:4px 0">${(vx.futures||[]).map(f=>esc(f.label)+" "+f2(+f.value)).join(" · ")}</p>${asOf(vx,mAt)}</div></div>`;
+  const regime=`<div class="panel s12"><div class="stat3">
+    <div><div class="kick" style="margin-top:0">Regime</div><b>${esc(String(mc.regime||"—").replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b><p class="mut" style="font-size:12px;margin:4px 0">confidence ${esc(mc.confidence??"—")} · ${esc(mc.secondary_tag||"")}</p>${asOf(mc,mAt)}</div>
+    <div><div class="kick" style="margin-top:0">Day score</div><b>${f2(+ds.score,1)} <span class="${ds.score>=60?"up":ds.score>=40?"":"dn"}" style="font:600 14px var(--sans)">${esc(String(ds.verdict||"").toLowerCase())}</span></b><p class="mut" style="font-size:12px;margin:4px 0">${esc((ds.flags||[]).join(" · "))}</p>${asOf(ds,mAt)}</div>
+    <div><div class="kick" style="margin-top:0">VIX term</div><b>${f2(+vx.spot)}</b><p class="mut" style="font-size:12px;margin:4px 0">${(vx.futures||[]).map(f=>esc(f.label)+" "+f2(+f.value)).join(" · ")}</p>${asOf(vx,mAt)}</div></div></div>`;
   const ss=((S.mk.sectors||{}).sectors||[]).slice().sort((x,y)=>(+y.mcap_B||0)-(+x.mcap_B||0)), per=S.mkPer, mxA=Math.max(1,...ss.map(s=>Math.abs(+s[per]||0)));
   const tot=ss.reduce((t,s)=>t+(+s.mcap_B||0),0)||1;
-  const heat=ss.map(s=>{ const v=+s[per]||0, a=Math.min(1,.25+Math.abs(v)/mxA*.75), span=Math.max(2,Math.min(6,Math.round((+s.mcap_B||0)/tot*24))); return `<div style="grid-column:span ${span};background:${v>=0?`rgba(21,128,61,${a})`:`rgba(185,28,28,${a})`}"><span>${esc(s.sector)}</span><b>${v>=0?"+":""}${f2(v,1)}%</b></div>`; }).join("");
+  const heat=ss.map(s=>{ const v=+s[per]||0, a=Math.min(1,.25+Math.abs(v)/mxA*.75), span=Math.max(2,Math.min(6,Math.round((+s.mcap_B||0)/tot*24))); return `<div style="grid-column:span ${span};background:${heatCol(v>=0?a*3:-a*3)}"><span>${esc(s.sector)}</span><b>${v>=0?"+":""}${f2(v,1)}%</b></div>`; }).join("");
   const spdr=Object.entries(S.mk.spdr||{}).sort((x,y)=>(+y[1].m1||0)-(+x[1].m1||0)).map(([k,v])=>`<tr><td><b>${esc(k)}</b> <span class="mut">${esc(v.sector||"")}</span></td><td style="text-align:right" class="${cls(+v.m1)}">${f2(+v.m1,1)}%</td><td style="text-align:right" class="${cls(+v.m3)}">${f2(+v.m3,1)}%</td><td style="text-align:right">${v.above?'<span class="up">above</span>':'<span class="dn">below</span>'} 50-day</td></tr>`).join("");
-  loadPfEngine(); host.innerHTML=brief+mcPortfolioHtml()+myOptsHtml()+`<div class="kick" style="margin:6px 2px 0">Markets</div><div class="mkgrid">${tiles}</div>`+regime+
-    `<div class="panel" style="padding:12px 14px"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Heat map</b><span class="mut" style="font-size:12px">${per==="d1"?"every stock in Phoenix's universe":"industries"}, sized by market cap, grouped by sector · tap a stock to open it</span><span style="flex:1"></span><div class="pills" id="perSeg">${["d1","w1","m1","m3"].map(k=>`<button data-per="${k}" class="${k===per?"on":""}">${{d1:"1D",w1:"1W",m1:"1M",m3:"3M"}[k]}</button>`).join("")}</div></div>${heatHtml(per)}</div>`+
-    `<details class="panel sec"><summary><span>Sector ETFs vs their 50-day</span><span class="mut num">SPDR</span></summary><div class="secbody"><div class="chain"><table class="gtable"><thead><tr><th style="text-align:left">ETF</th><th>1M</th><th>3M</th><th>Trend</th></tr></thead><tbody>${spdr}</tbody></table></div></div></details>`;
+  const nyNow=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Rome"});
+  const markets=`<div class="panel s5"><div class="chd"><b>Markets</b><span>${mkSrc}</span></div><div>${tiles}</div></div>`;
+  loadPfEngine(); host.innerHTML=`<div class="mc"><div class="mc-head s12"><div><small>${esc(nyNow)}</small><h1>Mission Control</h1></div></div>`+brief+markets+ordersActionHtml()+regime+`<div class="s12">${mcPortfolioHtml()}</div><div class="s12">${myOptsHtml()}</div>`+
+    `<div class="panel s12"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Heat map</b><span class="mut" style="font-size:12px">${per==="d1"?"every stock in Phoenix's universe":"industries"}, sized by market cap, grouped by sector · tap a stock to open it</span><span style="flex:1"></span><div class="pills" id="perSeg">${["d1","w1","m1","m3"].map(k=>`<button data-per="${k}" class="${k===per?"on":""}">${{d1:"1D",w1:"1W",m1:"1M",m3:"3M"}[k]}</button>`).join("")}</div></div>${heatHtml(per)}</div>`+
+    `<details class="panel sec s12"><summary><span>Sector ETFs vs their 50-day</span><span class="mut num">SPDR</span></summary><div class="secbody"><div class="chain"><table class="gtable"><thead><tr><th style="text-align:left">ETF</th><th>1M</th><th>3M</th><th>Trend</th></tr></thead><tbody>${spdr}</tbody></table></div></div></details></div>`;
+}
+function ordersActionHtml(){
+  const td=nyToday(), pend=pendingOrders(), T=S.px.trades||[], filled=T.filter(t=>t.fill!=null&&t.d_open===td), closed=T.filter(t=>t.d_close===td&&t.status==="closed");
+  const card=o=>`<div class="panel act s12"><div class="ic" aria-hidden="true">&#9670;</div><div class="tx"><b>An order is waiting for you</b><div><span class="tk" data-route="order-${esc(o.id)}">${esc(o.ticker)}</span> · buy ${o.type==="LIMIT"?"limit "+f2(o.limit):"at market (~"+f2(o.limit)+")"} · stop ${f2(o.stop)}${o.r2?` · target ${f2(o.r2)}`:""} · MME arm ${esc(o.arm)}, decided ${esc(fmtWhen(o.decided))}</div></div><button class="review" data-route="order-${esc(o.id)}">Review order</button></div>`;
+  const extra=(filled.length?`<p class="sf" style="margin:0;font-size:14px"><b>Filled today:</b> ${filled.map(t=>`<span class="tk" data-route="stock-${esc(t.ticker.toLowerCase())}">${esc(t.ticker)}</span> ${f2(t.qty,1)} at ${f2(t.fill)} (arm ${esc(t.arm)}/${esc(t.acct)})`).join("; ")}.</p>`:"")+(closed.length?`<p class="sf" style="margin:0;font-size:14px"><b>Closed today:</b> ${closed.map(t=>`${esc(t.ticker)} ${t.r!=null?(t.r>0?"+":"")+f2(t.r)+"R":""} ${t.pnl!=null?moneyS(t.pnl,"USD"):""} (${esc(t.exit_reason||"")})`).join("; ")}.</p>`:"");
+  return (pend.length?pend.map(t=>card(orderFromTrade(t))).join(""):`<div class="panel act s12"><div class="ic" aria-hidden="true">&#10003;</div><div class="tx"><b>No orders waiting</b><div>MME has nothing for you today.</div></div></div>`)+(extra?`<div class="panel s12">${extra}</div>`:"");
 }
 
 /* ---------- Research ---------- */
@@ -2349,7 +2452,7 @@ function optGeom(legs,structure,credit){ const L=legs||{}, sp=num(L.short_put), 
 function optOverlays(sym){ const d=S.optOne[sym]; if(!d||d.loading) return []; const out=[];
   for(const t of (d.trades||[])){ if(t.role!=="mine"&&!indState.optsAll) continue; const g=optGeom(t.legs,t.structure,t.credit); if(!t.expiry) continue;
     const od=t.opened?new Date(Date.parse(t.opened+"T12:00:00Z")).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}):"";
-    out.push({id:"t"+t.id,openT:t.opened?Date.parse(t.opened+"T14:30:00Z"):null,expT:Date.parse(t.expiry+"T21:00:00Z"),lo:g.lo,hi:g.hi,be:g.be,c:t.role==="mine"?"211,119,54":"63,191,119",title:`${t.role==="mine"?"My trade":"Test trade"} · ${g.st} ${g.sp??""}${g.sp!=null&&g.sc!=null?"/":""}${g.sc??""} · ${f2(g.cr)} cr${od?" · opened "+od:""}${t.pnl!=null?" · "+(+t.pnl>=0?"+$":"−$")+f0(Math.abs(+t.pnl)):""}`}); }
+    out.push({id:"t"+t.id,openT:t.opened?Date.parse(t.opened+"T14:30:00Z"):null,expT:Date.parse(t.expiry+"T21:00:00Z"),lo:g.lo,hi:g.hi,be:g.be,c:t.role==="mine"?"10,102,228":"63,191,119",title:`${t.role==="mine"?"My trade":"Test trade"} · ${g.st} ${g.sp??""}${g.sp!=null&&g.sc!=null?"/":""}${g.sc??""} · ${f2(g.cr)} cr${od?" · opened "+od:""}${t.pnl!=null?" · "+(+t.pnl>=0?"+$":"−$")+f0(Math.abs(+t.pnl)):""}`}); }
   for(const p of (indState.optsAll?(d.picks||[]):[])){ const g=optGeom(p.legs,p.structure,p.credit); if(!p.expiry) continue; const ex=String(p.expiry);
     out.push({id:"p"+ex,expT:Date.parse((ex.length===8?ex.slice(0,4)+"-"+ex.slice(4,6)+"-"+ex.slice(6):ex)+"T21:00:00Z"),lo:g.lo,hi:g.hi,be:g.be,c:"79,163,224",title:`Phoenix pick · ${STRN[g.st]||g.st} · ${f2(g.cr)} cr`}); }
   return out; }
@@ -2479,8 +2582,8 @@ document.addEventListener("input",e=>{ if(e.target.id==="ladSl"){ S.lad.limit=+e
 document.addEventListener("change",e=>{ if(e.target.id==="ladTif") S.lad.tif=e.target.value; });
 
 /* ---------------- theme ---------------- */
-function setTheme(t){ document.documentElement.setAttribute("data-theme",t); try{ localStorage.setItem("pxt_theme",t); }catch(e){} for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===t); if(S.chain.length) renderAll(); chart.redraw(); }
-let th="dark"; try{ th=localStorage.getItem("pxt_theme")||"dark"; }catch(e){}
+function setTheme(t){ document.documentElement.setAttribute("data-theme",t); try{ localStorage.setItem("pxt_theme2",t); }catch(e){} for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===t); if(S.chain.length) renderAll(); chart.redraw(); }
+let th="light"; try{ th=localStorage.getItem("pxt_theme2")||"light"; }catch(e){}
 document.documentElement.setAttribute("data-theme",th); for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===th);
 $("themeSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setTheme(b.dataset.th); });
 
