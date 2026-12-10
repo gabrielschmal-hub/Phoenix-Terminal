@@ -158,6 +158,21 @@ input[type=range]{width:100%;accent-color:var(--gold);padding:0;border:0;backgro
 .rail{padding:12px 10px;gap:10px;height:100vh;position:sticky;top:0;overflow:hidden}
 .brand .mark{width:30px;height:30px}.brand b{font-size:17px}
 .wlbox{flex:1;min-height:0;display:flex;flex-direction:column}
+.logocred{display:block;font:10px var(--mono);color:var(--mut);text-decoration:none;margin:0 0 6px;opacity:.75}.logocred:hover{color:var(--gold)}
+.wlhead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 4px}.wlhead .lbl{margin:0}
+.wlg{display:flex;align-items:center;gap:6px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:6px 4px 4px;color:var(--ink2,var(--mut));font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-align:left}
+.wlg:first-child{border-top:0}.wlg .car{width:10px;color:var(--gold)}.wlg .n{color:var(--mut);font-weight:400}.wlg .sp{flex:1}
+.wlg .x{font-weight:400;letter-spacing:0;text-transform:none;color:var(--mut);padding:0 4px;border-radius:3px}.wlg .x:hover{color:var(--gold);background:var(--card2)}
+.wl button[data-s]{position:relative}.wl button[data-s] .rm{display:none;position:absolute;right:2px;top:50%;transform:translateY(-50%);background:var(--card2);color:var(--mut);padding:0 5px;border-radius:3px;font-size:11px}
+.wl button[data-s]:hover .rm{display:block}.wl .wlempty{font-size:11.5px;color:var(--mut);padding:4px 6px 8px}
+.wl form.wlform{display:flex;gap:4px;padding:4px 2px 8px}.wl form.wlform input{flex:1;min-width:0;font-size:12px;padding:4px 6px}
+.wl button[data-s] b{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden}
+.tlogo{display:inline-block;width:16px;height:16px;border-radius:4px;flex:none;object-fit:contain;background:#fff;vertical-align:-3px;margin-right:6px}
+.wl .tlogo{margin-right:0;width:14px;height:14px}
+i.tlogo{font:700 9px/16px var(--mono);font-style:normal;text-align:center;color:#fff;background:var(--tlc,#3a5876)}.wl i.tlogo{line-height:14px;font-size:8px}
+h1 .tlogo{width:26px;height:26px;border-radius:6px;vertical-align:-4px;margin-right:10px}h1 i.tlogo{font-size:13px;line-height:26px}
+#wl button[data-s]{grid-template-columns:minmax(0,1fr) auto 40px;gap:3px}#wl button[data-s] .chg{font-size:10.5px}.wl button .num{font-size:11px}.wl button b span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 .wl{overflow-y:auto;overflow-x:hidden;flex:1}
 .wl button{grid-template-columns:38px minmax(0,1fr) 46px;gap:4px;min-height:26px;padding:0 4px;font-size:12px}
 .wl button span{overflow:hidden;text-overflow:clip;text-align:right}
@@ -471,8 +486,8 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
     <div><b>Phoenix<span style="color:var(--gold)">.</span></b><small>TERMINAL</small></div>
   </div>
   <form id="symForm"><input id="symIn" placeholder="Ticker…" aria-label="Ticker" autocomplete="off" style="width:100%;text-transform:uppercase"></form>
-  <div class="wlbox"><p class="lbl">MME · 26</p><div class="wl" id="wl"></div></div>
-  <div class="railfoot">
+  <div class="wlbox"><div class="wlhead"><span class="lbl">Watchlists</span><button id="wlNew" class="mini" type="button" title="Create a watchlist">+ List</button></div><div class="wl" id="wl"></div></div>
+  <div class="railfoot"><a class="logocred" href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a>
     <div class="railsum"><button id="sumBtn" title="Connections and data checks: tap for details"><i class="dot" id="sumIb"></i>IBKR <i class="dot" id="sumSb"></i>PHX <span id="sumChk"></span> <span title="Orders locked: read-only">&#128274;</span></button><button id="thToggle" title="Dark / light">&#9681;</button></div>
     <div class="status"><i class="dot" id="ibDot"></i><span id="ibTxt">IBKR connecting…</span></div>
     <button id="connBtn" class="mini" style="display:none">Connect IBKR</button>
@@ -773,11 +788,45 @@ function metrics(){
   return {d,g,th,v,max:uProf?Infinity:mx,min:uLoss?-Infinity:mn,be,pop,net,nat,bp:uLoss?null:Math.abs(Math.min(mn,0))};
 }
 
+
+
+/* ---------- ticker logos: Ticker Logos CDN by AllInvestView (no key; attribution in the sidebar). Unknown or failed → a letter badge ---------- */
+const LOGO_DOM={AAPL:"apple.com",ALAB:"asteralabs.com",AMD:"amd.com",AMZN:"amazon.com",ARM:"arm.com",AVGO:"broadcom.com",CRWD:"crowdstrike.com",DELL:"dell.com",GOOG:"google.com",GOOGL:"google.com",HOOD:"robinhood.com",IBIT:"ishares.com",IBM:"ibm.com",INTC:"intel.com",LRCX:"lamresearch.com",META:"meta.com",MRVL:"marvell.com",MSFT:"microsoft.com",MU:"micron.com",NVDA:"nvidia.com",ORCL:"oracle.com",PLTR:"palantir.com",QCOM:"qualcomm.com",SNDK:"sandisk.com",SNOW:"snowflake.com",SOFI:"sofi.com",TSLA:"tesla.com",
+  MA:"mastercard.com",AXP:"americanexpress.com",JNJ:"jnj.com",KO:"coca-colacompany.com",CVX:"chevron.com",CSSPX:"ishares.com",SXR8:"ishares.com",CSPX:"ishares.com",SGLD:"invesco.com",DBXP:"xtrackers.com",XEON:"xtrackers.com",VWCE:"vanguard.com",
+  SPY:"ssga.com",QQQ:"invesco.com",IWM:"ishares.com",DIA:"ssga.com",GLD:"spdrgoldshares.com",TLT:"ishares.com",UBER:"uber.com",MP:"mpmaterials.com",NFLX:"netflix.com",JPM:"jpmorganchase.com",V:"visa.com",COIN:"coinbase.com",PYPL:"paypal.com",SHOP:"shopify.com",ADBE:"adobe.com",CRM:"salesforce.com",NOW:"servicenow.com",ASML:"asml.com",TSM:"tsmc.com",SMCI:"supermicro.com",ANET:"arista.com",PANW:"paloaltonetworks.com",NET:"cloudflare.com",DDOG:"datadoghq.com",
+  BAC:"bankofamerica.com",WMT:"walmart.com",COST:"costco.com",PEP:"pepsico.com",PG:"pg.com",XOM:"exxonmobil.com",LLY:"lilly.com",UNH:"unitedhealthgroup.com",ABBV:"abbvie.com",MRK:"merck.com",PFE:"pfizer.com",DIS:"disney.com",NKE:"nike.com",MCD:"mcdonalds.com",SBUX:"starbucks.com",BA:"boeing.com",CAT:"caterpillar.com",GE:"ge.com",GEV:"gevernova.com",HD:"homedepot.com",
+  BRK:"berkshirehathaway.com","BRK.B":"berkshirehathaway.com",GS:"goldmansachs.com",MS:"morganstanley.com",C:"citigroup.com",WFC:"wellsfargo.com",BLK:"blackrock.com",SCHW:"schwab.com",ABNB:"airbnb.com",RBLX:"roblox.com",RDDT:"reddit.com",APP:"applovin.com",MSTR:"strategy.com",RKLB:"rocketlabusa.com",IONQ:"ionq.com",VRT:"vertiv.com",CEG:"constellationenergy.com",VST:"vistracorp.com",OKLO:"oklo.com",PM:"pmi.com",WMB:"williams.com"};
+function logoHtml(t){ t=String(t||"").toUpperCase(); const d=LOGO_DOM[t]; if(d&&!S.logoBad?.[t]) return `<img class="tlogo" data-tl="${esc(t)}" src="https://cdn.tickerlogos.com/${d}" alt="" loading="lazy" referrerpolicy="no-referrer">`; return logoLetter(t); }
+function logoLetter(t){ let h=0; for(const c of t) h=(h*31+c.charCodeAt(0))%360; return `<i class="tlogo" style="--tlc:hsl(${h},38%,34%)" aria-hidden="true">${esc((t||"?").replace(/[^A-Z0-9]/g,"").slice(0,2)||"?")}</i>`; }
+document.addEventListener("error",e=>{ const im=e.target; if(im&&im.tagName==="IMG"&&im.classList.contains("tlogo")){ const t=im.dataset.tl||""; (S.logoBad=S.logoBad||{})[t]=1; im.outerHTML=logoLetter(t); } },true);
+/* put a logo left of every ticker link (.tk) the pages draw; the sidebar and the header draw their own */
+const TK_RE=/^[A-Z][A-Z0-9.]{0,6}$/;
+function logoSweep(root){ (root||document).querySelectorAll(".tk:not([data-lg])").forEach(el=>{ el.dataset.lg="1"; const t=(el.textContent||"").trim(); if(!TK_RE.test(t)||el.querySelector(".tlogo")) return; el.insertAdjacentHTML("afterbegin",logoHtml(t)); }); }
+let logoT=null; new MutationObserver(()=>{ if(logoT) return; logoT=setTimeout(()=>{ logoT=null; logoSweep(); },60); }).observe(document.body,{childList:true,subtree:true});
+/* ---------- watchlists (sidebar): MME and Core v4 built in, plus your own lists; each can be folded ---------- */
+S.wls={user:[],open:{mme:true,core:true},naming:false,adding:null};
+const CORE4_TKS=["CSSPX","MA","AXP","GOOGL","JNJ","KO","CVX","SGLD","DBXP"];
+function wlAll(){ return [{id:"mme",name:"MME",tks:WATCH,builtin:true},{id:"core",name:"Core v4",tks:CORE4_TKS,builtin:true},...S.wls.user]; }
+function wlTickers(){ return [...new Set(wlAll().flatMap(l=>l.tks))]; }
+function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; } }catch(e){} }
+async function wlSave(){ const d={user:S.wls.user,open:S.wls.open,updated:new Date().toISOString()}; try{ localStorage.setItem("pxt_wlists",JSON.stringify(d)); }catch(e){}
+  if(S.wlRef){ try{ await S.wlRef.set(d); }catch(e){} } }
+function wlAttach(db,uid){ try{ const ref=db.collection("data/users/"+uid).doc("watchlists"); S.wlRef=ref;
+  ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
+wlLoadLocal();
+function wlRow(s,listId,removable){ const w=S.wl[s]||{}, q=S.live&&WATCH.includes(s)?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
+  return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${logoHtml(s)}<span>${esc(s)}</span></b><span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
 /* ---------------- rendering ---------------- */
 function renderAll(){ renderWl(); renderQuote(); renderTabs(); renderView(); renderStats(); renderLegs(); renderAna(); if(S.tab==="phoenix") renderPhoenix(); if(S.tab==="options") renderOptPick(); renderOrderPanel(); renderPxView(); }
 function renderWl(){
-  $("wl").innerHTML = WATCH.map(s=>{ const w=S.wl[s]||{}, q=S.live?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
-    return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${esc(s)}</b><span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}</button>`; }).join("");
+  const el=$("wl"), keep=el.scrollTop, lists=wlAll(), inAny=wlTickers().includes(S.sym);
+  let h=S.wls.naming?`<form class="wlform" id="wlNewForm"><input id="wlNewName" maxlength="24" placeholder="New list name" autocomplete="off"><button class="mini">Create</button></form>`:"";
+  if(S.sym&&!inAny) h+=`<div class="wlg" style="cursor:default"><span class="car">•</span><span>Viewing</span></div>`+wlRow(S.sym,"",false);
+  for(const L of lists){ const open=S.wls.open[L.id]!==false;
+    h+=`<div class="wlg" data-wltog="${esc(L.id)}" role="button" title="${open?"Fold":"Unfold"} ${esc(L.name)}"><span class="car">${open?"▾":"▸"}</span><span>${esc(L.name)}</span><span class="n">${L.tks.length}</span><span class="sp"></span>${L.builtin?"":`<span class="x" data-wladd="${esc(L.id)}" title="Add ${esc(S.sym||"the ticker you're viewing")} to ${esc(L.name)}">+</span><span class="x" data-wldel="${esc(L.id)}" title="Delete this list">×</span>`}</div>`;
+    if(open) h+=L.tks.length?L.tks.map(s=>wlRow(s,L.id,!L.builtin)).join(""):`<div class="wlempty">Empty. Open a ticker, then tap <b>+</b> on this list's header to add it.</div>`; }
+  el.innerHTML=h; el.scrollTop=keep;
+  if(S.wls.naming){ const i=$("wlNewName"); if(i&&document.activeElement!==i) i.focus(); }
 }
 /* Gamma regime: live price against the gamma flip. Above the flip dealers are long gamma (they sell rallies and buy dips:
    moves tend to be damped); below it they are short gamma (they chase moves: moves tend to run). Recomputed on every price update. */
@@ -798,7 +847,7 @@ function renderQuote(){
   const sq=S.live?sessQuote(S.sym,lastQ,pctQ):null, dLab=sq&&sq.refDate?new Date(sq.refDate+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",timeZone:"UTC"}):"";
   const priceBlk=sq&&sq.phase!=="reg"&&sq.reg!=null?f(`Close${dLab?" "+dLab:""}`,f2(sq.reg))+f("Day %",sq.regPct==null?"--":sg(sq.regPct)+"%",cls(sq.regPct))+(sq.ext!=null?`<div class="qf ext"><span>${sq.phase==="post"?"After hours":sq.phase==="pre"?"Pre-market":"Extended"}</span><b>${f2(sq.ext)}</b></div><div class="qf ext"><span>${sq.phase==="post"?"AH %":"Pre %"}</span><b class="${cls(sq.extPct)}">${sg(sq.extPct)}%</b></div>`:"")
     :f("Last",lastQ==null?"—":f2(lastQ))+(S.live?f("Chg",ch.change==null?"--":sg(ch.change),cls(ch.change)):"")+f("Chg %",pctQ==null?"--":sg(pctQ)+"%",cls(pctQ));
-  $("quote").innerHTML = `<h1>${esc(S.sym)}</h1>`+priceBlk+(S.live?f("Bid",f2(ba.bid),"up")+f("Ask",f2(ba.ask),"dn")+f("IV",iv?f2(iv*100,1)+"%":f2(atmIv()*100,1)+"%")+(pct!=null?f("IV pct 52w",f0(pct*100)):"")+f("Volume",q.volume?.volume?f2(q.volume.volume/1e6,1)+"M":"--"):"")
+  $("quote").innerHTML = `<h1>${logoHtml(S.sym)}${esc(S.sym)}</h1>`+priceBlk+(S.live?f("Bid",f2(ba.bid),"up")+f("Ask",f2(ba.ask),"dn")+f("IV",iv?f2(iv*100,1)+"%":f2(atmIv()*100,1)+"%")+(pct!=null?f("IV pct 52w",f0(pct*100)):"")+f("Volume",q.volume?.volume?f2(q.volume.volume/1e6,1)+"M":"--"):"")
     +gammaBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
   const st=q["top-status"]?.status; const b=$("srcBadge");
   if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"PHOENIX 5-MIN QUOTE":"NO LIVE PRICE"; }
@@ -1006,7 +1055,18 @@ document.addEventListener("change",e=>{
   if(t.id==="allNames"){ S.px.allNames=t.checked; renderPhoenix(); }
   if(t.id==="sSide") S.stock.side=t.value; if(t.id==="sType") S.stock.type=t.value;
 });
-$("symForm").addEventListener("submit",e=>{ e.preventDefault(); const s=$("symIn").value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,""); if(s){ if(!WATCH.includes(s)) WATCH.unshift(s); $("symIn").value=""; loadSymbol(s); } });
+
+/* watchlist actions */
+$("wlNew").addEventListener("click",()=>{ S.wls.naming=!S.wls.naming; renderWl(); });
+document.addEventListener("submit",e=>{ if(e.target&&e.target.id==="wlNewForm"){ e.preventDefault(); const n=($("wlNewName").value||"").trim().slice(0,24); if(!n) return;
+  const id="u"+Date.now().toString(36); S.wls.user.push({id,name:n,tks:S.sym&&!wlTickers().includes(S.sym)?[S.sym]:[]}); S.wls.open[id]=true; S.wls.naming=false; wlSave(); renderWl(); loadPhxQuotes(); toastMsg(`Watchlist "${n}" created. Open any ticker and tap + on the list's header to add it.`); } });
+$("wl").addEventListener("click",e=>{ const t=e.target.closest("[data-wltog],[data-wladd],[data-wldel],[data-wlrm]"); if(!t) return; e.stopPropagation(); e.preventDefault(); const d=t.dataset;
+  if(d.wlrm){ const [id,tk]=d.wlrm.split("|"), L=S.wls.user.find(x=>x.id===id); if(L){ L.tks=L.tks.filter(x=>x!==tk); wlSave(); renderWl(); } return; }
+  if(d.wladd){ const L=S.wls.user.find(x=>x.id===d.wladd); if(L&&S.sym&&!L.tks.includes(S.sym)){ L.tks.push(S.sym); S.wls.open[L.id]=true; wlSave(); renderWl(); loadPhxQuotes(); toastMsg(`${S.sym} added to ${L.name}.`); } return; }
+  if(d.wldel){ if(t.dataset.armed!=="1"){ t.dataset.armed="1"; t.textContent="Delete?"; setTimeout(()=>{ if(t.isConnected){ t.dataset.armed=""; t.textContent="×"; } },3000); return; }
+    S.wls.user=S.wls.user.filter(x=>x.id!==d.wldel); wlSave(); renderWl(); return; }
+  if(d.wltog){ S.wls.open[d.wltog]=S.wls.open[d.wltog]===false; wlSave(); renderWl(); } },true);
+$("symForm").addEventListener("submit",e=>{ e.preventDefault(); const s=$("symIn").value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,""); if(s){ $("symIn").value=""; loadSymbol(s); } });
 setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · NY "+new Date().toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit"}); },1000);
 
 /* ================= CHART WORKSPACE ================= */
@@ -1862,9 +1922,33 @@ for(const [id,key,fn] of [["scQ","scQ",()=>renderScreener()],["icQ","icQ",()=>re
 /* ================= v7: MISSION CONTROL, ORDER TICKETS (locked), PORTFOLIOS AS ETF PAGES ================= */
 Object.assign(S,{mcBrief:"daily",mcPf:null,pfModels:[],pfRef:null,dbNote:"",hist:{},qt:{},mo:{},inbox:null,order:null,ordTyped:"",ordConfirm:false,fit:{},fitQ:"",fitRank:null,ibPos:null,ibOrd:null,editDraft:null});
 const PAL=["#D37736","#4FA3E0","#3FBF77","#E8C34A","#B07CE8","#D9534F","#3FBFB0","#94A8BA","#E0904F","#6F8FD8"];
-const KIND=t=>/^(GLD|GLDM|IAU|SGLD|GOLD|GLDA)/.test(t)?"gold":/^(IBIT|BTCE|BTC|FBTC|ETHE)/.test(t)?"crypto":/^(TLT|IEF|SHY|BND|AGG|IEI|VGLT)$/.test(t)?"bonds":/^(XEON|BIL|SGOV|SHV)$/.test(t)?"cash":/^(SPY|VOO|IVV|VWCE|VT|QQQ|IWM|DIA|VTI|ACWI|CSPX)$/.test(t)?"index":"stock";
-const KIND_L={gold:"Gold",crypto:"Crypto",bonds:"Bonds",cash:"Cash",index:"Equity index",stock:"Single stock"};
-const MACRO_OF={SPY:"SPX",VOO:"SPX",IVV:"SPX",QQQ:"NDX",IWM:"RUT",DIA:"DOW",GLD:"GOLD",GLDM:"GOLD",IAU:"GOLD",SGLD:"GOLD",IBIT:"BTC",BTCE:"BTC",TLT:"TLT"};
+const KIND=t=>/^(GLD|GLDM|IAU|SGLD|GOLD|GLDA)/.test(t)?"gold":/^(IBIT|BTCE|BTC|FBTC|ETHE)/.test(t)?"crypto":/^(DBXP|IBGS)$/.test(t)?"liq":/^(TLT|IEF|SHY|BND|AGG|IEI|VGLT)$/.test(t)?"bonds":/^(XEON|BIL|SGOV|SHV)$/.test(t)?"cash":/^(SPY|VOO|IVV|VWCE|VT|QQQ|IWM|DIA|VTI|ACWI|CSPX|CSSPX|SXR8)$/.test(t)?"index":"stock";
+const KIND_L={gold:"Gold",crypto:"Crypto",bonds:"Bonds",cash:"Cash",liq:"Liquidity (1–3y govt bonds)",index:"Equity index",stock:"Single stock"};
+/* Core v4 (approved model, 8 Dec 2026): targets, bands and price gates from the Core v4 report.
+   Chevron's 2% sits in CSSPX until its gate opens (≤ $168), so CSSPX starts at 54%. */
+const CORE4={value:17000,asof:"8 Dec 2026",bands:{eq:[0.72,0.05],gold:[0.13,0.03],liq:[0.15,0.03]},
+  holdings:[
+    {t:"CSSPX",name:"iShares Core S&P 500 (Acc) · IE00B5BMR087",block:"eq",target:0.52,w:0.54,job:"Index base; holds Chevron's 2% until its gate opens"},
+    {t:"MA",name:"Mastercard",block:"eq",target:0.05,w:0.05,buy:845,trim:1040,brk:"US card-routing law passes, or net revenue growth under 8% for two quarters"},
+    {t:"AXP",name:"American Express",block:"eq",target:0.04,w:0.04,buy:451,trim:556,brk:"net write-offs above 3%, a federal card-rate cap, or two guidance cuts in a row"},
+    {t:"GOOGL",name:"Alphabet",block:"eq",target:0.03,w:0.03,buy:364,trim:448,brk:"Search growth under 5% for two quarters, Cloud backlog shrinking, or a forced Chrome/Android divestiture"},
+    {t:"JNJ",name:"Johnson & Johnson",block:"eq",target:0.03,w:0.03,buy:266,trim:328,brk:"talc settlement rejected, operational growth under 4% for a year, or 2030 targets cut"},
+    {t:"KO",name:"Coca-Cola",block:"eq",target:0.03,w:0.03,buy:94,trim:116,brk:"organic growth under 4% for two quarters, or a large IRS tax-case loss"},
+    {t:"CVX",name:"Chevron (gated slot)",block:"eq",target:0.02,w:0,buy:168,trim:208,gated:true,brk:"Brent under $55 for a quarter, dividend not covered by free cash flow for a year, or a large acquisition"},
+    {t:"SGLD",name:"Invesco Physical Gold ETC · IE00B579F325",block:"gold",target:0.13,w:0.13,job:"Crisis and currency diversifier"},
+    {t:"DBXP",name:"Xtrackers Eurozone Govt Bond 1–3 (1C) · LU0290356871",block:"liq",target:0.15,w:0.15,job:"Liquidity and rebalancing reserve; never below 5%"}]};
+function core4AdviceHtml(r,P,C){
+  const h=r.h, p=r.p||{}, out=[], B=CORE4.bands, blk=h.block, bw=(C&&C.rows||[]).filter(x=>x.h.block===blk).reduce((a,x)=>a+x.wNow,0), bn={eq:"Equities",gold:"Gold",liq:"Liquidity"}[blk], [bt,bb]=B[blk]||[];
+  if(bt!=null) out.push(`<b>Block band:</b> ${bn} target ${pc(bt)}, band ${pc(bt-bb)}–${pc(bt+bb)}; now ${pc(bw)}${bw<bt-bb?": below the band, so the next €300 and a rebalance go here":bw>bt+bb?": above the band, so rebalance back to target, new money first":": inside the band, no trade"}. Checked at each monthly buy on euro closing prices.`);
+  if(h.buy){ const L=p.last;
+    out.push(`<b>Price gate:</b> buy at or below $${f0(h.buy)}, trim back to target above $${f0(h.trim)}${L?`; last ${f2(L)} is ${L<=h.buy?`<span class="up">inside the buy zone</span>`:L>=h.trim?`<span class="dn">above the trim level</span>`:`<span class="amber">between the two: hold, no new money</span>`}`:""}.${h.gated?` The 2% stays in CSSPX until the price reaches $${f0(h.buy)}.`:""}`);
+    if(!h.gated) out.push(`<b>Stock band:</b> target ${pc(h.target)} ±1.5 points triggers a review, not a trade. Hard caps: 6% direct, 8% total including what CSSPX holds.`);
+    out.push(`<b>Thesis breaks if:</b> ${esc(h.brk)}. Any of these means a written review within 10 trading days: hold, reduce or exit.`); }
+  else if(blk==="liq") out.push(`<b>Floor:</b> never below 5% of the portfolio. Yields about 3.3% to maturity, taxed at 12.5%; a 1-point rate rise costs about 1.8%.`);
+  else if(blk==="gold") out.push(`<b>Role:</b> held through stress, not sold into it. It fails only when equities and gold fall together (liquidity crises).`);
+  else if(h.t==="CSSPX") out.push(`<b>New money:</b> €300 a month goes to the block furthest below target; inside equities to the stock furthest below target that passes its buy gate, otherwise here.`);
+  return `<ul class="adv">${out.map(x=>`<li>${x}</li>`).join("")}</ul>`; }
+const MACRO_OF={CSSPX:"SPX",SXR8:"SPX",SPY:"SPX",VOO:"SPX",IVV:"SPX",QQQ:"NDX",IWM:"RUT",DIA:"DOW",GLD:"GOLD",GLDM:"GOLD",IAU:"GOLD",SGLD:"GOLD",IBIT:"BTC",BTCE:"BTC",TLT:"TLT"};
 const PU_ALIAS={XEON:"XEON.DE",BTCE:"BTCE.DE",SGLD:"SGLD.L"};
 const HOR_L={long:"Long term",medium:"Medium term",short:"Short term"};
 const pc=v=>v==null||!isFinite(v)?"--":f0(v*100)+"%", pc1=v=>v==null||!isFinite(v)?"--":(v>0?"+":"")+f2(v*100,1)+"%";
@@ -1878,7 +1962,7 @@ async function initDb(){
   try{ if(!window.claude||typeof window.claude.use!=="function"){ S.dbNote="Saved on this device only (open on claude.ai to sync)."; return; }
     const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]); const uid=user&&await user.id();
     if(!db||!uid){ S.dbNote="Saved on this device only."; return; }
-    const ref=db.collection("data/users/"+uid).doc("portfolios"); S.pfRef=ref;
+    const ref=db.collection("data/users/"+uid).doc("portfolios"); S.pfRef=ref; wlAttach(db,uid);
     const timer=setTimeout(()=>{ S.dbNote="Saved portfolios can't be reached yet; showing this device's copy."; rerenderPf(); },10000);
     ref.onSnapshot(snap=>{ if(!snap.metadata.fromCache){ clearTimeout(timer); S.dbNote=""; } const d=snap.exists?snap.data():null; if(d&&Array.isArray(d.items)) S.pfModels=JSON.parse(JSON.stringify(d.items)); rerenderPf(); },
       e=>{ clearTimeout(timer); S.pfRef=null; S.dbNote="Saved portfolios are unavailable here ("+((e&&e.code)||"error")+"); using this device's copy."; rerenderPf(); });
@@ -1894,9 +1978,8 @@ function rerenderPf(){ if(S.tab==="portfolio") renderPortfolio(); if(S.tab==="ma
 /* ---------- the portfolios: Phoenix long-term book, IBKR account, and your saved models ---------- */
 function allPfs(){
   const out=[], pp=S.pfe&&S.pfe.pp;
-  if(pp&&pp.lt&&(pp.lt.core||[]).length){ const R=pp.rules||{}, satW=R.core_satellite??0.2, sat=pp.lt.satellite||[], coreW=sat.length?1-satW:1;
-    out.push({id:"lt",name:"Phoenix long-term book",ccy:"EUR",value:R.default_eur||10000,src:"phoenix",note:`${pp.lt.core_src||""} · core ${pc(coreW)}, satellites ${pc(sat.length?satW:0)} (Phoenix rule)`,
-      holdings:[...(pp.lt.core||[]).map(c=>({t:c.t,w:c.w*coreW,target:c.w*coreW,horizon:"long",note:c.note||""})),...sat.map(c=>({t:c.t,name:c.name,w:satW/sat.length,target:satW/sat.length,horizon:"medium",note:c.industry||""}))]}); }
+  out.push({id:"core4",name:"Core v4",ccy:"EUR",value:CORE4.value,src:"core4",note:`approved ${CORE4.asof} · equities 72%, gold 13%, liquidity 15%`,
+    holdings:CORE4.holdings.map(h=>({...h,horizon:"long",note:h.job||""}))});
   if(Array.isArray(S.ibPos)&&S.ibPos.length){ const rows=S.ibPos.map(p=>{ const t=String(p.symbol||p.ticker||p.contractDesc||"").split(" ")[0].toUpperCase(), q=+(p.position??p.quantity??0), px=+(p.mktPrice??p.marketPrice??p.last_price??0), mv=+(p.mktValue??p.market_value??(q*px)), cost=+(p.avgCost??p.avgPrice??p.average_cost??0);
       return {t,qty:q,mv,cost:cost||null,px:px||null,upl:p.unrealizedPnl!=null?+p.unrealizedPnl:null,horizon:PXCore.MME26.includes(t)?"short":(KIND(t)==="stock"?"medium":"long")}; }).filter(r=>r.t&&r.mv);
     const tot=rows.reduce((a,r)=>a+Math.abs(r.mv),0)||1; out.push({id:"ibkr",name:"IBKR account",ccy:"USD",value:tot,src:"ibkr",note:"live from Interactive Brokers · refreshes every minute",holdings:rows.map(r=>({...r,w:Math.abs(r.mv)/tot,target:null}))}); }
@@ -1910,6 +1993,7 @@ async function histFor(t){
   if(S.hist[t]) return S.hist[t]; S.hist[t]={loading:true,bars:[]};
   let bars=[], src="";
   if(S.live&&S.mcp&&!S.mcp.phoenixOnly){ try{ const id=await resolveConid(t); if(id){ bars=toBars(await ib("get_price_history",{contract_id:id,security_type:"STK",step:"ONE_DAY",period:"ONE_YEAR",outside_rth:false},{prio:"low"})); src="IBKR"; } }catch(e){} }
+  if(bars.length<25&&OWN()){ const f=await ownFile(t), b=ownSeries(f,"daily"); if(b.length>25){ bars=b; src="engine chart file"; } }
   if(bars.length<25){ const k=MACRO_OF[t], mb=k&&S.mk&&S.mk.macro_daily&&S.mk.macro_daily.instruments&&S.mk.macro_daily.instruments[k]; if(mb&&(mb.bars||[]).length>25){ bars=mb.bars.map(b=>({t:Date.parse(b.date),c:+b.c})).filter(b=>isFinite(b.t)&&isFinite(b.c)); src="Phoenix "+k+" index (proxy)"; } }
   S.hist[t]={bars,src}; return S.hist[t];
 }
@@ -1924,7 +2008,7 @@ function ensureQuotes(tks){ if(!S.mcp) return; const want=[...new Set(tks.flatMa
 function perfOf(t){
   const h=S.hist[t], b=h&&h.bars||[], q=S.qt[t]||S.qt[PU_ALIAS[t]], mo=S.mo[t]||S.mo[PU_ALIAS[t]];
   if(b.length>=2){ const n=b.length-1, L=b[n].c, at=k=>b[Math.max(0,n-k)].c, hi=Math.max(...b.slice(-90).map(x=>x.c)), tr=b.slice(-15).filter(x=>x.h!=null&&x.l!=null);
-    const atr=tr.length>5?tr.reduce((a,x)=>a+(x.h-x.l),0)/tr.length:null; return {last:L,d:L/at(1)-1,w:L/at(5)-1,m:L/at(21)-1,m3:L/at(63)-1,dd:L/hi-1,atr,src:h.src}; }
+    const atr=tr.length>5?tr.reduce((a,x)=>a+(x.h-x.l),0)/tr.length:null; return {last:/proxy/.test(h.src||"")?null:L,d:L/at(1)-1,w:L/at(5)-1,m:L/at(21)-1,m3:L/at(63)-1,dd:L/hi-1,atr,src:h.src}; }
   if(q){ return {last:+q.last,d:q.chg_pct!=null?+q.chg_pct/100:null,w:null,m:mo&&mo.length?+mo[mo.length-1].ret:null,m3:null,dd:null,atr:null,src:"Phoenix quote"}; }
   return null;
 }
@@ -1948,6 +2032,7 @@ function computePf(P){
 
 /* ---------- what to do if: commentary built from Phoenix's own rules and today's numbers ---------- */
 function adviceHtml(r,P){
+  if(P&&P.src==="core4") return core4AdviceHtml(r,P,computePf(P));
   const pp=S.pfe&&S.pfe.pp, R=(pp&&pp.rules)||{}, band=R.drift_band??0.05, cap=R.risky_cap??0.15, tac=R.tactical||{}, D=(pp&&pp.dial)||{}, h=r.h, p=r.p||{}, out=[], t=esc(h.t);
   const sd=R.split_default||{}, ss=R.split_stress||{}, sp=o=>`core ${pc(o.core)} · tactical ${pc(o.tactical)} · risky ${pc(o.risky)} · cash ${pc(o.cash)}`;
   if(h.horizon==="long"){ const tg=h.target;
@@ -2031,7 +2116,7 @@ function etfHtml(P){
   const reb=P.src!=="ibkr"?C.rows.filter(r=>r.h.target!=null&&r.p&&r.p.last).map(r=>({t:r.h.t,amt:(r.h.target-r.wNow)*C.tot,px:r.p.last})).filter(x=>Math.abs(x.amt)>C.tot*0.005):[];
   const src=[...new Set(C.rows.map(r=>r.p&&r.p.src).filter(Boolean))].join(" · ");
   const fit=S.fit[P.id]||{}, rank=S.fitRank&&S.fitRank.id===P.id?S.fitRank:null;
-  return `<div class="panel etf"><div class="etfh"><div><div class="kick" style="margin-top:0">${esc(P.src==="phoenix"?"Phoenix portfolio":P.src==="ibkr"?"Broker account":"Your watch portfolio")} · ${esc(P.ccy)}</div><h2>${esc(P.name)}</h2><p class="mut" style="font-size:12.5px;margin:2px 0">${esc(P.note)}</p></div>
+  return `<div class="panel etf"><div class="etfh"><div><div class="kick" style="margin-top:0">${esc(P.src==="core4"?"Your long-term core":P.src==="phoenix"?"Phoenix portfolio":P.src==="ibkr"?"Broker account":"Your watch portfolio")} · ${esc(P.ccy)}</div><h2>${esc(P.name)}</h2><p class="mut" style="font-size:12.5px;margin:2px 0">${esc(P.note)}</p></div>
       <div class="etfv"><b>${money(C.tot,P.ccy)}</b><span class="${cls(C.d)}">${pc1(C.d)} today</span></div></div>
     <div class="fgrid" style="margin:10px 14px 0;grid-template-columns:repeat(auto-fit,minmax(100px,1fr))"><div><span>Day</span><b class="${cls(C.d)}">${pc1(C.d)}</b></div><div><span>Week</span><b class="${cls(C.w)}">${pc1(C.w)}</b></div><div><span>Month</span><b class="${cls(C.m)}">${pc1(C.m)}</b></div><div><span>3 months</span><b class="${cls(C.m3)}">${pc1(C.m3)}</b></div><div><span>P&amp;L</span><b class="${cls(C.pnl)}">${moneyS(C.pnl,P.ccy)}</b></div><div><span>Volatility</span><b>${C.vol==null?"--":f0(C.vol*100)+"%"}</b></div><div><span>Max drawdown</span><b class="dn">${C.dd==null?"--":pc1(C.dd)}</b></div><div><span>Holdings</span><b>${C.rows.length}</b></div></div>
     <div class="etfg"><div><p class="lbl">Value, last 90 sessions, rebased to 100 · <b style="color:var(--gold)">━</b> portfolio <b style="color:var(--inkFade)">┅</b> S&amp;P 500</p><div class="eqfig" style="margin:0;height:220px"><svg id="etfSvg"></svg></div></div>
@@ -2144,7 +2229,7 @@ const INIT_HASH=/[?&]pane=mmetest/.test(location.search)&&(!location.hash||locat
 function route(hh){ const h=decodeURIComponent((typeof hh==="string"?hh:(location.hash||"")).replace(/^#/,"")).toLowerCase(); S.hashReady=true; if(!h){ syncHash(); return false; } let m;
   if((m=h.match(/^order-(\d{1,9})$/))){ openOrderById(+m[1]); return true; }
   if((m=h.match(/^stock-([a-z0-9.]{1,9})$/))&&okTk(m[1].toUpperCase())){ S.tab="chart"; S.asset="stock"; loadSymbol(m[1].toUpperCase()); return true; }
-  if((m=h.match(/^pf-([a-z0-9_-]{1,40})$/))){ S.pfAcct="pf:"+m[1]; goTab("portfolio"); return true; }
+  if((m=h.match(/^pf-([a-z0-9_-]{1,40})$/))){ S.pfAcct="pf:"+(m[1]==="lt"?"core4":m[1]); goTab("portfolio"); return true; }
   if(HASH_TABS[h]){ goTab(HASH_TABS[h]); return true; } return false; }
 window.addEventListener("hashchange",route);
 
@@ -2192,8 +2277,8 @@ document.addEventListener("toggle",e=>{ if(e.target.dataset&&e.target.dataset.pf
 
 /* ================= v8: Phoenix view, phone tabs, Phoenix quotes as the second price source ================= */
 function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
-function loadPhxQuotes(){ if(!S.mcp) return; PXCore.get("quotes",WATCH).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
-  if(!S.live){ for(const r of rows) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; renderAll(); } PXCore.runCrossChecks(); }).catch(()=>{}); }
+function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
+  for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
 setInterval(()=>{ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } },300000);
 function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!=="chart"){ el.innerHTML=""; return; }
   const sym=S.sym, m=mmeRow(sym); if(S.smart[sym]===undefined) loadSmart(sym);
