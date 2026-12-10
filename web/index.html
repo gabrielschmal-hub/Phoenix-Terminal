@@ -611,6 +611,51 @@ th{background:var(--card)}
 @keyframes pxTickUp{0%{background:rgba(52,168,83,.28)}100%{background:transparent}}
 @keyframes pxTickDn{0%{background:rgba(229,72,61,.26)}100%{background:transparent}}
 .tickUp,.tickDn{border-radius:6px}
+/* ===== v15 · Sidebar navigation, tighter page rhythm ===== */
+.ni{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:none}
+.ni circle{fill:currentColor;stroke:none}
+.sidenav{order:0}
+nav.topnav{justify-content:flex-end;min-height:34px}
+.tabsec>:empty{display:none}
+.pxv{margin:0!important;background:var(--card)!important;border-radius:18px!important;padding:14px 18px!important;box-shadow:var(--shadow);gap:8px 10px}
+.pxv>b{display:inline-flex;align-items:center;gap:7px}
+.pxv>b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--inkFade);flex:none}
+.pxv.green>b::before{background:var(--green)}.pxv.red>b::before{background:var(--red)}.pxv.amber>b::before{background:#E8A33D}.pxv.gold>b::before{background:var(--accent)}
+.pxv .pxchips{width:100%;display:flex;flex-wrap:wrap;gap:6px}
+.pxv .pxchips .chip{margin:0}
+.moregrid button{border:0!important;background:var(--fill)!important;border-radius:12px!important;font:500 15px var(--sans)!important;color:var(--ink);display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left}
+.moregrid button[data-gotab]::after,.moregrid button[data-morechk]::after{content:"\203A";margin-left:auto;color:var(--inkLight);font-size:20px;line-height:1}
+.moregrid .ni{display:block;color:var(--inkLight)}
+.sheet{border:0!important;border-radius:20px!important}
+.sheet #mClose{background:var(--fill);border:0;border-radius:999px;padding:0 18px}
+@media(min-width:1101px){
+  .sidenav{margin:2px -2px 0}
+  .sidenav #tabSeg{display:flex;flex-direction:column;align-items:stretch;gap:1px;background:transparent!important;padding:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}
+  .sidenav #tabSeg>button{display:flex;align-items:center;gap:11px;justify-content:flex-start;min-height:34px;padding:0 10px;border-radius:10px;font:500 14px var(--sans);color:var(--ink);text-align:left}
+  .sidenav #tabSeg .ni{display:block;color:var(--inkLight);transition:color .2s}
+  .sidenav #tabSeg>button.on .ni{color:var(--accent)}
+  .sidenav #tabSeg>button.on{font-weight:600}
+  .sidenav #tabSeg .moreTab{display:none!important}
+  .sidenav #tabSeg .tl{display:inline}.sidenav #tabSeg .ts{display:none}
+  .sidenav #tabSeg>.ind{box-shadow:0 1px 2px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.05)}
+  :root[data-theme=dark] .sidenav #tabSeg>.ind{background:rgba(255,255,255,.1);box-shadow:none}
+}
+@media(hover:hover) and (min-width:1101px){.sidenav #tabSeg>button:not(.on):hover{background:rgba(0,0,0,.045)}:root[data-theme=dark] .sidenav #tabSeg>button:not(.on):hover{background:rgba(255,255,255,.06)}}
+@media(min-width:701px) and (max-width:1100px){
+  .sidenav #tabSeg{overflow-x:auto;scrollbar-width:none;max-width:100%}
+  .sidenav #tabSeg::-webkit-scrollbar{display:none}
+}
+@media(max-width:700px){
+  #tabSeg{padding:5px 6px!important}
+  #tabSeg>button{flex-direction:column;gap:2px;display:flex;align-items:center;justify-content:center;min-height:52px!important;font:500 10.5px var(--sans)!important;color:var(--inkLight)!important;padding:0 2px!important}
+  #tabSeg>button.on{color:var(--accent)!important}
+  #tabSeg .ni{display:block;width:23px;height:23px;stroke-width:1.6}
+  #tabSeg>button[data-moretabs]{display:flex!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+  .wl .wlg{width:auto;flex:none;border:0;padding:0 8px 0 2px;align-self:center;font-size:11px}
+  .wl .wlg .sp,.wl .wlg .x{display:none}
+}
 </style>
 </head>
 <body>
@@ -621,6 +666,7 @@ th{background:var(--card)}
     <div><b>Phoenix<span style="color:var(--gold)">.</span></b><small>TERMINAL</small></div>
   </div>
   <form id="symForm"><input id="symIn" placeholder="Ticker…" aria-label="Ticker" autocomplete="off" style="width:100%;text-transform:uppercase"></form>
+  <nav class="sidenav" aria-label="Sections"><div class="pills" id="tabSeg" role="tablist"><button data-t="markets" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.2-5"/><circle cx="12" cy="16" r="1.3"/></svg><span class="tl">Mission Control</span><span class="ts">Mission</span></button><button data-t="screener" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/></svg><span class="tx">Screener</span></button><button data-t="chart" class="on" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 15.5l4.2-5 3.6 3 6.2-7.5"/></svg><span class="tx">Stocks</span></button><button data-t="options" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg><span class="tx">Options</span></button><button data-t="mme" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l5-2.5 6 2.5 5-2.5v13.5l-5 2.5-6-2.5-5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="tx">MME</span></button><button data-t="tests" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v5.5l-5 8.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3.5"/><path d="M7.5 15h9"/></svg><span class="tx">Tests</span></button><button data-t="portfolio" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8.5h8.5"/><path d="M20.5 12A8.5 8.5 0 1 1 12 3.5"/></svg><span class="tx">Portfolio</span></button><button data-t="research" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span class="tx">Research</span></button><button class="moreTab" data-moretabs="1" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span class="tx">More</span></button></div></nav>
   <div class="wlbox"><div class="wlhead"><span class="lbl">Watchlists</span><button id="wlNew" class="mini" type="button" title="Create a watchlist">+ List</button></div><div class="wl" id="wl"></div></div>
   <div class="railfoot"><a class="logocred" href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a>
     <div class="railsum"><button id="sumBtn" title="Connections and data checks: tap for details"><i class="dot" id="sumIb"></i>IBKR <i class="dot" id="sumSb"></i>PHX <span id="sumChk"></span> <span title="Orders locked: read-only">&#128274;</span></button><button id="thToggle" title="Dark / light">&#9681;</button></div>
@@ -636,8 +682,7 @@ th{background:var(--card)}
 </aside>
 
 <main>
-  <nav class="tabs topnav" aria-label="Sections">
-    <div class="pills" id="tabSeg" role="tablist"><button data-t="markets" role="tab"><span class="tl">Mission Control</span><span class="ts">Mission</span></button><button data-t="screener" role="tab">Screener</button><button data-t="chart" class="on" role="tab">Stocks</button><button data-t="options" role="tab">Options</button><button data-t="mme" role="tab">MME</button><button data-t="tests" role="tab">Tests</button><button data-t="portfolio" role="tab">Portfolio</button><button data-t="research" role="tab">Research</button><button class="moreTab" data-moretabs="1" role="tab">More</button></div>
+  <nav class="tabs topnav" aria-label="Toolbar">
     <span style="flex:1"></span>
     <span class="badge" id="srcBadge"></span>
     <span class="qtop mut" id="qTop"></span><button id="bellBtn" class="mini" title="Orders and notifications">Inbox <b id="bellN" class="bell" style="display:none"></b></button>
@@ -1033,7 +1078,7 @@ function renderView(){
       const spot=!spotDone&&r.K>=S.spot; if(spot) spotDone=true;
       rows+=`<tr class="${r.K<S.spot?"itmC":"itmP"}${spot?" spot":""}"><td class="c hide-s">${f0(r.c.itm*100)}%</td><td class="c hide-s">${r.c.oi==null?"--":f0(r.c.oi)}</td><td class="c px bid${sel("C",r.K,-1)}" data-t="C" data-k="${r.K}" data-q="-1">${f2(r.c.bid)}</td><td class="c px ask${sel("C",r.K,1)}" data-t="C" data-k="${r.K}" data-q="1">${f2(r.c.ask)}</td><td class="k">${f2(r.K,r.K%1?1:0)}</td><td class="p px bid${sel("P",r.K,-1)}" data-t="P" data-k="${r.K}" data-q="-1">${f2(r.p.bid)}</td><td class="p px ask${sel("P",r.K,1)}" data-t="P" data-k="${r.K}" data-q="1">${f2(r.p.ask)}</td><td class="p hide-s">${r.p.oi==null?"--":f0(r.p.oi)}</td><td class="p hide-s">${f0(r.p.itm*100)}%</td></tr>`;
     }
-    P.innerHTML=`<div class="chain"><table><thead><tr><th class="hide-s">ITM %</th><th class="hide-s">Open int</th><th>Call bid (sell)</th><th>Call ask (buy)</th><th style="text-align:center">Strike</th><th>Put bid (sell)</th><th>Put ask (buy)</th><th class="hide-s">Open int</th><th class="hide-s">ITM %</th></tr></thead><tbody>${rows}</tbody></table></div><div class="note">Click a bid to sell, an ask to buy. Gold line = spot ${f2(S.spot)}. ITM % and IV are Black-Scholes model values on the quotes shown.</div>${note}`;
+    P.innerHTML=`<div class="chain"><table><thead><tr><th class="hide-s">ITM %</th><th class="hide-s">Open int</th><th>Call bid (sell)</th><th>Call ask (buy)</th><th style="text-align:center">Strike</th><th>Put bid (sell)</th><th>Put ask (buy)</th><th class="hide-s">Open int</th><th class="hide-s">ITM %</th></tr></thead><tbody>${rows}</tbody></table></div><div class="note">Click a bid to sell, an ask to buy. Blue line = spot ${f2(S.spot)}. ITM % and IV are Black-Scholes model values on the quotes shown.</div>${note}`;
     const sr=P.querySelector("tr.spot"), box=P.querySelector(".chain"); if(sr&&box) box.scrollTop=Math.max(0,sr.offsetTop-box.clientHeight/2);
     return;
   }
@@ -2440,7 +2485,7 @@ document.addEventListener("change",e=>{ const x=e.target, dr=S.editDraft; if(dr&
 document.addEventListener("toggle",e=>{ if(e.target.dataset&&e.target.dataset.pfsec==="edit") S.editOpen=e.target.open; },true);
 
 /* ================= v8: Phoenix view, phone tabs, Phoenix quotes as the second price source ================= */
-function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
+function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
   for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
 setInterval(()=>{ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } },300000);
@@ -2496,7 +2541,7 @@ function sessTick(){ const ss=nySession(), el=$("sessLine"); if(!el) return; con
   el.innerHTML=`<i class="sdot ${ss.k}"></i>${SESS_L[ss.k]}${nxt?` · ${nxt}`:""}`; if(S._sess!==ss.k){ const was=S._sess; S._sess=ss.k; if(was){ S.rc={}; loadRegCloses(); renderAll(); } } }
 setInterval(sessTick,30000);
 function openMoreTabs(){ const ib=$("ibTxt").textContent, sb=$("sbTxt").textContent, th=document.documentElement.getAttribute("data-theme");
-  $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${l}</button>`).join("")}</div>
+  $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div>
     ${window.PXS?PXS.moreHtml():""}<div class="kick">Status</div><p style="font-size:13.5px;margin:2px 0">${esc(ib)}</p><p style="font-size:13.5px;margin:2px 0">${esc(sb)}</p><p style="font-size:13.5px;margin:2px 0">&#128274; Orders locked · read-only</p>
     <div class="moregrid" style="margin-top:8px"><button data-morechk="1">Checks · ${esc($("chkSum").textContent)}</button><button data-moreth="${th==="dark"?"light":"dark"}">${th==="dark"?"Light":"Dark"} theme</button></div>
     <div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
