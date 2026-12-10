@@ -570,6 +570,47 @@ th{background:var(--card)}
   .stat3{grid-template-columns:1fr}
   .mc-head h1{font-size:28px}.mc .brief h2{font-size:22px}
 }
+/* ===== v14 · Motion. Every movement explains something: where you went, what you pressed, what changed. Brief, ease-out, never in the way. */
+:root{--eOut:cubic-bezier(.22,.8,.24,1);--eSpring:cubic-bezier(.3,1.25,.45,1)}
+.hasInd{position:relative;isolation:isolate}
+.hasInd>button{position:relative;z-index:1}
+.hasInd>button.on{background:transparent!important;box-shadow:none!important}
+.hasInd>.ind{position:absolute;left:0;top:0;width:0;height:0;z-index:0;pointer-events:none;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14);border-radius:999px;opacity:0}
+.hasInd>.ind.vis{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+  button{transition:transform .16s var(--eOut),background-color .2s,color .2s,box-shadow .2s,border-color .2s}
+  button:active:not(:disabled){transform:scale(.96);transition-duration:.06s}
+  .wl button:active,.mrow:active{transform:scale(.985)}
+  .hasInd>.ind.ready{transition:transform .38s var(--eSpring),width .38s var(--eSpring),height .3s var(--eOut),opacity .2s}
+  .tabsec.enter{animation:pxSlide .3s var(--eOut) backwards}
+  #mkTab.enter{animation:pxFade .2s var(--eOut) backwards}
+  #mkTab.enter .mc>*{animation:pxRise .45s var(--eOut) backwards}
+  #mkTab.enter .mc>*:nth-child(2){animation-delay:.04s}#mkTab.enter .mc>*:nth-child(3){animation-delay:.08s}
+  #mkTab.enter .mc>*:nth-child(4){animation-delay:.12s}#mkTab.enter .mc>*:nth-child(5){animation-delay:.16s}
+  #mkTab.enter .mc>*:nth-child(6){animation-delay:.2s}#mkTab.enter .mc>*:nth-child(n+7){animation-delay:.24s}
+  .modal.show{animation:pxFade .2s var(--eOut)}
+  .modal.show .sheet{animation:pxPop .32s var(--eSpring)}
+  .modal.closing{animation:pxFadeOut .18s ease-in forwards}
+  .modal.closing .sheet{animation:pxPopOut .18s ease-in forwards}
+  details[open]>summary~*{animation:pxRise .28s var(--eOut)}
+  .tickUp{animation:pxTickUp 1s var(--eOut)}.tickDn{animation:pxTickDn 1s var(--eOut)}
+  .toast{transition:transform .32s var(--eSpring),opacity .2s}
+}
+@media(prefers-reduced-motion:no-preference) and (max-width:760px){
+  .modal.show .sheet{animation:pxUp .34s var(--eOut)}
+  .modal.closing .sheet{animation:pxDown .2s ease-in forwards}
+}
+@keyframes pxSlide{from{opacity:0;transform:translateX(var(--dx,0px))}}
+@keyframes pxFade{from{opacity:0}}
+@keyframes pxFadeOut{to{opacity:0}}
+@keyframes pxRise{from{opacity:0;transform:translateY(8px)}}
+@keyframes pxPop{from{opacity:0;transform:scale(.95)}}
+@keyframes pxPopOut{to{opacity:0;transform:scale(.97)}}
+@keyframes pxUp{from{transform:translateY(40px);opacity:0}}
+@keyframes pxDown{to{transform:translateY(40px);opacity:0}}
+@keyframes pxTickUp{0%{background:rgba(52,168,83,.28)}100%{background:transparent}}
+@keyframes pxTickDn{0%{background:rgba(229,72,61,.26)}100%{background:transparent}}
+.tickUp,.tickDn{border-radius:6px}
 </style>
 </head>
 <body>
@@ -943,12 +984,30 @@ function renderQuote(){
     :f("Last",lastQ==null?"—":f2(lastQ))+(S.live?f("Chg",ch.change==null?"--":sg(ch.change),cls(ch.change)):"")+f("Chg %",pctQ==null?"--":sg(pctQ)+"%",cls(pctQ));
   $("quote").innerHTML = `<h1>${logoHtml(S.sym)}${esc(S.sym)}</h1>`+priceBlk+(S.live?f("Bid",f2(ba.bid),"up")+f("Ask",f2(ba.ask),"dn")+f("IV",iv?f2(iv*100,1)+"%":f2(atmIv()*100,1)+"%")+(pct!=null?f("IV pct 52w",f0(pct*100)):"")+f("Volume",q.volume?.volume?f2(q.volume.volume/1e6,1)+"M":"--"):"")
     +gammaBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
+  { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
   if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"PHOENIX 5-MIN QUOTE":"NO LIVE PRICE"; }
   else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="LIVE"; }
   else if(st){ b.className="badge b-warn"; b.textContent=st.replace("_"," "); }
   else { b.className="badge b-warn"; b.textContent="IBKR"; }
 }
+/* v14 motion helpers */
+function RM(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
+var TAB_ORDER=["markets","screener","chart","options","mme","tests","portfolio","research"];
+var TAB_SEC={markets:"mkTab",screener:"scTab",chart:"chartTab",options:"optTab",mme:"mmeTab",tests:"tsTab",portfolio:"pfTab",research:"rsTab"};
+function moveInd(seg){ if(!seg) return; let ind=seg.querySelector(":scope>.ind"); if(!ind){ ind=document.createElement("i"); ind.className="ind"; ind.setAttribute("aria-hidden","true"); seg.prepend(ind); seg.classList.add("hasInd"); }
+  const b=seg.querySelector(":scope>button.on"); if(!b||!b.offsetWidth){ ind.classList.remove("vis"); return; }
+  ind.style.borderRadius=getComputedStyle(b).borderRadius;
+  ind.style.width=b.offsetWidth+"px"; ind.style.height=b.offsetHeight+"px"; ind.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;
+  ind.classList.add("vis"); if(!ind.classList.contains("ready")) requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add("ready"))); }
+function syncInds(){ moveInd($("tabSeg")); moveInd($("viewSeg")); }
+function tabEnter(from,to){ if(RM()||!from||from===to) return; const el=$(TAB_SEC[to]); if(!el) return;
+  const d=Math.sign(TAB_ORDER.indexOf(to)-TAB_ORDER.indexOf(from)); el.style.setProperty("--dx",(d*16)+"px");
+  el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); clearTimeout(el._en); el._en=setTimeout(()=>el.classList.remove("enter"),700); }
+function dismissModal(){ const m=$("modal"); if(!m.classList.contains("show")) return; if(RM()){ m.classList.remove("show"); return; }
+  m.classList.add("closing"); setTimeout(()=>{ if(m.classList.contains("closing")) m.classList.remove("show","closing"); },190); }
+addEventListener("resize",()=>syncInds());
+new MutationObserver(()=>$("modal").classList.remove("closing")).observe($("sheet"),{childList:true});
 function renderTabs(){
   for(const b of $("tabSeg").children) b.classList.toggle("on",b.dataset.t===S.tab);
   for(const [t,id] of [["markets","mkTab"],["screener","scTab"],["chart","chartTab"],["options","optTab"],["mme","mmeTab"],["tests","tsTab"],["portfolio","pfTab"],["research","rsTab"]]) $(id).style.display=S.tab===t?"flex":"none";
@@ -956,8 +1015,10 @@ function renderTabs(){
   $("optTab").classList.toggle("nolive",!S.live&&!OWN()); $("optTab").classList.toggle("curveview",S.view==="curve"&&S.legs.length>0);
   if(S.tab==="options"&&((S.live&&S.conid)||OWN())&&!S.loadingChain&&(S.expsFor!==S.sym||(S.exps.length&&S.chainFor!==S.sym+":"+S.expId))){ S.loadingChain=true; setTimeout(()=>ensureOptions().finally(()=>S.loadingChain=false),0); }
   syncHash();
-  if(S._lastTab!==S.tab){ S._lastTab=S.tab; const on=$("tabSeg").querySelector(".on"), ps=$("tabSeg"); if(on&&ps.scrollWidth>ps.clientWidth) ps.scrollTo({left:on.offsetLeft-ps.clientWidth/2+on.offsetWidth/2,behavior:"smooth"}); }
+  syncInds();
+  if(S._lastTab!==S.tab){ tabEnter(S._lastTab,S.tab); S._lastTab=S.tab; const on=$("tabSeg").querySelector(".on"), ps=$("tabSeg"); if(on&&ps.scrollWidth>ps.clientWidth) ps.scrollTo({left:on.offsetLeft-ps.clientWidth/2+on.offsetWidth/2,behavior:"smooth"}); }
   for(const b of $("viewSeg").children) b.classList.toggle("on",b.dataset.v===S.view);
+  moveInd($("viewSeg"));
   $("expSel").innerHTML=S.exps.filter(e=>yearsTo(e.date)>0).slice(0,24).map(e=>`<option value="${esc(e.id)}" ${e.id===S.expId?"selected":""}>${esc(ymdLabel(e.date))} · ${Math.round(yearsTo(e.date)*365)}d${e.regular?" · M":""}</option>`).join("");
 }
 function renderView(){
@@ -1128,11 +1189,11 @@ document.addEventListener("click",e=>{
     case "revBtn": openReview(); break;
     case "copyBtn": copyTicket(null).then(()=>{ b.textContent="Copied"; setTimeout(()=>b.textContent="Copy ticket",1500); }); break;
     case "mCopy": copyTicket($("mMsg")); break;
-    case "mClose": $("modal").classList.remove("show"); break;
+    case "mClose": dismissModal(); break;
   }
 });
-$("modal").addEventListener("click",e=>{ if(e.target.id==="modal") $("modal").classList.remove("show"); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") $("modal").classList.remove("show"); });
+$("modal").addEventListener("click",e=>{ if(e.target.id==="modal") dismissModal(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") dismissModal(); });
 document.addEventListener("input",e=>{
   const t=e.target, st=S.stock;
   if(t.id==="evR"){ S.evalFrac=+t.value; renderView(); renderStats(); const T=yearsTo(S.expDate), days=Math.round(T*365), ev=Math.round(S.evalFrac*days), d=new Date(Date.now()+S.evalFrac*T*31557600000).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}), pl=S.legs.length?pnlAt(S.spot,S.evalFrac):null;
