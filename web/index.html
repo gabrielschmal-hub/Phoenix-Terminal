@@ -696,6 +696,66 @@ body{font-variant-numeric:tabular-nums}
 @media(max-width:1180px){
   .etf .gtable th:nth-child(11),.etf .gtable tr:not(.advrow)>td:nth-child(11),.etf .gtable th:nth-child(7),.etf .gtable tr:not(.advrow)>td:nth-child(7){display:none}
 }
+/* ===== v18 · MME, Tests and Research in the house style ===== */
+.info{border:0!important;background:var(--fill)!important;border-radius:14px!important;color:var(--ink)}
+.tnotes{background:var(--card);border-radius:14px;padding:12px 16px;margin:10px 12px;box-shadow:var(--shadow)}
+.tnotes summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;flex-wrap:wrap}
+.tnotes summary::-webkit-details-marker{display:none}
+.tnotes summary .mut{font-size:12.5px;color:var(--inkLight)}
+.tnotes summary::after{content:"\203A";margin-left:auto;color:var(--inkLight);font-size:18px;transition:transform .2s var(--eOut,ease)}
+.tnotes[open] summary::after{transform:rotate(90deg)}
+.tdot{width:8px;height:8px;border-radius:50%;background:#E8A33D;flex:none}
+.tnotes ul{list-style:none;margin:8px 0 0;padding:0}
+.tnotes li{font-size:13.5px;line-height:1.5;padding:8px 0 8px 16px;border-top:1px solid var(--line);color:var(--ink)}
+/* MME */
+.mme-graph{border:0!important;border-radius:18px!important;box-shadow:var(--shadow)}
+.mme-graph .gh{background:transparent!important;padding:16px 20px 6px!important}
+.mme-graph .gh .tk{font:700 22px var(--disp);letter-spacing:-.01em}
+.mme-graph .gh .lv{border:0;background:var(--fill);color:var(--ink);font:500 12.5px var(--sans);border-radius:999px;padding:3px 10px}
+.mme-graph .gh .st,.mme-row .st{font:600 12.5px var(--sans)!important;letter-spacing:0!important;text-transform:none;color:var(--ink)!important}
+.mm-badge{font:600 12px var(--sans)!important;letter-spacing:0!important;border-radius:999px!important;padding:3px 10px!important}
+.mm-badge.green{background:rgba(31,143,78,.12)!important;color:var(--green)!important}.mm-badge.red{background:rgba(214,59,50,.12)!important;color:var(--red)!important}.mm-badge.amber{background:rgba(232,163,61,.16)!important;color:#9A6412!important}
+.mm-strip{background:transparent!important;border-top:1px solid var(--line);margin:8px 20px 0;border-bottom:1px solid var(--line)}
+.mm-strip div{text-align:left!important;padding:12px 14px!important;border-right:0!important;border-left:1px solid var(--line)}
+.mm-strip div:first-child{border-left:0;padding-left:0!important}
+.mm-strip i{font:12.5px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--inkLight)!important}
+.mm-strip i::first-letter{text-transform:uppercase}
+.mm-strip b{font:600 19px var(--disp)!important;color:var(--ink)!important}
+.mme-key,.mme-gnote{font-family:var(--sans)!important}
+.mme-key{padding:8px 20px 2px!important}.mme-gnote{padding:2px 20px 12px!important;color:var(--inkLight)}
+.mm-read{border-left:0!important;padding:14px 20px!important}
+.mm-note{padding:14px 20px!important}
+.mm-read b,.mm-note b.h{display:block;margin:0 0 2px}
+.nt-more summary{font:500 12.5px var(--sans)!important;text-transform:none!important;color:var(--inkLight)!important}
+.mme-row{border-left:0!important;padding:20px 8px!important;border-radius:10px;grid-template-columns:84px minmax(0,1fr) 84px!important}
+.mme-row .tk{font:600 14px var(--sans)!important;display:flex;align-items:center;gap:6px}
+.mme-row .tk::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--inkFade);flex:none;order:-1}
+.mme-row.reg-green .tk::before{background:var(--green)}.mme-row.reg-red .tk::before{background:var(--red)}.mme-row.reg-amber .tk::before{background:#E8A33D}
+.mme-row.sel{background:var(--accentT)!important;box-shadow:none!important}
+.mme-row .m b,.mme-row .spot b{font-family:var(--sans)!important;font-weight:500}
+.mme-row .m.sup{background:var(--green)}.mme-row .m.sup b{color:var(--green)}
+.mme-row .m.res{background:var(--red)}.mme-row .m.res b{color:var(--red)}
+.mme-row .m.flip{background:var(--accent)}.mme-row .m.flip b{color:var(--accent)}
+.mme-row .spot{background:var(--ink)!important;box-shadow:0 0 0 1px var(--ink)!important}.mme-row .spot b{color:var(--ink)!important;font-weight:600!important}
+.mme-graph .gh .st,.mme-row .st{display:inline-block;text-transform:lowercase!important}.mme-graph .gh .st::first-letter,.mme-row .st::first-letter{text-transform:uppercase}
+/* Research */
+.pbtn{display:inline-flex;align-items:center;gap:4px;background:var(--fill);border-radius:999px;padding:5px 12px;color:var(--ink)!important;text-decoration:none!important;font:500 13px var(--sans);margin-top:4px}
+/* ===== v19 · Watchlist sparklines, swipe between tickers ===== */
+.spk{display:none}
+@media(min-width:1101px){
+  #wl button[data-s]{grid-template-columns:minmax(0,1fr) 30px auto 42px}
+  .spk{display:block;width:30px;height:14px;overflow:visible;align-self:center}
+  .spk polyline{fill:none;stroke:var(--inkFade);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+  .spk.up polyline{stroke:var(--green)}.spk.dn polyline{stroke:var(--red)}
+  #wl button[data-s] .ext{grid-column:1/-1}
+}
+#quote,#pxView{touch-action:pan-y}
+@media(prefers-reduced-motion:no-preference){ .swin{animation:pxSlide .32s var(--eOut) backwards} }
+@media(max-width:700px){
+  .etf .fgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:14px;margin:14px 16px 0!important}
+  .etf .fgrid>div{border-left:0!important;padding:0 8px 0 0!important}
+}
+.pxchips .chip,.chip{text-align:left}
 </style>
 </head>
 <body>
@@ -1035,7 +1095,7 @@ function wlAttach(db,uid){ try{ const ref=db.collection("data/users/"+uid).doc("
   ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
 wlLoadLocal();
 function wlRow(s,listId,removable){ const w=S.wl[s]||{}, q=S.live&&WATCH.includes(s)?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
-  return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${logoHtml(s)}<span>${esc(s)}</span></b><span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
+  return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${logoHtml(s)}<span>${esc(s)}</span></b>${wlSpark(s,q.regPct)}<span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
 /* ---------------- rendering ---------------- */
 function renderAll(){ renderWl(); renderQuote(); renderTabs(); renderView(); renderStats(); renderLegs(); renderAna(); if(S.tab==="phoenix") renderPhoenix(); if(S.tab==="options") renderOptPick(); renderOrderPanel(); renderPxView(); }
 function renderWl(){
@@ -1046,6 +1106,7 @@ function renderWl(){
     h+=`<div class="wlg" data-wltog="${esc(L.id)}" role="button" title="${open?"Fold":"Unfold"} ${esc(L.name)}"><span class="car">${open?"▾":"▸"}</span><span>${esc(L.name)}</span><span class="n">${L.tks.length}</span><span class="sp"></span>${L.builtin?"":`<span class="x" data-wladd="${esc(L.id)}" title="Add ${esc(S.sym||"the ticker you're viewing")} to ${esc(L.name)}">+</span><span class="x" data-wldel="${esc(L.id)}" title="Delete this list">×</span>`}</div>`;
     if(open) h+=L.tks.length?L.tks.map(s=>wlRow(s,L.id,!L.builtin)).join(""):`<div class="wlempty">Empty. Open a ticker, then tap <b>+</b> on this list's header to add it.</div>`; }
   el.innerHTML=h; el.scrollTop=keep;
+  if(window.WLSP) setTimeout(wlSparkKick,1200);
   if(S.wls.naming){ const i=$("wlNewName"); if(i&&document.activeElement!==i) i.focus(); }
 }
 /* Gamma regime: live price against the gamma flip. Above the flip dealers are long gamma (they sell rallies and buy dips:
@@ -1093,6 +1154,32 @@ function dismissModal(){ const m=$("modal"); if(!m.classList.contains("show")) r
   m.classList.add("closing"); setTimeout(()=>{ if(m.classList.contains("closing")) m.classList.remove("show","closing"); },190); }
 addEventListener("resize",()=>syncInds());
 new MutationObserver(()=>$("modal").classList.remove("closing")).observe($("sheet"),{childList:true});
+
+/* v19 watchlist sparklines and swipe between tickers */
+function wlSpark(s,pct){ const h=S.hist&&S.hist[s], b=h&&h.bars||[]; if(b.length<5) return `<svg class="spk" aria-hidden="true"></svg>`;
+  const v=b.slice(-22).map(x=>+x.c).filter(isFinite); if(v.length<5) return `<svg class="spk" aria-hidden="true"></svg>`;
+  const lo=Math.min(...v), hi=Math.max(...v), W=30, H=14, X=i=>(i/(v.length-1)*W).toFixed(1), Y=x=>(H-1-(x-lo)/((hi-lo)||1)*(H-2)).toFixed(1);
+  const up=pct!=null?pct>=0:v[v.length-1]>=v[0];
+  return `<svg class="spk ${up?"up":"dn"}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${v.map((x,i)=>X(i)+","+Y(x)).join(" ")}"/></svg>`; }
+var WLSP={busy:false,t:null};
+function wlSparkKick(){ if(WLSP.busy||!navWide()) return; const ready=(S.live&&S.mcp&&!S.mcp.phoenixOnly)||(typeof OWN==="function"&&OWN()); if(!ready) return;
+  const want=[]; for(const L of wlAll()) if(S.wls.open[L.id]!==false) for(const t of L.tks) if(!S.hist[t]&&okTk(t)&&!want.includes(t)) want.push(t);
+  if(!want.length) return; WLSP.busy=true;
+  (async()=>{ for(let i=0;i<want.length;i+=2){ await Promise.all(want.slice(i,i+2).map(t=>histFor(t).catch(()=>{}))); clearTimeout(WLSP.t); WLSP.t=setTimeout(renderWl,150); }
+    WLSP.busy=false; })(); }
+function wlNeighbour(d){ const lists=wlAll(); const L=lists.find(l=>l.tks.includes(S.sym)); const tks=L?L.tks:wlTickers(); if(!tks.length) return null;
+  const i=tks.indexOf(S.sym); return tks[i<0?0:(i+d+tks.length)%tks.length]; }
+function swipeTo(d){ const t=wlNeighbour(d); if(!t||t===S.sym) return; loadSymbol(t);
+  if(RM()) return; for(const id of ["quote","pxView"]){ const el=$(id); if(!el) continue; el.style.setProperty("--dx",(d*28)+"px"); el.classList.remove("swin"); void el.offsetWidth; el.classList.add("swin"); clearTimeout(el._sw); el._sw=setTimeout(()=>el.classList.remove("swin"),400); } }
+(function(){ let x0=null,y0=0,t0=0;
+  const zone=e=>e.target.closest&&e.target.closest("#quote,#pxView")&&!e.target.closest("button,a,input,select,.chip,[data-route],[data-go]");
+  document.addEventListener("touchstart",e=>{ if(e.touches.length!==1||!zone(e)) { x0=null; return; } x0=e.touches[0].clientX; y0=e.touches[0].clientY; t0=Date.now(); },{passive:true});
+  document.addEventListener("touchend",e=>{ if(x0==null) return; const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Date.now()-t0<700&&Math.abs(dx)>55&&Math.abs(dx)>1.7*Math.abs(dy)) swipeTo(dx<0?1:-1); },{passive:true});
+  document.addEventListener("keydown",e=>{ if(e.metaKey||e.ctrlKey||e.altKey) return; const a=document.activeElement; if(a&&(/INPUT|TEXTAREA|SELECT|CANVAS/.test(a.tagName)||a.isContentEditable)) return;
+    if(!["chart","options","research","mme"].includes(S.tab)) return;
+    if(e.key==="]"||e.key==="j"){ swipeTo(1); e.preventDefault(); } else if(e.key==="["||e.key==="k"){ swipeTo(-1); e.preventDefault(); } });
+})();
 /* v16 folding page list (desktop sidebar only) */
 var NAV={t:null,open:true};
 function navWide(){ return matchMedia("(min-width:1101px)").matches; }
@@ -1157,9 +1244,9 @@ function drawCurve(){
     const area=`M${X(xs[0])},${Y(0)} `+xs.map((x,i)=>`L${X(x)},${Y(pe[i])}`).join(" ")+` L${X(xs[xs.length-1])},${Y(0)} Z`;
     o+=`<clipPath id="cpU"><rect x="0" y="0" width="${W}" height="${Y(0)}"/></clipPath><clipPath id="cpD"><rect x="0" y="${Y(0)}" width="${W}" height="${H}"/></clipPath><path d="${area}" fill="var(--green)" opacity=".18" clip-path="url(#cpU)"/><path d="${area}" fill="var(--red)" opacity=".18" clip-path="url(#cpD)"/>`;
     o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/>`;
-    const nt=W<520?4:7; for(let i=0;i<=nt;i++){ const x=lo+(hi-lo)*i/nt; o+=`<text x="${X(x)}" y="${H-10}" fill="var(--inkFade)" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">${f2(x,x>100?0:1)}</text>`; }
-    for(let i=0;i<=4;i++){ const y=ymin+(ymax-ymin)*i/4; o+=`<text x="${pad.l-6}" y="${Y(y)+4}" fill="var(--inkFade)" font-size="11" text-anchor="end" font-family="ui-monospace,monospace">${f0(y)}</text>`; }
-    for(const l of S.legs){ o+=`<line x1="${X(l.K)}" x2="${X(l.K)}" y1="${pad.t}" y2="${H-pad.b}" stroke="${l.qty<0?"var(--red)":"var(--green)"}" stroke-dasharray="2 4" opacity=".7"/><text x="${X(l.K)}" y="${pad.t+12}" fill="${l.qty<0?"var(--red)":"var(--green)"}" font-size="11" text-anchor="middle" font-family="ui-monospace,monospace">${l.qty<0?"S":"B"} ${f2(l.K,l.K%1?1:0)}${l.type}</text>`; }
+    const nt=W<520?4:7; for(let i=0;i<=nt;i++){ const x=lo+(hi-lo)*i/nt; o+=`<text x="${X(x)}" y="${H-10}" fill="var(--inkFade)" font-size="11" text-anchor="middle" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(x,x>100?0:1)}</text>`; }
+    for(let i=0;i<=4;i++){ const y=ymin+(ymax-ymin)*i/4; o+=`<text x="${pad.l-6}" y="${Y(y)+4}" fill="var(--inkFade)" font-size="11" text-anchor="end" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(y)}</text>`; }
+    for(const l of S.legs){ o+=`<line x1="${X(l.K)}" x2="${X(l.K)}" y1="${pad.t}" y2="${H-pad.b}" stroke="${l.qty<0?"var(--red)":"var(--green)"}" stroke-dasharray="2 4" opacity=".7"/><text x="${X(l.K)}" y="${pad.t+12}" fill="${l.qty<0?"var(--red)":"var(--green)"}" font-size="11" text-anchor="middle" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${l.qty<0?"S":"B"} ${f2(l.K,l.K%1?1:0)}${l.type}</text>`; }
     o+=`<path d="${xs.map((x,i)=>(i?"L":"M")+X(x)+","+Y(pt[i])).join(" ")}" fill="none" stroke="var(--inkLight)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
     o+=`<path d="${xs.map((x,i)=>(i?"L":"M")+X(x)+","+Y(pe[i])).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="2.4"/>`;
     o+=`<line x1="${X(S.spot)}" x2="${X(S.spot)}" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--gold)"/><circle cx="${X(S.spot)}" cy="${Y(pnlAt(S.spot,S.evalFrac))}" r="4" fill="var(--gold)"/>`;
@@ -1222,7 +1309,7 @@ function drawIv(){
   const svg=$("ivSvg"); if(!svg||!S.chain.length) return;
   const pts=S.chain.map(r=>({K:r.K,iv:(r.K<S.spot?r.p.iv:r.c.iv)||null})).filter(p=>p.iv);
   const draw=()=>{ const W=svg.clientWidth,H=svg.clientHeight; if(!W||pts.length<2) return; const lo=Math.min(...pts.map(p=>p.iv)),hi=Math.max(...pts.map(p=>p.iv)), k0=pts[0].K,k1=pts[pts.length-1].K, X=k=>30+(k-k0)/(k1-k0||1)*(W-36), Y=v=>8+(hi-v)/(hi-lo||1)*(H-28);
-    svg.innerHTML=`<line x1="${X(S.spot)}" x2="${X(S.spot)}" y1="4" y2="${H-18}" stroke="var(--line2)" stroke-dasharray="3 3"/><path d="${pts.map((p,i)=>(i?"L":"M")+X(p.K)+","+Y(p.iv)).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="2"/>${pts.map(p=>`<circle cx="${X(p.K)}" cy="${Y(p.iv)}" r="2" fill="var(--gold)"/>`).join("")}<text x="0" y="14" font-size="10.5" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(hi*100)}%</text><text x="0" y="${H-20}" font-size="10.5" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(lo*100)}%</text><text x="30" y="${H-4}" font-size="10.5" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(k0)}</text><text x="${W-4}" y="${H-4}" font-size="10.5" fill="var(--inkFade)" text-anchor="end" font-family="ui-monospace,monospace">${f0(k1)}</text>`; };
+    svg.innerHTML=`<line x1="${X(S.spot)}" x2="${X(S.spot)}" y1="4" y2="${H-18}" stroke="var(--line2)" stroke-dasharray="3 3"/><path d="${pts.map((p,i)=>(i?"L":"M")+X(p.K)+","+Y(p.iv)).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="2"/>${pts.map(p=>`<circle cx="${X(p.K)}" cy="${Y(p.iv)}" r="2" fill="var(--gold)"/>`).join("")}<text x="0" y="14" font-size="10.5" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(hi*100)}%</text><text x="0" y="${H-20}" font-size="10.5" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(lo*100)}%</text><text x="30" y="${H-4}" font-size="10.5" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(k0)}</text><text x="${W-4}" y="${H-4}" font-size="10.5" fill="var(--inkFade)" text-anchor="end" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(k1)}</text>`; };
   if(roI) roI.disconnect(); roI=new ResizeObserver(draw); roI.observe(svg); draw();
 }
 
@@ -1591,7 +1678,7 @@ function renderPhoenix(){
   if(px.err&&!px.trades.length){ P.innerHTML=head+`<div class="warn">${esc(errText(px.err))}</div>`; return; }
   const armF=px.arm||"all", list=px.trades.filter(t=>armF==="all"||t.arm===armF), arms=[...new Set(px.trades.map(t=>t.arm))].sort();
   const isS5=px.trades.some(t=>/s5/i.test(String(t.arm))||/s5/i.test(JSON.stringify(t.entry||{})));
-  const warns=reconcile().map(w=>`<div class="info">&#9888; ${esc(w)}</div>`).join("");
+  const _w=reconcile(); const warns=_w.length?`<details class="tnotes"${_w.length<=2?" open":""}><summary><span class="tdot"></span><b>${_w.length} note${_w.length>1?"s":""} on open trades</b><span class="mut">Phoenix's bookkeeping, nothing to do</span></summary><ul>${_w.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:"";
   const s5note=isS5?"":`<div class="info"><b>S5 v1.0 has no trades yet.</b> It is coded in trading/mme_ft.py as arm S5 (dry run from 25 Nov, live 30 Nov) and takes arm B's candidates, which need SPX GREEN. SPX has been RED, so nothing has qualified. The trades below are the MME v1.5.0 arms, whose stops sit 1 EM under the wall by design.</div>`;
   // summary
   const groups={}; for(const t of px.trades){ const k=t.arm+"/"+t.acct; const g=groups[k]||(groups[k]={open:0,closed:0,cancelled:0,pnl:0,sumR:0,wins:0}); if(t.status==="open") g.open++; else if(t.status==="cancelled") g.cancelled++; else { g.closed++; g.pnl+=t.pnl||0; g.sumR+=t.r||0; if((t.pnl||0)>0) g.wins++; } }
@@ -1725,21 +1812,21 @@ let roG=null;
 function drawGex(r){
   const svg=$("mmeSvg"); if(!svg) return; const prof=S.mme.prof[r.ticker];
   const draw=()=>{ const W=svg.clientWidth,H=svg.clientHeight; if(!W) return; const pad={l:48,r:14,t:14,b:30};
-    if(prof===undefined){ svg.innerHTML=`<text x="20" y="30" fill="var(--inkFade)" font-family="ui-monospace,monospace" font-size="12">Loading the chain…</text>`; return; }
+    if(prof===undefined){ svg.innerHTML=`<text x="20" y="30" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" font-size="12">Loading the chain…</text>`; return; }
     const lvls=[r.support,r.flip,r.resist,r.spot].filter(v=>v!=null).map(Number), em=+r.em||r.spot*0.02;
     let lo=Math.min(r.spot*0.88,Math.min(...lvls)-2*em), hi=Math.max(r.spot*1.12,Math.max(...lvls)+2*em); lo=Math.max(lo,r.spot*0.65); hi=Math.min(hi,r.spot*1.35);
     const pk=(prof||[]).filter(p=>p.strike>=lo&&p.strike<=hi).sort((a,b)=>a.strike-b.strike);
     const cv=pk.map(p=>(+p.call_gex_B||0)*1000), pv=pk.map(p=>-Math.abs((+p.put_gex_B||0)*1000)); const ymax=Math.max(1e-6,...cv), ymin=Math.min(-1e-6,...pv);
     const X=v=>pad.l+(v-lo)/(hi-lo)*(W-pad.l-pad.r), Y=v=>pad.t+(ymax-v)/(ymax-ymin)*(H-pad.t-pad.b);
     const steps=[...new Set(pk.map((p,i)=>i?+(p.strike-pk[i-1].strike).toFixed(4):null).filter(Boolean))].sort((a,b)=>a-b), st=steps[0]||1, bw=Math.max(2,(X(lo+st)-X(lo))*0.8);
-    let o=""; for(let i=0;i<=4;i++){ const v=ymin+(ymax-ymin)*i/4; o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pad.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f2(v,Math.abs(ymax)<10?1:0)}</text>`; }
+    let o=""; for(let i=0;i<=4;i++){ const v=ymin+(ymax-ymin)*i/4; o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${pad.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(v,Math.abs(ymax)<10?1:0)}</text>`; }
     o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--inkFade)"/>`;
-    const nt=W<520?4:8; for(let i=0;i<=nt;i++){ const v=lo+(hi-lo)*i/nt; o+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f2(v,v>100?0:1)}</text>`; }
-    pk.forEach((p,i)=>{ const x=X(p.strike)-bw/2; if(cv[i]>0) o+=`<rect x="${x}" y="${Y(cv[i])}" width="${bw}" height="${Y(0)-Y(cv[i])}" fill="#6f8fd8"><title>${p.strike}: calls ${f2(cv[i])}M</title></rect>`; if(pv[i]<0) o+=`<rect x="${x}" y="${Y(0)}" width="${bw}" height="${Y(pv[i])-Y(0)}" fill="#e39b2f"><title>${p.strike}: puts ${f2(pv[i])}M</title></rect>`; });
-    const L=[{x:r.spot,c:"#3b6fb0",t:"Spot",w:3,d:""},{x:r.flip,c:"#E8C34A",t:"G-Flip",w:3,d:"8 5"},{x:r.support,c:"#2D8A55",t:"Support",w:2.4,d:"2 4"},{x:r.resist,c:"#B03030",t:"Resistance",w:2.4,d:"2 4"}]; const key=[];
+    const nt=W<520?4:8; for(let i=0;i<=nt;i++){ const v=lo+(hi-lo)*i/nt; o+=`<text x="${X(v)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(v,v>100?0:1)}</text>`; }
+    pk.forEach((p,i)=>{ const x=X(p.strike)-bw/2; if(cv[i]>0) o+=`<rect x="${x}" y="${Y(cv[i])}" width="${bw}" height="${Y(0)-Y(cv[i])}" fill="var(--green)" fill-opacity=".72"><title>${p.strike}: calls ${f2(cv[i])}M</title></rect>`; if(pv[i]<0) o+=`<rect x="${x}" y="${Y(0)}" width="${bw}" height="${Y(pv[i])-Y(0)}" fill="var(--red)" fill-opacity=".72"><title>${p.strike}: puts ${f2(pv[i])}M</title></rect>`; });
+    const L=[{x:r.spot,c:"var(--ink)",t:"Spot",w:2,d:""},{x:r.flip,c:"var(--accent)",t:"Flip",w:2,d:"6 4"},{x:r.support,c:"var(--green)",t:"Support",w:1.6,d:"2 3"},{x:r.resist,c:"var(--red)",t:"Resistance",w:1.6,d:"2 3"}]; const key=[];
     L.forEach(l=>{ if(l.x==null) return; const off=l.x<lo||l.x>hi; if(!off) o+=`<line x1="${X(l.x)}" x2="${X(l.x)}" y1="${pad.t}" y2="${H-pad.b}" stroke="${l.c}" stroke-width="${l.w}" stroke-dasharray="${l.d}"/>`; key.push(`<span class="${off?"off":""}"><i style="background:${l.c}"></i><em>${l.t}</em><b>${f2(+l.x)}</b>${off?" off-chart":""}</span>`); });
-    if(!pk.length) o+=`<text x="${pad.l+10}" y="${pad.t+20}" font-size="12" fill="var(--inkFade)" font-family="ui-monospace,monospace">Levels only — no gamma profile on file for ${esc(r.ticker)}.</text>`;
-    svg.innerHTML=o; const k=$("mmeKey"); if(k) k.innerHTML=`<span><i class="sw2" style="background:#6f8fd8"></i>Call gamma</span><span><i class="sw2" style="background:#e39b2f"></i>Put gamma</span>`+key.join(""); };
+    if(!pk.length) o+=`<text x="${pad.l+10}" y="${pad.t+20}" font-size="12" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">Levels only — no gamma profile on file for ${esc(r.ticker)}.</text>`;
+    svg.innerHTML=o; const k=$("mmeKey"); if(k) k.innerHTML=`<span><i class="sw2" style="background:var(--green);opacity:.72"></i>Call gamma</span><span><i class="sw2" style="background:var(--red);opacity:.72"></i>Put gamma</span>`+key.join(""); };
   if(roG) roG.disconnect(); roG=new ResizeObserver(draw); roG.observe(svg); draw();
 }
 function mmeAna(){
@@ -1790,8 +1877,8 @@ function renderSmart(){
   const draw=()=>{ const W=svg.clientWidth,H=svg.clientHeight; if(!W||!bars.length){ svg.innerHTML=""; return; } const pad={l:8,r:56,t:12,b:24};
     const lo=Math.min(...bars.map(b=>b.l)), hi=Math.max(...bars.map(b=>b.h)), t0=bars[0].t, t1=bars[bars.length-1].t;
     const X=t=>pad.l+(t-t0)/((t1-t0)||1)*(W-pad.l-pad.r), Y=p=>pad.t+(hi-p)/((hi-lo)||1)*(H-pad.t-pad.b), C=css2();
-    let o=""; for(let i=0;i<=4;i++){ const p=lo+(hi-lo)*i/4; o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${Y(p)+4}" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f2(p,p>100?0:2)}</text>`; }
-    for(let i=0;i<6;i++){ const t=t0+(t1-t0)*i/5; o+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${new Date(t).toLocaleDateString("en-GB",{month:"short",year:"2-digit"})}</text>`; }
+    let o=""; for(let i=0;i<=4;i++){ const p=lo+(hi-lo)*i/4; o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${Y(p)+4}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(p,p>100?0:2)}</text>`; }
+    for(let i=0;i<6;i++){ const t=t0+(t1-t0)*i/5; o+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${new Date(t).toLocaleDateString("en-GB",{month:"short",year:"2-digit"})}</text>`; }
     o+=`<path d="${bars.map((b,i)=>(i?"L":"M")+X(b.t).toFixed(1)+","+Y(b.c).toFixed(1)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
     const mx=Math.max(1,...evIn.map(e=>e.val||0)), closeAt=t=>{ let b=bars[0]; for(const x of bars){ if(x.t<=t) b=x; else break; } return b.c; };
     evIn.forEach((e,i)=>{ const t=Date.parse(e.date+"T20:00:00Z"), px=closeAt(t), r=4+Math.sqrt((e.val||0)/mx)*9, col=e.side==="buy"?"var(--green)":e.side==="sell"?"var(--red)":"var(--inkFade)";
@@ -1926,7 +2013,7 @@ function renderResearch(){
   if(S.research.err){ host.innerHTML=`<div class="panel"><div class="warn">${esc(S.research.err)}</div></div>`; return; }
   const q=S.rsQ.toLowerCase(), list=S.research.filter(r=>(S.rsAll||r.ticker===S.sym)&&(!q||String(r.search||r.title||"").toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   host.innerHTML=`<div class="panel" style="padding:12px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Research</b><span class="mut" style="font-size:12px">${S.research.length} reports in Phoenix's library</span><span style="flex:1"></span><div class="pills"><button data-rs="one" class="${S.rsAll?"":"on"}">${esc(S.sym)}</button><button data-rs="all" class="${S.rsAll?"on":""}">All</button></div><input id="rsQ" placeholder="Search…" value="${esc(S.rsQ)}" style="width:140px" autocomplete="off"></div></div>
-  ${list.length?`<div class="rgrid">${list.map(r=>`<div class="rcard"><h4><span class="tk" data-go="${esc(r.ticker||"")}">${esc(r.ticker||r.kind||"")}</span><span class="mut" style="font-size:12px">${esc(r.date||"")} · ${esc(r.depth||"")}</span></h4><p><b>${esc(r.verdict||"")}</b> · ${esc(r.headline||"")}</p><p class="mut" style="font-size:12px">${esc(r.sector||"")} · ${esc(r.industry||"")}</p>${r.url?`<a href="${PHX_SITE+encodeURI(r.url)}" target="_blank" rel="noopener">Open report ↗</a>`:""}</div>`).join("")}</div>`:`<div class="panel"><div class="empty">No research report for ${esc(S.sym)} yet${S.rsAll?"":" — tap All to see the library"}.</div></div>`}`;
+  ${list.length?`<div class="rgrid">${list.map(r=>`<div class="rcard"><h4><span class="tk" data-go="${esc(r.ticker||"")}">${esc(r.ticker||r.kind||"")}</span><span class="mut" style="font-size:12px">${esc(r.date||"")} · ${esc(r.depth||"")}</span></h4><p><b>${esc(r.verdict||"")}</b> · ${esc(r.headline||"")}</p><p class="mut" style="font-size:12px">${esc(r.sector||"")} · ${esc(r.industry||"")}</p>${r.url?`<a href="${PHX_SITE+encodeURI(r.url)}" target="_blank" rel="noopener" class="pbtn">Open report ↗</a>`:""}</div>`).join("")}</div>`:`<div class="panel"><div class="empty">No research report for ${esc(S.sym)} yet${S.rsAll?"":" — tap All to see the library"}.</div></div>`}`;
   host.insertAdjacentHTML("beforeend", streetHtml());
 }
 
@@ -2074,8 +2161,8 @@ function drawIcDaily(){
   const draw=()=>{ const W=svg.clientWidth,H=svg.clientHeight; if(!W) return; const all=D.flatMap(d=>[+d.cum,+d.mtm]), lo=Math.min(0,...all), hi=Math.max(0,...all), X=i=>48+i/(D.length-1)*(W-60), Y=v=>10+(hi-v)/((hi-lo)||1)*(H-34);
     const path=k=>D.map((d,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(+d[k]).toFixed(1)).join(" ");
     svg.innerHTML=`<line x1="48" x2="${W-12}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/><path d="${path("mtm")}" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/><path d="${path("cum")}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-      <text x="44" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(hi)}</text><text x="44" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(lo)}</text>
-      <text x="48" y="${H-6}" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${esc(D[0].date)}</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${esc(D[D.length-1].date)}</text>`; };
+      <text x="44" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(hi)}</text><text x="44" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(lo)}</text>
+      <text x="48" y="${H-6}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${esc(D[0].date)}</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${esc(D[D.length-1].date)}</text>`; };
   if(roIc) roIc.disconnect(); roIc=new ResizeObserver(draw); roIc.observe(svg); draw();
 }
 
@@ -2138,7 +2225,7 @@ function renderPortfolio0(){
   ${pfCard("closed","Closed trades","",`${cl.length}`,`<div class="chain" style="max-height:420px"><table class="gtable"><thead><tr><th style="text-align:left">Exit</th><th style="text-align:left">Ticker</th><th>Entry</th><th>Exit</th><th>Qty</th><th>P&amp;L</th><th>R</th><th>Days</th><th style="text-align:left">Reason</th></tr></thead><tbody>${cl.map(r=>`<tr><td class="num">${esc(r.exitDate||"")}</td><td><span class="tk" data-go="${esc(r.ticker)}">${esc(r.ticker)}</span></td><td style="text-align:right">${f2(r.entry)}</td><td style="text-align:right">${f2(r.last)}</td><td style="text-align:right">${f2(r.qty,r.qty%1?1:0)}</td><td style="text-align:right" class="${cls(r.pnl)}">${f2(r.pnl)}</td><td style="text-align:right" class="${cls(r.R)}">${r.risk>0?f2(r.R)+"R":"--"}</td><td style="text-align:right">${esc(r.dit)}</td><td class="mut" style="white-space:normal">${esc(r.reason)}</td></tr>`).join("")}</tbody></table></div>`,false)}
   ${plans.length?pfCard("plans","Plans","",`${plans.length}`,`<div class="chain"><table class="gtable"><thead><tr><th style="text-align:left">Ticker</th><th>Entry</th><th>Stop</th><th>Target</th><th style="text-align:left">Setup</th></tr></thead><tbody>${plans.map(t=>`<tr><td><span class="tk" data-go="${esc(t.ticker)}">${esc(t.ticker)}</span></td><td style="text-align:right">${f2(+t.entry)}</td><td style="text-align:right">${f2(+(t.current_stop??t.initial_stop))}</td><td style="text-align:right">${f2(+t.target)}</td><td>${esc(t.setup||"")}</td></tr>`).join("")}</tbody></table></div>`,false):""}`;
   const svg=$("eqSvg"); if(svg&&s.seq.length>2){ const d=()=>{ const W=svg.clientWidth,H=svg.clientHeight; if(!W) return; const vs=s.seq.concat(s.pk), lo=Math.min(0,...vs), hi=Math.max(0,...vs), X=i=>48+i/(s.seq.length-1)*(W-60), Y=v=>10+(hi-v)/((hi-lo)||1)*(H-30), P=a=>a.map((v,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)).join(" ");
-      svg.innerHTML=`<line x1="48" x2="${W-12}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/><path d="${P(s.pk)}" fill="none" stroke="var(--gold)" stroke-opacity=".45" stroke-dasharray="3 3"/><path d="${P(s.seq)}" fill="none" stroke="${s.realized>=0?"var(--green)":"var(--red)"}" stroke-width="2"/>${s.seq.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="2.2" fill="${s.realized>=0?"var(--green)":"var(--red)"}"/>`).join("")}<text x="44" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">$${f0(hi)}</text><text x="44" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">$${f0(lo)}</text><text x="48" y="${H-4}" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">trade 1</text><text x="${W-12}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">trade ${s.n} · ${esc(s.lastClosedExit||"")}</text>`; };
+      svg.innerHTML=`<line x1="48" x2="${W-12}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line2)"/><path d="${P(s.pk)}" fill="none" stroke="var(--gold)" stroke-opacity=".45" stroke-dasharray="3 3"/><path d="${P(s.seq)}" fill="none" stroke="${s.realized>=0?"var(--green)":"var(--red)"}" stroke-width="2"/>${s.seq.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="2.2" fill="${s.realized>=0?"var(--green)":"var(--red)"}"/>`).join("")}<text x="44" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">$${f0(hi)}</text><text x="44" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">$${f0(lo)}</text><text x="48" y="${H-4}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">trade 1</text><text x="${W-12}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">trade ${s.n} · ${esc(s.lastClosedExit||"")}</text>`; };
     new ResizeObserver(d).observe(svg); d(); }
 }
 function mindHtml(s, raw){
@@ -2425,7 +2512,7 @@ function drawEtf(P){ const svg=$("etfSvg"); if(!svg) return; const C=computePf(P
     const all=s.map(x=>x.v).concat(sp.filter(v=>v!=null)), lo=Math.min(...all), hi=Math.max(...all), X=i=>44+i/(s.length-1)*(W-56), Y=v=>10+(hi-v)/((hi-lo)||1)*(H-34);
     const path=a=>{ let o="",on=false; a.forEach((v,i)=>{ if(v==null){on=false;return;} o+=(on?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1); on=true; }); return o; };
     svg.innerHTML=`<line x1="44" x2="${W-12}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--line2)"/>${sp.length?`<path d="${path(sp)}" fill="none" stroke="var(--inkFade)" stroke-dasharray="4 3"/>`:""}<path d="${path(s.map(x=>x.v))}" fill="none" stroke="var(--gold)" stroke-width="2"/>
-      <text x="40" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(hi)}</text><text x="40" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${f0(lo)}</text><text x="44" y="${H-6}" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${esc(s[0].d)}</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="ui-monospace,monospace">${esc(s[s.length-1].d)}</text>`; };
+      <text x="40" y="${Y(hi)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(hi)}</text><text x="40" y="${Y(lo)+4}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f0(lo)}</text><text x="44" y="${H-6}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${esc(s[0].d)}</text><text x="${W-12}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${esc(s[s.length-1].d)}</text>`; };
   if(roEtf) roEtf.disconnect(); roEtf=new ResizeObserver(draw); roEtf.observe(svg); draw(); if(!S.hist.SPY) histFor("SPY").then(()=>{ if(S.tab==="portfolio") draw(); }); }
 
 /* ---------- the order ticket: review on the chart, approve in steps — sending is locked ---------- */
@@ -2700,11 +2787,11 @@ function drawLadder(){
     const ev=Math.max(1,Math.ceil(44/((W)/(i1-i0+1)))); const legK=new Set(S.legs.map(l=>l.K));
     const spX=S.spot>=pLo&&S.spot<=pHi?X(S.spot):-99;
     const drawn=S.legs.filter(l=>l.K>=pLo&&l.K<=pHi).map(l=>X(l.K)); const okX=(lx,isLeg)=>isLeg||(lx>=16&&lx<=W-16&&Math.abs(lx-spX)>=22&&drawn.every(d=>Math.abs(d-lx)>=36));
-    for(let i=i0;i<=i1;i++){ const isLeg=legK.has(ks[i]); if((i-i0)%ev&&!isLeg) continue; const lx=X(ks[i]); if(!okX(lx,isLeg)) continue; if(!isLeg) drawn.push(lx); o+=`<text x="${X(ks[i])}" y="${y0+4}" text-anchor="middle" font-size="12" font-family="ui-monospace,monospace" fill="var(--ink)">${f2(ks[i],ks[i]%1?1:0)}</text>`; }
+    for(let i=i0;i<=i1;i++){ const isLeg=legK.has(ks[i]); if((i-i0)%ev&&!isLeg) continue; const lx=X(ks[i]); if(!okX(lx,isLeg)) continue; if(!isLeg) drawn.push(lx); o+=`<text x="${X(ks[i])}" y="${y0+4}" text-anchor="middle" font-size="12" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="var(--ink)">${f2(ks[i],ks[i]%1?1:0)}</text>`; }
     o+=`<path d="${xs.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+","+Y(p0[i]).toFixed(1)).join(" ")}" fill="none" stroke="#E0904F" stroke-width="1.8"/>`;
-    if(S.spot>=pLo&&S.spot<=pHi){ const sx=X(S.spot), sy=Y(pnlAt(S.spot,0)); const fl=sx>W-70?-1:1; o+=`<line x1="${sx}" x2="${sx}" y1="${y0-11}" y2="${y0+11}" stroke="var(--red)" stroke-width="2"/><path d="M${sx},${y0-11} L${sx},${y0-34} L${sx+fl*10},${y0-30} L${sx},${y0-26}" fill="var(--red)" stroke="var(--red)"/><text x="${sx+fl*13}" y="${y0-26}" text-anchor="${fl>0?"start":"end"}" font-size="11.5" font-weight="600" font-family="ui-monospace,monospace" fill="var(--red)">${f2(S.spot)}</text><circle cx="${sx}" cy="${sy}" r="3" fill="#E0904F"/>`; }
+    if(S.spot>=pLo&&S.spot<=pHi){ const sx=X(S.spot), sy=Y(pnlAt(S.spot,0)); const fl=sx>W-70?-1:1; o+=`<line x1="${sx}" x2="${sx}" y1="${y0-11}" y2="${y0+11}" stroke="var(--red)" stroke-width="2"/><path d="M${sx},${y0-11} L${sx},${y0-34} L${sx+fl*10},${y0-30} L${sx},${y0-26}" fill="var(--red)" stroke="var(--red)"/><text x="${sx+fl*13}" y="${y0-26}" text-anchor="${fl>0?"start":"end"}" font-size="11.5" font-weight="600" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="var(--red)">${f2(S.spot)}</text><circle cx="${sx}" cy="${sy}" r="3" fill="#E0904F"/>`; }
     const chipX=[]; for(const l of S.legs){ if(l.K<pLo||l.K>pHi) continue; const r=S.chain.find(c=>c.K===l.K), pr=r?(l.type==="C"?r.c.itm:r.p.itm):null; if(pr==null) continue; const x=Math.min(W-22,Math.max(22,X(l.K))); if(chipX.some(c=>Math.abs(c-x)<44)) continue; chipX.push(x);
-      o+=`<rect x="${x-21}" y="${y0-24}" width="42" height="14" rx="3" fill="#C9A15A"/><text x="${x}" y="${y0-14}" text-anchor="middle" font-size="10.5" font-family="ui-monospace,monospace" fill="#fff">${f2(pr*100,1)}%</text>`; }
+      o+=`<rect x="${x-21}" y="${y0-24}" width="42" height="14" rx="3" fill="#C9A15A"/><text x="${x}" y="${y0-14}" text-anchor="middle" font-size="10.5" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="#fff">${f2(pr*100,1)}%</text>`; }
     svg.innerHTML=o;
     let lastX=-99; const topK=ks.slice(i0,i1+1).filter((k,j)=>{ const x=X(k); if(x<84||x>W-24||x-lastX<52) return false; if(j%ev===0||legK.has(k)){ lastX=x; return true; } return false; });
     top.innerHTML=topK.map(k=>{ const v=pnlExp(k); return `<span style="left:${(X(k)/W*100).toFixed(2)}%" class="${v>=0?"up":"dn"}">${f0(v)}</span>`; }).join("");

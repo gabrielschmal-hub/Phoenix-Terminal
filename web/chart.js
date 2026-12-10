@@ -69,7 +69,7 @@ window.PXChart=function(wrap){
 
   /* ---------- drawing ---------- */
   function line(x1,y1,x2,y2,c,w,dash){ ctx.beginPath(); ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.setLineDash(dash||[]); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); }
-  function label(txt,x,y,bg,fg,align){ ctx.font="11px ui-monospace,Menlo,monospace"; const w=ctx.measureText(txt).width+8; const lx=align==="right"?x-w:x; ctx.fillStyle=bg; ctx.fillRect(lx,y-8,w,16); ctx.fillStyle=fg; ctx.fillText(txt,lx+4,y+4); }
+  function label(txt,x,y,bg,fg,align){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const w=ctx.measureText(txt).width+8; const lx=align==="right"?x-w:x; ctx.fillStyle=bg; ctx.fillRect(lx,y-8,w,16); ctx.fillStyle=fg; ctx.fillText(txt,lx+4,y+4); }
   function axisTag(p,txt,bg){ const y=yOf(p); if(y<L.t||y>mainH()) return; label(txt||fmt(p,dec()),st.W-L.r+2,y,bg,"#fff"); }
   /* labels that would sit on top of each other are spread apart; one too far from its line is dropped */
   function spread(items,gap,top,bot,maxOff){ items=items.filter(o=>o.y>=top-2&&o.y<=bot+2).map(o=>({...o,y0:o.y})).sort((a,b)=>a.y-b.y||(b.pr||0)-(a.pr||0));
@@ -101,14 +101,14 @@ window.PXChart=function(wrap){
     if(g.flip!=null&&g.flip>=R[0]&&g.flip<=R[1]){ const y=yOf(g.flip); line(x0,y,W,y,C.gold,1.2,[5,3]); }
     if(g.spot){ const y=yOf(g.spot); line(x0,y,W,y,C.ink,1,[2,3]); }
     // the three biggest strikes get their price
-    ctx.font="10.5px ui-monospace,Menlo,monospace";
+    ctx.font="10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif";
     for(const r of [...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)){ const y=yOf(r.K), v=net?r.c+r.p:r.c+r.p; const t=fmt(r.K,r.K>=100?0:1); const tw=ctx.measureText(t).width; ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; ctx.fillStyle=v>=0?C.up:C.dn; ctx.fillText(t,x0+5,y+4); }
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,gw<110?18:g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
-    ctx.font="600 11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink; ctx.fillText(gw<110?"GEX":net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
-    if(g.regime){ const t=g.regime==="pos"?"+γ":"−γ"; ctx.font="700 12px ui-monospace,Menlo,monospace"; const tw=ctx.measureText(t).width; ctx.fillStyle=g.regime==="pos"?C.up:C.dn; ctx.fillText(t,W-tw-6,L.t+12); }
-    ctx.font="10.5px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade; if(gw>=110) ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
+    ctx.font="600 11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.ink; ctx.fillText(gw<110?"GEX":net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
+    if(g.regime){ const t=g.regime==="pos"?"+γ":"−γ"; ctx.font="700 12px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const tw=ctx.measureText(t).width; ctx.fillStyle=g.regime==="pos"?C.up:C.dn; ctx.fillText(t,W-tw-6,L.t+12); }
+    ctx.font="10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.fade; if(gw>=110) ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
     if(g.total!=null&&gw>=110){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=gw<110?"":net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
@@ -117,10 +117,10 @@ window.PXChart=function(wrap){
     ctx.setTransform(st.dpr,0,0,st.dpr,0,0); ctx.clearRect(0,0,W,H);
     const C={bg:css(wrap,"--card"),line:css(wrap,"--line"),ink:css(wrap,"--ink"),fade:css(wrap,"--inkFade"),up:css(wrap,"--green"),dn:css(wrap,"--red"),gold:css(wrap,"--gold"),light:css(wrap,"--inkLight")};
     ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
-    const b=st.bars; if(!b.length){ ctx.fillStyle=C.fade; ctx.font="13px ui-monospace,monospace"; ctx.fillText(st.msg||"Loading…",20,40); return; }
+    const b=st.bars; if(!b.length){ ctx.fillStyle=C.fade; ctx.font="13px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillText(st.msg||"Loading…",20,40); return; }
     R=range(); const mh=mainH(), w=bw();
     // grid + price axis
-    ctx.font="11px ui-monospace,Menlo,monospace"; const steps=Math.max(3,Math.floor(mh/60)), span=R[1]-R[0];
+    ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const steps=Math.max(3,Math.floor(mh/60)), span=R[1]-R[0];
     const raw=span/steps, mag=10**Math.floor(Math.log10(raw)), nice=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw)||raw;
     const GL=[]; for(let p=Math.ceil(R[0]/nice)*nice;p<=R[1];p+=nice){ const y=yOf(p); line(L.l,y,W-L.r,y,C.line,1); GL.push({y,t:fmt(p,dec())}); }
     // time axis
@@ -164,9 +164,9 @@ window.PXChart=function(wrap){
         if(yB>yA){ ctx.fillStyle=`rgba(${g},.08)`; ctx.fillRect(x0,yA,x1-x0,yB-yA); ctx.strokeStyle=`rgba(${g},.4)`; ctx.lineWidth=1; ctx.setLineDash([]); ctx.strokeRect(x0+.5,yA+.5,x1-x0-1,yB-yA-1); }
         for(const be of (o.be||[])){ const y=yOf(be); if(y<L.t||y>mh) continue; line(x0,y,x1,y,`rgba(${g},.9)`,1.2,[5,4]); st._optTags.push({p:be,txt:"BE "+fmt(be,dec()),bg:`rgba(${g},.95)`}); }
         line(x1,L.t,x1,mh,C.fade,1,[4,4]); const dl=new Date(o.expT).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-        ctx.font="11px ui-monospace,Menlo,monospace"; label("Exp "+dl,Math.max(x0,x1-ctx.measureText("Exp "+dl).width-10),mh-12,C.ink,C.bg);
+        ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; label("Exp "+dl,Math.max(x0,x1-ctx.measureText("Exp "+dl).width-10),mh-12,C.ink,C.bg);
         if(oi!=null&&oi<=n){ line(x0,yA,x0,yB,`rgba(${g},.9)`,2); }
-        if(o.title&&yB>yA){ ctx.font="11px ui-monospace,Menlo,monospace"; let t=o.title; const room=x1-x0-10; while(t.length>4&&ctx.measureText(t).width>room) t=t.slice(0,-2); if(t!==o.title) t=t.replace(/.$/,"…");
+        if(o.title&&yB>yA){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; let t=o.title; const room=x1-x0-10; while(t.length>4&&ctx.measureText(t).width>room) t=t.slice(0,-2); if(t!==o.title) t=t.replace(/.$/,"…");
           let ty=yB-yA>34?Math.max(yA+12,L.t+30):Math.max(L.t+30,yA-10); while(titleYs.some(v=>Math.abs(v-ty)<13)) ty+=14; titleYs.push(ty); ctx.fillStyle=`rgba(${g},1)`; ctx.fillText(t,x0+5,ty+4); } } }
     // candles
     for(let i=a;i<=z;i++){ const x=xOf(i), k=b[i], up=k.c>=k.o, col=up?C.up:C.dn; line(x,yOf(k.h),x,yOf(k.l),col,1); const y1=yOf(Math.max(k.o,k.c)), y2=yOf(Math.min(k.o,k.c)); ctx.fillStyle=col; ctx.fillRect(x-w*0.36,y1,Math.max(1,w*0.72),Math.max(1,y2-y1)); }
@@ -182,7 +182,7 @@ window.PXChart=function(wrap){
       label(m.label,x+9,m.kind==="buy"?y+12:y-12,"rgba(0,0,0,.55)","#fff");
     }
     // left-hand line labels, spread so they never overlap; each sits on a soft background
-    for(const g of [LL.filter(o=>o.x<=L.l+6),LL.filter(o=>o.x>L.l+6)]) for(const o of spread(g,14,L.t+8,mh-8,46)){ ctx.font="11px ui-monospace,Menlo,monospace"; const tw=ctx.measureText(o.txt).width+8; ctx.globalAlpha=.82; ctx.fillStyle=C.bg; ctx.fillRect(o.x,o.y-8,tw,15); ctx.globalAlpha=1; ctx.fillStyle=o.c; ctx.fillText(o.txt,o.x+4,o.y+3); }
+    for(const g of [LL.filter(o=>o.x<=L.l+6),LL.filter(o=>o.x>L.l+6)]) for(const o of spread(g,14,L.t+8,mh-8,46)){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const tw=ctx.measureText(o.txt).width+8; ctx.globalAlpha=.82; ctx.fillStyle=C.bg; ctx.fillRect(o.x,o.y-8,tw,15); ctx.globalAlpha=1; ctx.fillStyle=o.c; ctx.fillText(o.txt,o.x+4,o.y+3); }
     // user drawings
     st.drawings.forEach((d,ix)=>drawShape(d,ix===st.sel,C));
     if(st.pending&&st.hover) drawShape({...st.pending,b:st.hover.pt},true,C,true);
@@ -192,7 +192,7 @@ window.PXChart=function(wrap){
     if(st.ind.levels) for(const lv of st.levels) AT.push({y:yOf(lv.p),txt:fmt(lv.p,dec()),bg:lv.c,pr:1});
     for(const t of (st._optTags||[])) AT.push({y:yOf(t.p),txt:t.txt,bg:t.bg,pr:2});
     AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:last.c>=last.o?C.up:C.dn,pr:9});
-    const ATs=spread(AT,17,L.t+8,mh-8); ctx.font="11px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.fade;
+    const ATs=spread(AT,17,L.t+8,mh-8); ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.fade;
     for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<14)) ctx.fillText(g.t,W-L.r+6,g.y+4);
     for(const o of ATs) label(o.txt,st.W-L.r+2,o.y,o.bg,"#fff");
     drawGexPanel(C);
@@ -204,7 +204,7 @@ window.PXChart=function(wrap){
     // crosshair + legend
     const hv=st.hover, hi=hv?Math.round(hv.i):b.length-1, k=b[Math.max(0,Math.min(b.length-1,hi))];
     if(hv&&hv.x>=L.l&&hv.x<=W-L.r){ line(hv.x,L.t,hv.x,H-L.b,C.fade,1,[4,4]); if(hv.y<mh){ line(L.l,hv.y,W-L.r,hv.y,C.fade,1,[4,4]); label(fmt(pOf(hv.y),dec()),W-L.r+2,hv.y,C.ink,C.bg); } }
-    if(k){ const prev=b[Math.max(0,b.indexOf(k)-1)], ch=(k.c/prev.c-1)*100; ctx.font="12px ui-monospace,Menlo,monospace"; ctx.fillStyle=C.ink;
+    if(k){ const prev=b[Math.max(0,b.indexOf(k)-1)], ch=(k.c/prev.c-1)*100; ctx.font="12px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.ink;
       const d=new Date(k.t), ds=intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})+" NY":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
       const room=W-L.r-L.l-14, pc=`${ch>=0?"+":""}${fmt(ch,2)}%`; let txt=`${st.sym} ${st.tf}  ${ds}  O ${fmt(k.o,dec())} H ${fmt(k.h,dec())} L ${fmt(k.l,dec())} C ${fmt(k.c,dec())}  ${pc}`;
       if(ctx.measureText(txt).width>room) txt=`${st.sym} ${st.tf}  ${ds}  C ${fmt(k.c,dec())}  ${pc}`; if(ctx.measureText(txt).width>room) txt=`C ${fmt(k.c,dec())}  ${pc}`;
