@@ -46,7 +46,7 @@ const T = {
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -67,6 +67,19 @@ const VIEWS = {
   comm:     { sql:()=>"select account, asof, headline, body, created_at from portfolio_commentary order by created_at desc limit 20", phx:A=>A.rows("/rest/v1/portfolio_commentary?select=account,asof,headline,body,created_at&order=created_at.desc&limit=20") },
   markets:  { maxAgeH:80, ageOf:r=>r[0]&&r[0].at, req:["macro_daily","macro","sectors"], sql:()=>`with md as (select ${snap("macro_daily.json")} p) select (select jsonb_build_object('asof',p->'asof','order',p->'order','instruments',(select jsonb_object_agg(k, jsonb_build_object('asof',v->'asof','bars',(select jsonb_agg(b order by b->>'date') from (select b from jsonb_array_elements(v->'bars') b order by b->>'date' desc limit 90) z))) from jsonb_each(p->'instruments') e(k,v))) from md) macro_daily, ${snap("macro.json")} macro, ${snap("dayscore.json")} dayscore, ${snap("vix_term.json")} vix, (select jsonb_build_object('asof',p->'asof','sectors',(select jsonb_agg(s - 'series') from jsonb_array_elements(p->'sectors') s)) from (select ${snap("sector_perf.json")} p) z) sectors, ${snap("sector.json")} spdr, ${snapAt("macro.json")} at`,
               phx:async A=>{ const [md,m,ds,v,sp,sd]=await Promise.all(["macro_daily","macro","dayscore","vix_term","sector_perf","sector"].map(n=>A.json(n))); return [{macro_daily:T.trimBars(md,90),macro:m,dayscore:ds,vix:v,sectors:{asof:sp&&sp.asof,sectors:((sp&&sp.sectors)||[]).map(({series,...s})=>s)},spdr:sd,at:m&&m.asof}]; } },
+  /* v33 economy: Phoenix's daily macro series (CPI y/y, 2Y, 10Y, real 10Y, HY, dollar, oil). On the website it is a static file published at build time from outputs/. */
+  macro_series:{ maxAgeH:96, ageOf:r=>r[0]&&r[0].asof, req:["series"], file:"/macro/macro_series.json", sql:()=>`select ${snap("macro_series.json")} p`,
+              post:raw=>{ const p=(raw[0]&&raw[0].p)||{}; return [{asof:p.asof,series:p.series||[]}]; },
+              phx:async A=>{ const p=await A.json("macro_series")||{}; return [{asof:p.asof,series:p.series||[]}]; } },
+  /* v34 news per ticker (Phoenix news.json, Finnhub headlines), next earnings dates, and FRED (website only, fetched at build time) */
+  news:     { tk:true, maxAgeH:96, ageOf:r=>r[0]&&r[0].asof, file:tk=>"/news/"+encodeURIComponent(tk)+".json", sql:tk=>`select ${snap("news.json")}->'asof' asof, ${snap("news.json")}->'names'->'${tk}' items`,
+              post:raw=>{ const x=raw[0]||{}, p=x.p; if(p) return [{asof:p.asof,items:p.items||[]}]; return [{asof:x.asof,items:(x.items||[]).filter(i=>i&&i.h&&/^https:\/\//.test(i.url||"")).slice(0,12)}]; },
+              phx:async(A,tk)=>{ const n=await A.json("news")||{}; return [{asof:n.asof,items:((n.names||{})[tk]||[]).slice(0,12)}]; } },
+  earnings: { maxAgeH:96, ageOf:r=>r[0]&&r[0].asof, file:"/macro/earnings.json", sql:()=>`select ${snap("earnings_state.json")}->'calendar_asof' asof, ${snap("earnings_state.json")}->'next_dates' next_dates, ${snap("earnings_state.json")}->'next_hour' next_hour`,
+              post:raw=>{ const x=raw[0]||{}, p=x.p||x; return [{asof:p.asof,next_dates:p.next_dates||{},next_hour:p.next_hour||{}}]; },
+              phx:async A=>{ const e=await A.json("earnings_state")||{}; return [{asof:e.calendar_asof,next_dates:e.next_dates||{},next_hour:e.next_hour||{}}]; } },
+  fred:     { maxAgeH:24*40, ageOf:r=>r[0]&&r[0].asof, file:"/macro/fred.json", sql:()=>`select null::jsonb p`,
+              post:raw=>{ const p=(raw[0]&&raw[0].p)||{}; return [{asof:p.asof,series:p.series||{}}]; }, phx:async()=>[{asof:null,series:{}}] },
   brief:    { maxAgeH:80, ageOf:r=>r[0]&&r[0].at, req:["auto"], sql:()=>`select ${snap("auto_brief.json")} auto, ${snap("wire.json")}->'accounts' wire, ${snap("calendar.json")}->'events' cal, ${snapAt("auto_brief.json")} at`,
               phx:async A=>{ const [a,w,c]=await Promise.all([A.json("auto_brief"),A.json("wire"),A.json("calendar")]); return [{auto:a,wire:w&&w.accounts,cal:(c&&c.events)||[],at:a&&a.asof}]; } },
   research: { sql:()=>`select ${snap("research_index.json")}->'reports' reports, ${snapAt("research_index.json")} at`, phx:async A=>{ const r=await A.json("research_index"); return [{reports:(r&&r.reports)||[]}]; } },
@@ -144,6 +157,7 @@ function mcpAdapter(mcp, server, project){
 function restAdapter(url, key, token){
   return { name:"rest", async run(view, tk){
     const t = await token(); if(!t) throw {code:"signed_out",message:"Sign in to read Phoenix"};
+    if(view.file){ const r=await fetch(typeof view.file==="function"?view.file(tk):view.file,{cache:"no-cache"}); if(!r.ok) throw {code:"tool_error",message:"HTTP "+r.status}; const raw=[{p:await r.json()}]; return {raw, rows: view.post ? view.post(raw) : raw}; }
     const r = await fetch(url.replace(/\/$/,"")+"/rest/v1/rpc/terminal_view", {method:"POST",
       headers:{apikey:key, Authorization:"Bearer "+t, "Content-Type":"application/json"},
       body:JSON.stringify({p_name:view._name, p_tk:view.tk?tk:null, p_tks:view.tks?tk:null})});

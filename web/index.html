@@ -1034,7 +1034,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
 }
 /* trade rows in the Phoenix view: open in the builder */
 .trows{width:100%;border-top:1px solid var(--line);margin-top:8px;padding-top:2px}
-.trow{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit}
+.trow{border-radius:0!important;display:grid;grid-template-columns:minmax(0,1fr) auto 14px;grid-template-rows:auto auto;column-gap:10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:9px 0;border-bottom:1px solid var(--line);color:var(--ink);cursor:pointer;font:inherit}
 .trow:last-child{border-bottom:0}
 .trow .tr-k{grid-column:1;grid-row:1;font:12px var(--sans);color:var(--inkLight)}
 .trow .tr-t{grid-column:1;grid-row:2;font:14px var(--sans);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1142,10 +1142,10 @@ textarea:focus-visible,#qsIn:focus-visible{outline:none!important}
 .setrow .seg2 button{border:0;background:transparent;color:var(--ink);font:500 13px var(--sans);padding:5px 10px;border-radius:7px;min-height:28px}
 .setrow .seg2 button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14)}
 :root[data-theme=dark] .setrow .seg2 button.on{background:#636366}
-.sw{position:relative;width:51px;height:31px;flex:none;border:0;border-radius:999px;background:var(--fill);padding:0;cursor:pointer;transition:background-color .2s}
-.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .22s var(--eOut)}
-.sw[aria-checked=true]{background:var(--green)}
-.sw[aria-checked=true]::after{transform:translateX(20px)}
+.tgl{position:relative;width:51px;height:31px;flex:none;border:0;border-radius:999px;background:var(--fill);padding:0;cursor:pointer;transition:background-color .2s}
+.tgl::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .22s var(--eOut)}
+.tgl[aria-checked=true]{background:var(--green)}
+.tgl[aria-checked=true]::after{transform:translateX(20px)}
 .setrow .sbtn{border:0;background:transparent;color:var(--accent);font:500 15px var(--sans);padding:6px 0;cursor:pointer;flex:none}
 .setrow .sbtn.dng{color:var(--red)}
 .setrow .sv{font:15px var(--sans);color:var(--inkLight);flex:none;text-align:right}
@@ -1198,6 +1198,42 @@ html.cb:root[data-theme=dark]{--green:#4C9BFF;--red:#FF9F43;--pillUp:#3D8BFF;--p
 .aladd input{flex:1;min-width:0;height:34px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font:15px var(--sans)}
 .aladd button{height:34px;border:0;border-radius:999px;background:var(--accent);color:#fff;padding:0 14px;font:600 13.5px var(--sans);cursor:pointer;white-space:nowrap}
 .alhint{font:12px var(--sans);color:var(--inkLight);margin-top:5px}
+
+/* v33 · the ticker wheel is always the touch target: its contents are rebuilt while you swipe, and a removed target loses the gesture on iPhone */
+.tkw *{pointer-events:none}
+.tkw{touch-action:none;overscroll-behavior:contain}
+html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
+
+/* ===== v33 · Economy card ===== */
+.econg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px}
+.econp .mrow .echg{font:500 13px var(--sans);color:var(--inkMed)}
+.econp .mrow svg path{stroke:var(--inkLight)}
+.erels{display:flex;flex-direction:column}
+.erel{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.erel:first-child{border-top:0}
+.erel .ew b{display:block;font:600 14px var(--sans)}.erel .ew small{display:block;font:13px var(--sans);color:var(--inkLight)}
+.erel .ed{font:14px/1.35 var(--sans);color:var(--ink);display:flex;align-items:center;gap:8px}
+.erel.past{opacity:.55}
+.eimp{width:7px;height:7px;border-radius:50%;background:var(--inkFade);flex:none}.eimp.hi{background:var(--accent)}
+@media(max-width:900px){ .econg{grid-template-columns:1fr;gap:16px} }
+
+/* ===== v34 · news, earnings ===== */
+.nwl{display:flex;flex-direction:column}
+.nwr{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.nwr:first-child{border-top:0;padding-top:2px}
+.nwt{font:500 15px/1.35 var(--sans)}
+.nwm{font:13px var(--sans);color:var(--inkLight)}
+.nwtag{color:var(--accent)}
+@media(hover:hover){ .nwr:hover .nwt{color:var(--accent)} }
+.nwmore{margin-top:6px;height:32px;padding:0 14px;font:500 13px var(--sans)}
+.nwsrc{font:12.5px var(--sans);color:var(--inkLight);margin:10px 0 0}
+.ebadge{display:inline-flex;align-items:center;gap:6px;align-self:center;background:var(--fill);border-radius:999px;padding:5px 12px;font:13px var(--sans);color:var(--ink);white-space:nowrap}
+.ebadge b{font-weight:600}
+.ebadge.soon{background:var(--amberBg);color:var(--amber)}
+.erel.etk{cursor:pointer}
+.erel .ed .tlogo{width:18px!important;height:18px!important;border-radius:5px!important;flex:none;font-size:8px!important;line-height:18px!important}
+@media(hover:hover){ .erel.etk:hover .ed{color:var(--accent)} }
+.kv b.amber{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -1586,7 +1622,7 @@ function renderQuote(){
   const hP=sq&&sq.reg!=null?sq.reg:lastQ, hC=sq&&sq.regPct!=null?sq.regPct:pctQ, hExt=sq&&sq.phase!=="reg"&&sq.ext!=null?`<span class="qext">${sq.phase==="post"?"After hours":sq.phase==="pre"?"Pre-market":"Extended"} ${f2(sq.ext)} <b class="${cls(sq.extPct)}">${sg(sq.extPct)}%</b></span>`:"";
   const heroBlk=`<div class="qhero"><b class="qbig">${hP==null?"—":f2(hP)}</b><span class="qchg ${cls(hC)}">${hC==null?"":sg(hC)+"%"}</span>${sq&&sq.phase!=="reg"&&dLab?`<span class="qwhen">Close ${esc(dLab)}</span>`:""}${hExt}<button class="qmore" type="button" data-qmore aria-expanded="${$("quote").classList.contains("qopen")}">Details</button></div>`;
   $("quote").innerHTML = `<h1>${logoHtml(S.sym)}${esc(S.sym)}</h1>`+heroBlk+priceBlk+(S.live?f("Bid",f2(ba.bid),"up")+f("Ask",f2(ba.ask),"dn")+f("IV",iv?f2(iv*100,1)+"%":f2(atmIv()*100,1)+"%")+(pct!=null?f("IV pct 52w",f0(pct*100)):"")+f("Volume",q.volume?.volume?f2(q.volume.volume/1e6,1)+"M":"--"):"")
-    +gammaBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
+    +gammaBadge(S.sym)+earnBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
   { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
   const SW={REALTIME:["Live","Real-time prices from IBKR"],FROZEN:["Frozen","Market closed: IBKR shows the last frozen quotes"],DELAYED:["Delayed","IBKR prices delayed 15 minutes"],FROZEN_DELAYED:["Frozen, delayed","Market closed: last delayed quotes from IBKR"]};
@@ -1644,6 +1680,7 @@ function todayHtml(){ const it=[];
   try{ for(const t of (S.px.trades||[]).filter(t=>t.status==="open")){ const L=S.wl[t.ticker]&&S.wl[t.ticker].last, st=+t.stop; if(L&&st&&L>st){ const g=(L/st-1)*100; if(g<3) it.push({c:g<1?"red":"amber",h:`<b>${esc(t.ticker)}</b> is ${f2(g,1)}% above its stop (${f2(st)})`,r:"stock-"+t.ticker.toLowerCase()}); } } }catch(e){}
   try{ for(const t of (S.myOpts&&S.myOpts.rows)||[]){ const dte=Math.round((Date.parse(t.expiry+"T21:00:00Z")-Date.now())/864e5); if(dte>=0&&dte<=10) it.push({c:dte<=3?"red":"amber",h:`<b>${esc(t.ticker)}</b> ${esc((STRN[optGeom(t.legs,t.structure,t.credit).st]||"option trade").toLowerCase())} expires in ${dte} day${dte===1?"":"s"}`,r:"options"}); } }catch(e){}
   try{ const td=nyToday(), al=(S.px.alerts||[]).filter(a=>String(a.d||"")===td); if(al.length) it.push({c:"amber",h:`${al.length} live alert${al.length>1?"s":""} today: ${[...new Set(al.map(a=>a.ticker))].slice(0,4).map(esc).join(", ")}`,r:"inbox"}); }catch(e){}
+  try{ const td=new Date().toLocaleDateString("en-CA"), tm=new Date(Date.now()+864e5).toLocaleDateString("en-CA"); for(const e of ((S.brief&&S.brief.cal)||[]).filter(e=>(e.date===td||e.date===tm)&&ECON_KINDS.test(e.type||""))){ const w=relWhen(e); if(w.at&&w.at<Date.now()) continue; it.push({c:e.importance==="high"?"amber":"grey",h:`<b>${esc(e.label||e.type)}</b> ${e.date===td?"today":"tomorrow"}${w.tl?" at "+esc(w.tl):""}`,r:"mission"}); } }catch(e){}
   try{ const n=reconcile().length; if(n) it.push({c:"grey",h:`${n} bookkeeping note${n>1?"s":""} on open trades`,r:"tests"}); }catch(e){}
   return `<div class="today"><div class="kick">Today</div>${it.length?`<ul>${it.map(x=>`<li ${x.r==="inbox"?'data-inbox="1"':`data-route="${esc(x.r)}"`}><i class="td ${x.c}"></i><span>${x.h}</span><span class="chev2" aria-hidden="true">&#8250;</span></li>`).join("")}</ul>`:`<p class="mut" style="margin:4px 0 0;font-size:14px">Nothing else needs you today.</p>`}</div>`; }
 function human(x){ return String(x||"").replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()); }
@@ -1721,14 +1758,17 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tkpick]")
     if(RM()||dist<0.01){ pos=target; paint(); return setTimeout(commit,RM()?0:120); }
     const dur=Math.min(700,220+dist*55), t0=performance.now();
     (function f(now){ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); pos=from+(target-from)*e; paint(); if(k<1) anim=requestAnimationFrame(f); else setTimeout(commit,140); })(t0); }
-  w.addEventListener("touchstart",e=>{ if(e.touches.length!==1) return; cancelAnimationFrame(anim); build(); if(!n()) return; y0=e.touches[0].clientY; pos0=pos=Math.max(0,L.indexOf(S.sym)); moved=false; samp=[{y:y0,t:performance.now()}]; w.classList.add("held"); },{passive:true});
+  w.addEventListener("touchstart",e=>{ if(e.touches.length!==1) return; cancelAnimationFrame(anim); build(); if(!n()) return; document.documentElement.classList.add("tkwDrag"); clearTimeout(TKW.dog); y0=e.touches[0].clientY; pos0=pos=Math.max(0,L.indexOf(S.sym)); moved=false; samp=[{y:y0,t:performance.now()}]; w.classList.add("held"); },{passive:true});
   w.addEventListener("touchmove",e=>{ if(y0==null) return; const y=e.touches[0].clientY, dy=y0-y; e.preventDefault(); if(!moved&&Math.abs(dy)<6) return; if(!moved){ moved=true; show(); }
     let p=pos0+dy/ROW; if(p<0) p=p/3; if(p>n()-1) p=n()-1+(p-(n()-1))/3; pos=p; paint();
     const now=performance.now(); samp.push({y,t:now}); while(samp.length>2&&now-samp[0].t>90) samp.shift(); },{passive:false});
-  w.addEventListener("touchend",()=>{ w.classList.remove("held"); if(y0==null) return; y0=null; if(!moved){ tkwSheet(); return; }
+  /* safety net: if the release never arrives, snap to the nearest ticker instead of freezing half-way */
+  const dog=()=>{ clearTimeout(TKW.dog); TKW.dog=setTimeout(()=>{ if(y0!=null&&open){ y0=null; w.classList.remove("held"); document.documentElement.classList.remove("tkwDrag"); settle(pos); } },1200); };
+  w.addEventListener("touchmove",dog,{passive:true});
+  w.addEventListener("touchend",()=>{ w.classList.remove("held"); document.documentElement.classList.remove("tkwDrag"); clearTimeout(TKW.dog); if(y0==null) return; y0=null; if(!moved){ tkwSheet(); return; }
     const a=samp[0], b=samp[samp.length-1], dt=Math.max(1,b.t-a.t), v=(a.y-b.y)/dt/ROW;   /* rows per ms, + = up = next */
     settle(pos+v*260); },{passive:true});
-  w.addEventListener("touchcancel",()=>{ w.classList.remove("held"); y0=null; if(open) settle(pos); });
+  w.addEventListener("touchcancel",()=>{ w.classList.remove("held"); document.documentElement.classList.remove("tkwDrag"); clearTimeout(TKW.dog); y0=null; if(open) settle(pos); });
   w.addEventListener("click",e=>{ if(!("ontouchstart" in window)) tkwSheet(); });
   w.addEventListener("keydown",e=>{ if(e.key==="ArrowUp"){ swipeTo(-1); e.preventDefault(); } else if(e.key==="ArrowDown"){ swipeTo(1); e.preventDefault(); } else if(e.key==="Enter"||e.key===" "){ tkwSheet(); e.preventDefault(); } });
   setInterval(()=>{ if(matchMedia(PHQ).matches&&y0==null&&!open) tkwPaint(S.sym,0); },700);
@@ -2325,6 +2365,7 @@ function renderPhoenix(){
 function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), at=atr14(), out=[];
   const kv=(k,v,c)=>`<div class="kv"><span>${k}</span><b class="num ${c||""}">${v}</b></div>`;
   let h=kv("Last",f2(L))+kv("ATR(14)",`${f2(at)}${L&&at?` <span class="mut">· ${f2(at/L*100,1)}%</span>`:""}`);
+  try{ const x=nextEarn(sym); if(x) h+=kv("Next earnings",`${esc(x.dl)}${x.hl?` <span class="mut">· ${x.h==="bmo"?"before open":"after close"}</span>`:""} <span class="mut">· ${x.days===0?"today":x.days===1?"tomorrow":"in "+x.days+" days"}</span>`,x.days<=7?"amber":""); }catch(e){}
   try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); }catch(e){}
   out.push(`<div class="card note"><p class="lbl">Your note <span class="mut nsv" data-notesv="${esc(sym)}"></span></p><textarea data-note="${esc(sym)}" rows="2" maxlength="600" placeholder="Why you're watching ${esc(sym)}, levels you care about…">${esc(noteFor(sym))}</textarea></div>`);
   out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`); out.push(alertCard(sym,L));
@@ -2616,7 +2657,7 @@ function renderMarkets(){
   const spdr=Object.entries(S.mk.spdr||{}).sort((x,y)=>(+y[1].m1||0)-(+x[1].m1||0)).map(([k,v])=>`<tr><td><b>${esc(k)}</b> <span class="mut">${esc(v.sector||"")}</span></td><td style="text-align:right" class="${cls(+v.m1)}">${f2(+v.m1,1)}%</td><td style="text-align:right" class="${cls(+v.m3)}">${f2(+v.m3,1)}%</td><td style="text-align:right">${v.above?'<span class="up">above</span>':'<span class="dn">below</span>'} 50-day</td></tr>`).join("");
   const nyNow=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Rome"});
   const markets=`<div class="panel s5"><div class="chd"><b>Markets</b><span>${mkSrc}</span></div><div>${tiles}</div></div>`;
-  loadPfEngine(); host.innerHTML=`<div class="mc"><div class="mc-head s12"><div><small>${esc(nyNow)}</small><h1>Mission Control</h1></div></div>`+brief+markets+ordersActionHtml()+regime+`<div class="s12">${mcPortfolioHtml()}</div><div class="s12">${myOptsHtml()}</div>`+
+  loadPfEngine(); host.innerHTML=`<div class="mc"><div class="mc-head s12"><div><small>${esc(nyNow)}</small><h1>Mission Control</h1></div></div>`+brief+markets+ordersActionHtml()+regime+economyHtml()+`<div class="s12">${mcPortfolioHtml()}</div><div class="s12">${myOptsHtml()}</div>`+
     `<div class="panel s12"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Heat map</b><span class="mut" style="font-size:12px">${per==="d1"?"every stock in Phoenix's universe":"industries"}, sized by market cap, grouped by sector · tap a stock to open it</span><span style="flex:1"></span><div class="pills" id="perSeg">${["d1","w1","m1","m3"].map(k=>`<button data-per="${k}" class="${k===per?"on":""}">${{d1:"1D",w1:"1W",m1:"1M",m3:"3M"}[k]}</button>`).join("")}</div></div>${heatHtml(per)}</div>`+
     `<details class="panel sec s12"><summary><span>Sector ETFs vs their 50-day</span><span class="mut num">SPDR</span></summary><div class="secbody"><div class="chain"><table class="gtable"><thead><tr><th style="text-align:left">ETF</th><th>1M</th><th>3M</th><th>Trend</th></tr></thead><tbody>${spdr}</tbody></table></div></div></details></div>`;
 }
@@ -3561,6 +3602,71 @@ getMcp().then(mcp=>{
   mcp=queuedMcp(mcp); S.mcp=mcp; S.live=true; PXCore.useMcp(mcp, SB_SERVER, SB_PROJECT); PXCore.useMirror(dbForCopy); registerChecks(); registerChecksV6(); registerChecksV7(); registerChecksV8(); PXCore.onHealth(paintChecks); initDb(); goLive(); loadPhxQuotes(); setTimeout(startPhoenix,4000);
 }).catch(()=>{ copyBoot(); });
 
+
+
+/* ===================== v34 · company news, earnings dates, FRED rows ===================== */
+S.news={}; S.earn=undefined; S.fred=undefined;
+function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; renderQuote&&renderQuote(); if(S.tab==="mission") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
+function nextEarn(t){ const e=S.earn; if(!e||!e.next_dates) return null; const d=e.next_dates[t]; if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const today=new Date().toLocaleDateString("en-CA"); if(d<today) return null;
+  const days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/864e5), h=(e.next_hour||{})[t]||"";
+  return {d,days,h,hl:h==="bmo"?"before the open":h==="amc"?"after the close":"",dl:new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})}; }
+function earnBadge(t){ loadEarn(); const x=nextEarn(t); if(!x||x.days>120) return ""; const soon=x.days<=7;
+  return `<span class="ebadge${soon?" soon":""}" title="Next earnings ${esc(x.d)}${x.hl?", "+x.hl:""} · Phoenix earnings calendar"><b>Earnings</b> ${x.days===0?"today":x.days===1?"tomorrow":esc(x.dl)}${x.hl?` · ${x.h==="bmo"?"before open":"after close"}`:""}</span>`; }
+function agoShort(ts){ const v=Date.parse(String(ts||"").replace(" ","T")+(/[zZ+]/.test(String(ts||"").slice(10))?"":"Z")); if(!isFinite(v)) return ""; const m=Math.round((Date.now()-v)/60000);
+  return m<60?Math.max(1,m)+"m":m<1440?Math.round(m/60)+"h":new Date(v).toLocaleDateString("en-GB",{day:"numeric",month:"short"}); }
+function renderNews(){ const el=$("nwBody"), note=$("nwNote"), tk=S.sym; if(!el) return; if(!S.mcp){ el.innerHTML=`<div class="empty">News appears when Phoenix is connected.</div>`; return; }
+  const d=S.news[tk]; if(d===undefined){ S.news[tk]=null; el.innerHTML=`<div class="empty skel">Reading headlines for ${esc(tk)}…</div>`; PXCore.get("news",tk).then(r=>{ S.news[tk]=(r&&r[0])||{items:[]}; if(S.sym===tk) renderNews(); }).catch(()=>{ S.news[tk]={items:[],err:1}; if(S.sym===tk) renderNews(); }); return; }
+  if(d===null) return; const it=(d.items||[]).filter(x=>x&&x.h&&/^https:\/\//.test(x.url||""));
+  if(note) note.textContent=it.length?`${it.length} in 3 days`:"";
+  if(!it.length){ el.innerHTML=`<div class="empty">${d.err?"Couldn't read the headlines right now.":`No headlines for ${esc(tk)} in the last 3 days.`}</div>`; return; }
+  const open=S.newsAll===tk, show=open?it:it.slice(0,5);
+  el.innerHTML=`<div class="nwl">${show.map(x=>`<a class="nwr" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="nwt">${esc(x.h)}</span><span class="nwm">${esc(x.src||"")}${x.t?" · "+esc(agoShort(x.t)):""}${(x.tags||[]).includes("insider")?' · <span class="nwtag">insiders</span>':""}</span></a>`).join("")}</div>
+    ${it.length>5?`<button type="button" class="nwmore" data-newsall="${esc(tk)}">${open?"Show fewer":`Show all ${it.length}`}</button>`:""}
+    <p class="nwsrc">Headlines from Phoenix's morning news run (Finnhub)${d.asof?", "+esc(String(d.asof).slice(0,16)):""}. Live IBKR news arrives with the IBKR connection.</p>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-newsall]"); if(!b) return; S.newsAll=S.newsAll===b.dataset.newsall?null:b.dataset.newsall; renderNews(); });
+{ const _rs=renderSmart; renderSmart=function(){ _rs(); renderNews(); }; }
+(function(){ const sm=$("smSec"); if(sm&&!$("nwSec")) sm.insertAdjacentHTML("beforebegin",`<details class="panel sec" id="nwSec" open><summary><span>News</span><span class="mut num" id="nwNote"></span></summary><div id="nwBody" class="secbody"></div></details>`); })();
+/* FRED (website): Fed funds target range, unemployment, payrolls */
+function fredRows(){ if(S.fred===undefined&&S.mcp){ S.fred=null; PXCore.get("fred").then(r=>{ S.fred=(r&&r[0])||false; if(S.tab==="mission") renderMarkets(); }).catch(()=>{ S.fred=false; }); }
+  const F=S.fred&&S.fred.series; if(!F) return ""; const out=[], mon=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"2-digit",timeZone:"UTC"});
+  const lastAt=(a,back)=>{ if(!a||!a.length) return null; const L=a[a.length-1]; if(back==null) return L; const cut=new Date(Date.parse(L[0]+"T12:00:00Z")-back*864e5).toISOString().slice(0,10); for(let i=a.length-1;i>=0;i--) if(a[i][0]<=cut) return a[i]; return null; };
+  const row=(name,val,chg,bars,title)=>`<div class="mrow econ" title="${esc(title)}"><span>${esc(name)}</span>${spark(bars)}<span class="v">${val}</span><span style="text-align:right"><span class="echg">${chg}</span></span></div>`;
+  const U=F.DFEDTARU, Lo=F.DFEDTARL; if(U&&U.length){ const u=lastAt(U), l=lastAt(Lo), p=lastAt(U,91); const d=p?(u[1]-p[1])*100:null;
+    out.push(row("Fed funds target",`${l?f2(l[1],2)+"–":""}${f2(u[1],2)}%`,d==null?"":`${d>=0?"+":"−"}${f0(Math.abs(d))} bp`,U.slice(-260).map(x=>({c:x[1]})),"Federal Reserve target range · FRED · "+u[0])); }
+  const R=F.UNRATE; if(R&&R.length>3){ const u=lastAt(R), p=R[R.length-4], d=u[1]-p[1]; out.push(row(`Unemployment · ${mon(u[0])}`,f2(u[1],1)+"%",`${d>=0?"+":"−"}${f2(Math.abs(d),1)} pp`,R.slice(-24).map(x=>({c:x[1]})),"Unemployment rate · BLS via FRED · change vs 3 months earlier")); }
+  const P=F.PAYEMS; if(P&&P.length>4){ const ch=P.slice(1).map((x,i)=>[x[0],x[1]-P[i][1]]), L=ch[ch.length-1], avg=(ch.slice(-3).reduce((a,x)=>a+x[1],0))/3;
+    out.push(row(`Payrolls · ${mon(L[0])}`,`${L[1]>=0?"+":"−"}${f0(Math.abs(L[1]))}k`,`avg ${avg>=0?"+":"−"}${f0(Math.abs(avg))}k`,ch.slice(-24).map(x=>({c:x[1]})),"Nonfarm payrolls, monthly change in thousands; right: 3-month average · BLS via FRED")); }
+  return out.join(""); }
+
+/* ===================== v33 · Economy card on Mission Control: Phoenix's macro series + the release calendar ===================== */
+function zoneInstant(d,hm,tz){ const [h,m]=hm.split(":").map(Number); let g=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),h,m);
+  for(let i=0;i<3;i++){ const p=new Date(g).toLocaleString("en-GB",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).match(/(\d+)\/(\d+)\/(\d+),? (\d+):(\d+)/); if(!p) break;
+    const seen=Date.UTC(+p[3],+p[2]-1,+p[1],+p[4]%24,+p[5]), want=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10),h,m); if(seen===want) break; g+=want-seen; } return g; }
+function relWhen(e){ const txt=(e.detail||"")+" "+(e.label||""), et=txt.match(/(\d{1,2}:\d{2})\s*ET/), ce=txt.match(/(\d{1,2}:\d{2})\s*CET/);
+  const at=et?zoneInstant(e.date,et[1],"America/New_York"):ce?zoneInstant(e.date,ce[1],"Europe/Berlin"):null;
+  const day=new Date(e.date+"T12:00:00Z"), today=new Date().toLocaleDateString("en-CA"), tmr=new Date(Date.now()+864e5).toLocaleDateString("en-CA");
+  const dl=e.date===today?"Today":e.date===tmr?"Tomorrow":day.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"});
+  return {dl, tl:at?new Date(at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"", at}; }
+const ECON_KINDS=/^(CPI|NFP|PCE|GDP|FOMC|Minutes|ECB|BoJ)$/;
+function econRows(){ const s=(S.econ&&S.econ.series)||[]; if(s.length<5) return "";
+  const back=(k,d0)=>{ const cut=new Date(Date.parse(d0+"T12:00:00Z")-91*864e5).toISOString().slice(0,10); for(let i=s.length-1;i>=0;i--) if(s[i].date<=cut&&s[i][k]!=null) return +s[i][k]; return null; }, last=k=>{ for(let i=s.length-1;i>=0;i--) if(s[i][k]!=null) return {v:+s[i][k],d:s[i].date}; return null; };
+  const ROWS=[["cpi_yoy","Inflation (CPI y/y)","pp",2,"%"],["us02","2-year Treasury","bp",2,"%"],["us10","10-year Treasury","bp",2,"%"],["real10","Real 10-year yield","bp",2,"%"],["hy","High-yield spread","bp",2,"%"],["dxy","Dollar index","pct",2,""],["wti","WTI oil","pct",2,""]];
+  return ROWS.map(([k,name,how,dec,unit])=>{ const L=last(k); if(!L) return ""; const p=back(k,L.d); let chg="", up=null;
+      if(p!=null){ const d=how==="pct"?(L.v/p-1)*100:how==="bp"?(L.v-p)*100:(L.v-p); up=d>=0; chg=`${d>=0?"+":"−"}${how==="bp"?f0(Math.abs(d))+" bp":how==="pp"?f2(Math.abs(d),2)+" pp":f2(Math.abs(d),1)+"%"}`; }
+      const bars=s.slice(-252).filter(r=>r[k]!=null).map(r=>({c:+r[k]}));
+      return `<div class="mrow econ" title="${esc(name)} · Phoenix · ${esc(L.d)} · change vs 13 weeks earlier"><span>${esc(name)}</span>${spark(bars)}<span class="v">${f2(L.v,dec)}${unit}</span><span style="text-align:right"><span class="echg">${chg}</span></span></div>`; }).join(""); }
+function econNext(){ const today=new Date().toLocaleDateString("en-CA"), lim=new Date(Date.now()+28*864e5).toLocaleDateString("en-CA"); loadEarn();
+  const ern=[]; for(const tk of wlTickers()){ const x=nextEarn(tk); if(x&&x.d<=lim) ern.push({date:x.d,type:"EARN",label:`${tk} earnings`,tk,detail:x.hl?"Reports "+x.hl:"",importance:"",_h:x.h}); }
+  const ev=[...((S.brief&&S.brief.cal)||[]).filter(e=>e.date>=today&&ECON_KINDS.test(e.type||"")),...ern].sort((a,b)=>a.date.localeCompare(b.date)||(a.type==="EARN")-(b.type==="EARN")).slice(0,9);
+  if(!ev.length) return `<p class="mut" style="font-size:13px;margin:6px 0">No releases on Phoenix's calendar in the next weeks.</p>`;
+  return ev.map(e=>{ const w=relWhen(e), past=w.at&&w.at<Date.now(); const tl=e.type==="EARN"?(e._h==="bmo"?"Before open":e._h==="amc"?"After close":""):w.tl;
+    return `<div class="erel${past?" past":""}${e.tk?" etk":""}" title="${esc(e.detail||"")}"${e.tk?` data-route="stock-${esc(e.tk.toLowerCase())}" role="link" tabindex="0"`:""}><span class="ew"><b>${esc(w.dl)}</b>${tl?`<small>${esc(tl)}</small>`:""}</span><span class="ed">${e.tk?logoHtml(e.tk):`<i class="eimp ${e.importance==="high"?"hi":""}"></i>`}${esc(e.label||e.type)}${past?' <small class="mut">· out</small>':""}</span></div>`; }).join(""); }
+function economyHtml(){ if(S.econ===undefined){ S.econ=null; PXCore.get("macro_series").then(r=>{ S.econ=(r&&r[0])||false; if(S.tab==="mission") renderMarkets(); }).catch(()=>{ S.econ=false; if(S.tab==="mission") renderMarkets(); }); }
+  const rows=fredRows()+econRows(), asof=S.econ&&S.econ.asof?String(S.econ.asof).slice(0,10):"";
+  const left=S.econ===null?`<div class="skel" style="height:180px;border-radius:12px"></div>`:rows||`<p class="mut" style="font-size:13px">Phoenix's economic series aren't available right now.</p>`;
+  return `<div class="panel s12 econp"><div class="econg"><div><div class="chd"><b>Economy</b><span>${asof?`Phoenix · ${esc(dShort(asof))} · 3-month change`:""}</span></div><div>${left}</div></div>
+    <div><div class="chd"><b>Coming up</b><span>your time</span></div><div class="erels">${econNext()}</div></div></div></div>`; }
+
 /* ===================== v32 · Settings, accessibility, price alerts, problem states ===================== */
 function prefs(){ const D={theme:"light",text:"m",motion:"auto",contrast:false,colors:"gr",toasts:true,toastSec:8,banners:true};
   try{ const t=localStorage.getItem("pxt_theme2"); if(t) D.theme=t; return {...D,...JSON.parse(localStorage.getItem("pxt_prefs")||"{}")}; }catch(e){ return D; } }
@@ -3626,7 +3732,7 @@ addEventListener("online",paintProblems); addEventListener("offline",paintProble
 /* ---- Settings ---- */
 const SET_SECS=[["acct","Account"],["look","Appearance"],["a11y","Accessibility"],["note","Notifications"],["alerts","Price alerts"],["priv","Data & privacy"],["conn","Connections"]];
 function segH(k,cur,opts){ return `<div class="seg2" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${String(cur)===String(v)}" class="${String(cur)===String(v)?"on":""}" data-setp="${k}" data-v="${v}">${l}</button>`).join("")}</div>`; }
-function swH(k,on,label){ return `<button type="button" class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-setsw="${k}"></button>`; }
+function swH(k,on,label){ return `<button type="button" class="tgl" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-setsw="${k}"></button>`; }
 function rowH(title,sub,ctl,id){ return `<div class="setrow"${id?` id="${id}"`:""}><div class="sl"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${ctl||""}</div>`; }
 function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), keepTop=keep&&md.classList.contains("show")?(sh.querySelector(".setbody")||{}).scrollTop:null;
   S._setOpen=sec||"acct"; const web=!!window.PXS, ibk=(($("ibDot")||{}).className||"").replace("dot","").trim(), sbk=(($("sbDot")||{}).className||"").replace("dot","").trim();
@@ -3671,7 +3777,11 @@ function privacySheet(){ const sh=$("sheet"); sh.classList.add("set");
   <h5>Your choices</h5><p>You can download your data or clear this device from Settings at any time. To see, correct or delete everything saved with your account, write to Gabriel.</p></div>`; $("modal").classList.add("show"); }
 function exportData(){ const dev={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^pxt_/.test(k)&&!/session|token/i.test(k)) dev[k]=localStorage.getItem(k); } }catch(e){}
   const out={exported:new Date().toISOString(),app:"Phoenix Terminal",account:{lists:S.wls.user,notes:S.wls.notes||{},order:S.wls.order||[],alerts:alerts()},settings:prefs(),device:dev};
-  try{ const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})), a=document.createElement("a"); a.href=u; a.download="phoenix-terminal-data-"+out.exported.slice(0,10)+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toastMsg("Your data was downloaded"); }
+  const fn="phoenix-terminal-data-"+out.exported.slice(0,10)+".json", body=JSON.stringify(out,null,2);
+  /* inside claude.ai the page has no download permission of its own: the viewer saves the file through the downloads capability */
+  if(!window.PXS&&window.claude&&typeof window.claude.use==="function"){ window.claude.use("downloads").then(d=>{ if(!d) return toastMsg("Download isn't available in this view");
+      return d.save({filename:fn,data:body}).then(()=>toastMsg("Your data was saved"),()=>toastMsg("Download cancelled")); }).catch(()=>toastMsg("Download isn't available in this view")); return; }
+  try{ const u=URL.createObjectURL(new Blob([body],{type:"application/json"})), a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toastMsg("Your data was downloaded"); }
   catch(e){ toastMsg("Download isn't allowed in this view"); } }
 function clearDevice(){ try{ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^pxt_/.test(k)&&!/session|wlists/.test(k)) ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); }catch(e){} location.reload(); }
 document.addEventListener("click",e=>{
