@@ -857,6 +857,75 @@ p.skel{padding:8px 0!important}
 :root[data-theme=dark] .skel::before{background:linear-gradient(90deg,var(--fill) 0%,var(--fill) 38%,rgba(255,255,255,.12) 50%,var(--fill) 62%,var(--fill) 100%);background-size:300% 100%}
 @media(prefers-reduced-motion:no-preference){ .skel::before{animation:pxShim 1.4s ease-in-out infinite} }
 @keyframes pxShim{from{background-position:100% 0}to{background-position:0 0}}
+/* ===== v23 · Options page in the house style ===== */
+#buildBtn{background:var(--fill)!important;color:var(--ink)!important}
+.optpick{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto;gap:10px 20px;align-items:center;background:var(--card)!important;border:0!important;border-radius:18px!important;box-shadow:var(--shadow);padding:14px 18px!important;margin:0 0 16px!important;font-size:14px}
+.optpick .op-t{display:flex;flex-direction:column;gap:2px;min-width:0}.optpick .op-t .kick{margin:0!important}
+.optpick .op-t b{font:600 16px var(--disp)}
+.optpick .op-m{display:flex;gap:0;flex-wrap:nowrap}.optpick .op-m span{white-space:nowrap}
+.optpick .op-m span{display:flex;flex-direction:column;padding:0 14px;border-left:1px solid var(--line);font:600 15px var(--sans)}
+.optpick .op-m span:first-child{border-left:0;padding-left:0}
+.optpick .op-m i{font:400 12px var(--sans);font-style:normal;color:var(--inkLight)}
+.optpick .op-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:900px){.optpick{grid-template-columns:1fr}.optpick .op-a{justify-content:flex-start}}
+.stats,.ladstats{background:transparent!important;gap:12px 0!important;padding:12px 0!important;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats>div,.ladstats>div{background:transparent!important;padding:0 14px!important;border-left:1px solid var(--line)}
+.stats>div:first-child,.ladstats>div:first-child{border-left:0;padding-left:0!important}
+.stats span,.ladstats span{color:var(--inkLight)!important;font-size:12.5px!important}
+.stats b,.ladstats b{font:600 17px var(--disp)!important;letter-spacing:-.01em}
+#statPanel{padding:4px 18px!important}
+#statPanel .stats{border:0!important}
+#statPanel{overflow:hidden}
+.ladentry{border:0!important;background:var(--card2)!important}
+.ladentry>b:first-child{color:var(--ink)!important;font-family:var(--sans)!important}
+.ladentry b{font-family:var(--sans)!important}
+.ladbtns{display:flex;flex-wrap:wrap;gap:12px 18px;background:transparent!important;padding:12px 2px!important}
+.lbg{flex:none!important;border-right:0!important;padding:0!important;min-width:0!important}
+.lbg>span{color:var(--inkLight)!important;font-size:12px!important;margin-bottom:4px!important}
+.lbg button{border:0!important;background:var(--fill)!important;border-radius:999px!important;min-height:34px;min-width:40px;padding:0 12px;font:500 14px var(--sans)!important;flex:none!important}
+.lbg button:disabled{opacity:.35}
+.lbg button.on{background:var(--accentT)!important;color:var(--accent)!important;box-shadow:none!important}
+.ladlim input[type=number]{border:0!important;background:var(--fill)!important;border-radius:12px!important;font:600 18px var(--sans)!important}
+.ladlim .limrow button{border:0!important;background:var(--fill)!important;border-radius:12px!important}
+.ladlim input[type=range]{accent-color:var(--accent)}
+.ltag.buy .lt-b{background:var(--green)!important}.ltag.sell .lt-b{background:var(--red)!important}
+.ltag{filter:drop-shadow(0 2px 4px rgba(0,0,0,.14))!important}
+.side-b{color:var(--green)!important;font-weight:600}.side-s{color:var(--red)!important;font-weight:600}
+/* ===== v23 · Quick search ===== */
+.qs{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.22);display:flex;justify-content:center;align-items:flex-start;padding:12vh 16px 16px}
+.qs[hidden]{display:none}
+html.qsOn,html.qsOn body{overflow:hidden}
+.qsbox{width:min(620px,100%);background:var(--card);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.28),0 2px 8px rgba(0,0,0,.08);overflow:hidden;display:flex;flex-direction:column;max-height:70vh}
+@media(prefers-reduced-motion:no-preference){.qs:not([hidden]){animation:pxFade .16s ease}.qs:not([hidden]) .qsbox{animation:pxPop .24s var(--eSpring)}}
+.qsin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.qsin svg{width:20px;height:20px;fill:none;stroke:var(--inkLight);stroke-width:1.8;stroke-linecap:round;flex:none}
+.qsin input{flex:1;border:0!important;outline:0;background:transparent!important;font:400 19px var(--sans)!important;color:var(--ink);padding:0!important;min-height:0!important;box-shadow:none!important}
+.qsk{font:500 11px var(--sans);color:var(--inkLight);background:var(--fill);border-radius:6px;padding:3px 7px}
+.qslist{overflow:auto;padding:6px}
+.qsg{font:500 12px var(--sans);color:var(--inkLight);padding:10px 10px 4px}
+.qsi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;font-size:15px;min-height:40px}
+.qsi.on{background:var(--accentT)}
+.qsi .ni{display:block;color:var(--inkLight)}.qsi.on .ni{color:var(--accent)}
+.qsi .qtk{font-weight:600;min-width:52px}
+.qsi .qn{font-size:13.5px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qsi .qp{margin-left:auto;font-size:14px;white-space:nowrap}
+.qsi .tlogo{width:22px;height:22px;border-radius:6px;flex:none}
+.qsfoot{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font:12px var(--sans);color:var(--inkLight)}
+@media(max-width:700px){.qs{padding:max(10px,env(safe-area-inset-top)) 10px 10px}.qsbox{max-height:80vh}.qsfoot{display:none}.qsk{display:none}}
+#symIn[readonly]{cursor:pointer;text-transform:none!important}
+/* ===== v23 · Analysis panel ===== */
+.ana{background:var(--card2)}
+.ana h2{font:700 22px var(--disp)!important;letter-spacing:-.01em}
+.ana .card,.fsAna .card{background:var(--card)!important;border:0!important;border-radius:14px!important;padding:12px 14px!important}
+.ana .lbl,.fsAna .lbl{font:600 13px var(--sans)!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:0!important;margin:0 0 6px!important}
+.ana .kv,.fsAna .kv{font-size:13px!important;padding:5px 0;border-top:1px solid var(--line)}
+.ana .card .lbl+.kv,.fsAna .card .lbl+.kv{border-top:0}
+.ana .kv>span:first-child,.fsAna .kv>span:first-child{color:var(--inkLight)}
+.ana .kv b,.fsAna .kv b{font-weight:600}
+.ana .kv b .mut,.fsAna .kv b .mut{font-weight:400;font-size:12px}
+.sbar{display:inline-block;width:54px;height:5px;border-radius:3px;background:var(--fill);vertical-align:middle;margin-right:7px;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.ana .checks div,.fsAna .checks div{font-size:13px;padding:2px 0}
 </style>
 </head>
 <body>
@@ -954,6 +1023,7 @@ p.skel{padding:8px 0!important}
 <aside class="ana" id="ana"></aside>
 </div>
 
+<div class="qs" id="qs" hidden><div class="qsbox" role="dialog" aria-modal="true" aria-label="Quick search"><div class="qsin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="qsIn" placeholder="Search tickers, pages and actions" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-controls="qsList"><kbd class="qsk">esc</kbd></div><div class="qslist" id="qsList" role="listbox"></div><div class="qsfoot"><span>&#8593;&#8595; move</span><span>&#8629; open</span><span>&#8984;K anywhere</span></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="sheet"></div></div>
 
 <script src="config.js"></script>
@@ -1209,6 +1279,8 @@ function renderWl(){
     h+=`<div class="wlg" data-wltog="${esc(L.id)}" role="button" title="${open?"Fold":"Unfold"} ${esc(L.name)}"><span class="car">${open?"▾":"▸"}</span><span>${esc(L.name)}</span><span class="n">${L.tks.length}</span><span class="sp"></span>${L.builtin?"":`<span class="x" data-wladd="${esc(L.id)}" title="Add ${esc(S.sym||"the ticker you're viewing")} to ${esc(L.name)}">+</span><span class="x" data-wldel="${esc(L.id)}" title="Delete this list">×</span>`}</div>`;
     if(open) h+=L.tks.length?L.tks.map(s=>wlRow(s,L.id,!L.builtin)).join(""):`<div class="wlempty">Empty. Open a ticker, then tap <b>+</b> on this list's header to add it.</div>`; }
   el.innerHTML=h; el.scrollTop=keep;
+  { const prev=S._wlPx||{}, now={}; for(const b of el.querySelectorAll("button[data-s]")){ const n=b.querySelector(":scope>.num"); if(!n) continue; const t=b.dataset.s, v=parseFloat(n.textContent.replace(/,/g,"")); if(!isFinite(v)) continue; now[t]=v;
+      if(prev[t]!=null&&prev[t]!==v&&!RM()) n.classList.add(v>prev[t]?"tickUp":"tickDn"); } S._wlPx=Object.assign(prev,now); }
   if(window.WLSP) setTimeout(wlSparkKick,1200);
   if(S.wls.naming){ const i=$("wlNewName"); if(i&&document.activeElement!==i) i.focus(); }
 }
@@ -1298,6 +1370,38 @@ document.addEventListener("click",e=>{ const li=e.target.closest(".today li[data
 /* v22 loading placeholders: any .empty that says "Reading…" gets the skeleton look */
 (function(){ const mark=root=>{ for(const el of (root.querySelectorAll?root.querySelectorAll(".empty:not(.skel)"):[])) if(/^Reading\b/.test(el.textContent.trim())) el.classList.add("skel"); };
   new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.classList&&n.classList.contains("empty")&&!n.classList.contains("skel")&&/^Reading\b/.test(n.textContent.trim())) n.classList.add("skel"); mark(n); } }).observe(document.body,{childList:true,subtree:true}); })();
+
+/* v23 quick search (Cmd/Ctrl+K, "/", or the sidebar search box) */
+var QS={sel:0,items:[]};
+const QS_PAGES=[["markets","Mission Control","mission"],["screener","Screener","screener"],["chart","Stocks","stocks"],["options","Options","options"],["mme","MME","mme"],["tests","Tests","tests"],["portfolio","Portfolio","portfolio"],["research","Research","research"]];
+function qsIcon(k){ const n=document.querySelector(`#tabSeg [data-t="${k}"] .ni`); return n?n.outerHTML:""; }
+function qsItems(q){ q=q.trim(); const Q=q.toUpperCase(), out=[];
+  const names={}; try{ for(const r of (S.scr&&S.scr.rows)||[]) names[r.t]=r.n||""; }catch(e){}
+  const tks=[...new Set([...wlTickers(), ...Object.keys(names)])];
+  const tkHit=tks.map(t=>{ const n=names[t]||"", N=n.toUpperCase(); const sc=!Q?(wlTickers().includes(t)?1:0):t===Q?100:t.startsWith(Q)?60-t.length:N.startsWith(Q)?30:N.includes(Q)&&Q.length>1?10:0; return {t,n,sc}; }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,Q?7:5);
+  const openQ=Q&&/^[A-Z][A-Z0-9.]{0,5}$/.test(Q)&&!tkHit.some(x=>x.t===Q)?{g:"Tickers",h:`<span class="qtk">${esc(Q)}</span><span class="mut">Open ${esc(Q)}</span>`,run:()=>{ location.hash="stock-"+Q.toLowerCase(); }}:null;
+  if(openQ&&(Q.length>=3||!tkHit.length)) out.push(openQ);
+  for(const x of tkHit){ const w0=S.wl[x.t]||{}, w=S.live&&WATCH.includes(x.t)?sessQuote(x.t,w0.last??null,w0.pct):{reg:w0.last??null,regPct:w0.pct}; out.push({g:"Tickers",h:`${typeof logoHtml==="function"?logoHtml(x.t):""}<span class="qtk">${esc(x.t)}</span><span class="mut qn">${esc(x.n)}</span>${w.reg!=null?`<span class="qp">${f2(w.reg)}${w.regPct!=null?` <b class="${w.regPct>=0?"up":"dn"}">${w.regPct>=0?"+":""}${f2(w.regPct,2)}%</b>`:""}</span>`:""}`,run:()=>{ location.hash="stock-"+x.t.toLowerCase(); }}); }
+  if(openQ&&Q.length<3&&tkHit.length) out.push(openQ);
+  for(const [k,l,h] of QS_PAGES) if(!Q||l.toUpperCase().includes(Q)) out.push({g:"Pages",h:`${qsIcon(k)}<span>${l}</span>`,run:()=>{ location.hash=h; }});
+  const dark=document.documentElement.getAttribute("data-theme")==="dark";
+  const acts=[["Inbox","Open the inbox",()=>openInbox()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)]];
+  for(const [l,d,f] of acts) if(!Q||l.toUpperCase().includes(Q)||d.toUpperCase().includes(Q)) out.push({g:"Actions",h:`<span>${l}</span><span class="mut qn">${d}</span>`,run:f});
+  return out; }
+function qsPaint(){ const L=$("qsList"); let g=""; L.innerHTML=QS.items.length?QS.items.map((x,i)=>{ const hd=x.g!==g?`<div class="qsg">${(g=x.g)}</div>`:""; return hd+`<div class="qsi${i===QS.sel?" on":""}" role="option" aria-selected="${i===QS.sel}" data-qi="${i}">${x.h}</div>`; }).join(""):`<p class="mut" style="padding:14px 16px;margin:0">No match. Press return to open it as a ticker.</p>`;
+  const on=L.querySelector(".qsi.on"); if(on) on.scrollIntoView({block:"nearest"}); }
+function qsOpen(seed){ const o=$("qs"); if(!o) return; o.hidden=false; document.documentElement.classList.add("qsOn"); const i=$("qsIn"); i.value=seed||""; QS.sel=0; QS.items=qsItems(i.value); qsPaint(); i.focus(); setTimeout(()=>{ if(document.activeElement!==i) i.focus(); },30); }
+function qsClose(){ const o=$("qs"); if(!o||o.hidden) return; o.hidden=true; document.documentElement.classList.remove("qsOn"); }
+function qsRun(i){ const x=QS.items[i]; const v=$("qsIn").value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,""); qsClose(); if(x) x.run(); else if(v) location.hash="stock-"+v.toLowerCase(); }
+(function(){ const i=$("qsIn"); if(!i) return;
+  i.addEventListener("input",()=>{ QS.sel=0; QS.items=qsItems(i.value); qsPaint(); });
+  i.addEventListener("keydown",e=>{ if(e.key==="ArrowDown"){ QS.sel=Math.min(QS.items.length-1,QS.sel+1); qsPaint(); e.preventDefault(); } else if(e.key==="ArrowUp"){ QS.sel=Math.max(0,QS.sel-1); qsPaint(); e.preventDefault(); } else if(e.key==="Enter"){ qsRun(QS.sel); e.preventDefault(); } else if(e.key==="Escape"){ qsClose(); e.preventDefault(); } });
+  $("qsList").addEventListener("click",e=>{ const r=e.target.closest("[data-qi]"); if(r) qsRun(+r.dataset.qi); });
+  $("qs").addEventListener("mousedown",e=>{ if(e.target.id==="qs") qsClose(); });
+  document.addEventListener("keydown",e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); $("qs").hidden?qsOpen():qsClose(); return; }
+    const a=document.activeElement; if(e.key==="/"&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); qsOpen(); } });
+  const si=$("symIn"); if(si){ si.setAttribute("readonly",""); si.placeholder="Search"; si.addEventListener("focus",()=>{ si.blur(); qsOpen(); }); si.addEventListener("click",()=>qsOpen()); }
+})();
 /* v16 folding page list (desktop sidebar only) */
 var NAV={t:null,open:true};
 function navWide(){ return matchMedia("(min-width:1101px)").matches; }
@@ -1349,7 +1453,7 @@ function renderView(){
     return;
   }
   if(!S.legs.length){ P.innerHTML=`<div class="empty">Pick a strategy and press Build, or click prices in the table.</div>`; return; }
-  if(S.view==="curve"){ P.innerHTML=ladderHtml()+`<div class="note">Green and red: P/L at expiry. Orange: model P/L today. Drag a BUY or SELL tag to move that strike; gold chips show each strike's chance of finishing in the money.</div>${note}`; drawLadder(); return; }
+  if(S.view==="curve"){ P.innerHTML=ladderHtml()+`<div class="note">Green and red: P/L at expiry. Blue: model P/L today. Drag a Buy or Sell tag to move that strike; the grey chips show each strike's chance of finishing in the money.</div>${note}`; drawLadder(); return; }
   P.innerHTML=heatmap()+note;
 }
 function priceRange(){ const T=yearsTo(S.expDate), s=S.spot*atmIv()*Math.sqrt(Math.max(T,1/365)); const ks=S.legs.map(l=>l.K); return [Math.min(S.spot-2.3*s,...ks.map(k=>k*0.97)),Math.max(S.spot+2.3*s,...ks.map(k=>k*1.03)),s]; }
@@ -1399,7 +1503,7 @@ function renderLegs(){
   if(S.asset==="stock"){ const st=S.stock;
     P.innerHTML=`<div class="ticket"><div class="grp"><div class="fld"><span>Side</span><select id="sSide"><option ${st.side==="BUY"?"selected":""}>BUY</option><option ${st.side==="SELL"?"selected":""}>SELL</option></select></div><div class="fld"><span>Type</span><select id="sType"><option value="LMT" ${st.type==="LMT"?"selected":""}>Limit</option><option value="STP LMT" ${st.type==="STP LMT"?"selected":""}>Stop limit</option><option value="MKT" ${st.type==="MKT"?"selected":""}>Market</option></select></div><div class="fld"><span>Entry / limit</span><input id="sLim" type="number" step="0.01" value="${st.lim}"></div><div class="fld"><span>Stop (2.5×ATR)</span><input id="sStop" type="number" step="0.01" value="${st.stop}"></div><div class="fld"><span>Risk $ (1% of $5k)</span><input id="sRisk" type="number" step="5" value="${st.risk}"></div><div class="fld"><span>Shares</span><input id="sQty" type="number" step="1" value="${st.qty}"></div></div><div class="grp"><button id="copyBtn">Copy ticket</button><button class="review" id="revBtn">Review</button></div></div><div class="note">Default stop is Phoenix policy: 2.5× ATR(14, Wilder) under entry. Ticket lines show on the chart. Shares = risk ÷ stop distance.</div>`; return; }
   const m=metrics();
-  const rows=S.legs.map((l,i)=>`<tr><td class="${l.qty>0?"side-b":"side-s"}">${l.qty>0?"+":""}${l.qty}</td><td>${esc(ymdLabel(l.exp))}</td><td class="hide-s">${Math.round(yearsTo(l.exp)*365)}d</td><td>${f2(l.K,l.K%1?1:0)}</td><td>${l.type==="C"?"Call":"Put"}</td><td class="${l.qty>0?"side-b":"side-s"}">${l.qty>0?"BUY TO OPEN":"SELL TO OPEN"}</td><td class="hide-s">Δ ${f2(l.delta)}</td><td>${f2(l.mid)}</td><td><button class="mini" data-lq="${i}" data-d="-1">−</button> <button class="mini" data-lq="${i}" data-d="1">+</button> <button class="mini" data-lf="${i}" title="Flip">⇄</button> <button class="mini" data-lx="${i}" title="Remove">×</button></td></tr>`).join("");
+  const rows=S.legs.map((l,i)=>`<tr><td class="${l.qty>0?"side-b":"side-s"}">${l.qty>0?"+":""}${l.qty}</td><td>${esc(ymdLabel(l.exp))}</td><td class="hide-s">${Math.round(yearsTo(l.exp)*365)}d</td><td>${f2(l.K,l.K%1?1:0)}</td><td>${l.type==="C"?"Call":"Put"}</td><td class="${l.qty>0?"side-b":"side-s"}">${l.qty>0?"Buy to open":"Sell to open"}</td><td class="hide-s">Δ ${f2(l.delta)}</td><td>${f2(l.mid)}</td><td><button class="mini" data-lq="${i}" data-d="-1">−</button> <button class="mini" data-lq="${i}" data-d="1">+</button> <button class="mini" data-lf="${i}" title="Flip">⇄</button> <button class="mini" data-lx="${i}" title="Remove">×</button></td></tr>`).join("");
   P.innerHTML = S.legs.length ? `<div class="tools" style="padding:10px 12px 0"><span class="lbl" style="margin:0">Strikes</span><button class="mini" id="shDn">▼</button><button class="mini" id="shUp">▲</button><button class="mini" id="clrBtn">Clear</button></div><div style="overflow-x:auto"><table class="legs"><tbody>${rows}</tbody></table></div><div class="ticket"><div class="grp"><div class="fld"><span>Limit · net ${m.net>=0?"credit":"debit"}</span><input id="limIn" type="number" step="0.01" value="${Math.abs(m.net).toFixed(2)}"></div><div class="fld"><span>Natural</span><b class="num">${f2(Math.abs(m.nat))} ${m.nat>=0?"cr":"db"}</b></div><div class="fld"><span>Mid</span><b class="num">${f2(Math.abs(m.net))} ${m.net>=0?"cr":"db"}</b></div><div class="fld"><span>TIF</span><select id="tifSel"><option>DAY</option><option>GTC</option></select></div></div><div class="grp"><button id="copyBtn">Copy ticket</button><button class="review" id="revBtn">Review</button></div></div>` : `<div class="empty">No legs yet. Build a strategy, or click a bid to sell or an ask to buy.</div>`;
 }
 function renderAnaAll(){ renderAna(); }
@@ -1823,11 +1927,30 @@ function renderPhoenix(){
     `<div style="padding:0 12px"><p class="lbl">Orders, fills, stops and exits</p></div>${evT}`+
     `<div class="tools" style="padding:14px 12px 6px"><p class="lbl" style="margin:0">Latest MME check</p><span style="flex:1"></span><label class="mut" style="font-size:12px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="allNames" ${px.allNames?"checked":""} style="min-height:0;width:16px;height:16px"> all ${(fd?.data?.funnel||[]).length} names</label></div>${fun}`;
 }
+
+/* v23 Analysis overview: one place for the ticker's numbers, levels, scores and your trades */
+function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), at=atr14(), out=[];
+  const kv=(k,v,c)=>`<div class="kv"><span>${k}</span><b class="num ${c||""}">${v}</b></div>`;
+  let h=kv("Last",f2(L))+kv("ATR(14)",`${f2(at)}${L&&at?` <span class="mut">· ${f2(at/L*100,1)}%</span>`:""}`);
+  try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); }catch(e){}
+  out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`);
+  try{ const m=mmeRow(sym); if(m&&L){ const d=(x)=>x==null||!isFinite(+x)?"--":`${f2(+x)} <span class="mut">· ${((+x/L-1)*100>=0?"+":"")+f2((+x/L-1)*100,1)}%${m.em?` · ${f2((+x-L)/m.em,1)} EM`:""}</span>`;
+    out.push(`<div class="card"><p class="lbl">Dealer levels</p>${m.resist!=null?kv("Resistance",d(m.resist),"dn"):""}${kv("Price",f2(L))}${m.support!=null?kv("Support",d(m.support),"up"):""}${m.flip!=null?kv("Flip",d(m.flip)):""}${m.em?kv("Expected move",f2(+m.em)):""}</div>`); } }catch(e){}
+  try{ const sc=S.scr&&S.scr.rows?S.scr.rows.find(x=>x.t===sym):(S.scr1&&S.scr1[sym]); if(sc){ const bar=(v)=>v==null?"--":`<span class="sbar"><i style="width:${Math.max(0,Math.min(100,+v))}%"></i></span>${esc(v)}`;
+    out.push(`<div class="card"><p class="lbl">Phoenix screener${sc.lab?" · "+esc(human(sc.lab)):""}</p>${kv("Trade score",bar(sc.ts))}${kv("Invest score",bar(sc.is))}${kv("Entry gates",`${esc(sc.g??"--")}/5${sc.miss?` <span class="mut">· ${esc(sc.miss)}</span>`:""}`)}${sc.bo?kv("Breakout","Yes","up"):""}</div>`); } }catch(e){}
+  try{ if(S.smart[sym]&&!S.smart[sym].err){ const cut=new Date(Date.now()-90*864e5).toISOString().slice(0,10), ev=smartEvents(sym).filter(e=>e.date>=cut), ib=ev.filter(e=>e.kind==="ins"&&e.side==="buy").length, is=ev.filter(e=>e.kind==="ins"&&e.side==="sell").length, pb=ev.filter(e=>e.kind==="pol").length;
+    out.push(`<div class="card"><p class="lbl">Insiders and Congress · 90 days</p>${kv("Insider buys",ib,ib?"up":"")}${kv("Insider sells",is,is?"dn":"")}${kv("Congress trades",pb)}</div>`); } }catch(e){}
+  try{ const T=(S.px.trades||[]).filter(t=>t.ticker===sym), op=T.filter(t=>t.status==="open"), cl=T.filter(t=>t.status==="closed"&&t.r!=null), oo=(S.optOne[sym]&&S.optOne[sym].trades)||[];
+    if(op.length||cl.length||oo.length){ let h2=op.map(t=>kv(`Open · ${esc(t.arm||"")}${t.acct?"/"+esc(t.acct):""}`,`${t.fill!=null?"in "+f2(t.fill):""}${t.stop?` · stop ${f2(t.stop)}`:""}`)).join("");
+      if(cl.length){ const sR=cl.reduce((a,t)=>a+(+t.r||0),0); h2+=kv(`Closed · ${cl.length}`,`${sR>=0?"+":""}${f2(sR,2)}R`,cls(sR)); }
+      h2+=oo.map(t=>{ const g=optGeom(t.legs,t.structure,t.credit); return kv(`${t.role==="mine"?"My":"Test"} ${esc(STRN[g.st]||g.st)}`,`<span class="mut">exp ${esc(dShort(t.expiry))}</span>${t.pnl!=null?` · <span class="${cls(+t.pnl)}">${+t.pnl>=0?"+":"−"}$${f2(Math.abs(+t.pnl))}</span>`:""}`); }).join("");
+      out.push(`<div class="card"><p class="lbl">Your trades in ${esc(sym)}</p>${h2}</div>`); } }catch(e){}
+  return out.join(""); }
 function phoenixAna(){
   const s=s5Calc(S.sym), r=s&&s.r, ok=(b,t)=>`<div class="${b?"up":"dn"}">${b?"✓":"✕"} ${t}</div>`;
-  if(!r) return `<div class="kv"><span>Last</span><b class="num">${f2(S.spot)}</b></div><div class="kv"><span>ATR(14) Wilder</span><b class="num">${f2(atr14())}</b></div><p class="mut" style="font-size:12.5px">${S.mcp?"No Phoenix MME levels for "+esc(S.sym)+" yet.":"Phoenix levels appear when Supabase is connected."}</p>`;
+  if(!r) return anaOverview()+`<p class="mut" style="font-size:12.5px">${S.mcp?"Not on the MME map, so there's no S5 entry check for "+esc(S.sym)+".":"Phoenix levels appear when Supabase is connected."}</p>`;
   const c=s.checks, fd=S.px.funnel;
-  return `<div class="card"><p class="lbl">Phoenix MME levels · ${esc(dLong(fd.d))}<br><span style="font-size:11.5px">${esc(String(fd.kind||"").replace(/_/g," "))}</span></p>
+  return anaOverview()+`<div class="card"><p class="lbl">Phoenix MME levels · ${esc(dLong(fd.d))}<br><span style="font-size:11.5px">${esc(String(fd.kind||"").replace(/_/g," "))}</span></p>
   <div class="kv"><span>Price at check</span><b class="num">${f2(+r.price)}</b></div><div class="kv"><span>Heaviest wall</span><b class="num up">${f2(s.wall)}</b></div><div class="kv"><span>Band top</span><b class="num">${f2(+r.band_hi)}</b></div><div class="kv"><span>Flip</span><b class="num">${f2(+r.flip)}</b></div><div class="kv"><span>EM</span><b class="num">${f2(s.em)}</b></div><div class="kv"><span>EM above flip</span><b class="num ${cls(+r.dist_em)}">${f2(+r.dist_em)}</b></div><div class="kv"><span>Next earnings</span><b class="num">${esc(String(r.earnings||"—").replace(/^next earnings\s*/i,""))}</b></div>
   <p class="mut" style="font-size:12.5px;margin:6px 0 0">${esc(r.band||"")}</p></div>
   <div class="card checks"><p class="lbl">S5 entry rules</p>${ok(c.R00,"R00 data fresh")}${ok(c.R01,"R01 SPX GREEN ("+esc(s.spx.colour||"?")+")")}${ok(c.R03,"R03 > 1 EM above flip")}${ok(c.R04,"R04 walls ≥ 1 EM apart")}${ok(c.R05,"R05 no earnings in 5 days")}${ok(c.R06,"R06 not in OPEX window")}${ok(c.R07,"R07 price in the band")}${ok(c.R08,"R08 stop below wall")}</div>
@@ -2223,7 +2346,7 @@ function renderOptPick(){
   const el=$("optPick"); if(!el) return; if(!S.mcp){ el.innerHTML=""; return; } if(S.ics===null) loadOptScreen();
   const p=S.ics&&S.ics.picks&&S.ics.picks.find(x=>x.ticker===S.sym); if(!p){ el.innerHTML=""; return; }
   const prop=(S.ics.prop||[]).includes(p.ticker);
-  el.innerHTML=`<div class="optpick"><b>Phoenix's options screen${prop?" proposes":" has a candidate for"} ${esc(p.ticker)}:</b> ${esc(STRUCT[p.structure]||p.structure)} ${esc(p.label||"")} · ${esc(p.dte)} DTE · EV <span class="${cls(+p.ev_pct)}">${f2((+p.ev_pct||0)*100,1)}%</span> · win odds ${p.pop_exit!=null?f0(p.pop_exit*100)+"%":"--"} · exit ${esc(p.exit_date||"")} <button class="mini" data-gotab="screener" data-scsub="options">Options screen &#8594;</button><button class="mini" data-gotab="tests" data-tsub="opt">Forward test &#8594;</button></div>`;
+  el.innerHTML=`<div class="optpick"><div class="op-t"><span class="kick">Phoenix's options screen ${prop?"proposes":"has a candidate"}</span><b>${esc(STRUCT[p.structure]||p.structure)} <span class="mut" style="font-weight:500">${esc(p.label||"")}</span></b></div><div class="op-m"><span><i>Days to expiry</i>${esc(p.dte)}</span><span><i>EV</i><b class="${cls(+p.ev_pct)}">${f2((+p.ev_pct||0)*100,1)}%</b></span><span><i>Win odds</i>${p.pop_exit!=null?f0(p.pop_exit*100)+"%":"--"}</span><span><i>Exit</i>${esc(p.exit_date?dShort(p.exit_date):"--")}</span></div><div class="op-a"><button class="mini" data-gotab="screener" data-scsub="options">Options screen &#8250;</button><button class="mini" data-gotab="tests" data-tsub="opt">Forward test &#8250;</button></div></div>`;
 }
 
 /* ---------- Tests: MME · S5 (mme_ft) and the options forward test (ic_forward) ---------- */
@@ -2913,10 +3036,10 @@ function drawLadder(){
     const spX=S.spot>=pLo&&S.spot<=pHi?X(S.spot):-99;
     const drawn=S.legs.filter(l=>l.K>=pLo&&l.K<=pHi).map(l=>X(l.K)); const okX=(lx,isLeg)=>isLeg||(lx>=16&&lx<=W-16&&Math.abs(lx-spX)>=22&&drawn.every(d=>Math.abs(d-lx)>=36));
     for(let i=i0;i<=i1;i++){ const isLeg=legK.has(ks[i]); if((i-i0)%ev&&!isLeg) continue; const lx=X(ks[i]); if(!okX(lx,isLeg)) continue; if(!isLeg) drawn.push(lx); o+=`<text x="${X(ks[i])}" y="${y0+4}" text-anchor="middle" font-size="12" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="var(--ink)">${f2(ks[i],ks[i]%1?1:0)}</text>`; }
-    o+=`<path d="${xs.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+","+Y(p0[i]).toFixed(1)).join(" ")}" fill="none" stroke="#E0904F" stroke-width="1.8"/>`;
+    o+=`<path d="${xs.map((x,i)=>(i?"L":"M")+X(x).toFixed(1)+","+Y(p0[i]).toFixed(1)).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="1.8"/>`;
     if(S.spot>=pLo&&S.spot<=pHi){ const sx=X(S.spot), sy=Y(pnlAt(S.spot,0)); const fl=sx>W-70?-1:1; o+=`<line x1="${sx}" x2="${sx}" y1="${y0-11}" y2="${y0+11}" stroke="var(--red)" stroke-width="2"/><path d="M${sx},${y0-11} L${sx},${y0-34} L${sx+fl*10},${y0-30} L${sx},${y0-26}" fill="var(--red)" stroke="var(--red)"/><text x="${sx+fl*13}" y="${y0-26}" text-anchor="${fl>0?"start":"end"}" font-size="11.5" font-weight="600" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="var(--red)">${f2(S.spot)}</text><circle cx="${sx}" cy="${sy}" r="3" fill="#E0904F"/>`; }
     const chipX=[]; for(const l of S.legs){ if(l.K<pLo||l.K>pHi) continue; const r=S.chain.find(c=>c.K===l.K), pr=r?(l.type==="C"?r.c.itm:r.p.itm):null; if(pr==null) continue; const x=Math.min(W-22,Math.max(22,X(l.K))); if(chipX.some(c=>Math.abs(c-x)<44)) continue; chipX.push(x);
-      o+=`<rect x="${x-21}" y="${y0-24}" width="42" height="14" rx="3" fill="#C9A15A"/><text x="${x}" y="${y0-14}" text-anchor="middle" font-size="10.5" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="#fff">${f2(pr*100,1)}%</text>`; }
+      o+=`<rect x="${x-21}" y="${y0-24}" width="42" height="14" rx="7" fill="var(--fill)"/><text x="${x}" y="${y0-14}" text-anchor="middle" font-size="10.5" font-weight="600" font-family="var(--sans)" style="font-variant-numeric:tabular-nums" fill="var(--ink)">${f2(pr*100,1)}%</text>`; }
     svg.innerHTML=o;
     let lastX=-99; const topK=ks.slice(i0,i1+1).filter((k,j)=>{ const x=X(k); if(x<84||x>W-24||x-lastX<52) return false; if(j%ev===0||legK.has(k)){ lastX=x; return true; } return false; });
     top.innerHTML=topK.map(k=>{ const v=pnlExp(k); return `<span style="left:${(X(k)/W*100).toFixed(2)}%" class="${v>=0?"up":"dn"}">${f0(v)}</span>`; }).join("");
