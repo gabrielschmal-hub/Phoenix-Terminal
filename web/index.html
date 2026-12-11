@@ -1072,6 +1072,36 @@ html.qsOn,html.qsOn body{overflow:hidden}
 .toast.show .tbar{animation:pxCount linear forwards}
 .toast.hold .tbar{animation-play-state:paused}
 @keyframes pxCount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* ===== v29 · Watchlist management ===== */
+#wl button.mv{touch-action:pan-y}
+#wl button.drag{position:relative;z-index:5;background:var(--card)!important;box-shadow:0 8px 24px rgba(0,0,0,.18);border-radius:10px;cursor:grabbing;transition:none!important}
+@media(prefers-reduced-motion:no-preference){#wl button.mv:not(.drag){transition:transform .2s var(--eOut)}}
+@media(hover:hover){#wl button.mv{cursor:grab}}
+.ndot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:5px;vertical-align:middle;opacity:.8}
+.ana .card.note textarea,.fsAna .card.note textarea{width:100%;box-sizing:border-box;border:0;border-radius:10px;background:var(--fill);padding:9px 11px;font:14px/1.45 var(--sans);color:var(--ink);resize:vertical;min-height:58px;outline:none}
+.ana .card.note textarea:focus{box-shadow:0 0 0 3px var(--accentT)}
+.nsv{font-weight:400;font-size:12px;margin-left:6px}
+.swr{position:relative;overflow:hidden;border-radius:10px;transition:height .25s var(--eOut),opacity .25s}
+.swr.gone{height:0!important;opacity:0}
+.swr>button{position:relative;z-index:1;background:var(--card)!important;transition:transform .22s var(--eOut)}
+.swr>button.cur{background:color-mix(in srgb,var(--accent) 12%,var(--card))!important}
+.swdel{position:absolute;right:0;top:0;bottom:0;width:84px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;font:600 14px var(--sans);border-radius:10px}
+/* ===== v30 · Shortcuts and accessibility ===== */
+:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent)!important;outline-offset:2px!important}
+textarea:focus-visible,#qsIn:focus-visible{outline:none!important}
+.keys{display:flex;flex-direction:column}
+.keys>div{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.keys>div:first-child{border-top:0}
+.keys kbd{min-width:84px;text-align:center;font:600 12.5px var(--sans);background:var(--fill);border-radius:7px;padding:4px 8px;color:var(--ink)}
+/* ===== v31 · Move whole watchlists ===== */
+.wlgrp{display:contents}
+@media(min-width:1101px){
+  .wlgrp{display:block;position:relative;border-radius:12px}
+  .wlgrp>.wlg{touch-action:pan-y}
+  .wlgrp.gdrag{z-index:6;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:grabbing}
+  @media(hover:hover){.wlgrp>.wlg{cursor:grab}}
+  @media(prefers-reduced-motion:no-preference){.wlgrp:not(.gdrag){transition:transform .22s var(--eOut)}}
+}
 </style>
 </head>
 <body>
@@ -1086,7 +1116,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
   <nav class="sidenav" aria-label="Sections"><div class="pills" id="tabSeg" role="tablist"><button data-t="markets" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.2-5"/><circle cx="12" cy="16" r="1.3"/></svg><span class="tl">Mission Control</span><span class="ts">Mission</span></button><button data-t="screener" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/></svg><span class="tx">Screener</span></button><button data-t="chart" class="on" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M5 15.5l4.2-5 3.6 3 6.2-7.5"/></svg><span class="tx">Stocks</span></button><button data-t="options" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 16l8 4 8-4"/></svg><span class="tx">Options</span></button><button data-t="mme" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l5-2.5 6 2.5 5-2.5v13.5l-5 2.5-6-2.5-5 2.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="tx">MME</span></button><button data-t="tests" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6M10 3.5v5.5l-5 8.5a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3L14 9V3.5"/><path d="M7.5 15h9"/></svg><span class="tx">Tests</span></button><button data-t="portfolio" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v8.5h8.5"/><path d="M20.5 12A8.5 8.5 0 1 1 12 3.5"/></svg><span class="tx">Portfolio</span></button><button data-t="research" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/><path d="M9 7h6"/></svg><span class="tx">Research</span></button><button class="moreTab" data-moretabs="1" role="tab"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="18" cy="12" r="1.4"/></svg><span class="tx">More</span></button></div></nav>
   <div class="wlbox"><div class="wlhead"><span class="lbl">Watchlists</span><button id="wlNew" class="mini" type="button" title="Create a watchlist">+ List</button></div><div class="wl" id="wl"></div></div>
   <div class="railfoot"><a class="logocred" href="https://www.allinvestview.com/tools/ticker-logos/" target="_blank" rel="noopener">Logos by AllInvestView</a>
-    <div class="railsum"><button id="sumBtn" title="Connections and data checks: tap for details"><i class="dot" id="sumIb"></i>IBKR <i class="dot" id="sumSb"></i>PHX <span id="sumChk"></span> <span title="Orders locked: read-only">&#128274;</span></button><button id="thToggle" title="Dark / light">&#9681;</button></div>
+    <div class="railsum"><button id="sumBtn" title="Connections and data checks: tap for details"><i class="dot" id="sumIb"></i>IBKR <i class="dot" id="sumSb"></i>PHX <span id="sumChk"></span> <span title="Orders locked: read-only">&#128274;</span></button><button id="thToggle" title="Dark / light" aria-label="Switch between dark and light">&#9681;</button></div>
     <div class="status"><i class="dot" id="ibDot"></i><span id="ibTxt">IBKR connecting…</span></div>
     <button id="connBtn" class="mini" style="display:none">Connect IBKR</button>
     <div class="status"><i class="dot" id="sbDot"></i><span id="sbTxt">Phoenix connecting…</span></div>
@@ -1407,18 +1437,18 @@ const TK_RE=/^[A-Z][A-Z0-9.]{0,6}$/;
 function logoSweep(root){ (root||document).querySelectorAll(".tk:not([data-lg])").forEach(el=>{ el.dataset.lg="1"; const t=(el.textContent||"").trim(); if(!TK_RE.test(t)||el.querySelector(".tlogo")) return; el.insertAdjacentHTML("afterbegin",logoHtml(t)); }); }
 let logoT=null; new MutationObserver(()=>{ if(logoT) return; logoT=setTimeout(()=>{ logoT=null; logoSweep(); },60); }).observe(document.body,{childList:true,subtree:true});
 /* ---------- watchlists (sidebar): MME and Core v4 built in, plus your own lists; each can be folded ---------- */
-S.wls={user:[],open:{mme:true,core:true},naming:false,adding:null};
+S.wls={user:[],open:{mme:true,core:true},notes:{},naming:false,adding:null};
 const CORE4_TKS=["CSSPX","MA","AXP","GOOGL","JNJ","KO","CVX","SGLD","DBXP"];
-function wlAll(){ return [{id:"mme",name:"MME",tks:WATCH,builtin:true},{id:"core",name:"Core v4",tks:CORE4_TKS,builtin:true},...S.wls.user]; }
+function wlAll(){ const base=[{id:"mme",name:"MME",tks:WATCH,builtin:true},{id:"core",name:"Core v4",tks:CORE4_TKS,builtin:true},...S.wls.user], ord=S.wls.order||[]; const at=id=>{ const i=ord.indexOf(id); return i<0?1e6:i; }; return base.map((L,i)=>({L,i})).sort((a,b)=>(at(a.L.id)-at(b.L.id))||(a.i-b.i)).map(x=>x.L); }
 function wlTickers(){ return [...new Set(wlAll().flatMap(l=>l.tks))]; }
-function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; } }catch(e){} }
-async function wlSave(){ const d={user:S.wls.user,open:S.wls.open,updated:new Date().toISOString()}; try{ localStorage.setItem("pxt_wlists",JSON.stringify(d)); }catch(e){}
+function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; S.wls.notes=d.notes||S.wls.notes||{}; if(Array.isArray(d.order)) S.wls.order=d.order; } }catch(e){} }
+async function wlSave(){ const d={user:S.wls.user,open:S.wls.open,notes:S.wls.notes||{},order:S.wls.order||[],updated:new Date().toISOString()}; try{ localStorage.setItem("pxt_wlists",JSON.stringify(d)); }catch(e){}
   if(S.wlRef){ try{ await S.wlRef.set(d); }catch(e){} } }
 function wlAttach(db,uid){ try{ const ref=db.collection("data/users/"+uid).doc("watchlists"); S.wlRef=ref;
-  ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
+  ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; if(d.notes) S.wls.notes=d.notes; if(Array.isArray(d.order)) S.wls.order=d.order; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
 wlLoadLocal();
 function wlRow(s,listId,removable){ const w=S.wl[s]||{}, q=S.live&&WATCH.includes(s)?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
-  return `<button data-s="${esc(s)}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}"><b>${logoHtml(s)}<span>${esc(s)}</span></b>${wlSpark(s,q.regPct)}<span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
+  const nt=S.wls.notes&&S.wls.notes[s]; return `<button data-s="${esc(s)}" data-l="${esc(listId||"")}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}${removable?" mv":""}"${nt?` title="${esc(nt)}"`:""}><b>${logoHtml(s)}<span>${esc(s)}</span>${nt?'<i class="ndot" aria-label="has a note"></i>':""}</b>${wlSpark(s,q.regPct)}<span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
 /* ---------------- rendering ---------------- */
 function renderAll(){ renderWl(); renderQuote(); renderTabs(); renderView(); renderStats(); renderLegs(); renderAna(); if(S.tab==="phoenix") renderPhoenix(); if(S.tab==="options") renderOptPick(); renderOrderPanel(); renderPxView(); }
 function renderWl(){
@@ -1426,8 +1456,10 @@ function renderWl(){
   let h=S.wls.naming?`<form class="wlform" id="wlNewForm"><input id="wlNewName" maxlength="24" placeholder="New list name" autocomplete="off"><button class="mini">Create</button></form>`:"";
   if(S.sym&&!inAny) h+=`<div class="wlg" style="cursor:default"><span class="car">•</span><span>Viewing</span></div>`+wlRow(S.sym,"",false);
   for(const L of lists){ const open=S.wls.open[L.id]!==false;
+    h+=`<div class="wlgrp" data-g="${esc(L.id)}">`;
     h+=`<div class="wlg" data-wltog="${esc(L.id)}" role="button" title="${open?"Fold":"Unfold"} ${esc(L.name)}"><span class="car">${open?"▾":"▸"}</span><span>${esc(L.name)}</span><span class="n">${L.tks.length}</span><span class="sp"></span>${L.builtin?"":`<span class="x" data-wladd="${esc(L.id)}" title="Add ${esc(S.sym||"the ticker you're viewing")} to ${esc(L.name)}">+</span><span class="x" data-wldel="${esc(L.id)}" title="Delete this list">×</span>`}</div>`;
-    if(open) h+=L.tks.length?L.tks.map(s=>wlRow(s,L.id,!L.builtin)).join(""):`<div class="wlempty">Empty. Open a ticker, then tap <b>+</b> on this list's header to add it.</div>`; }
+    if(open) h+=L.tks.length?L.tks.map(s=>wlRow(s,L.id,!L.builtin)).join(""):`<div class="wlempty">Empty. Open a ticker, then tap <b>+</b> on this list's header to add it.</div>`;
+    h+=`</div>`; }
   el.innerHTML=h; el.scrollTop=keep;
   { const prev=S._wlPx||{}, now={}; for(const b of el.querySelectorAll("button[data-s]")){ const n=b.querySelector(":scope>.num"); if(!n) continue; const t=b.dataset.s, v=parseFloat(n.textContent.replace(/,/g,"")); if(!isFinite(v)) continue; now[t]=v;
       if(prev[t]!=null&&prev[t]!==v&&!RM()) n.classList.add(v>prev[t]?"tickUp":"tickDn"); } S._wlPx=Object.assign(prev,now); }
@@ -1537,7 +1569,7 @@ function qsItems(q){ q=q.trim(); const Q=q.toUpperCase(), out=[];
   if(openQ&&Q.length<3&&tkHit.length) out.push(openQ);
   for(const [k,l,h] of QS_PAGES) if(!Q||l.toUpperCase().includes(Q)) out.push({g:"Pages",h:`${qsIcon(k)}<span>${l}</span>`,run:()=>{ location.hash=h; }});
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
-  const acts=[["Inbox","Open the inbox",()=>openInbox()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)]];
+  const acts=[["Inbox","Open the inbox",()=>openInbox()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)],["Keyboard shortcuts","Every shortcut ( ? )",()=>keysSheet()]];
   for(const [l,d,f] of acts) if(!Q||l.toUpperCase().includes(Q)||d.toUpperCase().includes(Q)) out.push({g:"Actions",h:`<span>${l}</span><span class="mut qn">${d}</span>`,run:f});
   return out; }
 function qsPaint(){ const L=$("qsList"); let g=""; L.innerHTML=QS.items.length?QS.items.map((x,i)=>{ const hd=x.g!==g?`<div class="qsg">${(g=x.g)}</div>`:""; return hd+`<div class="qsi${i===QS.sel?" on":""}" role="option" aria-selected="${i===QS.sel}" data-qi="${i}">${x.h}</div>`; }).join(""):`<p class="mut" style="padding:14px 16px;margin:0">No match. Press return to open it as a ticker.</p>`;
@@ -1570,9 +1602,9 @@ function tkwHtml(t){ const w0=S.wl[t]||{}, q=S.live&&WATCH.includes(t)?sessQuote
   return `${logoHtml(t)}<span class="tkw-t"><b>${esc(t)}</b><small class="${cls(q.regPct)}">${q.regPct==null?(q.reg!=null?f2(q.reg):""):(q.regPct>0?"+":"")+f2(q.regPct,2)+"%"}</small></span>`; }
 function tkwPaint(t,dir,live){ const el=$("tkwIn"); if(!el) return; t=t||S.sym; if(!t) return; const L=tkwList(), i=L.indexOf(t), pv=i>=0&&L.length>1?L[(i-1+L.length)%L.length]:"", nx=i>=0&&L.length>1?L[(i+1)%L.length]:"";
   const html=`<span class="tkw-pk">${esc(pv)}</span><div class="tkw-cur">${tkwHtml(t)}</div><span class="tkw-pk">${esc(nx)}</span>`; if(el._t===t&&el.innerHTML===html) return; el._t=t; el.innerHTML=html; }
-function tkwSheet(){ const lists=wlAll(); $("sheet").innerHTML=`<h3 id="mTitle">Tickers</h3><div class="tkwlist">${lists.map(L=>`<div class="kick">${esc(L.name||L.id)}</div>${L.tks.map(t=>{ const w0=S.wl[t]||{}, q=S.live&&WATCH.includes(t)?sessQuote(t,w0.last??null,w0.pct):{reg:w0.last??null,regPct:w0.pct}; return `<button data-tkpick="${esc(t)}" class="${t===S.sym?"cur":""}">${logoHtml(t)}<b>${esc(t)}</b><span class="num">${q.reg==null?"—":f2(q.reg)}</span><span class="num ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span></button>`; }).join("")}`).join("")}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mClose">Close</button></div>`;
+function tkwSheet(){ const lists=wlAll(); $("sheet").innerHTML=`<h3 id="mTitle">Tickers</h3><div class="tkwlist">${lists.map(L=>`<div class="kick">${esc(L.name||L.id)}</div>${L.tks.map(t=>{ const w0=S.wl[t]||{}, q=S.live&&WATCH.includes(t)?sessQuote(t,w0.last??null,w0.pct):{reg:w0.last??null,regPct:w0.pct}; const bt=`<button data-tkpick="${esc(t)}" class="${t===S.sym?"cur":""}">${logoHtml(t)}<b>${esc(t)}</b><span class="num">${q.reg==null?"—":f2(q.reg)}</span><span class="num ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span></button>`; return L.builtin?bt:`<div class="swr" data-l="${esc(L.id)}" data-t="${esc(t)}"><span class="swdel" role="button" tabindex="0">Remove</span>${bt}</div>`; }).join("")}`).join("")}</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mClose">Close</button></div>`;
   $("modal").classList.add("show"); const cur=$("sheet").querySelector("[data-tkpick].cur"); if(cur) cur.scrollIntoView({block:"center"}); }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-tkpick]"); if(!b) return; const t=b.dataset.tkpick; dismissModal(); location.hash="stock-"+t.toLowerCase(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-tkpick]"); if(!b||S._swiped) return; if(b.closest(".swr.open")){ const r=b.closest(".swr"); r.classList.remove("open"); b.style.transform=""; return; } const t=b.dataset.tkpick; dismissModal(); location.hash="stock-"+t.toLowerCase(); });
 (function(){ const w=$("tkw"), P=$("tkp"), PL=$("tkpList"); if(!w||!P||!PL) return;
   const ROW=44, VIS=7; let L=[], y0=null, pos0=0, pos=0, moved=false, open=false, samp=[], anim=null;
   const n=()=>L.length, idx=p=>((Math.round(p)%n())+n())%n();
@@ -1601,6 +1633,66 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tkpick]")
 })();
 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-qmore]"); if(!b) return; const q=$("quote"), o=!q.classList.contains("qopen"); q.classList.toggle("qopen",o); b.setAttribute("aria-expanded",String(o)); });
+
+/* v29 watchlist: drag to reorder your own lists, notes per ticker, swipe to remove on the phone */
+(function(){ const wl=$("wl"); if(!wl) return; let st=null;
+  const rowsOf=l=>[...wl.querySelectorAll(`button[data-l="${CSS.escape(l)}"]`)];
+  const begin=(e)=>{ st.on=true; st.el.classList.add("drag"); st.rows=rowsOf(st.l).map(r=>{ const b=r.getBoundingClientRect(); return {r,t:r.dataset.s,c:b.top+b.height/2,sh:0}; }); try{ st.el.setPointerCapture(st.id); }catch(_){} };
+  const end=()=>{ if(!st) return; clearTimeout(st.lp); if(st.on){ const L=S.wls.user.find(x=>x.id===st.l), mid=st.y0+st.dy+st.h/2;
+      const order=st.rows.map(o=>({t:o.t,y:o.r===st.el?mid:o.c+o.sh})).sort((a,b)=>a.y-b.y).map(x=>x.t);
+      for(const o of st.rows) o.r.style.transform=""; st.el.classList.remove("drag");
+      if(L&&order.join()!==L.tks.join()){ L.tks=order; wlSave(); } S._wlDragged=true; setTimeout(()=>S._wlDragged=false,350); renderWl(); }
+    st=null; };
+  wl.addEventListener("pointerdown",e=>{ const el=e.target.closest("button.mv[data-s]"); if(!el||e.button>0||e.target.closest(".rm")) return; const r=el.getBoundingClientRect();
+    st={el,l:el.dataset.l,id:e.pointerId,x0:e.clientX,y:e.clientY,y0:r.top,h:r.height,dy:0,on:false,touch:e.pointerType!=="mouse"};
+    if(st.touch) st.lp=setTimeout(()=>{ if(st&&!st.moved) begin(); },380); });
+  wl.addEventListener("pointermove",e=>{ if(!st||e.pointerId!==st.id) return; const dy=e.clientY-st.y;
+    if(!st.on){ if(Math.abs(dy)>5||Math.abs(e.clientX-st.x0)>5){ st.moved=true; if(st.touch){ clearTimeout(st.lp); st=null; return; } begin(); } else return; }
+    e.preventDefault(); st.dy=dy; st.el.style.transform=`translateY(${dy}px)`; const mid=st.y0+dy+st.h/2, om=st.y0+st.h/2;
+    for(const o of st.rows){ if(o.r===st.el) continue; o.sh= om<o.c&&mid>o.c?-st.h: om>o.c&&mid<o.c?st.h:0; o.r.style.transform=o.sh?`translateY(${o.sh}px)`:""; } });
+  wl.addEventListener("pointerup",end); wl.addEventListener("pointercancel",end);
+})();
+function noteFor(t){ return (S.wls.notes&&S.wls.notes[t])||""; }
+let _noteT=null;
+document.addEventListener("input",e=>{ const ta=e.target.closest("textarea[data-note]"); if(!ta) return; const t=ta.dataset.note, v=ta.value.slice(0,600); S.wls.notes=S.wls.notes||{}; if(v.trim()) S.wls.notes[t]=v; else delete S.wls.notes[t];
+  clearTimeout(_noteT); _noteT=setTimeout(()=>{ wlSave(); renderWl(); const sv=document.querySelector(`[data-notesv="${CSS.escape(t)}"]`); if(sv){ sv.textContent="Saved"; setTimeout(()=>{ if(sv) sv.textContent=""; },1500); } },600); });
+/* swipe left on a ticker in the phone list sheet to remove it from your own list */
+(function(){ let r=null,x0=0,y0=0,dx=0,horiz=null;
+  document.addEventListener("touchstart",e=>{ const row=e.target.closest(".tkwlist .swr[data-l]"); if(!row||e.target.closest(".swdel")) { r=null; return; } r=row; x0=e.touches[0].clientX; y0=e.touches[0].clientY; dx=0; horiz=null; for(const o of document.querySelectorAll(".tkwlist .swr.open")) if(o!==row){ o.classList.remove("open"); o.querySelector("button[data-tkpick]").style.transform=""; } },{passive:true});
+  document.addEventListener("touchmove",e=>{ if(!r) return; const mx=e.touches[0].clientX-x0, my=e.touches[0].clientY-y0; if(horiz==null&&(Math.abs(mx)>6||Math.abs(my)>6)) horiz=Math.abs(mx)>Math.abs(my); if(!horiz) return;
+    e.preventDefault(); dx=Math.max(-96,Math.min(0,mx+(r.classList.contains("open")?-84:0))); r.querySelector("button[data-tkpick]").style.transform=`translateX(${dx}px)`; },{passive:false});
+  document.addEventListener("touchend",()=>{ if(!r||!horiz){ r=null; return; } const b=r.querySelector("button[data-tkpick]"), op=dx<-40; r.classList.toggle("open",op); b.style.transform=op?"translateX(-84px)":""; S._swiped=true; setTimeout(()=>S._swiped=false,300); r=null; },{passive:true});
+  document.addEventListener("click",e=>{ const d=e.target.closest(".swdel"); if(!d) return; const row=d.closest(".swr"), L=S.wls.user.find(x=>x.id===row.dataset.l), t=row.dataset.t; if(L){ L.tks=L.tks.filter(x=>x!==t); wlSave(); renderWl(); row.style.height=row.offsetHeight+"px"; requestAnimationFrame(()=>{ row.classList.add("gone"); }); setTimeout(()=>row.remove(),260); toastMsg(`${t} removed from ${L.name}`); } },true);
+})();
+
+/* v30 keyboard shortcuts (Mac/iPad keyboard): ? shows them all */
+const KEYS=[["⌘K or /","Quick search"],["1 – 8","Mission Control, Screener, Stocks, Options, MME, Tests, Portfolio, Research"],["[ and ]","Previous / next ticker in the watchlist"],["A","Analysis panel"],["I","Inbox"],["F","Full screen chart"],["T","Light or dark"],["Esc","Close or exit full screen"],["?","This list"]];
+function keysSheet(){ $("sheet").innerHTML=`<h3 id="mTitle">Keyboard shortcuts</h3><div class="keys">${KEYS.map(([k,d])=>`<div><kbd>${k}</kbd><span>${d}</span></div>`).join("")}</div><div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
+document.addEventListener("keydown",e=>{ if(e.metaKey||e.ctrlKey||e.altKey) return; const a=document.activeElement; if(a&&(/INPUT|TEXTAREA|SELECT|CANVAS/.test(a.tagName)||a.isContentEditable)) return; if(!$("qs").hidden) return;
+  const k=e.key; if(k==="?"){ keysSheet(); e.preventDefault(); return; }
+  if($("modal").classList.contains("show")) return;
+  const pages=["mission","screener","stocks","options","mme","tests","portfolio","research"];
+  if(/^[1-8]$/.test(k)){ location.hash=pages[+k-1]; e.preventDefault(); return; }
+  const lk=k.toLowerCase();
+  if(lk==="a"){ $("anaBtn").click(); e.preventDefault(); } else if(lk==="i"){ openInbox(); e.preventDefault(); } else if(lk==="f"){ if(S.tab==="chart"){ $("fsBtn").click(); e.preventDefault(); } } else if(lk==="t"){ const d=document.documentElement.getAttribute("data-theme")==="dark"; setTheme(d?"light":"dark"); e.preventDefault(); } });
+
+/* v31 move whole watchlists: drag a list by its name (long-press on touch) */
+(function(){ const wl=$("wl"); if(!wl) return; let g=null;
+  const begin=()=>{ g.on=true; g.el.classList.add("gdrag"); g.items=[...wl.querySelectorAll(":scope>.wlgrp")].map(r=>{ const b=r.getBoundingClientRect(); return {r,id:r.dataset.g,c:b.top+b.height/2,sh:0}; }); try{ g.hd.setPointerCapture(g.id); }catch(_){} };
+  const end=()=>{ if(!g) return; clearTimeout(g.lp); if(g.on){ const i0=g.items.findIndex(o=>o.r===g.el); let ni=i0; g.items.forEach((o,i)=>{ if(o.sh>0&&i<i0) ni--; if(o.sh<0&&i>i0) ni++; });
+      const ids=g.items.map(o=>o.id); ids.splice(i0,1); ids.splice(ni,0,g.items[i0].id); const order=ids;
+      for(const o of g.items) o.r.style.transform=""; g.el.classList.remove("gdrag"); const cur=wlAll().map(L=>L.id);
+      if(order.join()!==cur.join()){ S.wls.order=order; wlSave(); } S._wlDragged=true; setTimeout(()=>S._wlDragged=false,350); renderWl(); }
+    g=null; };
+  wl.addEventListener("pointerdown",e=>{ if(!matchMedia("(min-width:1101px)").matches) return; const hd=e.target.closest(".wlgrp>.wlg"); if(!hd||e.button>0||e.target.closest(".x")) return; const el=hd.parentElement, r=el.getBoundingClientRect();
+    g={el,hd,id:e.pointerId,x0:e.clientX,y:e.clientY,y0:r.top,h:r.height,dy:0,on:false,touch:e.pointerType!=="mouse"};
+    if(g.touch) g.lp=setTimeout(()=>{ if(g&&!g.moved) begin(); },380); });
+  wl.addEventListener("pointermove",e=>{ if(!g||e.pointerId!==g.id) return; const dy=e.clientY-g.y;
+    if(!g.on){ if(Math.abs(dy)>5||Math.abs(e.clientX-g.x0)>5){ g.moved=true; if(g.touch){ clearTimeout(g.lp); g=null; return; } begin(); } else return; }
+    e.preventDefault(); g.dy=dy; g.el.style.transform=`translateY(${dy}px)`; const top=g.y0+dy, bot=g.y0+dy+g.h, om=g.y0+g.h/2;
+    for(const o of g.items){ if(o.r===g.el) continue; o.sh= o.c>om&&bot>o.c?-g.h: o.c<om&&top<o.c?g.h:0; o.r.style.transform=o.sh?`translateY(${o.sh}px)`:""; } });
+  wl.addEventListener("pointerup",end); wl.addEventListener("pointercancel",end);
+})();
 /* v16 folding page list (desktop sidebar only) */
 var NAV={t:null,open:true};
 function navWide(){ return matchMedia("(min-width:1101px)").matches; }
@@ -1782,7 +1874,7 @@ document.addEventListener("click",e=>{
   const b=e.target.closest("button,td.px"); if(!b) return;
   if(b.id==="pxRef"){ loadPhoenix(); return; }
   if(b.matches("td.px")){ addLeg(b.dataset.t,+b.dataset.k,+b.dataset.q); $("stratSel").value="custom"; renderAll(); return; }
-  if(b.dataset.s){ loadSymbol(b.dataset.s); return; }
+  if(b.dataset.s){ if(S._wlDragged){ S._wlDragged=false; return; } loadSymbol(b.dataset.s); return; }
   if(b.dataset.t&&b.parentElement.id==="tabSeg"&&!b.dataset.moretabs){ S.tab=b.dataset.t; S.asset=S.tab==="options"?"options":"stock"; renderAll(); if(S.tab==="chart") setTimeout(()=>chart.resize(),0); if(S.tab==="mme") renderMme(); if(S.tab==="portfolio") renderPortfolio(); if(S.tab==="markets") renderMarkets(); if(S.tab==="research") renderResearch(); if(S.tab==="screener") renderScreener(); if(S.tab==="tests") renderTests(); return; }
   if(b.dataset.per){ S.mkPer=b.dataset.per; renderMarkets(); return; }
   if(b.dataset.rs){ S.rsAll=b.dataset.rs==="all"; renderResearch(); return; }
@@ -1834,7 +1926,7 @@ $("wl").addEventListener("click",e=>{ const t=e.target.closest("[data-wltog],[da
   if(d.wladd){ const L=S.wls.user.find(x=>x.id===d.wladd); if(L&&S.sym&&!L.tks.includes(S.sym)){ L.tks.push(S.sym); S.wls.open[L.id]=true; wlSave(); renderWl(); loadPhxQuotes(); toastMsg(`${S.sym} added to ${L.name}.`); } return; }
   if(d.wldel){ if(t.dataset.armed!=="1"){ t.dataset.armed="1"; t.textContent="Delete?"; setTimeout(()=>{ if(t.isConnected){ t.dataset.armed=""; t.textContent="×"; } },3000); return; }
     S.wls.user=S.wls.user.filter(x=>x.id!==d.wldel); wlSave(); renderWl(); return; }
-  if(d.wltog){ S.wls.open[d.wltog]=S.wls.open[d.wltog]===false; wlSave(); renderWl(); } },true);
+  if(d.wltog){ if(S._wlDragged){ S._wlDragged=false; return; } S.wls.open[d.wltog]=S.wls.open[d.wltog]===false; wlSave(); renderWl(); } },true);
 $("symForm").addEventListener("submit",e=>{ e.preventDefault(); const s=$("symIn").value.trim().toUpperCase().replace(/[^A-Z0-9.]/g,""); if(s){ $("symIn").value=""; loadSymbol(s); } });
 setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · NY "+new Date().toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit"}); },1000);
 
@@ -2132,6 +2224,7 @@ function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), 
   const kv=(k,v,c)=>`<div class="kv"><span>${k}</span><b class="num ${c||""}">${v}</b></div>`;
   let h=kv("Last",f2(L))+kv("ATR(14)",`${f2(at)}${L&&at?` <span class="mut">· ${f2(at/L*100,1)}%</span>`:""}`);
   try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); }catch(e){}
+  out.push(`<div class="card note"><p class="lbl">Your note <span class="mut nsv" data-notesv="${esc(sym)}"></span></p><textarea data-note="${esc(sym)}" rows="2" maxlength="600" placeholder="Why you're watching ${esc(sym)}, levels you care about…">${esc(noteFor(sym))}</textarea></div>`);
   out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`);
   try{ const m=mmeRow(sym); if(m&&L){ const d=(x)=>x==null||!isFinite(+x)?"--":`${f2(+x)} <span class="mut">· ${((+x/L-1)*100>=0?"+":"")+f2((+x/L-1)*100,1)}%${m.em?` · ${f2((+x-L)/m.em,1)} EM`:""}</span>`;
     out.push(`<div class="card"><p class="lbl">Dealer levels</p>${m.resist!=null?kv("Resistance",d(m.resist),"dn"):""}${kv("Price",f2(L))}${m.support!=null?kv("Support",d(m.support),"up"):""}${m.flip!=null?kv("Flip",d(m.flip)):""}${m.em?kv("Expected move",f2(+m.em)):""}</div>`); } }catch(e){}
