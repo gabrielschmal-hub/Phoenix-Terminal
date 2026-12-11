@@ -927,11 +927,19 @@ html.qsOn,html.qsOn body{overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .ana .checks div,.fsAna .checks div{font-size:13px;padding:2px 0}
 /* ===== v24 · Search in the toolbar ===== */
-.qsBtn{display:inline-flex;align-items:center;gap:8px;height:34px;min-width:200px;padding:0 10px 0 12px;border:0;border-radius:10px;background:var(--fill);color:var(--inkLight);font:400 14px var(--sans);cursor:text;margin-right:4px}
+.qsBtn{display:inline-flex;align-items:center;gap:8px;height:34px;width:34px;padding:0 9px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font:400 14px var(--sans);cursor:pointer;margin-right:4px;overflow:hidden;white-space:nowrap;flex:none}
 .qsBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;flex:none}
+.qsBtn span,.qsBtn kbd{opacity:0}
 .qsBtn kbd{margin-left:auto;font:500 11px var(--sans);background:var(--card);border-radius:5px;padding:2px 6px;color:var(--inkLight)}
-@media(hover:hover){.qsBtn:hover{color:var(--ink)}}
-@media(pointer:coarse){.qsBtn kbd{display:none}.qsBtn{min-width:150px}}
+@media(hover:hover) and (pointer:fine){
+  .qsBtn:hover,.qsBtn:focus-visible{width:210px;border-radius:10px;color:var(--inkLight);cursor:text}
+  .qsBtn:hover span,.qsBtn:hover kbd,.qsBtn:focus-visible span,.qsBtn:focus-visible kbd{opacity:1}
+}
+@media(prefers-reduced-motion:no-preference){
+  .qsBtn{transition:width .38s var(--eSpring),border-radius .3s var(--eOut),color .2s,background-color .2s}
+  .qsBtn span,.qsBtn kbd{transition:opacity .18s ease}
+  .qsBtn:hover span,.qsBtn:hover kbd,.qsBtn:focus-visible span,.qsBtn:focus-visible kbd{transition:opacity .25s ease .1s}
+}
 @media(min-width:701px){#symForm{display:none!important}}
 @media(max-width:700px){.qsBtn{display:none!important}}
 </style>
