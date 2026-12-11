@@ -53,31 +53,198 @@
 
   /* ---------------- sign-in screen ---------------- */
   let signedIn; const ready = new Promise(res => { signedIn = res; });
+  /* v35 · signed-out page: cinematic photography + the product, SaaS style. Sign-in lives in a sheet.
+     PHOTOS ARE PLACEHOLDERS (Gabriel's Pinterest references): replace web/landing/*.jpg with licensed images before going public. */
+  function pxWhen(d) { d = d || new Date(); const h = d.getHours() + d.getMinutes() / 60, m = d.getMonth();
+    const sr = [7.9, 7.3, 6.5, 6.6, 5.9, 5.6, 5.8, 6.3, 7, 7.6, 7.3, 7.8][m], ss = [17.1, 17.8, 18.5, 20.1, 20.7, 21.2, 21.1, 20.4, 19.4, 18.4, 16.9, 16.7][m];
+    return h < sr - 0.8 || h >= ss + 1.6 ? "night" : h < sr + 0.9 ? "dawn" : h < ss - 1.1 ? "day" : h < ss + 0.3 ? "golden" : "dusk"; }
+  // A product mock-up of the terminal's chart, drawn from invented data: candles, moving averages, dealer levels and a GEX panel.
+  function pxMockChart() {
+    let s = 11; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    const N = 96, bars = []; let p = 182;
+    for (let i = 0; i < N; i++) { const drift = i < 30 ? 0.18 : i < 52 ? -0.25 : i < 80 ? 0.42 : 0.05; const o = p, c = o + drift + (r() - 0.5) * 3.2, h = Math.max(o, c) + r() * 1.6, l = Math.min(o, c) - r() * 1.6; bars.push({ o, c, h, l, v: 0.3 + r() * 0.7 }); p = c; }
+    const W = 1120, H = 520, X0 = 14, X1 = 806, Y0 = 92, Y1 = 446, lo = Math.min(...bars.map(b => b.l)) - 4, hi = Math.max(...bars.map(b => b.h)) + 6;
+    const y = v => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0), bw = (X1 - X0) / N;
+    const ma = n => bars.map((b, i) => i < n - 1 ? null : bars.slice(i - n + 1, i + 1).reduce((a, x) => a + x.c, 0) / n);
+    const line = (arr, col, w) => `<path d="${arr.map((v, i) => v == null ? "" : `${arr[i - 1] == null ? "M" : "L"}${(X0 + bw * (i + .5)).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    const last = bars[N - 1].c, R = Math.round(last + 7), S = Math.round(last - 3), F = Math.round(last - 13);
+    let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'SF Pro Text',Inter,system-ui,sans-serif"><rect width="${W}" height="${H}" fill="#1C1C1E"/>`;
+    // toolbar
+    const pill = (x, w, t, on) => `<rect x="${x}" y="10" width="${w}" height="26" rx="13" fill="${on ? "#3A3A3C" : "#2C2C2E"}"/><text x="${x + w / 2}" y="27.5" font-size="12" fill="#F5F5F7" text-anchor="middle">${t}</text>`;
+    g += pill(14, 36, "5m") + pill(54, 40, "15m") + pill(98, 32, "1h") + pill(134, 34, "1D", 1) + pill(172, 36, "1W") + pill(216, 66, "Draw ▾") + pill(288, 88, "Indicators ▾") + pill(382, 84, "GEX · auto");
+    g += `<text x="20" y="64" font-size="12" fill="#30D158">SAMPLE  1D   O ${bars[N - 1].o.toFixed(2)}  H ${bars[N - 1].h.toFixed(2)}  L ${bars[N - 1].l.toFixed(2)}  C ${last.toFixed(2)}  +0.84%</text>`;
+    for (let k = 0; k < 5; k++) { const v = lo + (hi - lo) * k / 4, yy = y(v); g += `<line x1="${X0}" x2="${X1}" y1="${yy}" y2="${yy}" stroke="#2C2C2E"/><text x="${X1 + 64}" y="${yy + 4}" font-size="11" fill="#8E8E93" text-anchor="end">${v.toFixed(2)}</text>`; }
+    bars.forEach((b, i) => { const x = X0 + bw * (i + .5), up = b.c >= b.o, col = up ? "#30D158" : "#FF453A"; g += `<line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1"/><rect x="${x - bw * .32}" y="${y(Math.max(b.o, b.c))}" width="${bw * .64}" height="${Math.max(1, Math.abs(y(b.o) - y(b.c)))}" fill="${col}"/>`;
+      g += `<rect x="${x - bw * .32}" y="${Y1 + 44 - b.v * 30}" width="${bw * .64}" height="${b.v * 30}" fill="${col}" opacity=".35"/>`; });
+    g += line(ma(20), "#64A6FF", 1.4) + line(ma(50), "#0A84FF", 1.8);
+    const lvl = (v, col, dash, lab) => `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.6"${dash ? ' stroke-dasharray="7 5"' : ""}/><text x="${X0 + 6}" y="${y(v) - 6}" font-size="12" fill="${col}">${lab} ${v.toFixed(2)}</text><rect x="${X1 + 4}" y="${y(v) - 10}" width="60" height="20" rx="3" fill="${col}"/><text x="${X1 + 34}" y="${y(v) + 4.5}" font-size="11.5" fill="#fff" text-anchor="middle">${v.toFixed(2)}</text>`;
+    g += lvl(R, "#FF453A", 0, "Resistance") + lvl(S, "#30D158", 0, "Support") + lvl(F, "#0A84FF", 1, "Flip");
+    g += `<rect x="${X1 + 4}" y="${y(last) - 10}" width="60" height="20" rx="3" fill="#F5F5F7"/><text x="${X1 + 34}" y="${y(last) + 4.5}" font-size="11.5" fill="#000" text-anchor="middle">${last.toFixed(2)}</text>`;
+    // GEX panel
+    const PX = 892, mid = 1004; g += `<line x1="${PX - 8}" x2="${PX - 8}" y1="44" y2="${H - 16}" stroke="#2C2C2E"/><text x="${PX}" y="62" font-size="12" font-weight="600" fill="#F5F5F7">GEX  puts | calls</text><text x="${PX}" y="78" font-size="10.5" fill="#8E8E93">all expiries</text><line x1="${mid}" x2="${mid}" y1="90" y2="${H - 20}" stroke="#3A3A3C"/>`;
+    for (let v = Math.ceil(lo / 2.5) * 2.5; v < hi; v += 2.5) { const yy = y(v); if (yy < 100) continue; const d = Math.abs(v - S), wC = Math.max(4, 78 * Math.exp(-((v - R) ** 2) / 40) + 30 * r() + (v > F ? 12 : 0)), wP = Math.max(4, 70 * Math.exp(-((v - S) ** 2) / 30) + 26 * r() + (v < F ? 16 : 0));
+      g += `<rect x="${mid}" y="${yy - 5}" width="${Math.min(110, wC)}" height="10" fill="#30D158" opacity=".8"/><rect x="${mid - Math.min(110, wP)}" y="${yy - 5}" width="${Math.min(110, wP)}" height="10" fill="#FF453A" opacity=".8"/>`; void d; }
+    return g + `</svg>`;
+  }
+
+  const PHOTO = { dawn: ["mist", "62% 55%"], day: ["sail", "50% 72%"], golden: ["car", "50% 78%"], dusk: ["moon", "50% 62%"], night: ["moon", "50% 62%"] };
+  const MARK = (s = 30) => { const m = document.querySelector(".rail .brand img.mark"); return m && m.src ? `<img src="${m.src}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">` : ""; };
   function gate() {
-    const d = document.createElement("div"); d.id = "pxsGate";
-    d.innerHTML = `<style>#pxsGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F4F0;color:#1D1D1F;font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:20px}
-      #pxsGate .b{width:min(380px,100%);padding:32px 28px 24px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);animation:pxsIn .5s cubic-bezier(.22,.8,.24,1) both}
-      @keyframes pxsIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
-      #pxsGate .kick{font:500 12.5px inherit;font-family:inherit;color:#6E6E73;margin:0 0 6px}
-      #pxsGate h1{font:700 30px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
-      #pxsGate h1 span{color:#0A66E4}
-      #pxsGate p{color:#6E6E73;margin:0 0 20px;font-size:14px;line-height:1.5}
-      #pxsGate input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 14px;border-radius:12px;border:1px solid transparent;background:#F2F2F4;color:#1D1D1F;font-size:17px;outline:none;transition:border-color .2s,background .2s}
-      #pxsGate input:focus{background:#fff;border-color:#0A66E4;box-shadow:0 0 0 4px rgba(10,102,228,.12)}
-      #pxsGate button{width:100%;padding:13px;border-radius:999px;border:0;background:#0A66E4;color:#fff;font-weight:600;font-size:16px;margin:6px 0 8px;cursor:pointer;transition:transform .12s,background .2s}
-      #pxsGate button:active{transform:scale(.97)}
-      #pxsGate button.alt{background:#F2F2F4;color:#1D1D1F;font-weight:500;margin-top:0}
-      #pxsGate .err{color:#D63B32;font-size:13px;min-height:18px;margin-top:4px}
-      #pxsGate .foot{display:flex;align-items:center;gap:6px;justify-content:center;color:#8E8E93;font-size:12.5px;margin-top:14px}
-      #pxsGate .foot i{width:6px;height:6px;border-radius:50%;background:#1F8F4E}
-      @media(prefers-color-scheme:dark){#pxsGate{background:#000;color:#F5F5F7}#pxsGate .b{background:#1C1C1E;box-shadow:none}#pxsGate input,#pxsGate button.alt{background:#2C2C2E;color:#F5F5F7}#pxsGate input:focus{background:#1C1C1E}#pxsGate button{background:#3B8BFF}#pxsGate h1 span{color:#3B8BFF}}</style>
-      <div class="b"><div class="kick">Members\u2019 terminal</div><h1>Phoenix<span>.</span></h1><p>Sign in with the e-mail Phoenix knows you by. Read-only: no order can be sent from here.</p>
-      <input id="pxsE" type="email" autocomplete="username" placeholder="E-mail" value="${esc((sess && sess.email) || "")}">
-      <input id="pxsP" type="password" autocomplete="current-password" placeholder="Password">
-      <button id="pxsGo">Sign in</button><button class="alt" id="pxsCode">E-mail me a sign-in code instead</button>
-      <div id="pxsCodeRow" style="display:none"><input id="pxsC" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"><button id="pxsVer">Sign in with the code</button></div>
-      <div class="err" id="pxsErr"></div><div class="foot"><i></i>Read-only \u00b7 private to Phoenix members</div></div>`;
+    const when = pxWhen(), [hp, hpos] = PHOTO[when], d = document.createElement("div"); d.id = "pxsGate";
+    d.innerHTML = `<style>
+#pxsGate{position:fixed;inset:0;z-index:9999;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#0A0A0B;color:#F5F5F7;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--p:0;--mut:rgba(245,245,247,.62);--line:rgba(255,255,255,.1);--acc:#F28C28}
+#pxsGate *{box-sizing:border-box}
+#pxsGate .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+#pxsGate .dsp{font-family:-apple-system,"SF Pro Display",Inter,system-ui,sans-serif}
+#pxsGate nav{position:fixed;left:0;right:0;top:0;z-index:5;transition:background-color .4s,border-color .4s;border-bottom:1px solid transparent}
+#pxsGate nav.solid{background:rgba(10,10,11,.72);-webkit-backdrop-filter:saturate(1.6) blur(20px);backdrop-filter:saturate(1.6) blur(20px);border-color:var(--line)}
+#pxsGate nav .wrap{display:flex;align-items:center;gap:28px;height:64px}
+#pxsGate .lbrand{display:flex;align-items:center;gap:9px;font:700 19px -apple-system,"SF Pro Display",Inter,system-ui;letter-spacing:-.02em;color:#fff}
+#pxsGate .lbrand i{font-style:normal;color:var(--acc)}
+#pxsGate .links{display:flex;gap:26px;margin-left:12px}
+#pxsGate .links a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;cursor:pointer}#pxsGate .links a:hover{color:#fff}
+#pxsGate .navbtn{margin-left:auto;height:36px;padding:0 18px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:600 14px -apple-system,Inter,system-ui;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#pxsGate .navbtn:hover{background:rgba(255,255,255,.16)}
+#pxsGate .hero{position:relative;height:100svh;min-height:620px;overflow:hidden}
+#pxsGate .ph{position:absolute;inset:-6% 0 0;background-size:cover;background-repeat:no-repeat;transform:translateY(calc(var(--p) * 90px)) scale(1.04);will-change:transform}
+#pxsGate .hero .ph{animation:pxsKen 40s ease-out both}
+@keyframes pxsKen{from{scale:1.1}to{scale:1}}
+#pxsGate .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 100%),linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+#pxsGate .hin{position:absolute;left:0;right:0;bottom:0;z-index:2;padding-bottom:9vh;opacity:calc(1 - var(--p) * 1.6);transform:translateY(calc(var(--p) * -50px))}
+#pxsGate .eyebrow{font:600 13px -apple-system,Inter,system-ui;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+#pxsGate .eyebrow:before{content:"";width:28px;height:1px;background:rgba(255,255,255,.7)}
+#pxsGate .hero h1{font-weight:300;font-size:clamp(48px,8.4vw,124px);line-height:.95;letter-spacing:-.04em;margin:0 0 26px;text-transform:uppercase}
+#pxsGate .hero h1 b{font-weight:800;display:block}
+#pxsGate .hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;flex-wrap:wrap}
+#pxsGate .hero p{max-width:30em;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:rgba(255,255,255,.86);margin:0}
+#pxsGate .ctas{display:flex;gap:12px;flex-wrap:wrap}
+#pxsGate .ctas button{height:52px;padding:0 28px;border-radius:999px;border:0;font:600 16px -apple-system,Inter,system-ui;cursor:pointer;transition:transform .15s,background .2s}
+#pxsGate .ctas button:active{transform:scale(.97)}
+#pxsGate .c1{background:#fff;color:#0A0A0B}#pxsGate .c1:hover{background:#ECECEC}
+#pxsGate .c2{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#pxsGate section{position:relative}
+#pxsGate .sec{padding:140px 0 40px}
+#pxsGate .kk{font:600 13px -apple-system,Inter,system-ui;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+#pxsGate h2{font-weight:700;font-size:clamp(36px,5vw,68px);line-height:1.02;letter-spacing:-.04em;margin:0 0 22px;max-width:15em}
+#pxsGate h2 span{color:rgba(245,245,247,.42)}
+#pxsGate .lead{color:var(--mut);font-size:clamp(17px,1.6vw,21px);max-width:34em;margin:0}
+#pxsGate .stage{margin:70px auto 0;perspective:1600px}
+#pxsGate .shot{border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(242,140,40,.12),0 30px 80px rgba(0,0,0,.6);transform:rotateX(calc((1 - var(--s, 0)) * 22deg)) scale(calc(.92 + var(--s, 0) * .08));transform-origin:50% 100%;transition:transform .1s linear;background:#1C1C1E}
+#pxsGate .shot img{display:block;width:100%;height:auto}
+#pxsGate .cap{display:flex;justify-content:space-between;gap:16px;color:var(--mut);font-size:13px;margin-top:16px}
+#pxsGate .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-top:64px}
+#pxsGate .bc{background:#141416;border:1px solid var(--line);border-radius:26px;padding:28px;overflow:hidden;position:relative;min-height:240px;display:flex;flex-direction:column}
+#pxsGate .bc.w4{grid-column:span 4}#pxsGate .bc.w2{grid-column:span 2}#pxsGate .bc.w3{grid-column:span 3}
+#pxsGate .bc .big{font:700 clamp(44px,5vw,64px)/1 -apple-system,"SF Pro Display",Inter,system-ui;letter-spacing:-.04em;margin:auto 0 10px}
+#pxsGate .bc .big small{font-size:.42em;font-weight:600;color:var(--mut);letter-spacing:-.01em;margin-left:6px}
+#pxsGate .bc h3{font:600 20px -apple-system,"SF Pro Display",Inter,system-ui;letter-spacing:-.02em;margin:0 0 6px}
+#pxsGate .bc p{color:var(--mut);font-size:15px;margin:0;max-width:30em}
+#pxsGate .bc .img{margin:22px -28px -28px 28px;border-radius:16px 0 0 0;overflow:hidden;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+#pxsGate .bc .img img{display:block;width:100%;height:auto}
+#pxsGate .bc .img{max-height:250px}
+#pxsGate .shot svg{display:block;width:100%;height:auto}
+#pxsGate .img.mb{background:#1C1C1E;padding:22px 24px 26px;max-height:none}
+#pxsGate .mbk{font-size:12.5px;color:rgba(245,245,247,.55);margin-bottom:8px}
+#pxsGate .mbh{font:700 23px/1.2 ui-serif,"New York",Georgia,serif;letter-spacing:-.01em;margin-bottom:8px;max-width:24em}
+#pxsGate .mbs{font-size:14px;color:rgba(245,245,247,.62);margin-bottom:12px;max-width:34em}
+#pxsGate .mbc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}#pxsGate .mbc span{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(48,209,88,.14);color:#30D158}#pxsGate .mbc span.d{background:rgba(255,69,58,.14);color:#FF453A}
+#pxsGate .mbt{font-size:12.5px;color:rgba(245,245,247,.55);border-top:1px solid rgba(255,255,255,.08);padding-top:10px;margin-bottom:4px}
+#pxsGate .mbl{display:flex;align-items:center;gap:10px;font-size:14px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}#pxsGate .mbl i{width:7px;height:7px;border-radius:50%;background:#8E8E93}#pxsGate .mbl i.o{background:#F28C28}
+
+#pxsGate .bc .glow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(242,140,40,.28),rgba(242,140,40,0) 70%)}
+#pxsGate .lv{display:flex;flex-direction:column;gap:8px;margin:auto 0 16px}
+#pxsGate .lv div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}#pxsGate .lv i{width:34px;height:2px;border-radius:2px}
+#pxsGate .band{position:relative;height:110vh;min-height:640px;overflow:hidden;margin-top:120px;display:flex;align-items:flex-end;padding-bottom:16vh}
+#pxsGate .band .ph{inset:-10% 0;transform:translateY(calc((var(--b, .5) - .5) * -120px))}
+#pxsGate .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 22%,rgba(10,10,11,0) 70%,#0A0A0B 100%)}
+#pxsGate .band .bt{position:relative;z-index:2;width:100%;text-align:center}
+#pxsGate .band h2{margin:0 auto 18px;font-weight:300;text-transform:uppercase;font-size:clamp(40px,6.6vw,96px);line-height:.98;max-width:none}
+#pxsGate .band h2 b{font-weight:800}
+#pxsGate .band p{color:rgba(255,255,255,.85);font-size:clamp(17px,1.6vw,21px);max-width:32em;margin:0 auto}
+#pxsGate .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+#pxsGate .trust div{border-top:1px solid rgba(255,255,255,.18);padding-top:22px}
+#pxsGate .trust b{display:block;font:600 20px -apple-system,"SF Pro Display",Inter,system-ui;letter-spacing:-.02em;margin-bottom:8px}
+#pxsGate .trust span{color:var(--mut);font-size:15px}
+#pxsGate .fin{position:relative;margin:140px 0 0;height:92vh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+#pxsGate .fin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0A0A0B 0%,rgba(10,10,11,0) 30%,rgba(0,0,0,.6) 100%)}
+#pxsGate .fin .ph{transform:translateY(calc((var(--f, .5) - .5) * -80px))}
+#pxsGate .fin .ft{position:relative;z-index:2;width:100%;padding-bottom:10vh}
+#pxsGate .fin h2{font-weight:300;text-transform:uppercase;font-size:clamp(40px,6.6vw,96px);line-height:.98;margin:0 0 26px}
+#pxsGate .fin h2 b{font-weight:800}
+#pxsGate footer{border-top:1px solid var(--line);padding:28px 0 40px;color:rgba(245,245,247,.45);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#pxsGate .rv{opacity:0;transform:translateY(36px);transition:opacity 1s cubic-bezier(.22,.8,.24,1),transform 1s cubic-bezier(.22,.8,.24,1)}#pxsGate .rv.in{opacity:1;transform:none}
+#pxsGate .rv.d1{transition-delay:.08s}#pxsGate .rv.d2{transition-delay:.16s}#pxsGate .rv.d3{transition-delay:.24s}
+#pxsGate .lsheet{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+#pxsGate .lsheet.open{display:flex;animation:pxsFade .25s ease both}@keyframes pxsFade{from{opacity:0}}
+#pxsGate .lcard{position:relative;width:min(410px,100%);padding:36px 30px 24px;border-radius:28px;background:#161618;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 120px rgba(0,0,0,.6);animation:pxsIn .45s cubic-bezier(.22,.8,.24,1) both}
+@keyframes pxsIn{from{opacity:0;transform:translateY(24px) scale(.97)}}
+#pxsGate .lx{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);font-size:18px;line-height:32px;cursor:pointer;padding:0}
+#pxsGate .lcard .bm{display:flex;justify-content:center;margin:0 0 12px}
+#pxsGate .lcard h3{font:700 26px -apple-system,"SF Pro Display",Inter,system-ui;letter-spacing:-.02em;margin:0 0 4px;text-align:center}
+#pxsGate .lcard p{color:var(--mut);margin:0 0 22px;font-size:14px;text-align:center}
+#pxsGate input{width:100%;margin:0 0 10px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.06);color:#fff;font-size:17px;outline:none;transition:border-color .2s,background .2s}
+#pxsGate input::placeholder{color:rgba(255,255,255,.4)}
+#pxsGate input:focus{border-color:var(--acc);background:rgba(255,255,255,.09);box-shadow:0 0 0 4px rgba(242,140,40,.18)}
+#pxsGate .lcard button:not(.lx){width:100%;padding:14px;border-radius:999px;border:0;background:#fff;color:#0A0A0B;font-weight:600;font-size:16px;margin:8px 0 8px;cursor:pointer;font-family:inherit}
+#pxsGate .lcard button.alt{background:rgba(255,255,255,.08);color:#fff;font-weight:500;margin-top:0}
+#pxsGate .lerr{color:#FF6B61;font-size:13px;min-height:18px;margin-top:4px;text-align:center}
+#pxsGate .foot{display:flex;align-items:center;gap:6px;justify-content:center;color:rgba(255,255,255,.4);font-size:12.5px;margin-top:10px}#pxsGate .foot i{width:6px;height:6px;border-radius:50%;background:#30D158}
+@media(prefers-reduced-motion:reduce){#pxsGate .hero .ph{animation:none}#pxsGate .rv{opacity:1;transform:none;transition:none}#pxsGate .shot{transform:none}#pxsGate .lcard,#pxsGate .lsheet.open{animation:none}}
+@media(max-width:900px){#pxsGate .links{display:none}#pxsGate .bento{grid-template-columns:1fr 1fr}#pxsGate .bc.w4,#pxsGate .bc.w3{grid-column:span 2}#pxsGate .bc.w2{grid-column:span 1}#pxsGate .trust{grid-template-columns:1fr}#pxsGate .sec{padding-top:100px}}
+@media(max-width:600px){#pxsGate .wrap{padding:0 20px}#pxsGate .bento{grid-template-columns:1fr}#pxsGate .bc.w2{grid-column:span 1}#pxsGate .bc.w4,#pxsGate .bc.w3{grid-column:span 1}#pxsGate .lsheet{align-items:flex-end;padding:0}#pxsGate .lcard{width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}#pxsGate .ctas button{flex:1}#pxsGate .hrow{gap:26px}}
+</style>
+<nav id="pxsNav"><div class="wrap"><div class="lbrand">${MARK()}<span>Phoenix<i>.</i></span></div>
+  <div class="links"><a data-go="#pxsProd">Product</a><a data-go="#pxsFeat">Features</a><a data-go="#pxsTrust">Trust</a></div>
+  <button class="navbtn" type="button" data-signin>Sign in</button></div></nav>
+<section class="hero"><div class="ph" style="background-image:url(landing/${hp}.jpg);background-position:${hpos}"></div>
+  <div class="hin"><div class="wrap"><p class="eyebrow">Phoenix Terminal</p><h1 class="dsp">Less screen.<b>More life.</b></h1>
+  <div class="hrow"><p>Phoenix reads the markets overnight and hands you one calm brief, clear levels and ideas you can check. Ten minutes in the morning. The rest of the day is yours.</p>
+  <div class="ctas"><button class="c1" type="button" data-signin>Sign in</button><button class="c2" type="button" data-go="#pxsProd">See the terminal</button></div></div></div></div></section>
+<section class="sec" id="pxsProd"><div class="wrap">
+  <p class="kk rv">The terminal</p><h2 class="dsp rv d1">Everything Phoenix knows. <span>On one calm screen.</span></h2>
+  <p class="lead rv d2">The levels dealers defend, the regime the market is in, the trades worth a look and the ones to leave alone. Drawn on the chart before New York opens.</p>
+  <div class="stage" id="pxsStage"><div class="shot" role="img" aria-label="A sample Phoenix Terminal chart with support, resistance and the gamma flip drawn on the price, and dealer positioning beside it">${pxMockChart()}</div>
+  <div class="cap"><span>Support, resistance and the gamma flip, with dealer positioning on the right.</span><span>Illustration with sample data</span></div></div></div></section>
+<section class="sec" id="pxsFeat"><div class="wrap">
+  <p class="kk rv">What you get</p><h2 class="dsp rv d1">Built for the morning. <span>Quiet the rest of the day.</span></h2>
+  <div class="bento">
+    <div class="bc w4 rv"><h3>A written brief, every morning</h3><p>The market dial, the regime and the few things that need you today, in plain words. Read it with your coffee.</p><div class="img mb"><div class="mbk">Morning brief · Friday · 06:00</div><div class="mbh">Calm open: dealers are long gamma and the dial reads 58 out of 100.</div><div class="mbs">Ranges tend to hold on days like this. Two names sit at their support walls; nothing else needs you before the open.</div><div class="mbc"><span class="u">S&amp;P 500 +0.42%</span><span class="u">Nasdaq 100 +0.61%</span><span class="d">VIX −3.1%</span></div><div class="mbt">Today</div><div class="mbl"><i class="o"></i>SAMPLE is at its support wall: inside the entry zone</div><div class="mbl"><i></i>CPI release at 14:30 your time</div></div></div>
+    <div class="bc w2 rv d1"><div class="glow"></div><div class="big dsp">06:00<small>CET</small></div><h3>Ready before you are</h3><p>Phoenix runs overnight. The brief, levels and ideas are waiting when you wake up.</p></div>
+    <div class="bc w2 rv"><div class="lv"><div><i style="background:#FF453A"></i>Resistance</div><div><i style="background:#30D158"></i>Support</div><div><i style="background:#3B8BFF"></i>Gamma flip</div></div><h3>Levels on every chart</h3><p>Where dealers are likely to defend price, drawn for you.</p></div>
+    <div class="bc w2 rv d1"><div class="big dsp">71<small>% odds</small></div><h3>Option ideas you can check</h3><p>Iron condors and spreads with win odds, expected value and the exit plan.</p></div>
+    <div class="bc w2 rv d2"><div class="big dsp">26<small>names</small></div><h3>Rules tested in the open</h3><p>Every forward-test entry, stop and result, tracked the same way every day.</p></div>
+    <div class="bc w3 rv"><h3>Your portfolio, with a plan</h3><p>Allocation, drift from target and a written "what to do if" for every holding.</p><div class="big dsp" style="margin-top:28px">+2.0<small>pt drift</small></div></div>
+    <div class="bc w3 rv d1"><div class="glow"></div><h3>Told when it matters</h3><p>Price alerts, company headlines, earnings dates and the economic releases that move markets. Silent otherwise.</p><div class="big dsp" style="margin-top:28px">0<small>noise</small></div></div>
+  </div></div></section>
+<section class="band" id="pxsBand"><div class="ph" style="background-image:url(landing/bird.jpg);background-position:50% 38%"></div>
+  <div class="bt"><div class="wrap"><h2 class="dsp rv">Rise above<br><b>the noise.</b></h2><p class="rv d1">Markets shout all day. Phoenix listens for you, and only speaks when something has changed.</p></div></div></section>
+<section class="sec" id="pxsTrust" style="padding-top:60px"><div class="wrap">
+  <p class="kk rv">Trust</p><h2 class="dsp rv d1">Read-only, by design. <span>Every decision stays yours.</span></h2>
+  <div class="trust"><div class="rv"><b>No orders from here</b><span>The terminal can't place, change or cancel a trade at your broker.</span></div><div class="rv d1"><b>Invite only</b><span>Members are invited one by one. Your lists, notes and alerts are visible only to you.</span></div><div class="rv d2"><b>Your data stays yours</b><span>Download it or clear it from Settings at any time.</span></div></div></div></section>
+<section class="fin" id="pxsFin"><div class="ph" style="background-image:url(landing/van.jpg);background-position:50% 66%"></div>
+  <div class="ft"><div class="wrap"><h2 class="dsp rv">Your morning<br><b>starts here.</b></h2><div class="ctas rv d1"><button class="c1" type="button" data-signin>Sign in</button></div></div></div></section>
+<div class="wrap"><footer><span>Phoenix Terminal · invite only</span><span>Not investment advice. Phoenix's views are research, not recommendations.</span></footer></div>
+<div class="lsheet" id="pxsSheet" role="dialog" aria-modal="true" aria-labelledby="pxsT"><div class="lcard" id="pxsCard"><button class="lx" type="button" id="pxsX" aria-label="Close">&times;</button>
+  <div class="bm">${MARK(48)}</div><h3 id="pxsT">Welcome back</h3><p>Sign in with the e-mail Phoenix knows you by.</p>
+  <input id="pxsE" type="email" autocomplete="username" placeholder="E-mail" value="${esc((sess && sess.email) || "")}">
+  <input id="pxsP" type="password" autocomplete="current-password" placeholder="Password">
+  <button id="pxsGo">Sign in</button><button class="alt" id="pxsCode">E-mail me a sign-in code instead</button>
+  <div id="pxsCodeRow" style="display:none"><input id="pxsC" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"><button id="pxsVer">Sign in with the code</button></div>
+  <div class="lerr" id="pxsErr"></div><div class="foot"><i></i>Private to Phoenix members</div></div></div>`;
     document.body.appendChild(d);
+    const RMq = matchMedia("(prefers-reduced-motion: reduce)").matches, sheet = d.querySelector("#pxsSheet"), nav = d.querySelector("#pxsNav");
+    const openSheet = () => { sheet.classList.add("open"); setTimeout(() => d.querySelector(d.querySelector("#pxsE").value ? "#pxsP" : "#pxsE").focus(), 60); };
+    const closeSheet = () => sheet.classList.remove("open");
+    d.querySelectorAll("[data-signin]").forEach(b => b.onclick = openSheet);
+    d.querySelector("#pxsX").onclick = closeSheet; sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+    d.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+    d.querySelectorAll("[data-go]").forEach(a => a.onclick = () => { const t = d.querySelector(a.dataset.go); if (t) d.scrollTo({ top: t.offsetTop - 40, behavior: RMq ? "auto" : "smooth" }); });
+    const stage = d.querySelector("#pxsStage"), band = d.querySelector("#pxsBand"), fin = d.querySelector("#pxsFin");
+    const rel = el => { const r = el.getBoundingClientRect(); return Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height))); };
+    let tick = false; const onScroll = () => { tick = false; const y = d.scrollTop, h = innerHeight; d.style.setProperty("--p", Math.min(1, y / h).toFixed(3)); nav.classList.toggle("solid", y > h * 0.6);
+      if (!RMq) { const r = stage.getBoundingClientRect(); stage.style.setProperty("--s", Math.max(0, Math.min(1, (h - r.top) / (h * 0.75))).toFixed(3)); band.style.setProperty("--b", rel(band).toFixed(3)); fin.style.setProperty("--f", rel(fin).toFixed(3)); } };
+    d.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+    try { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: d, threshold: .12 }); d.querySelectorAll(".rv").forEach(x => io.observe(x)); } catch (e) { d.querySelectorAll(".rv").forEach(x => x.classList.add("in")); }
     const $ = id => document.getElementById(id), err = m => { $("pxsErr").textContent = m || ""; };
     const done = s => { if (!s) return err("No session in the reply."); d.remove(); signedIn(s); };
     $("pxsGo").onclick = () => { err(""); auth("token?grant_type=password", { email: $("pxsE").value.trim(), password: $("pxsP").value }).then(store).then(done).catch(e => err(e.message)); };
