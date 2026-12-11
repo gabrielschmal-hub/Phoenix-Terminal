@@ -59,6 +59,7 @@
     const sr = [7.9, 7.3, 6.5, 6.6, 5.9, 5.6, 5.8, 6.3, 7, 7.6, 7.3, 7.8][m], ss = [17.1, 17.8, 18.5, 20.1, 20.7, 21.2, 21.1, 20.4, 19.4, 18.4, 16.9, 16.7][m];
     return h < sr - 0.8 || h >= ss + 1.6 ? "night" : h < sr + 0.9 ? "dawn" : h < ss - 1.1 ? "day" : h < ss + 0.3 ? "golden" : "dusk"; }
   // A product mock-up of the terminal's chart, drawn from invented data: candles, moving averages, dealer levels and a GEX panel.
+  /* v36 · sneak peek: a mock terminal window (Mission Control, Stocks, Options) drawn from invented data, animated when it comes into view */
   function pxMockChart() {
     let s = 11; const r = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
     const N = 96, bars = []; let p = 182;
@@ -66,27 +67,111 @@
     const W = 1120, H = 520, X0 = 14, X1 = 806, Y0 = 92, Y1 = 446, lo = Math.min(...bars.map(b => b.l)) - 4, hi = Math.max(...bars.map(b => b.h)) + 6;
     const y = v => Y1 - (v - lo) / (hi - lo) * (Y1 - Y0), bw = (X1 - X0) / N;
     const ma = n => bars.map((b, i) => i < n - 1 ? null : bars.slice(i - n + 1, i + 1).reduce((a, x) => a + x.c, 0) / n);
-    const line = (arr, col, w) => `<path d="${arr.map((v, i) => v == null ? "" : `${arr[i - 1] == null ? "M" : "L"}${(X0 + bw * (i + .5)).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    const line = (arr, col, w) => `<path class="pk-ma" pathLength="1" d="${arr.map((v, i) => v == null ? "" : `${arr[i - 1] == null ? "M" : "L"}${(X0 + bw * (i + .5)).toFixed(1)},${y(v).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
     const last = bars[N - 1].c, R = Math.round(last + 7), S = Math.round(last - 3), F = Math.round(last - 13);
     let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,'SF Pro Text',Inter,system-ui,sans-serif"><rect width="${W}" height="${H}" fill="#1C1C1E"/>`;
-    // toolbar
     const pill = (x, w, t, on) => `<rect x="${x}" y="10" width="${w}" height="26" rx="13" fill="${on ? "#3A3A3C" : "#2C2C2E"}"/><text x="${x + w / 2}" y="27.5" font-size="12" fill="#F5F5F7" text-anchor="middle">${t}</text>`;
     g += pill(14, 36, "5m") + pill(54, 40, "15m") + pill(98, 32, "1h") + pill(134, 34, "1D", 1) + pill(172, 36, "1W") + pill(216, 66, "Draw ▾") + pill(288, 88, "Indicators ▾") + pill(382, 84, "GEX · auto");
     g += `<text x="20" y="64" font-size="12" fill="#30D158">SAMPLE  1D   O ${bars[N - 1].o.toFixed(2)}  H ${bars[N - 1].h.toFixed(2)}  L ${bars[N - 1].l.toFixed(2)}  C ${last.toFixed(2)}  +0.84%</text>`;
     for (let k = 0; k < 5; k++) { const v = lo + (hi - lo) * k / 4, yy = y(v); g += `<line x1="${X0}" x2="${X1}" y1="${yy}" y2="${yy}" stroke="#2C2C2E"/><text x="${X1 + 64}" y="${yy + 4}" font-size="11" fill="#8E8E93" text-anchor="end">${v.toFixed(2)}</text>`; }
-    bars.forEach((b, i) => { const x = X0 + bw * (i + .5), up = b.c >= b.o, col = up ? "#30D158" : "#FF453A"; g += `<line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1"/><rect x="${x - bw * .32}" y="${y(Math.max(b.o, b.c))}" width="${bw * .64}" height="${Math.max(1, Math.abs(y(b.o) - y(b.c)))}" fill="${col}"/>`;
-      g += `<rect x="${x - bw * .32}" y="${Y1 + 44 - b.v * 30}" width="${bw * .64}" height="${b.v * 30}" fill="${col}" opacity=".35"/>`; });
+    bars.forEach((b, i) => { const x = X0 + bw * (i + .5), up = b.c >= b.o, col = up ? "#30D158" : "#FF453A";
+      g += `<g class="pk-cd" style="--i:${i}"><line x1="${x}" x2="${x}" y1="${y(b.h)}" y2="${y(b.l)}" stroke="${col}" stroke-width="1"/><rect x="${x - bw * .32}" y="${y(Math.max(b.o, b.c))}" width="${bw * .64}" height="${Math.max(1, Math.abs(y(b.o) - y(b.c)))}" fill="${col}"/></g>`;
+      g += `<rect class="pk-vo" style="--i:${i}" x="${x - bw * .32}" y="${Y1 + 44 - b.v * 30}" width="${bw * .64}" height="${b.v * 30}" fill="${col}" opacity=".35"/>`; });
     g += line(ma(20), "#64A6FF", 1.4) + line(ma(50), "#0A84FF", 1.8);
-    const lvl = (v, col, dash, lab) => `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.6"${dash ? ' stroke-dasharray="7 5"' : ""}/><text x="${X0 + 6}" y="${y(v) - 6}" font-size="12" fill="${col}">${lab} ${v.toFixed(2)}</text><rect x="${X1 + 4}" y="${y(v) - 10}" width="60" height="20" rx="3" fill="${col}"/><text x="${X1 + 34}" y="${y(v) + 4.5}" font-size="11.5" fill="#fff" text-anchor="middle">${v.toFixed(2)}</text>`;
+    const lvl = (v, col, dash, lab) => `<g class="pk-lv"><line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}" stroke="${col}" stroke-width="1.6"${dash ? ' stroke-dasharray="7 5"' : ""}/><text x="${X0 + 6}" y="${y(v) - 6}" font-size="12" fill="${col}">${lab} ${v.toFixed(2)}</text><rect x="${X1 + 4}" y="${y(v) - 10}" width="60" height="20" rx="3" fill="${col}"/><text x="${X1 + 34}" y="${y(v) + 4.5}" font-size="11.5" fill="#fff" text-anchor="middle">${v.toFixed(2)}</text></g>`;
     g += lvl(R, "#FF453A", 0, "Resistance") + lvl(S, "#30D158", 0, "Support") + lvl(F, "#0A84FF", 1, "Flip");
-    g += `<rect x="${X1 + 4}" y="${y(last) - 10}" width="60" height="20" rx="3" fill="#F5F5F7"/><text x="${X1 + 34}" y="${y(last) + 4.5}" font-size="11.5" fill="#000" text-anchor="middle">${last.toFixed(2)}</text>`;
-    // GEX panel
+    g += `<g class="pk-lv"><rect x="${X1 + 4}" y="${y(last) - 10}" width="60" height="20" rx="3" fill="#F5F5F7"/><text x="${X1 + 34}" y="${y(last) + 4.5}" font-size="11.5" fill="#000" text-anchor="middle">${last.toFixed(2)}</text></g>`;
     const PX = 892, mid = 1004; g += `<line x1="${PX - 8}" x2="${PX - 8}" y1="44" y2="${H - 16}" stroke="#2C2C2E"/><text x="${PX}" y="62" font-size="12" font-weight="600" fill="#F5F5F7">GEX  puts | calls</text><text x="${PX}" y="78" font-size="10.5" fill="#8E8E93">all expiries</text><line x1="${mid}" x2="${mid}" y1="90" y2="${H - 20}" stroke="#3A3A3C"/>`;
-    for (let v = Math.ceil(lo / 2.5) * 2.5; v < hi; v += 2.5) { const yy = y(v); if (yy < 100) continue; const d = Math.abs(v - S), wC = Math.max(4, 78 * Math.exp(-((v - R) ** 2) / 40) + 30 * r() + (v > F ? 12 : 0)), wP = Math.max(4, 70 * Math.exp(-((v - S) ** 2) / 30) + 26 * r() + (v < F ? 16 : 0));
-      g += `<rect x="${mid}" y="${yy - 5}" width="${Math.min(110, wC)}" height="10" fill="#30D158" opacity=".8"/><rect x="${mid - Math.min(110, wP)}" y="${yy - 5}" width="${Math.min(110, wP)}" height="10" fill="#FF453A" opacity=".8"/>`; void d; }
+    let gi = 0; for (let v = Math.ceil(lo / 2.5) * 2.5; v < hi; v += 2.5) { const yy = y(v); if (yy < 100) continue; const wC = Math.max(4, 78 * Math.exp(-((v - R) ** 2) / 40) + 30 * r() + (v > F ? 12 : 0)), wP = Math.max(4, 70 * Math.exp(-((v - S) ** 2) / 30) + 26 * r() + (v < F ? 16 : 0));
+      g += `<rect class="pk-gc" style="--i:${gi}" x="${mid}" y="${yy - 5}" width="${Math.min(110, wC)}" height="10" fill="#30D158" opacity=".8"/><rect class="pk-gp" style="--i:${gi}" x="${mid - Math.min(110, wP)}" y="${yy - 5}" width="${Math.min(110, wP)}" height="10" fill="#FF453A" opacity=".8"/>`; gi++; }
     return g + `</svg>`;
   }
-
+  const NUM = (to, o = {}) => `<span class="pk-cnt" data-to="${to}"${o.dec ? ` data-dec="${o.dec}"` : ""}${o.pre ? ` data-pre="${o.pre}"` : ""}${o.suf ? ` data-suf="${o.suf}"` : ""}${o.from != null ? ` data-from="${o.from}"` : ""}${o.time ? ' data-time="1"' : ""}>${o.pre || ""}${o.time ? "06:00" : Number(to).toLocaleString("en-US", { minimumFractionDigits: o.dec || 0, maximumFractionDigits: o.dec || 0 })}${o.suf || ""}</span>`;
+  const spark = (pts, col) => { const mx = Math.max(...pts), mn = Math.min(...pts); return `<svg viewBox="0 0 60 20" class="pk-msp"><path class="pk-dr" pathLength="1" d="${pts.map((v, i) => `${i ? "L" : "M"}${(i * 60 / (pts.length - 1)).toFixed(1)},${(18 - (v - mn) / (mx - mn || 1) * 16).toFixed(1)}`).join("")}" fill="none" stroke="${col}" stroke-width="1.6"/></svg>`; };
+  function pxMockWindow() {
+    const wl = [["ALPHA", 142.18, 1.24, [3, 4, 3.6, 5, 4.8, 6, 6.4, 7]], ["BOLT", 88.40, -0.62, [7, 6.5, 6.8, 6, 5.2, 5.6, 5, 4.6]], ["CRUX", 315.02, 2.31, [2, 2.6, 3.4, 3, 4.2, 5, 5.8, 6.6]], ["DUNE", 54.77, 0.18, [4, 4.2, 3.9, 4.4, 4.1, 4.6, 4.3, 4.5]], ["ECHO", 201.66, -1.08, [6, 6.2, 5.5, 5.8, 5, 4.4, 4.7, 4]], ["SAMPLE", 210.29, 0.84, [3, 3.4, 3.1, 4, 4.6, 4.2, 5.2, 5.6]]];
+    const nav = [["Mission Control", 0], ["Screener"], ["Stocks", 1], ["Options", 2], ["MME"], ["Portfolio"], ["Research"]];
+    const tile = (lab, v, o, ch) => `<div class="pk-mt"><span>${lab}</span><b>${NUM(v, o)}</b><em class="${ch >= 0 ? "pk-u" : "pk-d"}">${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(2)}%</em></div>`;
+    const mission = `<div class="pk-mg1"><div class="pk-mc pk-mbr"><div class="pk-mbk">Morning brief · Friday · 06:00</div><div class="pk-mbh">Calm open: dealers are long gamma and the dial reads 58 out of 100.</div><div class="pk-mbs">Ranges tend to hold on days like this. Two names sit at their support walls; nothing else needs you before the open.</div><div class="pk-mbc"><span class="pk-u">S&amp;P 500 +0.42%</span><span class="pk-u">Nasdaq 100 +0.61%</span><span class="pk-d">VIX −3.1%</span></div></div>
+      <div class="pk-mc pk-mdial"><div class="pk-mlab">Market dial</div><svg viewBox="0 0 200 118"><defs><linearGradient id="pxdg" x1="0" x2="1"><stop offset="0" stop-color="#FF453A"/><stop offset=".5" stop-color="#FFD60A"/><stop offset="1" stop-color="#30D158"/></linearGradient></defs><path d="M20 104 A80 80 0 0 1 180 104" fill="none" stroke="#2C2C2E" stroke-width="14" stroke-linecap="round"/><path class="pk-arc" pathLength="1" d="M20 104 A80 80 0 0 1 180 104" fill="none" stroke="url(#pxdg)" stroke-width="14" stroke-linecap="round"/><g class="pk-ndl" style="transform:rotate(14deg)"><line x1="100" y1="104" x2="100" y2="38" stroke="#F5F5F7" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="104" r="7" fill="#F5F5F7"/></g></svg><div class="pk-mdv">${NUM(58)}<small>/100</small></div><div class="pk-mds">Calm · dealers long gamma</div></div></div>
+      <div class="pk-mg2">${tile("S&amp;P 500", 6812.40, { dec: 2 }, 0.42)}${tile("Nasdaq 100", 24630.15, { dec: 2 }, 0.61)}${tile("VIX", 14.20, { dec: 2 }, -3.1)}${tile("US 10Y", 4.18, { dec: 2, suf: "%" }, -0.4)}</div>
+      <div class="pk-mg3"><div class="pk-mc"><div class="pk-mlab">Today</div><div class="pk-mli"><i class="pk-o"></i>SAMPLE at its support wall</div><div class="pk-mli"><i class="pk-o"></i>CRUX broke out above 310</div><div class="pk-mli"><i></i>ECHO iron condor: 9 days left</div></div>
+      <div class="pk-mc"><div class="pk-mlab">Coming up</div><div class="pk-mli"><b>14:30</b>US CPI</div><div class="pk-mli"><b>20:00</b>Fed minutes</div><div class="pk-mli"><b>Tue</b>ALPHA earnings</div></div>
+      <div class="pk-mc"><div class="pk-mlab">Your portfolio today</div><div class="pk-mpv">${NUM(184.2, { dec: 2, pre: "+€" })}</div>${spark([2, 3, 2.6, 3.4, 3.1, 4.2, 4, 5.1, 4.8, 5.9], "#30D158").replace('class="pk-msp"', 'class="pk-msp pk-big"')}</div></div>`;
+    const stocks = `<div class="pk-msh"><div><b>SAMPLE</b><span>Sample Industries</span></div><div class="pk-msq">${NUM(210.29, { dec: 2 })}<em class="pk-u">+0.84%</em></div><div class="pk-msb">Positive gamma · 6.7% above flip</div></div><div class="pk-mch">${pxMockChart()}</div>`;
+    const options = `<div class="pk-mog"><div class="pk-mc"><div class="pk-mlab">Phoenix pick · iron condor</div><div class="pk-moh">SAMPLE 195 / 200 · 225 / 230<span>Expires 16 Jan · 36 days</span></div>
+      <div class="pk-mos"><div><span>Win odds</span><b>${NUM(71, { suf: "%" })}</b></div><div><span>Credit</span><b>${NUM(1.42, { dec: 2, pre: "$" })}</b></div><div><span>Max loss</span><b>${NUM(3.58, { dec: 2, pre: "$" })}</b></div><div><span>Expected value</span><b class="pk-u">${NUM(0.18, { dec: 2, pre: "+$" })}</b></div></div>
+      <div class="pk-mox">Exit at 50% of the credit, or 21 days before expiry.</div></div>
+      <div class="pk-mc pk-mpay"><div class="pk-mlab">Payoff at expiry</div><svg viewBox="0 0 420 220"><line x1="10" y1="120" x2="410" y2="120" stroke="#3A3A3C"/><path class="pk-pz" pathLength="1" d="M10 200 L90 200 L150 60 L270 60 L330 200 L410 200" fill="none" stroke="#0A84FF" stroke-width="3" stroke-linejoin="round"/><path class="pk-pf" d="M124 120 L150 60 L270 60 L296 120 Z" fill="rgba(48,209,88,.16)"/><line x1="124" y1="20" x2="124" y2="214" stroke="#636366" stroke-dasharray="4 4"/><line x1="296" y1="20" x2="296" y2="214" stroke="#636366" stroke-dasharray="4 4"/><line class="pk-pnow" x1="208" y1="40" x2="208" y2="214" stroke="#F28C28" stroke-width="2"/><text x="214" y="36" font-size="12" fill="#F28C28">Now 210.29</text><text x="128" y="212" font-size="11" fill="#8E8E93">198.58</text><text x="300" y="212" font-size="11" fill="#8E8E93">226.42</text></svg></div></div><div class="pk-mg2" style="grid-template-columns:repeat(3,1fr)">${tile("Expected move", 4.1, { dec: 1, pre: "±", suf: "%" }, 0.3).replace(/<em[^>]*>.*?<\/em>/, '<em class="pk-u">inside the wings</em>')}${tile("IV rank", 38, {}, 0).replace(/<em[^>]*>.*?<\/em>/, '<em>moderate premium</em>')}${tile("Dealer regime", 6.7, { dec: 1, pre: "+", suf: "%" }, 1).replace(/<em[^>]*>.*?<\/em>/, '<em class="pk-u">above the flip</em>')}</div>`;
+    return `<div class="pk-mtabs" role="tablist"><button type="button" role="tab" data-mv="0" class="pk-on">Mission Control<i></i></button><button type="button" role="tab" data-mv="1">Stocks<i></i></button><button type="button" role="tab" data-mv="2">Options<i></i></button></div>
+    <div class="pk-mwrap" id="pxsMW"><div class="pk-mw"><div class="pk-mbar"><i></i><i></i><i></i><span>Phoenix Terminal</span></div><div class="pk-mbody">
+      <aside class="pk-mside"><div class="pk-mlogo">${MARK(22)}<span>Phoenix<i>.</i></span></div>${nav.map(([l, v]) => `<div class="pk-mn${v === 0 ? " pk-on" : ""}"${v != null ? ` data-mv="${v}"` : ""}>${l}</div>`).join("")}
+        <div class="pk-mwh">Watchlist</div>${wl.map(([t, px, ch, pts]) => `<div class="pk-mwl"><b>${t}</b>${spark(pts, ch >= 0 ? "#30D158" : "#FF453A")}<span>${px.toFixed(2)}</span><em class="${ch >= 0 ? "pk-u" : "pk-d"}">${ch >= 0 ? "+" : "−"}${Math.abs(ch).toFixed(2)}%</em></div>`).join("")}</aside>
+      <div class="pk-mmain"><div class="pk-mview pk-on" data-v="0">${mission}</div><div class="pk-mview" data-v="1">${stocks}</div><div class="pk-mview" data-v="2">${options}</div></div></div></div></div>`;
+  }
+  const PEEK_CSS = `
+#pxsGate .pk-mtabs{display:flex;gap:6px;justify-content:center;margin:0 0 18px}
+#pxsGate .pk-mtabs button{position:relative;overflow:hidden;height:36px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:rgba(245,245,247,.7);font:500 14px -apple-system,Inter,system-ui;cursor:pointer}
+#pxsGate .pk-mtabs button.pk-on{background:rgba(255,255,255,.12);color:#fff}
+#pxsGate .pk-mtabs button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--acc)}
+#pxsGate .pk-mtabs button.pk-on.pk-run i{animation:pxsProg var(--cyc,6s) linear forwards}@keyframes pxsProg{to{width:100%}}
+#pxsGate .pk-mwrap{position:relative;width:100%;aspect-ratio:var(--dw,1180)/700;transform:rotateX(calc((1 - var(--s, 0)) * 20deg)) scale(calc(.93 + var(--s, 0) * .07));transform-origin:50% 100%}
+#pxsGate .pk-mw{position:absolute;left:0;top:0;width:calc(var(--dw,1180) * 1px);height:700px;transform:scale(var(--k,1));transform-origin:0 0;background:#000;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(242,140,40,.13),0 30px 80px rgba(0,0,0,.6);font:13px/1.4 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;color:#F5F5F7;text-align:left}
+#pxsGate .pk-mbar{height:36px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#161618;border-bottom:1px solid #2C2C2E}#pxsGate .pk-mbar i{width:12px;height:12px;border-radius:50%;background:#3A3A3C}#pxsGate .pk-mbar i:nth-child(1){background:#FF5F57}#pxsGate .pk-mbar i:nth-child(2){background:#FEBC2E}#pxsGate .pk-mbar i:nth-child(3){background:#28C840}#pxsGate .pk-mbar span{margin:0 auto;color:#8E8E93;font-size:12.5px;transform:translateX(-30px)}
+#pxsGate .pk-mbody{display:flex;height:664px}
+#pxsGate .pk-mside{width:208px;flex:none;background:#111113;border-right:1px solid #2C2C2E;padding:14px 10px;overflow:hidden}
+#pxsGate .pk-mlogo{display:flex;align-items:center;gap:7px;font:700 16px -apple-system,"SF Pro Display",Inter;margin:2px 6px 14px}#pxsGate .pk-mlogo i{font-style:normal;color:var(--acc)}
+#pxsGate .pk-mn{padding:7px 10px;border-radius:9px;color:#AEAEB2;font-size:13.5px;margin-bottom:1px}#pxsGate .pk-mn[data-mv]{cursor:pointer}#pxsGate .pk-mn.pk-on{background:#2C2C2E;color:#fff}
+#pxsGate .pk-mwh{color:#8E8E93;font-size:12px;margin:16px 10px 6px}
+#pxsGate .pk-mwl{display:grid;grid-template-columns:52px 46px 1fr;grid-template-rows:auto auto;column-gap:6px;padding:6px 10px;border-radius:8px;align-items:center}#pxsGate .pk-mwl b{font-size:12.5px}#pxsGate .pk-mwl .pk-msp{grid-row:span 2;width:46px;height:18px}#pxsGate .pk-mwl span{text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px}#pxsGate .pk-mwl em{grid-column:3;text-align:right;font-style:normal;font-size:11.5px}
+#pxsGate .pk-mw .pk-u{color:#30D158}#pxsGate .pk-mw .pk-d{color:#FF453A}
+#pxsGate .pk-mmain{flex:1;position:relative;padding:18px;overflow:hidden}
+#pxsGate .pk-mview{position:absolute;inset:18px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}#pxsGate .pk-mview.pk-on{opacity:1;transform:none;pointer-events:auto}
+#pxsGate .pk-mc{background:#1C1C1E;border-radius:14px;padding:16px}
+#pxsGate .pk-mlab{color:#8E8E93;font-size:12px;margin-bottom:8px}
+#pxsGate .pk-mg1{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+#pxsGate .pk-mw .pk-mbk{font-size:12px;color:#8E8E93;margin-bottom:6px}#pxsGate .pk-mw .pk-mbh{font:700 22px/1.22 ui-serif,"New York",Georgia,serif;margin-bottom:8px}#pxsGate .pk-mw .pk-mbs{color:#AEAEB2;font-size:13.5px;margin-bottom:12px}
+#pxsGate .pk-mw .pk-mbc{display:flex;gap:6px}#pxsGate .pk-mw .pk-mbc span{font-size:12px;padding:3px 10px;border-radius:999px;background:rgba(48,209,88,.14)}#pxsGate .pk-mw .pk-mbc span.pk-d{background:rgba(255,69,58,.14)}
+#pxsGate .pk-mdial{text-align:center}#pxsGate .pk-mdial svg{width:190px;display:block;margin:0 auto}#pxsGate .pk-mdv{font:700 34px -apple-system,"SF Pro Display",Inter;margin-top:-16px;font-variant-numeric:tabular-nums}#pxsGate .pk-mdv small{font-size:15px;color:#8E8E93;font-weight:500}#pxsGate .pk-mds{color:#AEAEB2;font-size:12.5px}
+#pxsGate .pk-ndl{transform-box:view-box;transform-origin:100px 104px}
+#pxsGate .pk-mg2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+#pxsGate .pk-mt{background:#1C1C1E;border-radius:14px;padding:14px 16px}#pxsGate .pk-mt>span{display:block;color:#8E8E93;font-size:12px}#pxsGate .pk-mt b{display:block;font:700 24px -apple-system,"SF Pro Display",Inter;font-variant-numeric:tabular-nums;margin:2px 0}#pxsGate .pk-mt em{font-style:normal;font-size:12.5px}
+#pxsGate .pk-mg3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+#pxsGate .pk-mli{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid #2C2C2E;font-size:13px}#pxsGate .pk-mli:first-of-type{border-top:0}#pxsGate .pk-mli i{width:7px;height:7px;border-radius:50%;background:#8E8E93}#pxsGate .pk-mli i.pk-o{background:#F28C28}#pxsGate .pk-mli b{width:40px;color:#AEAEB2;font-weight:500}
+#pxsGate .pk-mpv{font:700 28px -apple-system,"SF Pro Display",Inter;color:#30D158;font-variant-numeric:tabular-nums}#pxsGate .pk-msp.pk-big{width:100%;height:50px;margin-top:6px}
+#pxsGate .pk-msh{display:flex;align-items:center;gap:22px;margin-bottom:12px}#pxsGate .pk-msh b{font:700 24px -apple-system,"SF Pro Display",Inter;display:block}#pxsGate .pk-msh div>span{color:#8E8E93;font-size:12.5px}#pxsGate .pk-msq{font:600 24px -apple-system,"SF Pro Display",Inter;font-variant-numeric:tabular-nums}#pxsGate .pk-msq em{font-style:normal;font-size:15px;margin-left:8px}#pxsGate .pk-msb{margin-left:auto;background:rgba(48,209,88,.14);color:#30D158;border-radius:999px;padding:6px 12px;font-size:12.5px}
+#pxsGate .pk-mch{border-radius:14px;overflow:hidden}#pxsGate .pk-mch svg{display:block;width:100%;height:auto}
+#pxsGate .pk-mog{display:grid;grid-template-columns:1fr 1.15fr;gap:12px}
+#pxsGate .pk-moh{font:700 21px -apple-system,"SF Pro Display",Inter;margin-bottom:16px}#pxsGate .pk-moh span{display:block;font:500 13px -apple-system,Inter;color:#8E8E93;margin-top:2px}
+#pxsGate .pk-mos{display:grid;grid-template-columns:1fr 1fr;gap:10px}#pxsGate .pk-mos div{background:#2C2C2E;border-radius:12px;padding:12px 14px}#pxsGate .pk-mos div>span{color:#8E8E93;font-size:12px;display:block}#pxsGate .pk-mos b{font:700 26px -apple-system,"SF Pro Display",Inter;font-variant-numeric:tabular-nums}
+#pxsGate .pk-mox{color:#AEAEB2;font-size:13px;margin-top:14px}
+#pxsGate .pk-mpay svg{width:100%;display:block}
+/* animations: everything is drawn in its final state; .pk-play replays the entrance */
+#pxsGate .pk-play .pk-cd{animation:pxsGrow .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i) * 11ms);transform-box:fill-box;transform-origin:50% 50%}
+#pxsGate .pk-play .pk-vo{animation:pxsUp .5s ease-out both;animation-delay:calc(var(--i) * 11ms);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pxsGrow{from{transform:scaleY(0);opacity:0}}@keyframes pxsUp{from{transform:scaleY(0)}}
+#pxsGate .pk-play .pk-ma{stroke-dasharray:1;animation:pxsDraw 1.4s .9s ease-out both}
+#pxsGate .pk-play .pk-lv{animation:pxsWipe .8s 1.5s cubic-bezier(.2,.8,.3,1) both;transform-box:fill-box;transform-origin:0 50%}@keyframes pxsWipe{from{transform:scaleX(0);opacity:0}}
+#pxsGate .pk-play .pk-gc{animation:pxsWipe .6s both;animation-delay:calc(1s + var(--i) * 40ms);transform-box:fill-box;transform-origin:0 50%}
+#pxsGate .pk-play .pk-gp{animation:pxsWipeR .6s both;animation-delay:calc(1s + var(--i) * 40ms);transform-box:fill-box;transform-origin:100% 50%}@keyframes pxsWipeR{from{transform:scaleX(0)}}
+@keyframes pxsDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#pxsGate .pk-play .pk-arc{stroke-dasharray:1;animation:pxsDraw 1.3s .2s cubic-bezier(.2,.8,.3,1) both}
+#pxsGate .pk-play .pk-ndl{animation:pxsNeedle 1.6s .2s cubic-bezier(.25,1.4,.4,1) both}@keyframes pxsNeedle{from{transform:rotate(-90deg)}}
+#pxsGate .pk-play .pk-dr{stroke-dasharray:1;animation:pxsDraw 1.2s .3s ease-out both}
+#pxsGate .pk-play .pk-pz{stroke-dasharray:1;animation:pxsDraw 1.4s .2s ease-out both}
+#pxsGate .pk-play .pk-pf{animation:pxsFadeIn .8s 1.2s both}#pxsGate .pk-play .pk-pnow{animation:pxsFadeIn .6s 1.5s both}@keyframes pxsFadeIn{from{opacity:0}}
+#pxsGate .pk-play .pk-mc,#pxsGate .pk-play .pk-mt,#pxsGate .pk-play .pk-msh{animation:pxsRise .6s cubic-bezier(.2,.8,.3,1) both}
+#pxsGate .pk-play .pk-mg1 .pk-mc:nth-child(2),#pxsGate .pk-play .pk-mt:nth-child(2){animation-delay:.06s}#pxsGate .pk-play .pk-mt:nth-child(3){animation-delay:.12s}#pxsGate .pk-play .pk-mt:nth-child(4){animation-delay:.18s}#pxsGate .pk-play .pk-mg3 .pk-mc{animation-delay:.22s}#pxsGate .pk-play .pk-mg3 .pk-mc:nth-child(2){animation-delay:.28s}#pxsGate .pk-play .pk-mg3 .pk-mc:nth-child(3){animation-delay:.34s}
+@keyframes pxsRise{from{opacity:0;transform:translateY(12px)}}
+#pxsGate .pk-narrow .pk-mside{display:none}#pxsGate .pk-narrow .pk-mbar span{transform:none}
+@media(prefers-reduced-motion:reduce){#pxsGate .pk-play *{animation:none!important}#pxsGate .pk-mview{transition:none}}
+`;
+  /* count a number up from data-from (or 0) to its final value, formatted like the final text */
+  function pxCount(root) { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.querySelectorAll(".pk-cnt").forEach(el => { const to = +el.dataset.to, dec = +(el.dataset.dec || 0), pre = el.dataset.pre || "", suf = el.dataset.suf || "", from = el.dataset.from != null ? +el.dataset.from : 0, time = el.dataset.time, t0 = performance.now(), dur = 1300 + Math.random() * 300;
+      const fmt = v => time ? `${String(Math.floor(v / 60)).padStart(2, "0")}:${String(Math.floor(v % 60)).padStart(2, "0")}` : v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      cancelAnimationFrame(el._raf); const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e; el.textContent = pre + fmt(time ? v : v) + suf; if (k < 1) el._raf = requestAnimationFrame(step); }; el._raf = requestAnimationFrame(step); }); }
+  function pxReplay(el) { el.classList.remove("pk-play"); void el.offsetWidth; el.classList.add("pk-play"); pxCount(el); }
   const PHOTO = { dawn: ["mist", "62% 55%"], day: ["sail", "50% 72%"], golden: ["car", "50% 78%"], dusk: ["moon", "50% 62%"], night: ["moon", "50% 62%"] };
   const MARK = (s = 30) => { const m = document.querySelector(".rail .brand img.mark"); return m && m.src ? `<img src="${m.src}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">` : ""; };
   function gate() {
@@ -192,7 +277,7 @@
 @media(prefers-reduced-motion:reduce){#pxsGate .hero .ph{animation:none}#pxsGate .rv{opacity:1;transform:none;transition:none}#pxsGate .shot{transform:none}#pxsGate .lcard,#pxsGate .lsheet.open{animation:none}}
 @media(max-width:900px){#pxsGate .links{display:none}#pxsGate .bento{grid-template-columns:1fr 1fr}#pxsGate .bc.w4,#pxsGate .bc.w3{grid-column:span 2}#pxsGate .bc.w2{grid-column:span 1}#pxsGate .trust{grid-template-columns:1fr}#pxsGate .sec{padding-top:100px}}
 @media(max-width:600px){#pxsGate .wrap{padding:0 20px}#pxsGate .bento{grid-template-columns:1fr}#pxsGate .bc.w2{grid-column:span 1}#pxsGate .bc.w4,#pxsGate .bc.w3{grid-column:span 1}#pxsGate .lsheet{align-items:flex-end;padding:0}#pxsGate .lcard{width:100%;border-radius:28px 28px 0 0;padding-bottom:calc(24px + env(safe-area-inset-bottom))}#pxsGate .ctas button{flex:1}#pxsGate .hrow{gap:26px}}
-</style>
+${PEEK_CSS}</style>
 <nav id="pxsNav"><div class="wrap"><div class="lbrand">${MARK()}<span>Phoenix<i>.</i></span></div>
   <div class="links"><a data-go="#pxsProd">Product</a><a data-go="#pxsFeat">Features</a><a data-go="#pxsTrust">Trust</a></div>
   <button class="navbtn" type="button" data-signin>Sign in</button></div></nav>
@@ -203,18 +288,18 @@
 <section class="sec" id="pxsProd"><div class="wrap">
   <p class="kk rv">The terminal</p><h2 class="dsp rv d1">Everything Phoenix knows. <span>On one calm screen.</span></h2>
   <p class="lead rv d2">The levels dealers defend, the regime the market is in, the trades worth a look and the ones to leave alone. Drawn on the chart before New York opens.</p>
-  <div class="stage" id="pxsStage"><div class="shot" role="img" aria-label="A sample Phoenix Terminal chart with support, resistance and the gamma flip drawn on the price, and dealer positioning beside it">${pxMockChart()}</div>
-  <div class="cap"><span>Support, resistance and the gamma flip, with dealer positioning on the right.</span><span>Illustration with sample data</span></div></div></div></section>
+  <div class="stage" id="pxsStage">${pxMockWindow()}
+  <div class="cap"><span>A sneak peek with invented sample data.</span><span>Mission Control · Stocks · Options</span></div></div></div></section>
 <section class="sec" id="pxsFeat"><div class="wrap">
   <p class="kk rv">What you get</p><h2 class="dsp rv d1">Built for the morning. <span>Quiet the rest of the day.</span></h2>
   <div class="bento">
     <div class="bc w4 rv"><h3>A written brief, every morning</h3><p>The market dial, the regime and the few things that need you today, in plain words. Read it with your coffee.</p><div class="img mb"><div class="mbk">Morning brief · Friday · 06:00</div><div class="mbh">Calm open: dealers are long gamma and the dial reads 58 out of 100.</div><div class="mbs">Ranges tend to hold on days like this. Two names sit at their support walls; nothing else needs you before the open.</div><div class="mbc"><span class="u">S&amp;P 500 +0.42%</span><span class="u">Nasdaq 100 +0.61%</span><span class="d">VIX −3.1%</span></div><div class="mbt">Today</div><div class="mbl"><i class="o"></i>SAMPLE is at its support wall: inside the entry zone</div><div class="mbl"><i></i>CPI release at 14:30 your time</div></div></div>
-    <div class="bc w2 rv d1"><div class="glow"></div><div class="big dsp">06:00<small>CET</small></div><h3>Ready before you are</h3><p>Phoenix runs overnight. The brief, levels and ideas are waiting when you wake up.</p></div>
+    <div class="bc w2 rv d1"><div class="glow"></div><div class="big dsp">${NUM(360, { time: 1 })}<small>CET</small></div><h3>Ready before you are</h3><p>Phoenix runs overnight. The brief, levels and ideas are waiting when you wake up.</p></div>
     <div class="bc w2 rv"><div class="lv"><div><i style="background:#FF453A"></i>Resistance</div><div><i style="background:#30D158"></i>Support</div><div><i style="background:#3B8BFF"></i>Gamma flip</div></div><h3>Levels on every chart</h3><p>Where dealers are likely to defend price, drawn for you.</p></div>
-    <div class="bc w2 rv d1"><div class="big dsp">71<small>% odds</small></div><h3>Option ideas you can check</h3><p>Iron condors and spreads with win odds, expected value and the exit plan.</p></div>
-    <div class="bc w2 rv d2"><div class="big dsp">26<small>names</small></div><h3>Rules tested in the open</h3><p>Every forward-test entry, stop and result, tracked the same way every day.</p></div>
-    <div class="bc w3 rv"><h3>Your portfolio, with a plan</h3><p>Allocation, drift from target and a written "what to do if" for every holding.</p><div class="big dsp" style="margin-top:28px">+2.0<small>pt drift</small></div></div>
-    <div class="bc w3 rv d1"><div class="glow"></div><h3>Told when it matters</h3><p>Price alerts, company headlines, earnings dates and the economic releases that move markets. Silent otherwise.</p><div class="big dsp" style="margin-top:28px">0<small>noise</small></div></div>
+    <div class="bc w2 rv d1"><div class="big dsp">${NUM(71)}<small>% odds</small></div><h3>Option ideas you can check</h3><p>Iron condors and spreads with win odds, expected value and the exit plan.</p></div>
+    <div class="bc w2 rv d2"><div class="big dsp">${NUM(26)}<small>names</small></div><h3>Rules tested in the open</h3><p>Every forward-test entry, stop and result, tracked the same way every day.</p></div>
+    <div class="bc w3 rv"><h3>Your portfolio, with a plan</h3><p>Allocation, drift from target and a written "what to do if" for every holding.</p><div class="big dsp" style="margin-top:28px">${NUM(2, { dec: 1, pre: "+" })}<small>pt drift</small></div></div>
+    <div class="bc w3 rv d1"><div class="glow"></div><h3>Told when it matters</h3><p>Price alerts, company headlines, earnings dates and the economic releases that move markets. Silent otherwise.</p><div class="big dsp" style="margin-top:28px">${NUM(0, { from: 99 })}<small>noise</small></div></div>
   </div></div></section>
 <section class="band" id="pxsBand"><div class="ph" style="background-image:url(landing/bird.jpg);background-position:50% 38%"></div>
   <div class="bt"><div class="wrap"><h2 class="dsp rv">Rise above<br><b>the noise.</b></h2><p class="rv d1">Markets shout all day. Phoenix listens for you, and only speaks when something has changed.</p></div></div></section>
@@ -245,6 +330,18 @@
       if (!RMq) { const r = stage.getBoundingClientRect(); stage.style.setProperty("--s", Math.max(0, Math.min(1, (h - r.top) / (h * 0.75))).toFixed(3)); band.style.setProperty("--b", rel(band).toFixed(3)); fin.style.setProperty("--f", rel(fin).toFixed(3)); } };
     d.addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
     try { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { root: d, threshold: .12 }); d.querySelectorAll(".rv").forEach(x => io.observe(x)); } catch (e) { d.querySelectorAll(".rv").forEach(x => x.classList.add("in")); }
+    // sneak peek: fit the 1180 px window to the page, play its entrance when it scrolls into view, then cycle Mission Control → Stocks → Options
+    const mw = d.querySelector("#pxsMW"), win = mw.querySelector(".pk-mw"), tabs = [...d.querySelectorAll(".pk-mtabs button")], views = [...mw.querySelectorAll(".pk-mview")], CYC = 6500;
+    const fit = () => { const dw = mw.clientWidth < 700 ? 840 : 1180; mw.classList.toggle("pk-narrow", dw < 1180); mw.style.setProperty("--dw", dw); mw.style.setProperty("--k", (mw.clientWidth / dw).toFixed(4)); }; fit(); addEventListener("resize", fit);
+    let cur = 0, seen = false, timer = 0, pausedTill = 0;
+    const show = (i, user) => { cur = i; tabs.forEach((b, k) => { b.classList.toggle("pk-on", k === i); b.classList.remove("pk-run"); b.setAttribute("aria-selected", k === i); });
+      views.forEach((v, k) => v.classList.toggle("pk-on", k === i)); mw.querySelectorAll(".pk-mn").forEach(n => n.classList.toggle("pk-on", n.dataset.mv == i)); pxReplay(views[i]);
+      if (user) pausedTill = Date.now() + 20000; if (!RMq && Date.now() >= pausedTill) { void tabs[i].offsetWidth; tabs[i].classList.add("pk-run"); }
+      clearTimeout(timer); if (!RMq) timer = setTimeout(() => show((cur + 1) % views.length), Date.now() < pausedTill ? pausedTill - Date.now() : CYC); };
+    d.style.setProperty("--cyc", CYC + "ms");
+    tabs.forEach((b, i) => b.onclick = () => show(i, true)); mw.querySelectorAll(".pk-mn[data-mv]").forEach(n => n.onclick = () => show(+n.dataset.mv, true));
+    try { new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !seen) { seen = true; pxReplay(win); show(0); } }), { root: d, threshold: .3 }).observe(mw); } catch (e) {}
+    try { const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pxCount(e.target); io2.unobserve(e.target); } }), { root: d, threshold: .5 }); d.querySelectorAll(".bc").forEach(x => io2.observe(x)); } catch (e) {}
     const $ = id => document.getElementById(id), err = m => { $("pxsErr").textContent = m || ""; };
     const done = s => { if (!s) return err("No session in the reply."); d.remove(); signedIn(s); };
     $("pxsGo").onclick = () => { err(""); auth("token?grant_type=password", { email: $("pxsE").value.trim(), password: $("pxsP").value }).then(store).then(done).catch(e => err(e.message)); };
