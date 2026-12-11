@@ -403,7 +403,7 @@ h1,h2,h3,.etfh h2{font-family:var(--serif)}
 #optTab.nolive>:not(#optNoLive){display:none!important}#optTab:not(.nolive) #optNoLive{display:none}
 .tl{display:inline}.ts,.moreTab{display:none}
 .moregrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.moregrid button{min-height:48px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:600 15px var(--sans)}
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   #tabSeg{position:fixed;left:8px;right:8px;bottom:8px;z-index:70;border-radius:16px;justify-content:space-between;padding:5px;box-shadow:0 6px 24px rgba(0,0,0,.28);background:var(--card);overflow:visible}
   #tabSeg button{flex:1 1 0;min-height:44px;padding:0 4px;font-size:13px}
   #tabSeg button[data-t="screener"],#tabSeg button[data-t="options"],#tabSeg button[data-t="mme"],#tabSeg button[data-t="research"]{display:none}
@@ -645,7 +645,7 @@ nav.topnav{justify-content:flex-end;min-height:34px}
   .sidenav #tabSeg{overflow-x:auto;scrollbar-width:none;max-width:100%}
   .sidenav #tabSeg::-webkit-scrollbar{display:none}
 }
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   #tabSeg{padding:5px 6px!important}
   #tabSeg>button{flex-direction:column;gap:2px;display:flex;align-items:center;justify-content:center;min-height:52px!important;font:500 10.5px var(--sans)!important;color:var(--inkLight)!important;padding:0 2px!important}
   #tabSeg>button.on{color:var(--accent)!important}
@@ -941,10 +941,10 @@ html.qsOn,html.qsOn body{overflow:hidden}
   .qsBtn:hover span,.qsBtn:hover kbd,.qsBtn:focus-visible span,.qsBtn:focus-visible kbd{transition:opacity .25s ease .1s}
 }
 @media(min-width:701px){#symForm{display:none!important}}
-@media(max-width:700px){.qsBtn{display:none!important}}
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){.qsBtn{display:none!important}}
 /* ===== v25 · Phone: slim header, one-line ticker strip ===== */
 .qsPh{display:none}
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   .rail{position:sticky!important;top:0;z-index:60;padding:calc(env(safe-area-inset-top) + 8px) 14px 8px!important;gap:6px!important;background:var(--rail)!important;border-bottom:1px solid var(--line);height:auto!important;max-height:none!important}
   .rail .brand{display:flex;align-items:center;gap:8px;margin:0!important;padding:0!important;min-height:36px}
   .rail .brand .mark{width:26px!important;height:26px!important}
@@ -967,7 +967,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
   .rail .wl button[data-s].cur b{color:var(--accent)!important}
   main nav.topnav{min-height:0!important;padding-top:8px!important;margin-bottom:4px!important}
 }
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   .rail .brand>div{margin-right:auto}
   .rail .wl{scroll-padding-left:14px}
   .rail .brand .qsPh{padding:0!important;width:36px!important;min-width:36px;flex:none}
@@ -982,7 +982,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
 }
 /* ===== v26 · Phone ticker wheel ===== */
 .tkw{display:none}
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   .rail .wlbox{display:none!important}
   .tkw{display:flex;position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:71;width:112px;height:62px;border-radius:18px;background:var(--card);box-shadow:0 6px 24px rgba(0,0,0,.22);align-items:center;padding:0 10px;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
   .tkw.held{transform:scale(.97);background:var(--accentT)}
@@ -998,7 +998,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
   #tabSeg{left:126px!important;right:8px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;border-radius:18px!important}
   #tabSeg>button[data-t="tests"]{display:none!important}
 }
-@media(prefers-reduced-motion:no-preference) and (max-width:700px){
+@media(prefers-reduced-motion:no-preference) and (max-width:700px),(prefers-reduced-motion:no-preference) and (max-width:1100px) and (orientation:portrait){
   .tkw{transition:transform .15s var(--eOut),background-color .2s}
   .tkw-in.roll{animation:pxRoll .22s var(--eOut)}
 }
@@ -1047,10 +1047,10 @@ html.qsOn,html.qsOn body{overflow:hidden}
 .toast{top:14px!important;bottom:auto!important;left:50%!important;transform:translate(-50%,-14px)!important;max-width:min(560px,calc(100vw - 24px));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card)!important;color:var(--ink)!important;border-radius:999px!important;padding:10px 18px!important;font:500 14px var(--sans)!important;box-shadow:0 8px 30px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);cursor:pointer}
 .toast.show{transform:translate(-50%,0)!important}
 :root[data-theme=dark] .toast{background:#2C2C2E!important}
-@media(max-width:700px){.toast{top:calc(env(safe-area-inset-top) + 7px)!important;font-size:13.5px!important;padding:11px 18px!important;z-index:130!important}}
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){.toast{top:calc(env(safe-area-inset-top) + 7px)!important;font-size:13.5px!important;padding:11px 18px!important;z-index:130!important}}
 /* ===== v28 · Ticker picker like TradingView ===== */
 .tkp{display:none}
-@media(max-width:700px){
+@media(max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
   .tkw{padding:0 10px!important}
   .tkw-in{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch;height:100%;gap:0!important}
   .tkw-pk{font:600 10px var(--sans);color:var(--inkLight);opacity:.45;height:12px;line-height:12px;padding-left:36px;overflow:hidden;white-space:nowrap}
@@ -1102,6 +1102,102 @@ textarea:focus-visible,#qsIn:focus-visible{outline:none!important}
   @media(hover:hover){.wlgrp>.wlg{cursor:grab}}
   @media(prefers-reduced-motion:no-preference){.wlgrp:not(.gdrag){transition:transform .22s var(--eOut)}}
 }
+
+/* ===== v32 · iPad portrait: the phone's slim header, bottom tab bar and ticker wheel, with every page on the bar ===== */
+@media(min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  .app{display:block}
+  .rail{padding:calc(env(safe-area-inset-top) + 10px) 20px 10px!important}
+  .rail .brand{gap:10px!important}
+  .rail .brand #anaBtn{display:inline-flex!important;align-items:center;line-height:1;height:32px;padding:0 12px!important;font-size:13px!important;white-space:nowrap;flex:none}
+  main{padding:16px 20px 108px!important}
+  #tabSeg{background:var(--card)!important;box-shadow:0 8px 30px rgba(0,0,0,.12)!important;left:136px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important}
+  #tabSeg>button[data-t]{display:flex!important}
+  #tabSeg>button{min-width:0;font-size:11px!important}
+  .tkw{left:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;width:116px!important}
+  .tkp{left:12px!important}
+  .toast{bottom:auto!important}
+  .qtrade{width:auto!important;margin:0 0 0 auto!important}
+  .app.anaOpen .ana{position:fixed;top:var(--hdrH,58px);right:0;bottom:0;width:min(380px,48vw);z-index:65;overflow:auto;box-shadow:-12px 0 40px rgba(0,0,0,.14);border-left:0;padding:16px 16px 110px}
+}
+/* ===== v32 · Settings ===== */
+.set .sheet,.sheet.set{max-width:620px;padding:0!important;overflow:hidden;display:flex;flex-direction:column;max-height:min(88vh,820px)}
+.sethd{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--line)}
+.sethd h3{margin:0;font:700 20px var(--disp);letter-spacing:-.01em;flex:1}
+.setbody{overflow:auto;padding:6px 20px 22px;-webkit-overflow-scrolling:touch}
+.sethd,.setnav{flex:none}
+.setnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 20px 2px}
+.setnav::-webkit-scrollbar{display:none}
+.setnav button{flex:none;border:0;background:var(--fill);color:var(--ink);border-radius:999px;padding:6px 12px;font:500 13px var(--sans);min-height:32px}
+.setnav button.on{background:var(--accent);color:#fff}
+.setsec{margin-top:18px}
+.setsec>h4{font:600 13px var(--sans);color:var(--inkLight);margin:0 0 6px 4px;letter-spacing:0}
+.setgrp{background:var(--card2);border-radius:14px;overflow:hidden}
+:root[data-theme=dark] .setgrp{background:var(--card2)}
+.setrow{display:flex;align-items:center;gap:12px;padding:11px 14px;min-height:48px;border-top:1px solid var(--line)}
+.setrow:first-child{border-top:0}
+.setrow .sl{flex:1;min-width:0}
+.setrow .sl b{display:block;font:500 15px var(--sans);color:var(--ink)}
+.setrow .sl small{display:block;font:13px/1.35 var(--sans);color:var(--inkLight);margin-top:1px}
+.setrow .seg2{display:inline-flex;background:var(--fill);border-radius:9px;padding:2px;flex:none}
+.setrow .seg2 button{border:0;background:transparent;color:var(--ink);font:500 13px var(--sans);padding:5px 10px;border-radius:7px;min-height:28px}
+.setrow .seg2 button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+:root[data-theme=dark] .setrow .seg2 button.on{background:#636366}
+.sw{position:relative;width:51px;height:31px;flex:none;border:0;border-radius:999px;background:var(--fill);padding:0;cursor:pointer;transition:background-color .2s}
+.sw::after{content:"";position:absolute;left:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .22s var(--eOut)}
+.sw[aria-checked=true]{background:var(--green)}
+.sw[aria-checked=true]::after{transform:translateX(20px)}
+.setrow .sbtn{border:0;background:transparent;color:var(--accent);font:500 15px var(--sans);padding:6px 0;cursor:pointer;flex:none}
+.setrow .sbtn.dng{color:var(--red)}
+.setrow .sv{font:15px var(--sans);color:var(--inkLight);flex:none;text-align:right}
+.setnote{font:13px/1.45 var(--sans);color:var(--inkLight);margin:6px 4px 0}
+.setdot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--inkFade)}
+.setdot[data-k=ok]{background:var(--green)}.setdot[data-k=warn]{background:var(--amber)}.setdot[data-k=bad]{background:var(--red)}
+.priv h5{font:600 15px var(--sans);margin:16px 0 4px}.priv p,.priv li{font:14px/1.5 var(--sans);color:var(--inkMed);margin:0 0 6px}.priv ul{padding-left:18px;margin:0 0 6px}
+.setbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
+#setBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+@media(max-width:700px){ .sheet.set{max-height:calc(100vh - 24px)} .setrow{flex-wrap:wrap} .setrow:has(.seg2) .sl{flex-basis:100%} .setrow .seg2{width:100%} .setrow .seg2 button{flex:1} }
+@media(max-width:700px),(max-width:1100px) and (orientation:portrait){ .modal{z-index:120} }
+/* text size: the whole terminal scales; the chart keeps its own size so its pointer stays exact */
+html[data-text=s] .app,html[data-text=s] .modal,html[data-text=s] .toast{zoom:.92}
+html[data-text=l] .app,html[data-text=l] .modal,html[data-text=l] .toast{zoom:1.1}
+html[data-text=xl] .app,html[data-text=xl] .modal,html[data-text=xl] .toast{zoom:1.22}
+html[data-text=s] .chartbox .cbody{zoom:1.087}
+html[data-text=l] .chartbox .cbody{zoom:.909}
+html[data-text=xl] .chartbox .cbody{zoom:.8197}
+/* reduce motion, set in Settings */
+html.rm *,html.rm *::before,html.rm *::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+/* increase contrast */
+html.hc:root,html.hc:root[data-theme=light]{--inkMed:#1D1D1F;--inkLight:#3A3A3C;--inkFade:#48484A;--line:rgba(60,60,67,.32);--line2:rgba(60,60,67,.45);--fill:rgba(120,120,128,.2);--accent:#0050C8;--gold:#0050C8;--green:#146B38;--red:#B42318}
+html.hc:root[data-theme=dark]{--inkMed:#FFFFFF;--inkLight:#D1D1D6;--inkFade:#C7C7CC;--line:rgba(160,160,168,.6);--line2:rgba(180,180,188,.7);--accent:#5AA2FF;--gold:#5AA2FF}
+html.hc .badge,html.hc button.mini,html.hc .setbtn{outline:1px solid var(--line2)}
+/* up/down colours: blue and orange instead of green and red */
+html.cb:root,html.cb:root[data-theme=light]{--green:#0A66E4;--red:#C2570C;--pillUp:#2F7BEA;--pillDn:#E0741F;--greenBg:rgba(10,102,228,.12);--redBg:rgba(194,87,12,.12)}
+html.cb:root[data-theme=dark]{--green:#4C9BFF;--red:#FF9F43;--pillUp:#3D8BFF;--pillDn:#F08A2C;--greenBg:rgba(76,155,255,.16);--redBg:rgba(255,159,67,.16)}
+/* ===== v32 · Problem states ===== */
+#pstate:empty{display:none}
+.pst{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 14px;margin:0 0 14px}
+.pst::before{content:"i";flex:none;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font:700 14px/24px var(--serif);font-style:italic;text-align:center;align-self:flex-start;margin-top:1px}
+.pst.k-warn::before{content:"!";background:var(--amber);font:700 14px/24px var(--sans)}.pst.k-bad::before{content:"!";background:var(--red);font:700 14px/24px var(--sans)}.pst.k-off::before{content:"\2013";background:var(--inkLight);font:700 14px/24px var(--sans)}
+#setBtn{display:inline-flex;align-items:center;gap:6px}
+.pst .pi{flex:1;min-width:0}
+.pst .pi b{display:block;font:600 14.5px var(--sans);color:var(--ink)}
+.pst .pi span{display:block;font:13.5px/1.45 var(--sans);color:var(--inkMed);margin-top:1px}
+.pst .pa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;align-items:center}
+.pst .pa button{height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font:500 13px var(--sans);cursor:pointer;white-space:nowrap}
+.pst .pa button.pri{background:var(--accent);color:#fff}
+@media(max-width:700px){ .pst{flex-direction:column;gap:8px} .pst .pa{justify-content:flex-start} }
+@media(prefers-reduced-motion:no-preference){ .pst{animation:pxSlide .3s var(--eOut) backwards} }
+/* ===== v32 · Price alerts ===== */
+.alrow{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font:13.5px var(--sans)}
+.alrow:first-of-type{border-top:0}
+.alrow .ald{flex:1;min-width:0}
+.alrow .ald small{display:block;color:var(--inkLight);font-size:12px}
+.alrow .alx{border:0;background:transparent;color:var(--inkLight);font-size:16px;width:28px;height:28px;border-radius:50%;cursor:pointer;flex:none}
+.alrow .alx:hover{background:var(--fill)}
+.aladd{display:flex;gap:6px;margin-top:8px}
+.aladd input{flex:1;min-width:0;height:34px;border:1px solid var(--line2);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font:15px var(--sans)}
+.aladd button{height:34px;border:0;border-radius:999px;background:var(--accent);color:#fff;padding:0 14px;font:600 13.5px var(--sans);cursor:pointer;white-space:nowrap}
+.alhint{font:12px var(--sans);color:var(--inkLight);margin-top:5px}
 </style>
 </head>
 <body>
@@ -1209,6 +1305,8 @@ textarea:focus-visible,#qsIn:focus-visible{outline:none!important}
 <script src="config.js"></script>
 <script src="px-standalone.js"></script>
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://xxvtefgkkyrzglkgsspb.supabase.co" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.tickerlogos.com">
 <link rel="apple-touch-icon" href="/icons/phoenix-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <script src="chart.js"></script>
@@ -1441,11 +1539,11 @@ S.wls={user:[],open:{mme:true,core:true},notes:{},naming:false,adding:null};
 const CORE4_TKS=["CSSPX","MA","AXP","GOOGL","JNJ","KO","CVX","SGLD","DBXP"];
 function wlAll(){ const base=[{id:"mme",name:"MME",tks:WATCH,builtin:true},{id:"core",name:"Core v4",tks:CORE4_TKS,builtin:true},...S.wls.user], ord=S.wls.order||[]; const at=id=>{ const i=ord.indexOf(id); return i<0?1e6:i; }; return base.map((L,i)=>({L,i})).sort((a,b)=>(at(a.L.id)-at(b.L.id))||(a.i-b.i)).map(x=>x.L); }
 function wlTickers(){ return [...new Set(wlAll().flatMap(l=>l.tks))]; }
-function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; S.wls.notes=d.notes||S.wls.notes||{}; if(Array.isArray(d.order)) S.wls.order=d.order; } }catch(e){} }
-async function wlSave(){ const d={user:S.wls.user,open:S.wls.open,notes:S.wls.notes||{},order:S.wls.order||[],updated:new Date().toISOString()}; try{ localStorage.setItem("pxt_wlists",JSON.stringify(d)); }catch(e){}
+function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; S.wls.notes=d.notes||S.wls.notes||{}; if(Array.isArray(d.order)) S.wls.order=d.order; if(Array.isArray(d.alerts)) S.wls.alerts=d.alerts; } }catch(e){} }
+async function wlSave(){ const d={user:S.wls.user,open:S.wls.open,notes:S.wls.notes||{},order:S.wls.order||[],alerts:S.wls.alerts||[],updated:new Date().toISOString()}; try{ localStorage.setItem("pxt_wlists",JSON.stringify(d)); }catch(e){}
   if(S.wlRef){ try{ await S.wlRef.set(d); }catch(e){} } }
 function wlAttach(db,uid){ try{ const ref=db.collection("data/users/"+uid).doc("watchlists"); S.wlRef=ref;
-  ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; if(d.notes) S.wls.notes=d.notes; if(Array.isArray(d.order)) S.wls.order=d.order; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
+  ref.onSnapshot(snap=>{ const d=snap&&snap.exists?snap.data():null; if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; if(d.notes) S.wls.notes=d.notes; if(Array.isArray(d.order)) S.wls.order=d.order; if(Array.isArray(d.alerts)) S.wls.alerts=d.alerts; renderWl(); loadPhxQuotes(); } },()=>{}); }catch(e){} }
 wlLoadLocal();
 function wlRow(s,listId,removable){ const w=S.wl[s]||{}, q=S.live&&WATCH.includes(s)?sessQuote(s,w.last??null,w.pct):{reg:w.last??null,regPct:w.pct}, last=q.reg;
   const nt=S.wls.notes&&S.wls.notes[s]; return `<button data-s="${esc(s)}" data-l="${esc(listId||"")}" class="${s===S.sym?"cur":""}${w.phx?" phx":""}${removable?" mv":""}"${nt?` title="${esc(nt)}"`:""}><b>${logoHtml(s)}<span>${esc(s)}</span>${nt?'<i class="ndot" aria-label="has a note"></i>':""}</b>${wlSpark(s,q.regPct)}<span class="num${last==null?" nodata":""}">${last==null?"—":f2(last)}</span><span class="num chg ${cls(q.regPct)}">${q.regPct==null?"":(q.regPct>0?"+":"")+f2(q.regPct)+"%"}</span>${q.ext!=null?`<span class="ext"><em>${q.phase==="post"?"AH":q.phase==="pre"?"Pre":"Ext"}</em> <span class="num">${f2(q.ext)}</span> <span class="num ${cls(q.extPct)}">${(q.extPct>0?"+":"")+f2(q.extPct)}%</span></span>`:""}${removable?`<span class="rm" data-wlrm="${esc(listId)}|${esc(s)}" title="Remove ${esc(s)} from this list">×</span>`:""}</button>`; }
@@ -1498,7 +1596,7 @@ function renderQuote(){
   else { b.className="badge b-warn"; b.textContent="IBKR"; b.title="Connected to IBKR"; }
 }
 /* v14 motion helpers */
-function RM(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
+function RM(){ return document.documentElement.classList.contains("rm")||matchMedia("(prefers-reduced-motion: reduce)").matches; }
 var TAB_ORDER=["markets","screener","chart","options","mme","tests","portfolio","research"];
 var TAB_SEC={markets:"mkTab",screener:"scTab",chart:"chartTab",options:"optTab",mme:"mmeTab",tests:"tsTab",portfolio:"pfTab",research:"rsTab"};
 function moveInd(seg){ if(!seg) return; let ind=seg.querySelector(":scope>.ind"); if(!ind){ ind=document.createElement("i"); ind.className="ind"; ind.setAttribute("aria-hidden","true"); seg.prepend(ind); seg.classList.add("hasInd"); }
@@ -1569,7 +1667,7 @@ function qsItems(q){ q=q.trim(); const Q=q.toUpperCase(), out=[];
   if(openQ&&Q.length<3&&tkHit.length) out.push(openQ);
   for(const [k,l,h] of QS_PAGES) if(!Q||l.toUpperCase().includes(Q)) out.push({g:"Pages",h:`${qsIcon(k)}<span>${l}</span>`,run:()=>{ location.hash=h; }});
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
-  const acts=[["Inbox","Open the inbox",()=>openInbox()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)],["Keyboard shortcuts","Every shortcut ( ? )",()=>keysSheet()]];
+  const acts=[["Inbox","Open the inbox",()=>openInbox()],["Settings","Theme, text size, accessibility, alerts, privacy",()=>openSettings()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)],["Keyboard shortcuts","Every shortcut ( ? )",()=>keysSheet()]];
   for(const [l,d,f] of acts) if(!Q||l.toUpperCase().includes(Q)||d.toUpperCase().includes(Q)) out.push({g:"Actions",h:`<span>${l}</span><span class="mut qn">${d}</span>`,run:f});
   return out; }
 function qsPaint(){ const L=$("qsList"); let g=""; L.innerHTML=QS.items.length?QS.items.map((x,i)=>{ const hd=x.g!==g?`<div class="qsg">${(g=x.g)}</div>`:""; return hd+`<div class="qsi${i===QS.sel?" on":""}" role="option" aria-selected="${i===QS.sel}" data-qi="${i}">${x.h}</div>`; }).join(""):`<p class="mut" style="padding:14px 16px;margin:0">No match. Press return to open it as a ticker.</p>`;
@@ -1588,12 +1686,16 @@ function qsRun(i){ const x=QS.items[i]; const v=$("qsIn").value.trim().toUpperCa
   const si=$("symIn"); if(si){ si.setAttribute("readonly",""); si.placeholder="Search"; si.addEventListener("focus",()=>{ si.blur(); qsOpen(); }); si.addEventListener("click",()=>qsOpen()); }
 })();
 
-/* v25 phone: status and inbox live in the slim header */
-function placeTop(){ const ph=matchMedia("(max-width:700px)").matches, brand=document.querySelector(".rail .brand"), nav=document.querySelector("nav.topnav"), sb=$("srcBadge"), bb=$("bellBtn"), qp=$("qsPh");
+/* v25 phone: status and inbox live in the slim header (v32: iPad portrait too) */
+var PHQ="(max-width:700px),(max-width:1100px) and (orientation:portrait)";
+function placeTop(){ const ph=matchMedia(PHQ).matches, brand=document.querySelector(".rail .brand"), nav=document.querySelector("nav.topnav"), sb=$("srcBadge"), bb=$("bellBtn"), qp=$("qsPh");
   if(!brand||!nav||!sb||!bb||!qp) return;
-  if(ph){ if(sb.parentElement!==brand){ brand.insertBefore(sb,qp); brand.insertBefore(bb,qp); } }
-  else if(sb.parentElement===brand){ nav.insertBefore(sb,$("qTop")); nav.insertBefore(bb,$("anaBtn")); } }
-placeTop(); matchMedia("(max-width:700px)").addEventListener("change",placeTop);
+  const ab=$("anaBtn"), tab=ph&&!matchMedia("(max-width:700px)").matches;
+  if(ab&&!tab&&ab.parentElement===brand) nav.appendChild(ab);
+  if(ph){ if(sb.parentElement!==brand){ brand.insertBefore(sb,qp); brand.insertBefore(bb,qp); } if(tab&&ab&&ab.parentElement!==brand) brand.insertBefore(ab,qp); }
+  else if(sb.parentElement===brand){ nav.insertBefore(sb,$("qTop")); nav.insertBefore(bb,ab); }
+  document.documentElement.classList.toggle("tabp",tab); }
+placeTop(); matchMedia(PHQ).addEventListener("change",placeTop);
 
 /* v26 phone ticker wheel: bottom-left pill, swipe up/down through every ticker */
 var TKW={prev:null};
@@ -1629,7 +1731,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-tkpick]")
   w.addEventListener("touchcancel",()=>{ w.classList.remove("held"); y0=null; if(open) settle(pos); });
   w.addEventListener("click",e=>{ if(!("ontouchstart" in window)) tkwSheet(); });
   w.addEventListener("keydown",e=>{ if(e.key==="ArrowUp"){ swipeTo(-1); e.preventDefault(); } else if(e.key==="ArrowDown"){ swipeTo(1); e.preventDefault(); } else if(e.key==="Enter"||e.key===" "){ tkwSheet(); e.preventDefault(); } });
-  setInterval(()=>{ if(matchMedia("(max-width:700px)").matches&&y0==null&&!open) tkwPaint(S.sym,0); },700);
+  setInterval(()=>{ if(matchMedia(PHQ).matches&&y0==null&&!open) tkwPaint(S.sym,0); },700);
 })();
 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-qmore]"); if(!b) return; const q=$("quote"), o=!q.classList.contains("qopen"); q.classList.toggle("qopen",o); b.setAttribute("aria-expanded",String(o)); });
@@ -2225,7 +2327,7 @@ function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), 
   let h=kv("Last",f2(L))+kv("ATR(14)",`${f2(at)}${L&&at?` <span class="mut">· ${f2(at/L*100,1)}%</span>`:""}`);
   try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); }catch(e){}
   out.push(`<div class="card note"><p class="lbl">Your note <span class="mut nsv" data-notesv="${esc(sym)}"></span></p><textarea data-note="${esc(sym)}" rows="2" maxlength="600" placeholder="Why you're watching ${esc(sym)}, levels you care about…">${esc(noteFor(sym))}</textarea></div>`);
-  out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`);
+  out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`); out.push(alertCard(sym,L));
   try{ const m=mmeRow(sym); if(m&&L){ const d=(x)=>x==null||!isFinite(+x)?"--":`${f2(+x)} <span class="mut">· ${((+x/L-1)*100>=0?"+":"")+f2((+x/L-1)*100,1)}%${m.em?` · ${f2((+x-L)/m.em,1)} EM`:""}</span>`;
     out.push(`<div class="card"><p class="lbl">Dealer levels</p>${m.resist!=null?kv("Resistance",d(m.resist),"dn"):""}${kv("Price",f2(L))}${m.support!=null?kv("Support",d(m.support),"up"):""}${m.flip!=null?kv("Flip",d(m.flip)):""}${m.em?kv("Expected move",f2(+m.em)):""}</div>`); } }catch(e){}
   try{ const sc=S.scr&&S.scr.rows?S.scr.rows.find(x=>x.t===sym):(S.scr1&&S.scr1[sym]); if(sc){ const bar=(v)=>v==null?"--":`<span class="sbar"><i style="width:${Math.max(0,Math.min(100,+v))}%"></i></span>${esc(v)}`;
@@ -3059,7 +3161,7 @@ function openOrder(o){ S.order=o; S.ordTyped=""; S.ordConfirm=false; if(S.sym!==
 async function openOrderById(id){ for(let i=0;i<60&&!S.px.at;i++) await new Promise(r=>setTimeout(r,250)); const t=(S.px.trades||[]).find(x=>+x.id===+id);
   if(!t){ toastMsg(`MME order ${id} was not found in Phoenix's test.`); goTab("tests"); return; } openOrder(orderFromTrade(t)); }
 function toastMsg(m){ let el=$("pxToast"); if(!el){ el=document.createElement("div"); el.id="pxToast"; el.className="toast"; el.setAttribute("role","status"); document.body.appendChild(el); el.addEventListener("click",()=>{ el.classList.remove("show"); clearTimeout(el._t); }); el.addEventListener("mouseenter",()=>{ el.classList.add("hold"); clearTimeout(el._t); }); el.addEventListener("mouseleave",()=>{ el.classList.remove("hold"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),2500); }); }
-  const D=8000; el.innerHTML=`<span class="tm">${esc(m)}</span><i class="tbar" style="animation-duration:${D}ms"></i>`; el.title=m; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),D);
+  const P=prefs(), D=(+P.toastSec||8)*1000; if(P.toasts===false){ logNote(m); return; } el.innerHTML=`<span class="tm">${esc(m)}</span><i class="tbar" style="animation-duration:${D}ms"></i>`; el.title=m; el.classList.remove("show"); void el.offsetWidth; el.classList.add("show"); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove("show"),D);
   try{ const k="pxt_notes", a=JSON.parse(localStorage.getItem(k)||"[]"); a.unshift({at:new Date().toISOString(),m:String(m)}); localStorage.setItem(k,JSON.stringify(a.slice(0,30))); }catch(e){} }
 function recentNotes(){ try{ return JSON.parse(localStorage.getItem("pxt_notes")||"[]"); }catch(e){ return []; } }
 function orderRisk(o){ const r1=o.limit!=null&&o.stop!=null?Math.abs(o.limit-o.stop):null; return {r1,usd:r1!=null&&o.qty?r1*o.qty:null,rr:o.target&&r1?(o.target-o.limit)/r1:null}; }
@@ -3177,7 +3279,7 @@ document.addEventListener("toggle",e=>{ if(e.target.dataset&&e.target.dataset.pf
 
 /* ================= v8: Phoenix view, phone tabs, Phoenix quotes as the second price source ================= */
 function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
-function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
+function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers(),...alertSyms()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
   for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
 setInterval(()=>{ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } },300000);
 function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!=="chart"){ el.innerHTML=""; return; }
@@ -3236,7 +3338,7 @@ setInterval(sessTick,30000);
 function openMoreTabs(){ const ib=$("ibTxt").textContent, sb=$("sbTxt").textContent, th=document.documentElement.getAttribute("data-theme");
   $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div>
     ${window.PXS?PXS.moreHtml():""}<div class="kick">Status</div><p style="font-size:13.5px;margin:2px 0">${esc(ib)}</p><p style="font-size:13.5px;margin:2px 0">${esc(sb)}</p><p style="font-size:13.5px;margin:2px 0">&#128274; Orders locked · read-only</p>
-    <div class="moregrid" style="margin-top:8px"><button data-morechk="1">Checks · ${esc($("chkSum").textContent)}</button><button data-moreth="${th==="dark"?"light":"dark"}">${th==="dark"?"Light":"Dark"} theme</button></div>
+    <div class="moregrid" style="margin-top:8px"><button data-opensettings="1">Settings</button><button data-morechk="1">Checks · ${esc($("chkSum").textContent)}</button><button data-moreth="${th==="dark"?"light":"dark"}">${th==="dark"?"Light":"Dark"} theme</button></div>
     <div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-morechk],[data-moreth],[data-ordmin]"); if(!a) return;
   if(a.dataset.morechk){ $("modal").classList.remove("show"); openChecks(); }
@@ -3381,7 +3483,7 @@ document.addEventListener("input",e=>{ if(e.target.id==="ladSl"){ S.lad.limit=+e
 document.addEventListener("change",e=>{ if(e.target.id==="ladTif") S.lad.tif=e.target.value; });
 
 /* ---------------- theme ---------------- */
-function setTheme(t){ document.documentElement.setAttribute("data-theme",t); try{ localStorage.setItem("pxt_theme2",t); }catch(e){} for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===t); if(S.chain.length) renderAll(); chart.redraw(); }
+function setTheme(t,auto){ if(!auto&&typeof savePref==="function") savePref("theme",t); document.documentElement.setAttribute("data-theme",t); try{ localStorage.setItem("pxt_theme2",t); }catch(e){} for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===t); if(S.chain.length) renderAll(); chart.redraw(); }
 let th="light"; try{ th=localStorage.getItem("pxt_theme2")||"light"; }catch(e){}
 document.documentElement.setAttribute("data-theme",th); for(const b of $("themeSeg").children) b.classList.toggle("on",b.dataset.th===th);
 $("themeSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) setTheme(b.dataset.th); });
@@ -3458,6 +3560,140 @@ getMcp().then(mcp=>{
   if(!mcp){ copyBoot(); return; }
   mcp=queuedMcp(mcp); S.mcp=mcp; S.live=true; PXCore.useMcp(mcp, SB_SERVER, SB_PROJECT); PXCore.useMirror(dbForCopy); registerChecks(); registerChecksV6(); registerChecksV7(); registerChecksV8(); PXCore.onHealth(paintChecks); initDb(); goLive(); loadPhxQuotes(); setTimeout(startPhoenix,4000);
 }).catch(()=>{ copyBoot(); });
+
+/* ===================== v32 · Settings, accessibility, price alerts, problem states ===================== */
+function prefs(){ const D={theme:"light",text:"m",motion:"auto",contrast:false,colors:"gr",toasts:true,toastSec:8,banners:true};
+  try{ const t=localStorage.getItem("pxt_theme2"); if(t) D.theme=t; return {...D,...JSON.parse(localStorage.getItem("pxt_prefs")||"{}")}; }catch(e){ return D; } }
+function savePref(k,v){ const p=prefs(); p[k]=v; try{ localStorage.setItem("pxt_prefs",JSON.stringify(p)); }catch(e){} return p; }
+function setPref(k,v){ savePref(k,v); applyPrefs(); if(S._setOpen) openSettings(S._setOpen,true); }
+function sysDark(){ return matchMedia("(prefers-color-scheme: dark)").matches; }
+function applyPrefs(){ const p=prefs(), r=document.documentElement, was=[r.dataset.text,r.className].join("|");
+  r.dataset.text=p.text||"m"; r.classList.toggle("rm",p.motion==="on"); r.classList.toggle("hc",!!p.contrast); r.classList.toggle("cb",p.colors==="bo");
+  const want=p.theme==="auto"?(sysDark()?"dark":"light"):p.theme; if(want&&r.getAttribute("data-theme")!==want) setTheme(want,true);
+  else if(was!==[r.dataset.text,r.className].join("|")){ try{ chart.resize(); chart.redraw(); }catch(e){} }
+  paintProblems(); }
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(prefs().theme==="auto") applyPrefs(); });
+matchMedia("(max-width:700px)").addEventListener("change",placeTop);
+function logNote(m){ try{ const k="pxt_notes", a=JSON.parse(localStorage.getItem(k)||"[]"); a.unshift({at:new Date().toISOString(),m:String(m)}); localStorage.setItem(k,JSON.stringify(a.slice(0,30))); }catch(e){} }
+
+/* ---- price alerts: saved with your lists in the terminal's own database, checked against the prices on screen ---- */
+function alerts(){ return S.wls.alerts||(S.wls.alerts=[]); }
+function alertSyms(){ return [...new Set(alerts().filter(a=>a.on).map(a=>a.sym))]; }
+function alertPx(sym){ if(sym===S.sym&&S.spot) return +S.spot; const w=S.wl[sym]; return w&&w.last!=null&&isFinite(+w.last)?+w.last:null; }
+function alertAdd(sym,px){ px=+px; if(!sym||!(px>0)) return false; const now=alertPx(sym), dir=now!=null&&px<now?"below":"above";
+  alerts().push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sym,px:Math.round(px*100)/100,dir,on:true,made:new Date().toISOString(),from:now});
+  wlSave(); loadPhxQuotes(); toastMsg(`Alert set: ${sym} ${dir} ${f2(px)}`); return true; }
+function alertDel(id){ S.wls.alerts=alerts().filter(a=>a.id!==id); wlSave(); }
+function checkAlerts(){ let hit=false; for(const a of alerts()){ if(!a.on) continue; const p=alertPx(a.sym); if(p==null) continue;
+    if((a.dir==="above"&&p>=a.px)||(a.dir==="below"&&p<=a.px)){ a.on=false; a.hit={at:new Date().toISOString(),px:p}; hit=true;
+      const m=`${a.sym} is ${a.dir==="above"?"above":"below"} ${f2(a.px)}: now ${f2(p)}`; toastMsg(m);
+      try{ if(document.hidden&&window.Notification&&Notification.permission==="granted") new Notification("Phoenix price alert",{body:m,tag:"pxa-"+a.id}); }catch(e){} } }
+  if(hit){ wlSave(); if(anaOpen) renderAna(); if(S._setOpen) openSettings(S._setOpen,true); } }
+setInterval(checkAlerts,10000);
+function alertCard(sym,L){ const mine=alerts().filter(a=>a.sym===sym), dflt=L?Math.round(L*1.05*100)/100:"";
+  const rows=mine.map(a=>`<div class="alrow"><div class="ald"><b class="num">${a.dir==="above"?"Above":"Below"} ${f2(a.px)}</b><small>${a.on?(L?`${f2(Math.abs(a.px/L-1)*100,1)}% away`:"Waiting"):`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`}</small></div><button class="alx" data-aldel="${esc(a.id)}" aria-label="Remove alert at ${f2(a.px)}">&times;</button></div>`).join("");
+  return `<div class="card"><p class="lbl">Price alerts</p>${rows||`<p class="mut" style="margin:0;font-size:13px">None for ${esc(sym)} yet.</p>`}
+    <form class="aladd" data-alform="${esc(sym)}"><input type="number" inputmode="decimal" step="0.01" min="0" value="${dflt}" aria-label="Alert price for ${esc(sym)}"><button type="submit">Add alert</button></form>
+    <p class="alhint">Above or below is set from today's price. You'll get a message here and in the Inbox.</p></div>`; }
+document.addEventListener("submit",e=>{ const f=e.target.closest("[data-alform]"); if(!f) return; e.preventDefault(); const v=f.querySelector("input").value; if(alertAdd(f.dataset.alform,v)&&anaOpen) renderAna(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-aldel]"); if(!b) return; alertDel(b.dataset.aldel); if(anaOpen) renderAna(); if(S._setOpen) openSettings(S._setOpen,true); });
+
+/* ---- problem states: one plain note at the top when something is missing, late or off ---- */
+function pdis(){ try{ return JSON.parse(localStorage.getItem("pxt_pdis")||"{}"); }catch(e){ return {}; } }
+function pdisSet(k){ const d=pdis(); d[k]=new Date().toISOString().slice(0,10); try{ localStorage.setItem("pxt_pdis",JSON.stringify(d)); }catch(e){} paintProblems(); }
+function newestQuote(){ let n=0; for(const k in (S.pq||{})){ const v=Date.parse(String(S.pq[k].quote_ts||"").replace(" ","T")); if(v>n) n=v; } return n||null; }
+function hm(t){ return new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); }
+function problemNow(){ const today=new Date().toISOString().slice(0,10), dis=pdis(), sbk=($("sbDot")||{}).className||"", ibk=($("ibDot")||{}).className||"";
+  if(!navigator.onLine) return {k:"off",t:"You're offline",b:"Prices and Phoenix data will update when your connection is back."};
+  if(/\bbad\b/.test(sbk)) return {k:"bad",t:"Can't reach Phoenix right now",b:`You're seeing what loaded ${S._phxOk?"at "+hm(S._phxOk):"earlier"}. It tries again every 5 minutes.`,a:[["Try again","retryphx",1]]};
+  const nq=newestQuote(), ss=(typeof nySession==="function")?nySession():{k:"closed"};
+  if(!S.live&&nq&&ss.k==="reg"&&Date.now()-nq>25*60000&&dis.stale!==today) return {k:"warn",t:`Prices are ${Math.round((Date.now()-nq)/60000)} minutes old`,b:`The New York market is open, but Phoenix's 5-minute prices haven't updated since ${hm(nq)}.`,a:[["Refresh","refresh",1],["Hide for today","d:stale"]]};
+  if(/\bbad\b/.test(ibk)&&$("connBtn")&&$("connBtn").style.display!=="none") return {k:"bad",t:"Couldn't connect to IBKR",b:$("ibTxt").textContent,a:[["Try again","retryib",1]]};
+  if(!S.live&&dis.ibkr!==today) return {k:"info",t:"Live IBKR prices aren't connected",b:"Stock prices come from Phoenix every 5 minutes and option chains are delayed 15 minutes. Orders are off either way.",a:[["What this means","conn"],["Hide for today","d:ibkr"]]};
+  return null; }
+function paintProblems(){ let el=$("pstate"); if(!el){ const nav=document.querySelector("main nav.topnav"); if(!nav) return; el=document.createElement("div"); el.id="pstate"; el.setAttribute("aria-live","polite"); nav.after(el); }
+  const p=prefs().banners===false?null:problemNow(), key=p?p.k+p.t:"";
+  if(el._k===key&&(!p||el.querySelector(".pi span").textContent===p.b)) return; el._k=key;
+  el.innerHTML=p?`<div class="pst k-${p.k}" role="status"><div class="pi"><b>${esc(p.t)}</b><span>${esc(p.b)}</span></div>${p.a?`<div class="pa">${p.a.map(([l,act,pri])=>`<button type="button" data-pact="${act}"${pri?' class="pri"':""}>${esc(l)}</button>`).join("")}</div>`:""}</div>`:""; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-pact]"); if(!b) return; const a=b.dataset.pact;
+  if(a.startsWith("d:")) pdisSet(a.slice(2));
+  else if(a==="conn") openSettings("conn");
+  else if(a==="retryib") $("connBtn").click();
+  else if(a==="retryphx"||a==="refresh"){ b.disabled=true; b.textContent="Checking…"; PXCore.clear(); loadPhxQuotes(); loadPhoenix(); setTimeout(paintProblems,4000); } });
+addEventListener("online",paintProblems); addEventListener("offline",paintProblems); setInterval(paintProblems,60000);
+{ const _ib=setIb, _sb=setSb; setIb=function(...a){ _ib(...a); paintProblems(); }; setSb=function(k,t){ _sb(k,t); if(k==="ok") S._phxOk=Date.now(); paintProblems(); }; }
+
+/* ---- Settings ---- */
+const SET_SECS=[["acct","Account"],["look","Appearance"],["a11y","Accessibility"],["note","Notifications"],["alerts","Price alerts"],["priv","Data & privacy"],["conn","Connections"]];
+function segH(k,cur,opts){ return `<div class="seg2" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${String(cur)===String(v)}" class="${String(cur)===String(v)?"on":""}" data-setp="${k}" data-v="${v}">${l}</button>`).join("")}</div>`; }
+function swH(k,on,label){ return `<button type="button" class="sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-setsw="${k}"></button>`; }
+function rowH(title,sub,ctl,id){ return `<div class="setrow"${id?` id="${id}"`:""}><div class="sl"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${ctl||""}</div>`; }
+function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), keepTop=keep&&md.classList.contains("show")?(sh.querySelector(".setbody")||{}).scrollTop:null;
+  S._setOpen=sec||"acct"; const web=!!window.PXS, ibk=(($("ibDot")||{}).className||"").replace("dot","").trim(), sbk=(($("sbDot")||{}).className||"").replace("dot","").trim();
+  const email=web&&window.PXS.email?window.PXS.email():"";
+  const al=alerts().slice().sort((a,b)=>(b.on-a.on)||a.sym.localeCompare(b.sym));
+  const sec_=(id,h,body,note)=>`<section class="setsec" id="set-${id}"><h4>${h}</h4><div class="setgrp">${body}</div>${note?`<p class="setnote">${note}</p>`:""}</section>`;
+  const body=[
+    sec_("acct","Account", web?rowH(email?esc(email):"Signed in","Phoenix members' terminal")+rowH("Notifications on this device","Alerts and order news, even when the tab is closed",`<button class="sbtn" data-pxs="push">Turn on</button>`)+rowH("Sign out","",`<button class="sbtn dng" data-pxs="out">Sign out</button>`)
+        : rowH("Signed in with claude.ai","Your IBKR connector and Phoenix access come from your Claude account")),
+    sec_("look","Appearance", rowH("Theme","Automatic follows your device",segH("theme",P.theme,[["auto","Automatic"],["light","Light"],["dark","Dark"]]))
+        +rowH("Text size","Everything except the chart grows or shrinks",segH("text",P.text,[["s","Small"],["m","Standard"],["l","Large"],["xl","Larger"]]))),
+    sec_("a11y","Accessibility", rowH("Reduce motion","Pages, sheets and prices change without moving"+(matchMedia("(prefers-reduced-motion: reduce)").matches?" · already on in your device settings":""),swH("motion",P.motion==="on","Reduce motion"))
+        +rowH("Increase contrast","Darker text and stronger lines",swH("contrast",P.contrast,"Increase contrast"))
+        +rowH("Up and down colours","For red-green colour blindness",segH("colors",P.colors,[["gr","Green · red"],["bo","Blue · orange"]]))
+        +rowH("Keyboard shortcuts","Press ? anywhere",`<button class="sbtn" data-setgo="keys">Show</button>`)),
+    sec_("note","Notifications", rowH("Pop-up messages","Short messages at the top of the screen. They're kept in the Inbox either way.",swH("toasts",P.toasts!==false,"Pop-up messages"))
+        +rowH("Show messages for","",segH("toastSec",P.toastSec||8,[[5,"5 s"],[8,"8 s"],[12,"12 s"]]))
+        +rowH("Problem notes","A note at the top when data is missing, late or off",swH("banners",P.banners!==false,"Problem notes"))),
+    sec_("alerts","Price alerts", al.length?al.map(a=>rowH(`${esc(a.sym)} ${a.dir} <span class="num">${f2(a.px)}</span>`, a.on?"Waiting":`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`,`<button class="alx sbtn dng" data-aldel="${esc(a.id)}" aria-label="Remove ${esc(a.sym)} alert">Remove</button>`)).join("")
+        : rowH("No alerts yet","Open a stock's Analysis panel to add one"), al.length?"Alerts are checked against the prices the terminal has, every 10 seconds while it's open. Without IBKR that's Phoenix's 5-minute price.":""),
+    sec_("priv","Data & privacy", rowH("Privacy notice","What's kept, where, and who can see it",`<button class="sbtn" data-setgo="privacy">Read</button>`)
+        +rowH("Download my data","Your lists, notes, alerts and settings as a file",`<button class="sbtn" data-setgo="export">Download</button>`)
+        +rowH("Clear this device","Resets settings, layout and recent messages here. Your lists stay in your account.",`<button class="sbtn dng" data-setgo="clear">Clear</button>`,"setClear")),
+    sec_("conn","Connections", rowH(`<span style="display:inline-flex;align-items:center;gap:8px"><i class="setdot" data-k="${ibk}"></i>Interactive Brokers</span>`,esc($("ibTxt").textContent))
+        +rowH(`<span style="display:inline-flex;align-items:center;gap:8px"><i class="setdot" data-k="${sbk}"></i>Phoenix</span>`,esc($("sbTxt").textContent))
+        +rowH("Data checks",esc($("chkSum").textContent),`<button class="sbtn" data-setgo="checks">Open</button>`)
+        +rowH("Orders","Locked. This terminal can't place, change or cancel orders.",`<span class="sv">&#128274;</span>`),
+        S.live?"":"Live IBKR prices need the Phoenix Bridge running next to IBKR's gateway. Until then prices come from Phoenix every 5 minutes and option chains are 15 minutes delayed.")
+  ].join("")+`<p class="setnote" style="margin-top:18px;text-align:center">Phoenix Terminal · read-only</p>`;
+  sh.classList.add("set");
+  sh.innerHTML=`<div class="sethd"><h3 id="mTitle">Settings</h3><button id="mClose" type="button">Done</button></div><div class="setnav">${SET_SECS.map(([id,l])=>`<button type="button" data-setnav="${id}" class="${id===S._setOpen?"on":""}">${l}</button>`).join("")}</div><div class="setbody">${body}</div>`;
+  if(!md.classList.contains("show")) md.classList.add("show");
+  const sb=sh.querySelector(".setbody"); if(keepTop!=null) sb.scrollTop=keepTop; else if(sec&&sec!=="acct"){ const t=sh.querySelector("#set-"+sec); if(t) sb.scrollTop=t.offsetTop-sb.offsetTop-6; } }
+function privacySheet(){ const sh=$("sheet"); sh.classList.add("set");
+  sh.innerHTML=`<div class="sethd"><button class="setbtn" data-setnav="priv" type="button">&#8249; Settings</button><h3 id="mTitle" style="text-align:center">Privacy notice</h3><button id="mClose" type="button">Done</button></div><div class="setbody priv">
+  <p class="setnote" style="margin:10px 0 0">Draft for Gabriel and Aldemar to approve before members are invited.</p>
+  <h5>Who runs it</h5><p>Phoenix Terminal is a private, invite-only tool run by Gabriel and Aldemar Schmal. It shows Phoenix's research and, when connected, your own Interactive Brokers data. It is read-only.</p>
+  <h5>What's kept</h5><ul><li>Your email address and sign-in, handled by Supabase.</li><li>What you save: watchlists, ticker notes, list order and price alerts. Only you can see them.</li><li>Settings on this device, such as theme, text size and recent messages. These stay in your browser.</li></ul>
+  <h5>What isn't</h5><ul><li>Your IBKR username or password. IBKR data is shown to you and not stored by the terminal.</li><li>Payment details.</li><li>Trading instructions: the terminal can't place, change or cancel orders.</li></ul>
+  <h5>Where it lives</h5><p>The website is hosted by Vercel and the database and sign-in by Supabase. Company logos load from tickerlogos.com, which sees the address of your browser.</p>
+  <h5>How long</h5><p>Until you delete it, or your membership ends and you ask for it to be removed.</p>
+  <h5>Your choices</h5><p>You can download your data or clear this device from Settings at any time. To see, correct or delete everything saved with your account, write to Gabriel.</p></div>`; $("modal").classList.add("show"); }
+function exportData(){ const dev={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^pxt_/.test(k)&&!/session|token/i.test(k)) dev[k]=localStorage.getItem(k); } }catch(e){}
+  const out={exported:new Date().toISOString(),app:"Phoenix Terminal",account:{lists:S.wls.user,notes:S.wls.notes||{},order:S.wls.order||[],alerts:alerts()},settings:prefs(),device:dev};
+  try{ const u=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"})), a=document.createElement("a"); a.href=u; a.download="phoenix-terminal-data-"+out.exported.slice(0,10)+".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000); toastMsg("Your data was downloaded"); }
+  catch(e){ toastMsg("Download isn't allowed in this view"); } }
+function clearDevice(){ try{ const ks=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^pxt_/.test(k)&&!/session|wlists/.test(k)) ks.push(k); } ks.forEach(k=>localStorage.removeItem(k)); }catch(e){} location.reload(); }
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-setp]"); if(p){ const k=p.dataset.setp, v=p.dataset.v; if(k==="theme"){ savePref("theme",v); if(v!=="auto") setTheme(v); applyPrefs(); openSettings(S._setOpen,true); } else setPref(k,k==="toastSec"?+v:v); return; }
+  const s=e.target.closest("[data-setsw]"); if(s){ const k=s.dataset.setsw, on=s.getAttribute("aria-checked")!=="true"; setPref(k,k==="motion"?(on?"on":"auto"):on); return; }
+  const n=e.target.closest("[data-setnav]"); if(n){ const id=n.dataset.setnav; if(!$("sheet").querySelector(".setsec")) return openSettings(id); S._setOpen=id; $("sheet").querySelectorAll("[data-setnav]").forEach(b=>b.classList.toggle("on",b===n)); const sb=$("sheet").querySelector(".setbody"), t=$("sheet").querySelector("#set-"+id); if(sb&&t) sb.scrollTo({top:t.offsetTop-sb.offsetTop-6,behavior:RM()?"auto":"smooth"}); return; }
+  const g=e.target.closest("[data-setgo]"); if(g){ const a=g.dataset.setgo;
+    if(a==="keys"){ S._setOpen=null; $("sheet").classList.remove("set"); keysSheet(); }
+    else if(a==="checks"){ S._setOpen=null; $("sheet").classList.remove("set"); $("modal").classList.remove("show"); openChecks(); }
+    else if(a==="privacy"){ S._setOpen=null; privacySheet(); }
+    else if(a==="export") exportData();
+    else if(a==="clear"){ if(g.dataset.sure){ clearDevice(); } else { g.dataset.sure="1"; g.textContent="Tap to confirm"; setTimeout(()=>{ if(g.isConnected){ delete g.dataset.sure; g.textContent="Clear"; } },4000); } }
+    return; }
+  if(e.target.closest("[data-opensettings]")){ openSettings(); } });
+/* the settings sheet is wider; other sheets go back to normal, and Settings forgets it was open once closed */
+new MutationObserver(()=>{ const sh=$("sheet"); if(!sh.querySelector(".setsec,.priv")) sh.classList.remove("set"); if(!$("modal").classList.contains("show")) S._setOpen=null; }).observe($("modal"),{attributes:true,childList:true,subtree:false});
+new MutationObserver(()=>{ const sh=$("sheet"); if(!sh.querySelector(".setsec,.priv")){ sh.classList.remove("set"); S._setOpen=null; } }).observe($("sheet"),{childList:true});
+/* openers: a Settings button in the side rail, a row in More, the "," key and Quick search */
+(function(){ const th=$("themeSeg"); if(th&&!$("setBtn")){ const b=document.createElement("button"); b.id="setBtn"; b.type="button"; b.className="checks-btn"; b.dataset.opensettings="1"; b.style.marginTop="8px"; b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings`; th.insertAdjacentElement("afterend",b); } })();
+KEYS.splice(KEYS.length-2,0,[",","Settings"]);
+document.addEventListener("keydown",e=>{ if(e.key!==","||e.metaKey||e.ctrlKey||e.altKey) return; const a=document.activeElement; if(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable)) return; if(!$("qs").hidden) return; e.preventDefault(); openSettings(); });
+applyPrefs();
 }
 </script>
 </body>

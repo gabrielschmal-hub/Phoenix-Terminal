@@ -174,14 +174,15 @@
   window.PXS = { fn,
     moreHtml: () => `<div class="kick">Account</div><p style="font-size:13.5px;margin:2px 0">Signed in as ${esc((sess && sess.email) || "")}</p>
       <div class="moregrid" style="margin-top:6px"><button data-pxs="push">Notifications on this device</button><button data-pxs="out">Sign out</button></div><p id="pxsMsg" class="mut" style="font-size:12.5px;margin:6px 0 0"></p>`,
-    pushOn, signOut, rpc, signStreet };
+    email: () => (sess && sess.email) || "", pushOn, signOut, rpc, signStreet };
   // desktop: an Account button under the theme switch opens the same panel
   function acctButton() { const th = document.getElementById("themeSeg"); if (!th || document.getElementById("pxsAcct")) return;
     const b = document.createElement("button"); b.className = "checks-btn"; b.id = "pxsAcct"; b.textContent = "Account · notifications"; b.style.marginTop = "8px";
     b.onclick = () => { const sh = document.getElementById("sheet"), md = document.getElementById("modal"); if (!sh || !md) return;
       sh.innerHTML = `<h3 id="mTitle">Account</h3>${window.PXS.moreHtml()}<div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; md.classList.add("show"); };
     th.insertAdjacentElement("afterend", b); }
-  ready.then(() => { if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", acctButton); else acctButton(); });
+  // v32: account lives in Settings now (gear in the side rail); the old Account button is no longer added
+  void acctButton;
   document.addEventListener("click", e => { const b = e.target.closest("[data-pxs]"); if (!b) return; const m = document.getElementById("pxsMsg");
     if (b.dataset.pxs === "out") return signOut();
     if (b.dataset.pxs === "push") pushOn().then(t => { if (m) m.textContent = t; }).catch(x => { if (m) m.textContent = x.message || String(x); }); });
