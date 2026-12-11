@@ -926,6 +926,14 @@ html.qsOn,html.qsOn body{overflow:hidden}
 .sbar{display:inline-block;width:54px;height:5px;border-radius:3px;background:var(--fill);vertical-align:middle;margin-right:7px;overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--accent);border-radius:3px}
 .ana .checks div,.fsAna .checks div{font-size:13px;padding:2px 0}
+/* ===== v24 · Search in the toolbar ===== */
+.qsBtn{display:inline-flex;align-items:center;gap:8px;height:34px;min-width:200px;padding:0 10px 0 12px;border:0;border-radius:10px;background:var(--fill);color:var(--inkLight);font:400 14px var(--sans);cursor:text;margin-right:4px}
+.qsBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;flex:none}
+.qsBtn kbd{margin-left:auto;font:500 11px var(--sans);background:var(--card);border-radius:5px;padding:2px 6px;color:var(--inkLight)}
+@media(hover:hover){.qsBtn:hover{color:var(--ink)}}
+@media(pointer:coarse){.qsBtn kbd{display:none}.qsBtn{min-width:150px}}
+@media(min-width:701px){#symForm{display:none!important}}
+@media(max-width:700px){.qsBtn{display:none!important}}
 </style>
 </head>
 <body>
@@ -954,6 +962,7 @@ html.qsOn,html.qsOn body{overflow:hidden}
 <main>
   <nav class="tabs topnav" aria-label="Toolbar">
     <span style="flex:1"></span>
+    <button class="qsBtn" id="qsBtn" type="button" aria-label="Search tickers, pages and actions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><span>Search</span><kbd>&#8984;K</kbd></button>
     <span class="badge" id="srcBadge"></span>
     <span class="qtop mut" id="qTop"></span><button id="bellBtn" class="mini" title="Orders and notifications">Inbox <b id="bellN" class="bell" style="display:none"></b></button>
     <button id="anaBtn" class="mini" aria-expanded="false" title="Show or hide the analysis panel">Analysis &#9656;</button>
@@ -1400,6 +1409,7 @@ function qsRun(i){ const x=QS.items[i]; const v=$("qsIn").value.trim().toUpperCa
   $("qs").addEventListener("mousedown",e=>{ if(e.target.id==="qs") qsClose(); });
   document.addEventListener("keydown",e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); $("qs").hidden?qsOpen():qsClose(); return; }
     const a=document.activeElement; if(e.key==="/"&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&!e.metaKey&&!e.ctrlKey){ e.preventDefault(); qsOpen(); } });
+  const qb=$("qsBtn"); if(qb) qb.addEventListener("click",()=>qsOpen());
   const si=$("symIn"); if(si){ si.setAttribute("readonly",""); si.placeholder="Search"; si.addEventListener("focus",()=>{ si.blur(); qsOpen(); }); si.addEventListener("click",()=>qsOpen()); }
 })();
 /* v16 folding page list (desktop sidebar only) */
