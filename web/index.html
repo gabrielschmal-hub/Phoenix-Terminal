@@ -778,6 +778,85 @@ html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
 .chartbox.max{z-index:95!important;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:var(--card)}
 .chartbox.max .ctools{flex-wrap:wrap;padding:8px 10px!important}
 @media(max-width:700px){ .sm-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px} .sm-stat{border-left:0!important;padding:0 8px 0 0!important} }
+/* ===== v21 · Quiet status, one-row chart toolbar, readable Mission Control ===== */
+.badge{display:inline-flex!important;align-items:center;gap:7px;border:0!important;background:var(--fill)!important;color:var(--ink)!important;font:500 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;padding:6px 12px!important;border-radius:999px;white-space:nowrap}
+.badge:empty{display:none!important}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--inkFade);flex:none}
+.badge.b-live::before{background:var(--green);box-shadow:0 0 0 3px rgba(31,143,78,.16)}
+.badge.b-warn::before{background:#E8A33D}
+.badge.b-bad::before{background:var(--red)}
+.drawWrap{position:relative;display:inline-flex}
+#drawBtn{display:none;align-items:center;gap:6px}
+#drawBtn #drawIc{min-width:14px;text-align:center}
+#drawBtn.act{color:var(--accent)}
+#toolSeg .tl2{display:none}
+@media(max-width:1500px){
+  #drawBtn{display:inline-flex}
+  .drawWrap>#toolSeg{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:40;flex-direction:column;align-items:stretch;gap:1px;background:var(--card)!important;border:0!important;box-shadow:0 10px 32px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.08);border-radius:14px;padding:6px;min-width:210px}
+  .drawWrap.open>#toolSeg{display:flex;animation:pxPop .2s var(--eOut)}
+  #toolSeg>button{display:flex!important;align-items:center;gap:12px;justify-content:flex-start;border:0!important;border-radius:9px!important;height:36px;padding:0 10px!important;font:500 14px var(--sans);background:transparent}
+  #toolSeg>button .ti{width:20px;text-align:center;color:var(--inkLight)}
+  #toolSeg>button .tl2{display:inline}
+  #toolSeg>button.on{background:var(--accentT)!important;color:var(--accent)}
+  #toolSeg>button.on .ti{color:var(--accent)}
+  #fsBtn .hide-s{display:none}
+}
+@media(hover:hover){#toolSeg>button:not(.on):hover{background:var(--fill)}}
+.today{margin:14px 0 2px;border-top:1px solid var(--line);padding-top:10px}
+.today .kick{margin:0 0 4px!important}
+.today ul{list-style:none;margin:0;padding:0}
+.today li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;cursor:pointer}
+.today li:first-child{border-top:0}
+.today .td{width:8px;height:8px;border-radius:50%;flex:none;background:var(--inkFade)}
+.today .td.red{background:var(--red)}.today .td.amber{background:#E8A33D}
+.today .chev2{margin-left:auto;color:var(--inkLight);font-size:18px}
+@media(hover:hover){.today li:hover span:not(.chev2){color:var(--accent)}}
+.mrow>span:first-child{display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+.mrow>span:first-child small.mdate{font:400 11.5px var(--sans);color:#B07A1E;margin-top:1px}
+@media(min-width:701px) and (max-width:1400px){
+  .mrow{grid-template-columns:minmax(0,1fr) 46px auto 76px;gap:8px}
+  .mrow svg{width:46px}
+  .mrow .pill{font-size:12px;padding:3px 7px}
+}
+.mc .brief details.sub{margin:0 -22px!important;border-top:1px solid var(--line)}
+.mc .brief details.sub:first-of-type{margin-top:14px!important}
+.mc .brief details.sub>summary{display:flex;align-items:center;padding:12px 22px;font:600 14.5px var(--sans)}
+.mc .brief details.sub>summary::before{content:none}
+.mc .brief details.sub>summary::after{content:"\203A";margin-left:auto;color:var(--inkLight);font-size:18px;transition:transform .2s var(--eOut,ease)}
+.mc .brief details.sub[open]>summary::after{transform:rotate(90deg)}
+.mc .brief details.sub>div{padding:0 22px 10px!important}
+.mc .brief .today+details.sub{margin-top:10px!important}
+/* ===== v22 · Signals, calm gamma badge ===== */
+.sigs{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.sig{display:flex;flex-direction:column;gap:2px;padding:2px 14px 4px;border-left:1px solid var(--line);min-width:0}
+.sig:first-child{border-left:0;padding-left:0}
+.sig .k{display:flex;align-items:center;gap:6px;font:12px var(--sans);color:var(--inkLight)}
+.sig .k i{width:7px;height:7px;border-radius:50%;background:var(--inkFade);flex:none}
+.sig.green .k i{background:var(--green)}.sig.red .k i{background:var(--red)}.sig.amber .k i{background:#E8A33D}.sig.blue .k i{background:var(--accent)}
+.sig .t{font:500 13.5px var(--sans);color:var(--ink);line-height:1.35}
+.sig[role=button]{cursor:pointer}.sig[role=button] .t{color:var(--accent)}
+.pxv .pxchips{padding-top:8px}
+.optchip{background:var(--fill)!important;border:0!important;color:var(--ink)!important;border-radius:10px!important;padding:7px 12px!important;font:500 13px var(--sans)!important}
+.optchip.pick{background:var(--accentT)!important;color:var(--accent)!important}
+.gbadge{border:0!important;border-radius:10px!important;padding:5px 11px!important}
+.gbadge b{text-transform:none!important;letter-spacing:0!important;font:600 13px var(--sans)!important}
+.gbadge span{font:12px var(--sans)!important}
+.gbadge.pos{background:rgba(31,143,78,.10)!important;color:var(--green)!important}
+.gbadge.neg{background:rgba(214,59,50,.10)!important;color:var(--red)!important}
+@media(max-width:700px){ .sigs{grid-template-columns:1fr 1fr;row-gap:10px} .sig{border-left:0;padding:0 8px 0 0} }
+.pstrip{background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;gap:0!important;padding:12px 0!important}
+.pstrip>div{background:transparent!important;border:0!important;border-left:1px solid var(--line)!important;padding:0 14px!important}
+.pstrip>div:first-child{border-left:0!important;padding-left:0!important}
+.panel>.pstrip{margin-left:18px!important;margin-right:18px!important}
+.pstrip span{color:var(--inkLight)!important;font-size:12.5px!important;text-transform:none!important;letter-spacing:0!important}
+.pstrip b{font:600 19px var(--disp)!important;white-space:nowrap}
+/* ===== v22 · Loading placeholders ===== */
+.skel{display:flex!important;flex-direction:column;gap:10px;align-items:stretch;text-align:left!important;color:var(--inkLight)!important;font:12.5px var(--sans)!important;padding:18px 20px!important;min-height:0}
+.skel::before{content:"";display:block;height:58px;border-radius:8px;background:linear-gradient(90deg,var(--fill) 0%,var(--fill) 38%,rgba(255,255,255,.7) 50%,var(--fill) 62%,var(--fill) 100%);background-size:300% 100%;-webkit-mask:linear-gradient(#000 0 0) 0 0/100% 12px no-repeat,linear-gradient(#000 0 0) 0 23px/84% 12px no-repeat,linear-gradient(#000 0 0) 0 46px/58% 12px no-repeat;mask:linear-gradient(#000 0 0) 0 0/100% 12px no-repeat,linear-gradient(#000 0 0) 0 23px/84% 12px no-repeat,linear-gradient(#000 0 0) 0 46px/58% 12px no-repeat}
+p.skel{padding:8px 0!important}
+:root[data-theme=dark] .skel::before{background:linear-gradient(90deg,var(--fill) 0%,var(--fill) 38%,rgba(255,255,255,.12) 50%,var(--fill) 62%,var(--fill) 100%);background-size:300% 100%}
+@media(prefers-reduced-motion:no-preference){ .skel::before{animation:pxShim 1.4s ease-in-out infinite} }
+@keyframes pxShim{from{background-position:100% 0}to{background-position:0 0}}
 </style>
 </head>
 <body>
@@ -819,7 +898,9 @@ html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
       <div id="fsOrd" class="fsord"></div>
       <div class="ctools">
         <div class="seg" id="tfSeg"><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button></div>
-        <div class="seg icons" id="toolSeg"><button data-tool="cursor" class="on" title="Select, pan and zoom" aria-label="Cursor">&#8598;</button><button data-tool="trend" title="Trend line" aria-label="Trend line">&#9585;</button><button data-tool="ray" title="Ray" aria-label="Ray">&#10140;</button><button data-tool="hline" title="Horizontal level" aria-label="Level">&#8213;</button><button data-tool="rect" title="Zone" aria-label="Zone">&#9645;</button><button data-tool="fib" title="Fibonacci retracement" aria-label="Fibonacci">Fib</button><button data-tool="measure" title="Measure" aria-label="Measure">&#8597;</button><button data-tool="long" title="Long position: entry, stop, 2R" aria-label="Long position">R</button><button data-tool="text" title="Text note" aria-label="Note">T</button></div>
+        <span class="drawWrap" id="drawWrap"><button id="drawBtn" aria-haspopup="true" aria-expanded="false" title="Drawing tools"><span id="drawIc">&#8598;</span><span class="hide-s">Draw</span> &#9662;</button>
+          <div class="seg icons" id="toolSeg"><button data-tool="cursor" class="on" title="Select, pan and zoom" aria-label="Cursor"><span class="ti">&#8598;</span><span class="tl2">Cursor</span></button><button data-tool="trend" title="Trend line" aria-label="Trend line"><span class="ti">&#9585;</span><span class="tl2">Trend line</span></button><button data-tool="ray" title="Ray" aria-label="Ray"><span class="ti">&#10140;</span><span class="tl2">Ray</span></button><button data-tool="hline" title="Horizontal level" aria-label="Level"><span class="ti">&#8213;</span><span class="tl2">Level</span></button><button data-tool="rect" title="Zone" aria-label="Zone"><span class="ti">&#9645;</span><span class="tl2">Zone</span></button><button data-tool="fib" title="Fibonacci retracement" aria-label="Fibonacci"><span class="ti">Fib</span><span class="tl2">Fibonacci</span></button><button data-tool="measure" title="Measure" aria-label="Measure"><span class="ti">&#8597;&#xFE0E;</span><span class="tl2">Measure</span></button><button data-tool="long" title="Long position: entry, stop, 2R" aria-label="Long position"><span class="ti">R</span><span class="tl2">Long position</span></button><button data-tool="text" title="Text note" aria-label="Note"><span class="ti">T</span><span class="tl2">Note</span></button></div>
+        </span>
         <button id="indBtn">Indicators &#9662;</button>
         <select id="gexSel" style="max-width:150px" title="Dealer gamma by strike, shown right of the price axis">
           <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>
@@ -1140,7 +1221,7 @@ function gammaState(sym){ const px=sym===S.sym?S.spot:(S.wl[sym]||{}).last; if(!
   const from=d&&d.flip!=null?(src==="phx"?"Phoenix, all expiries":String(d.label||"").replace(/^IBKR · /,"IBKR, ")):"Phoenix MME map";
   return {pos:px>=flip, flip, px, dist:(px/flip-1)*100, from}; }
 function gammaBadge(sym){ const g=gammaState(sym); if(!g) return "";
-  const prev=S.gstate[sym]; S.gstate[sym]=g.pos; if(prev!=null&&prev!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"POSITIVE":"NEGATIVE"} gamma at ${f2(g.px)}`);
+  const prev=S.gstate[sym]; S.gstate[sym]=g.pos; if(prev!=null&&prev!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"positive":"negative"} gamma at ${f2(g.px)}`);
   return `<div class="gbadge ${g.pos?"pos":"neg"}" title="Price ${f2(g.px)} against the gamma flip ${f2(g.flip)} (${esc(g.from)}). ${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."} Updates with every price."><b>${g.pos?"▲ Positive gamma":"▼ Negative gamma"}</b><span>${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip ${f2(g.flip)}</span></div>`; }
 function renderQuote(){
   setTimeout(()=>{ try{ updateGex(); }catch(e){} },0);   /* the GEX panel's spot line and regime follow every price */
@@ -1154,10 +1235,11 @@ function renderQuote(){
     +gammaBadge(S.sym)+`<span class="qtrade"><button class="qb buy" data-qt="BUY" title="Open a buy ticket (sending locked)">Buy</button><button class="qb sell" data-qt="SELL" title="Open a sell ticket (sending locked)">Sell</button></span>`;
   { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
-  if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"PHOENIX 5-MIN QUOTE":"NO LIVE PRICE"; }
-  else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="LIVE"; }
-  else if(st){ b.className="badge b-warn"; b.textContent=st.replace("_"," "); }
-  else { b.className="badge b-warn"; b.textContent="IBKR"; }
+  const SW={REALTIME:["Live","Real-time prices from IBKR"],FROZEN:["Frozen","Market closed: IBKR shows the last frozen quotes"],DELAYED:["Delayed","IBKR prices delayed 15 minutes"],FROZEN_DELAYED:["Frozen, delayed","Market closed: last delayed quotes from IBKR"]};
+  if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"5-min quote":"No live price"; b.title=pw.phx?"Prices from Phoenix's 5-minute snapshot; IBKR not connected":"No price source connected"; }
+  else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="Live"; b.title=SW.REALTIME[1]; }
+  else if(st){ b.className="badge b-warn"; const w=SW[st]||[st.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()),"IBKR status "+st]; b.textContent=w[0]; b.title=w[1]; }
+  else { b.className="badge b-warn"; b.textContent="IBKR"; b.title="Connected to IBKR"; }
 }
 /* v14 motion helpers */
 function RM(){ return matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -1202,6 +1284,20 @@ function swipeTo(d){ const t=wlNeighbour(d); if(!t||t===S.sym) return; loadSymbo
     if(!["chart","options","research","mme"].includes(S.tab)) return;
     if(e.key==="]"||e.key==="j"){ swipeTo(1); e.preventDefault(); } else if(e.key==="["||e.key==="k"){ swipeTo(-1); e.preventDefault(); } });
 })();
+
+/* v21 Mission Control "Today": what needs you, from data already on screen */
+function todayHtml(){ const it=[];
+  try{ for(const t of (S.px.trades||[]).filter(t=>t.status==="open")){ const L=S.wl[t.ticker]&&S.wl[t.ticker].last, st=+t.stop; if(L&&st&&L>st){ const g=(L/st-1)*100; if(g<3) it.push({c:g<1?"red":"amber",h:`<b>${esc(t.ticker)}</b> is ${f2(g,1)}% above its stop (${f2(st)})`,r:"stock-"+t.ticker.toLowerCase()}); } } }catch(e){}
+  try{ for(const t of (S.myOpts&&S.myOpts.rows)||[]){ const dte=Math.round((Date.parse(t.expiry+"T21:00:00Z")-Date.now())/864e5); if(dte>=0&&dte<=10) it.push({c:dte<=3?"red":"amber",h:`<b>${esc(t.ticker)}</b> ${esc((STRN[optGeom(t.legs,t.structure,t.credit).st]||"option trade").toLowerCase())} expires in ${dte} day${dte===1?"":"s"}`,r:"options"}); } }catch(e){}
+  try{ const td=nyToday(), al=(S.px.alerts||[]).filter(a=>String(a.d||"")===td); if(al.length) it.push({c:"amber",h:`${al.length} live alert${al.length>1?"s":""} today: ${[...new Set(al.map(a=>a.ticker))].slice(0,4).map(esc).join(", ")}`,r:"inbox"}); }catch(e){}
+  try{ const n=reconcile().length; if(n) it.push({c:"grey",h:`${n} bookkeeping note${n>1?"s":""} on open trades`,r:"tests"}); }catch(e){}
+  return `<div class="today"><div class="kick">Today</div>${it.length?`<ul>${it.map(x=>`<li ${x.r==="inbox"?'data-inbox="1"':`data-route="${esc(x.r)}"`}><i class="td ${x.c}"></i><span>${x.h}</span><span class="chev2" aria-hidden="true">&#8250;</span></li>`).join("")}</ul>`:`<p class="mut" style="margin:4px 0 0;font-size:14px">Nothing else needs you today.</p>`}</div>`; }
+function human(x){ return String(x||"").replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()); }
+document.addEventListener("click",e=>{ const li=e.target.closest(".today li[data-inbox]"); if(li&&typeof openInbox==="function") openInbox(); });
+
+/* v22 loading placeholders: any .empty that says "Reading…" gets the skeleton look */
+(function(){ const mark=root=>{ for(const el of (root.querySelectorAll?root.querySelectorAll(".empty:not(.skel)"):[])) if(/^Reading\b/.test(el.textContent.trim())) el.classList.add("skel"); };
+  new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1){ if(n.classList&&n.classList.contains("empty")&&!n.classList.contains("skel")&&/^Reading\b/.test(n.textContent.trim())) n.classList.add("skel"); mark(n); } }).observe(document.body,{childList:true,subtree:true}); })();
 /* v16 folding page list (desktop sidebar only) */
 var NAV={t:null,open:true};
 function navWide(){ return matchMedia("(min-width:1101px)").matches; }
@@ -1447,7 +1543,9 @@ let indState = {vp:true,gexbars:true,gexwalls:false,optsAll:false,opts:true,sma2
 try{ Object.assign(indState, JSON.parse(localStorage.getItem("pxt_ind")||"{}")); }catch(e){}
 for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels"&&k!=="gexwalls"&&k!=="optsAll") chart.setInd(k, indState[k]); chart.setInd("levels",true);
 $("indMenu").innerHTML = Object.keys(IND_LABELS).map(k=>`<label><input type="checkbox" data-ind="${k}" ${indState[k]?"checked":""}> ${IND_LABELS[k]}</label>`).join("");
-chart.onTool(t=>{ for(const b of $("toolSeg").children) b.classList.toggle("on", b.dataset.tool===t); });
+chart.onTool(t=>{ for(const b of $("toolSeg").children) b.classList.toggle("on", b.dataset.tool===t); const on=$("toolSeg").querySelector("button.on .ti"); if(on) $("drawIc").innerHTML=on.innerHTML; $("drawBtn").classList.toggle("act",t!=="cursor"); });
+$("drawBtn").addEventListener("click",e=>{ e.stopPropagation(); const w=$("drawWrap"), o=!w.classList.contains("open"); w.classList.toggle("open",o); $("drawBtn").setAttribute("aria-expanded",String(o)); });
+document.addEventListener("click",e=>{ const w=$("drawWrap"); if(w&&w.classList.contains("open")&&!w.contains(e.target)){ w.classList.remove("open"); $("drawBtn").setAttribute("aria-expanded","false"); } });
 
 function toBars(h){ if(!h||!h.close) return []; return h.close.map((c,i)=>({t:Date.parse(h.time[i]),o:h.open[i],h:h.high[i],l:h.low[i],c,v:h.volume?.[i]||0})).filter(b=>isFinite(b.t)&&b.c!=null).sort((a,b)=>a.t-b.t); }
 function sampleBars(tf){
@@ -1628,7 +1726,7 @@ function updateChart(){
   chart.setLevels(lv); chart.setMarks(marks); if(chart.setZones) chart.setZones(zones); if(chart.setOpts) chart.setOpts(sym===S.sym?optOverlays(sym):[]);
 }
 $("tfSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; S.tf=b.dataset.tf; loadChart(); });
-$("toolSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) chart.setTool(b.dataset.tool); });
+$("toolSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ chart.setTool(b.dataset.tool); $("drawWrap").classList.remove("open"); $("drawBtn").setAttribute("aria-expanded","false"); } });
 $("colSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; chart.setColor(b.dataset.col); for(const x of $("colSeg").children) x.classList.toggle("on",x===b); });
 $("indBtn").addEventListener("click",()=>{ $("indMenu").hidden=!$("indMenu").hidden; });
 $("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k) return; indState[k]=e.target.checked; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} if(k==="ticket"||k==="gex"||k==="levels"||k==="gexwalls"||k==="optsAll") updateChart(); else { chart.setInd(k,e.target.checked); if(k==="gexbars") updateGex(); } });
@@ -1699,7 +1797,7 @@ function renderPhoenix(){
   const P=$("ftBody"), px=S.px; if(!P) return;
   const head=`<div class="tools" style="padding:12px"><b style="font:700 15px var(--serif)">Trades from Phoenix</b><span class="mut" style="font-size:12px">${px.at?"read "+px.at.toLocaleTimeString():""} · ${PXCore.mirrorInfo().reading?"from the owner's shared copy of Phoenix, read-only":"from Phoenix's database, read-only"}</span><span style="flex:1"></span><button id="pxRef">&#8635; Refresh</button></div>`;
   if(!S.mcp){ P.innerHTML=head+`<div class="empty">Phoenix's trades appear here when the page is opened on claude.ai with Supabase connected.</div>`; return; }
-  if(px.loading&&!px.trades.length){ P.innerHTML=head+`<div class="empty">Reading Phoenix…</div>`; return; }
+  if(px.loading&&!px.trades.length){ P.innerHTML=head+`<div class="empty skel">Reading Phoenix…</div>`; return; }
   if(px.err&&!px.trades.length){ P.innerHTML=head+`<div class="warn">${esc(errText(px.err))}</div>`; return; }
   const armF=px.arm||"all", list=px.trades.filter(t=>armF==="all"||t.arm===armF), arms=[...new Set(px.trades.map(t=>t.arm))].sort();
   const isS5=px.trades.some(t=>/s5/i.test(String(t.arm))||/s5/i.test(JSON.stringify(t.entry||{})));
@@ -1887,7 +1985,7 @@ let roSm=null;
 function renderSmart(){
   const el=$("smBody"), tk=S.sym; if(!el) return;
   if(!S.mcp){ el.innerHTML=`<div class="empty">Smart money appears when Supabase is connected.</div>`; return; }
-  const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
+  const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty skel">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
   if(d.err){ el.innerHTML=`<div class="warn">${esc(d.err)}</div>`; return; }
   const bars=S.daily||[], ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
   const funds=Array.isArray(d.funds)?d.funds:[], lq=funds.map(f=>f.quarter).sort().slice(-1)[0], fq=funds.filter(f=>f.quarter===lq), cnt=a=>fq.filter(f=>f.action===a).length;
@@ -1954,7 +2052,7 @@ function heatCol(v){ if(v==null||!isFinite(v)) return "#8E8C86"; const a=Math.mi
 S.hm=null;
 function loadHeat(){ if(!S.mcp||S.hm&&(S.hm.loading||Date.now()-S.hm.at<10*60e3)) return; S.hm={...(S.hm||{}),loading:true,at:Date.now()};
   PXCore.get("heatmap").then(r=>{ S.hm={...(r&&r[0]||{}),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }).catch(e=>{ S.hm={err:errText(e),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }); }
-function heatHtml(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) return `<div class="empty">Reading the heat map…</div>`; if(H.err) return `<div class="warn">${esc(H.err)}</div>`;
+function heatHtml(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) return `<div class="empty skel">Reading the heat map…</div>`; if(H.err) return `<div class="warn">${esc(H.err)}</div>`;
   const sec={}; for(const i of (H.inds||[])) sec[i.ind]=i; const lastS=lastSessionDate();
   let rows=(H.rows||[]).filter(r=>r.mc>0&&sec[r.ind]); const liveN=rows.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
   const groups={}; if(per==="d1"){ for(const r of rows){ const sc=sec[r.ind].sec, fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; (groups[sc]=groups[sc]||[]).push({k:r.t,v:r.mc,ch:fresh?r.d1:r.d1p,old:!fresh,n:r.n,tk:r.t}); } }
@@ -1972,13 +2070,14 @@ function heatHtml(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) ret
 function renderMarkets(){
   const host=$("mkTab"); if(!host) return; loadMkLive();
   if(!S.mcp){ host.innerHTML=`<div class="panel"><div class="empty">Mission Control appears when Supabase is connected.</div></div>`; return; }
-  if(!S.mk){ host.innerHTML=`<div class="panel"><div class="empty">Reading markets…</div></div>`; loadMarkets(); return; }
+  if(!S.mk){ host.innerHTML=`<div class="panel"><div class="empty skel">Reading markets…</div></div>`; loadMarkets(); return; }
   if(S.mk.err){ host.innerHTML=`<div class="panel"><div class="warn">${esc(S.mk.err)}</div></div>`; return; }
   const a=(S.brief&&S.brief.auto)||{}, w=(S.brief&&S.brief.wire&&S.brief.wire.gabriel)||null;
   const sec=k=>a[k]&&(a[k].note||a[k].title)?`<div class="kick">${esc(a[k].kicker||k)}</div>${a[k].title?`<b style="font:700 16px var(--serif)">${esc(a[k].title)}</b>`:""}<p class="sf" style="font-size:14.5px">${richText(a[k].note||"")}</p>`:"";
   const bp=`<div class="pills" style="float:right;margin:-4px 0 6px 10px"><button data-mcbrief="daily" class="${S.mcBrief==="daily"?"on":""}">Daily</button><button data-mcbrief="weekly" class="${S.mcBrief==="weekly"?"on":""}">Weekly</button></div>`;
   const brief=S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}</div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
     ${a.markets&&a.markets.items?`<div class="chips2">${a.markets.items.map(it=>`<span class="${it.tone==="up"?"up":it.tone==="dn"?"dn":""}">${richText(it.html)}</span>`).join("")}</div>`:""}
+    ${todayHtml()}
     ${sec("stance")||sec("macro")?`<details class="sub" style="margin:4px -22px 0;border-top:1px solid var(--line)"><summary>Stance and macro</summary><div style="padding:0 22px 6px">${sec("stance")}${sec("macro")}</div></details>`:""}
     ${w?`<details class="sub" style="margin:8px -18px 0"><summary>Your wire · ${esc(w.date||"")}</summary><div style="padding:0 18px 10px">${w.headline?`<b style="font:700 16px var(--serif)">${richText(w.headline)}</b>`:""}${w.recap?`<p class="sf" style="font-size:14.5px">${richText(w.recap.note)}</p>${(w.recap.items||[]).map(it=>`<p style="margin:4px 0;font-size:14px">${richText(it.html)}</p>`).join("")}`:""}${w.file?`<p><a href="${PHX_SITE+encodeURI(w.file)}" target="_blank" rel="noopener">Open the full wire ↗</a></p>`:""}</div></details>`:""}</div>`;
   const md=S.mk.macro_daily||{}, ins=md.instruments||{}, order=md.order||Object.keys(ins), NM={SPX:"S&P 500",NDX:"Nasdaq 100",DOW:"Dow",RUT:"Russell 2000",GOLD:"Gold",OIL:"WTI oil",DXY:"Dollar",BTC:"Bitcoin",US10Y:"10Y yield",TLT:"TLT",HYOAS:"HY spread"};
@@ -1988,11 +2087,11 @@ function renderMarkets(){
     const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?"IBKR":"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
     const dec=k==="US10Y"||k==="HYOAS"?2:l>1000?0:2, unit=k==="US10Y"||k==="HYOAS"?"%":"";
     if(!mkSrc) mkSrc=stampHtml(st,stale);
-    return `<div class="mrow" title="${esc(st)}"><span>${esc(NM[k]||k)}${stale?' <span class="stamp old" style="display:inline;font-size:11px">· '+esc(dShort(ld))+'</span>':''}</span>${spark(b.slice(-60))}<span class="v">${f2(l,dec)}${unit}</span><span style="text-align:right"><span class="pill ${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span></span></div>`; }).join("");
+    return `<div class="mrow" title="${esc(st)}"><span>${esc(NM[k]||k)}${stale?'<small class="mdate">'+esc(dShort(ld))+'</small>':''}</span>${spark(b.slice(-60))}<span class="v">${f2(l,dec)}${unit}</span><span style="text-align:right"><span class="pill ${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span></span></div>`; }).join("");
   const mc=S.mk.macro||{}, ds=S.mk.dayscore||{}, vx=S.mk.vix||{}, mAt=parseTs(S.mk.at), asOf=(x,d)=>stampHtml("Phoenix · "+(x&&(x.asof||x.date)?String(x.asof||x.date).slice(0,16):d?"updated "+new Date(d).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}):"date not on file"),!!(d&&Date.now()-d>4*864e5));
   const regime=`<div class="panel s12"><div class="stat3">
-    <div><div class="kick" style="margin-top:0">Regime</div><b>${esc(String(mc.regime||"—").replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b><p class="mut" style="font-size:12px;margin:4px 0">confidence ${esc(mc.confidence??"—")} · ${esc(mc.secondary_tag||"")}</p>${asOf(mc,mAt)}</div>
-    <div><div class="kick" style="margin-top:0">Day score</div><b>${f2(+ds.score,1)} <span class="${ds.score>=60?"up":ds.score>=40?"":"dn"}" style="font:600 14px var(--sans)">${esc(String(ds.verdict||"").toLowerCase())}</span></b><p class="mut" style="font-size:12px;margin:4px 0">${esc((ds.flags||[]).join(" · "))}</p>${asOf(ds,mAt)}</div>
+    <div><div class="kick" style="margin-top:0">Regime</div><b>${esc(String(mc.regime||"—").replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()))}</b><p class="mut" style="font-size:12px;margin:4px 0">Confidence ${esc(mc.confidence??"—")}${mc.secondary_tag?" · "+esc(human(mc.secondary_tag)):""}</p>${asOf(mc,mAt)}</div>
+    <div><div class="kick" style="margin-top:0">Day score</div><b>${f2(+ds.score,1)} <span class="${ds.score>=60?"up":ds.score>=40?"":"dn"}" style="font:600 14px var(--sans)">${esc(String(ds.verdict||"").toLowerCase())}</span></b><p class="mut" style="font-size:12px;margin:4px 0">${esc((ds.flags||[]).map(human).join(" · "))}</p>${asOf(ds,mAt)}</div>
     <div><div class="kick" style="margin-top:0">VIX term</div><b>${f2(+vx.spot)}</b><p class="mut" style="font-size:12px;margin:4px 0">${(vx.futures||[]).map(f=>esc(f.label)+" "+f2(+f.value)).join(" · ")}</p>${asOf(vx,mAt)}</div></div></div>`;
   const ss=((S.mk.sectors||{}).sectors||[]).slice().sort((x,y)=>(+y.mcap_B||0)-(+x.mcap_B||0)), per=S.mkPer, mxA=Math.max(1,...ss.map(s=>Math.abs(+s[per]||0)));
   const tot=ss.reduce((t,s)=>t+(+s.mcap_B||0),0)||1;
@@ -2019,7 +2118,7 @@ async function loadResearch(){ if(!S.mcp) return; try{ S.research=(await PXCore.
 S.street=null; S.stInst="all"; S.stQ="";
 function loadStreet(){ if(!S.mcp||S.street&&(S.street.loading||Date.now()-S.street.at<30*60e3)) return; S.street={...(S.street||{}),loading:true,at:Date.now()};
   PXCore.get("street").then(r=>{ S.street={rows:r||[],at:Date.now()}; if(S.tab==="research") renderResearch(); }).catch(e=>{ S.street={err:errText(e),at:Date.now()}; if(S.tab==="research") renderResearch(); }); }
-function streetHtml(){ loadStreet(); const st=S.street; if(!st||st.loading&&!st.rows) return `<div class="panel"><div class="empty">Reading Street research…</div></div>`; if(st.err) return `<div class="panel"><div class="warn">Street research: ${esc(st.err)}</div></div>`;
+function streetHtml(){ loadStreet(); const st=S.street; if(!st||st.loading&&!st.rows) return `<div class="panel"><div class="empty skel">Reading Street research…</div></div>`; if(st.err) return `<div class="panel"><div class="warn">Street research: ${esc(st.err)}</div></div>`;
   const R=st.rows||[], insts=[...new Set(R.map(r=>r.institution))].sort(), q=S.stQ.toLowerCase();
   const list=R.filter(r=>(S.stInst==="all"||r.institution===S.stInst)&&(!q||String((r.title||"")+" "+(r.institution||"")).toLowerCase().includes(q))).slice(0,120);
   const canSign=!!(window.PXS&&PXS.signStreet);
@@ -2034,7 +2133,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-street]")
 function renderResearch(){
   const host=$("rsTab"); if(!host) return;
   if(!S.mcp){ host.innerHTML=`<div class="panel"><div class="empty">Research appears when Supabase is connected.</div></div>`; return; }
-  if(!S.research){ host.innerHTML=`<div class="panel"><div class="empty">Reading the research library…</div></div>`; loadResearch(); return; }
+  if(!S.research){ host.innerHTML=`<div class="panel"><div class="empty skel">Reading the research library…</div></div>`; loadResearch(); return; }
   if(S.research.err){ host.innerHTML=`<div class="panel"><div class="warn">${esc(S.research.err)}</div></div>`; return; }
   const q=S.rsQ.toLowerCase(), list=S.research.filter(r=>(S.rsAll||r.ticker===S.sym)&&(!q||String(r.search||r.title||"").toLowerCase().includes(q))).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   host.innerHTML=`<div class="panel" style="padding:12px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Research</b><span class="mut" style="font-size:12px">${S.research.length} reports in Phoenix's library</span><span style="flex:1"></span><div class="pills"><button data-rs="one" class="${S.rsAll?"":"on"}">${esc(S.sym)}</button><button data-rs="all" class="${S.rsAll?"on":""}">All</button></div><input id="rsQ" placeholder="Search…" value="${esc(S.rsQ)}" style="width:140px" autocomplete="off"></div></div>
@@ -2067,7 +2166,7 @@ const loadOptScreen=()=>once("ics",async()=>{ S.ics=(await PXCore.get("opt_scree
 const loadOptTest=()=>once("ict",async()=>{ S.ict=(await PXCore.get("opt_test"))[0]||{}; if(S.tab==="tests") renderTests(); });
 const loadPfEngine=()=>once("pfe",async()=>{ S.pfe=(await PXCore.get("pf_engine"))[0]||{}; if(S.tab==="portfolio") renderPortfolio(); });
 const loadReturns=()=>once("rets",async()=>{ const rows=await PXCore.get("returns"); const R={}; for(const r of rows){ (R[r.ticker]=R[r.ticker]||{})[String(r.month).slice(0,7)]=+r.ret; } S.rets=R; if(S.tab==="portfolio") renderPortfolio(); });
-const loading=(o,what)=>!o||o.loading?`<div class="panel"><div class="empty">Reading ${what}…</div></div>`:o.err?`<div class="panel"><div class="warn">${esc(o.err)}</div></div>`:null;
+const loading=(o,what)=>!o||o.loading?`<div class="panel"><div class="empty skel">Reading ${what}…</div></div>`:o.err?`<div class="panel"><div class="warn">${esc(o.err)}</div></div>`:null;
 const needSb=what=>!S.mcp?`<div class="panel"><div class="empty">${what} appears when Supabase is connected.</div></div>`:null;
 
 /* ---------- Screener: Phoenix's stock screen, live triggers, and the options screen ---------- */
@@ -2088,10 +2187,10 @@ function renderScreener(){
   const m=S.scr.meta||{}, list=scRows(), shown=list.slice(0,S.scN);
   const cell=(r,k)=>{ const v=r[k];
     if(k==="t") return `<td><span class="tk" data-go="${esc(r.t)}">${esc(r.t)}</span>${PXCore.MME26.includes(r.t)?' <span class="chip">MME</span>':""}<div class="mut" style="font-size:12px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.n||"")} · ${esc(r.ind||"")}</div></td>`;
-    if(k==="lab") return `<td><span class="chip${v==="BOTH"?" green":v==="TRADE"?" amber":""}">${esc(v||"—")}</span></td>`;
+    if(k==="lab") return `<td><span class="chip">${esc(v?human(v):"—")}</span></td>`;
     if(k==="g") return `<td style="text-align:right">${v??"--"}/5${r.miss?`<div class="mut" style="font-size:12px">${esc(r.miss)}</div>`:""}</td>`;
     if(k==="bo") return `<td style="text-align:center">${v?'<b class="up">●</b>':'<span class="mut">·</span>'}</td>`;
-    if(k==="vol") return `<td><span class="mut" style="font-size:12px">${esc(v||"")}</span></td>`;
+    if(k==="vol") return `<td><span class="mut" style="font-size:12px">${esc(human(v))}</span></td>`;
     if(k==="surge") return `<td style="text-align:right">${v==null?"--":f0(v)+"%"}</td>`;
     if(k==="d1"||k==="hi") return `<td style="text-align:right" class="${cls(v)}">${pct1(v)}</td>`;
     if(k==="atr") return `<td style="text-align:right">${v==null?"--":f2(v,1)+"%"}</td>`;
@@ -2100,7 +2199,7 @@ function renderScreener(){
     if(k==="last") return `<td style="text-align:right">${f2(v)}</td>`;
     return `<td style="text-align:right">${v==null?"--":esc(v)}</td>`; };
   const fb=(k,l)=>`<button data-scf="${k}" class="${S.scF===k?"on":""}">${l}</button>`;
-  host.innerHTML=sub+`<div class="panel"><div class="pstrip" style="margin-top:0"><div><span>Universe</span><b>${f0(m.total)}</b></div><div><span>Gate passers</span><b>${f0(m.gate_passers)}</b></div><div><span>Breakouts</span><b class="up">${f0(m.breakouts)}</b></div><div><span>Near misses</span><b>${f0(m.near_misses)}</b></div><div><span>Industries passing</span><b>${f0(m.industries_passing)}</b></div><div><span>Latest bar</span><b>${esc(m.latest_bar||"--")}</b></div><div><span>Coverage</span><b class="${m.data_is_fresh?"up":"dn"}">${m.daily_coverage_pct!=null?f2(m.daily_coverage_pct,1)+"%":"--"}</b></div></div>
+  host.innerHTML=sub+`<div class="panel"><div class="pstrip" style="margin-top:0"><div><span>Universe</span><b>${f0(m.total)}</b></div><div><span>Gate passers</span><b>${f0(m.gate_passers)}</b></div><div><span>Breakouts</span><b class="up">${f0(m.breakouts)}</b></div><div><span>Near misses</span><b>${f0(m.near_misses)}</b></div><div><span>Industries passing</span><b>${f0(m.industries_passing)}</b></div><div><span>Latest bar</span><b>${esc(m.latest_bar?dShort(m.latest_bar):"--")}</b></div><div><span>Coverage</span><b class="${m.data_is_fresh?"up":"dn"}">${m.daily_coverage_pct!=null?f2(m.daily_coverage_pct,1)+"%":"--"}</b></div></div>
     <div class="tools" style="padding:10px 12px"><div class="pills">${fb("trade","Trade ranked")}${fb("invest","Invest ranked")}${fb("bo","Breakouts")}${fb("pass","Gate passers")}${fb("mme","MME names")}${fb("all","All")}</div><input id="scQ" placeholder="Ticker, name, industry…" value="${esc(S.scQ)}" style="width:190px" autocomplete="off"><span class="mut" style="font-size:12px">${list.length} names · stocks.json ${esc(String(S.scr.asof||"").slice(0,16))}</span></div>
     <div class="chain" style="max-height:640px"><table class="gtable scr"><thead><tr>${SC_COLS.map(([k,l])=>`<th data-scsort="${k}" style="cursor:pointer;${k==="t"||k==="lab"||k==="vol"?"text-align:left":""}">${l}${S.scSort&&S.scSort[0]===k?(S.scSort[1]>0?" ▲":" ▼"):""}</th>`).join("")}</tr></thead><tbody>${shown.map((r,i)=>`<tr>${SC_COLS.map(([k])=>k==="rank"?`<td class="mut num">${S.scF==="trade"||S.scF==="invest"?i+1:(r.rank??"")}</td>`:cell(r,k)).join("")}</tr>`).join("")}</tbody></table></div>
     ${list.length>shown.length?`<div style="padding:10px;text-align:center"><button class="mini" data-scmore="1">Show ${Math.min(120,list.length-shown.length)} more of ${list.length-shown.length}</button></div>`:""}
@@ -2140,7 +2239,7 @@ function renderTests(){
 S.mx=null;
 function loadMmeX(){ if(!S.mcp||S.mx&&(S.mx.loading||Date.now()-S.mx.at<5*60e3)) return; S.mx={...(S.mx||{}),loading:true,at:Date.now()};
   PXCore.get("mme_x").then(r=>{ S.mx={rows:r||[],at:Date.now()}; if(S.tab==="tests"&&S.tsSub==="mmex") renderTests(); }).catch(e=>{ S.mx={err:errText(e),at:Date.now()}; if(S.tab==="tests") renderTests(); }); }
-function mmeXHtml(){ loadMmeX(); if(!S.mx||S.mx.loading&&!S.mx.rows) return `<div class="panel"><div class="empty">Reading MME-X…</div></div>`; if(S.mx.err) return `<div class="panel"><div class="warn">${esc(S.mx.err)}</div></div>`;
+function mmeXHtml(){ loadMmeX(); if(!S.mx||S.mx.loading&&!S.mx.rows) return `<div class="panel"><div class="empty skel">Reading MME-X…</div></div>`; if(S.mx.err) return `<div class="panel"><div class="warn">${esc(S.mx.err)}</div></div>`;
   const days=(S.mx.rows||[]).filter(r=>r.kind==="x_day"), rev=(S.mx.rows||[]).filter(r=>r.kind==="x_review"), d0=days[0], D=(d0&&d0.data)||{}, L=D.last||{}, E=(D.equity||{}).X||{};
   const trades=(S.px.trades||[]).filter(t=>t.arm==="X"), open=trades.filter(t=>t.status==="open"), done=trades.filter(t=>t.status==="closed");
   const eq=Object.entries(E).map(([a,v])=>`<div class="tile ${(v.equity-+a)>=0?"up":"dn"}"><span>$${f0(+a)} account</span><b>$${f2(v.equity)}</b> <span class="${cls(v.equity-+a)}" style="display:inline">${sg(v.equity-+a)}</span><em class="stamp">${f0(v.n_open)} open · ${f0(v.n_closed)} closed · ${f0(v.wins)} wins · ΣR ${f2(v.sum_r)}</em></div>`).join("");
@@ -2226,7 +2325,7 @@ function renderPortfolio0(){
   const comm=S.comm.find(c=>c.account===S.pfAcct);
   const proj=B.projection(s, S.pfH, seeded(s.n+1)), gl=B.goal(s);
   const names=[...new Set([...s.open.map(r=>r.ticker),...S.whatIf])];
-  const cor=S.rets&&!S.rets.loading&&!S.rets.err?B.correlation(names, S.rets, tk=>indOf(tk, raw.find(t=>t.ticker===tk))):{note:"",html:S.rets&&S.rets.err?`<div class="warn">${esc(S.rets.err)}</div>`:'<div class="empty">Reading monthly returns…</div>'};
+  const cor=S.rets&&!S.rets.loading&&!S.rets.err?B.correlation(names, S.rets, tk=>indOf(tk, raw.find(t=>t.ticker===tk))):{note:"",html:S.rets&&S.rets.err?`<div class="warn">${esc(S.rets.err)}</div>`:'<div class="empty skel">Reading monthly returns…</div>'};
   const wiPick=PXCore.MME26.filter(t=>!s.open.some(r=>r.ticker===t));
   const mind=mindHtml(s, raw);
   const oRows=s.open.map(r=>{ const L=lastPx(r.ticker), t=raw.find(x=>x.ticker===r.ticker&&x._status==="open")||{}, r1=+r.entry-+(t.initial_stop??r.stop), u=L!=null?(L-r.entry)*r.qty:null, rnow=L!=null&&r1>0?(L-r.entry)/r1:null, m=mmeRow(r.ticker);
@@ -2254,7 +2353,7 @@ function renderPortfolio0(){
     new ResizeObserver(d).observe(svg); d(); }
 }
 function mindHtml(s, raw){
-  const pp=S.pfe&&S.pfe.pp, promo=S.pfe&&S.pfe.promo; if(!S.pfe||S.pfe.loading) return '<div class="empty">Reading the market dial…</div>'; if(S.pfe.err) return `<div class="warn">${esc(S.pfe.err)}</div>`;
+  const pp=S.pfe&&S.pfe.pp, promo=S.pfe&&S.pfe.promo; if(!S.pfe||S.pfe.loading) return '<div class="empty skel">Reading the market dial…</div>'; if(S.pfe.err) return `<div class="warn">${esc(S.pfe.err)}</div>`;
   const D=(pp&&pp.dial)||{}, cx=D.context||{};
   const parts=(D.parts||[]).map(p=>`<div class="kv"><span>${esc(p.k)} <span class="mut">· ${esc(p.why||"")}</span></span><b class="num ${p.pts<0?"dn":p.pts>0?"up":""}">${p.pts>0?"+":""}${esc(p.pts)}</b></div>`).join("");
   const pos=s.open.map(r=>{ const m=mmeRow(r.ticker), ev=promo&&(promo.evaluations||[]).find(e=>e.ticker===r.ticker), ch=ev&&ev.checks||{};
@@ -2262,7 +2361,7 @@ function mindHtml(s, raw){
       ${m?`<p class="mut" style="font-size:12px;margin:2px 0">Dealers: ${m.regime==="red"?"below the flip (negative gamma, moves amplified)":"above the flip (positive gamma, moves damped)"} · support ${f2(+m.support)} · resistance ${f2(+m.resist)} · flip ${f2(+m.flip)} · EM ±${f2(+m.em)}${m.status?" · <b>"+esc(m.status)+"</b>":""}</p>`:`<p class="mut" style="font-size:12px;margin:2px 0">Not on the MME map, so no dealer levels.</p>`}
       ${ev?`<p style="font-size:12px;margin:4px 0">Promotion to the long-term book: ${Object.entries(ch).map(([k,v])=>`<span class="chip${v?" green":""}">${esc(k.replace(/_/g," "))}</span>`).join(" ")}<br><span class="mut">${esc(ev.notes||"")}</span></p>`:""}</div>`; }).join("");
   return `<div class="dialrow"><div class="dial ${esc(D.state||"")}"><b>${esc(D.score??"--")}</b><span>/100 · ${esc(D.state||"")}</span></div><div style="flex:1;min-width:220px">${parts}</div></div>
-    <p class="mut" style="font-size:12px;margin:6px 0">Regime ${esc(cx.regime||"")} (held ${esc(cx.regime_held_weeks??"?")} weeks) · Day Score ${esc(cx.dayscore??"")} ${esc(cx.dayscore_verdict||"")} · SPX ${f2(+cx.spx_close)} · gamma flip ${f2(+cx.gex_flip)} (${pct1(cx.gex_dist_to_flip_pct)}) · net gamma ${f2(+cx.gex_net_B,1)}B</p>${pos||'<p class="mut">No open positions to read.</p>'}`;
+    <p class="mut" style="font-size:12px;margin:6px 0">Regime: ${esc(human(cx.regime))} (held ${esc(cx.regime_held_weeks??"?")} weeks) · day score ${esc(cx.dayscore??"")}, ${esc(String(cx.dayscore_verdict||"").toLowerCase())} · SPX ${f2(+cx.spx_close)} · gamma flip ${f2(+cx.gex_flip)} (${pct1(cx.gex_dist_to_flip_pct)}) · net gamma ${f2(+cx.gex_net_B,1)}B</p>${pos||'<p class="mut">No open positions to read.</p>'}`;
 }
 function engineHtml(){
   const pp=S.pfe.pp||{}, sp=pp.split_auto||{}, lt=pp.lt||{}, R=pp.rules||{};
@@ -2515,12 +2614,12 @@ function corrArr(a,b){ const n=Math.min(a.length,b.length); if(n<20) return null
 function retsOf(t,n){ const b=(S.hist[t]&&S.hist[t].bars||[]).slice(-(n+1)); return b.slice(1).map((x,i)=>x.c/b[i].c-1); }
 function fitStats(t,C,w=0.05){ const r=retsOf(t,C.rets.length); if(r.length<20||C.rets.length<20) return null; const n=Math.min(r.length,C.rets.length), a=C.rets.slice(-n), b=r.slice(-n), c=corrArr(a,b);
   const comb=a.map((x,i)=>(1-w)*x+w*b[i]), sd=v=>{ const m=v.reduce((p,q)=>p+q,0)/v.length; return Math.sqrt(v.reduce((p,q)=>p+(q-m)**2,0)/(v.length-1)*252); }; return {c,volNow:sd(a),volNew:sd(comb),volT:sd(b),ret:b.reduce((p,q)=>p*(1+q),1)-1}; }
-function fitHtml(f,P,C){ if(f.loading) return `<p class="mut">Reading ${esc(f.t)}…</p>`; const s=fitStats(f.t,C); if(!s) return `<p class="mut">Not enough price history for ${esc(f.t)} to compare.</p>`;
+function fitHtml(f,P,C){ if(f.loading) return `<p class="mut skel">Reading ${esc(f.t)}…</p>`; const s=fitStats(f.t,C); if(!s) return `<p class="mut">Not enough price history for ${esc(f.t)} to compare.</p>`;
   const m=mmeRow(f.t), sc=S.scr&&S.scr.rows&&S.scr.rows.find(x=>x.t===f.t);
   const say=s.c<0.3?"a genuine diversifier":s.c<0.6?"partly overlapping":"close to what you already own";
   return `<div class="fitc"><b class="tk" data-go="${esc(f.t)}">${esc(f.t)}</b> is ${say}: correlation <b>${f2(s.c,2)}</b> with this portfolio over the last ${C.rets.length} sessions. Its own volatility is ${f0(s.volT*100)}%; adding it at 5% moves the portfolio's from ${f0(s.volNow*100)}% to <b>${f0(s.volNew*100)}%</b>. ${m?`MME: ${m.regime==="red"?"below":"above"} its flip, support ${f2(+m.support)}.`:""} ${sc?`Screener: trade ${esc(sc.ts??"--")}, invest ${esc(sc.is??"--")}, ${esc(sc.lab||"")}.`:""}
     <div style="margin-top:6px"><button class="mini" data-tkt="BUY" data-tkt-t="${esc(f.t)}" data-tkt-pf="${esc(P.id)}">Ticket for a 5% position</button>${P.editable?` <button class="mini" data-addfit="${esc(f.t)}" data-pf="${esc(P.id)}">Add to this watch portfolio at 5%</button>`:""}</div></div>`; }
-function rankHtml(R){ if(R.loading) return `<p class="mut">Reading ${R.done}/${R.n} MME names…</p>`;
+function rankHtml(R){ if(R.loading) return `<p class="mut skel">Reading ${R.done}/${R.n} MME names…</p>`;
   return `<table class="gtable" style="margin-top:8px"><thead><tr><th style="text-align:left">Name</th><th>Correlation</th><th>Vol at 5%</th><th>3M return</th><th style="text-align:left">MME</th></tr></thead><tbody>${R.rows.map(x=>`<tr><td><span class="tk" data-fitpick="${esc(x.t)}">${esc(x.t)}</span></td><td style="text-align:right">${f2(x.c,2)}</td><td style="text-align:right">${f0(x.volNew*100)}%</td><td style="text-align:right" class="${cls(x.ret)}">${pc1(x.ret)}</td><td>${x.m?`<span class="chip ${esc(x.m.regime)}">${x.m.regime==="red"?"below flip":"above flip"}</span>`:""}</td></tr>`).join("")}</tbody></table><p class="mut" style="font-size:12px">Lowest correlation first: the names that would spread this portfolio's risk the most.</p>`; }
 function editorHtml(P){ const m=S.pfModels.find(x=>x.id===P.id); if(!m) return ""; const d=S.editDraft&&S.editDraft.id===m.id?S.editDraft:(S.editDraft=JSON.parse(JSON.stringify(m)));
   const sum=d.holdings.reduce((a,h)=>a+(+h.w||0),0);
@@ -2597,7 +2696,7 @@ function openInbox(){ loadInbox(); const pend=pendingOrders(), al=(S.px.alerts||
   $("sheet").innerHTML=`<h3 id="mTitle">Inbox</h3>
     <div class="kick">Orders waiting for you</div>${pend.length?pend.map(t=>{ const o=orderFromTrade(t); return `<div class="ibx"><b>${esc(o.ticker)}</b> buy ${o.type==="LIMIT"?"limit "+f2(o.limit):"at market"} · stop ${f2(o.stop)} · arm ${esc(o.arm)} <button class="mini" data-route="order-${esc(o.id)}">Open ticket</button></div>`; }).join(""):'<p class="mut" style="font-size:13px">No MME orders today.</p>'}
     ${al.length?`<div class="kick">Live alerts</div>${al.map(a=>`<div class="ibx"><span class="num mut">${esc(fmtWhen(a.at))}</span> <b>${esc(a.ticker)}</b> ${esc(a.kind)} ${f2(+a.px)} <button class="mini" data-route="stock-${esc(String(a.ticker).toLowerCase())}">Chart</button></div>`).join("")}`:""}
-    <div class="kick">Phoenix notifications</div>${S.inbox&&S.inbox.loading?'<p class="mut">Reading…</p>':msgs.length?msgs.slice(0,15).map(m=>`<div class="ibx"><span class="num mut">${esc(fmtWhen(m.created_at))}</span> <b>${esc(m.title||"")}</b><div class="mut" style="font-size:12.5px">${esc(m.body||"")}</div><button class="mini" data-route="${esc(routeForMsg(m))}">Open</button></div>`).join(""):'<p class="mut" style="font-size:13px">None.</p>'}
+    <div class="kick">Phoenix notifications</div>${S.inbox&&S.inbox.loading?'<p class="mut skel">Reading…</p>':msgs.length?msgs.slice(0,15).map(m=>`<div class="ibx"><span class="num mut">${esc(fmtWhen(m.created_at))}</span> <b>${esc(m.title||"")}</b><div class="mut" style="font-size:12.5px">${esc(m.body||"")}</div><button class="mini" data-route="${esc(routeForMsg(m))}">Open</button></div>`).join(""):'<p class="mut" style="font-size:13px">None.</p>'}
     <p class="mut" style="font-size:12px">A notification link of the form <span class="num">…/artifact/…#order-12</span> opens the ticket for MME order 12; <span class="num">#stock-nvda</span>, <span class="num">#pf-lt</span> and <span class="num">#mission</span> open those pages.</p>
     <div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`;
   $("modal").classList.add("show"); }
@@ -2673,17 +2772,18 @@ function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!
     else if(ds!=null&&Math.abs(ds)<=0.25){ v=`At its support wall ${f2(+m.support)}: inside the MME entry zone.`; tone="green"; }
     else { v=`Above its flip${ds!=null?`, ${f2(ds,1)} EM over support ${f2(+m.support)}`:""}: MME waits for a pullback to the wall.`; tone="amber"; } }
   else v=`Not on the MME map, so there are no dealer levels for ${esc(sym)}.`;
-  const f=S.px.funnel, spx=f&&((f.data&&f.data.spx)||f.spx), chips=[];
-  if(spx&&spx.colour) chips.push(`<span class="chip ${spx.colour==="GREEN"?"green":spx.colour==="RED"?"red":"amber"}">SPX ${esc(spx.colour)}${spx.colour!=="GREEN"?" · MME opens nothing new":""}</span>`);
-  if(sc) chips.push(`<span class="chip">Screener · trade ${esc(sc.ts??"--")} · invest ${esc(sc.is??"--")}${sc.lab?" · "+esc(sc.lab):""} · gates ${esc(sc.g??"--")}/5${sc.bo?" · breakout":""}</span>`);
+  const f=S.px.funnel, spx=f&&((f.data&&f.data.spx)||f.spx), sig=[], chips=[];
+  const add=(k,t,c,a)=>sig.push(`<div class="sig ${c||""}"${a?" "+a:""}><span class="k"><i></i>${k}</span><span class="t">${t}</span></div>`);
+  if(spx&&spx.colour){ const c=spx.colour==="GREEN"?"green":spx.colour==="RED"?"red":"amber"; add("Market",`S&amp;P light ${c}${c!=="green"?": MME opens nothing new":""}`,c); }
+  if(sc) add("Screener",`Trade ${esc(sc.ts??"--")} · invest ${esc(sc.is??"--")}${sc.lab?" · "+esc(human(sc.lab)):""} · ${esc(sc.g??"--")}/5 gates${sc.bo?" · breakout":""}`,"");
   if(S.smart[sym]&&!S.smart[sym].err){ const cut=new Date(Date.now()-90*864e5).toISOString().slice(0,10), ev=smartEvents(sym).filter(e=>e.date>=cut), ib=ev.filter(e=>e.kind==="ins"&&e.side==="buy").length, is=ev.filter(e=>e.kind==="ins"&&e.side==="sell").length, pb=ev.filter(e=>e.kind==="pol").length;
-    if(ev.length) chips.push(`<span class="chip ${ib>is?"green":is>ib?"red":""}">90 days · insiders ${ib} buys / ${is} sells${pb?` · Congress ${pb}`:""}</span>`); }
-  if(m&&m.earnings) chips.push(`<span class="chip">${esc(m.earnings)}</span>`);
-  if(pick) chips.push(`<span class="chip" data-gotab="screener" data-scsub="options">Options screen · ${esc(pick.structure||"")} EV ${f2((+pick.ev_pct||0)*100,1)}%</span>`);
-  if(bk&&bk.body) chips.push(`<span class="chip amber">You hold ${f2(+bk.body.qty,0)} at ${f2(+bk.body.entry)}</span>`);
+    if(ev.length) add("Insiders, 90 days",`${ib} buy${ib===1?"":"s"}, ${is} sell${is===1?"":"s"}${pb?` · Congress ${pb}`:""}`,ib>is?"green":is>ib?"red":""); }
+  if(m&&m.earnings) add("Earnings",esc(m.earnings),"amber");
+  if(pick) add("Options screen",`${esc(pick.structure||"")} · EV ${f2((+pick.ev_pct||0)*100,1)}%`,"",'data-gotab="screener" data-scsub="options" role="button" tabindex="0"');
+  if(bk&&bk.body) add("Your position",`${f2(+bk.body.qty,0)} at ${f2(+bk.body.entry)}`,"blue");
   const oo=S.optOne[sym]; if(oo&&!oo.loading){ (oo.trades||[]).forEach(t=>{ const g=optGeom(t.legs,t.structure,t.credit); chips.push(`<button class="chip optchip" data-optopen="t:${esc(t.id)}">${t.role==="mine"?"My":"Test"} ${esc(g.st)} ${esc(g.sp??"")}${g.sp!=null&&g.sc!=null?"/":""}${esc(g.sc??"")} · exp ${esc(String(t.expiry).slice(5))} · opened ${esc(dLong(t.opened))}${t.pnl!=null?` · ${t.pnl>=0?"+":"−"}$${f0(Math.abs(+t.pnl))}`:""} · open in builder</button>`); });
     (oo.picks||[]).forEach((p,i)=>chips.push(`<button class="chip optchip pick" data-optopen="p:${i}">Pick ${esc(p.structure||"")} · ${esc(p.label||"")} · open in builder</button>`)); }
-  el.innerHTML=`<div class="pxv ${tone}"><b>Phoenix view</b><span>${v}</span><div class="pxchips">${chips.join("")}</div></div>`; }
+  el.innerHTML=`<div class="pxv ${tone}"><b>Phoenix view</b><span>${v}</span>${sig.length?`<div class="sigs">${sig.join("")}</div>`:""}${chips.length?`<div class="pxchips">${chips.join("")}</div>`:""}</div>`; }
 function registerChecksV8(){
   PXCore.addCheck("price_sources","IBKR vs Phoenix 5-minute prices",()=>{ if(!S.live||!S.pq) return null; const bad=[]; let n=0; for(const s of WATCH){ const a=S.wl[s]&&S.wl[s].last, b=S.pq[s]&&+S.pq[s].last; if(!a||!b) continue; n++; if(Math.abs(a/b-1)>0.01) bad.push(`${s} ${f2(a)} vs ${f2(b)}`); }
     return !n?null:bad.length?{status:"warn",detail:`${bad.length} of ${n} differ by more than 1% (Phoenix may be between runs): ${bad.slice(0,4).join("; ")}`}:{status:"ok",detail:`${n} names agree within 1%`}; });

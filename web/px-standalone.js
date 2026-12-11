@@ -55,17 +55,28 @@
   let signedIn; const ready = new Promise(res => { signedIn = res; });
   function gate() {
     const d = document.createElement("div"); d.id = "pxsGate";
-    d.innerHTML = `<style>#pxsGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#14120C;color:#F2EDE4;font:15px system-ui,-apple-system,sans-serif}
-      #pxsGate .b{width:min(360px,90vw);padding:26px;border:1px solid #3a3426;border-radius:14px;background:#1c1912}#pxsGate h1{font:700 26px Georgia,serif;margin:0 0 4px}#pxsGate p{color:#b9ae98;margin:0 0 16px;font-size:13.5px;line-height:1.45}
-      #pxsGate input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px;border-radius:9px;border:1px solid #4a4231;background:#14120C;color:#F2EDE4;font-size:16px}
-      #pxsGate button{width:100%;padding:12px;border-radius:9px;border:0;background:#D3772F;color:#fff;font-weight:700;font-size:15px;margin:0 0 8px;cursor:pointer}#pxsGate button.alt{background:transparent;border:1px solid #4a4231;color:#F2EDE4;font-weight:500}
-      #pxsGate .err{color:#ff8a7a;font-size:13px;min-height:18px}</style>
-      <div class="b"><h1>Phoenix<span style="color:#D3772F">.</span> Terminal</h1><p>Sign in with the e-mail Phoenix knows you by. Read-only: no order can be sent from here.</p>
+    d.innerHTML = `<style>#pxsGate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#F5F4F0;color:#1D1D1F;font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:20px}
+      #pxsGate .b{width:min(380px,100%);padding:32px 28px 24px;border-radius:24px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 40px rgba(0,0,0,.08);animation:pxsIn .5s cubic-bezier(.22,.8,.24,1) both}
+      @keyframes pxsIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
+      #pxsGate .kick{font:500 12.5px inherit;font-family:inherit;color:#6E6E73;margin:0 0 6px}
+      #pxsGate h1{font:700 30px -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+      #pxsGate h1 span{color:#0A66E4}
+      #pxsGate p{color:#6E6E73;margin:0 0 20px;font-size:14px;line-height:1.5}
+      #pxsGate input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:13px 14px;border-radius:12px;border:1px solid transparent;background:#F2F2F4;color:#1D1D1F;font-size:17px;outline:none;transition:border-color .2s,background .2s}
+      #pxsGate input:focus{background:#fff;border-color:#0A66E4;box-shadow:0 0 0 4px rgba(10,102,228,.12)}
+      #pxsGate button{width:100%;padding:13px;border-radius:999px;border:0;background:#0A66E4;color:#fff;font-weight:600;font-size:16px;margin:6px 0 8px;cursor:pointer;transition:transform .12s,background .2s}
+      #pxsGate button:active{transform:scale(.97)}
+      #pxsGate button.alt{background:#F2F2F4;color:#1D1D1F;font-weight:500;margin-top:0}
+      #pxsGate .err{color:#D63B32;font-size:13px;min-height:18px;margin-top:4px}
+      #pxsGate .foot{display:flex;align-items:center;gap:6px;justify-content:center;color:#8E8E93;font-size:12.5px;margin-top:14px}
+      #pxsGate .foot i{width:6px;height:6px;border-radius:50%;background:#1F8F4E}
+      @media(prefers-color-scheme:dark){#pxsGate{background:#000;color:#F5F5F7}#pxsGate .b{background:#1C1C1E;box-shadow:none}#pxsGate input,#pxsGate button.alt{background:#2C2C2E;color:#F5F5F7}#pxsGate input:focus{background:#1C1C1E}#pxsGate button{background:#3B8BFF}#pxsGate h1 span{color:#3B8BFF}}</style>
+      <div class="b"><div class="kick">Members\u2019 terminal</div><h1>Phoenix<span>.</span></h1><p>Sign in with the e-mail Phoenix knows you by. Read-only: no order can be sent from here.</p>
       <input id="pxsE" type="email" autocomplete="username" placeholder="E-mail" value="${esc((sess && sess.email) || "")}">
       <input id="pxsP" type="password" autocomplete="current-password" placeholder="Password">
       <button id="pxsGo">Sign in</button><button class="alt" id="pxsCode">E-mail me a sign-in code instead</button>
       <div id="pxsCodeRow" style="display:none"><input id="pxsC" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code"><button id="pxsVer">Sign in with the code</button></div>
-      <div class="err" id="pxsErr"></div></div>`;
+      <div class="err" id="pxsErr"></div><div class="foot"><i></i>Read-only \u00b7 private to Phoenix members</div></div>`;
     document.body.appendChild(d);
     const $ = id => document.getElementById(id), err = m => { $("pxsErr").textContent = m || ""; };
     const done = s => { if (!s) return err("No session in the reply."); d.remove(); signedIn(s); };
