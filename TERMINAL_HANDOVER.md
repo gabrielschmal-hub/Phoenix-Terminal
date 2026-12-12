@@ -165,6 +165,11 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**v40 (12 Dec) · sidebar and Analysis**
+- Collapsible sidebar above 1100 px (iPad landscape, computers): button `#railTog` next to the logo, or the \\ key. Collapsed = 64 px icon rail with page icons and Settings; state in localStorage `pxt_railc` (html class `railC`).
+- The Analysis button and panel exist only on Stocks and Options (`anaSync` in `renderTabs`; `setAna` refuses to open elsewhere).
+- Tapping a ticker in the sidebar watchlist opens its stock page from any page; on Options it stays on that ticker's options.
+
 **v39 (12 Dec) · Gabriel's iPhone review**
 - The ticker header (`#quote`) shows only on Stocks and Options (html class `qHide` on every other page, phone included).
 - Mission Control markets keep their sparklines on the phone.

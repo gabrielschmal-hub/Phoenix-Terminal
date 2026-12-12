@@ -1287,6 +1287,29 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
   .pstrip>div{border-left:0!important;padding:0 10px 0 0!important}.pstrip>div:nth-child(even){border-left:1px solid var(--line)!important;padding-left:14px!important}
   .pstrip b{font-size:18px!important}
 }
+/* v40 · collapsible sidebar (iPad landscape and computer) */
+#railTog{display:none}
+@media(min-width:1101px){
+  #railTog{display:grid;place-items:center;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--inkLight);cursor:pointer;margin-left:auto;flex:none}
+  #railTog:hover{background:var(--fill)}#railTog svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .app{transition:grid-template-columns .28s cubic-bezier(.2,.8,.3,1)}
+  html.railC .app{grid-template-columns:64px minmax(0,1fr)!important}
+  html.railC .app.anaOpen{grid-template-columns:64px minmax(0,1fr) 300px!important}
+  html.railC .rail{padding:16px 8px!important;align-items:center;overflow:hidden}
+  html.railC .rail .brand{flex-direction:column;gap:10px;align-items:center}
+  html.railC .rail .brand>div,html.railC #qsPh,html.railC #symForm,html.railC .wlbox,html.railC .railfoot>*:not(#setBtn){display:none!important}
+  html.railC #railTog{margin:0}
+  html.railC .sidenav{margin:4px 0 0;width:100%}
+  html.railC .sidenav #tabSeg>button{justify-content:center;padding:0;min-height:40px;gap:0}
+  html.railC .sidenav #tabSeg>button>*:not(.ni){display:none!important}
+  html.railC .sidenav #tabSeg>button{font-size:0!important}
+  html.railC .sidenav.col #tabSeg>button:not(.on):not(.moreTab){height:40px!important;opacity:1!important;pointer-events:auto!important}
+  html.railC .sidenav #tabSeg>.ind{left:4px!important;right:4px!important}
+  html.railC .sidenav #tabSeg .ni{width:21px;height:21px}
+  html.railC .railfoot{margin-top:auto;align-items:center}
+  html.railC #setBtn{font-size:0!important;width:40px;height:40px;padding:0!important;display:grid;place-items:center}
+  html.railC #setBtn svg{margin:0!important}
+}
 </style>
 </head>
 <body>
@@ -4041,6 +4064,23 @@ function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closes
   $("gexPhLeg").textContent=net?"Green: dealers long gamma at that strike (they damp moves). Red: short gamma (they amplify them). The three biggest strikes are in bold.":"Green: call gamma. Red: put gamma. The three biggest strikes are in bold.";
 }
 addEventListener("resize",()=>{ if(S._gexLast!==undefined) chart.setGex(S._gexLast); try{ updateGex(); }catch(e){} });
+/* ================= v40 · collapsible sidebar, Analysis only on Stocks and Options, watchlist taps open the stock page ================= */
+(function(){ const br=document.querySelector(".rail .brand"); if(!br||$("railTog")) return; const b=document.createElement("button"); b.id="railTog"; b.type="button";
+  b.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg>`; br.appendChild(b);
+  const set=c=>{ document.documentElement.classList.toggle("railC",c); b.title=c?"Show the sidebar":"Hide the sidebar"; b.setAttribute("aria-label",b.title); b.setAttribute("aria-expanded",String(!c)); try{ localStorage.setItem("pxt_railc",c?"1":"0"); }catch(e){}
+    for(const t of document.querySelectorAll("#tabSeg>button[data-t]")){ const l=(t.querySelector(".tl")||t).textContent.trim(); if(c) t.setAttribute("title",l); else if(t.getAttribute("title")===l) t.removeAttribute("title"); }
+    setTimeout(()=>{ try{ chart.resize(); navTrack&&navTrack(320); }catch(e){} },300); };
+  let c=false; try{ c=localStorage.getItem("pxt_railc")==="1"; }catch(e){} set(c);
+  b.addEventListener("click",()=>set(!document.documentElement.classList.contains("railC")));
+  document.addEventListener("keydown",e=>{ if(e.key!=="\\"||e.metaKey||e.ctrlKey||e.altKey) return; const a=document.activeElement; if(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable)) return; e.preventDefault(); b.click(); });
+  KEYS.splice(KEYS.length-2,0,["\\","Hide or show the sidebar"]); })();
+/* Analysis belongs to a ticker: only Stocks and Options show the button and the panel */
+function anaSync(){ const ok=S.tab==="chart"||S.tab==="options", btn=$("anaBtn"); if(btn) btn.style.display=ok?"":"none"; const was=$("app").classList.contains("anaOpen"), want=ok&&anaOpen; if(was!==want){ $("app").classList.toggle("anaOpen",want); if(want) renderAna(); setTimeout(()=>{ try{ chart.resize(); }catch(e){} },30); } }
+renderTabs=(function(orig){ return function(){ orig(); try{ anaSync(); }catch(e){} }; })(renderTabs);
+setAna=(function(orig){ return function(o){ if(o&&S.tab!=="chart"&&S.tab!=="options") return; orig(o); }; })(setAna);
+anaSync();
+/* a ticker tapped in the sidebar always opens its stock page (Options keeps you on that ticker's options) */
+document.addEventListener("click",e=>{ const b=e.target.closest("#wl button[data-s]"); if(!b||e.target.closest(".rm,[data-wlrm]")||S._wlDragged) return; if(S.tab!=="chart"&&S.tab!=="options"){ S.tab="chart"; S.asset="stock"; if(b.dataset.s===S.sym){ renderAll(); setTimeout(()=>chart.resize(),0); } } },true);
 }
 </script>
 </body>
