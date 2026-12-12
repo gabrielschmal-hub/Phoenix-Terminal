@@ -565,7 +565,7 @@ th{background:var(--card)}
   #tabSeg button{font-size:12px;padding:0 2px;overflow:hidden;text-overflow:ellipsis;min-height:44px}
   .wl .wlg{width:auto;flex:none;border:0;padding:0 6px 0 2px;align-self:center;font-size:10.5px}
   .wl .wlg .sp,.wl .wlg .x{display:none}
-  .mrow{grid-template-columns:minmax(0,1fr) 84px 80px}.mrow svg{display:none}
+  .mrow{grid-template-columns:minmax(0,1fr) 52px 70px 78px;gap:8px}.mrow svg{width:52px;height:22px}.mrow .pill{font-size:12.5px;padding:3px 7px}
   .act{flex-wrap:wrap}.act .review{width:100%}
   .stat3{grid-template-columns:1fr}
   .mc-head h1{font-size:28px}.mc .brief h2{font-size:22px}
@@ -1269,6 +1269,24 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 html.rm .pxIn .panel,html.rm .pxWipe canvas,html.rm .pxIn .pxDraw{animation:none}
 @media (max-width:700px){.trkm b{font-size:16px}.trkg{grid-template-columns:1fr}}
 .panel.pnudge{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;padding:12px 44px 12px 16px!important;position:relative;text-align:left}.pnudge>div{flex:1}.pnudge p{margin:2px 0 0;font-size:13px}.pnudge .pnMsg:empty{display:none}
+/* v39 */
+html.qHide #quote{display:none!important}
+tr.hold{cursor:pointer}tr.hold:hover td{background:rgba(127,127,127,.05)}tr.hold td:first-child .tk{text-decoration:none}
+tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);font-size:18px;line-height:1;margin-top:-22px}
+.hsh-t{display:flex;align-items:center;gap:12px;margin-bottom:12px}.hsh-t .tlogo{width:40px!important;height:40px!important;border-radius:10px!important}
+.hsg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 12px;margin-bottom:12px}.hsg span{display:block;font-size:12px;color:var(--inkLight)}.hsg b{font:600 17px var(--sans);font-variant-numeric:tabular-nums}
+.hsline{display:block;width:100%;height:80px}
+.hsadv details>summary{display:none}.hsadv details{border:0}
+.qx{order:7;flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 18px;padding:10px 0 2px;border-top:1px solid var(--line);margin-top:4px}
+.qx span{display:block;font-size:12px;color:var(--inkLight)}.qx b{display:block;font:600 16px var(--sans);font-variant-numeric:tabular-nums}.qx small{display:block;font-size:11.5px;color:var(--inkFade);line-height:1.3}
+#gexPhSvg{display:block;width:100%}#gexPh{padding:14px 16px!important}
+@media(max-width:700px){
+  .qx{display:none;grid-template-columns:1fr 1fr;gap:12px 14px}#quote.qopen .qx{display:grid}
+  .hsg{grid-template-columns:repeat(2,1fr)}
+  .pstrip{grid-template-columns:1fr 1fr!important;gap:14px 0!important;padding:14px 0!important}
+  .pstrip>div{border-left:0!important;padding:0 10px 0 0!important}.pstrip>div:nth-child(even){border-left:1px solid var(--line)!important;padding-left:14px!important}
+  .pstrip b{font-size:18px!important}
+}
 </style>
 </head>
 <body>
@@ -1895,7 +1913,7 @@ function navLater(){ clearTimeout(NAV.t); if(!navWide()) return; NAV.t=setTimeou
 function renderTabs(){
   for(const b of $("tabSeg").children) b.classList.toggle("on",b.dataset.t===S.tab);
   for(const [t,id] of [["markets","mkTab"],["screener","scTab"],["chart","chartTab"],["options","optTab"],["mme","mmeTab"],["tests","tsTab"],["portfolio","pfTab"],["research","rsTab"]]) $(id).style.display=S.tab===t?"flex":"none";
-  $("quote").style.display=(S.tab==="markets"||S.tab==="screener"||S.tab==="tests"||S.tab==="portfolio")?"none":"";
+  { const qh=S.tab!=="chart"&&S.tab!=="options"; $("quote").style.display=qh?"none":""; document.documentElement.classList.toggle("qHide",qh); }
   $("optTab").classList.toggle("nolive",!S.live&&!OWN()); $("optTab").classList.toggle("curveview",S.view==="curve"&&S.legs.length>0);
   if(S.tab==="options"&&((S.live&&S.conid)||OWN())&&!S.loadingChain&&(S.expsFor!==S.sym||(S.exps.length&&S.chainFor!==S.sym+":"+S.expId))){ S.loadingChain=true; setTimeout(()=>ensureOptions().finally(()=>S.loadingChain=false),0); }
   syncHash();
@@ -2581,7 +2599,7 @@ function renderSmart(){
   if(!S.mcp){ el.innerHTML=`<div class="empty">Smart money appears when Supabase is connected.</div>`; return; }
   const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty skel">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
   if(d.err){ el.innerHTML=`<div class="warn">${esc(d.err)}</div>`; return; }
-  const bars=S.daily||[], ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
+  let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); if(!bars.length&&OWN()&&!(S.hist[tk]&&S.hist[tk].loading)) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
   const funds=Array.isArray(d.funds)?d.funds:[], lq=funds.map(f=>f.quarter).sort().slice(-1)[0], fq=funds.filter(f=>f.quarter===lq), cnt=a=>fq.filter(f=>f.action===a).length;
   const top=fq.slice().sort((a,b)=>(+b.value_usd||0)-(+a.value_usd||0)).slice(0,6);
   $("smNote").textContent=`${ev.length} filings · Form 4 ${esc(d.asof?.ins?String(d.asof.ins).slice(0,10):"")} · Congress ${esc(d.asof?.pol?String(d.asof.pol).slice(0,10):"")}`;
@@ -3172,8 +3190,7 @@ function mcPortfolioHtml(){
   const list=allPfs();
   if(!list.length) return `<div class="panel" style="padding:12px 14px"><b style="font:700 16px var(--serif)">Your portfolio</b><p class="mut" style="font-size:13px">Reading your portfolios… <button class="mini" data-pfnew="example">Start from SPY · AAPL · gold · BTC · bonds</button></p></div>`;
   const P=list.find(p=>p.id===S.mcPf)||list[0]; S.mcPf=P.id; ensureHists(P); const C=computePf(P);
-  const rows=C.rows.map(r=>`<tr><td><span class="sw" style="background:${r.col}"></span><span class="tk" data-go="${esc(r.h.t)}">${esc(r.h.t)}</span><div class="mut" style="font-size:12px">${esc(HOR_L[r.h.horizon]||"")} · ${esc(KIND_L[KIND(r.h.t)])}</div></td><td style="text-align:right">${pc(r.wNow)}</td>${perfCell(r.p&&r.p.d)}${perfCell(r.p&&r.p.w)}${perfCell(r.p&&r.p.m)}<td style="text-align:right" class="${cls(r.pnl)}">${moneyS(r.pnl,P.ccy)}</td></tr>
-    <tr class="advrow"><td colspan="6"><details><summary>What to do if… · ${esc(r.h.t)}</summary>${adviceHtml(r,P)}</details></td></tr>`).join("");
+  const rows=C.rows.map(r=>`<tr class="hold" data-hold="${advReg(r,P)}"><td><span class="sw" style="background:${r.col}"></span><span class="tk">${esc(r.h.t)}</span><div class="mut" style="font-size:12px">${esc(HOR_L[r.h.horizon]||"")} · ${esc(KIND_L[KIND(r.h.t)])}</div></td><td style="text-align:right">${pc(r.wNow)}</td>${perfCell(r.p&&r.p.d)}${perfCell(r.p&&r.p.w)}${perfCell(r.p&&r.p.m)}<td style="text-align:right" class="${cls(r.pnl)}">${moneyS(r.pnl,P.ccy)}</td></tr>`).join("");
   return `<div class="panel mcpf"><div class="tools" style="padding:12px 14px 4px"><b style="font:700 18px var(--serif)">Your portfolio</b><div class="pills">${list.map(p=>`<button data-mcpf="${esc(p.id)}" class="${p.id===P.id?"on":""}">${esc(p.name)}</button>`).join("")}</div><span class="sp"></span><button class="mini" data-route="pf-${esc(P.id)}">Open full page &#8594;</button></div>
     <div class="mcpf-b"><div class="mcpf-pie">${donut(C.rows)}<div class="pfv"><b>${money(C.tot,P.ccy)}</b><span>${esc(P.note)}</span></div></div>
     <div style="min-width:0"><div class="fgrid" style="margin-top:0"><div><span>Today</span><b class="${cls(C.d)}">${pc1(C.d)}</b></div><div><span>This week</span><b class="${cls(C.w)}">${pc1(C.w)}</b></div><div><span>This month</span><b class="${cls(C.m)}">${pc1(C.m)}</b></div><div><span>P&amp;L</span><b class="${cls(C.pnl)}">${moneyS(C.pnl,P.ccy)}</b></div></div>
@@ -3185,9 +3202,8 @@ function etfHtml(P){
   ensureHists(P); const C=computePf(P), byKind={}; C.rows.forEach(r=>{ const k=KIND_L[KIND(r.h.t)]; byKind[k]=(byKind[k]||0)+r.wNow; });
   const others=C.rows.filter(r=>r.wNow>0&&C.rets.length>20).map(r=>r.h.t);
   const rows=C.rows.map(r=>{ const drift=r.h.target!=null?r.wNow-r.h.target:null;
-    return `<tr><td><span class="sw" style="background:${r.col}"></span><span class="tk" data-go="${esc(r.h.t)}">${esc(r.h.t)}</span>${r.h.name?`<div class="mut" style="font-size:12px">${esc(r.h.name)}</div>`:""}</td><td>${esc(HOR_L[r.h.horizon]||"")}</td><td style="text-align:right">${pc(r.wNow)}</td><td style="text-align:right">${r.h.target!=null?pc(r.h.target):"--"}</td><td style="text-align:right" class="${drift!=null&&Math.abs(drift)>((S.pfe&&S.pfe.pp&&S.pfe.pp.rules&&S.pfe.pp.rules.drift_band)||0.05)?"dn":""}">${drift==null?"--":(drift>0?"+":"")+f2(drift*100,1)+" pt"}</td><td style="text-align:right">${money(r.mv,P.ccy)}</td><td style="text-align:right">${f2(r.p&&r.p.last)}</td>${perfCell(r.p&&r.p.d)}${perfCell(r.p&&r.p.w)}${perfCell(r.p&&r.p.m)}${perfCell(r.p&&r.p.m3)}<td style="text-align:right" class="${cls(r.pnl)}">${moneyS(r.pnl,P.ccy)}</td>
-      <td style="white-space:nowrap"><button class="mini" data-tkt="BUY" data-tkt-t="${esc(r.h.t)}" data-tkt-pf="${esc(P.id)}">Buy</button> <button class="mini" data-tkt="SELL" data-tkt-t="${esc(r.h.t)}" data-tkt-pf="${esc(P.id)}">Sell</button></td></tr>
-      <tr class="advrow"><td colspan="13"><details><summary>What to do if… · ${esc(r.h.t)}</summary>${adviceHtml(r,P)}</details></td></tr>`; }).join("");
+    return `<tr class="hold" data-hold="${advReg(r,P)}"><td><span class="sw" style="background:${r.col}"></span><span class="tk">${esc(r.h.t)}</span>${r.h.name?`<div class="mut" style="font-size:12px">${esc(r.h.name)}</div>`:""}</td><td>${esc(HOR_L[r.h.horizon]||"")}</td><td style="text-align:right">${pc(r.wNow)}</td><td style="text-align:right">${r.h.target!=null?pc(r.h.target):"--"}</td><td style="text-align:right" class="${drift!=null&&Math.abs(drift)>((S.pfe&&S.pfe.pp&&S.pfe.pp.rules&&S.pfe.pp.rules.drift_band)||0.05)?"dn":""}">${drift==null?"--":(drift>0?"+":"")+f2(drift*100,1)+" pt"}</td><td style="text-align:right">${money(r.mv,P.ccy)}</td><td style="text-align:right">${f2(r.p&&r.p.last)}</td>${perfCell(r.p&&r.p.d)}${perfCell(r.p&&r.p.w)}${perfCell(r.p&&r.p.m)}${perfCell(r.p&&r.p.m3)}<td style="text-align:right" class="${cls(r.pnl)}">${moneyS(r.pnl,P.ccy)}</td>
+      <td style="white-space:nowrap"><button class="mini" data-tkt="BUY" data-tkt-t="${esc(r.h.t)}" data-tkt-pf="${esc(P.id)}">Buy</button> <button class="mini" data-tkt="SELL" data-tkt-t="${esc(r.h.t)}" data-tkt-pf="${esc(P.id)}">Sell</button></td></tr>`; }).join("");
   const reb=P.src!=="ibkr"?C.rows.filter(r=>r.h.target!=null&&r.p&&r.p.last).map(r=>({t:r.h.t,amt:(r.h.target-r.wNow)*C.tot,px:r.p.last})).filter(x=>Math.abs(x.amt)>C.tot*0.005):[];
   const src=[...new Set(C.rows.map(r=>r.p&&r.p.src).filter(Boolean))].join(" · ");
   const fit=S.fit[P.id]||{}, rank=S.fitRank&&S.fitRank.id===P.id?S.fitRank:null;
@@ -3960,6 +3976,71 @@ function pushNudgeHtml(){ pushCheck(); let hid=false; try{ hid=localStorage.getI
 document.addEventListener("click",e=>{ if(e.target.closest("[data-pnx]")){ try{ localStorage.setItem("pxt_pushnudge","1"); }catch(x){} const n=document.querySelector(".pnudge"); if(n) n.remove(); }
   const b=e.target.closest("[data-pnon]"); if(b&&window.PXS&&PXS.pushOn){ const m=document.querySelector(".pnudge .pnMsg"); b.disabled=true; PXS.pushOn().then(t=>{ S.pushSub="on"; if(m) m.textContent=t; b.remove(); }).catch(x=>{ if(m) m.textContent=x.message||String(x); b.disabled=false; }); } });
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; const pn=pushNudgeHtml(); if(pn&&!host.querySelector(".pnudge")){ const a=host.querySelector(".since")||host.querySelector(".mc-head"); if(a) a.insertAdjacentHTML("afterend",pn); } }; })(renderMarkets);
+/* ================= v39 · holding sheets, key numbers on the stock page, phone GEX card ================= */
+/* --- portfolio holdings: tap a row to open its own sheet (numbers, 3-month line, the "what to do if" plan, buttons) */
+const ADV={}; let _advN=0;
+function advReg(r,P){ const k="h"+(++_advN); ADV[k]={r,P}; if(_advN>4000){ for(const x of Object.keys(ADV).slice(0,2000)) delete ADV[x]; } return k; }
+function holdLine(t){ const b=(S.hist[t]&&S.hist[t].bars||[]).slice(-63); if(b.length<2) return ""; const c=b.map(x=>+x.c), lo=Math.min(...c), hi=Math.max(...c), up=c[c.length-1]>=c[0];
+  return `<svg class="hsline" viewBox="0 0 300 80" preserveAspectRatio="none"><path d="${c.map((v,i)=>(i?"L":"M")+(i/(c.length-1)*300).toFixed(1)+","+(74-(v-lo)/((hi-lo)||1)*68).toFixed(1)).join(" ")}" fill="none" stroke="${up?"var(--green)":"var(--red)"}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="mut" style="font-size:11.5px;display:flex;justify-content:space-between"><span>3 months</span><span>${f2(lo)} – ${f2(hi)}</span></div>`; }
+function holdSheet(k){ const o=ADV[k]; if(!o) return; const {r,P}=o, p=r.p||{}, h=r.h, pc1_=v=>v==null||!isFinite(v)?"--":(v>=0?"+":"")+f2(v*100,1)+"%";
+  const st=(l,v,c="")=>`<div><span>${l}</span><b class="${c}">${v}</b></div>`;
+  $("sheet").innerHTML=`<div class="hsh"><div class="hsh-t">${typeof logoHtml==="function"?logoHtml(h.t):""}<div><h3 id="mTitle" style="margin:0">${esc(h.t)}</h3><div class="mut" style="font-size:13px">${esc(h.name||"")}${h.name?" · ":""}${esc(HOR_L[h.horizon]||"")} · ${esc(KIND_L[KIND(h.t)])}</div></div></div>
+    <div class="hsg">${st("Weight",pc(r.wNow))}${st("Price",p.last!=null?f2(p.last):"--")}${st("Today",pc1_(p.d),cls(p.d))}${st("Week",pc1_(p.w),cls(p.w))}${st("Month",pc1_(p.m),cls(p.m))}${st("3 months",pc1_(p.m3),cls(p.m3))}${st("From 90-day high",pc1_(p.dd),cls(p.dd))}${st("P&amp;L",moneyS(r.pnl,P.ccy),cls(r.pnl))}</div>
+    ${holdLine(h.t)}<div class="kick" style="margin-top:14px">What to do if…</div><div class="hsadv">${adviceHtml(r,P)}</div>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:14px;flex-wrap:wrap">${okTk(h.t)?`<button class="mini" data-hsgo="${esc(h.t)}">Open stock page</button>`:""}${P.src!=="ibkr"?`<button class="mini" data-tkt="BUY" data-tkt-t="${esc(h.t)}" data-tkt-pf="${esc(P.id)}">Buy</button><button class="mini" data-tkt="SELL" data-tkt-t="${esc(h.t)}" data-tkt-pf="${esc(P.id)}">Sell</button>`:""}<button id="mClose" data-hsx>Close</button></div></div>`;
+  $("modal").classList.add("show"); const d=$("sheet").querySelector(".hsadv details"); if(d) d.open=true; }
+document.addEventListener("click",e=>{ const x=e.target.closest("[data-hsx]"); if(x){ $("modal").classList.remove("show"); return; }
+  const g=e.target.closest("[data-hsgo]"); if(g){ $("modal").classList.remove("show"); location.hash="stock-"+g.dataset.hsgo.toLowerCase(); return; }
+  const tr=e.target.closest("tr.hold[data-hold]"); if(!tr||e.target.closest("button,a,input,select")) return; holdSheet(tr.dataset.hold); });
+
+/* --- key numbers on the stock page: volatility, Phoenix's dealer levels, range and size */
+S.vol=S.vol||{};
+function volFor(tk){ if(!S.mcp||S.vol[tk]!==undefined) return S.vol[tk]; S.vol[tk]=null; PXCore.get("vol",tk).then(r=>{ S.vol[tk]=(r&&r[0])||false; if(S.sym===tk) renderQuote(); }).catch(()=>{ S.vol[tk]=false; }); return null; }
+function quoteExtra(tk){ const v=volFor(tk)||{}, m=(S.mme&&S.mme.rows&&S.mme.rows[tk])||{}, fin=(S.fin&&S.fin[tk])||{}, hb=(S.hist[tk]&&S.hist[tk].bars)||null; if(!hb&&OWN()&&!S.hist[tk]) histFor(tk).then(()=>{ if(S.sym===tk) renderQuote(); });
+  const px=S.live?S.spot:((S.wl[tk]||{}).last??m.spot??null), out=[], cell=(l,val,sub,c="")=>out.push(`<div><span>${l}</span><b class="${c}">${val}</b>${sub?`<small>${sub}</small>`:""}</div>`);
+  const iv=v.iv30!=null?+v.iv30*100:null, hv=v.hv30!=null?+v.hv30:null;
+  if(iv!=null){ const lo=v.iv_lo!=null?+v.iv_lo*100:null, hi=v.iv_hi!=null?+v.iv_hi*100:null, rk=lo!=null&&hi>lo?Math.round((iv-lo)/(hi-lo)*100):null; cell("IV 30-day",f2(iv,0)+"%",rk!=null?`rank ${rk} of 100 since ${esc(dShort(v.since))}`:""); }
+  if(hv!=null) cell("Realised vol",f2(hv,0)+"%",iv!=null?(iv>hv*1.1?"options pricing more movement":iv<hv*0.9?"options pricing less movement":"in line with options"):"30-day");
+  if(m.em!=null){ const em=+m.em; cell("Expected move","±"+f2(em),px?`about ${f2(em/px*100,1)}% a day`:"one day"); }
+  if(m.support!=null) cell("Support",f2(+m.support),px?`${f2((+m.support/px-1)*100,1)}% away`:"","up");
+  if(m.resist!=null) cell("Resistance",f2(+m.resist),px?`${f2((+m.resist/px-1)*100,1)}% away`:"","dn");
+  if(m.flip!=null) cell("Gamma flip",f2(+m.flip),m.net_gex_B!=null?`net GEX ${+m.net_gex_B>=0?"+":"−"}$${f2(Math.abs(+m.net_gex_B),2)}B`:"");
+  if(hb&&hb.length>60){ const yr=hb.slice(-252), lo=Math.min(...yr.map(b=>b.l??b.c)), hi=Math.max(...yr.map(b=>b.h??b.c)), last=px??yr[yr.length-1].c; cell("52-week range",`${f2(lo,lo>100?0:2)} – ${f2(hi,hi>100?0:2)}`,`${f2((last/hi-1)*100,1)}% from the high`);
+    const tr=hb.slice(-15).filter(b=>b.h!=null&&b.l!=null); if(tr.length>5){ const atr=tr.reduce((a,b)=>a+b.h-b.l,0)/tr.length; cell("Average range",f2(atr),last?`${f2(atr/last*100,1)}% a day, 14 days`:"14 days"); } }
+  const mc=fin.mcap_B!=null?+fin.mcap_B:null; if(mc!=null) cell("Market cap",mc>=1000?"$"+f2(mc/1000,2)+"T":"$"+f2(mc,mc>=100?0:1)+"B",fin.industry?esc(fin.industry):"");
+  if(fin.pe!=null) cell("P/E",f2(+fin.pe,1),"trailing");
+  return out.length?`<div class="qx">${out.join("")}</div>`:""; }
+renderQuote=(function(orig){ return function(){ orig(); try{ const q=$("quote"); if(!q||q.querySelector(".qx")) return; const h=quoteExtra(S.sym); if(!h) return; const tr=q.querySelector(".qtrade"); if(tr) tr.insertAdjacentHTML("afterend",h); else q.insertAdjacentHTML("beforeend",h); }catch(e){} }; })(renderQuote);
+
+/* --- phone: the GEX profile moves out of the chart into its own card below it, like the MME page */
+const PHONE_GEX="(max-width:700px)";
+chart.setGex=(function(orig){ return function(g){ S._gexLast=g; orig.call(chart,matchMedia(PHONE_GEX).matches?null:g); }; })(chart.setGex);
+updateGex=(function(orig){ return function(){ orig(); try{ const ph=matchMedia(PHONE_GEX).matches, sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src], gs=gammaState(sym);
+  gexCard(ph&&src!=="off"&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.live&&S.spot?S.spot:(d.spot||(S.wl[sym]||{}).last||S.spot),flip:gs?gs.flip:d.flip,regime:gs?(gs.pos?"pos":"neg"):null}:null); }catch(e){} }; })(updateGex);
+function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closest(".panel"); if(!host) return;
+  if(!g||!g.rows||!g.rows.length){ if(el) el.remove(); return; }
+  if(!el){ host.insertAdjacentHTML("afterend",`<div class="panel" id="gexPh"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Dealer gamma</b><span class="mut" id="gexPhNote" style="font-size:12px"></span><span style="flex:1"></span><span id="gexPhReg"></span></div><svg id="gexPhSvg"></svg><div class="mut" id="gexPhLeg" style="font-size:12px;margin-top:6px"></div></div>`); el=$("gexPh"); }
+  const net=g.mode!=="gross", spot=+g.spot||S.spot||0, m=(S.mme&&S.mme.rows&&S.mme.rows[S.sym])||{}, em=+m.em||spot*0.02;
+  const lo=spot-Math.max(em*4,spot*0.06), hi=spot+Math.max(em*4,spot*0.06);
+  let rows=g.rows.filter(r=>r.K>=lo&&r.K<=hi).sort((a,b)=>b.K-a.K); if(rows.length>34){ const f=Math.ceil(rows.length/34), by={}; for(const r of rows){ const k=Math.floor(rows.indexOf(r)/f); const o=by[k]=by[k]||{K:0,c:0,p:0,n:0}; o.K+=r.K; o.c+=r.c; o.p+=r.p; o.n++; } rows=Object.values(by).map(o=>({K:o.K/o.n,c:o.c,p:o.p})); }
+  if(!rows.length){ el.remove(); return; }
+  $("gexPhNote").textContent=(g.label||"")+(net?" · net":" · puts | calls");
+  $("gexPhReg").innerHTML=g.regime?`<span class="pill ${g.regime==="pos"?"up":"dn"}">${g.regime==="pos"?"Positive gamma":"Negative gamma"}</span>`:"";
+  const svg=$("gexPhSvg"), W=svg.clientWidth||340, rh=16, H=rows.length*rh+12, lab=52, cx=net?lab+(W-lab)/2:lab+(W-lab)/2, half=(W-lab)/2-8;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px";
+  const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p))), y=i=>6+i*rh+rh/2;
+  const yK=k=>{ for(let i=0;i<rows.length-1;i++){ if(k<=rows[i].K&&k>=rows[i+1].K) return y(i)+(rows[i].K-k)/((rows[i].K-rows[i+1].K)||1)*rh; } return k>rows[0].K?y(0):y(rows.length-1); };
+  const big=[...rows].sort((a,b)=>(net?Math.abs(b.c+b.p)-Math.abs(a.c+a.p):Math.max(b.c,-b.p)-Math.max(a.c,-a.p))).slice(0,3).map(r=>r.K);
+  let o=`<line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="var(--line)"/>`;
+  rows.forEach((r,i)=>{ const yy=y(i), strong=big.includes(r.K); o+=`<text x="${lab-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${strong?"var(--ink)":"var(--inkFade)"}" font-weight="${strong?600:400}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(r.K,r.K>=100?0:1)}</text>`;
+    if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; o+=`<rect x="${v>=0?cx:cx-len}" y="${yy-5}" width="${len}" height="10" rx="2" fill="${v>=0?"var(--green)":"var(--red)"}" opacity=".85"/>`; }
+    else { const lc=r.c/mx*half, lp=-r.p/mx*half; o+=`<rect x="${cx}" y="${yy-5}" width="${Math.max(0,lc)}" height="10" rx="2" fill="var(--green)" opacity=".85"/><rect x="${cx-Math.max(0,lp)}" y="${yy-5}" width="${Math.max(0,lp)}" height="10" rx="2" fill="var(--red)" opacity=".85"/>`; } });
+  const mark=(k,col,t,dash)=>{ if(k==null||!(k>=rows[rows.length-1].K&&k<=rows[0].K)) return; const yy=yK(k); o+=`<line x1="${lab}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1.4"${dash?` stroke-dasharray="${dash}"`:""}/><text x="${W-4}" y="${yy-4}" text-anchor="end" font-size="11" font-weight="600" fill="${col}" font-family="var(--sans)">${t} ${f2(k)}</text>`; };
+  mark(g.flip!=null?+g.flip:null,"#B07A1E","Flip","5 3"); mark(spot||null,"var(--ink)","Price","2 3");
+  svg.innerHTML=o;
+  $("gexPhLeg").textContent=net?"Green: dealers long gamma at that strike (they damp moves). Red: short gamma (they amplify them). The three biggest strikes are in bold.":"Green: call gamma. Red: put gamma. The three biggest strikes are in bold.";
+}
+addEventListener("resize",()=>{ if(S._gexLast!==undefined) chart.setGex(S._gexLast); try{ updateGex(); }catch(e){} });
 }
 </script>
 </body>

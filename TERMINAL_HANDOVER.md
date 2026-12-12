@@ -165,6 +165,16 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**v39 (12 Dec) · Gabriel's iPhone review**
+- The ticker header (`#quote`) shows only on Stocks and Options (html class `qHide` on every other page, phone included).
+- Mission Control markets keep their sparklines on the phone.
+- Portfolio rows (`tr.hold[data-hold]`) open a holding sheet (`holdSheet`): numbers, a 3-month line, the "what to do if" plan, Buy/Sell (locked tickets), Open stock page. The inline "What to do if…" rows are gone.
+- Stock page key numbers (`quoteExtra`, `.qx`): IV 30-day with its rank since history began (new view `vol` on `ic_vol_history`), realised vol, expected move, support / resistance / flip and net GEX (MME map), 52-week range and 14-day average range (daily bars), market cap and P/E (fin bundle). Always visible on desktop; behind Details on the phone.
+- Smart money draws from the daily bars on file when the chart has not loaded 1D yet (it used to stay empty until a filter was clicked).
+- Phone: the GEX profile leaves the chart and gets its own "Dealer gamma" card below it (`gexCard`, wraps `updateGex` / `chart.setGex`).
+- Phone: `.pstrip` numbers sit in two clean columns.
+- 12 Dec: the terminal's copy of the MME engine opened ECL (S5 + MME-X) on 10 Dec; Phoenix's own database did not. Worth a look in the parity run.
+
 **v38 (12 Dec) · tracker, scorecards, "since you last looked", motion, notifications nudge** (all in one appended block at the end of index.html's main script, functions prefixed trk/sc/seen/px):
 - **Option trade tracker** (`optTrackHtml`): open trades with role mine / coach (Juri) / proposed (Phoenix picks), from the `opt_test` view (no new view). Checkpoints `TRK`: profit 50% of the credit, stop 50% of max loss, exit window from 25 days left, "close" = within 2% of a short strike. Short strikes are parsed from the label (`IC Jan15 320/345 …` or `−165C`). Full grid with role pills in Portfolio (replaces the old "My option trades" table); Mission Control shows only the ones needing a look (max 4).
 - **Scorecards**: new first sub-tab "Scorecards" in Tests (`scoreHtml`). MME S5 = arm C, MME-X = arm X, $10k account rows; options from `ic_recap` (edge.role.proposed, compare.coach, daily cum for the curve); WSP shows "not running yet". Evidence bar towards 30 closed trades (`EVID`).

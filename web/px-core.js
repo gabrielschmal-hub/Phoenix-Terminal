@@ -46,7 +46,7 @@ const T = {
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -60,6 +60,8 @@ const VIEWS = {
               phx:async A=>[T.mmeList(await A.json("mme_map"))] },
   mme_one:  { tk:true, sql:tk=>`with m as (select ${snap("mme_map.json")} p) select (select x->'profile' from m, jsonb_each(m.p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker'='${tk}' limit 1) profile, (select p->'notes'->'${tk}' from m) note`,
               phx:async(A,tk)=>[T.mmeOne(await A.json("mme_map"),tk)] },
+  vol:      { tk:true, sql:tk=>`select d, spot, iv30, hv30, (select min(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_lo, (select max(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_hi, (select min(d) from ic_vol_history where ticker='${tk}' and d > current_date - 365) since from ic_vol_history where ticker='${tk}' and iv30 is not null order by d desc limit 1`,
+              phx:async(A,tk)=>{ const r=await A.rows(`/rest/v1/ic_vol_history?select=d,spot,iv30,hv30&ticker=eq.${tk}&order=d.desc&limit=260`); const v=r.filter(x=>x.iv30!=null); if(!v.length) return []; const iv=v.map(x=>+x.iv30); return [{...v[0],iv_lo:Math.min(...iv),iv_hi:Math.max(...iv),since:v[v.length-1].d}]; } },
   fin:      { tk:true, sql:tk=>`select ${snap("fin_bundle.json")}->'tickers'->'${tk}' f`, phx:async(A,tk)=>{ const b=await A.json("fin_bundle"); return [{f:(b&&b.tickers&&b.tickers[tk])||null}]; } },
   smart:    { tk:true, sql:tk=>`select ${snap("insider_trades.json")}->'tickers'->'${tk}'->'rows' insiders, (select jsonb_agg(t) from jsonb_each(${snap("politicians.json")}->'members') m, jsonb_array_elements(m.value->'trades') t where t->>'ticker'='${tk}') politicians, ${snap("institutional_holdings.json")}->'tickers'->'${tk}' funds, jsonb_build_object('ins',${snap("insider_trades.json")}->>'asof','pol',${snap("politicians.json")}->>'asof','inst',${snap("institutional_holdings.json")}->>'asof') asof`,
               phx:async(A,tk)=>{ const [i,p,f]=await Promise.all([A.json("insider_trades"),A.json("politicians"),A.json("institutional_holdings")]); return [T.smart(i,p,f,tk)]; } },
