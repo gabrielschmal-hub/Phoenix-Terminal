@@ -172,10 +172,19 @@
       const fmt = v => time ? `${String(Math.floor(v / 60)).padStart(2, "0")}:${String(Math.floor(v % 60)).padStart(2, "0")}` : v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
       cancelAnimationFrame(el._raf); const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3), v = from + (to - from) * e; el.textContent = pre + fmt(time ? v : v) + suf; if (k < 1) el._raf = requestAnimationFrame(step); }; el._raf = requestAnimationFrame(step); }); }
   function pxReplay(el) { el.classList.remove("pk-play"); void el.offsetWidth; el.classList.add("pk-play"); pxCount(el); }
+  // Hero headline: each time of day has its own pool, and the pick moves on every second day (same for everyone on that day)
+  const LINES = {
+    dawn: [["Quiet market.", "Clear mind."], ["The work is done.", "Before you wake."], ["Wake up.", "Already ahead."], ["Less screen.", "More life."]],
+    day: [["Set the course.", "Let it sail."], ["Trade the plan.", "Not the noise."], ["Fewer trades.", "Better ones."], ["Less screen.", "More life."]],
+    golden: [["Close the laptop.", "Keep the edge."], ["The market can wait.", "The road can't."], ["Less watching.", "More living."], ["Less screen.", "More life."]],
+    night: [["Sleep on it.", "Phoenix won't."], ["Rest easy.", "The levels are set."], ["Tomorrow is drawn.", "Tonight is yours."], ["Less screen.", "More life."]] };
+  LINES.dusk = LINES.night;
+  function pxLine(when, d) { d = d || new Date(); const pool = LINES[when] || LINES.day, day = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+    return pool[Math.floor(day / 2) % pool.length]; }
   const PHOTO = { dawn: ["mist", "62% 55%"], day: ["sail", "50% 72%"], golden: ["car", "50% 78%"], dusk: ["moon", "50% 62%"], night: ["moon", "50% 62%"] };
   const MARK = (s = 30) => { const m = document.querySelector(".rail .brand img.mark"); return m && m.src ? `<img src="${m.src}" alt="" width="${s}" height="${s}" style="width:${s}px;height:${s}px">` : ""; };
   function gate() {
-    const when = pxWhen(), [hp, hpos] = PHOTO[when], d = document.createElement("div"); d.id = "pxsGate";
+    const when = pxWhen(), HL = pxLine(when), [hp, hpos] = PHOTO[when], d = document.createElement("div"); d.id = "pxsGate";
     d.innerHTML = `<style>
 #pxsGate{position:fixed;inset:0;z-index:9999;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#0A0A0B;color:#F5F5F7;font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;--p:0;--mut:rgba(245,245,247,.62);--line:rgba(255,255,255,.1);--acc:#F28C28}
 #pxsGate *{box-sizing:border-box}
@@ -282,7 +291,7 @@ ${PEEK_CSS}</style>
   <div class="links"><a data-go="#pxsProd">Product</a><a data-go="#pxsFeat">Features</a><a data-go="#pxsTrust">Trust</a></div>
   <button class="navbtn" type="button" data-signin>Sign in</button></div></nav>
 <section class="hero"><div class="ph" style="background-image:url(landing/${hp}.jpg);background-position:${hpos}"></div>
-  <div class="hin"><div class="wrap"><p class="eyebrow">Phoenix Terminal</p><h1 class="dsp">Less screen.<b>More life.</b></h1>
+  <div class="hin"><div class="wrap"><p class="eyebrow">Phoenix Terminal</p><h1 class="dsp">${HL[0]}<b>${HL[1]}</b></h1>
   <div class="hrow"><p>Phoenix reads the markets overnight and hands you one calm brief, clear levels and ideas you can check. Ten minutes in the morning. The rest of the day is yours.</p>
   <div class="ctas"><button class="c1" type="button" data-signin>Sign in</button><button class="c2" type="button" data-go="#pxsProd">See the terminal</button></div></div></div></div></section>
 <section class="sec" id="pxsProd"><div class="wrap">
