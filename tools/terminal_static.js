@@ -2,7 +2,7 @@
 //   web/macro/macro_series.json   Phoenix's daily macro series (copied)
 //   web/macro/earnings.json       next earnings date and hour per ticker, from earnings_state.json
 //   web/news/<TICKER>.json        Phoenix's recent headlines per ticker, from news.json
-//   web/macro/fred.json           Fed funds target, unemployment, payrolls from FRED's public CSV (no key)
+//   web/macro/fred.json           Fed funds target, unemployment, payrolls, 10Y yield, S&P 500, Dow, Nasdaq 100, WTI, HY spread from FRED's public CSV (no key)
 // Every step is optional: a missing input or a failed download never breaks the build.
 const fs = require("fs"), path = require("path");
 const ROOT = path.resolve(__dirname, ".."), OUT = path.join(ROOT, "web"), SRC = path.join(ROOT, "outputs");
@@ -30,7 +30,7 @@ function news() {
 // FRED's public graph CSV: no API key. Header is "observation_date,ID" (older: "DATE,ID"); missing values are "." or empty.
 function parseFred(csv) { const rows = []; for (const line of String(csv).trim().split(/\r?\n/).slice(1)) { const [d, v] = line.split(","); const x = parseFloat(v); if (/^\d{4}-\d{2}-\d{2}$/.test(d) && isFinite(x)) rows.push([d, x]); } return rows; }
 async function fred() {
-  const ids = ["DFEDTARU", "DFEDTARL", "UNRATE", "PAYEMS"], start = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10), out = {};
+  const ids = ["DFEDTARU", "DFEDTARL", "UNRATE", "PAYEMS", "DGS10", "SP500", "DJIA", "NASDAQ100", "DCOILWTICO", "BAMLH0A0HYM2"], start = new Date(Date.now() - 800 * 864e5).toISOString().slice(0, 10), out = {};
   for (const id of ids) {
     try {
       const r = await fetch(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${id}&cosd=${start}`, { signal: AbortSignal.timeout(15000) });

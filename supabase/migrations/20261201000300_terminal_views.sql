@@ -47,7 +47,13 @@ begin
       select (select created_at from s) at, (select p->>'asof' from s) asof, (select max(quote_ts) from prices_live) live_at,
       (select jsonb_agg(jsonb_build_array(x->>'ticker',x->'mcap_B',x->>'industry',x->'daily_pct',round(l.chg_pct::numeric,2),l.quote_ts,x->>'name')) from s, jsonb_array_elements(p->'stocks') x left join prices_live l on l.ticker=x->>'ticker') rows,
       (select jsonb_agg(jsonb_build_array(y->>'industry',y->>'sector',y->'d1',y->'w1',y->'m1',y->'m3',y->'mcap_B')) from i, jsonb_array_elements(p->'industries') y) inds,
-      (select p->>'asof' from i) ind_asof$q$
+      (select p->>'asof' from i) ind_asof,
+      (select jsonb_agg(jsonb_build_array(e.k,(e.v->>'mc')::numeric,e.v->>'ind',case when (u0.p->'rows'->e.k->>'last')::numeric>0 then round((((e.v->>'last')::numeric/(u0.p->'rows'->e.k->>'last')::numeric)-1)*100,2) end,round(l.chg_pct::numeric,2),l.quote_ts,e.v->>'nm',e.v->>'sec',e.v->>'st',(e.v->>'pvh')::numeric,(e.v->>'last')::numeric))
+         from (select payload p from snapshots where name='universe_ledger.json' order by created_at desc limit 1) u
+         left join lateral (select payload p from snapshots where name='universe_ledger.json' and payload->>'asof' < u.p->>'asof' order by created_at desc limit 1) u0 on true
+         cross join lateral jsonb_each(u.p->'rows') e(k,v) left join prices_live l on l.ticker=e.k
+         where e.v->>'at'='stock' and e.v->>'mk'='US' and coalesce((e.v->>'mc')::numeric,0)>=10) urows,
+      (select payload->>'asof' from snapshots where name='universe_ledger.json' order by created_at desc limit 1) u_asof$q$
     when 'mme_x' then $q$select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20$q$
     when 'street' then $q$select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400$q$
     when 'parity' then $q$select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300$q$

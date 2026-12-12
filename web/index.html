@@ -1310,6 +1310,34 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
   html.railC #setBtn{font-size:0!important;width:40px;height:40px;padding:0!important;display:grid;place-items:center}
   html.railC #setBtn svg{margin:0!important}
 }
+/* v41 */
+.opsys{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.12);white-space:nowrap}.opsys.you{background:rgba(10,102,228,.12);color:var(--accent,#0A66E4)}.opsys.s5{background:rgba(45,138,85,.12);color:var(--green)}.opsys.mx{background:rgba(242,140,40,.14);color:#B4600F}
+.optable td{white-space:nowrap}
+.etfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.etfc{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto;gap:2px 8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.etfc:hover{border-color:var(--inkFade)}.etk{font-weight:700;font-size:15px}.ens{font-size:12.5px;color:var(--inkLight);align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ep{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.em{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.em i{font-style:normal;font-size:11px;color:var(--inkFade)}.em b{font-size:14px}
+.etfc .em:nth-of-type(1){grid-column:1}.e50{grid-column:1/-1;font-size:11.5px;font-weight:600}
+.tm-h[data-hsec]{cursor:pointer;pointer-events:auto;z-index:2;position:relative}.tm-h[data-hsec]:hover{color:var(--accent)}.tm-c[data-hind]{cursor:pointer}
+.secsheet{max-width:720px}.secperf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.secperf span{display:block;font-size:12px;color:var(--inkLight)}.secperf b{font:700 20px var(--sans);font-variant-numeric:tabular-nums}
+.secnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:6px 0 10px}
+.secn{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;color:inherit;min-width:0}
+.secn .mut{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.secn:hover{border-color:var(--inkFade)}
+.sv{font-variant-numeric:tabular-nums;font-weight:600;font-size:13px;text-align:right;min-width:58px}.sv.old{opacity:.55}
+.secth{min-width:58px;text-align:right;font-size:11.5px}
+.secind{border-top:1px solid var(--line)}.secind summary{display:flex;align-items:center;gap:6px;padding:9px 0;cursor:pointer;list-style:none}.secind summary::-webkit-details-marker{display:none}
+.sin{flex:1;min-width:0;font-weight:600;font-size:14px}.sin small{display:block;font-weight:400;font-size:11.5px;color:var(--inkFade)}
+@media(max-width:700px){.secperf{grid-template-columns:repeat(2,1fr)}.secnames{grid-template-columns:1fr}.etfg{grid-template-columns:1fr}.etfc{grid-template-columns:auto 1fr auto auto auto auto;align-items:center}.etfc .e50{grid-column:1/-1}.etfc .em{grid-row:auto}
+.optable th:nth-child(3),.optable td:nth-child(3),.optable th:nth-child(4),.optable td:nth-child(4),.optable th:nth-child(7),.optable td:nth-child(7),.optable th:nth-child(8),.optable td:nth-child(8){display:none}.econp .mrow svg{display:none}.econp .mrow{grid-template-columns:minmax(0,1fr) auto 70px}}
+/* collapsed sidebar polish: no floating pill, a clean square highlight */
+@media(min-width:1101px){
+  html.railC .sidenav #tabSeg>.ind{display:none!important}
+  html.railC .sidenav #tabSeg>button{width:44px;margin:0 auto;border-radius:12px;background:transparent!important;box-shadow:none!important}
+  html.railC .sidenav #tabSeg>button.on{background:var(--card)!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important}
+  html.railC .sidenav #tabSeg>button:not(.on):hover{background:var(--fill)!important}
+  #railTog,#railTog:focus,#railTog:active{background:transparent!important;box-shadow:none!important;border:0!important;outline:none}
+  #railTog:hover{background:var(--fill)!important}#railTog:focus-visible{outline:2px solid var(--accent)!important}
+}
 </style>
 </head>
 <body>
@@ -2229,10 +2257,10 @@ async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.
   let rows=[]; try{ rows=await PXCore.get("quotes",[...new Set(Object.values(MK_PX).map(x=>x[0]))],{fresh:true}); }catch(e){ return; }
   const Q={}; for(const r of rows) Q[r.ticker]=r;
   for(const [k,[etf,direct]] of Object.entries(MK_PX)){ const q=Q[etf], b=(ins[k]&&ins[k].bars)||[]; if(!q||!(+q.last>0)||b.length<2) continue;
-    const qd=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); if(qd!==today) continue;
-    const prev=b.filter(x=>x.date<today); if(!prev.length) continue; const base=+prev[prev.length-1].c;
+    const qd=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); if(qd>today||qd<=b[b.length-1].date&&qd!==today) continue;   /* the quote's own session: today, or the last session when Phoenix's file stops before it */
+    const prev=b.filter(x=>x.date<qd); if(!prev.length) continue; const base=+prev[prev.length-1].c;
     const p=direct?+q.last:(q.chg_pct!=null?base*(1+(+q.chg_pct)/100):null); if(!(p>0)) continue;
-    S.mkLive[k]={bars:[...prev,{date:today,c:p}],live:{p,ts:parseTs(q.quote_ts)},src:direct?"5-min":"est. from "+etf}; }
+    S.mkLive[k]={bars:[...prev,{date:qd,c:p}],live:qd===today?{p,ts:parseTs(q.quote_ts)}:null,src:direct?"5-min":"est. from "+etf}; }
   if(S.tab==="markets") renderMarkets(); }
 async function loadChart(){
   const tf=S.tf, sym=S.sym;
@@ -2689,15 +2717,15 @@ function loadHeat(){ if(!S.mcp||S.hm&&(S.hm.loading||Date.now()-S.hm.at<10*60e3)
   PXCore.get("heatmap").then(r=>{ S.hm={...(r&&r[0]||{}),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }).catch(e=>{ S.hm={err:errText(e),at:Date.now()}; if(S.tab==="markets") renderMarkets(); }); }
 function heatHtml(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) return `<div class="empty skel">Reading the heat map…</div>`; if(H.err) return `<div class="warn">${esc(H.err)}</div>`;
   const sec={}; for(const i of (H.inds||[])) sec[i.ind]=i; const lastS=lastSessionDate();
-  let rows=(H.rows||[]).filter(r=>r.mc>0&&sec[r.ind]); const liveN=rows.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
-  const groups={}; if(per==="d1"){ for(const r of rows){ const sc=sec[r.ind].sec, fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; (groups[sc]=groups[sc]||[]).push({k:r.t,v:r.mc,ch:fresh?r.d1:r.d1p,old:!fresh,n:r.n,tk:r.t}); } }
-  else for(const i of (H.inds||[])){ if(!(i.mc>0)) continue; (groups[i.sec]=groups[i.sec]||[]).push({k:i.ind,v:i.mc,ch:i[per],n:i.ind}); }
+  let rows=(H.rows||[]).filter(r=>r.mc>0&&(sec[r.ind]||r.sec)); const liveN=rows.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
+  const groups={}; if(per==="d1"){ for(const r of rows){ const sc=(sec[r.ind]||{}).sec||r.sec, fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; (groups[sc]=groups[sc]||[]).push({k:r.t,v:r.mc,ch:fresh?r.d1:r.d1p,old:!fresh,n:r.n,tk:r.t}); } }
+  else for(const i of (H.inds||[])){ if(!(i.mc>0)) continue; (groups[i.sec]=groups[i.sec]||[]).push({k:i.ind,v:i.mc,ch:i[per],n:i.ind,ind:i.ind,sec:i.sec}); }
   const secs=Object.entries(groups).map(([k,a])=>({k,v:a.reduce((s,o)=>s+o.v,0),items:a.sort((x,y)=>y.v-x.v)})).sort((x,y)=>y.v-x.v);
   const W=1000, Hh=matchMedia("(max-width:700px)").matches?1100:620, outer=squarify(secs,0,0,W,Hh); let o=""; const px=Math.max(300,(($("mkTab")||{}).clientWidth||900)-30)/W;
   for(const g of outer){ const hd=g.h>40&&g.w>60?16:0, inner=squarify(g.items,g.x+1,g.y+hd+1,g.w-2,g.h-hd-2);
-    o+=`<div class="tm-sec" style="left:${g.x/W*100}%;top:${g.y/Hh*100}%;width:${g.w/W*100}%;height:${g.h/Hh*100}%">${hd?`<span class="tm-h">${esc(g.k)} ›</span>`:""}</div>`;
+    o+=`<div class="tm-sec" style="left:${g.x/W*100}%;top:${g.y/Hh*100}%;width:${g.w/W*100}%;height:${g.h/Hh*100}%">${hd?`<span class="tm-h" data-hsec="${esc(g.k)}" role="button" tabindex="0">${esc(g.k)} ›</span>`:""}</div>`;
     for(const t of inner){ const nm=per==="d1"?t.k:t.k.length>18&&t.w<140?t.k.slice(0,16)+"…":t.k, wpx=t.w*px, hpx=t.h*px, fs=Math.min(26,Math.sqrt(wpx*hpx)/4.2,(wpx-6)/(Math.max(3,nm.length)*0.62),hpx/2.2), lab=fs>=8.5;
-      o+=`<div class="tm-c${t.old?" old":""}"${t.tk?` data-go="${esc(t.tk)}"`:""} title="${esc((t.n||t.k)+" · "+(t.ch==null?"--":(t.ch>=0?"+":"")+f2(t.ch,2)+"%")+(t.old?" · Phoenix close, no Friday price":""))}" style="left:${t.x/W*100}%;top:${t.y/Hh*100}%;width:${t.w/W*100}%;height:${t.h/Hh*100}%;background:${heatCol(t.ch)}">${lab?`<b style="font-size:${fs.toFixed(0)}px">${esc(nm)}</b>${hpx>fs*2.5&&wpx>fs*3.4?`<i style="font-size:${Math.max(9,fs*0.62).toFixed(0)}px">${t.ch==null?"--":(t.ch>=0?"+":"")+f2(t.ch,2)+"%"}</i>`:""}`:""}</div>`; } }
+      o+=`<div class="tm-c${t.old?" old":""}"${t.tk?` data-go="${esc(t.tk)}"`:t.ind?` data-hsec="${esc(t.sec)}" data-hind="${esc(t.ind)}"`:""} title="${esc((t.n||t.k)+" · "+(t.ch==null?"--":(t.ch>=0?"+":"")+f2(t.ch,2)+"%")+(t.old?" · Phoenix close, no newer price on file":""))}" style="left:${t.x/W*100}%;top:${t.y/Hh*100}%;width:${t.w/W*100}%;height:${t.h/Hh*100}%;background:${heatCol(t.ch)}">${lab?`<b style="font-size:${fs.toFixed(0)}px">${esc(nm)}</b>${hpx>fs*2.5&&wpx>fs*3.4?`<i style="font-size:${Math.max(9,fs*0.62).toFixed(0)}px">${t.ch==null?"--":(t.ch>=0?"+":"")+f2(t.ch,2)+"%"}</i>`:""}`:""}</div>`; } }
   const lq=H.live_at?new Date(H.live_at):null;
   const note=per==="d1"?`${liveN} of ${rows.length} stocks priced ${lq?esc(lq.toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))+" (Milan)":""}; the faded ones show Phoenix's close of ${esc(dShort(String(H.asof||"").slice(0,10)))}, no newer price on file.`:`Industries, sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))}.`;
   return `<div class="tmap" style="aspect-ratio:${W}/${Hh}">${o}</div><div class="tm-key"><span>−3%</span><i style="background:${heatCol(-3)}"></i><i style="background:${heatCol(-2)}"></i><i style="background:${heatCol(-1)}"></i><i style="background:${heatCol(0)}"></i><i style="background:${heatCol(1)}"></i><i style="background:${heatCol(2)}"></i><i style="background:${heatCol(3)}"></i><span>+3%</span><span class="mut" style="flex:1;min-width:200px;text-align:right">${note}</span></div>`; }
@@ -2719,7 +2747,7 @@ function renderMarkets(){
   const lastS=lastSessionDate(), ses=nySession().k;
   let mkSrc=""; const tiles=order.map(k=>{ const lv=S.mkLive[k], b=lv?lv.bars:((ins[k]||{}).bars||[]); if(b.length<2) return ""; const l=b[b.length-1].c, p=b[b.length-2].c, ch=(l/p-1)*100, ld=b[b.length-1].date;
     const isLive=lv&&lv.live&&ses==="reg", crypto=k==="BTC", stale=!isLive&&!crypto&&ld<lastS;
-    const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?"IBKR":"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
+    const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?(!lv.src||lv.src==="IBKR"?"IBKR":/^est/.test(lv.src)?"Phoenix 5-min, "+lv.src:lv.src==="5-min"?"Phoenix 5-min":lv.src):"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
     const dec=k==="US10Y"||k==="HYOAS"?2:l>1000?0:2, unit=k==="US10Y"||k==="HYOAS"?"%":"";
     if(!mkSrc) mkSrc=stampHtml(st,stale);
     return `<div class="mrow" title="${esc(st)}"><span>${esc(NM[k]||k)}${stale?'<small class="mdate">'+esc(dShort(ld))+'</small>':''}</span>${spark(b.slice(-60))}<span class="v">${f2(l,dec)}${unit}</span><span style="text-align:right"><span class="pill ${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span></span></div>`; }).join("");
@@ -3681,7 +3709,7 @@ getMcp().then(mcp=>{
 
 /* ===================== v34 · company news, earnings dates, FRED rows ===================== */
 S.news={}; S.earn=undefined; S.fred=undefined;
-function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; renderQuote&&renderQuote(); if(S.tab==="mission") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
+function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; renderQuote&&renderQuote(); if(S.tab==="markets") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
 function nextEarn(t){ const e=S.earn; if(!e||!e.next_dates) return null; const d=e.next_dates[t]; if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const today=new Date().toLocaleDateString("en-CA"); if(d<today) return null;
   const days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/864e5), h=(e.next_hour||{})[t]||"";
   return {d,days,h,hl:h==="bmo"?"before the open":h==="amc"?"after the close":"",dl:new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})}; }
@@ -3702,7 +3730,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-newsall]"
 { const _rs=renderSmart; renderSmart=function(){ _rs(); renderNews(); }; }
 (function(){ const sm=$("smSec"); if(sm&&!$("nwSec")) sm.insertAdjacentHTML("beforebegin",`<details class="panel sec" id="nwSec" open><summary><span>News</span><span class="mut num" id="nwNote"></span></summary><div id="nwBody" class="secbody"></div></details>`); })();
 /* FRED (website): Fed funds target range, unemployment, payrolls */
-function fredRows(){ if(S.fred===undefined&&S.mcp){ S.fred=null; PXCore.get("fred").then(r=>{ S.fred=(r&&r[0])||false; if(S.tab==="mission") renderMarkets(); }).catch(()=>{ S.fred=false; }); }
+function fredRows(){ if(S.fred===undefined&&S.mcp){ S.fred=null; PXCore.get("fred").then(r=>{ S.fred=(r&&r[0])||false; if(S.tab==="markets") renderMarkets(); }).catch(()=>{ S.fred=false; }); }
   const F=S.fred&&S.fred.series; if(!F) return ""; const out=[], mon=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{month:"short",year:"2-digit",timeZone:"UTC"});
   const lastAt=(a,back)=>{ if(!a||!a.length) return null; const L=a[a.length-1]; if(back==null) return L; const cut=new Date(Date.parse(L[0]+"T12:00:00Z")-back*864e5).toISOString().slice(0,10); for(let i=a.length-1;i>=0;i--) if(a[i][0]<=cut) return a[i]; return null; };
   const row=(name,val,chg,bars,title)=>`<div class="mrow econ" title="${esc(title)}"><span>${esc(name)}</span>${spark(bars)}<span class="v">${val}</span><span style="text-align:right"><span class="echg">${chg}</span></span></div>`;
@@ -3736,7 +3764,7 @@ function econNext(){ const today=new Date().toLocaleDateString("en-CA"), lim=new
   if(!ev.length) return `<p class="mut" style="font-size:13px;margin:6px 0">No releases on Phoenix's calendar in the next weeks.</p>`;
   return ev.map(e=>{ const w=relWhen(e), past=w.at&&w.at<Date.now(); const tl=e.type==="EARN"?(e._h==="bmo"?"Before open":e._h==="amc"?"After close":""):w.tl;
     return `<div class="erel${past?" past":""}${e.tk?" etk":""}" title="${esc(e.detail||"")}"${e.tk?` data-route="stock-${esc(e.tk.toLowerCase())}" role="link" tabindex="0"`:""}><span class="ew"><b>${esc(w.dl)}</b>${tl?`<small>${esc(tl)}</small>`:""}</span><span class="ed">${e.tk?logoHtml(e.tk):`<i class="eimp ${e.importance==="high"?"hi":""}"></i>`}${esc(e.label||e.type)}${past?' <small class="mut">· out</small>':""}</span></div>`; }).join(""); }
-function economyHtml(){ if(S.econ===undefined){ S.econ=null; PXCore.get("macro_series").then(r=>{ S.econ=(r&&r[0])||false; if(S.tab==="mission") renderMarkets(); }).catch(()=>{ S.econ=false; if(S.tab==="mission") renderMarkets(); }); }
+function economyHtml(){ if(S.econ===undefined){ S.econ=null; PXCore.get("macro_series").then(r=>{ S.econ=(r&&r[0])||false; if(S.tab==="markets") renderMarkets(); }).catch(()=>{ S.econ=false; if(S.tab==="markets") renderMarkets(); }); }
   const rows=fredRows()+econRows(), asof=S.econ&&S.econ.asof?String(S.econ.asof).slice(0,10):"";
   const left=S.econ===null?`<div class="skel" style="height:180px;border-radius:12px"></div>`:rows||`<p class="mut" style="font-size:13px">Phoenix's economic series aren't available right now.</p>`;
   return `<div class="panel s12 econp"><div class="econg"><div><div class="chd"><b>Economy</b><span>${asof?`Phoenix · ${esc(dShort(asof))} · 3-month change`:""}</span></div><div>${left}</div></div>
@@ -4081,6 +4109,68 @@ setAna=(function(orig){ return function(o){ if(o&&S.tab!=="chart"&&S.tab!=="opti
 anaSync();
 /* a ticker tapped in the sidebar always opens its stock page (Options keeps you on that ticker's options) */
 document.addEventListener("click",e=>{ const b=e.target.closest("#wl button[data-s]"); if(!b||e.target.closest(".rm,[data-wlrm]")||S._wlDragged) return; if(S.tab!=="chart"&&S.tab!=="options"){ S.tab="chart"; S.asset="stock"; if(b.dataset.s===S.sym){ renderAll(); setTimeout(()=>chart.resize(),0); } } },true);
+/* ================= v41 · fresher market tiles, open positions, sector deep dive, sector ETFs up, weekly brief guard ================= */
+/* --- FRED fills the gap when Phoenix's market file stops before the last session (it is written before the US open) and fixes the 10-year yield,
+   which Phoenix stores from ^TNX a factor of ten too small */
+const FRED_MK={SPX:"SP500",DOW:"DJIA",NDX:"NASDAQ100",OIL:"DCOILWTICO",US10Y:"DGS10",HYOAS:"BAMLH0A0HYM2"};
+function mkFredMerge(){ const F=S.fred&&S.fred.series, ins=S.mk&&S.mk.macro_daily&&S.mk.macro_daily.instruments; if(!F||!ins) return false; let ch=false;
+  for(const [k,id] of Object.entries(FRED_MK)){ const fr=(F[id]||[]).filter(x=>x[1]!=null&&isFinite(x[1])); if(fr.length<2) continue; const cur=S.mkLive[k], base=cur?cur.bars:((ins[k]||{}).bars||[]); if(!base.length) continue;
+    if(k==="US10Y"){ const L=+base[base.length-1].c; if(L<2&&fr[fr.length-1][1]>2){ S.mkLive[k]={bars:fr.slice(-90).map(x=>({date:x[0],c:x[1]})),live:null,src:"FRED"}; ch=true; } continue; }
+    const last=base[base.length-1].date, add=fr.filter(x=>x[0]>last); if(!add.length) continue;
+    S.mkLive[k]={bars:[...base,...add.map(x=>({date:x[0],c:x[1]}))].slice(-90),live:null,src:"FRED"}; ch=true; }
+  return ch; }
+/* --- open positions across the book and the tests */
+S.opq=S.opq||{};
+function openPosHtml(){ const T=((S.px&&S.px.trades)||[]).filter(t=>t.status==="open"&&+t.acct===10000&&t.fill!=null), B=(S.book||[]).filter(b=>b.status==="open"&&b.body);
+  const rows=[...B.map(b=>({tk:b.ticker,sys:b.body.managed?"Yours · bank":"Yours",cls:"you",entry:+(b.body.entry||b.body.fill||0),stop:+(b.body.current_stop||b.body.initial_stop||0)||null,qty:+(b.body.qty||0),d:b.body.entry_date||b.body.date||null,ccy:b.body.ccy||"USD"})),
+    ...T.map(t=>({tk:t.ticker,sys:t.arm==="X"?"MME-X":"MME · S5",cls:t.arm==="X"?"mx":"s5",entry:+t.fill,stop:t.stop!=null?+t.stop:null,qty:+t.qty||0,d:t.d_open}))];
+  if(!rows.length) return ""; const need=[...new Set(rows.map(r=>r.tk))].filter(t=>S.opq[t]===undefined&&okTk(t)); if(need.length&&S.mcp){ need.forEach(t=>S.opq[t]=null); PXCore.get("quotes",need).then(q=>{ for(const r of q||[]) S.opq[r.ticker]=r; if(S.tab==="markets") renderMarkets(); }).catch(()=>{}); }
+  const px=t=>{ const q=S.opq[t]; if(q&&+q.last>0) return {p:+q.last,at:parseTs(q.quote_ts)}; const w=S.wl[t]; return w&&w.last!=null?{p:+w.last,at:null}:null; };
+  const body=rows.map(r=>{ const q=px(r.tk), p=q&&q.p, pl=p&&r.entry?(p/r.entry-1)*100:null, usd=p&&r.qty?(p-r.entry)*r.qty:null, ds=p&&r.stop?(p/r.stop-1)*100:null;
+    return `<tr><td><span class="tk" data-go="${esc(r.tk)}">${esc(r.tk)}</span></td><td><span class="opsys ${r.cls}">${esc(r.sys)}</span></td><td class="num">${r.d?esc(dShort(String(r.d).slice(0,10))):"--"}</td><td style="text-align:right">${f2(r.entry)}</td><td style="text-align:right">${p?f2(p):"--"}</td><td style="text-align:right" class="${cls(pl)}">${pl==null?"--":(pl>=0?"+":"")+f2(pl,1)+"%"}</td><td style="text-align:right" class="${cls(usd)}">${usd==null?"--":usdS(usd)}</td><td style="text-align:right">${r.stop?f2(r.stop):"--"}</td><td style="text-align:right" class="${ds!=null&&ds<2?"dn":""}">${ds==null?"--":f2(ds,1)+"%"}</td></tr>`; }).join("");
+  const by=k=>rows.filter(r=>r.sys.startsWith(k)).length;
+  return `<div class="panel oppos"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Open positions</b><span class="mut" style="font-size:12px">${[["Yours",by("Yours")],["MME · S5",by("MME · S5")],["MME-X",by("MME-X")]].filter(x=>x[1]).map(x=>x[1]+" "+x[0]).join(" · ")} · prices from Phoenix's 5-minute run</span><span style="flex:1"></span><button class="mini" data-gotab="tests" data-tsub="mme">MME test</button></div>
+    <div class="chain" style="max-height:none"><table class="gtable optable"><thead><tr><th style="text-align:left">Ticker</th><th style="text-align:left">From</th><th style="text-align:left">Opened</th><th>Entry</th><th>Last</th><th>P&amp;L</th><th>$</th><th>Stop</th><th>To stop</th></tr></thead><tbody>${body}</tbody></table></div>
+    <p class="mut" style="font-size:12px;margin:6px 0 0">MME rows are the $10k test account. Tap a ticker for its stock page.</p></div>`; }
+/* --- sector ETFs as a proper card, right under the economy */
+function etfCardHtml(){ const E=Object.entries((S.mk&&S.mk.spdr)||{}); if(!E.length) return ""; const s=E.sort((a,b)=>(+b[1].m1||0)-(+a[1].m1||0));
+  const pc_=v=>v==null||!isFinite(+v)?"--":(+v>=0?"+":"")+f2(+v,1)+"%";
+  return `<div class="panel s12 etfp"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Sector ETFs</b><span class="mut" style="font-size:12px">SPDR · best month first · close ${esc(dShort(String((s[0][1]||{}).date||"")))} · tap for the ETF's page</span></div>
+    <div class="etfg">${s.map(([k,v])=>{ const gap=v.close&&v.sma50?(v.close/v.sma50-1)*100:null; return `<button type="button" class="etfc" data-go="${esc(k)}"><span class="etk">${esc(k)}</span><span class="ens">${esc(v.sector||"")}</span><span class="ep">${v.close!=null?f2(+v.close):"--"}</span>
+      <span class="em"><i>1M</i><b class="${cls(+v.m1)}">${pc_(v.m1)}</b></span><span class="em"><i>3M</i><b class="${cls(+v.m3)}">${pc_(v.m3)}</b></span><span class="em"><i>YTD</i><b class="${cls(+v.y)}">${pc_(v.y)}</b></span>
+      <span class="e50 ${v.above?"up":"dn"}">${v.above?"Above":"Below"} 50-day${gap!=null?" · "+(gap>=0?"+":"")+f2(gap,1)+"%":""}</span></button>`; }).join("")}</div></div>`; }
+/* --- sector deep dive: performance, industries and every name, from the heat map's data */
+function sectorSheet(secName,indName){ const H=S.hm; if(!H||!H.inds) return; const inds=H.inds.filter(i=>i.sec===secName).sort((a,b)=>b.mc-a.mc); const imap={}; for(const i of H.inds) imap[i.ind]=i;
+  const tot=inds.reduce((a,i)=>a+i.mc,0)||1, w=k=>{ const ok=inds.filter(i=>isFinite(i[k])); const ww=ok.reduce((a,i)=>a+i.mc,0); return ww?ok.reduce((a,i)=>a+i.mc*i[k],0)/ww:null; };
+  const lastS=lastSessionDate(), names=(H.rows||[]).filter(r=>((imap[r.ind]||{}).sec||r.sec)===secName).map(r=>{ const fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; return {...r,ch:fresh?r.d1:r.d1p,old:!fresh}; }).sort((a,b)=>b.mc-a.mc);
+  const pc_=v=>v==null||!isFinite(v)?"--":(v>=0?"+":"")+f2(v,v!==0&&Math.abs(v)<10?2:1)+"%", big=v=>v>=1000?"$"+f2(v/1000,2)+"T":"$"+f2(v,v>=100?0:1)+"B";
+  S.secOpen=indName||S.secOpen&&S.secOpen.sec===secName&&S.secOpen.ind||null; S.secOpen={sec:secName,ind:indName||null};
+  const indRows=inds.map(i=>{ const nm=names.filter(r=>r.ind===i.ind); return `<details class="secind"${indName===i.ind?" open":""}><summary><span class="sin">${esc(i.ind)}<small>${nm.length} name${nm.length===1?"":"s"} · ${big(i.mc)}</small></span><span class="sv ${cls(i.d1)}">${pc_(i.d1)}</span><span class="sv ${cls(i.w1)}">${pc_(i.w1)}</span><span class="sv ${cls(i.m1)}">${pc_(i.m1)}</span></summary>
+      ${nm.length?`<div class="secnames">${nm.map(r=>`<button type="button" class="secn" data-secgo="${esc(r.t)}"><b>${esc(r.t)}</b><span class="mut">${esc(r.n||"")}</span><span class="sv ${cls(r.ch)}${r.old?" old":""}">${pc_(r.ch)}</span></button>`).join("")}</div>`:`<p class="mut" style="font-size:12.5px;margin:6px 0 10px">No names above $10B in Phoenix's universe here.</p>`}</details>`; }).join("");
+  const top=names.slice(0,12), lead=names.filter(r=>r.ch!=null).sort((a,b)=>b.ch-a.ch), best=lead.slice(0,3), worst=lead.slice(-3).reverse();
+  $("sheet").innerHTML=`<div class="secsheet"><div class="kick" style="margin-top:0">Sector</div><h3 id="mTitle" style="margin:0 0 4px;font:700 26px var(--serif)">${esc(secName)}</h3><p class="mut" style="margin:0 0 12px;font-size:13px">${inds.length} industries · ${names.length} names above $10B · ${big(tot)} · Phoenix's industry returns ${esc(dShort(String(H.ind_asof||"").slice(0,10)))}</p>
+    <div class="secperf">${[["1 day",w("d1")],["1 week",w("w1")],["1 month",w("m1")],["3 months",w("m3")]].map(([l,v])=>`<div><span>${l}</span><b class="${cls(v)}">${pc_(v)}</b></div>`).join("")}</div>
+    ${lead.length?`<p class="sf" style="font-size:14px;margin:12px 0 4px">Leading today: ${best.map(r=>`<span class="tk" data-secgo="${esc(r.t)}">${esc(r.t)}</span> <b class="${cls(r.ch)}">${pc_(r.ch)}</b>`).join(", ")}. Lagging: ${worst.map(r=>`<span class="tk" data-secgo="${esc(r.t)}">${esc(r.t)}</span> <b class="${cls(r.ch)}">${pc_(r.ch)}</b>`).join(", ")}.</p>`:""}
+    <div class="kick">Biggest names</div><div class="secnames top">${top.map(r=>`<button type="button" class="secn" data-secgo="${esc(r.t)}"><b>${esc(r.t)}</b><span class="mut">${esc(r.n||"")} · ${big(r.mc)}</span><span class="sv ${cls(r.ch)}${r.old?" old":""}">${pc_(r.ch)}</span></button>`).join("")}</div>
+    <div class="kick" style="display:flex;align-items:center"><span style="flex:1">Industries</span><span class="secth">1D</span><span class="secth">1W</span><span class="secth">1M</span></div>${indRows}
+    <p class="mut" style="font-size:12px;margin:10px 0 0">Names: US stocks above $10B in Phoenix's universe. Their day moves come from Phoenix's 5-minute run where it covers them, otherwise from Phoenix's last two daily files (faded).</p>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose" data-hsx>Close</button></div></div>`;
+  $("modal").classList.add("show"); const op=$("sheet").querySelector(".secind[open]"); if(op) setTimeout(()=>op.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"}),80); }
+document.addEventListener("click",e=>{ const h=e.target.closest("[data-hsec]"); if(h&&!e.target.closest("[data-go]")){ e.preventDefault(); sectorSheet(h.dataset.hsec,h.dataset.hind||null); return; }
+  const g=e.target.closest("[data-secgo]"); if(g){ $("modal").classList.remove("show"); S.tab="chart"; S.asset="stock"; loadSymbol(g.dataset.secgo); } });
+document.addEventListener("keydown",e=>{ if(e.key!=="Enter") return; const h=e.target.closest&&e.target.closest("[data-hsec]"); if(h) sectorSheet(h.dataset.hsec,h.dataset.hind||null); });
+/* --- weekly brief: build it defensively, so one missing piece never blanks the whole card */
+weeklyBriefHtml=(function(orig){ return function(){ try{ return orig(); }catch(e){ return `<div class="kick" style="margin-top:0">Phoenix weekly brief</div><p class="warn">The weekly brief couldn't be built from today's data (${esc(String(e&&e.message||e))}).</p>`; } }; })(weeklyBriefHtml);
+computePf=(function(orig){ return function(P){ try{ return orig(P); }catch(e){ return {rows:[],tot:0,d:null,w:null,m:null,pnl:null,series:[],rets:[]}; } }; })(computePf);
+/* --- Mission Control layout: ETFs right under the economy, then open positions, portfolio, option trades, heat map */
+renderMarkets=(function(orig){ return function(){ if(S.fred===undefined&&S.mcp&&typeof fredRows==="function") fredRows(); if(mkFredMerge()&&!S._fredMerged){ S._fredMerged=true; }
+  orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; try{
+  const old=[...host.querySelectorAll("details.panel.sec")].find(d=>/Sector ETFs/.test(d.textContent)); if(old) old.remove();
+  const ec=host.querySelector(".econp")||[...host.querySelectorAll(".panel")].find(p=>/Economy/.test((p.querySelector("b")||{}).textContent||"")); const etf=etfCardHtml();
+  if(etf&&!host.querySelector(".etfp")){ if(ec) ec.insertAdjacentHTML("afterend",etf); else host.querySelector(".mc").insertAdjacentHTML("beforeend",etf); }
+  const op=openPosHtml(); if(op&&!host.querySelector(".oppos")){ const pf=host.querySelector(".mcpf"); const at=pf?pf.closest(".s12")||pf:null; if(at) at.insertAdjacentHTML("beforebegin",`<div class="s12">${op}</div>`); else host.querySelector(".mc").insertAdjacentHTML("beforeend",`<div class="s12">${op}</div>`); }
+  for(const x of host.querySelectorAll(".mc > .s12:not(.panel)")) if(!x.children.length&&!x.textContent.trim()) x.remove();
+  }catch(e){} }; })(renderMarkets);
 }
 </script>
 </body>

@@ -165,6 +165,15 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**v41 (12 Dec) · Mission Control and heat map**
+- Market tiles: Phoenix's macro_daily is written before the US open (05:20 UTC, weekdays), so its last bar is the previous session and Friday never arrives before Monday. `loadMkOwn` now appends the 5-minute quote's own session (not only "today"); `mkFredMerge` appends newer FRED closes (SP500, DJIA, NASDAQ100, DCOILWTICO, BAMLH0A0HYM2) and replaces US10Y with DGS10 when Phoenix's value is under 2 (Phoenix stores ^TNX ten times too small: 0.49 for 4.9%). FRED series are fetched at Vercel build by tools/terminal_static.js.
+- Stale tiles: DIA, IWM, GLD, USO, UUP and the XL* ETFs are inactive in `watch_tickers` (terminal DB) since 17 Nov, so prices_live has no fresh rows for them.
+- Mission Control order: ... Economy, Sector ETFs (card grid, tap = ETF stock page), Open positions (trade_book open rows + MME S5/MME-X $10k rows, prices from the quotes view), Your portfolio, Option trades, Heat map.
+- Heat map: the `heatmap` view now adds every US stock above $10B from universe_ledger.json (stocks.json only holds the screener's 472 names, without the mega caps). Day move = prices_live where fresh, else the change between the last two ledger files. Sector headers and industry tiles open a sector sheet (`sectorSheet`): 1D/1W/1M/3M (mcap-weighted industries), leaders and laggards, biggest names, industries with their names; any name opens its stock page.
+- Weekly brief and computePf are wrapped so one bad piece of data cannot blank Mission Control.
+- `fredRows` re-rendered only when `S.tab==="mission"`, a tab that does not exist (it is "markets"); fixed.
+- Collapsed sidebar: no sliding pill, plain square highlight, no shadow on the toggle.
+
 **v40 (12 Dec) · sidebar and Analysis**
 - Collapsible sidebar above 1100 px (iPad landscape, computers): button `#railTog` next to the logo, or the \\ key. Collapsed = 64 px icon rail with page icons and Settings; state in localStorage `pxt_railc` (html class `railC`).
 - The Analysis button and panel exist only on Stocks and Options (`anaSync` in `renderTabs`; `setAna` refuses to open elsewhere).
