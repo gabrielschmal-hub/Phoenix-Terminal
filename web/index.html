@@ -1234,6 +1234,38 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .erel .ed .tlogo{width:18px!important;height:18px!important;border-radius:5px!important;flex:none;font-size:8px!important;line-height:18px!important}
 @media(hover:hover){ .erel.etk:hover .ed{color:var(--accent)} }
 .kv b.amber{color:var(--amber)}
+/* v38 · tracker, scorecards, since-you-looked, motion */
+.panel.trkp{padding:16px 18px!important}
+.trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.trk{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);position:relative}
+.trk.k-bad{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}.trk.k-good{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}.trk.k-warn{border-color:color-mix(in srgb,#E0904F 55%,var(--line))}
+.trkh{display:flex;align-items:center;gap:8px}.trkh .tk{font-weight:700;font-size:16px;cursor:pointer}.trkr{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--bg2,rgba(127,127,127,.12));color:var(--mut)}
+.trks{margin-left:auto;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(127,127,127,.12)}
+.k-bad .trks{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}.k-good .trks{background:color-mix(in srgb,var(--green) 16%,transparent);color:var(--green)}.k-warn .trks{background:rgba(224,144,79,.16);color:#C0702F}
+.trkl{font-size:12.5px;margin:4px 0 10px}
+.trkm{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}.trkm span{display:block;font-size:11.5px;color:var(--mut)}.trkm b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.trkm small{display:block;font-size:11px;color:var(--mut);line-height:1.3}
+.trkb{position:relative;height:6px;border-radius:3px;margin:14px 0 18px;background:linear-gradient(90deg,color-mix(in srgb,var(--red) 45%,transparent),rgba(127,127,127,.18) 45%,rgba(127,127,127,.18) 55%,color-mix(in srgb,var(--green) 45%,transparent))}
+.trkb i.z{position:absolute;top:-3px;width:1px;height:12px;background:var(--mut)}.trkb i.p{position:absolute;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink,#111);border:2px solid var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.trkb span{position:absolute;top:10px;font-size:10.5px;color:var(--mut)}.trkb span:first-of-type{left:0}.trkb span:last-of-type{right:0}
+.trkd{position:relative;height:4px;border-radius:2px;background:rgba(127,127,127,.18);margin-bottom:10px}.trkd i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--blue,#0A66E4)}.trkd b{position:absolute;top:-3px;width:2px;height:10px;background:#E0904F}
+.trkf{display:flex;align-items:center;gap:8px;font-size:11.5px}.trkf .mini{margin-left:auto}
+.scg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.scc{margin:0!important;padding:16px 18px!important}.sct{font:700 20px var(--serif);display:block}
+.scm{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:10px}.scm span{display:block;font-size:11.5px;color:var(--mut)}.scm b{font-size:20px;font-variant-numeric:tabular-nums}
+.scv{display:block;width:100%;height:56px;margin:2px 0 6px}div.scv{height:auto;font-size:12px;padding:14px 0}
+.scp{height:5px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden}.scp i{display:block;height:100%;background:var(--blue,#0A66E4);border-radius:3px}
+.scvd{font-size:13px;font-weight:600;margin:8px 0 0}
+.mc .panel.since,.panel.since{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px 8px;padding:10px 44px 10px 16px!important;position:relative;font-size:13.5px}
+.sinceI{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.1)}.sinceK{margin-right:4px}
+.sinceK{font-weight:700;color:var(--acc,#F28C28)}.sinceI a{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sinceX{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer;width:30px;height:30px}
+.pxIn .panel{animation:pxRise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0ms)}
+@keyframes pxRise{from{opacity:0;transform:translateY(10px)}}
+.pxWipe canvas{animation:pxWipe .8s cubic-bezier(.2,.8,.3,1) both}@keyframes pxWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pxIn .pxDraw{animation:pxWipe 1.1s cubic-bezier(.2,.8,.3,1) .15s both}
+html.rm .pxIn .panel,html.rm .pxWipe canvas,html.rm .pxIn .pxDraw{animation:none}
+@media (max-width:700px){.trkm b{font-size:16px}.trkg{grid-template-columns:1fr}}
+.panel.pnudge{display:flex!important;flex-direction:row!important;align-items:center;gap:14px;padding:12px 44px 12px 16px!important;position:relative;text-align:left}.pnudge>div{flex:1}.pnudge p{margin:2px 0 0;font-size:13px}.pnudge .pnMsg:empty{display:none}
 </style>
 </head>
 <body>
@@ -3805,6 +3837,127 @@ new MutationObserver(()=>{ const sh=$("sheet"); if(!sh.querySelector(".setsec,.p
 KEYS.splice(KEYS.length-2,0,[",","Settings"]);
 document.addEventListener("keydown",e=>{ if(e.key!==","||e.metaKey||e.ctrlKey||e.altKey) return; const a=document.activeElement; if(a&&(/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable)) return; if(!$("qs").hidden) return; e.preventDefault(); openSettings(); });
 applyPrefs();
+/* ================= v38 · option trade tracker, forward-test scorecards, "since you last looked", Mission Control motion ================= */
+/* --- option trade tracker: open trades that are yours, Juri's (coach) and Phoenix's picks (proposed), from the options forward test data.
+   Rules shown are tracker checkpoints, not orders: take profit at 50% of the credit, stop at 50% of max loss (Gabriel's stated preference),
+   exit window from 25 days left (the test's first exit), and how far the price is from each short strike. */
+const TRK={profit:.5,stop:.5,dte:25,near:.02}, TRK_ROLE={mine:"Yours",coach:"Juri",proposed:"Phoenix pick"};
+S.trkRole=S.trkRole||"all";
+function trkShorts(label){ const o={}; const ic=String(label||"").match(/^IC\s+\S+\s+(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)/); if(ic){ o.sp=+ic[1]; o.sc=+ic[2]; return o; } String(label||"").replace(/[−-]\s?(\d+(?:\.\d+)?)\s?([CP])/g,(m,v,k)=>{ o[k==="C"?"sc":"sp"]=+v; }); return o; }
+function trkRows(){ if(!S.mcp) return null; if(!S.ict||S.ict.loading){ if(!S.ict) loadOptTest(); return null; } if(S.ict.err) return {err:S.ict.err};
+  return (S.ict.trades||[]).filter(t=>t.status==="open"&&TRK_ROLE[t.role]).map(t=>{ const cr=+t.credit, mp=cr*100, ml=+t.max_loss_1, pnl=t.l_pnl==null?null:+t.l_pnl, spot=t.l_spot==null?null:+t.l_spot, dte=t.l_dte==null?null:+t.l_dte, sh=trkShorts(t.label);
+    const pp=pnl!=null&&mp>0?pnl/mp:null, lp=pnl!=null&&ml>0?-pnl/ml:null;
+    const dist=[]; if(sh.sp!=null&&spot) dist.push({k:"put",s:sh.sp,d:(spot-sh.sp)/spot}); if(sh.sc!=null&&spot) dist.push({k:"call",s:sh.sc,d:(sh.sc-spot)/spot});
+    const dmin=dist.length?Math.min(...dist.map(x=>x.d)):null;
+    let st="ok", why="On track";
+    if(dmin!=null&&dmin<0){ st="bad"; why="Short strike tested"; } else if(lp!=null&&lp>=TRK.stop){ st="bad"; why="At the stop level"; }
+    else if(pp!=null&&pp>=TRK.profit){ st="good"; why="Profit target reached"; } else if(dte!=null&&dte<=TRK.dte){ st="warn"; why="In the exit window"; }
+    else if(dmin!=null&&dmin<TRK.near){ st="warn"; why="Close to a short strike"; }
+    return {...t,cr,mp,ml,pnl,spot,dte,sh,pp,lp,dist,dmin,st,why}; }).sort((a,b)=>({bad:0,good:1,warn:2,ok:3}[a.st]-{bad:0,good:1,warn:2,ok:3}[b.st])||(a.dte??99)-(b.dte??99)); }
+function trkCard(t){ const span=t.ml+t.mp*TRK.profit||1, lo=-t.ml*TRK.stop, hi=t.mp*TRK.profit, pos=t.pnl==null?null:Math.max(0,Math.min(1,(t.pnl-lo)/(hi-lo))), zero=(0-lo)/(hi-lo);
+  const days=Math.max(1,(Date.parse(t.expiry+"T21:00:00Z")-Date.parse(t.opened+"T14:30:00Z"))/864e5), dl=t.dte==null?null:Math.max(0,Math.min(1,1-t.dte/days)), dx=Math.max(0,Math.min(1,1-TRK.dte/days));
+  return `<div class="trk k-${t.st}"><div class="trkh"><span class="tk" data-go="${esc(t.ticker)}">${esc(t.ticker)}</span><span class="trkr">${esc(TRK_ROLE[t.role])}</span><span class="trks">${esc(t.why)}</span></div>
+    <div class="trkl">${esc(STRN[t.structure]||t.structure||"")} · <span class="mut">${esc(t.label||"")}</span></div>
+    <div class="trkm"><div><span>P&amp;L</span><b class="${cls(t.pnl)} cnt">${t.pnl==null?"--":usdS(t.pnl)}</b><small>${t.pp==null?"":f0(t.pp*100)+"% of the credit"}</small></div><div><span>Days left</span><b class="cnt">${t.dte==null?"--":f0(t.dte)}</b><small>exit window at ${TRK.dte}</small></div><div><span>Nearest short</span><b class="${t.dmin!=null&&t.dmin<TRK.near?"dn":""}">${t.dmin==null?"--":(t.dmin>=0?"":"−")+f2(Math.abs(t.dmin)*100,1)+"%"}</b><small>${t.dist.map(x=>`${x.k} ${f2(x.s)}`).join(" · ")}${t.spot?` · spot ${f2(t.spot)}`:""}</small></div></div>
+    <div class="trkb" title="From the stop (50% of max loss) to the target (50% of the credit)"><i class="z" style="left:${(zero*100).toFixed(1)}%"></i>${pos==null?"":`<i class="p" style="left:${(pos*100).toFixed(1)}%"></i>`}<span>stop ${usd0(lo)}</span><span>target ${usd0(hi)}</span></div>
+    <div class="trkd"><i style="width:${dl==null?0:(dl*100).toFixed(1)}%"></i><b style="left:${(dx*100).toFixed(1)}%"></b></div>
+    <div class="trkf mut">Opened ${esc(dShort(t.opened))} · expires ${esc(dShort(t.expiry))}${t.l_date?` · marked ${esc(dShort(t.l_date))}`:""}<button class="mini" data-optgo="${esc(t.ticker)}:${esc(t.id)}">Open in builder</button></div></div>`; }
+function optTrackHtml(compact){ const R=trkRows(); if(R==null) return S.mcp?`<div class="panel"><div class="empty skel">Reading option trades…</div></div>`:""; if(R.err) return `<div class="panel"><div class="warn">${esc(R.err)}</div></div>`; if(!R.length) return "";
+  const need=R.filter(t=>t.st!=="ok"), n={bad:R.filter(t=>t.st==="bad").length,good:R.filter(t=>t.st==="good").length,warn:R.filter(t=>t.st==="warn").length};
+  const sum=`${R.length} open${n.bad?` · <span class="dn">${n.bad} at risk</span>`:""}${n.good?` · <span class="up">${n.good} at target</span>`:""}${n.warn?` · ${n.warn} to watch`:""}`;
+  if(compact){ const L=need.slice(0,4); return `<div class="panel trkp"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Option trades</b><span class="mut" style="font-size:12px">${sum}</span><span style="flex:1"></span><button class="mini" data-gotab="portfolio">See all</button></div>
+      ${L.length?`<div class="trkg">${L.map(trkCard).join("")}</div>`:`<p class="mut" style="margin:0">Nothing needs you: every open trade is between its stop and its target.</p>`}${need.length>L.length?`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${need.length-L.length} more in Portfolio.</p>`:""}</div>`; }
+  const roles=["all",...Object.keys(TRK_ROLE).filter(k=>R.some(t=>t.role===k))], L=R.filter(t=>S.trkRole==="all"||t.role===S.trkRole);
+  return `<div class="panel trkp"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Option trade tracker</b><span class="mut" style="font-size:12px">${sum} · paper · read-only</span><span style="flex:1"></span><div class="pills">${roles.map(k=>`<button data-trkrole="${k}" class="${S.trkRole===k?"on":""}">${k==="all"?"All":TRK_ROLE[k]}</button>`).join("")}</div></div>
+    <p class="mut" style="font-size:12.5px;margin:0 0 10px">Checkpoints: profit target at ${f0(TRK.profit*100)}% of the credit, stop at ${f0(TRK.stop*100)}% of max loss, exit window from ${TRK.dte} days left. Prices are Phoenix's last marks.</p><div class="trkg">${L.map(trkCard).join("")}</div></div>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-trkrole]"); if(!b) return; S.trkRole=b.dataset.trkrole; renderPortfolio(); });
+myOptsHtml=function(){ return ""; };   // the tracker replaces the old table
+renderPortfolio=function(){ renderPortfolio0(); const host=$("pfTab"), h=optTrackHtml(false); if(!host||!h) return; const f=host.firstElementChild; if(f) f.insertAdjacentHTML("afterend",h); else host.insertAdjacentHTML("beforeend",h); };
+/* re-render the pages that show trades once the options test data arrives */
+setInterval(()=>{ const ready=S.ict&&!S.ict.loading; if(ready&&!S._trkDone){ S._trkDone=true; if(S.tab==="markets") renderMarkets(); if(S.tab==="portfolio") renderPortfolio(); if(S.tab==="tests") renderTests(); } },700);
+
+/* --- forward-test scorecards: every test side by side with the same yardsticks */
+const EVID=30;
+function scDays(d){ return d?Math.max(1,Math.round((Date.now()-Date.parse(d+"T12:00:00Z"))/864e5)):null; }
+function scCurve(vals){ if(!vals||vals.length<2) return `<div class="scv mut">Curve appears after two closed trades</div>`; const lo=Math.min(0,...vals), hi=Math.max(0,...vals), y=v=>(46-(v-lo)/((hi-lo)||1)*42).toFixed(1);
+  return `<svg class="scv" viewBox="0 0 100 50" preserveAspectRatio="none"><line x1="0" x2="100" y1="${y(0)}" y2="${y(0)}" stroke="var(--line)" stroke-dasharray="2 2"/><path class="scl" d="${vals.map((v,i)=>(i?"L":"M")+(i/(vals.length-1)*100).toFixed(1)+","+y(v)).join(" ")}" fill="none" stroke="${vals[vals.length-1]>=0?"var(--green)":"var(--red)"}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`; }
+function scCard(o){ const pr=Math.min(1,(o.closed||0)/EVID), early=(o.closed||0)<EVID, good=o.edge!=null&&o.edge>0;
+  const verdict=o.off?o.off:early?`Too early to judge: ${f0(o.closed||0)} of ${EVID} closed trades`:good?"Positive so far: the edge is holding":"No edge so far: losing on average";
+  return `<div class="panel scc"><div class="kick" style="margin-top:0">${esc(o.kick)}</div><b class="sct">${esc(o.name)}</b><p class="mut" style="font-size:12.5px;margin:2px 0 10px">${esc(o.sub||"")}</p>
+    ${o.off?"":`<div class="scm"><div><span>Win rate</span><b class="cnt">${o.wr==null?"--":f0(o.wr*100)+"%"}</b></div><div><span>${esc(o.edgeLab)}</span><b class="${cls(o.edge)} cnt">${o.edgeTxt}</b></div><div><span>P&amp;L</span><b class="${cls(o.pnl)} cnt">${usdS(o.pnl)}</b></div><div><span>Open</span><b class="cnt">${f0(o.open||0)}</b></div></div>${scCurve(o.curve)}${o.curve&&o.curve.length>1||o.curveLab&&!/cumulative/.test(o.curveLab)?`<div class="mut" style="font-size:11.5px;margin:-2px 0 8px">${esc(o.curveLab||"")}</div>`:""}`}
+    <div class="scp"><i style="width:${(pr*100).toFixed(1)}%"></i></div><p class="scvd ${o.off?"mut":early?"":good?"up":"dn"}">${esc(verdict)}</p></div>`; }
+function scoreHtml(){ const out=[], T=(S.px&&S.px.trades)||[];
+  for(const [arm,name,kick] of [["C","MME · S5","Stocks · daily rules"],["X","MME-X · 23/5","Stocks · extended hours"]]){ const tr=T.filter(t=>t.arm===arm&&+t.acct===10000&&t.status!=="cancelled"); const cl=tr.filter(t=>t.status==="closed").sort((a,b)=>String(a.d_close||"").localeCompare(String(b.d_close||"")));
+    const rs=cl.map(t=>t.r).filter(v=>v!=null&&isFinite(v)), ar=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null; let c=0; const curve=cl.map(t=>c+=(t.pnl||0)); const first=tr.map(t=>t.d_open).sort()[0];
+    out.push({kick,name,sub:first?`Day ${scDays(first)} · since ${dShort(first)} · $10k account`:"No trades yet",closed:cl.length,open:tr.filter(t=>t.status==="open").length,wr:cl.length?cl.filter(t=>(t.pnl||0)>0).length/cl.length:null,edge:ar,edgeLab:"Average R",edgeTxt:ar==null?"--":(ar>=0?"+":"−")+f2(Math.abs(ar),2)+"R",pnl:cl.length?cl.reduce((a,t)=>a+(t.pnl||0),0):null,curve:[0,...curve],curveLab:"Closed trades, cumulative"}); }
+  const R=(S.ict&&!S.ict.loading&&S.ict.recap)||null;
+  if(R){ const p=(R.edge&&R.edge.role&&R.edge.role.proposed)||{}, cp=(R.compare&&R.compare.coach)||{}, op=(S.ict.trades||[]).filter(t=>t.status==="open"), dl=(R.daily||[]).map(d=>+d.cum);
+    out.push({kick:"Options · condors and spreads",name:"Phoenix picks",sub:`${(R.daily||[])[0]?"Since "+dShort(R.daily[0].date)+" · ":""}one contract each`,closed:p.n,open:op.filter(t=>t.role==="proposed").length,wr:p.win_rate,edge:p.ror,edgeLab:"Return on risk",edgeTxt:p.ror==null?"--":(p.ror>=0?"+":"−")+f2(Math.abs(p.ror)*100,1)+"%",pnl:p.pnl,curve:dl.length>1?dl:null,curveLab:"Whole options test, all arms, marked daily"});
+    out.push({kick:"Options · coach",name:"Juri's trades",sub:"Logged from his cards, as he reports them",closed:cp.closed,open:cp.open,wr:cp.win_rate,edge:cp.ror,edgeLab:"Return on risk",edgeTxt:cp.ror==null?"--":(cp.ror>=0?"+":"−")+f2(Math.abs(cp.ror)*100,1)+"%",pnl:cp.pnl,curve:null,curveLab:cp.mtm!=null?`Open trades marked at ${usdS(cp.mtm)}`:""}); }
+  else { loadOptTest(); out.push({kick:"Options",name:"Options test",off:"Reading the options test…"}); }
+  out.push({kick:"Stocks · breakouts",name:"WSP rules",sub:"Not running yet",off:"Starts once the WSP rules are set up in Phoenix like MME."});
+  return `<div class="panel" style="padding:12px 16px"><p class="mut" style="margin:0;font-size:13px">Every test on the same yardsticks. A test needs about ${EVID} closed trades before its numbers mean much; the bar under each card shows how far along it is.</p></div><div class="scg">${out.map(scCard).join("")}</div>`; }
+renderTests=(function(orig){ return function(){ const host=$("tsTab"); if(!host) return;
+  if(S.tsSub!=="score"){ orig(); const p=host.querySelector(".pills"); if(p&&!p.querySelector('[data-tsub="score"]')) p.insertAdjacentHTML("afterbegin",`<button data-tsub="score">Scorecards</button>`); return; }
+  const ns=needSb("The forward tests"); if(ns){ host.innerHTML=ns; return; }
+  const head=`<div class="panel" style="padding:10px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Forward tests</b><div class="pills"><button data-tsub="score" class="on">Scorecards</button><button data-tsub="mme">MME · S5</button><button data-tsub="mmex">MME-X · 23/5</button><button data-tsub="opt">Options</button></div><span class="sp"></span><span class="mut" style="font-size:12px">paper tests run by Phoenix · read-only</span></div></div>`;
+  host.innerHTML=head+scoreHtml(); pxAnimIn(host); }; })(renderTests);
+S.tsSub="score";
+
+/* --- "since you last looked": a snapshot of the key numbers is kept on this device; the next visit shows what moved */
+function seenNow(){ const ds=S.mk&&S.mk.dayscore||{}, mc=S.mk&&S.mk.macro||{}, vx=S.mk&&S.mk.vix||{}, ins=(S.mk&&S.mk.macro_daily&&S.mk.macro_daily.instruments)||{}, spx=(ins.SPX&&ins.SPX.bars||[]).slice(-1)[0];
+  const T=(S.px&&S.px.trades)||[], R=trkRows();
+  return {at:Date.now(), ds:ds.score!=null?+ds.score:null, reg:mc.regime||null, vix:vx.spot!=null?+vx.spot:null, spx:spx?+spx.c:null, brief:(S.brief&&S.brief.auto&&S.brief.auto.date)||null,
+    open:T.filter(t=>t.status==="open"&&+t.acct===10000).map(t=>t.id), closed:T.filter(t=>t.status==="closed"&&+t.acct===10000).map(t=>t.id),
+    trk:Array.isArray(R)?R.filter(t=>t.st!=="ok").map(t=>t.id+":"+t.st):null, inbox:((S.inbox&&S.inbox.rows)||[]).map(m=>m.id)}; }
+function seenLoad(){ if(S.seen0!==undefined) return; try{ const v=JSON.parse(localStorage.getItem("pxt_seen")||"null"); S.seen0=v&&Date.now()-v.at>30*60e3?v:null; }catch(e){ S.seen0=null; } }
+function seenSave(){ if(!S.mk||S.mk.err||!S.mk.dayscore) return; try{ localStorage.setItem("pxt_seen",JSON.stringify(seenNow())); }catch(e){} }
+function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p||S.sinceHide) return ""; const n=seenNow(), it=[], fmt=(a,b,d)=>`${f2(a,d)} → ${f2(b,d)}`;
+  if(p.ds!=null&&n.ds!=null&&Math.abs(n.ds-p.ds)>=1) it.push(`Day score <b>${fmt(p.ds,n.ds,0)}</b>`);
+  if(p.reg&&n.reg&&p.reg!==n.reg) it.push(`Regime now <b>${esc(human(n.reg).toLowerCase())}</b>`);
+  if(p.spx&&n.spx&&Math.abs(n.spx/p.spx-1)>=.003){ const c=(n.spx/p.spx-1)*100; it.push(`S&amp;P 500 <b class="${c>=0?"up":"dn"}">${c>=0?"+":"−"}${f2(Math.abs(c),1)}%</b>`); }
+  if(p.vix!=null&&n.vix!=null&&Math.abs(n.vix-p.vix)>=.5) it.push(`VIX <b>${fmt(p.vix,n.vix,1)}</b>`);
+  if(n.brief&&p.brief!==n.brief) it.push(`<a href="#mission" data-sincebrief>New morning brief</a>`);
+  const op=n.open.filter(i=>!p.open.includes(i)).length, cl=n.closed.filter(i=>!p.closed.includes(i)).length;
+  if(op) it.push(`${op} MME trade${op>1?"s":""} opened`); if(cl) it.push(`${cl} MME trade${cl>1?"s":""} closed`);
+  if(n.trk&&p.trk){ const nw=n.trk.filter(x=>!p.trk.includes(x)).length; if(nw) it.push(`<a data-gotab="portfolio">${nw} option trade${nw>1?"s":""} need${nw>1?"":"s"} a look</a>`); }
+  const ib=n.inbox.filter(i=>!(p.inbox||[]).includes(i)).length; if(ib&&p.inbox&&p.inbox.length) it.push(`<a data-sinceinbox>${ib} new message${ib>1?"s":""}</a>`);
+  const when=new Date(p.at).toLocaleString("en-GB",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+  return `<div class="panel s12 since"><span class="sinceK">Since ${esc(when)}</span>${it.length?it.map(x=>`<span class="sinceI">${x}</span>`).join(""):`<span class="sinceI mut">Nothing important moved.</span>`}<button class="sinceX" aria-label="Dismiss" data-sincex>×</button></div>`; }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ S.sinceHide=true; const el=document.querySelector(".since"); if(el) el.remove(); seenSave(); }
+  if(e.target.closest("[data-sinceinbox]")) openInbox(); });
+let _seenT=null; addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"&&S._mcSeen) seenSave(); });
+renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; loadInbox();
+  const hd=host.querySelector(".mc-head"); if(hd&&!host.querySelector(".since")) hd.insertAdjacentHTML("afterend",sinceHtml());
+  const tk=optTrackHtml(true); if(tk){ const heat=[...host.querySelectorAll(".panel.s12")].find(x=>x.querySelector("#perSeg")); if(heat) heat.insertAdjacentHTML("beforebegin",`<div class="s12">${tk}</div>`); else host.querySelector(".mc").insertAdjacentHTML("beforeend",`<div class="s12">${tk}</div>`); }
+  if(!S._mcSeen){ S._mcSeen=true; clearTimeout(_seenT); _seenT=setTimeout(seenSave,20000); }
+  const day=new Date().toLocaleDateString("en-CA"); let done=""; try{ done=sessionStorage.getItem("pxt_mcanim")||""; }catch(e){}
+  if(done!==day&&S.mk.dayscore){ try{ sessionStorage.setItem("pxt_mcanim",day); }catch(e){} pxAnimIn(host); } }; })(renderMarkets);
+
+/* --- motion with meaning: panels settle in, numbers count up to today's value, lines draw left to right. Once per day on Mission Control; on each scorecard visit. */
+function pxCountEl(el){ const txt=el.textContent, m=txt.match(/-?[\d,]*\.?\d+/); if(!m) return; const raw=m[0], v=parseFloat(raw.replace(/,/g,"")); if(!isFinite(v)||v===0) return;
+  const dec=(raw.split(".")[1]||"").length, comma=raw.includes(","), pre=txt.slice(0,m.index), suf=txt.slice(m.index+raw.length), t0=performance.now(), dur=900;
+  const f=x=>{ const s=Math.abs(x).toFixed(dec); const [a,b]=s.split("."); const A=comma?a.replace(/\B(?=(\d{3})+(?!\d))/g,","):a; return (x<0?"-":"")+A+(b?"."+b:""); };
+  const step=t=>{ const k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=pre+f(v*e)+suf; if(k<1) requestAnimationFrame(step); else el.textContent=txt; }; requestAnimationFrame(step); }
+function pxAnimIn(host){ if(RM()||!host) return; host.classList.remove("pxIn"); void host.offsetWidth; host.classList.add("pxIn");
+  [...host.querySelectorAll(".panel")].forEach((p,i)=>p.style.setProperty("--d",Math.min(i,10)*45+"ms"));
+  for(const el of host.querySelectorAll(".mrow .v, .stat3 b, .cnt, .scm b")){ const tn=[...el.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.textContent)); if(tn&&el.children.length){ const s=document.createElement("span"); s.textContent=tn.textContent; tn.replaceWith(s); pxCountEl(s); } else if(!el.children.length) pxCountEl(el); }
+  for(const s of host.querySelectorAll(".mrow svg, svg.scv, .trkd i")) s.classList.add("pxDraw");
+  setTimeout(()=>host.classList.remove("pxIn"),1400); }
+/* a new ticker's chart wipes in from the left, the way time runs */
+{ const _sd=chart.setData.bind(chart); let _last=null; chart.setData=function(sym,tf,bars){ const r=_sd(sym,tf,bars); if(bars&&bars.length&&sym!==_last){ const first=_last===null; _last=sym; const w=$("cwrap"); if(w&&!first&&!RM()){ w.classList.remove("pxWipe"); void w.offsetWidth; w.classList.add("pxWipe"); setTimeout(()=>w.classList.remove("pxWipe"),900); } } return r; }; }
+
+/* --- notifications nudge: Phoenix already writes its messages (MME orders, test news) to the outbox; a device only gets them once it is turned on */
+S.pushSub=undefined;
+function pushCheck(){ if(S.pushSub!==undefined) return; S.pushSub=null; if(!window.PXS||!("serviceWorker" in navigator)||!("Notification" in window)){ S.pushSub="na"; return; }
+  navigator.serviceWorker.getRegistration().then(r=>r&&r.pushManager?r.pushManager.getSubscription():null).then(s=>{ S.pushSub=s?"on":"off"; if(S.tab==="markets"&&S.pushSub==="off") renderMarkets(); }).catch(()=>{ S.pushSub="na"; }); }
+function pushNudgeHtml(){ pushCheck(); let hid=false; try{ hid=localStorage.getItem("pxt_pushnudge")==="1"; }catch(e){} if(hid||S.pushSub!=="off") return "";
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1), home=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  const body=ios&&!home?"On iPhone, add Phoenix to your Home Screen first (Share → Add to Home Screen), then open it from the icon and turn this on.":"New MME orders, stops and test news arrive as notifications, even when Phoenix is closed.";
+  return `<div class="panel s12 pnudge"><div><b>Get Phoenix's messages on this ${ios?"device":"computer"}</b><p class="mut">${body}</p><p class="mut pnMsg"></p></div>${ios&&!home?"":`<button class="sbtn" data-pnon>Turn on</button>`}<button class="sinceX" aria-label="Dismiss" data-pnx>×</button></div>`; }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-pnx]")){ try{ localStorage.setItem("pxt_pushnudge","1"); }catch(x){} const n=document.querySelector(".pnudge"); if(n) n.remove(); }
+  const b=e.target.closest("[data-pnon]"); if(b&&window.PXS&&PXS.pushOn){ const m=document.querySelector(".pnudge .pnMsg"); b.disabled=true; PXS.pushOn().then(t=>{ S.pushSub="on"; if(m) m.textContent=t; b.remove(); }).catch(x=>{ if(m) m.textContent=x.message||String(x); b.disabled=false; }); } });
+renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; const pn=pushNudgeHtml(); if(pn&&!host.querySelector(".pnudge")){ const a=host.querySelector(".since")||host.querySelector(".mc-head"); if(a) a.insertAdjacentHTML("afterend",pn); } }; })(renderMarkets);
 }
 </script>
 </body>
