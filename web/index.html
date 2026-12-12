@@ -3884,16 +3884,16 @@ function trkCard(t){ const span=t.ml+t.mp*TRK.profit||1, lo=-t.ml*TRK.stop, hi=t
 function optTrackHtml(compact){ const R=trkRows(); if(R==null) return S.mcp?`<div class="panel"><div class="empty skel">Reading option trades…</div></div>`:""; if(R.err) return `<div class="panel"><div class="warn">${esc(R.err)}</div></div>`; if(!R.length) return "";
   const need=R.filter(t=>t.st!=="ok"), n={bad:R.filter(t=>t.st==="bad").length,good:R.filter(t=>t.st==="good").length,warn:R.filter(t=>t.st==="warn").length};
   const sum=`${R.length} open${n.bad?` · <span class="dn">${n.bad} at risk</span>`:""}${n.good?` · <span class="up">${n.good} at target</span>`:""}${n.warn?` · ${n.warn} to watch`:""}`;
-  if(compact){ const L=need.slice(0,4); return `<div class="panel trkp"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Option trades</b><span class="mut" style="font-size:12px">${sum}</span><span style="flex:1"></span><button class="mini" data-gotab="portfolio">See all</button></div>
-      ${L.length?`<div class="trkg">${L.map(trkCard).join("")}</div>`:`<p class="mut" style="margin:0">Nothing needs you: every open trade is between its stop and its target.</p>`}${need.length>L.length?`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${need.length-L.length} more in Portfolio.</p>`:""}</div>`; }
+  if(compact){ const L=need.slice(0,4); return `<div class="panel trkp"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Option trades</b><span class="mut" style="font-size:12px">${sum}</span><span style="flex:1"></span><button class="mini" data-gotab="tests" data-tsub="opt">See all</button></div>
+      ${L.length?`<div class="trkg">${L.map(trkCard).join("")}</div>`:`<p class="mut" style="margin:0">Nothing needs you: every open trade is between its stop and its target.</p>`}${need.length>L.length?`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${need.length-L.length} more in Tests → Options.</p>`:""}</div>`; }
   const roles=["all",...Object.keys(TRK_ROLE).filter(k=>R.some(t=>t.role===k))], L=R.filter(t=>S.trkRole==="all"||t.role===S.trkRole);
   return `<div class="panel trkp"><div class="tools" style="margin-bottom:8px"><b style="font:700 16px var(--serif)">Option trade tracker</b><span class="mut" style="font-size:12px">${sum} · paper · read-only</span><span style="flex:1"></span><div class="pills">${roles.map(k=>`<button data-trkrole="${k}" class="${S.trkRole===k?"on":""}">${k==="all"?"All":TRK_ROLE[k]}</button>`).join("")}</div></div>
     <p class="mut" style="font-size:12.5px;margin:0 0 10px">Checkpoints: profit target at ${f0(TRK.profit*100)}% of the credit, stop at ${f0(TRK.stop*100)}% of max loss, exit window from ${TRK.dte} days left. Prices are Phoenix's last marks.</p><div class="trkg">${L.map(trkCard).join("")}</div></div>`; }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-trkrole]"); if(!b) return; S.trkRole=b.dataset.trkrole; renderPortfolio(); });
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-trkrole]"); if(!b) return; S.trkRole=b.dataset.trkrole; renderTests(); });
 myOptsHtml=function(){ return ""; };   // the tracker replaces the old table
-renderPortfolio=function(){ renderPortfolio0(); const host=$("pfTab"), h=optTrackHtml(false); if(!host||!h) return; const f=host.firstElementChild; if(f) f.insertAdjacentHTML("afterend",h); else host.insertAdjacentHTML("beforeend",h); };
+renderPortfolio=function(){ renderPortfolio0(); };   // the tracker lives in Tests → Options
 /* re-render the pages that show trades once the options test data arrives */
-setInterval(()=>{ const ready=S.ict&&!S.ict.loading; if(ready&&!S._trkDone){ S._trkDone=true; if(S.tab==="markets") renderMarkets(); if(S.tab==="portfolio") renderPortfolio(); if(S.tab==="tests") renderTests(); } },700);
+setInterval(()=>{ const ready=S.ict&&!S.ict.loading; if(ready&&!S._trkDone){ S._trkDone=true; if(S.tab==="markets") renderMarkets(); if(S.tab==="tests") renderTests(); } },700);
 
 /* --- forward-test scorecards: every test side by side with the same yardsticks */
 const EVID=30;
@@ -3917,7 +3917,7 @@ function scoreHtml(){ const out=[], T=(S.px&&S.px.trades)||[];
   out.push({kick:"Stocks · breakouts",name:"WSP rules",sub:"Not running yet",off:"Starts once the WSP rules are set up in Phoenix like MME."});
   return `<div class="panel" style="padding:12px 16px"><p class="mut" style="margin:0;font-size:13px">Every test on the same yardsticks. A test needs about ${EVID} closed trades before its numbers mean much; the bar under each card shows how far along it is.</p></div><div class="scg">${out.map(scCard).join("")}</div>`; }
 renderTests=(function(orig){ return function(){ const host=$("tsTab"); if(!host) return;
-  if(S.tsSub!=="score"){ orig(); const p=host.querySelector(".pills"); if(p&&!p.querySelector('[data-tsub="score"]')) p.insertAdjacentHTML("afterbegin",`<button data-tsub="score">Scorecards</button>`); return; }
+  if(S.tsSub!=="score"){ orig(); const p=host.querySelector(".pills"); if(p&&!p.querySelector('[data-tsub="score"]')) p.insertAdjacentHTML("afterbegin",`<button data-tsub="score">Scorecards</button>`); if(S.tsSub==="opt"&&!host.querySelector(".trkp")){ const h=optTrackHtml(false), hd=host.querySelector(".panel"); if(h&&hd) hd.insertAdjacentHTML("afterend",h); } return; }
   const ns=needSb("The forward tests"); if(ns){ host.innerHTML=ns; return; }
   const head=`<div class="panel" style="padding:10px 14px"><div class="tools"><b style="font:700 18px var(--serif)">Forward tests</b><div class="pills"><button data-tsub="score" class="on">Scorecards</button><button data-tsub="mme">MME · S5</button><button data-tsub="mmex">MME-X · 23/5</button><button data-tsub="opt">Options</button></div><span class="sp"></span><span class="mut" style="font-size:12px">paper tests run by Phoenix · read-only</span></div></div>`;
   host.innerHTML=head+scoreHtml(); pxAnimIn(host); }; })(renderTests);
@@ -3939,7 +3939,7 @@ function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p) return ""; const n=see
   if(n.brief&&p.brief!==n.brief) it.push(`<a href="#mission" data-sincebrief>New morning brief</a>`);
   const op=n.open.filter(i=>!p.open.includes(i)).length, cl=n.closed.filter(i=>!p.closed.includes(i)).length;
   if(op) it.push(`${op} MME trade${op>1?"s":""} opened`); if(cl) it.push(`${cl} MME trade${cl>1?"s":""} closed`);
-  if(n.trk&&p.trk){ const nw=n.trk.filter(x=>!p.trk.includes(x)).length; if(nw) it.push(`<a data-gotab="portfolio">${nw} option trade${nw>1?"s":""} need${nw>1?"":"s"} a look</a>`); }
+  if(n.trk&&p.trk){ const nw=n.trk.filter(x=>!p.trk.includes(x)).length; if(nw) it.push(`<a data-gotab="tests" data-tsub="opt">${nw} option trade${nw>1?"s":""} need${nw>1?"":"s"} a look</a>`); }
   const ib=n.inbox.filter(i=>!(p.inbox||[]).includes(i)).length; if(ib&&p.inbox&&p.inbox.length) it.push(`<a data-sinceinbox>${ib} new message${ib>1?"s":""}</a>`);
   if(!it.length) return "";
   const when=new Date(p.at).toLocaleString("en-GB",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
