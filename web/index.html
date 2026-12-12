@@ -1255,9 +1255,12 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .scv{display:block;width:100%;height:56px;margin:2px 0 6px}div.scv{height:auto;font-size:12px;padding:14px 0}
 .scp{height:5px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden}.scp i{display:block;height:100%;background:var(--blue,#0A66E4);border-radius:3px}
 .scvd{font-size:13px;font-weight:600;margin:8px 0 0}
-.mc .panel.since,.panel.since{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px 8px;padding:10px 44px 10px 16px!important;position:relative;font-size:13.5px}
+.mc .panel.since,.panel.since{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px 8px;padding:10px 96px 10px 16px!important;position:relative;font-size:13.5px}
 .sinceI{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.1)}.sinceK{margin-right:4px}
 .sinceK{font-weight:700;color:var(--acc,#F28C28)}.sinceI a{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.sinceOk{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;border-radius:999px;padding:6px 14px;font:600 13px var(--sans);background:var(--ink,#1d1d1f);color:var(--panel,#fff);cursor:pointer}
+.since.gone{opacity:0;transition:opacity .25s}
+@media (max-width:700px){.mc .panel.since,.panel.since{padding-right:16px!important}.sinceOk{position:static;transform:none;margin-left:auto}}
 .sinceX{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer;width:30px;height:30px}
 .pxIn .panel{animation:pxRise .55s cubic-bezier(.2,.8,.3,1) both;animation-delay:var(--d,0ms)}
 @keyframes pxRise{from{opacity:0;transform:translateY(10px)}}
@@ -3910,9 +3913,9 @@ function seenNow(){ const ds=S.mk&&S.mk.dayscore||{}, mc=S.mk&&S.mk.macro||{}, v
   return {at:Date.now(), ds:ds.score!=null?+ds.score:null, reg:mc.regime||null, vix:vx.spot!=null?+vx.spot:null, spx:spx?+spx.c:null, brief:(S.brief&&S.brief.auto&&S.brief.auto.date)||null,
     open:T.filter(t=>t.status==="open"&&+t.acct===10000).map(t=>t.id), closed:T.filter(t=>t.status==="closed"&&+t.acct===10000).map(t=>t.id),
     trk:Array.isArray(R)?R.filter(t=>t.st!=="ok").map(t=>t.id+":"+t.st):null, inbox:((S.inbox&&S.inbox.rows)||[]).map(m=>m.id)}; }
-function seenLoad(){ if(S.seen0!==undefined) return; try{ const v=JSON.parse(localStorage.getItem("pxt_seen")||"null"); S.seen0=v&&Date.now()-v.at>30*60e3?v:null; }catch(e){ S.seen0=null; } }
+function seenLoad(){ if(S.seen0) return; try{ S.seen0=JSON.parse(localStorage.getItem("pxt_seen")||"null"); }catch(e){ S.seen0=null; } if(!S.seen0&&S.mk&&S.mk.dayscore){ seenSave(); try{ S.seen0=JSON.parse(localStorage.getItem("pxt_seen")||"null"); }catch(e){} } }
 function seenSave(){ if(!S.mk||S.mk.err||!S.mk.dayscore) return; try{ localStorage.setItem("pxt_seen",JSON.stringify(seenNow())); }catch(e){} }
-function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p||S.sinceHide) return ""; const n=seenNow(), it=[], fmt=(a,b,d)=>`${f2(a,d)} → ${f2(b,d)}`;
+function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p) return ""; const n=seenNow(), it=[], fmt=(a,b,d)=>`${f2(a,d)} → ${f2(b,d)}`;
   if(p.ds!=null&&n.ds!=null&&Math.abs(n.ds-p.ds)>=1) it.push(`Day score <b>${fmt(p.ds,n.ds,0)}</b>`);
   if(p.reg&&n.reg&&p.reg!==n.reg) it.push(`Regime now <b>${esc(human(n.reg).toLowerCase())}</b>`);
   if(p.spx&&n.spx&&Math.abs(n.spx/p.spx-1)>=.003){ const c=(n.spx/p.spx-1)*100; it.push(`S&amp;P 500 <b class="${c>=0?"up":"dn"}">${c>=0?"+":"−"}${f2(Math.abs(c),1)}%</b>`); }
@@ -3922,15 +3925,14 @@ function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p||S.sinceHide) return ""
   if(op) it.push(`${op} MME trade${op>1?"s":""} opened`); if(cl) it.push(`${cl} MME trade${cl>1?"s":""} closed`);
   if(n.trk&&p.trk){ const nw=n.trk.filter(x=>!p.trk.includes(x)).length; if(nw) it.push(`<a data-gotab="portfolio">${nw} option trade${nw>1?"s":""} need${nw>1?"":"s"} a look</a>`); }
   const ib=n.inbox.filter(i=>!(p.inbox||[]).includes(i)).length; if(ib&&p.inbox&&p.inbox.length) it.push(`<a data-sinceinbox>${ib} new message${ib>1?"s":""}</a>`);
+  if(!it.length) return "";
   const when=new Date(p.at).toLocaleString("en-GB",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
-  return `<div class="panel s12 since"><span class="sinceK">Since ${esc(when)}</span>${it.length?it.map(x=>`<span class="sinceI">${x}</span>`).join(""):`<span class="sinceI mut">Nothing important moved.</span>`}<button class="sinceX" aria-label="Dismiss" data-sincex>×</button></div>`; }
-document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ S.sinceHide=true; const el=document.querySelector(".since"); if(el) el.remove(); seenSave(); }
+  return `<div class="panel s12 since"><span class="sinceK">Since ${esc(when)}</span>${it.map(x=>`<span class="sinceI">${x}</span>`).join("")}<button class="sinceOk" data-sincex>Got it</button></div>`; }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ seenSave(); S.seen0=null; const el=document.querySelector(".since"); if(el){ el.classList.add("gone"); setTimeout(()=>el.remove(),250); } }
   if(e.target.closest("[data-sinceinbox]")) openInbox(); });
-let _seenT=null; addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"&&S._mcSeen) seenSave(); });
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; loadInbox();
   const hd=host.querySelector(".mc-head"); if(hd&&!host.querySelector(".since")) hd.insertAdjacentHTML("afterend",sinceHtml());
   const tk=optTrackHtml(true); if(tk){ const heat=[...host.querySelectorAll(".panel.s12")].find(x=>x.querySelector("#perSeg")); if(heat) heat.insertAdjacentHTML("beforebegin",`<div class="s12">${tk}</div>`); else host.querySelector(".mc").insertAdjacentHTML("beforeend",`<div class="s12">${tk}</div>`); }
-  if(!S._mcSeen){ S._mcSeen=true; clearTimeout(_seenT); _seenT=setTimeout(seenSave,20000); }
   const day=new Date().toLocaleDateString("en-CA"); let done=""; try{ done=sessionStorage.getItem("pxt_mcanim")||""; }catch(e){}
   if(done!==day&&S.mk.dayscore){ try{ sessionStorage.setItem("pxt_mcanim",day); }catch(e){} pxAnimIn(host); } }; })(renderMarkets);
 
