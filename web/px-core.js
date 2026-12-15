@@ -108,11 +108,12 @@ const VIEWS = {
       (select jsonb_agg(jsonb_build_array(x->>'ticker',x->'mcap_B',x->>'industry',x->'daily_pct',round(l.chg_pct::numeric,2),l.quote_ts,x->>'name')) from s, jsonb_array_elements(p->'stocks') x left join prices_live l on l.ticker=x->>'ticker') rows,
       (select jsonb_agg(jsonb_build_array(y->>'industry',y->>'sector',y->'d1',y->'w1',y->'m1',y->'m3',y->'mcap_B')) from i, jsonb_array_elements(p->'industries') y) inds,
       (select p->>'asof' from i) ind_asof,
-      (select jsonb_agg(jsonb_build_array(e.k,(e.v->>'mc')::numeric,e.v->>'ind',case when (u0.p->'rows'->e.k->>'last')::numeric>0 then round((((e.v->>'last')::numeric/(u0.p->'rows'->e.k->>'last')::numeric)-1)*100,2) end,round(l.chg_pct::numeric,2),l.quote_ts,e.v->>'nm',e.v->>'sec',e.v->>'st',(e.v->>'pvh')::numeric,(e.v->>'last')::numeric))
-         from (select payload p from snapshots where name='universe_ledger.json' order by created_at desc limit 1) u
-         left join lateral (select payload p from snapshots where name='universe_ledger.json' and payload->>'asof' < u.p->>'asof' order by created_at desc limit 1) u0 on true
-         cross join lateral jsonb_each(u.p->'rows') e(k,v) left join prices_live l on l.ticker=e.k
-         where e.v->>'at'='stock' and e.v->>'mk'='US' and coalesce((e.v->>'mc')::numeric,0)>=10) urows,
+      (with u as materialized (select payload->'rows' r, payload->>'asof' a, created_at c from snapshots where name='universe_ledger.json' order by created_at desc limit 1),
+         u0 as materialized (select s.payload->'rows' r from snapshots s, u where s.name='universe_ledger.json' and s.created_at<u.c and s.payload->>'asof' < u.a order by s.created_at desc limit 1),
+         cur as materialized (select e.k, e.v from u, jsonb_each(u.r) e(k,v) where e.v->>'at'='stock' and e.v->>'mk'='US' and coalesce((e.v->>'mc')::numeric,0)>=10),
+         prv as materialized (select e.k, (e.v->>'last')::numeric l0 from u0, jsonb_each(u0.r) e(k,v) where e.k in (select k from cur))
+       select jsonb_agg(jsonb_build_array(c.k,(c.v->>'mc')::numeric,c.v->>'ind',case when p.l0>0 then round((((c.v->>'last')::numeric/p.l0)-1)*100,2) end,round(l.chg_pct::numeric,2),l.quote_ts,c.v->>'nm',c.v->>'sec',c.v->>'st',(c.v->>'pvh')::numeric,(c.v->>'last')::numeric))
+         from cur c left join prv p using(k) left join prices_live l on l.ticker=c.k) urows,
       (select payload->>'asof' from snapshots where name='universe_ledger.json' order by created_at desc limit 1) u_asof`,
               post:r=>r.map(o=>{ const rows=(o.rows||[]).map(a=>({t:a[0],mc:+a[1]||0,ind:a[2],d1p:a[3]==null?null:+a[3],d1:a[4]==null?null:+a[4],qt:a[5],n:a[6]})), have=new Set();
                 const U=(o.urows||[]).map(a=>{ have.add(a[0]); return {t:a[0],mc:+a[1]||0,ind:a[2],d1p:a[3]==null?null:+a[3],d1:a[4]==null?null:+a[4],qt:a[5],n:a[6],sec:a[7],st:a[8],pvh:a[9]==null?null:+a[9],last:a[10]==null?null:+a[10]}; });

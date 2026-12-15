@@ -1338,6 +1338,11 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
   #railTog,#railTog:focus,#railTog:active{background:transparent!important;box-shadow:none!important;border:0!important;outline:none}
   #railTog:hover{background:var(--fill)!important}#railTog:focus-visible{outline:2px solid var(--accent)!important}
 }
+/* v42 */
+.posb>.panel,.posb>.s12>.panel{background:none!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important}
+.posb .panel>.tools:first-child>b:first-child{display:none}
+.posb .oppos .tools button[data-gotab]{margin-left:auto}
+.posdot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);vertical-align:2px;margin-left:2px}
 </style>
 </head>
 <body>
@@ -3999,7 +4004,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ se
   if(e.target.closest("[data-sinceinbox]")) openInbox(); });
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; loadInbox();
   const hd=host.querySelector(".mc-head"); if(hd&&!host.querySelector(".since")) hd.insertAdjacentHTML("afterend",sinceHtml());
-  const tk=optTrackHtml(true); if(tk){ const heat=[...host.querySelectorAll(".panel.s12")].find(x=>x.querySelector("#perSeg")); if(heat) heat.insertAdjacentHTML("beforebegin",`<div class="s12">${tk}</div>`); else host.querySelector(".mc").insertAdjacentHTML("beforeend",`<div class="s12">${tk}</div>`); }
+  /* v42: the option trades now live inside the combined "Open trades" card (see v42) */
   const day=new Date().toLocaleDateString("en-CA"); let done=""; try{ done=sessionStorage.getItem("pxt_mcanim")||""; }catch(e){}
   if(done!==day&&S.mk.dayscore){ try{ sessionStorage.setItem("pxt_mcanim",day); }catch(e){} pxAnimIn(host); } }; })(renderMarkets);
 
@@ -4168,9 +4173,18 @@ renderMarkets=(function(orig){ return function(){ if(S.fred===undefined&&S.mcp&&
   const old=[...host.querySelectorAll("details.panel.sec")].find(d=>/Sector ETFs/.test(d.textContent)); if(old) old.remove();
   const ec=host.querySelector(".econp")||[...host.querySelectorAll(".panel")].find(p=>/Economy/.test((p.querySelector("b")||{}).textContent||"")); const etf=etfCardHtml();
   if(etf&&!host.querySelector(".etfp")){ if(ec) ec.insertAdjacentHTML("afterend",etf); else host.querySelector(".mc").insertAdjacentHTML("beforeend",etf); }
-  const op=openPosHtml(); if(op&&!host.querySelector(".oppos")){ const pf=host.querySelector(".mcpf"); const at=pf?pf.closest(".s12")||pf:null; if(at) at.insertAdjacentHTML("beforebegin",`<div class="s12">${op}</div>`); else host.querySelector(".mc").insertAdjacentHTML("beforeend",`<div class="s12">${op}</div>`); }
+  const ot=openTradesHtml(); if(ot&&!host.querySelector(".posc")){ const pf=host.querySelector(".mcpf"); const at=pf?pf.closest(".s12")||pf:null; if(at) at.insertAdjacentHTML("afterend",ot); else host.querySelector(".mc").insertAdjacentHTML("beforeend",ot); }
   for(const x of host.querySelectorAll(".mc > .s12:not(.panel)")) if(!x.children.length&&!x.textContent.trim()) x.remove();
   }catch(e){} }; })(renderMarkets);
+
+/* ================= v42 · one "Open trades" card (stocks | options), faster heat map view ================= */
+S.posv=S.posv||(()=>{ try{ return localStorage.getItem("pxt_posv")||"stk"; }catch(e){ return "stk"; } })();
+function openTradesHtml(){ const stk=openPosHtml(), opt=optTrackHtml(true); if(!stk&&!opt) return "";
+  const nS=((S.px&&S.px.trades)||[]).filter(t=>t.status==="open"&&+t.acct===10000).length+((S.book||[]).filter(b=>b.status==="open").length), R=trkRows(), nO=Array.isArray(R)?R.length:null, nA=Array.isArray(R)?R.filter(t=>t.st!=="ok").length:0;
+  let v=S.posv; if(v==="opt"&&!opt) v="stk"; if(v==="stk"&&!stk) v="opt";
+  return `<div class="s12"><div class="panel posc"><div class="tools" style="margin-bottom:4px"><b style="font:700 18px var(--serif)">Open trades</b><span style="flex:1"></span><div class="pills" role="tablist"><button type="button" role="tab" data-posv="stk" class="${v==="stk"?"on":""}" aria-selected="${v==="stk"}">Stocks${nS?` · ${nS}`:""}</button><button type="button" role="tab" data-posv="opt" class="${v==="opt"?"on":""}" aria-selected="${v==="opt"}">Options${nO!=null?` · ${nO}`:""}${nA?` <span class="posdot" title="${nA} need a look"></span>`:""}</button></div></div>
+    <div class="posb">${v==="stk"?(stk||`<p class="mut" style="margin:6px 0">No open stock trades.</p>`):(opt||`<p class="mut" style="margin:6px 0">No open option trades.</p>`)}</div></div></div>`; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-posv]"); if(!b) return; S.posv=b.dataset.posv; try{ localStorage.setItem("pxt_posv",S.posv); }catch(x){} const c=document.querySelector(".posc"); if(c){ const h=openTradesHtml(); const w=document.createElement("div"); w.innerHTML=h; c.parentElement.replaceWith(w.firstElementChild); } });
 }
 </script>
 </body>

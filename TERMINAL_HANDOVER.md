@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**v42 (15 Dec)** · Mission Control has one "Open trades" card with a Stocks | Options switch (`openTradesHtml`, choice in localStorage `pxt_posv`; a red dot on Options when a trade needs a look). The heat map view's ledger part took ~11 s (it re-read the 2 MB previous ledger once per stock) and hit the 8 s timeout for signed-in users, so the heat map showed an error; it is now built with materialized CTEs and runs in ~1.2 s.
+
 **v41 (12 Dec) · Mission Control and heat map**
 - Market tiles: Phoenix's macro_daily is written before the US open (05:20 UTC, weekdays), so its last bar is the previous session and Friday never arrives before Monday. `loadMkOwn` now appends the 5-minute quote's own session (not only "today"); `mkFredMerge` appends newer FRED closes (SP500, DJIA, NASDAQ100, DCOILWTICO, BAMLH0A0HYM2) and replaces US10Y with DGS10 when Phoenix's value is under 2 (Phoenix stores ^TNX ten times too small: 0.49 for 4.9%). FRED series are fetched at Vercel build by tools/terminal_static.js.
 - Stale tiles: DIA, IWM, GLD, USO, UUP and the XL* ETFs are inactive in `watch_tickers` (terminal DB) since 17 Nov, so prices_live has no fresh rows for them.
