@@ -46,7 +46,7 @@ const T = {
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -140,6 +140,8 @@ const VIEWS = {
   inbox:    { sql:()=>"select id, created_at, title, body, url, source from push_outbox order by created_at desc limit 30",
               phx:A=>A.rows("/rest/v1/push_outbox?select=id,created_at,title,body,url,source&order=created_at.desc&limit=30") },
   intra:    { tk:true, sql:tk=>`select extract(epoch from coalesce(quote_ts, ts))*1000 t, last from prices_intraday where ticker='${tk}' and ts > now() - interval '12 days' and last is not null order by ts` },
+  etf_top:  { sql:()=>`select k etf, v->'top' top, v->>'name' name from (select payload p from snapshots where name='etf_profiles.json' order by created_at desc limit 1) e, jsonb_each(e.p->'etfs') x(k,v) where k in ('XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLU','XLV','XLY','XLRE')`,
+              phx:async A=>{ const r=await A.rows(`/rest/v1/snapshots?select=payload&name=eq.etf_profiles.json&order=created_at.desc&limit=1`); const e=((r[0]||{}).payload||{}).etfs||{}; return ['XLB','XLC','XLE','XLF','XLI','XLK','XLP','XLU','XLV','XLY','XLRE'].filter(k=>e[k]).map(k=>({etf:k,top:e[k].top,name:e[k].name})); } },
   quotes:   { tks:true, sql:tks=>`select ticker, last, prev_close, chg_pct, quote_ts from prices_live where ticker = any(${arr(tks)}) union all select ticker, last, prev_close, chg_pct, updated_at from prices_universe where ticker = any(${arr(tks)}) and ticker not in (select ticker from prices_live where ticker = any(${arr(tks)}))`,
               phx:async(A,tks)=>{ const L=tks.join(","); const [a,b]=await Promise.all([A.rows(`/rest/v1/prices_live?select=ticker,last,prev_close,chg_pct,quote_ts&ticker=in.(${L})`),A.rows(`/rest/v1/prices_universe?select=ticker,last,prev_close,chg_pct,updated_at&ticker=in.(${L})`)]); const have=new Set(a.map(x=>x.ticker)); return a.concat(b.filter(x=>!have.has(x.ticker)).map(x=>({...x,quote_ts:x.updated_at}))); } },
   monthly:  { tks:true, sql:tks=>`select ticker, month, ret from prices_history where ticker = any(${arr(tks)}) and month >= (current_date - interval '15 months') order by ticker, month`,

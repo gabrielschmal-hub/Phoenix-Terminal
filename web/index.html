@@ -1358,6 +1358,15 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .hm-c.more b{font-weight:600;opacity:.9}.hm-c.more{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 4px,transparent 4px 8px)}
 .hm-key{display:flex;align-items:center;gap:3px;margin:10px 0 0;font:600 11.5px var(--sans);color:var(--inkLight)}.hm-key i{flex:1;max-width:44px;height:10px;border-radius:2px}.hm-key span{margin:0 4px}
 .hm-note{font-size:12px;color:var(--inkFade);margin:6px 0 0;line-height:1.4}
+/* v44 heat map readability */
+.hm-h{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:6px;padding:0 6px;margin:0;border:0;background:transparent;color:#E5E6EA;font:600 11.5px/1 var(--sans);cursor:pointer;min-height:0;box-sizing:border-box;overflow:hidden;z-index:2}
+.hm-h span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0;line-height:1}
+@media(max-width:700px){.hm-h{font-size:12px}}
+.hm-c b{text-overflow:clip!important;letter-spacing:-.02em}
+.hm-c.nod b{opacity:.75}.hm-c.nod i{opacity:.7}
+.hm-nod{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:500}.hm-nod i{width:14px;height:10px;border-radius:2px;background:#3B3E46;display:inline-block}
+.etfc{position:relative}.etd{position:absolute;right:10px;top:9px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}.etd.old{color:var(--inkFade);font-weight:500}
+.etfc .ep{margin-right:64px}
 </style>
 </head>
 <body>
@@ -4229,6 +4238,52 @@ heatHtml=function(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) ret
   return `<div class="hm" style="height:${Hh}px;max-width:${W}px">${o}</div><div class="hm-key"><span>−${s}%</span>${key}<span>+${s}%</span></div><p class="hm-note">${note}</p>`; };
 document.addEventListener("click",e=>{ if(e.target.closest("[data-hmretry]")){ S.hm=null; renderMarkets(); } });
 { let rt=null, lw=0; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const w=($("mkTab")||{}).clientWidth||0; if(S.tab==="markets"&&Math.abs(w-lw)>30){ lw=w; renderMarkets(); } },250); }); }
+/* ================= v44 · heat map readability on iPhone, honest "no price", sector ETF sheets with their holdings ================= */
+/* a close-to-close move of exactly 0.00 between two daily files means the file did not get a new price, not that the stock was flat */
+const hmD1=(r,lastS)=>{ const fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; if(fresh) return {ch:r.d1,old:false}; return {ch:r.d1p==null||Math.abs(r.d1p)<0.005?null:r.d1p,old:true}; };
+heatHtml=(function(){ return function(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) return `<div class="empty skel">Reading the heat map…</div>`; if(H.err) return `<div class="warn">${esc(H.err)} <button class="mini" data-hmretry>Try again</button></div>`;
+  const phone=matchMedia("(max-width:700px)").matches, W=Math.max(300,Math.round((($("mkTab")||{}).clientWidth||900)-(phone?44:64))), Hh=Math.round(phone?W*1.5:Math.min(680,W*0.58));
+  const sec={}; for(const i of (H.inds||[])) sec[i.ind]=i; const lastS=lastSessionDate(); const groups={}; let shown=0,total=0,live=0,nod=0;
+  if(per==="d1"){ const rows=(H.rows||[]).filter(r=>r.mc>0&&(sec[r.ind]||r.sec)).sort((a,b)=>b.mc-a.mc); total=rows.length; const N=phone?48:200;
+    for(const r of rows.slice(0,N)){ const sc=(sec[r.ind]||{}).sec||r.sec, d=hmD1(r,lastS); if(!d.old) live++; if(d.ch==null) nod++; (groups[sc]=groups[sc]||[]).push({k:r.t,v:r.mc,ch:d.ch,old:d.old,n:r.n,tk:r.t}); shown++; } }
+  else for(const i of (H.inds||[])){ if(!(i.mc>0)) continue; (groups[i.sec]=groups[i.sec]||[]).push({k:i.ind,v:i.mc,ch:i[per],n:i.ind,ind:i.ind,sec:i.sec}); shown++; }
+  const secs=Object.entries(groups).map(([k,a])=>({k,v:a.reduce((s,o)=>s+o.v,0),items:a.sort((x,y)=>y.v-x.v)})).sort((x,y)=>y.v-x.v);
+  const outer=squarify(secs,0,0,W,Hh); let o=""; const G=1.5, HD=phone?20:18;
+  for(const g of outer){ const hd=g.w>=70&&g.h>=56?HD:0, inner=squarify(g.items,g.x+G,g.y+hd+G,g.w-2*G,g.h-hd-2*G), gch=(()=>{ let w=0,s=0; for(const t of g.items) if(t.ch!=null){ w+=t.v; s+=t.v*t.ch; } return w?s/w:null; })();
+    o+=`<div class="hm-s" style="left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px">${hd?`<div class="hm-h" role="button" tabindex="0" data-hsec="${esc(g.k)}" title="${esc(g.k)}" style="height:${HD}px"><span>${esc(g.k)}</span>${gch!=null&&g.w>130?`<em class="${gch>=0?"u":"d"}">${gch>=0?"+":""}${f2(gch,per==="d1"?2:1)}%</em>`:""}</div>`:""}</div>`;
+    for(const t of inner){ const w=t.w-G, h=t.h-G, nm=t.k, pct=t.ch==null?"no price":(t.ch>=0?"+":"")+f2(t.ch,Math.abs(t.ch)>=10?1:2)+"%";
+      let fs, two;
+      if(per==="d1"){ fs=Math.min(phone?22:28,(w-6)/(Math.max(2,nm.length)*0.74),h/2.4); two=h>=fs*2.5&&w>=34; }
+      else { fs=Math.min(phone?12.5:14,(w-8)/(Math.max(6,Math.min(16,...nm.split(/[\s/]+/).map(x=>x.length)))*0.62)); for(let k=0;k<8;k++){ const lines=Math.ceil(nm.length*0.6*fs/Math.max(1,w-8)); if(lines<=2&&fs*(lines*1.15+1.5)<=h) break; fs*=0.9; } two=h>=fs*3.6; }
+      const lab=fs>=(phone?9.5:9)&&w>=22&&h>=14;
+      const attrs=t.tk?` data-go="${esc(t.tk)}"`:t.ind?` data-hsec="${esc(t.sec)}" data-hind="${esc(t.ind)}"`:"";
+      o+=`<div class="hm-c${t.old?" old":""}${t.ch==null?" nod":""}"${attrs} title="${esc((t.n||t.k)+" · "+pct+(t.old&&t.ch!=null?" · Phoenix's last close-to-close move":""))}" style="left:${t.x}px;top:${t.y}px;width:${w}px;height:${h}px;background:${hmCol(t.ch,per)}">${lab?`<b class="${per==="d1"?"":"ind"}" style="font-size:${fs.toFixed(1)}px">${esc(nm)}</b>${two?`<i style="font-size:${Math.max(9.5,Math.min(15,fs*0.58)).toFixed(1)}px">${t.ch==null?"—":pct}</i>`:""}`:""}</div>`; } }
+  const s=HM_SCALE[per]||3, key=[-s,-s*2/3,-s/3,0,s/3,s*2/3,s].map(v=>`<i style="background:${hmCol(v,per)}"></i>`).join(""), lq=H.live_at?new Date(H.live_at):null, prev=H.u_asof?hmPrevSession(String(H.u_asof).slice(0,10)):null;
+  const note=per==="d1"?`The ${shown} biggest of ${total} US stocks above $10B (tap a sector for all of its names). <b>${live}</b> have a price from today's 5-minute run${lq?` (${esc(lq.toLocaleString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))} Milan)`:""}${nod?`; <b>${nod}</b> have no usable price today and show as dark tiles marked “—”`:""}; faded tiles use Phoenix's last daily move${prev?` (${esc(dShort(prev))})`:""}.`:`Industries sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))} · tap one for its sector.`;
+  return `<div class="hm" style="height:${Hh}px;max-width:${W}px">${o}</div><div class="hm-key"><span>−${s}%</span>${key}<span>+${s}%</span><span class="hm-nod"><i></i>no price</span></div><p class="hm-note">${note}</p>`; }; })();
+/* sector sheet: use the same honest day move, and say how many names are actually priced today */
+sectorSheet=(function(orig){ return function(secName,indName){ const H=S.hm; if(H&&H.rows&&!H._v44){ H._v44=true; const lastS=lastSessionDate(); for(const r of H.rows){ const fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; if(!fresh&&r.d1p!=null&&Math.abs(r.d1p)<0.005) r.d1p=null; } }
+  orig(secName,indName); const sh=$("sheet"); if(!sh) return; for(const v of sh.querySelectorAll(".sv")) if(/^--$/.test(v.textContent.trim())){ v.textContent="—"; v.title="no price today"; }
+  if(H&&H.rows){ const lastS=lastSessionDate(), imap={}; for(const i of H.inds||[]) imap[i.ind]=i; const names=H.rows.filter(r=>((imap[r.ind]||{}).sec||r.sec)===secName), fr=names.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
+    const p=sh.querySelector(".secperf"); if(p) p.insertAdjacentHTML("afterend",`<p class="mut" style="font-size:12.5px;margin:8px 0 0">${fr} of ${names.length} names have a price from today's 5-minute run; the rest show Phoenix's last daily move, or “—” when there is none. The 1-day sector figure is Phoenix's industry return for its last daily file.</p>`); } }; })(sectorSheet);
+/* sector ETFs: today's move on the card, and a sheet with the fund's top holdings and how each is doing today */
+S.etfTop=undefined; S.etfQ=S.etfQ||{};
+function etfTopLoad(){ if(S.etfTop!==undefined||!S.mcp) return; S.etfTop=null; PXCore.get("etf_top").then(r=>{ const m={}; for(const x of r||[]) m[x.etf]={top:Array.isArray(x.top)?x.top:[],name:x.name}; S.etfTop=m; const all=[...Object.keys(m),...Object.values(m).flatMap(x=>x.top)].filter(okTk); return PXCore.get("quotes",[...new Set(all)]); }).then(q=>{ for(const r of q||[]) S.etfQ[r.ticker]=r; if(S.tab==="markets") renderMarkets(); }).catch(()=>{ S.etfTop=false; }); }
+function etfDay(t){ const q=S.etfQ[t]; if(!q||q.chg_pct==null) return null; const d=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); return {ch:+q.chg_pct,last:+q.last,d,fresh:d>=lastSessionDate()}; }
+etfCardHtml=(function(orig){ return function(){ etfTopLoad(); let h=orig(); if(!h) return h; h=h.replace(/<button type="button" class="etfc" data-go="([A-Z]+)">/g,(m,k)=>{ const d=etfDay(k); return `<button type="button" class="etfc" data-etf="${k}"><span class="etd ${d&&d.fresh?(d.ch>=0?"up":"dn"):"old"}" title="${d?(d.fresh?"today":"last price "+esc(dShort(d.d))):"no price"}">${d?(d.ch>=0?"+":"")+f2(d.ch,2)+"%":"—"}</span>`; });
+  return h.replace("· tap for the ETF's page","· tap for its holdings"); }; })(etfCardHtml);
+function etfSheet(k){ const v=((S.mk&&S.mk.spdr)||{})[k]||{}, T=(S.etfTop&&S.etfTop[k])||{top:[]}, d=etfDay(k), nm={}; for(const r of ((S.hm&&S.hm.rows)||[])) nm[r.t]=r.n;
+  const pc_=x=>x==null||!isFinite(+x)?"—":(+x>=0?"+":"")+f2(+x,1)+"%", gap=v.close&&v.sma50?(v.close/v.sma50-1)*100:null;
+  const rows=T.top.map((t,i)=>{ const q=etfDay(t); return `<button type="button" class="secn" data-secgo="${esc(t)}"><b>${i+1}. ${esc(t)}</b><span class="mut">${esc(nm[t]||"")}</span><span class="sv ${q&&q.fresh?cls(q.ch):"old"}" title="${q?(q.fresh?"today":"last price "+esc(dShort(q.d))):"no price on file"}">${q?(q.ch>=0?"+":"")+f2(q.ch,2)+"%":"—"}</span></button>`; }).join("");
+  const fresh=T.top.filter(t=>{ const q=etfDay(t); return q&&q.fresh; }).length;
+  $("sheet").innerHTML=`<div class="secsheet"><div class="kick" style="margin-top:0">Sector ETF</div><h3 id="mTitle" style="margin:0 0 2px;font:700 26px var(--serif)">${esc(k)} · ${esc(v.sector||"")}</h3><p class="mut" style="margin:0 0 12px;font-size:13px">${esc(T.name||"")}</p>
+    <div class="secperf">${[["Today",d&&d.fresh?d.ch:null,!d?"no price":d.fresh?"":"last "+dShort(d.d)],["1 month",+v.m1],["3 months",+v.m3],["Year to date",+v.y]].map(([l,x,sub])=>`<div><span>${l}</span><b class="${cls(x)}">${l==="Today"&&x!=null?(x>=0?"+":"")+f2(x,2)+"%":pc_(x)}</b>${sub?`<small class="mut" style="display:block;font-size:11.5px">${esc(sub)}</small>`:""}</div>`).join("")}</div>
+    ${v.close!=null?`<p class="mut" style="font-size:12.5px;margin:8px 0 0">Close ${f2(+v.close)} on ${esc(dShort(String(v.date||"")))} · ${v.above?"above":"below"} its 50-day average${gap!=null?` by ${f2(Math.abs(gap),1)}%`:""}.</p>`:""}
+    <div class="kick">Top holdings${T.top.length?` · ${fresh} of ${T.top.length} priced today`:""}</div>${T.top.length?`<div class="secnames">${rows}</div>`:`<p class="mut">Holdings are not on file for this fund yet.</p>`}
+    <p class="mut" style="font-size:12px;margin:10px 0 0">Holdings: the fund's ten largest positions from Phoenix's ETF profiles, largest first (weights not on file). Day moves come from Phoenix's 5-minute run; “—” means no price today.</p>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="mini" data-hsgo="${esc(k)}">Open ${esc(k)} page</button><button id="mClose" data-hsx>Close</button></div></div>`;
+  $("modal").classList.add("show"); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-etf]"); if(b){ etfSheet(b.dataset.etf); } });
 }
 </script>
 </body>
