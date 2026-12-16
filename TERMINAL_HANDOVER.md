@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**16 Dec — 15-minute universe feed restored.** prices_universe had been stuck since 3 Dec because GitHub dropped phoenix-fast.yaml's */15 schedule (it fired ~once a day outside market hours, so the script skipped). Now driven by pg_cron in the terminal DB: job `phoenix-universe-15m`, '8-53/15 13-21 * * 1-5' → `select public.px_dispatch('phoenix-fast.yaml')` (script self-gates to 09:25–16:10 ET). One run ≈ 9½ min for ~6,880 symbols (98.5% coverage); timeout raised 12→14 min. Fixed FX upsert into prices_live (chg_pct is a generated column — no longer sent). Re-activated DIA/IWM/GLD/USO/UUP/XL* in watch_tickers for the 5-minute quote lane. Terminal DB only; Phoenix's repo/DB untouched.
+
 **v44 (16 Dec) · heat map on iPhone, honest prices, ETF sheets.** Sector headers are plain divs (the old `<button>` picked up global button padding and sat under the tiles). 1D shows the 48 (phone) / 200 (computer) biggest names, no pooled tiles; names are sized to fit, never cut with "…". A close-to-close move of exactly 0.00 between two ledger files is treated as "no price" (the 16 Dec ledger repeated the 15 Dec prices for most names): those tiles are dark with "—", and the note counts them. Sector ETF cards show today's move (5-minute run) and open a sheet (`etfSheet`) with 1D/1M/3M/YTD, close vs 50-day and the fund's top 10 holdings (new view `etf_top` on etf_profiles.json) with each holding's day move.
 - Data gap found 16 Dec: Phoenix's `prices_universe` (Yahoo batch, all ~6,800 names) last updated 3 Dec; the 5-minute run covers ~120 names; DIA/IWM/GLD/USO/UUP and the XL* ETFs are inactive in `watch_tickers`.
 

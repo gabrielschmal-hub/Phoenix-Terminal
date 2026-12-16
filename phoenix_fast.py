@@ -215,10 +215,10 @@ def write_fx(quotes, now):
         q = quotes.get(ysym)
         if not q or not q.get("last"):
             continue
-        chg = ((q["last"] / q["prev_close"] - 1) * 100) if q.get("prev_close") else None
+        # chg_pct is a generated column in prices_live (computed from last/prev_close) — never send it.
         rows.append({"ticker": key, "last": round(q["last"], 5),
                      "prev_close": (round(q["prev_close"], 5) if q.get("prev_close") else None),
-                     "chg_pct": (round(chg, 3) if chg is not None else None), "volume": None,
+                     "volume": None,
                      "source": "yahoo_batch", "quote_ts": now, "updated_at": now})
     if not rows:
         log("FX: no quote this run — prices_live keeps the previous rate")
