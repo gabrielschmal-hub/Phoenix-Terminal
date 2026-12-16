@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**v43 (16 Dec) · heat map redesign** (`heatHtml` replaced at the end of the main script): laid out in real pixels from the panel width (phone 1.45:1, computer up to 680 px tall), so sector headers get a true 17 px band and never overlap tiles (the old version reserved 16 units of a 1000-unit grid, about 6 px on a phone). 1D shows only names whose tile would be at least ~650-900 px² (max 110 on a phone, 260 on a computer); each sector's smaller names are pooled into a striped "+N more" tile that opens the sector sheet. Finviz-style colour scale per period (±3% 1D, ±6% 1W, ±10% 1M, ±15% 3M) on a dark map; "—" for no price instead of +0.00%; sector headers show the sector's weighted move; industry names wrap to two lines and shrink to fit. Re-renders on resize.
+
 **v42 (15 Dec)** · Mission Control has one "Open trades" card with a Stocks | Options switch (`openTradesHtml`, choice in localStorage `pxt_posv`; a red dot on Options when a trade needs a look). The heat map view's ledger part took ~11 s (it re-read the 2 MB previous ledger once per stock) and hit the 8 s timeout for signed-in users, so the heat map showed an error; it is now built with materialized CTEs and runs in ~1.2 s.
 
 **v41 (12 Dec) · Mission Control and heat map**
