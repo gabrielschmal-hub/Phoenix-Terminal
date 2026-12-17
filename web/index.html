@@ -2557,7 +2557,8 @@ function mmeRow(tk){ const r=S.mme.rows[tk]; if(!r) return null; const L=S.wl[tk
 async function loadSymPx(sym){
   if(!S.mcp||!okTk(sym)) return;
   const jobs=[];
-  if(!S.fin[sym]) jobs.push(sb("fin",sym).then(r=>{ S.fin[sym]=(r[0]&&r[0].f)||null; }).catch(()=>{ S.fin[sym]=null; }));
+  if(!S.fin[sym]) jobs.push(sb("fin",sym).then(r=>{ S.fin[sym]=(r[0]&&r[0].f)||null;
+    if(!S.fin[sym]&&OWN()) return sb("fin_sec",sym).then(x=>{ S.fin[sym]=(x[0]&&x[0].f)||null; }).catch(()=>{}); }).catch(()=>{ S.fin[sym]=null; }));   /* v47: SEC fallback for names outside fin_bundle */
   if(S.mme.rows[sym]&&!S.mme.prof[sym]) jobs.push(sb("mme_one",sym).then(r=>{ S.mme.prof[sym]=(r[0]&&r[0].profile)||[]; S.mme.notes[sym]=(r[0]&&r[0].note)||null; }).catch(()=>{ S.mme.prof[sym]=[]; }));
   await Promise.all(jobs);
   if(sym===S.sym) renderFin(); if(S.tab==="mme") renderMme();
@@ -2679,7 +2680,10 @@ S.smart={}; S.mk=null; S.brief=null; S.research=null; S.mkPer="d1"; S.rsAll=fals
 const PHX_SITE=window.PX_CONFIG?location.origin+"/":"https://gabrielschmal-hub.github.io/Project-Phoenix-/";
 const amtMid=a=>{ const m=String(a||"").replace(/[$,]/g,"").match(/(\d+)\s*-\s*(\d+)/); if(m) return (+m[1]+ +m[2])/2; const o=String(a||"").replace(/[$,]/g,"").match(/(\d+)/); return o?+o[1]:null; };
 const usdK=v=>v==null?"—":v>=1e9?"$"+f2(v/1e9,1)+"B":v>=1e6?"$"+f2(v/1e6,1)+"M":v>=1e3?"$"+f0(v/1e3)+"K":"$"+f0(v);
-async function loadSmart(tk){ if(!S.mcp||S.smart[tk]!==undefined) return; S.smart[tk]=null; try{ const r=await PXCore.get("smart",tk); S.smart[tk]=r[0]||{}; }catch(e){ S.smart[tk]={err:errText(e)}; } if(tk===S.sym) renderSmart(); }
+async function loadSmart(tk){ if(!S.mcp||S.smart[tk]!==undefined) return; S.smart[tk]=null; try{ const r=await PXCore.get("smart",tk); S.smart[tk]=r[0]||{};
+    /* v47: insiders for every US stock from the SEC lane when Phoenix's insider file doesn't cover this name */
+    if(OWN()&&!(S.smart[tk].insiders||[]).length){ try{ const x=await PXCore.get("ins_sec",tk); const rows=(x[0]&&x[0].rows)||[]; if(rows.length){ S.smart[tk].insiders=rows; S.smart[tk].ins_src="SEC Form 4 · all US stocks"; } }catch(e){} } }
+  catch(e){ S.smart[tk]={err:errText(e)}; } if(tk===S.sym) renderSmart(); }
 function smartEvents(tk){
   const d=S.smart[tk]||{}, ev=[];
   for(const r of (d.insiders||[])){ const side=r.side||(S.smF.other?(r.acq_disp==="A"?"other+":"other-"):null); if(!side) continue; if(!r.side&&!S.smF.other) continue; if(!S.smF.ins) continue;
