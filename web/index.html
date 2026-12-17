@@ -1381,6 +1381,38 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .gxp .gxnote{font-size:12px;color:var(--inkLight);margin:8px 2px 0}
 @media(max-width:700px){.gx4{grid-template-columns:repeat(2,minmax(0,1fr))}.gx4 .gpx{grid-column:1/-1}.gx4 b{font-size:19px}}
 @media(min-width:701px) and (max-width:1000px){.gx4{grid-template-columns:repeat(3,minmax(0,1fr))}.gx4 .gpx{grid-column:span 1}}
+
+/* v48 · new-version note */
+.pxnewver{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;background:var(--ink,#1d1d1f);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;font-size:13.5px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pxnewver .mini{background:#fff;color:#1d1d1f;border:0}
+
+/* v48 · Sector ETF cards: one fixed layout at every width (the old 3-column grid let 1M/3M/YTD and the sector name collide
+   when the sidebar was open). Line 1 ticker | price; line 2 sector | today; line 3 three equal columns; line 4 the 50-day. */
+.etfg{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))!important;gap:10px}
+.etfc{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"tk px px" "ns ns dy";gap:3px 10px!important;align-items:baseline}
+.etfc .etk{grid-area:tk}.etfc .ep{grid-area:px;text-align:right;font-size:15px}
+.etfc .ens{grid-area:ns;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:baseline}
+.etfc .etd{grid-area:dy;position:static!important;text-align:right;white-space:nowrap;font-size:12.5px}
+.etfc .em,.etfc .em:nth-of-type(1){grid-row:3;grid-column:auto;min-width:0;margin-top:4px}
+.etfc .em b{font-size:14px;white-space:nowrap}
+.etfc .e50,.etfc .etfc .e50{grid-row:4;grid-column:1/-1;margin-top:2px}
+@media(max-width:700px){.etfg{grid-template-columns:1fr!important}.etfc{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* v48 · collapsed sidebar: everything on one centre line, same row height, status + theme stay reachable */
+#railTog{padding:0!important}#railTog svg{width:18px;height:18px;display:block;margin:0!important;fill:none;stroke:currentColor;stroke-width:1.7}
+@media(min-width:701px){
+  html.railC #railTog{width:40px;height:40px;border-radius:12px;background:var(--fill)}
+  html.railC .rail .brand .mark{margin:0 auto}
+  html.railC .sidenav #tabSeg>button,html.railC .sidenav #tabSeg>button.on{height:40px!important;min-height:40px!important;width:44px;padding:0!important}
+  html.railC .railfoot{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding-top:10px}
+  html.railC .railfoot>.railsum:not(#setBtn){display:flex!important;flex-direction:column;align-items:center;gap:8px;padding:0;background:none}
+  html.railC #sumBtn{font-size:0!important;width:40px;height:40px!important;min-height:40px;padding:0!important;border-radius:12px;display:grid!important;grid-template-columns:auto auto;place-content:center;gap:5px}
+  html.railC #sumBtn>*:not(.dot){display:none!important}
+  html.railC #sumBtn .dot{margin:0!important;width:8px;height:8px}
+  html.railC #thToggle{width:40px;height:40px;border-radius:12px;margin:0!important;font-size:18px!important;line-height:1;padding:0!important}
+  html.railC #sumBtn{grid-auto-flow:column}
+  html.railC #setBtn{margin:0 auto!important;align-self:center!important}
+}
 </style>
 </head>
 <body>
@@ -1720,7 +1752,7 @@ function logoSweep(root){ (root||document).querySelectorAll(".tk:not([data-lg])"
 let logoT=null; new MutationObserver(()=>{ if(logoT) return; logoT=setTimeout(()=>{ logoT=null; logoSweep(); },60); }).observe(document.body,{childList:true,subtree:true});
 /* ---------- watchlists (sidebar): MME and Core v4 built in, plus your own lists; each can be folded ---------- */
 S.wls={user:[],open:{mme:true,core:true},notes:{},naming:false,adding:null};
-const CORE4_TKS=["CSSPX","MA","AXP","GOOGL","JNJ","KO","CVX","SGLD","DBXP"];
+const CORE4_TKS=["CSSPX","MA","AXP","GOOG","JNJ","KO","CVX","SGLD","DBXP"];
 function wlAll(){ const base=[{id:"mme",name:"MME",tks:WATCH,builtin:true},{id:"core",name:"Core v4",tks:CORE4_TKS,builtin:true},...S.wls.user], ord=S.wls.order||[]; const at=id=>{ const i=ord.indexOf(id); return i<0?1e6:i; }; return base.map((L,i)=>({L,i})).sort((a,b)=>(at(a.L.id)-at(b.L.id))||(a.i-b.i)).map(x=>x.L); }
 function wlTickers(){ return [...new Set(wlAll().flatMap(l=>l.tks))]; }
 function wlLoadLocal(){ try{ const d=JSON.parse(localStorage.getItem("pxt_wlists")||"null"); if(d&&Array.isArray(d.user)){ S.wls.user=d.user; S.wls.open={...S.wls.open,...(d.open||{})}; S.wls.notes=d.notes||S.wls.notes||{}; if(Array.isArray(d.order)) S.wls.order=d.order; if(Array.isArray(d.alerts)) S.wls.alerts=d.alerts; } }catch(e){} }
@@ -2246,7 +2278,14 @@ function sampleBars(tf){
 function OWN(){ return !S.live&&!!(window.PXS&&window.PXS.fn&&window.PX_STANDALONE); }
 function own(){ return S.own||(S.own={files:{},q:{},cx:{}}); }
 async function ownFile(sym){ if(own().files[sym]!==undefined) return own().files[sym];
-  try{ const r=await fetch("/charts/"+encodeURIComponent(sym)+".json",{cache:"no-cache"}); own().files[sym]=r.ok?await r.json():null; }catch(e){ own().files[sym]=null; } return own().files[sym]; }
+  try{ const r=await fetch("/charts/"+encodeURIComponent(sym)+".json",{cache:"no-cache"}); own().files[sym]=r.ok?await r.json():null; }catch(e){ own().files[sym]=null; }
+  /* v48: the engine refreshes chart files in rotation (AXP's stopped at 9 Nov), so a missing file, or one whose last bar is
+     older than the previous weekday, is replaced by a year of Yahoo bars from the terminal's tk_extra function. */
+  const f=own().files[sym], d=f&&f.chart&&f.chart.daily&&f.chart.daily.d, last=d&&d.length?d[d.length-1]:"";
+  if(OWN()&&window.PXS&&window.PXS.fn&&(!last||last<prevWeekdayNY())){ try{ const y=await window.PXS.fn("tk_extra",{symbol:sym,kind:"bars"}); const yd=y&&y.chart&&y.chart.daily&&y.chart.daily.d;
+    if(yd&&yd.length>25&&(!last||yd[yd.length-1]>last)) own().files[sym]={...y,asof:(y.asof||"")+" (Yahoo; engine file "+(last?"ends "+last:"missing")+")"}; }catch(e){} }
+  return own().files[sym]; }
+function prevWeekdayNY(){ const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})); for(let i=1;i<6;i++){ const t=new Date(n-i*864e5), w=t.getDay(); if(w&&w<6) return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); } return ""; }
 async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=r&&r[0]; if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts}; } } return q; }catch(e){ return null; } }
 function ownSeries(f,key){ const c=f&&f.chart&&f.chart[key]; if(!c||!c.d) return []; return c.d.map((d,i)=>({t:Date.parse(d+"T21:00:00Z"),o:+c.o[i],h:+c.h[i],l:+c.l[i],c:+c.c[i],v:+(c.v&&c.v[i])||0})).filter(b=>isFinite(b.t)&&isFinite(b.c)); }
 function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars; const qd=String(q.quote_ts||"").slice(0,10), last=bars[bars.length-1], ld=new Date(last.t).toISOString().slice(0,10), p=+q.last;
@@ -2557,7 +2596,7 @@ function mmeRow(tk){ const r=S.mme.rows[tk]; if(!r) return null; const L=S.wl[tk
 async function loadSymPx(sym){
   if(!S.mcp||!okTk(sym)) return;
   const jobs=[];
-  if(!S.fin[sym]) jobs.push(sb("fin",sym).then(r=>{ S.fin[sym]=(r[0]&&r[0].f)||null;
+  if(!S.fin[sym]) jobs.push(sb("fin",sym).catch(()=>new Promise(z=>setTimeout(z,2500)).then(()=>sb("fin",sym))).then(r=>{ S.fin[sym]=(r[0]&&r[0].f)||null;
     if(!S.fin[sym]&&OWN()) return sb("fin_sec",sym).then(x=>{ S.fin[sym]=(x[0]&&x[0].f)||null; }).catch(()=>{}); }).catch(()=>{ S.fin[sym]=null; }));   /* v47: SEC fallback for names outside fin_bundle */
   if(S.mme.rows[sym]&&!S.mme.prof[sym]) jobs.push(sb("mme_one",sym).then(r=>{ S.mme.prof[sym]=(r[0]&&r[0].profile)||[]; S.mme.notes[sym]=(r[0]&&r[0].note)||null; }).catch(()=>{ S.mme.prof[sym]=[]; }));
   await Promise.all(jobs);
@@ -2680,7 +2719,8 @@ S.smart={}; S.mk=null; S.brief=null; S.research=null; S.mkPer="d1"; S.rsAll=fals
 const PHX_SITE=window.PX_CONFIG?location.origin+"/":"https://gabrielschmal-hub.github.io/Project-Phoenix-/";
 const amtMid=a=>{ const m=String(a||"").replace(/[$,]/g,"").match(/(\d+)\s*-\s*(\d+)/); if(m) return (+m[1]+ +m[2])/2; const o=String(a||"").replace(/[$,]/g,"").match(/(\d+)/); return o?+o[1]:null; };
 const usdK=v=>v==null?"—":v>=1e9?"$"+f2(v/1e9,1)+"B":v>=1e6?"$"+f2(v/1e6,1)+"M":v>=1e3?"$"+f0(v/1e3)+"K":"$"+f0(v);
-async function loadSmart(tk){ if(!S.mcp||S.smart[tk]!==undefined) return; S.smart[tk]=null; try{ const r=await PXCore.get("smart",tk); S.smart[tk]=r[0]||{};
+async function loadSmart(tk){ if(!S.mcp||S.smart[tk]!==undefined) return; S.smart[tk]=null; try{ let r; try{ r=await PXCore.get("smart",tk); }catch(e1){ await new Promise(z=>setTimeout(z,2500)); r=await PXCore.get("smart",tk); }   /* v48: one quiet retry (a dropped request shows as "Load failed" in Safari) */
+    S.smart[tk]=r[0]||{};
     /* v47: insiders for every US stock from the SEC lane when Phoenix's insider file doesn't cover this name */
     if(OWN()&&!(S.smart[tk].insiders||[]).length){ try{ const x=await PXCore.get("ins_sec",tk); const rows=(x[0]&&x[0].rows)||[]; if(rows.length){ S.smart[tk].insiders=rows; S.smart[tk].ins_src="SEC Form 4 · all US stocks"; } }catch(e){} } }
   catch(e){ S.smart[tk]={err:errText(e)}; } if(tk===S.sym) renderSmart(); }
@@ -2696,7 +2736,7 @@ function renderSmart(){
   const el=$("smBody"), tk=S.sym; if(!el) return;
   if(!S.mcp){ el.innerHTML=`<div class="empty">Smart money appears when Supabase is connected.</div>`; return; }
   const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty skel">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
-  if(d.err){ el.innerHTML=`<div class="warn">${esc(d.err)}</div>`; return; }
+  if(d.err){ el.innerHTML=`<div class="warn">Couldn't read the filings (${esc(/load failed|network|fetch/i.test(d.err)?"the connection dropped":d.err)}). <button class="mini" data-retry="smart">Try again</button></div>`; return; }
   let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); if(!bars.length&&OWN()&&!(S.hist[tk]&&S.hist[tk].loading)) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
   const funds=Array.isArray(d.funds)?d.funds:[], lq=funds.map(f=>f.quarter).sort().slice(-1)[0], fq=funds.filter(f=>f.quarter===lq), cnt=a=>fq.filter(f=>f.action===a).length;
   const top=fq.slice().sort((a,b)=>(+b.value_usd||0)-(+a.value_usd||0)).slice(0,6);
@@ -3122,7 +3162,7 @@ const CORE4={value:17000,asof:"8 Dec 2026",bands:{eq:[0.72,0.05],gold:[0.13,0.03
     {t:"CSSPX",name:"iShares Core S&P 500 (Acc) · IE00B5BMR087",block:"eq",target:0.52,w:0.54,job:"Index base; holds Chevron's 2% until its gate opens"},
     {t:"MA",name:"Mastercard",block:"eq",target:0.05,w:0.05,buy:845,trim:1040,brk:"US card-routing law passes, or net revenue growth under 8% for two quarters"},
     {t:"AXP",name:"American Express",block:"eq",target:0.04,w:0.04,buy:451,trim:556,brk:"net write-offs above 3%, a federal card-rate cap, or two guidance cuts in a row"},
-    {t:"GOOGL",name:"Alphabet",block:"eq",target:0.03,w:0.03,buy:364,trim:448,brk:"Search growth under 5% for two quarters, Cloud backlog shrinking, or a forced Chrome/Android divestiture"},
+    {t:"GOOG",name:"Alphabet",block:"eq",target:0.03,w:0.03,buy:364,trim:448,brk:"Search growth under 5% for two quarters, Cloud backlog shrinking, or a forced Chrome/Android divestiture"},
     {t:"JNJ",name:"Johnson & Johnson",block:"eq",target:0.03,w:0.03,buy:266,trim:328,brk:"talc settlement rejected, operational growth under 4% for a year, or 2030 targets cut"},
     {t:"KO",name:"Coca-Cola",block:"eq",target:0.03,w:0.03,buy:94,trim:116,brk:"organic growth under 4% for two quarters, or a large IRS tax-case loss"},
     {t:"CVX",name:"Chevron (gated slot)",block:"eq",target:0.02,w:0,buy:168,trim:208,gated:true,brk:"Brent under $55 for a quarter, dividend not covered by free cash flow for a year, or a large acquisition"},
@@ -3765,10 +3805,13 @@ function earnBadge(t){ loadEarn(); const x=nextEarn(t); if(!x||x.days>120) retur
 function agoShort(ts){ const v=Date.parse(String(ts||"").replace(" ","T")+(/[zZ+]/.test(String(ts||"").slice(10))?"":"Z")); if(!isFinite(v)) return ""; const m=Math.round((Date.now()-v)/60000);
   return m<60?Math.max(1,m)+"m":m<1440?Math.round(m/60)+"h":new Date(v).toLocaleDateString("en-GB",{day:"numeric",month:"short"}); }
 function renderNews(){ const el=$("nwBody"), note=$("nwNote"), tk=S.sym; if(!el) return; if(!S.mcp){ el.innerHTML=`<div class="empty">News appears when Phoenix is connected.</div>`; return; }
-  const d=S.news[tk]; if(d===undefined){ S.news[tk]=null; el.innerHTML=`<div class="empty skel">Reading headlines for ${esc(tk)}…</div>`; PXCore.get("news",tk).then(r=>{ S.news[tk]=(r&&r[0])||{items:[]}; if(S.sym===tk) renderNews(); }).catch(()=>{ S.news[tk]={items:[],err:1}; if(S.sym===tk) renderNews(); }); return; }
+  const d=S.news[tk]; if(d===undefined){ S.news[tk]=null; el.innerHTML=`<div class="empty skel">Reading headlines for ${esc(tk)}…</div>`; PXCore.get("news",tk).then(r=>(r&&r[0])||{items:[]}).catch(()=>({items:[],err:1}))
+    .then(async d=>{ /* v48: Phoenix only has headlines for the names it follows; anything else asks Finnhub through tk_extra */
+      if(!(d.items||[]).length&&OWN()&&window.PXS&&window.PXS.fn){ try{ const x=await window.PXS.fn("tk_extra",{symbol:tk,kind:"news"}); if(x&&Array.isArray(x.items)) d={...x,err:0}; }catch(e){} }
+      S.news[tk]=d; if(S.sym===tk) renderNews(); }); return; }
   if(d===null) return; const it=(d.items||[]).filter(x=>x&&x.h&&/^https:\/\//.test(x.url||""));
   if(note) note.textContent=it.length?`${it.length} in 3 days`:"";
-  if(!it.length){ el.innerHTML=`<div class="empty">${d.err?"Couldn't read the headlines right now.":`No headlines for ${esc(tk)} in the last 3 days.`}</div>`; return; }
+  if(!it.length){ el.innerHTML=`<div class="empty">${d.err?`Couldn't read the headlines right now. <button class="mini" data-retry="news">Try again</button>`:`No headlines for ${esc(tk)} in the last 3 days.`}</div>`; return; }
   const open=S.newsAll===tk, show=open?it:it.slice(0,5);
   el.innerHTML=`<div class="nwl">${show.map(x=>`<a class="nwr" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer"><span class="nwt">${esc(x.h)}</span><span class="nwm">${esc(x.src||"")}${x.t?" · "+esc(agoShort(x.t)):""}${(x.tags||[]).includes("insider")?' · <span class="nwtag">insiders</span>':""}</span></a>`).join("")}</div>
     ${it.length>5?`<button type="button" class="nwmore" data-newsall="${esc(tk)}">${open?"Show fewer":`Show all ${it.length}`}</button>`:""}
@@ -4356,6 +4399,14 @@ gexPhx=(function(orig){ return function(sym){ const ix=IDXG.includes(sym)&&S.gid
   S.mme.rows[sym]=ix; try{ return orig(sym); } finally{ delete S.mme.rows[sym]; } }; })(gexPhx);
 gammaState=(function(orig){ return function(sym){ const g=orig(sym); if(g||!IDXG.includes(sym)) return g; const x=idxGamma(sym); if(!x) return null;
   const px=sym===S.sym&&S.spot>0?S.spot:x.px; return {pos:px>=x.flip,flip:x.flip,px,dist:(px/x.flip-1)*100,from:"Phoenix, all expiries"}; }; })(gammaState);
+
+/* v48 · "Try again" buttons on panels whose request failed, and a note when a newer version of the site is live. */
+document.addEventListener("click",ev=>{ const b=ev.target.closest&&ev.target.closest("[data-retry]"); if(!b) return; const tk=S.sym, k=b.dataset.retry;
+  if(k==="smart"){ delete S.smart[tk]; renderSmart(); } else if(k==="news"){ delete S.news[tk]; renderNews(); } });
+(function(){ let base=null;
+  async function check(){ try{ if(document.visibilityState!=="visible"||!OWN()) return; const r=await fetch("/version.txt",{cache:"no-store"}); if(!r.ok) return; const v=(await r.text()).trim(); if(!v) return;
+    if(base===null){ base=v; return; } if(v!==base&&!$("pxNewVer")){ const n=document.createElement("div"); n.id="pxNewVer"; n.className="pxnewver"; n.innerHTML=`A newer version of the terminal is live. <button class="mini">Reload</button>`; n.querySelector("button").onclick=()=>location.reload(); document.body.appendChild(n); } }catch(e){} }
+  check(); setInterval(check,5*60e3); document.addEventListener("visibilitychange",check); })();
 }
 </script>
 </body>
