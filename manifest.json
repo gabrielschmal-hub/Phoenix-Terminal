@@ -1,0 +1,103 @@
+{
+ "pulled_at": "2026-12-17T20:28:44.587615+00:00",
+ "start": "2019-12-18",
+ "years": 7,
+ "source": "Yahoo Finance via yfinance (daily bars, shares outstanding, earnings dates)",
+ "coverage": {
+  "tickers_requested": 2545,
+  "with_bars": 2527,
+  "with_full_history": 1989,
+  "with_share_history": 2513,
+  "rows": 3989618,
+  "first_date": "2019-12-18",
+  "last_date": "2026-12-17"
+ },
+ "parts": [
+  {
+   "file": "bars_1.parquet",
+   "tickers": 500,
+   "rows": 770755
+  },
+  {
+   "file": "bars_2.parquet",
+   "tickers": 500,
+   "rows": 806980
+  },
+  {
+   "file": "bars_3.parquet",
+   "tickers": 500,
+   "rows": 784203
+  },
+  {
+   "file": "bars_4.parquet",
+   "tickers": 500,
+   "rows": 790441
+  },
+  {
+   "file": "bars_5.parquet",
+   "tickers": 500,
+   "rows": 797462
+  },
+  {
+   "file": "bars_6.parquet",
+   "tickers": 27,
+   "rows": 39777
+  }
+ ],
+ "failed_bars": {
+  "AVNS": "no bars",
+  "BLD": "no bars",
+  "CNTA": "no bars",
+  "CPRX": "no bars",
+  "CURLD": "no bars",
+  "CWAN": "no bars",
+  "FDP": "no bars",
+  "GTLS": "no bars",
+  "HONIV": "no bars",
+  "JHG": "no bars",
+  "NSA": "no bars",
+  "PRA": "no bars",
+  "SEM": "no bars",
+  "SILA": "no bars",
+  "STEL": "no bars",
+  "TMHC": "no bars",
+  "VRNOD": "no bars",
+  "WSR": "no bars"
+ },
+ "failed_meta": {},
+ "bias": "survivorship: universe.csv lists only companies that exist today; delisted names are missing",
+ "seconds": 2640,
+ "csv_parts": [
+  {
+   "file": "bars_1.csv.gz",
+   "rows": 770755,
+   "mb": 14.8
+  },
+  {
+   "file": "bars_2.csv.gz",
+   "rows": 806980,
+   "mb": 15.7
+  },
+  {
+   "file": "bars_3.csv.gz",
+   "rows": 784203,
+   "mb": 15.4
+  },
+  {
+   "file": "bars_4.csv.gz",
+   "rows": 790441,
+   "mb": 15.1
+  },
+  {
+   "file": "bars_5.csv.gz",
+   "rows": 797462,
+   "mb": 15.6
+  },
+  {
+   "file": "bars_6.csv.gz",
+   "rows": 39777,
+   "mb": 0.8
+  }
+ ],
+ "csv_from": null
+}
