@@ -9497,13 +9497,25 @@ def _ivem_chain(symbol):
         def rows(df):
             r = []
             for _, x in df.iterrows():
-                r.append({"strike": float(x["strike"]), "bid": float(x.get("bid") or 0) or None,
-                          "ask": float(x.get("ask") or 0) or None, "last": float(x.get("lastPrice") or 0) or None,
-                          "iv": float(x.get("impliedVolatility") or 0) or None,
-                          "oi": int(x.get("openInterest") or 0)})
+                # Yahoo leaves blank cells as NaN, and int(NaN) crashed the whole name (63 of 160 on
+                # 17 Dec 2026). _yf_num turns NaN, None and junk into 0.
+                r.append({"strike": float(x["strike"]), "bid": _yf_num(x.get("bid")) or None,
+                          "ask": _yf_num(x.get("ask")) or None, "last": _yf_num(x.get("lastPrice")) or None,
+                          "iv": _yf_num(x.get("impliedVolatility")) or None,
+                          "oi": int(_yf_num(x.get("openInterest")))})
             return r
         out.append({"expiry": e, "dte": dte, "calls": rows(oc.calls), "puts": rows(oc.puts)})
     return spot, out, (closes, highs, lows)
+
+
+def _yf_num(v):
+    """A Yahoo table cell as a plain float: NaN, None, inf and text all become 0.0."""
+    import math
+    try:
+        f = float(v)
+    except Exception:
+        return 0.0
+    return f if math.isfinite(f) else 0.0
 
 
 def _realised_vol(closes, n=30):
@@ -10764,7 +10776,17 @@ def parse_gex_briefing(path):
 # before mme_chains sends ~150 more; on 14 Nov CBOE answered 35 of them with HTTP 429 and forward-test trades went
 # unmarked. Every request now waits for the previous one (CBOE_MIN_GAP seconds, all steps together), and a 429, a
 # 5xx or a network error is retried after a growing pause (Retry-After when CBOE sends one).
-_CBOE_STATE = {"last": 0.0, "session": None, "n": 0, "n429": 0, "stale_fixed": 0, "stale_failed": 0, "stale_names": []}
+_CBOE_STATE = {"last": 0.0, "session": None, "n": 0, "n429": 0, "stale_fixed": 0, "stale_failed": 0, "stale_names": [],
+               "hosts": {}}
+# 17 Dec 2026: cdn.cboe.com now redirects browsers to cdn-api.cboe.com, and the old host kept serving files frozen
+# on old sessions. The new host is asked first; the old one stays as a second chance.
+CBOE_HOSTS = ("cdn-api.cboe.com", "cdn.cboe.com")
+# Yahoo fallback for names CBOE still has no fresh file for. MME map names stay CBOE-only (Gabriel's rule:
+# MME options data comes from CBOE via Phoenix) unless this is switched on.
+CHAIN_YAHOO_FALLBACK = True
+CHAIN_YAHOO_FOR_MME = False
+# alert when fewer than this share of the requested names has a fresh chain, or any forward-test name is missing
+CHAIN_ALERT_MIN_SHARE = 0.90
 # Since 20 Nov 2026 CBOE answers 403 to a bare "Mozilla/5.0" (tested 21 Nov from Supabase: a full browser
 # User-Agent alone is still 403; with Accept + Referer + Origin from www.cboe.com it is 200). Send what its own
 # website sends.
@@ -10798,7 +10820,7 @@ def _cboe_ref_date():
         return None
 
 
-def _cboe_get(symbol, bust=False):
+def _cboe_get(symbol, bust=False, host=None):
     """One CBOE delayed-quote file. STALE FILES (fix of 24 Nov 2026, rebuilt 6 Dec): the CDN sometimes serves a cached
     file from an earlier session (about 50 names on 24 Nov), which marked trades as if nothing had moved. A file quoted
     before the last closed session is fetched once more past the cache (a query string and no-cache headers); if it is
@@ -10807,7 +10829,7 @@ def _cboe_get(symbol, bust=False):
     gap = float(os.environ.get("CBOE_MIN_GAP", "1.0"))
     if _CBOE_STATE["session"] is None:
         _CBOE_STATE["session"] = requests.Session()
-    url = f"https://cdn.cboe.com/api/global/delayed_quotes/options/{symbol}.json"
+    url = f"https://{host or CBOE_HOSTS[0]}/api/global/delayed_quotes/options/{symbol}.json"
     hdrs = _CBOE_HEADERS
     if bust:
         url += f"?_={int(time.time() * 1000)}"
@@ -10835,14 +10857,24 @@ def _cboe_get(symbol, bust=False):
                 _CBOE_STATE["dates"][fd or "no date"] = _CBOE_STATE["dates"].get(fd or "no date", 0) + 1
                 if fd and ref and fd < ref:
                     if not bust:
-                        j2, note2 = _cboe_get(symbol, bust=True)
-                        if j2 is not None:
-                            _CBOE_STATE["stale_fixed"] += 1
-                            return j2, "ok (stale file re-fetched)"
+                        # STALE (17 Dec 2026): CBOE moved its delayed quotes to cdn-api.cboe.com and the old
+                        # cdn.cboe.com copies stopped updating for most names (238 of 470 files dated 23 Nov).
+                        # Try every host, past the cache, and keep the freshest file.
+                        best, best_d, note2 = None, fd, f"stale file (quoted {fd}, needs {ref})"
+                        for h in CBOE_HOSTS:
+                            j2, n2 = _cboe_get(symbol, bust=True, host=h)
+                            d2 = _cboe_date(j2) if j2 is not None else None
+                            if j2 is not None and d2 and d2 >= ref:
+                                _CBOE_STATE["stale_fixed"] += 1
+                                _CBOE_STATE["hosts"][h] = _CBOE_STATE["hosts"].get(h, 0) + 1
+                                return j2, f"ok (fresh file from {h})"
+                            if n2 and n2.startswith("stale file"):
+                                note2 = n2
                         _CBOE_STATE["stale_failed"] += 1
                         _CBOE_STATE["stale_names"].append(str(symbol).lstrip("_"))
                         return None, note2
                     return None, f"stale file (quoted {fd}, needs {ref})"
+                _CBOE_STATE["hosts"][host or CBOE_HOSTS[0]] = _CBOE_STATE["hosts"].get(host or CBOE_HOSTS[0], 0) + 1
                 return j, "ok"
         if code == 429:
             _CBOE_STATE["n429"] += 1
@@ -10853,7 +10885,15 @@ def _cboe_get(symbol, bust=False):
         except Exception:
             ra = 0
         time.sleep(max(wait, min(ra, 300)))
-    return None, (f"HTTP {code}" if code else (note or "no response"))
+    fail = f"HTTP {code}" if code else (note or "no response")
+    if host is None and not bust:
+        # the first host refused or never answered (17 Dec 2026): ask the others before giving up
+        for h in CBOE_HOSTS[1:]:
+            j2, n2 = _cboe_get(symbol, host=h)
+            if j2 is not None:
+                return j2, n2
+        return None, fail
+    return None, fail
 
 
 def _cboe_chain(symbol):
@@ -11625,6 +11665,26 @@ def run_mme_chains(max_dte=180, band=0.35):
                      "expiries": sorted({r[0] for r in rows}), "rows": rows}
           if rows_x:
               wide[tk] = rows_x
+    # YAHOO FALLBACK (17 Dec 2026): a name CBOE still has no fresh chain for is read from Yahoo, so the options
+    # screens, Condor v1 and the forward-test marks are not left blind. Yahoo has no vendor gamma, so gamma is the
+    # Black-Scholes value from Yahoo's own IV. MME map names stay CBOE-only unless CHAIN_YAHOO_FOR_MME is on.
+    yahoo_names = []
+    if CHAIN_YAHOO_FALLBACK and fail_note:
+        for tk in list(fail_note):
+            if tk in mme_set and not CHAIN_YAHOO_FOR_MME and tk not in set(fwd):
+                continue
+            try:
+                spot, rows = _yahoo_chain_rows(tk, today, max_dte, band)
+            except Exception as e:
+                fail_note[tk] += f"; Yahoo {type(e).__name__}"
+                continue
+            if spot and rows:
+                out[tk] = {"spot": round(spot, 2), "contracts": len(rows), "skipped": 0, "source": "yahoo",
+                           "expiries": sorted({r[0] for r in rows}), "rows": rows}
+                yahoo_names.append(tk)
+                fail_note.pop(tk, None)
+            else:
+                fail_note[tk] += "; Yahoo had no chain"
     fails = [f"{t}: {n}" for t, n in fail_note.items()]
     groups = {t: ("etf" if t in IC.get("extra", []) else uni.get(t, "mme")) for t in out}
     # 1. the full set for the options screen, record and dealer map — this run only, not committed
@@ -11654,10 +11714,13 @@ def run_mme_chains(max_dte=180, band=0.35):
     except Exception as e:
         print(f"[chains] lab chain files not written: {e}")
     out_all = out
-    out = {t: (dict(v, rows_x=wide[t]) if t in wide else v) for t, v in out.items() if t in mme_set}   # mme_chains.json stays the MME set
+    out = {t: (dict(v, rows_x=wide[t]) if t in wide else v) for t, v in out.items() if t in mme_set   # mme_chains.json stays the MME set
+           and (v.get("source") != "yahoo" or CHAIN_YAHOO_FOR_MME)}                                    # and CBOE-only unless switched on
     write_json("mme_chains", {
         "asof": _now(), "date": str(today), "close_of": str(today),
-        "source": "CBOE delayed quotes (cdn.cboe.com), one request per name",
+        "source": "CBOE delayed quotes (cdn-api.cboe.com, then cdn.cboe.com), one request per name; "
+                  "a name with source \"yahoo\" came from Yahoo because CBOE had no fresh file",
+        "yahoo_names": [t for t in yahoo_names if t in mme_set],
         "row": ["expiry", "cp", "strike", "open_interest", "iv", "gamma_vendor", "bid", "ask"],
         "filters": {"max_dte": max_dte, "strike_band": band, "oi_min": 1,
                     "rows_x": "flip fallback only: strikes 35-60% away and expiries past max_dte, used when rows give no flip"},
@@ -11674,11 +11737,63 @@ def run_mme_chains(max_dte=180, band=0.35):
           + (f" ({','.join(_CBOE_STATE['stale_names'][:10])})" if _CBOE_STATE['stale_names'] else "")
           + f" · file dates {_CBOE_STATE.get('dates')}"
           + (f" · forward-test names still missing: {','.join(miss_fwd)}" if miss_fwd else " · every forward-test name fetched"))
-    sb_heartbeat("mme_chains", n_ok >= max(5, len(names) // 2) and not miss_fwd,
+    share = (n_ok - len(yahoo_names)) / max(1, len(names))        # judged on CBOE alone, so Yahoo cannot hide a CBOE break
+    healthy = share >= CHAIN_ALERT_MIN_SHARE and not miss_fwd
+    sb_heartbeat("mme_chains", healthy,
                  f"{n_ok}/{len(names)} names · {n_rows} contracts · failed {len(fails)} · 429s {_CBOE_STATE['n429']}"
+                 f" · hosts {_CBOE_STATE['hosts']} · from Yahoo {len(yahoo_names)}"
                  f" · stale re-fetched {_CBOE_STATE['stale_fixed']} · still stale {_CBOE_STATE['stale_failed']}"
                  + (f" · TEST NAMES MISSING {','.join(miss_fwd)}" if miss_fwd else ""))
+    # ALERT (17 Dec 2026): patchy chains went unnoticed for weeks because only a heartbeat said so. Now a push
+    # reaches the phone the same morning when coverage falls under 90% or a forward-test name is missing.
+    if not healthy:
+        try:
+            top = {}
+            for n in fail_note.values():
+                k = n.split(" (")[0].split(";")[0]
+                top[k] = top.get(k, 0) + 1
+            why = ", ".join(f"{k} ({v})" for k, v in sorted(top.items(), key=lambda kv: -kv[1])[:3]) or "unknown"
+            _cv1_push("Phoenix · option data incomplete",
+                      f"CBOE gave fresh chains for {n_ok - len(yahoo_names)} of {len(names)} names ({round(share * 100)}%). Main causes: {why}."
+                      + (f" Forward-test names missing: {', '.join(miss_fwd[:12])}." if miss_fwd else "")
+                      + f" From Yahoo: {len(yahoo_names)}.", priority="high", tags="warning", source="data_health")
+        except Exception as e:
+            print(f"[chains] alert failed: {e}")
     return out
+
+
+def _yahoo_chain_rows(tk, today, max_dte=180, band=0.35, max_expiries=10):
+    """One name's option chain from Yahoo in the mme_chains row shape
+    [expiry, cp, strike, open_interest, iv, gamma, bid, ask]; gamma is Black-Scholes from Yahoo's IV."""
+    import time, math
+    from datetime import datetime
+    import yfinance as yf
+    t = yf.Ticker(tk.replace(".", "-"))
+    hist = t.history(period="5d")
+    if hist is None or hist.empty:
+        return None, []
+    spot = float(hist["Close"].dropna().iloc[-1])
+    rows, n_exp = [], 0
+    for e in (t.options or []):
+        dte = (datetime.strptime(e, "%Y-%m-%d").date() - today).days
+        if dte <= 0 or dte > max_dte:
+            continue
+        if n_exp >= max_expiries:
+            break
+        n_exp += 1
+        try:
+            oc = t.option_chain(e)
+        except Exception:
+            continue
+        time.sleep(0.3)
+        for df, cp in ((oc.calls, "C"), (oc.puts, "P")):
+            for _, x in df.iterrows():
+                K = _yf_num(x.get("strike")); oi = int(_yf_num(x.get("openInterest"))); iv = _yf_num(x.get("impliedVolatility"))
+                if K <= 0 or oi <= 0 or abs(K / spot - 1) > band:
+                    continue
+                g = compute_greeks(spot, K, dte / 365.0, 0.0, 0.0, iv)[0] if iv > 0 else 0.0
+                rows.append([e, cp, K, oi, round(iv, 4), round(g, 6), round(_yf_num(x.get("bid")), 2), round(_yf_num(x.get("ask")), 2)])
+    return spot, rows
 
 
 # ============================================================
@@ -14753,7 +14868,7 @@ def _cv1_build(tk, grp, c, today, lean, hv_f):
     return None, why
 
 
-def _cv1_push(title, msg, priority="default", tags="bird"):
+def _cv1_push(title, msg, priority="default", tags="bird", source="condor_v1"):
     """Condor v1 alerts go where the MME test's do: the Phoenix app's own web push (a push_outbox row, sent by the
     push function to every device that turned notifications on). ntfy is only an extra, if MME_NTFY_TOPIC or
     NTFY_TOPIC is set. (Fix 9 Dec 2026: the first build used _notify, which needs NTFY_TOPIC, unset in the daily run.)"""
@@ -14766,7 +14881,7 @@ def _cv1_push(title, msg, priority="default", tags="bird"):
             r = requests.post(url + "/rest/v1/push_outbox", timeout=15,
                               headers={"apikey": key, "Authorization": "Bearer " + key, "Content-Type": "application/json",
                                        "Prefer": "return=minimal"},
-                              json={"title": title, "body": msg[:1800], "url": "/?pane=options", "source": "condor_v1"})
+                              json={"title": title, "body": msg[:1800], "url": "/?pane=options", "source": source})
             ok = r.status_code < 300
             if not ok:
                 print(f"[condor_v1] web push queue failed: {r.status_code} {r.text[:200]}")

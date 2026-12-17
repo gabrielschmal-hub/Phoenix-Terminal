@@ -31,9 +31,19 @@ async function fetchChain(sym: string) {
   const hit = cache.get(sym);
   if (hit && Date.now() - hit.at < 120_000) return hit;          // the data is 15 min delayed anyway
   const code = INDEX.has(sym) ? "_" + sym : sym;
-  const r = await fetch(`https://cdn.cboe.com/api/global/delayed_quotes/options/${encodeURIComponent(code)}.json`, { headers: CBOE_HEADERS });
-  if (!r.ok) throw new Error(`CBOE HTTP ${r.status}`);
-  const j = await r.json(); const d = j?.data || {};
+  // 17 Dec 2026: CBOE moved its delayed quotes to cdn-api.cboe.com; the old host kept serving frozen files.
+  // Ask the new host first, fall back to the old one, and keep the newer file.
+  let j: any = null, lastErr = "";
+  for (const host of ["cdn-api.cboe.com", "cdn.cboe.com"]) {
+    try {
+      const r = await fetch(`https://${host}/api/global/delayed_quotes/options/${encodeURIComponent(code)}.json`, { headers: CBOE_HEADERS });
+      if (!r.ok) { lastErr = `CBOE HTTP ${r.status}`; continue; }
+      const k = await r.json();
+      if (!j || String(k?.timestamp || "") > String(j?.timestamp || "")) j = k;
+    } catch (e) { lastErr = String((e as Error).message || e); }
+  }
+  if (!j) throw new Error(lastErr || "CBOE: no response");
+  const d = j?.data || {};
   const spot = +(d.current_price ?? d.close);
   if (!isFinite(spot) || spot <= 0) throw new Error("CBOE: no price");
   const rows: Row[] = [];
