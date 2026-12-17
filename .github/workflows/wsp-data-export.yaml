@@ -1,0 +1,48 @@
+# WSP data export (17 Dec 2026)
+# Copies the WSP backtest data from Supabase storage into gzip CSV files on the `wsp-data` branch, so the backtest
+# can be run in Claude. Main does not change and the branch never deploys (its vercel.json turns deployments off).
+# Backtest results are never written here. Run from Actions -> "WSP data export" -> Run workflow.
+name: WSP data export
+
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Keep bars from this date on (empty = all 7 years)"
+        default: ""
+
+concurrency:
+  group: wsp-data-export
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q pandas pyarrow requests
+      - name: Export
+        run: |
+          if [ -n "${{ inputs.start }}" ]; then python tools/wsp_data_export.py --out out --start "${{ inputs.start }}"
+          else python tools/wsp_data_export.py --out out; fi
+      - name: Push to the wsp-data branch (deployments off)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          test -f vercel.json
+          git init -q && git checkout -q -b wsp-data
+          git config user.name "Phoenix bot"; git config user.email "phoenix-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "WSP backtest data as gzip CSV (no deploy)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" wsp-data
