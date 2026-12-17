@@ -29,7 +29,9 @@ jobs:
       - name: No secret keys in the site
         run: |
           ! grep -rEn "service_role|sb_secret_|eyJhbGciOi" web/ || { echo "A secret key is in web/. Remove it."; exit 1; }
-          grep -q "orders_enabled" bridge/phoenix_bridge.py
+          # the bridge is the read-only build (17 Dec 2026): no order code, and only read-only IBKR endpoints allowed
+          ! grep -nE "def orders_once|def order_locks|ORDERS_ENABLED *=" bridge/phoenix_bridge.py || { echo "Order code is back in the bridge."; exit 1; }
+          grep -q "POST_OK" bridge/phoenix_bridge.py
           ! grep -n "ORDER_SENDING_ENABLED *= *true" web/index.html
       - name: Bridge self-test
         run: pip install -q -r bridge/requirements.txt && python bridge/phoenix_bridge.py --selftest
