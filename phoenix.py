@@ -14543,8 +14543,11 @@ CONDOR_V1 = {
                "ALAB": "semis", "AMD": "semis", "ARM": "semis", "AVGO": "semis", "INTC": "semis", "LRCX": "semis",
                "MRVL": "semis", "MU": "semis", "NVDA": "semis", "QCOM": "semis", "SNDK": "semis", "XBI": "biotech", "IYR": "real_estate",
                "TLT": "rates", "IEF": "rates", "IBIT": "crypto"},
-    "decide_weekday": 2,          # the Wednesday morning run = Tuesday's close (Juri's Tuesday Target rhythm)
-    "start": "2026-12-10",        # first run on the first daily run after upload (moved from 7 Dec: the 6 Dec build was not uploaded until 9 Dec), then Wednesdays
+    # DECISION DAYS (17 Dec 2026, Gabriel): three times a week, the Monday, Wednesday and Friday morning runs
+    # (Friday, Tuesday and Thursday closes). Was the Wednesday run only. The only rule change; every gate, cap and
+    # exit below is unchanged.
+    "decide_weekdays": (0, 2, 4),
+    "start": "2026-12-10",        # first run on the first daily run after upload (moved from 7 Dec: the 6 Dec build was not uploaded until 9 Dec), then Mon/Wed/Fri
     "iv_max": 0.50, "dte": (35, 60), "exit_dte": 18, "tp_frac": 0.25,
     # STOP at half the max loss (Gabriel, 6 Dec 2026; the doc had two thirds). 30%, 40% and 67% are kept as what-if
     # variants on every row (IC_STOPS sl30 / sl40 / sl67) so the test can say afterwards which level paid
@@ -14780,7 +14783,7 @@ def _cv1_push(title, msg, priority="default", tags="bird"):
 
 
 def _cv1_run(d, ch, ctx, notes):
-    """Open this week's Condor v1 trades (role condor_v1). Decides on the Wednesday morning run (Tuesday's close);
+    """Open Condor v1 trades (role condor_v1). Decides on the Monday, Wednesday and Friday morning runs;
     every name's outcome goes to the decision log (engine condor_v1) so the funnel shows which gate binds."""
     import os, json
     from datetime import datetime, timedelta
@@ -14788,8 +14791,8 @@ def _cv1_run(d, ch, ctx, notes):
     today = datetime.strptime(d, "%Y-%m-%d").date()
     if d < P["start"]:
         return f"condor_v1: starts {P['start']}"
-    if today.weekday() != P["decide_weekday"] and d != P["start"]:
-        return "condor_v1: decides on Wednesday runs (Tuesday close)"
+    if today.weekday() not in P["decide_weekdays"] and d != P["start"]:
+        return "condor_v1: decides on Monday, Wednesday and Friday runs"
     try:
         scr = json.load(open(os.path.join(OUTPUTS_DIR, "ic_screen.json")))
     except Exception:
@@ -14919,8 +14922,8 @@ def _cv1_run(d, ch, ctx, notes):
                    f"Take profit: buy back at {tp_close:.2f} (GTC) · stop: buy back at {st_close:.2f} · else close {ex}\n"
                    f"Spot {t['spot']:g} · IV {round(t['iv_exp'] * 100)}% · win odds {round(t['pop_mkt'] * 100)}%")
             _cv1_push(f"Condor v1 \u00b7 open {t['ticker']}", msg, priority="high", tags="bird")
-        if not new and today.weekday() == P["decide_weekday"] or (not new and d == P["start"]):
-            _cv1_push("Condor v1 \u00b7 no trade this week",
+        if not new and today.weekday() in P["decide_weekdays"] or (not new and d == P["start"]):
+            _cv1_push("Condor v1 \u00b7 no trade today",
                     f"{len(cands)} names passed the gates, none opened. Main blockers: " + (", ".join(f"{k} ({v})" for k, v in sorted(funnel.items(), key=lambda kv: -kv[1])[:3]) or "none"),
                     priority="low", tags="bird")
     except Exception as e:
