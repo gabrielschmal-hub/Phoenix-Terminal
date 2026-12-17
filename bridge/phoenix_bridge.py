@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Phoenix Bridge — connects Phoenix Terminal (the Vercel site) to Interactive Brokers, safely.
+Phoenix Bridge (READ-ONLY build) — connects Phoenix Terminal (the Vercel site) to Interactive Brokers for data only.
 
     IBKR  <->  Client Portal Gateway (runs on this computer, you log in to it)  <->  this script  <->  Supabase  <->  terminal
 
@@ -10,10 +10,10 @@ What it does
      Only these read-only tools exist here: search_contracts, get_price_snapshot, get_option_parameters, get_option_data,
      get_price_history, get_account_positions, get_account_orders, get_account_trades, get_account_summary.
   2. Keeps the Gateway session alive and stamps a heartbeat (lane 'ibkr_bridge') so the terminal knows it is up.
-  3. Orders (Phase B) — OFF. The order code runs only if ORDERS_ENABLED=1 here AND order_controls.orders_enabled
-     is true in the database AND Phoenix is not frozen AND the order has its approvals (each with the admin PIN)
-     AND it is a paper account while paper_only is true AND it is under the size and age limits.
-     Leave ORDERS_ENABLED unset until Gabriel and Aldemar have both given a dated go.
+  3. NO ORDERS. This build contains no order code at all: nothing here can place, modify, cancel or confirm an order.
+     On top of that, gw() only lets through an explicit list of read-only IBKR endpoints (GET_OK / POST_OK below);
+     any other call, including every order, reply/confirm or cancel endpoint, is refused before it leaves this computer.
+     Placing orders would need a different, separately reviewed file and both owners' dated go.
 
 Secrets live only in this computer's environment (bridge.env), never in the repo:
   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, IBKR_GATEWAY (default https://localhost:5000), IBKR_ACCOUNT (optional)
@@ -33,7 +33,6 @@ SB_URL = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
 SB_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY") or ""
 GW = (os.environ.get("IBKR_GATEWAY") or "https://localhost:5000").rstrip("/") + "/v1/api"
 ACCOUNT = os.environ.get("IBKR_ACCOUNT") or ""
-ORDERS_ENABLED = os.environ.get("ORDERS_ENABLED") == "1"
 READ_TOOLS = {"search_contracts", "get_price_snapshot", "get_option_parameters", "get_option_data", "get_price_history",
               "get_account_positions", "get_account_orders", "get_account_trades", "get_account_summary"}
 US_EXCH = {"NASDAQ", "NYSE", "ARCA", "AMEX", "BATS", "NYSE AMERICAN", "CBOE", "IEX", "PINK", "RUSSELL", "SMART", "MEMX", "PSE", "CME", "CBOT", "NYMEX", "COMEX"}
@@ -65,7 +64,23 @@ def heartbeat(ok, note):
 GWS = requests.Session(); GWS.verify = False
 _last_call = [0.0]; _gw_lock = threading.Lock()
 
+# The only IBKR endpoints this bridge may call. Everything else is refused here, before any network call.
+# No entry touches orders except the read-only order LIST (GET /iserver/account/orders), which shows what is open.
+GET_OK = [re.compile(p) for p in (
+    r"^/portfolio/accounts$", r"^/portfolio/[A-Za-z0-9]+/positions/\d+$", r"^/portfolio/[A-Za-z0-9]+/summary$",
+    r"^/iserver/secdef/(search|strikes|info)$", r"^/trsrv/secdef$",
+    r"^/iserver/marketdata/(snapshot|history)$",
+    r"^/iserver/account/orders$", r"^/iserver/account/trades$", r"^/iserver/auth/status$")]
+POST_OK = [re.compile(p) for p in (r"^/tickle$",)]       # keeps the Gateway session alive; changes nothing
+
+def allowed(method, path):
+    m = method.upper()
+    rules = GET_OK if m == "GET" else POST_OK if m == "POST" else []
+    return any(r.match(path) for r in rules)
+
 def gw(method, path, **kw):
+    if not allowed(method, path):
+        raise PermissionError(f"read-only bridge: {method.upper()} {path} is not allowed")
     with _gw_lock:                                   # the Gateway allows about 10 requests a second: stay under it
         wait = 0.12 - (time.time() - _last_call[0])
         if wait > 0: time.sleep(wait)
@@ -315,52 +330,6 @@ def keepalive_loop():
             heartbeat(False, str(e))
         time.sleep(20)
 
-# ------------------------------------------------------------------ orders (Phase B) — off unless every lock is open
-def order_locks(o, ctl, frozen):
-    why = []
-    if not ORDERS_ENABLED: why.append("ORDERS_ENABLED is not set on the bridge")
-    if not ctl.get("orders_enabled"): why.append("order_controls.orders_enabled is false")
-    if frozen: why.append("Phoenix is frozen")
-    if len(o.get("approvals") or []) < int(ctl.get("approvals_required") or 2): why.append("not enough approvals")
-    age = datetime.now(timezone.utc) - datetime.fromisoformat(str(o["created_at"]).replace("Z", "+00:00"))
-    if age > timedelta(minutes=int(ctl.get("max_age_min") or 10)): why.append("request too old")
-    px = o.get("limit_price") or o.get("stop_price")
-    if not px or float(o["qty"]) * float(px) > float(ctl.get("max_order_usd") or 0): why.append("over the size limit")
-    if not o.get("conid"): why.append("no IBKR contract id on the order")
-    if ctl.get("paper_only") and not str(account_id()).startswith("DU"): why.append("paper_only is on and this is not a paper account")
-    return why
-
-def orders_once():
-    ctl = (sb("GET", "order_controls?id=eq.1") or [{}])[0]
-    frozen = ((sb("GET", "system_state?id=eq.1&select=mode") or [{}])[0].get("mode") == "frozen")
-    for o in sb("GET", "order_requests?status=eq.approved&order=id.asc&limit=5") or []:
-        why = order_locks(o, ctl, frozen)
-        if why:
-            if ORDERS_ENABLED:                            # say why it is held, once it would otherwise have gone
-                sb("PATCH", f"order_requests?id=eq.{o['id']}&status=eq.approved", data=json.dumps({"status": "blocked", "note": "; ".join(why), "updated_at": now_iso()}))
-                sb("POST", "order_log", data=json.dumps({"order_id": o["id"], "who": "bridge", "event": "blocked", "detail": {"why": why}}))
-            continue
-        claimed = sb("PATCH", f"order_requests?id=eq.{o['id']}&status=eq.approved", headers={"Prefer": "return=representation"},
-                     data=json.dumps({"status": "sending", "updated_at": now_iso()}))
-        if not claimed: continue
-        body = {"orders": [{"acctId": account_id(), "conid": int(o["conid"]), "orderType": o["order_type"], "side": o["side"],
-                            "quantity": float(o["qty"]), "tif": o["tif"], "cOID": f"PHX-{o['id']}",
-                            **({"price": float(o["limit_price"])} if o.get("limit_price") is not None else {}),
-                            **({"auxPrice": float(o["stop_price"])} if o.get("stop_price") is not None else {})}]}
-        try:
-            r = gw("POST", f"/iserver/account/{account_id()}/orders", json=body)
-            first = (r or [{}])[0]
-            if first.get("id") and first.get("message"):  # IBKR asks for a confirmation: a person decides, not the bridge
-                sb("PATCH", f"order_requests?id=eq.{o['id']}", data=json.dumps({"status": "blocked", "broker": r, "note": "IBKR asked: " + " ".join(first.get("message") or []), "updated_at": now_iso()}))
-                sb("POST", "order_log", data=json.dumps({"order_id": o["id"], "who": "bridge", "event": "needs_confirmation", "detail": r}))
-                continue
-            sb("PATCH", f"order_requests?id=eq.{o['id']}", data=json.dumps({"status": "sent", "broker_order_id": str(first.get("order_id") or ""), "broker": r, "updated_at": now_iso()}))
-            sb("POST", "order_log", data=json.dumps({"order_id": o["id"], "who": "bridge", "event": "sent", "detail": r}))
-            log("order", o["id"], "sent to IBKR")
-        except Exception as e:
-            sb("PATCH", f"order_requests?id=eq.{o['id']}", data=json.dumps({"status": "rejected", "note": str(e)[:300], "updated_at": now_iso()}))
-            sb("POST", "order_log", data=json.dumps({"order_id": o["id"], "who": "bridge", "event": "error", "detail": {"error": str(e)[:300]}}))
-
 # ------------------------------------------------------------------ main
 def selftest():
     assert num("C123.45") == 123.45 and num("1.2M") == 1.2e6 and num("-0.5%") == -0.5 and num(None) is None
@@ -368,22 +337,30 @@ def selftest():
                        ["last", "bid_ask", "change", "prior_close", "top_status"])
     assert s["last"]["price"] == 629.0 and s["last"]["is_close"] and s["bid-ask"]["ask"] == 629.1 and s["top-status"]["status"] == "DELAYED"
     assert third_friday(2026, 12) == "20261218"
-    o = {"approvals": [{}, {}], "created_at": now_iso(), "qty": 1, "limit_price": 100}
-    assert "ORDERS_ENABLED is not set on the bridge" in order_locks(o, {"orders_enabled": True, "approvals_required": 2, "max_order_usd": 2000, "max_age_min": 10}, False) or ORDERS_ENABLED
+    # the read-only wall: every order, confirm, modify and cancel path is refused; the data paths pass
+    for m, p in [("POST", "/iserver/account/U123/orders"), ("POST", "/iserver/account/DU123/orders"), ("POST", "/iserver/reply/abc"),
+                 ("POST", "/iserver/account/U123/order/1"), ("DELETE", "/iserver/account/U123/order/1"), ("POST", "/iserver/account/U123/orders/whatif"),
+                 ("POST", "/iserver/account/orders"), ("PUT", "/tickle"), ("GET", "/iserver/account/U123/order/1"), ("POST", "/iserver/marketdata/snapshot")]:
+        assert not allowed(m, p), (m, p)
+        try: gw(m, p); raise AssertionError("gw let through " + m + " " + p)
+        except PermissionError: pass
+    for m, p in [("GET", "/iserver/marketdata/snapshot"), ("GET", "/iserver/marketdata/history"), ("GET", "/portfolio/U123/positions/0"),
+                 ("GET", "/iserver/account/orders"), ("GET", "/iserver/secdef/search"), ("POST", "/tickle")]:
+        assert allowed(m, p), (m, p)
+    assert "order_locks" not in globals() and "orders_once" not in globals()
     print("selftest ok")
 
 def main():
     if "--selftest" in sys.argv: return selftest()
     if not SB_URL or not SB_KEY:
         sys.exit("Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (in bridge.env, never in the repo).")
-    log("Phoenix Bridge starting ·", SB_URL, "· Gateway", GW, "· orders", "ENABLED" if ORDERS_ENABLED else "off")
+    if os.environ.get("ORDERS_ENABLED"):
+        log("ORDERS_ENABLED is set but ignored: this is the read-only build and has no order code")
+    log("Phoenix Bridge (read-only) starting ·", SB_URL, "· Gateway", GW, "· orders: not possible in this build")
     threading.Thread(target=keepalive_loop, daemon=True).start()
-    last_orders = 0
     while True:
         try:
             busy = serve_once()
-            if time.time() - last_orders > 3:
-                last_orders = time.time(); orders_once()
             time.sleep(0.15 if busy else 0.5)
         except KeyboardInterrupt:
             break

@@ -31,18 +31,17 @@ IBKR ⇄ Client Portal Gateway (this computer, you log in) ⇄ phoenix_bridge.py
 ## Security
 
 - `bridge.env` holds the new project's service-role key. It stays on this computer: never in GitHub, Drive or chat.
-- The bridge answers only the nine read-only tools. Anything else is refused, in the database and here.
+- The bridge answers only the nine read-only tools, and can only call IBKR's read-only endpoints (see below). Anything else is refused, in the database and here.
 - Use an IBKR user with read-only permissions if you want a second wall: Account Management → Users & Access Rights lets you create one for the Gateway.
 
-## Orders (Phase B) — off
+## Orders — not possible in this build
 
-The order code is in `phoenix_bridge.py` but does nothing unless **all** of these are true at the same time:
+This is the **read-only** bridge. It was cut down on 17 Dec 2026 so that connecting IBKR gives the terminal data only:
 
-1. `ORDERS_ENABLED=1` in this computer's `bridge.env`
-2. `order_controls.orders_enabled = true` in the database (only from Supabase's SQL editor; no button can change it)
-3. Phoenix is not frozen (`system_state.mode = 'live'`)
-4. the order has at least 2 approvals, each with the admin PIN, at least 30 seconds apart
-5. while `paper_only` is on (the default), the account is a paper account (`DU…`)
-6. the order is under `max_order_usd` and younger than `max_age_min`
+- **No order code.** The functions that sent orders (`orders_once`, `order_locks`) are deleted, not switched off. There is no `ORDERS_ENABLED` setting any more; if one is set in `bridge.env` it is ignored and the bridge says so at start-up.
+- **A wall in front of IBKR.** Every call to the Gateway goes through `gw()`, which only allows the read-only endpoints it lists: prices, history, contract and option-chain look-ups, positions, account summary, and the *lists* of your open orders and recent trades. Anything else (place, preview, confirm, modify or cancel an order) is refused on this computer before it reaches IBKR. `--selftest` checks this.
+- **Nothing reads the order queue.** The bridge no longer looks at `order_requests` in the database, so an approved request there goes nowhere.
 
-If IBKR asks for a confirmation, the bridge stops and marks the order "blocked" for a person to decide. The protective stop after a fill is not placed yet: that step gets written and tested on the paper account before Phase B is switched on. Do not open these locks until Gabriel and Aldemar have both given a dated go.
+**Recommended second wall:** log the Gateway in with an IBKR user that has no trading rights. In Client Portal, Settings → Users & Access Rights, add a user for the bridge and leave its trading permissions off. Then even a faulty bridge could not trade.
+
+Placing orders would need a different, separately reviewed bridge file, and Gabriel's and Aldemar's dated go.
