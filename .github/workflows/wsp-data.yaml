@@ -1,0 +1,43 @@
+# WSP backtest data (17 Dec 2026)
+# Pulls 7 years of daily bars, share counts and earnings dates for every US stock in universe.csv and stores
+# them in Supabase storage (phoenix-archive/wsp/data/). Run it from Actions -> "WSP backtest data" -> Run workflow.
+# Takes about an hour. Re-running overwrites the files, so it is safe to run again to extend the data.
+name: WSP backtest data
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: "Years of history (6 to test + 1 warm-up)"
+        default: "7"
+      limit:
+        description: "First N tickers only (0 = all). Use 50 for a quick test."
+        default: "0"
+
+concurrency:
+  group: wsp-data
+  cancel-in-progress: false
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q -r requirements.txt pyarrow
+      - name: Pull
+        run: python tools/wsp_data_pull.py --years "${{ inputs.years }}" --limit "${{ inputs.limit }}"
+      - name: Keep a copy as a run artifact (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wsp-data
+          path: _work/wsp_data/
+          if-no-files-found: ignore
