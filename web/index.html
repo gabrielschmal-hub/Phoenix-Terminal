@@ -1370,7 +1370,7 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 
 /* v45 · SPX dealer gamma grid in Mission Control */
 .gxp .chd{margin-bottom:10px}
-.gx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.gx4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
 .gx4>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
 .gx4 i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--inkLight);text-transform:uppercase;letter-spacing:.05em}
 .gx4 b{display:block;font:600 22px/1.2 var(--disp);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1379,7 +1379,8 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .gx4 .gneg{border-color:color-mix(in srgb,var(--red) 50%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent)}
 .gx4 .gpos b{color:var(--green)}.gx4 .gneg b{color:var(--red)}
 .gxp .gxnote{font-size:12px;color:var(--inkLight);margin:8px 2px 0}
-@media(max-width:700px){.gx4{grid-template-columns:repeat(2,minmax(0,1fr))}.gx4 b{font-size:19px}}
+@media(max-width:700px){.gx4{grid-template-columns:repeat(2,minmax(0,1fr))}.gx4 .gpx{grid-column:1/-1}.gx4 b{font-size:19px}}
+@media(min-width:701px) and (max-width:1000px){.gx4{grid-template-columns:repeat(3,minmax(0,1fr))}.gx4 .gpx{grid-column:span 1}}
 </style>
 </head>
 <body>
@@ -4326,12 +4327,22 @@ function spxGexHtml(){ loadGexIdx(); const g=idxGamma("SPX");
   const when=g.how==="live"?`live ${new Date(g.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY`:`close ${closeD}`;
   const walls=g.support!=null||g.resist!=null?`${g.support!=null?f2(+g.support,0):"—"} / ${g.resist!=null?f2(+g.resist,0):"—"}`:"—";
   const tone=g.band==="green"?"up":g.band==="red"?"dn":"";
-  const cells=`<div class="${g.pos?"gpos":"gneg"}" title="${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."}"><i>Gamma</i><b>${g.pos?"▲ Positive":"▼ Negative"}</b><small>${g.pos?"dealers damp moves":"dealers amplify moves"}</small></div>
+  const ch=spxChg(g), chS=ch==null?"":`<span class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span> · `;
+  const cells=`<div class="gpx" title="SPX from the 5-minute price lane during US hours; the close otherwise. Refreshes every 5 minutes while Mission Control is open."><i>SPX now</i><b>${f2(g.px,2)}</b><small>${chS}${esc(when)}</small></div>
+    <div class="${g.pos?"gpos":"gneg"}" title="${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."}"><i>Gamma</i><b>${g.pos?"▲ Positive":"▼ Negative"}</b><small>${g.pos?"dealers damp moves":"dealers amplify moves"}</small></div>
     <div title="SPX ${f2(g.px,2)} (${esc(when)}) against the flip ${f2(g.flip,2)}. EM ±${g.em?f2(g.em,2):"—"} (${esc("Phoenix MME rule")})."><i>To the flip</i><b class="${g.dist>=0?"up":"dn"}">${sg(g.dist)}%</b><small>${g.emd!=null?`<span class="${tone}">${sg(g.emd)} EM</span> · `:""}flip ${f2(g.flip,0)}</small></div>
     <div title="Net dealer gamma across all expiries, in dollars per 1% move in SPX, computed at the ${esc(closeD)} close. It is not moved with the live price."><i>Net GEX</i><b class="${g.net==null?"":g.net>=0?"up":"dn"}">${g.net==null?"—":(g.net>=0?"+":"−")+"$"+f2(Math.abs(g.net),1)+"B"}</b><small>per 1% move · at the close</small></div>
     <div title="Heaviest put wall below and call wall above the price, from all expiries."><i>Walls</i><b>${walls}</b><small>support / resistance</small></div>`;
-  const note=`SPX ${f2(g.px,0)} (${esc(when)})${g.em?` · EM ±${f2(g.em,0)}`:""}${g.vix?` · VIX ${f2(+g.vix,2)}`:""}. Flip, walls and net GEX from Phoenix's dealer map (all expiries) as of ${esc(g.asof.slice(0,16)||g.d||"")}; the distance to the flip moves with the price.`;
+  const note=`${g.em?`EM ±${f2(g.em,0)}`:""}${g.vix?` · VIX ${f2(+g.vix,2)}`:""}. Flip, walls and net GEX from Phoenix's dealer map (all expiries) as of ${esc(g.asof.slice(0,16)||g.d||"")}; the distance to the flip moves with the price.`;
   return `<div class="panel s12 gxp"><div class="chd"><b>SPX dealer gamma</b><span>${stampHtml("Phoenix MME map · "+(g.d?dShort(g.d):""),g.stale)}</span></div><div class="gx4">${cells}</div><p class="gxnote">${note}</p></div>`; }
+function spxChg(g){ try{ const lv=S.mkLive&&S.mkLive.SPX, b=lv?lv.bars:(((S.mk||{}).macro_daily||{}).instruments||{}).SPX?.bars||[]; if(b.length<2) return null;
+  if(g.how==="live"){ const prev=+b[b.length-2].c; return prev>0?(g.px/prev-1)*100:null; }
+  const cd=lastSessionDateBefore(g.d), before=b.filter(x=>x.date<cd); if(!before.length) return null;   /* the close in the map vs the session before it */
+  const pb=before[before.length-1]; if(Date.parse(cd)-Date.parse(pb.date)>4*864e5) return null;   /* history too old to give a true day change */
+  const prev=+pb.c; return prev>0?(g.px/prev-1)*100:null; }catch(e){ return null; } }
+/* Mission Control keeps itself fresh: every minute it asks for new prices (the loader itself waits 4-5 minutes between pulls,
+   matching the 5-minute price lane) and redraws when they arrive. Only while the tab is visible and Mission Control is open. */
+setInterval(()=>{ try{ if(document.visibilityState!=="visible"||S.tab!=="markets"||!S.mcp) return; loadMkLive(); if(S.gidx&&Date.now()-S.gidx.at>20*60e3) loadGexIdx(); }catch(e){} },60e3);
 function lastSessionDateBefore(d){ if(!d) return ""; let t=new Date(String(d).slice(0,10)+"T12:00:00Z"); for(let i=0;i<7;i++){ t=new Date(t-864e5); const w=t.getUTCDay(); if(w&&w<6) return t.toISOString().slice(0,10); } return String(d).slice(0,10); }
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; const h=spxGexHtml(); if(!h) return;
   host.querySelectorAll(".gxp").forEach(x=>x.remove()); const a=[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",h); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",h); } }; })(renderMarkets);
