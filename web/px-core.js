@@ -11,6 +11,7 @@
 (function(){
 "use strict";
 const MME26 = ["AAPL","ALAB","AMD","AMZN","ARM","AVGO","CRWD","DELL","GOOG","HOOD","IBIT","IBM","INTC","LRCX","META","MRVL","MSFT","MU","NVDA","ORCL","PLTR","QCOM","SNDK","SNOW","SOFI","TSLA"];
+const IDX3 = ["SPX","SPY","QQQ"];   /* index rows in the MME map: dealer levels from all expiries */
 const okTk = tk => /^[A-Z]{1,6}(\.[A-Z]{1,2})?$/.test(tk||"");
 const snap = n => `(select payload from snapshots where name='${n}' order by created_at desc limit 1)`;
 const snapAt = n => `(select created_at from snapshots where name='${n}' order by created_at desc limit 1)`;
@@ -29,6 +30,7 @@ const getPath = (o, path) => { let v=o; for(const m of path.matchAll(/->>?'([^']
 /* ---------- shared transforms (used by the phoenix adapter; the SQL does the same work server-side) ---------- */
 const T = {
   mmeList(m){ const rows=[]; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&MME26.includes(x.ticker)){ const {profile,...r}=x; rows.push(r); } return {d:m&&m.date, asof:m&&m.asof, src:m&&m.source, rows}; },
+  idxList(m){ const rows=[]; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&IDX3.includes(x.ticker)){ const {profile,...r}=x; rows.push(r); } return {d:m&&m.date, asof:m&&m.asof, rows}; },
   mmeOne(m,tk){ let profile=null; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&x.ticker===tk) profile=x.profile||null; return {profile, note:(m&&m.notes&&m.notes[tk])||null}; },
   smart(ins,pol,inst,tk){ const trades=[]; for(const m of Object.values((pol&&pol.members)||{})) for(const t of (m.trades||[])) if(t.ticker===tk) trades.push(t);
     return {insiders:(ins&&ins.tickers&&ins.tickers[tk]&&ins.tickers[tk].rows)||[], politicians:trades, funds:(inst&&inst.tickers&&inst.tickers[tk])||[], asof:{ins:ins&&ins.asof, pol:pol&&pol.asof, inst:inst&&inst.asof}}; },
@@ -46,7 +48,7 @@ const T = {
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {gex_idx:20,etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -58,6 +60,8 @@ const VIEWS = {
                 return T.tapeAgg(await A.rows(`/rest/v1/prices_intraday?select=ticker,ts,last&ticker=in.(${tks.join(",")})&ts=gte.${d0}&order=ts.asc&limit=20000`)); } },
   mme_list: { maxAgeH:80, one:true, ageOf:r=>r[0]&&r[0].at, req:["rows"], sql:()=>`with m as (select ${snap("mme_map.json")} p) select p->>'date' d, p->>'asof' asof, p->>'source' src, ${snapAt("mme_map.json")} at, (select jsonb_agg(x - 'profile') from jsonb_each(p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker' = any(${arr(MME26)})) rows from m`,
               phx:async A=>[T.mmeList(await A.json("mme_map"))] },
+  gex_idx:  { maxAgeH:80, one:true, ageOf:r=>r[0]&&r[0].at, req:["rows"], sql:()=>`with m as (select ${snap("mme_map.json")} p) select p->>'date' d, p->>'asof' asof, ${snapAt("mme_map.json")} at, (select jsonb_agg(x - 'profile') from jsonb_each(p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker' = any(${arr(IDX3)})) rows from m`,
+              phx:async A=>[T.idxList(await A.json("mme_map"))] },
   mme_one:  { tk:true, sql:tk=>`with m as (select ${snap("mme_map.json")} p) select (select x->'profile' from m, jsonb_each(m.p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker'='${tk}' limit 1) profile, (select p->'notes'->'${tk}' from m) note`,
               phx:async(A,tk)=>[T.mmeOne(await A.json("mme_map"),tk)] },
   vol:      { tk:true, sql:tk=>`select d, spot, iv30, hv30, (select min(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_lo, (select max(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_hi, (select min(d) from ic_vol_history where ticker='${tk}' and d > current_date - 365) since from ic_vol_history where ticker='${tk}' and iv30 is not null order by d desc limit 1`,

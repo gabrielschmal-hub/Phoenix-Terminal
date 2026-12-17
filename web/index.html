@@ -1367,6 +1367,19 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .hm-nod{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:500}.hm-nod i{width:14px;height:10px;border-radius:2px;background:#3B3E46;display:inline-block}
 .etfc{position:relative}.etd{position:absolute;right:10px;top:9px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}.etd.old{color:var(--inkFade);font-weight:500}
 .etfc .ep{margin-right:64px}
+
+/* v45 · SPX dealer gamma grid in Mission Control */
+.gxp .chd{margin-bottom:10px}
+.gx4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.gx4>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.gx4 i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--inkLight);text-transform:uppercase;letter-spacing:.05em}
+.gx4 b{display:block;font:600 22px/1.2 var(--disp);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx4 small{display:block;font-size:12px;color:var(--inkLight);margin-top:2px;line-height:1.35}
+.gx4 .gpos{border-color:color-mix(in srgb,var(--green) 50%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.gx4 .gneg{border-color:color-mix(in srgb,var(--red) 50%,transparent);background:color-mix(in srgb,var(--red) 8%,transparent)}
+.gx4 .gpos b{color:var(--green)}.gx4 .gneg b{color:var(--red)}
+.gxp .gxnote{font-size:12px;color:var(--inkLight);margin:8px 2px 0}
+@media(max-width:700px){.gx4{grid-template-columns:repeat(2,minmax(0,1fr))}.gx4 b{font-size:19px}}
 </style>
 </head>
 <body>
@@ -4284,6 +4297,50 @@ function etfSheet(k){ const v=((S.mk&&S.mk.spdr)||{})[k]||{}, T=(S.etfTop&&S.etf
     <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="mini" data-hsgo="${esc(k)}">Open ${esc(k)} page</button><button id="mClose" data-hsx>Close</button></div></div>`;
   $("modal").classList.add("show"); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-etf]"); if(b){ etfSheet(b.dataset.etf); } });
+
+/* v45 · Index dealer gamma (SPX, SPY, QQQ) from Phoenix's MME map: all expiries, levels computed at the close each morning.
+   The flip, EM and walls are Phoenix's own numbers (not recomputed from a 0DTE chain). What moves intraday is the PRICE,
+   so position against the flip (%, EM, colour) is recomputed from the live price. Net GEX is shown as at the close:
+   moving it with price needs a full re-price of every strike's gamma, so it is not extrapolated here. */
+const IDXG=["SPX","SPY","QQQ"];
+S.gidx=null;
+function loadGexIdx(){ if(!S.mcp) return; if(S.gidx&&(S.gidx.loading||Date.now()-S.gidx.at<20*60e3)) return;
+  S.gidx={loading:true,at:Date.now(),rows:(S.gidx&&S.gidx.rows)||{}};
+  PXCore.get("gex_idx").then(r=>{ const o=(r&&r[0])||{}, rows={}; for(const x of (o.rows||[])) if(x&&x.ticker) rows[x.ticker]=x; S.gidx={rows,d:o.d,asof:o.asof,at:Date.now()}; })
+    .catch(e=>{ S.gidx={rows:{},err:errText(e),at:Date.now()}; })
+    .finally(()=>{ try{ if(S.tab==="markets") renderMarkets(); if(IDXG.includes(S.sym)){ delete S.gex.data[S.sym+":phx"]; loadGex(); renderQuote(); } }catch(x){} }); }
+function idxPx(tk,r){ const lv=tk==="SPX"&&S.mkLive&&S.mkLive.SPX, ses=nySession().k;
+  if(lv&&lv.live&&lv.live.p>0&&ses==="reg") return {p:+lv.live.p,how:"live",ts:lv.live.ts};
+  if(S.sym===tk&&S.spot>0&&ses==="reg") return {p:+S.spot,how:"live"};
+  const w=(S.wl[tk]||{}).last; if(w>0&&ses==="reg") return {p:+w,how:"live"};
+  return {p:+r.spot,how:"close"}; }
+function idxGamma(tk){ const r=S.gidx&&S.gidx.rows&&S.gidx.rows[tk]; if(!r||!(+r.flip>0)||!(+r.spot>0)) return null;
+  const q=idxPx(tk,r), flip=+r.flip, em=+r.em>0?+r.em:null, dist=(q.p/flip-1)*100, emd=em?(q.p-flip)/em:null;
+  return {tk,px:q.p,how:q.how,ts:q.ts,flip,em,dist,emd,band:emd==null?null:(emd<0?"red":emd<1?"amber":"green"),pos:q.p>=flip,
+    net:r.net_gex_B!=null&&isFinite(+r.net_gex_B)?+r.net_gex_B:null,close:+r.spot,support:r.support,resist:r.resist,vix:r.vix,asof:String(r.asof||S.gidx.asof||""),d:S.gidx.d,stale:+r.stale_days>0}; }
+function spxGexHtml(){ loadGexIdx(); const g=idxGamma("SPX");
+  if(!g){ if(S.gidx&&S.gidx.loading&&!Object.keys(S.gidx.rows||{}).length) return `<div class="panel s12 gxp"><div class="chd"><b>SPX dealer gamma</b></div><div class="empty skel">Reading the dealer map…</div></div>`;
+    return S.gidx&&!S.gidx.loading?`<div class="panel s12 gxp"><div class="chd"><b>SPX dealer gamma</b></div><div class="empty">${esc(S.gidx.err?"Dealer map unavailable: "+S.gidx.err:"SPX is not in today's dealer map.")}</div></div>`:""; }
+  const prev=S.gstate["SPX@mc"]; S.gstate["SPX@mc"]=g.pos; if(prev!=null&&prev!==g.pos&&g.how==="live") toastMsg(`SPX crossed its gamma flip (${f2(g.flip,0)}): now ${g.pos?"positive":"negative"} gamma at ${f2(g.px,0)}`);
+  const sg=v=>(v>=0?"+":"−")+f2(Math.abs(v),1), closeD=dShort(lastSessionDateBefore(g.d));
+  const when=g.how==="live"?`live ${new Date(g.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY`:`close ${closeD}`;
+  const walls=g.support!=null||g.resist!=null?`${g.support!=null?f2(+g.support,0):"—"} / ${g.resist!=null?f2(+g.resist,0):"—"}`:"—";
+  const tone=g.band==="green"?"up":g.band==="red"?"dn":"";
+  const cells=`<div class="${g.pos?"gpos":"gneg"}" title="${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."}"><i>Gamma</i><b>${g.pos?"▲ Positive":"▼ Negative"}</b><small>${g.pos?"dealers damp moves":"dealers amplify moves"}</small></div>
+    <div title="SPX ${f2(g.px,2)} (${esc(when)}) against the flip ${f2(g.flip,2)}. EM ±${g.em?f2(g.em,2):"—"} (${esc("Phoenix MME rule")})."><i>To the flip</i><b class="${g.dist>=0?"up":"dn"}">${sg(g.dist)}%</b><small>${g.emd!=null?`<span class="${tone}">${sg(g.emd)} EM</span> · `:""}flip ${f2(g.flip,0)}</small></div>
+    <div title="Net dealer gamma across all expiries, in dollars per 1% move in SPX, computed at the ${esc(closeD)} close. It is not moved with the live price."><i>Net GEX</i><b class="${g.net==null?"":g.net>=0?"up":"dn"}">${g.net==null?"—":(g.net>=0?"+":"−")+"$"+f2(Math.abs(g.net),1)+"B"}</b><small>per 1% move · at the close</small></div>
+    <div title="Heaviest put wall below and call wall above the price, from all expiries."><i>Walls</i><b>${walls}</b><small>support / resistance</small></div>`;
+  const note=`SPX ${f2(g.px,0)} (${esc(when)})${g.em?` · EM ±${f2(g.em,0)}`:""}${g.vix?` · VIX ${f2(+g.vix,2)}`:""}. Flip, walls and net GEX from Phoenix's dealer map (all expiries) as of ${esc(g.asof.slice(0,16)||g.d||"")}; the distance to the flip moves with the price.`;
+  return `<div class="panel s12 gxp"><div class="chd"><b>SPX dealer gamma</b><span>${stampHtml("Phoenix MME map · "+(g.d?dShort(g.d):""),g.stale)}</span></div><div class="gx4">${cells}</div><p class="gxnote">${note}</p></div>`; }
+function lastSessionDateBefore(d){ if(!d) return ""; let t=new Date(String(d).slice(0,10)+"T12:00:00Z"); for(let i=0;i<7;i++){ t=new Date(t-864e5); const w=t.getUTCDay(); if(w&&w<6) return t.toISOString().slice(0,10); } return String(d).slice(0,10); }
+renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; const h=spxGexHtml(); if(!h) return;
+  host.querySelectorAll(".gxp").forEach(x=>x.remove()); const a=[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",h); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",h); } }; })(renderMarkets);
+/* The same levels on the SPX / SPY / QQQ stock pages: Phoenix's all-expiry map instead of a 0DTE chain, so both views agree. */
+gexSrcFor=(function(orig){ return function(sym){ if(S.gex.src==="auto"&&IDXG.includes(sym)){ loadGexIdx(); if(S.gidx&&S.gidx.rows&&S.gidx.rows[sym]) return "phx"; } return orig(sym); }; })(gexSrcFor);
+gexPhx=(function(orig){ return function(sym){ const ix=IDXG.includes(sym)&&S.gidx&&S.gidx.rows&&S.gidx.rows[sym]; if(!ix||S.mme.rows[sym]) return orig(sym);
+  S.mme.rows[sym]=ix; try{ return orig(sym); } finally{ delete S.mme.rows[sym]; } }; })(gexPhx);
+gammaState=(function(orig){ return function(sym){ const g=orig(sym); if(g||!IDXG.includes(sym)) return g; const x=idxGamma(sym); if(!x) return null;
+  const px=sym===S.sym&&S.spot>0?S.spot:x.px; return {pos:px>=x.flip,flip:x.flip,px,dist:(px/x.flip-1)*100,from:"Phoenix, all expiries"}; }; })(gammaState);
 }
 </script>
 </body>
