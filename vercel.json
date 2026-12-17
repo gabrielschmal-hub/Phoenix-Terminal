@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p web/research web/wire web/charts && cp -R research/. web/research/ 2>/dev/null; cp -R wire/. web/wire/ 2>/dev/null; cp outputs/charts/*.json web/charts/ 2>/dev/null; node tools/terminal_static.js; cat web/index.html web/px-core.js web/chart.js web/px-standalone.js | sha1sum | cut -c1-12 > web/version.txt; true",
+  "buildCommand": "mkdir -p web/research web/wire web/charts && cp -R research/. web/research/ 2>/dev/null; cp -R wire/. web/wire/ 2>/dev/null; cp outputs/charts/*.json web/charts/ 2>/dev/null; node tools/terminal_static.js; true",
   "outputDirectory": "web",
   "headers": [
     {

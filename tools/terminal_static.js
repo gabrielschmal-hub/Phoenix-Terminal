@@ -42,4 +42,7 @@ async function fred() {
 }
 
 module.exports = { parseFred };
-if (require.main === module) (async () => { for (const f of [macro, earnings, news]) { try { f(); } catch (e) { console.log(f.name, e.message); } } try { await fred(); } catch (e) { console.log("fred", e.message); } })();
+// v48: version.txt = hash of the page's own code (not the commit), so an open tab can offer "Reload" when the code changes
+function version() { const h = require("crypto").createHash("sha1"); for (const f of ["index.html", "px-core.js", "chart.js", "px-standalone.js"]) { try { h.update(require("fs").readFileSync(require("path").join(__dirname, "..", "web", f))); } catch (e) {} }
+  require("fs").writeFileSync(require("path").join(__dirname, "..", "web", "version.txt"), h.digest("hex").slice(0, 12) + "\n"); console.log("version.txt written"); }
+if (require.main === module) (async () => { for (const f of [macro, earnings, news, version]) { try { f(); } catch (e) { console.log(f.name, e.message); } } try { await fred(); } catch (e) { console.log("fred", e.message); } })();
