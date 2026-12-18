@@ -1,0 +1,234 @@
+{
+ "stocks": {
+  "IBM": {
+   "days": 137,
+   "source": "yahoo",
+   "sessions": 35
+  },
+  "INTC": {
+   "days": 208,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 56845,
+   "sessions": 149
+  },
+  "JNJ": {
+   "days": 340,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0002,
+   "rows_1m": 94330,
+   "sessions": 243
+  },
+  "JPM": {
+   "days": 508,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 150001,
+   "sessions": 387
+  },
+  "KO": {
+   "days": 195,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 70716,
+   "sessions": 190
+  },
+  "LIN": {
+   "days": 159,
+   "source": "yahoo",
+   "sessions": 110
+  },
+  "LLY": {
+   "days": 185,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00031,
+   "rows_1m": 67782,
+   "sessions": 176
+  },
+  "MA": {
+   "days": 156,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00047,
+   "rows_1m": 56754,
+   "sessions": 148
+  },
+  "MCD": {
+   "days": 170,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 41651,
+   "sessions": 107
+  },
+  "MDT": {
+   "days": 140,
+   "source": "none"
+  }
+ },
+ "pulled_at": "2026-12-18T22:51:03.428689+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 39,
+ "trades_fully_covered": 21,
+ "hourly_rows": 10759,
+ "m5_rows": 108493,
+ "failed_files": 179,
+ "failed_sample": [
+  [
+   "INTC",
+   "2017-04-19",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-17",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-19",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-18",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-21",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-24",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-24",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-21",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-20",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-25",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-25",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-26",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-20",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-27",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-27",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-28",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-05-01",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-18",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-17",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-04-13",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-05-01",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-05-03",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-05-03",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-14",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-04-26",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-05-02",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-05-02",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-05-08",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2017-05-09",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2017-05-10",
+   "BID"
+  ]
+ ],
+ "seconds": 1254
+}
