@@ -1,0 +1,238 @@
+{
+ "stocks": {
+  "BABA": {
+   "days": 92,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 11058,
+   "sessions": 29
+  },
+  "BAC": {
+   "days": 181,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 38879,
+   "sessions": 107
+  },
+  "BHP": {
+   "days": 37,
+   "source": "yahoo",
+   "sessions": 36
+  },
+  "BRK-B": {
+   "days": 258,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00021,
+   "rows_1m": 93642,
+   "sessions": 241
+  },
+  "BUD": {
+   "days": 31,
+   "source": "none"
+  },
+  "C": {
+   "days": 89,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 13256,
+   "sessions": 34
+  },
+  "CAT": {
+   "days": 81,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00023,
+   "rows_1m": 28666,
+   "sessions": 74
+  },
+  "CMCSA": {
+   "days": 237,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.067,
+   "rows_1m": 60642,
+   "sessions": 162,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "COP": {
+   "days": 23,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0001,
+   "rows_1m": 4680,
+   "sessions": 12
+  },
+  "COST": {
+   "days": 371,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 120998,
+   "sessions": 314
+  }
+ },
+ "pulled_at": "2026-12-18T22:46:37.818437+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 25,
+ "trades_fully_covered": 12,
+ "hourly_rows": 7043,
+ "m5_rows": 75597,
+ "failed_files": 557,
+ "failed_sample": [
+  [
+   "BABA",
+   "2018-03-06",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-02-28",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-02",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-06",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-01",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-02-27",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-05",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-05",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-02",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-01",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-02-28",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-02-27",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-08",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-14",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-07",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-07",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-08",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-09",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-09",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-14",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-13",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-12",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-13",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-15",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-15",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-16",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-19",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-12",
+   "ASK"
+  ],
+  [
+   "BABA",
+   "2018-03-20",
+   "BID"
+  ],
+  [
+   "BABA",
+   "2018-03-20",
+   "ASK"
+  ]
+ ],
+ "seconds": 2307
+}
