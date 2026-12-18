@@ -1,0 +1,239 @@
+{
+ "stocks": {
+  "CRM": {
+   "days": 143,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 38632,
+   "sessions": 100
+  },
+  "CSCO": {
+   "days": 480,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 174869,
+   "sessions": 466
+  },
+  "CVX": {
+   "days": 419,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 117420,
+   "sessions": 304
+  },
+  "DHR": {
+   "days": 54,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.12803,
+   "rows_1m": 8187,
+   "sessions": 21,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "DIS": {
+   "days": 157,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 57863,
+   "sessions": 149
+  },
+  "GOOG": {
+   "days": 270,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00028,
+   "rows_1m": 51639,
+   "sessions": 133
+  },
+  "GS": {
+   "days": 101,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00036,
+   "rows_1m": 36443,
+   "sessions": 94
+  },
+  "HD": {
+   "days": 277,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 95023,
+   "sessions": 246
+  },
+  "HDB": {
+   "days": 334,
+   "source": "yahoo",
+   "sessions": 88
+  },
+  "HSBC": {
+   "days": 292,
+   "source": "yahoo",
+   "sessions": 92
+  }
+ },
+ "pulled_at": "2026-12-18T22:41:01.318356+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 40,
+ "trades_fully_covered": 28,
+ "hourly_rows": 11779,
+ "m5_rows": 117374,
+ "failed_files": 372,
+ "failed_sample": [
+  [
+   "CRM",
+   "2019-01-21",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-16",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-18",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-21",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-17",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-22",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-22",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-15",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-16",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-15",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-17",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-23",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-24",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-24",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-18",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-28",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-25",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-29",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-28",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-30",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-29",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-02-01",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-02-04",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-30",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-01-31",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-02-04",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-02-05",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-02-06",
+   "BID"
+  ],
+  [
+   "CRM",
+   "2019-01-31",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2019-02-06",
+   "ASK"
+  ]
+ ],
+ "seconds": 1969
+}
