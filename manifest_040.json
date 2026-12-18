@@ -1,0 +1,238 @@
+{
+ "stocks": {
+  "META": {
+   "days": 105,
+   "source": "none"
+  },
+  "MRK": {
+   "days": 155,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00024,
+   "rows_1m": 57046,
+   "sessions": 147
+  },
+  "MS": {
+   "days": 43,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 15979,
+   "sessions": 41
+  },
+  "MSFT": {
+   "days": 234,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00021,
+   "rows_1m": 87445,
+   "sessions": 225
+  },
+  "NEE": {
+   "days": 228,
+   "source": "dukascopy",
+   "scale": 10000,
+   "median_close_diff": 0.60013,
+   "rows_1m": 57113,
+   "sessions": 148,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "NFLX": {
+   "days": 71,
+   "source": "dukascopy",
+   "scale": 10000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 5460,
+   "sessions": 14
+  },
+  "NKE": {
+   "days": 176,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 65419,
+   "sessions": 168
+  },
+  "NOW": {
+   "days": 125,
+   "source": "dukascopy",
+   "scale": 10000,
+   "median_close_diff": 0.49996,
+   "rows_1m": 43329,
+   "sessions": 115,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "NVDA": {
+   "days": 65,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 20930,
+   "sessions": 54
+  },
+  "NVO": {
+   "days": 333,
+   "source": "none"
+  }
+ },
+ "pulled_at": "2026-12-18T23:10:11.793348+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 23,
+ "trades_fully_covered": 13,
+ "hourly_rows": 6367,
+ "m5_rows": 70860,
+ "failed_files": 251,
+ "failed_sample": [
+  [
+   "MSFT",
+   "2018-02-15",
+   "BID"
+  ],
+  [
+   "MSFT",
+   "2018-10-02",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-12-27",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-10-02",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-12-20",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-12-25",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-12-30",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-02",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-10",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-10",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2019-12-30",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-06",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-06",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-14",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-09",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-15",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-08",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-22",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-21",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-21",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-17",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-22",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-23",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-24",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-23",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-24",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2020-01-13",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2021-11-05",
+   "BID"
+  ],
+  [
+   "NEE",
+   "2020-01-17",
+   "ASK"
+  ],
+  [
+   "NEE",
+   "2021-11-08",
+   "BID"
+  ]
+ ],
+ "seconds": 1709
+}
