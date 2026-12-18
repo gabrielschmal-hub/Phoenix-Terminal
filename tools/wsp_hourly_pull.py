@@ -37,16 +37,16 @@ def duka_code(t):
 
 def fetch(code, day, side):
     url = f"https://datafeed.dukascopy.com/datafeed/{code}/{day.year}/{day.month - 1:02d}/{day.day:02d}/{side}_candles_min_1.bi5"
-    for attempt in range(6):
+    for attempt in range(3):
         try:
-            r = http.get(url, timeout=30)
+            r = http.get(url, timeout=20)
             if r.status_code == 404:
                 return day, side, None
             if r.status_code == 200:
                 return day, side, (np.frombuffer(lzma.decompress(r.content), dtype=REC) if r.content else None)
         except Exception:
             pass
-        time.sleep(1.5 * (attempt + 1))
+        time.sleep(1.0 * (attempt + 1))
     return day, side, "FAILED"
 
 
@@ -86,11 +86,11 @@ def bars(df, rule):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--windows", default="input/wsp_hourly_windows.csv")
-    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12)
     a = ap.parse_args(argv)
     import yfinance as yf
     W = pd.read_csv(a.windows); D = windows(W)
-    tickers = sorted(D)[: a.limit or None]
+    tickers = sorted(D)[a.offset: (a.offset + a.limit) if a.limit else None]
     log(f"{len(W)} trades, {len(tickers)} stocks, {sum(len(D[t]) for t in tickers)} stock-days")
     os.makedirs(a.out, exist_ok=True)
     H, M5, man, failed = [], [], {"stocks": {}}, []
@@ -158,10 +158,17 @@ def main(argv=None):
             if info["source"] is None:
                 info["source"] = "none"
         man["stocks"][t] = info
+        os.makedirs(os.path.join(a.out, "stocks"), exist_ok=True)
+        for lst, suffix in ((H, "hourly"), (M5, "m5")):
+            got = [x for x in lst if len(x) and x["ticker"].iloc[0] == t]
+            if got:
+                g = pd.concat(got).copy(); g["time"] = pd.to_datetime(g["time"]).dt.strftime("%Y-%m-%d %H:%M")
+                g.to_csv(os.path.join(a.out, "stocks", f"{t}_{suffix}.csv.gz"), index=False, compression="gzip")
+        json.dump(info, open(os.path.join(a.out, "stocks", f"{t}_info.json"), "w"), default=str)
         log(f"{n}/{len(tickers)} {t}: {info.get('source')} {info.get('sessions', 0)} sessions ({time.time() - t0:.0f}s)")
     hourly = pd.concat(H, ignore_index=True) if H else pd.DataFrame(columns=["time", "open", "high", "low", "close", "volume", "ticker", "source"])
     m5 = pd.concat(M5, ignore_index=True) if M5 else pd.DataFrame()
-    for df_, fn in ((hourly, "hourly.csv.gz"), (m5, "m5.csv.gz")):
+    for df_, fn in ((hourly, f"hourly_{a.offset:03d}.csv.gz"), (m5, f"m5_{a.offset:03d}.csv.gz")):
         if len(df_):
             df_ = df_.copy(); df_["time"] = pd.to_datetime(df_["time"]).dt.strftime("%Y-%m-%d %H:%M")
             df_[["ticker", "time", "open", "high", "low", "close", "volume"] + (["source"] if "source" in df_ else [])].to_csv(os.path.join(a.out, fn), index=False, compression="gzip")
@@ -175,11 +182,11 @@ def main(argv=None):
         cov.append({"id": r.id, "ticker": r.ticker, "source": man["stocks"].get(r.ticker, {}).get("source"),
                     "signal_day_bars": int((x.d == pd.Timestamp(r.signal).date()).sum()) if len(x) else 0,
                     "box_to_exit_share": round(sum(d in ds for d in need) / max(1, len(need)), 3)})
-    C = pd.DataFrame(cov); C.to_csv(os.path.join(a.out, "coverage.csv"), index=False)
+    C = pd.DataFrame(cov); C[C.ticker.isin(tickers)].to_csv(os.path.join(a.out, f"coverage_{a.offset:03d}.csv"), index=False)
     man.update(pulled_at=datetime.now(timezone.utc).isoformat(), trades=len(W), trades_with_signal_day=int((C.signal_day_bars > 0).sum()),
                trades_fully_covered=int((C.box_to_exit_share >= 0.95).sum()), hourly_rows=int(len(hourly)), m5_rows=int(len(m5)),
                failed_files=len(failed), failed_sample=failed[:30], seconds=int(time.time() - t0))
-    json.dump(man, open(os.path.join(a.out, "manifest.json"), "w"), indent=1, default=str)
+    json.dump(man, open(os.path.join(a.out, f"manifest_{a.offset:03d}.json"), "w"), indent=1, default=str)
     json.dump({"git": {"deploymentEnabled": False}}, open(os.path.join(a.out, "vercel.json"), "w"))
     log("done", {k: man[k] for k in ("trades", "trades_with_signal_day", "trades_fully_covered", "hourly_rows", "failed_files", "seconds")})
 
