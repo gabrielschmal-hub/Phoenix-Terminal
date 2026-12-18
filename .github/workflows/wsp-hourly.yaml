@@ -1,0 +1,47 @@
+# WSP hourly data (18 Dec 2026)
+# Intraday bars around every WSP v1.2 backtest trade, to study entry and exit execution. Reads the trade windows
+# from the `wsp-hourly-input` branch and pushes the bars to the `wsp-data-hourly` branch. Both branches carry a
+# vercel.json with deployments off, so nothing reaches Vercel. Main does not change.
+name: WSP hourly data
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "First N stocks only (0 = all). Use 3 for a quick test."
+        default: "0"
+
+concurrency:
+  group: wsp-hourly
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: wsp-hourly-input
+          path: input
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -q -r requirements.txt
+      - name: Pull
+        run: python tools/wsp_hourly_pull.py --windows input/wsp_hourly_windows.csv --out out --limit "${{ inputs.limit }}"
+      - name: Push to the wsp-data-hourly branch (deployments off)
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          test -f vercel.json
+          git init -q && git checkout -q -b wsp-data-hourly
+          git config user.name "Phoenix bot"; git config user.email "phoenix-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "WSP hourly bars around backtest trades (no deploy)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" wsp-data-hourly
