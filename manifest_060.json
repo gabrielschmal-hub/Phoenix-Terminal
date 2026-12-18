@@ -1,0 +1,228 @@
+{
+ "stocks": {
+  "QCOM": {
+   "days": 59,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00034,
+   "rows_1m": 20469,
+   "sessions": 53
+  },
+  "RTX": {
+   "days": 219,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0002,
+   "rows_1m": 23451,
+   "sessions": 61
+  },
+  "RY": {
+   "days": 68,
+   "source": "yahoo",
+   "sessions": 66
+  },
+  "SAP": {
+   "days": 327,
+   "source": "yahoo",
+   "sessions": 25
+  },
+  "SHEL": {
+   "days": 371,
+   "source": "yahoo",
+   "sessions": 105
+  },
+  "SLB": {
+   "days": 83,
+   "source": "none"
+  },
+  "T": {
+   "days": 280,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.32378,
+   "rows_1m": 71410,
+   "sessions": 222,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "TM": {
+   "days": 299,
+   "source": "none"
+  },
+  "TMO": {
+   "days": 92,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00028,
+   "rows_1m": 13596,
+   "sessions": 35
+  },
+  "TMUS": {
+   "days": 205,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 30005,
+   "sessions": 77
+  }
+ },
+ "pulled_at": "2026-12-18T23:19:25.251037+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 15,
+ "trades_fully_covered": 8,
+ "hourly_rows": 4484,
+ "m5_rows": 34637,
+ "failed_files": 293,
+ "failed_sample": [
+  [
+   "QCOM",
+   "2020-09-25",
+   "BID"
+  ],
+  [
+   "QCOM",
+   "2020-09-25",
+   "ASK"
+  ],
+  [
+   "QCOM",
+   "2020-09-28",
+   "BID"
+  ],
+  [
+   "QCOM",
+   "2020-09-30",
+   "ASK"
+  ],
+  [
+   "QCOM",
+   "2020-09-29",
+   "ASK"
+  ],
+  [
+   "QCOM",
+   "2020-09-30",
+   "BID"
+  ],
+  [
+   "QCOM",
+   "2020-09-24",
+   "ASK"
+  ],
+  [
+   "QCOM",
+   "2020-09-24",
+   "BID"
+  ],
+  [
+   "QCOM",
+   "2020-09-29",
+   "BID"
+  ],
+  [
+   "RTX",
+   "2018-07-16",
+   "ASK"
+  ],
+  [
+   "RTX",
+   "2018-07-17",
+   "ASK"
+  ],
+  [
+   "RTX",
+   "2018-07-11",
+   "ASK"
+  ],
+  [
+   "RTX",
+   "2018-07-11",
+   "BID"
+  ],
+  [
+   "RTX",
+   "2020-01-10",
+   "BID"
+  ],
+  [
+   "RTX",
+   "2025-06-18",
+   "BID"
+  ],
+  [
+   "RTX",
+   "2025-06-27",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-05-19",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-05-13",
+   "ASK"
+  ],
+  [
+   "T",
+   "2016-05-17",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-05-16",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-05-13",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-05-16",
+   "ASK"
+  ],
+  [
+   "T",
+   "2016-05-12",
+   "BID"
+  ],
+  [
+   "T",
+   "2016-07-11",
+   "ASK"
+  ],
+  [
+   "T",
+   "2019-03-20",
+   "ASK"
+  ],
+  [
+   "T",
+   "2019-03-21",
+   "ASK"
+  ],
+  [
+   "T",
+   "2019-03-26",
+   "BID"
+  ],
+  [
+   "T",
+   "2025-09-25",
+   "ASK"
+  ],
+  [
+   "T",
+   "2025-09-05",
+   "ASK"
+  ],
+  [
+   "T",
+   "2019-03-22",
+   "ASK"
+  ]
+ ],
+ "seconds": 1652
+}
