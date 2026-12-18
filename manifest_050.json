@@ -1,0 +1,234 @@
+{
+ "stocks": {
+  "NVS": {
+   "days": 379,
+   "source": "yahoo",
+   "sessions": 198
+  },
+  "ORCL": {
+   "days": 176,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 63325,
+   "sessions": 163
+  },
+  "PCG": {
+   "days": 57,
+   "source": "none"
+  },
+  "PEP": {
+   "days": 189,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 33001,
+   "sessions": 85
+  },
+  "PFE": {
+   "days": 42,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.05413,
+   "rows_1m": 14692,
+   "sessions": 39,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "PG": {
+   "days": 390,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 93754,
+   "sessions": 246
+  },
+  "PLD": {
+   "days": 22,
+   "source": "none"
+  },
+  "PLTR": {
+   "days": 33,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 1170,
+   "sessions": 3
+  },
+  "PM": {
+   "days": 103,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00078,
+   "rows_1m": 19258,
+   "sessions": 50
+  },
+  "PYPL": {
+   "days": 31,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00026,
+   "rows_1m": 12090,
+   "sessions": 31
+  }
+ },
+ "pulled_at": "2026-12-18T23:08:49.273123+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 18,
+ "trades_fully_covered": 10,
+ "hourly_rows": 5683,
+ "m5_rows": 47955,
+ "failed_files": 171,
+ "failed_sample": [
+  [
+   "ORCL",
+   "2020-07-01",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-22",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-06-23",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-06-26",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-25",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-07-02",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-07-03",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2021-03-24",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2021-04-05",
+   "ASK"
+  ],
+  [
+   "PEP",
+   "2016-02-15",
+   "ASK"
+  ],
+  [
+   "PEP",
+   "2016-02-16",
+   "BID"
+  ],
+  [
+   "PFE",
+   "2017-10-31",
+   "ASK"
+  ],
+  [
+   "PFE",
+   "2017-11-02",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-08-02",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-08-04",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-08-04",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-29",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-07-27",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-30",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-07-31",
+   "BID"
+  ],
+  [
+   "PG",
+   "2017-08-21",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-08-22",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-08-23",
+   "BID"
+  ],
+  [
+   "PG",
+   "2017-08-25",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-10-05",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-09-15",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-09-18",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2019-02-22",
+   "BID"
+  ],
+  [
+   "PG",
+   "2019-02-27",
+   "BID"
+  ],
+  [
+   "PG",
+   "2019-03-07",
+   "BID"
+  ]
+ ],
+ "seconds": 1295
+}
