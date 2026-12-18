@@ -1,0 +1,238 @@
+{
+ "stocks": {
+  "AAPL": {
+   "days": 236,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0004,
+   "rows_1m": 76355,
+   "sessions": 198
+  },
+  "ABBV": {
+   "days": 332,
+   "source": "yahoo",
+   "sessions": 99
+  },
+  "ABT": {
+   "days": 465,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 169869,
+   "sessions": 444
+  },
+  "ACN": {
+   "days": 99,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0002,
+   "rows_1m": 28205,
+   "sessions": 74
+  },
+  "ADBE": {
+   "days": 42,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 15428,
+   "sessions": 40
+  },
+  "AMZN": {
+   "days": 391,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00047,
+   "rows_1m": 118913,
+   "sessions": 306
+  },
+  "ASML": {
+   "days": 115,
+   "source": "none"
+  },
+  "AVGO": {
+   "days": 260,
+   "source": "dukascopy",
+   "scale": 10000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 85747,
+   "sessions": 222
+  },
+  "AZN": {
+   "days": 280,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.5,
+   "rows_1m": 103287,
+   "sessions": 268,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "BA": {
+   "days": 176,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 9e-05,
+   "rows_1m": 22795,
+   "sessions": 59
+  }
+ },
+ "pulled_at": "2026-12-18T22:29:29.158829+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 39,
+ "trades_fully_covered": 26,
+ "hourly_rows": 11912,
+ "m5_rows": 124827,
+ "failed_files": 99,
+ "failed_sample": [
+  [
+   "AAPL",
+   "2017-08-08",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-09",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-14",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-14",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-10",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-09",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-15",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-11",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-10",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-11",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-08",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-15",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-24",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-24",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-16",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-16",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-17",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-17",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-21",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-18",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-18",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-22",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-25",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-23",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-25",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-28",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-29",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-29",
+   "ASK"
+  ],
+  [
+   "AAPL",
+   "2017-08-30",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2017-08-30",
+   "ASK"
+  ]
+ ],
+ "seconds": 1276
+}
