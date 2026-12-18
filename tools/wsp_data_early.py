@@ -54,7 +54,7 @@ def pull_bars(tickers, start, end, yf, batch=100):
             except Exception as e:
                 fails[t] = type(e).__name__
         log(f"bars {min(k + batch, len(tickers))}/{len(tickers)}")
-        time.sleep(1.0)
+        time.sleep(1.0 if batch >= 100 else 3.0)
     return (pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()), fails
 
 
@@ -94,6 +94,17 @@ def main(argv=None, yf=None):
     log(f"{len(tickers)} tickers, {start} to {end}")
     t0 = time.time()
     bars, fb = pull_bars(tickers, start, end, yf)
+    # 18 Dec 2026: Yahoo rate-limits big batches (XOM, PG, V came back empty on the first run). Retry every
+    # failure in small batches with pauses; a ticker that still has no bars after three rounds did not trade then.
+    for rnd in range(1, 4):
+        retry = sorted(fb)
+        if not retry:
+            break
+        log(f"retry round {rnd}: {len(retry)} tickers")
+        time.sleep(60 * rnd)
+        more, fb = pull_bars(retry, start, end, yf, batch=20)
+        if len(more):
+            bars = pd.concat([bars, more], ignore_index=True)
     earn, fe = pull_earnings([t for t in tickers if t not in fb], start, end, yf)
     os.makedirs(a.out, exist_ok=True)
     parts, names = [], sorted(bars.ticker.unique()) if len(bars) else []
