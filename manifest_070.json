@@ -1,0 +1,237 @@
+{
+ "stocks": {
+  "TSM": {
+   "days": 94,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 31720,
+   "sessions": 82
+  },
+  "TTE": {
+   "days": 24,
+   "source": "none"
+  },
+  "TXN": {
+   "days": 162,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.0002,
+   "rows_1m": 59486,
+   "sessions": 154
+  },
+  "UL": {
+   "days": 69,
+   "source": "none"
+  },
+  "UNH": {
+   "days": 422,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 83070,
+   "sessions": 214
+  },
+  "UPS": {
+   "days": 57,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 19873,
+   "sessions": 51
+  },
+  "V": {
+   "days": 465,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 143625,
+   "sessions": 371
+  },
+  "VZ": {
+   "days": 110,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 21054,
+   "sessions": 54
+  },
+  "WFC": {
+   "days": 307,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 102336,
+   "sessions": 267
+  },
+  "WMT": {
+   "days": 364,
+   "source": "dukascopy",
+   "scale": 1000,
+   "median_close_diff": 1.99933,
+   "rows_1m": 105817,
+   "sessions": 273,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  }
+ },
+ "pulled_at": "2026-12-18T23:43:03.255941+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 33,
+ "trades_fully_covered": 12,
+ "hourly_rows": 10217,
+ "m5_rows": 113736,
+ "failed_files": 364,
+ "failed_sample": [
+  [
+   "TSM",
+   "2018-02-15",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-13",
+   "BID"
+  ],
+  [
+   "TSM",
+   "2018-02-12",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-13",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-14",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-09",
+   "BID"
+  ],
+  [
+   "TSM",
+   "2018-02-15",
+   "BID"
+  ],
+  [
+   "TSM",
+   "2018-02-09",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-08",
+   "BID"
+  ],
+  [
+   "TSM",
+   "2018-02-12",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2020-10-15",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2016-04-05",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2016-04-05",
+   "BID"
+  ],
+  [
+   "UNH",
+   "2016-04-28",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2016-04-29",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2016-08-02",
+   "BID"
+  ],
+  [
+   "UNH",
+   "2016-08-01",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2018-06-01",
+   "BID"
+  ],
+  [
+   "UNH",
+   "2018-07-02",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2022-09-23",
+   "ASK"
+  ],
+  [
+   "UNH",
+   "2022-01-19",
+   "BID"
+  ],
+  [
+   "UPS",
+   "2023-02-15",
+   "BID"
+  ],
+  [
+   "UPS",
+   "2023-02-09",
+   "BID"
+  ],
+  [
+   "UPS",
+   "2023-02-13",
+   "ASK"
+  ],
+  [
+   "UPS",
+   "2023-02-10",
+   "ASK"
+  ],
+  [
+   "UPS",
+   "2023-02-15",
+   "ASK"
+  ],
+  [
+   "V",
+   "2016-07-07",
+   "BID"
+  ],
+  [
+   "V",
+   "2016-07-11",
+   "ASK"
+  ],
+  [
+   "V",
+   "2016-07-08",
+   "ASK"
+  ],
+  [
+   "V",
+   "2016-07-13",
+   "BID"
+  ]
+ ],
+ "seconds": 2010
+}
