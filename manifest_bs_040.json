@@ -1,0 +1,220 @@
+{
+ "stocks": {
+  "HDB": {
+   "days": 82,
+   "source": "yahoo",
+   "code": "HDBUSUSD",
+   "sessions": 13
+  },
+  "HSBC": {
+   "days": 86,
+   "source": "yahoo",
+   "code": "HSBCUSUSD",
+   "sessions": 46
+  },
+  "IBM": {
+   "days": 51,
+   "source": "dukascopy",
+   "code": "IBMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00058,
+   "rows_1m": 15755,
+   "sessions": 41
+  },
+  "INTC": {
+   "days": 54,
+   "source": "dukascopy",
+   "code": "INTCUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 15085,
+   "sessions": 40
+  },
+  "ISRG": {
+   "days": 27,
+   "source": "dukascopy",
+   "code": "ISRGUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00029,
+   "rows_1m": 7459,
+   "sessions": 20
+  },
+  "JNJ": {
+   "days": 121,
+   "source": "dukascopy",
+   "code": "JNJUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00025,
+   "rows_1m": 40840,
+   "sessions": 106
+  },
+  "JPM": {
+   "days": 163,
+   "source": "dukascopy",
+   "code": "JPMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 58633,
+   "sessions": 151
+  },
+  "KO": {
+   "days": 125,
+   "source": "dukascopy",
+   "code": "KOUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 42588,
+   "sessions": 115
+  },
+  "LIN": {
+   "days": 61,
+   "source": "yahoo",
+   "code": "LINUSUSD",
+   "sessions": 20
+  },
+  "LLY": {
+   "days": 68,
+   "source": "dukascopy",
+   "code": "LLYUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00031,
+   "rows_1m": 24706,
+   "sessions": 64
+  }
+ },
+ "pulled_at": "2026-12-19T08:14:57.098921+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 4289,
+ "m5_rows": 41599,
+ "failed_files": 25,
+ "failed_sample": [
+  [
+   "IBM",
+   "2016-06-20",
+   "ASK"
+  ],
+  [
+   "IBM",
+   "2016-06-22",
+   "ASK"
+  ],
+  [
+   "IBM",
+   "2016-06-22",
+   "BID"
+  ],
+  [
+   "IBM",
+   "2016-06-23",
+   "ASK"
+  ],
+  [
+   "IBM",
+   "2016-06-23",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2016-06-22",
+   "BID"
+  ],
+  [
+   "INTC",
+   "2016-06-23",
+   "ASK"
+  ],
+  [
+   "INTC",
+   "2016-08-05",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2024-08-19",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2024-08-15",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2024-08-14",
+   "BID"
+  ],
+  [
+   "ISRG",
+   "2024-08-15",
+   "BID"
+  ],
+  [
+   "ISRG",
+   "2024-08-16",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2024-08-16",
+   "BID"
+  ],
+  [
+   "ISRG",
+   "2024-08-19",
+   "BID"
+  ],
+  [
+   "ISRG",
+   "2025-02-06",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2025-02-06",
+   "BID"
+  ],
+  [
+   "ISRG",
+   "2025-01-07",
+   "ASK"
+  ],
+  [
+   "ISRG",
+   "2025-02-07",
+   "BID"
+  ],
+  [
+   "KO",
+   "2025-12-01",
+   "ASK"
+  ],
+  [
+   "LLY",
+   "2019-02-14",
+   "BID"
+  ],
+  [
+   "LLY",
+   "2018-11-29",
+   "ASK"
+  ],
+  [
+   "LLY",
+   "2018-12-04",
+   "ASK"
+  ],
+  [
+   "LLY",
+   "2019-02-15",
+   "BID"
+  ],
+  [
+   "LLY",
+   "2018-12-04",
+   "BID"
+  ]
+ ],
+ "seconds": 1435
+}
