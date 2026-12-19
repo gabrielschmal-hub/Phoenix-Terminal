@@ -1,6 +1,6 @@
 # WSP early data (18 Dec 2026)
 # Daily bars and earnings dates for 2014-06 to 2021-01, so the frozen WSP v1.2 rules can be run blind on
-# 2016-2020. Pushes gzip CSV files to the `wsp-data-early` branch, which never deploys (its vercel.json turns
+# 2016-2020 (18 Dec), and 2005-2015 (19 Dec) via the start/end/branch inputs. Pushes gzip CSV files to the `wsp-data-early` branch, which never deploys (its vercel.json turns
 # deployments off). Main does not change and no backtest results are written here.
 name: WSP early data
 
@@ -10,6 +10,15 @@ on:
       limit:
         description: "First N tickers only (0 = all). Use 50 for a quick test."
         default: "0"
+      start:
+        description: "First day of bars"
+        default: "2014-06-01"
+      end:
+        description: "Last day of bars"
+        default: "2021-01-10"
+      branch:
+        description: "Branch to push to (deployments off)"
+        default: "wsp-data-early"
 
 concurrency:
   group: wsp-data-early
@@ -30,14 +39,14 @@ jobs:
       - name: Install
         run: pip install -q -r requirements.txt
       - name: Pull
-        run: python tools/wsp_data_early.py --out out --limit "${{ inputs.limit }}"
-      - name: Push to the wsp-data-early branch (deployments off)
+        run: python tools/wsp_data_early.py --out out --limit "${{ inputs.limit }}" --start "${{ inputs.start }}" --end "${{ inputs.end }}"
+      - name: Push to the data branch (deployments off)
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd out
           test -f vercel.json
-          git init -q && git checkout -q -b wsp-data-early
+          git init -q && git checkout -q -b "${{ inputs.branch }}"
           git config user.name "Phoenix bot"; git config user.email "phoenix-bot@users.noreply.github.com"
-          git add -A && git commit -q -m "WSP early data 2014-2020 as gzip CSV (no deploy)"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" wsp-data-early
+          git add -A && git commit -q -m "WSP daily data ${{ inputs.start }} to ${{ inputs.end }} as gzip CSV (no deploy)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" "${{ inputs.branch }}"
