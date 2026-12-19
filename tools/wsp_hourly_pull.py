@@ -31,8 +31,16 @@ def log(*a):
     print("[wsp-hourly]", *a, flush=True)
 
 
+# Dukascopy sometimes keeps a stock under an older ticker
+ALT_CODES = {"META": ["METAUSUSD", "FBUSUSD"], "TTE": ["TTEUSUSD", "TOTUSUSD"], "BRK-B": ["BRKBUSUSD", "BRKB.USUSD"]}
+
+
+def duka_codes(t):
+    return ALT_CODES.get(t, [t.replace("-", "").replace(".", "") + "USUSD"])
+
+
 def duka_code(t):
-    return t.replace("-", "").replace(".", "") + "USUSD"
+    return duka_codes(t)[0]
 
 
 def fetch(code, day, side):
@@ -86,22 +94,34 @@ def bars(df, rule):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--windows", default="input/wsp_hourly_windows.csv")
-    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--tickers", default="")
     a = ap.parse_args(argv)
     import yfinance as yf
     W = pd.read_csv(a.windows); D = windows(W)
     tickers = sorted(D)[a.offset: (a.offset + a.limit) if a.limit else None]
+    if a.tickers:
+        tickers = [t for t in a.tickers.split(",") if t in D]
     log(f"{len(W)} trades, {len(tickers)} stocks, {sum(len(D[t]) for t in tickers)} stock-days")
     os.makedirs(a.out, exist_ok=True)
     H, M5, man, failed = [], [], {"stocks": {}}, []
     yahoo_floor = date.today() - timedelta(days=725)
     t0 = time.time()
     for n, t in enumerate(tickers, 1):
-        days = sorted(D[t]); code = duka_code(t)
-        # probe: a stock Dukascopy lacks returns 404 for every day
-        probe = [fetch(code, d, "BID")[2] for d in days[:: max(1, len(days) // 5)][:5]]
-        have = any(isinstance(p, np.ndarray) and len(p) for p in probe)
-        info = {"days": len(days), "source": None}
+        days = sorted(D[t]); code, have = duka_code(t), False
+        # probe: a stock Dukascopy lacks returns 404 for every day; a throttled answer ("FAILED") is retried, not read as missing
+        for c in duka_codes(t):
+            for d in days[:: max(1, len(days) // 8)][:8]:
+                for _ in range(4):
+                    p = fetch(c, d, "BID")[2]
+                    if not isinstance(p, str):
+                        break
+                    time.sleep(5)
+                if isinstance(p, np.ndarray) and len(p):
+                    code, have = c, True
+                    break
+            if have:
+                break
+        info = {"days": len(days), "source": None, "code": code}
         if have:
             parts = {"BID": [], "ASK": []}
             with ThreadPoolExecutor(a.workers) as ex:
