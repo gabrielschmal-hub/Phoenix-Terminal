@@ -1,0 +1,78 @@
+{
+ "stocks": {
+  "ASML": {
+   "days": 115,
+   "source": "none",
+   "code": "ASMLUSUSD"
+  },
+  "BUD": {
+   "days": 31,
+   "source": "none",
+   "code": "BUDUSUSD"
+  },
+  "MDT": {
+   "days": 140,
+   "source": "none",
+   "code": "MDTUSUSD"
+  },
+  "META": {
+   "days": 105,
+   "source": "dukascopy",
+   "code": "FBUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 38700,
+   "sessions": 100
+  },
+  "NVO": {
+   "days": 333,
+   "source": "none",
+   "code": "NVOUSUSD"
+  },
+  "PCG": {
+   "days": 57,
+   "source": "none",
+   "code": "PCGUSUSD"
+  },
+  "PLD": {
+   "days": 22,
+   "source": "none",
+   "code": "PLDUSUSD"
+  },
+  "SLB": {
+   "days": 83,
+   "source": "none",
+   "code": "SLBUSUSD"
+  },
+  "TM": {
+   "days": 299,
+   "source": "none",
+   "code": "TMUSUSD"
+  },
+  "TTE": {
+   "days": 24,
+   "source": "none",
+   "code": "TTEUSUSD"
+  },
+  "UL": {
+   "days": 69,
+   "source": "none",
+   "code": "ULUSUSD"
+  }
+ },
+ "pulled_at": "2026-12-19T06:52:17.663846+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 4,
+ "trades_fully_covered": 3,
+ "hourly_rows": 697,
+ "m5_rows": 7746,
+ "failed_files": 1,
+ "failed_sample": [
+  [
+   "META",
+   "2019-07-11",
+   "ASK"
+  ]
+ ],
+ "seconds": 587
+}
