@@ -1,0 +1,243 @@
+{
+ "stocks": {
+  "DIS": {
+   "days": 8,
+   "source": "dukascopy",
+   "code": "DISUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00011,
+   "rows_1m": 780,
+   "sessions": 2
+  },
+  "GOOG": {
+   "days": 87,
+   "source": "dukascopy",
+   "code": "GOOGUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 23216,
+   "sessions": 60
+  },
+  "GS": {
+   "days": 7,
+   "source": "dukascopy",
+   "code": "GSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00066,
+   "rows_1m": 1945,
+   "sessions": 5
+  },
+  "HD": {
+   "days": 20,
+   "source": "none",
+   "code": "HDUSUSD"
+  },
+  "IBM": {
+   "days": 18,
+   "source": "yahoo",
+   "code": "IBMUSUSD",
+   "sessions": 0
+  },
+  "INTC": {
+   "days": 56,
+   "source": "dukascopy",
+   "code": "INTCUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 18294,
+   "sessions": 47
+  },
+  "JNJ": {
+   "days": 8,
+   "source": "dukascopy",
+   "code": "JNJUSUSD",
+   "scale": 1000,
+   "median_close_diff": 6e-05,
+   "rows_1m": 1170,
+   "sessions": 3
+  },
+  "JPM": {
+   "days": 65,
+   "source": "dukascopy",
+   "code": "JPMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00011,
+   "rows_1m": 13649,
+   "sessions": 35
+  },
+  "KO": {
+   "days": 5,
+   "source": "none",
+   "code": "KOUSUSD"
+  },
+  "LLY": {
+   "days": 9,
+   "source": "dukascopy",
+   "code": "LLYUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 390,
+   "sessions": 1
+  }
+ },
+ "pulled_at": "2026-12-19T12:50:40.977443+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 1068,
+ "m5_rows": 11898,
+ "failed_files": 54,
+ "failed_sample": [
+  [
+   "DIS",
+   "2018-10-31",
+   "ASK"
+  ],
+  [
+   "DIS",
+   "2021-02-15",
+   "BID"
+  ],
+  [
+   "DIS",
+   "2021-09-06",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2017-02-20",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2017-02-20",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2017-02-27",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2017-02-27",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2017-03-06",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2017-03-06",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-07-05",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-07-05",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-03",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-10",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-03",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-14",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-14",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-23",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-24",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-24",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-23",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-27",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-08-27",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-09-03",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-09-03",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2018-09-04",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-08-28",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2021-11-02",
+   "BID"
+  ],
+  [
+   "GOOG",
+   "2018-09-07",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2021-11-02",
+   "ASK"
+  ],
+  [
+   "GOOG",
+   "2021-11-03",
+   "BID"
+  ]
+ ],
+ "seconds": 1856
+}
