@@ -1,0 +1,238 @@
+{
+ "stocks": {
+  "NVDA": {
+   "days": 10,
+   "source": "yahoo",
+   "code": "NVDAUSUSD",
+   "sessions": 9
+  },
+  "ORCL": {
+   "days": 12,
+   "source": "dukascopy",
+   "code": "ORCLUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 778,
+   "sessions": 2
+  },
+  "PEP": {
+   "days": 57,
+   "source": "none",
+   "code": "PEPUSUSD"
+  },
+  "PFE": {
+   "days": 3,
+   "source": "dukascopy",
+   "code": "PFEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.05385,
+   "rows_1m": 322,
+   "sessions": 1,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "PG": {
+   "days": 73,
+   "source": "dukascopy",
+   "code": "PGUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 22333,
+   "sessions": 58
+  },
+  "PLTR": {
+   "days": 28,
+   "source": "dukascopy",
+   "code": "PLTRUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00026,
+   "rows_1m": 10835,
+   "sessions": 28
+  },
+  "PM": {
+   "days": 3,
+   "source": "yahoo",
+   "code": "PMUSUSD",
+   "sessions": 0
+  },
+  "QCOM": {
+   "days": 6,
+   "source": "dukascopy",
+   "code": "QCOMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 1950,
+   "sessions": 5
+  },
+  "RTX": {
+   "days": 158,
+   "source": "yahoo",
+   "code": "RTXUSUSD",
+   "sessions": 2
+  },
+  "T": {
+   "days": 12,
+   "source": "dukascopy",
+   "code": "TUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.32422,
+   "rows_1m": 1047,
+   "sessions": 3,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  }
+ },
+ "pulled_at": "2026-12-19T12:55:17.115166+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 756,
+ "m5_rows": 7551,
+ "failed_files": 29,
+ "failed_sample": [
+  [
+   "NVDA",
+   "2026-04-09",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-04-10",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-04-10",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-04-13",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-04-13",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-04-15",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-09-07",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-09-07",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-04-15",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-07",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-07",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-10-13",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-12",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-10-12",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-16",
+   "ASK"
+  ],
+  [
+   "NVDA",
+   "2026-10-26",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-16",
+   "BID"
+  ],
+  [
+   "NVDA",
+   "2026-10-26",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-23",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-22",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-06-23",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-06-22",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-25",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-06-26",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-07-01",
+   "BID"
+  ],
+  [
+   "ORCL",
+   "2020-07-01",
+   "ASK"
+  ],
+  [
+   "ORCL",
+   "2020-07-03",
+   "BID"
+  ],
+  [
+   "PFE",
+   "2017-11-02",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2017-07-31",
+   "ASK"
+  ]
+ ],
+ "seconds": 1047
+}
