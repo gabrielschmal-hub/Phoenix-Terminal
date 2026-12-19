@@ -1,0 +1,246 @@
+{
+ "stocks": {
+  "TTE": {
+   "days": 5,
+   "source": "none",
+   "code": "TTEUSUSD"
+  },
+  "TXN": {
+   "days": 49,
+   "source": "dukascopy",
+   "code": "TXNUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00024,
+   "rows_1m": 19101,
+   "sessions": 49
+  },
+  "UBER": {
+   "days": 3,
+   "source": "dukascopy",
+   "code": "UBERUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 1169,
+   "sessions": 3
+  },
+  "UL": {
+   "days": 72,
+   "source": "none",
+   "code": "ULUSUSD"
+  },
+  "UNH": {
+   "days": 145,
+   "source": "dukascopy",
+   "code": "UNHUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 36193,
+   "sessions": 94
+  },
+  "UNP": {
+   "days": 8,
+   "source": "dukascopy",
+   "code": "UNPUSUSD",
+   "scale": 1000,
+   "median_close_diff": 4e-05,
+   "rows_1m": 3119,
+   "sessions": 8
+  },
+  "UPS": {
+   "days": 11,
+   "source": "dukascopy",
+   "code": "UPSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 3116,
+   "sessions": 8
+  },
+  "V": {
+   "days": 224,
+   "source": "dukascopy",
+   "code": "VUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 75463,
+   "sessions": 196
+  },
+  "VZ": {
+   "days": 57,
+   "source": "dukascopy",
+   "code": "VZUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 5255,
+   "sessions": 14
+  },
+  "WFC": {
+   "days": 87,
+   "source": "dukascopy",
+   "code": "WFCUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 32233,
+   "sessions": 84
+  }
+ },
+ "pulled_at": "2026-12-19T08:48:30.326287+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 3172,
+ "m5_rows": 35290,
+ "failed_files": 79,
+ "failed_sample": [
+  [
+   "V",
+   "2024-12-17",
+   "ASK"
+  ],
+  [
+   "V",
+   "2024-03-20",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-02-26",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-02-29",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-04-04",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-06-24",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-06-24",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-06-29",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-06-29",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-12-19",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-12-19",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2017-12-12",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2017-12-18",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2017-09-18",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-03-29",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2016-03-29",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-04-04",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2018-06-11",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2018-06-22",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2018-06-22",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2018-06-28",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2018-06-28",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2018-07-03",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2018-07-03",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2018-07-05",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2017-12-18",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2017-12-12",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2018-06-11",
+   "BID"
+  ],
+  [
+   "VZ",
+   "2016-02-29",
+   "ASK"
+  ],
+  [
+   "VZ",
+   "2018-07-06",
+   "BID"
+  ]
+ ],
+ "seconds": 942
+}
