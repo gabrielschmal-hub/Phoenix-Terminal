@@ -1,0 +1,82 @@
+{
+ "stocks": {
+  "ABBV": {
+   "days": 332,
+   "source": "yahoo",
+   "code": "ABBVUSUSD",
+   "sessions": 99
+  },
+  "BHP": {
+   "days": 37,
+   "source": "yahoo",
+   "code": "BHPUSUSD",
+   "sessions": 36
+  },
+  "HDB": {
+   "days": 334,
+   "source": "yahoo",
+   "code": "HDBUSUSD",
+   "sessions": 88
+  },
+  "HSBC": {
+   "days": 292,
+   "source": "yahoo",
+   "code": "HSBCUSUSD",
+   "sessions": 92
+  },
+  "IBM": {
+   "days": 137,
+   "source": "dukascopy",
+   "code": "IBMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00023,
+   "rows_1m": 29252,
+   "sessions": 77
+  },
+  "LIN": {
+   "days": 159,
+   "source": "yahoo",
+   "code": "LINUSUSD",
+   "sessions": 110
+  },
+  "NVS": {
+   "days": 379,
+   "source": "yahoo",
+   "code": "NVSUSUSD",
+   "sessions": 198
+  },
+  "RY": {
+   "days": 68,
+   "source": "yahoo",
+   "code": "RYUSUSD",
+   "sessions": 66
+  },
+  "SAP": {
+   "days": 327,
+   "source": "yahoo",
+   "code": "SAPUSUSD",
+   "sessions": 24
+  },
+  "SHEL": {
+   "days": 371,
+   "source": "yahoo",
+   "code": "SHELUSUSD",
+   "sessions": 107
+  }
+ },
+ "pulled_at": "2026-12-19T06:45:13.021710+00:00",
+ "trades": 357,
+ "trades_with_signal_day": 24,
+ "trades_fully_covered": 17,
+ "hourly_rows": 6213,
+ "m5_rows": 5877,
+ "failed_files": 1,
+ "failed_sample": [
+  [
+   "IBM",
+   "2016-11-03",
+   "ASK"
+  ]
+ ],
+ "seconds": 100
+}
