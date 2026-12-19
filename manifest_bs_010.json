@@ -1,0 +1,186 @@
+{
+ "stocks": {
+  "AMZN": {
+   "days": 131,
+   "source": "dukascopy",
+   "code": "AMZNUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00052,
+   "rows_1m": 44434,
+   "sessions": 115
+  },
+  "ANET": {
+   "days": 4,
+   "source": "yahoo",
+   "code": "ANETUSUSD",
+   "sessions": 4
+  },
+  "ASML": {
+   "days": 65,
+   "source": "yahoo",
+   "code": "ASMLUSUSD",
+   "sessions": 2
+  },
+  "AVGO": {
+   "days": 119,
+   "source": "dukascopy",
+   "code": "AVGOUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 44625,
+   "sessions": 116
+  },
+  "AXP": {
+   "days": 40,
+   "source": "dukascopy",
+   "code": "AXPUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 15487,
+   "sessions": 40
+  },
+  "AZN": {
+   "days": 64,
+   "source": "dukascopy",
+   "code": "AZNUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.49996,
+   "rows_1m": 23187,
+   "sessions": 61,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "BA": {
+   "days": 56,
+   "source": "dukascopy",
+   "code": "BAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 17542,
+   "sessions": 45
+  },
+  "BABA": {
+   "days": 74,
+   "source": "dukascopy",
+   "code": "BABAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 27674,
+   "sessions": 71
+  },
+  "BAC": {
+   "days": 136,
+   "source": "dukascopy",
+   "code": "BACUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 49187,
+   "sessions": 135
+  },
+  "BHP": {
+   "days": 5,
+   "source": "yahoo",
+   "code": "BHPUSUSD",
+   "sessions": 3
+  }
+ },
+ "pulled_at": "2026-12-19T07:50:20.541972+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 4130,
+ "m5_rows": 45255,
+ "failed_files": 18,
+ "failed_sample": [
+  [
+   "AMZN",
+   "2016-07-01",
+   "BID"
+  ],
+  [
+   "AMZN",
+   "2016-07-06",
+   "BID"
+  ],
+  [
+   "AMZN",
+   "2016-04-12",
+   "ASK"
+  ],
+  [
+   "AZN",
+   "2016-09-22",
+   "BID"
+  ],
+  [
+   "BA",
+   "2016-11-08",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2016-08-10",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2016-11-08",
+   "BID"
+  ],
+  [
+   "BA",
+   "2016-11-09",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2016-08-10",
+   "BID"
+  ],
+  [
+   "BA",
+   "2016-07-27",
+   "BID"
+  ],
+  [
+   "BA",
+   "2016-11-09",
+   "BID"
+  ],
+  [
+   "BA",
+   "2025-08-13",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2025-08-28",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2025-08-28",
+   "BID"
+  ],
+  [
+   "BA",
+   "2025-08-29",
+   "BID"
+  ],
+  [
+   "BA",
+   "2025-08-29",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2025-08-15",
+   "ASK"
+  ],
+  [
+   "BA",
+   "2025-08-15",
+   "BID"
+  ]
+ ],
+ "seconds": 661
+}
