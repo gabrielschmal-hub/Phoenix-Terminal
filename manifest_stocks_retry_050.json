@@ -1,0 +1,242 @@
+{
+ "stocks": {
+  "TMO": {
+   "days": 51,
+   "source": "dukascopy",
+   "code": "TMOUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 15405,
+   "sessions": 40
+  },
+  "TMUS": {
+   "days": 128,
+   "source": "none",
+   "code": "TMUSUSUSD"
+  },
+  "TSM": {
+   "days": 12,
+   "source": "dukascopy",
+   "code": "TSMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 1950,
+   "sessions": 5
+  },
+  "TXN": {
+   "days": 8,
+   "source": "none",
+   "code": "TXNUSUSD"
+  },
+  "UNH": {
+   "days": 78,
+   "source": "none",
+   "code": "UNHUSUSD"
+  },
+  "UPS": {
+   "days": 6,
+   "source": "dukascopy",
+   "code": "UPSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 1559,
+   "sessions": 4
+  },
+  "V": {
+   "days": 15,
+   "source": "dukascopy",
+   "code": "VUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 1170,
+   "sessions": 3
+  },
+  "VZ": {
+   "days": 56,
+   "source": "dukascopy",
+   "code": "VZUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00011,
+   "rows_1m": 20751,
+   "sessions": 54
+  },
+  "WFC": {
+   "days": 29,
+   "source": "dukascopy",
+   "code": "WFCUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00035,
+   "rows_1m": 388,
+   "sessions": 1
+  },
+  "WMT": {
+   "days": 85,
+   "source": "dukascopy",
+   "code": "WMTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00025,
+   "rows_1m": 26298,
+   "sessions": 68
+  }
+ },
+ "pulled_at": "2026-12-19T12:53:48.679949+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 1216,
+ "m5_rows": 13541,
+ "failed_files": 34,
+ "failed_sample": [
+  [
+   "TMO",
+   "2018-10-24",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-10-26",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-26",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-10-25",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-24",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-25",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-10-29",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-29",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-10-30",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-10-30",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-11-01",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-11-01",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2019-06-14",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2019-06-25",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2019-07-02",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-02-15",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2018-03-30",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2023-11-23",
+   "ASK"
+  ],
+  [
+   "TSM",
+   "2023-12-25",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2020-10-15",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2020-11-26",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2020-12-25",
+   "ASK"
+  ],
+  [
+   "TXN",
+   "2021-01-01",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2021-01-01",
+   "ASK"
+  ],
+  [
+   "TXN",
+   "2020-12-25",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2021-01-18",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2021-01-18",
+   "ASK"
+  ],
+  [
+   "TXN",
+   "2021-05-31",
+   "BID"
+  ],
+  [
+   "TXN",
+   "2021-05-31",
+   "ASK"
+  ],
+  [
+   "TXN",
+   "2021-07-05",
+   "BID"
+  ]
+ ],
+ "seconds": 884
+}
