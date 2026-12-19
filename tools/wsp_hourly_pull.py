@@ -94,15 +94,23 @@ def bars(df, rule):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--windows", default="input/wsp_hourly_windows.csv")
-    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--tickers", default="")
+    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--tickers", default=""); ap.add_argument("--days", default="", help="CSV of ticker,date: pull exactly these days (buy-stop test)")
     a = ap.parse_args(argv)
     import yfinance as yf
-    W = pd.read_csv(a.windows); D = windows(W)
+    if a.days:
+        # buy-stop test: exactly the listed ticker-days, no trade windows
+        X = pd.read_csv(a.days); D = {}
+        for t, d in zip(X.ticker, X.date):
+            D.setdefault(t, set()).add(pd.Timestamp(d).date())
+        W = pd.DataFrame(columns=["id", "ticker", "box_from", "signal", "opened", "closed"])
+    else:
+        W = pd.read_csv(a.windows); D = windows(W)
     tickers = sorted(D)[a.offset: (a.offset + a.limit) if a.limit else None]
     if a.tickers:
         tickers = [t for t in a.tickers.split(",") if t in D]
     log(f"{len(W)} trades, {len(tickers)} stocks, {sum(len(D[t]) for t in tickers)} stock-days")
     os.makedirs(a.out, exist_ok=True)
+    tag = ("bs_" if a.days else "") + f"{a.offset:03d}"
     H, M5, man, failed = [], [], {"stocks": {}}, []
     yahoo_floor = date.today() - timedelta(days=725)
     t0 = time.time()
@@ -178,17 +186,17 @@ def main(argv=None):
             if info["source"] is None:
                 info["source"] = "none"
         man["stocks"][t] = info
-        os.makedirs(os.path.join(a.out, "stocks"), exist_ok=True)
+        sd = os.path.join(a.out, "stocks_buystop" if a.days else "stocks"); os.makedirs(sd, exist_ok=True)
         for lst, suffix in ((H, "hourly"), (M5, "m5")):
             got = [x for x in lst if len(x) and x["ticker"].iloc[0] == t]
             if got:
                 g = pd.concat(got).copy(); g["time"] = pd.to_datetime(g["time"]).dt.strftime("%Y-%m-%d %H:%M")
-                g.to_csv(os.path.join(a.out, "stocks", f"{t}_{suffix}.csv.gz"), index=False, compression="gzip")
-        json.dump(info, open(os.path.join(a.out, "stocks", f"{t}_info.json"), "w"), default=str)
+                g.to_csv(os.path.join(sd, f"{t}_{suffix}.csv.gz"), index=False, compression="gzip")
+        json.dump(info, open(os.path.join(sd, f"{t}_info.json"), "w"), default=str)
         log(f"{n}/{len(tickers)} {t}: {info.get('source')} {info.get('sessions', 0)} sessions ({time.time() - t0:.0f}s)")
     hourly = pd.concat(H, ignore_index=True) if H else pd.DataFrame(columns=["time", "open", "high", "low", "close", "volume", "ticker", "source"])
     m5 = pd.concat(M5, ignore_index=True) if M5 else pd.DataFrame()
-    for df_, fn in ((hourly, f"hourly_{a.offset:03d}.csv.gz"), (m5, f"m5_{a.offset:03d}.csv.gz")):
+    for df_, fn in ((hourly, f"hourly_{tag}.csv.gz"), (m5, f"m5_{tag}.csv.gz")):
         if len(df_):
             df_ = df_.copy(); df_["time"] = pd.to_datetime(df_["time"]).dt.strftime("%Y-%m-%d %H:%M")
             df_[["ticker", "time", "open", "high", "low", "close", "volume"] + (["source"] if "source" in df_ else [])].to_csv(os.path.join(a.out, fn), index=False, compression="gzip")
@@ -202,11 +210,11 @@ def main(argv=None):
         cov.append({"id": r.id, "ticker": r.ticker, "source": man["stocks"].get(r.ticker, {}).get("source"),
                     "signal_day_bars": int((x.d == pd.Timestamp(r.signal).date()).sum()) if len(x) else 0,
                     "box_to_exit_share": round(sum(d in ds for d in need) / max(1, len(need)), 3)})
-    C = pd.DataFrame(cov); C[C.ticker.isin(tickers)].to_csv(os.path.join(a.out, f"coverage_{a.offset:03d}.csv"), index=False)
+    C = pd.DataFrame(cov, columns=["id", "ticker", "source", "signal_day_bars", "box_to_exit_share"]); C[C.ticker.isin(tickers)].to_csv(os.path.join(a.out, f"coverage_{tag}.csv"), index=False)
     man.update(pulled_at=datetime.now(timezone.utc).isoformat(), trades=len(W), trades_with_signal_day=int((C.signal_day_bars > 0).sum()),
                trades_fully_covered=int((C.box_to_exit_share >= 0.95).sum()), hourly_rows=int(len(hourly)), m5_rows=int(len(m5)),
                failed_files=len(failed), failed_sample=failed[:30], seconds=int(time.time() - t0))
-    json.dump(man, open(os.path.join(a.out, f"manifest_{a.offset:03d}.json"), "w"), indent=1, default=str)
+    json.dump(man, open(os.path.join(a.out, f"manifest_{tag}.json"), "w"), indent=1, default=str)
     json.dump({"git": {"deploymentEnabled": False}}, open(os.path.join(a.out, "vercel.json"), "w"))
     log("done", {k: man[k] for k in ("trades", "trades_with_signal_day", "trades_fully_covered", "hourly_rows", "failed_files", "seconds")})
 

@@ -14,6 +14,9 @@ on:
       tickers:
         description: "Only these stocks, comma-separated (overrides chunks; empty = use chunks)"
         default: ""
+      days:
+        description: "Pull exactly the ticker-days in this file on the input branch (empty = trade windows)"
+        default: ""
       workers:
         description: "Parallel downloads per job (lower = less throttling)"
         default: "12"
@@ -42,7 +45,7 @@ jobs:
       - name: Install
         run: pip install -q -r requirements.txt
       - name: Pull
-        run: timeout 300m python tools/wsp_hourly_pull.py --windows input/wsp_hourly_windows.csv --out out --offset ${{ matrix.offset }} --limit 10 --workers ${{ inputs.workers }} --tickers "${{ inputs.tickers }}" || echo "pull ended early; pushing what was saved"
+        run: timeout 300m python tools/wsp_hourly_pull.py --windows input/wsp_hourly_windows.csv --out out --offset ${{ matrix.offset }} --limit 10 --workers ${{ inputs.workers }} --tickers "${{ inputs.tickers }}" ${{ inputs.days && format('--days input/{0}', inputs.days) || '' }} || echo "pull ended early; pushing what was saved"
       - name: Add to the wsp-data-hourly branch (deployments off)
         if: always()
         env:
