@@ -1,0 +1,162 @@
+{
+ "stocks": {
+  "CRM": {
+   "days": 102,
+   "source": "dukascopy",
+   "code": "CRMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 38916,
+   "sessions": 100
+  },
+  "CSCO": {
+   "days": 116,
+   "source": "dukascopy",
+   "code": "CSCOUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 36204,
+   "sessions": 97
+  },
+  "CVS": {
+   "days": 1,
+   "source": "none",
+   "code": "CVSUSUSD"
+  },
+  "CVX": {
+   "days": 135,
+   "source": "dukascopy",
+   "code": "CVXUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 44315,
+   "sessions": 115
+  },
+  "DHR": {
+   "days": 44,
+   "source": "dukascopy",
+   "code": "DHRUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.12781,
+   "rows_1m": 16214,
+   "sessions": 42,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "DIS": {
+   "days": 44,
+   "source": "dukascopy",
+   "code": "DISUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 16180,
+   "sessions": 42
+  },
+  "GE": {
+   "days": 41,
+   "source": "dukascopy",
+   "code": "GEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00025,
+   "rows_1m": 13599,
+   "sessions": 35
+  },
+  "GOOG": {
+   "days": 155,
+   "source": "dukascopy",
+   "code": "GOOGUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.99955,
+   "rows_1m": 57626,
+   "sessions": 149,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "GS": {
+   "days": 30,
+   "source": "dukascopy",
+   "code": "GSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.0003,
+   "rows_1m": 11651,
+   "sessions": 30
+  },
+  "HD": {
+   "days": 121,
+   "source": "dukascopy",
+   "code": "HDUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 44596,
+   "sessions": 115
+  }
+ },
+ "pulled_at": "2026-12-19T08:06:43.191972+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 5064,
+ "m5_rows": 56317,
+ "failed_files": 12,
+ "failed_sample": [
+  [
+   "CRM",
+   "2018-01-18",
+   "ASK"
+  ],
+  [
+   "CRM",
+   "2021-09-21",
+   "BID"
+  ],
+  [
+   "CVX",
+   "2026-10-08",
+   "BID"
+  ],
+  [
+   "DHR",
+   "2020-06-05",
+   "ASK"
+  ],
+  [
+   "DHR",
+   "2020-06-05",
+   "BID"
+  ],
+  [
+   "DHR",
+   "2020-06-10",
+   "ASK"
+  ],
+  [
+   "GE",
+   "2024-08-21",
+   "ASK"
+  ],
+  [
+   "GE",
+   "2016-11-25",
+   "ASK"
+  ],
+  [
+   "GE",
+   "2024-08-28",
+   "ASK"
+  ],
+  [
+   "GE",
+   "2025-12-26",
+   "ASK"
+  ],
+  [
+   "GE",
+   "2026-01-02",
+   "BID"
+  ],
+  [
+   "GE",
+   "2025-12-26",
+   "BID"
+  ]
+ ],
+ "seconds": 1042
+}
