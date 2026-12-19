@@ -1,0 +1,249 @@
+{
+ "stocks": {
+  "MA": {
+   "days": 181,
+   "source": "dukascopy",
+   "code": "MAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 52059,
+   "sessions": 136
+  },
+  "MCD": {
+   "days": 136,
+   "source": "dukascopy",
+   "code": "MCDUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 28299,
+   "sessions": 73
+  },
+  "MDT": {
+   "days": 51,
+   "source": "none",
+   "code": "MDTUSUSD"
+  },
+  "META": {
+   "days": 131,
+   "source": "dukascopy",
+   "code": "FBUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 28465,
+   "sessions": 73
+  },
+  "MRK": {
+   "days": 108,
+   "source": "dukascopy",
+   "code": "MRKUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.04787,
+   "rows_1m": 35439,
+   "sessions": 91,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "MS": {
+   "days": 44,
+   "source": "dukascopy",
+   "code": "MSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 15775,
+   "sessions": 41
+  },
+  "MSFT": {
+   "days": 197,
+   "source": "dukascopy",
+   "code": "MSFTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 70885,
+   "sessions": 183
+  },
+  "MUFG": {
+   "days": 12,
+   "source": "yahoo",
+   "code": "MUFGUSUSD",
+   "sessions": 12
+  },
+  "NEE": {
+   "days": 71,
+   "source": "dukascopy",
+   "code": "NEEUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.60017,
+   "rows_1m": 26289,
+   "sessions": 68,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "NFLX": {
+   "days": 56,
+   "source": "dukascopy",
+   "code": "NFLXUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 18707,
+   "sessions": 48
+  }
+ },
+ "pulled_at": "2026-12-19T08:32:14.010301+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 5062,
+ "m5_rows": 55387,
+ "failed_files": 236,
+ "failed_sample": [
+  [
+   "MA",
+   "2016-09-29",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2016-10-03",
+   "BID"
+  ],
+  [
+   "MA",
+   "2016-11-22",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2016-10-28",
+   "BID"
+  ],
+  [
+   "MA",
+   "2016-10-03",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2016-11-22",
+   "BID"
+  ],
+  [
+   "MA",
+   "2016-09-29",
+   "BID"
+  ],
+  [
+   "MA",
+   "2016-10-28",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-01-04",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-01-10",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-01-05",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-01-05",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-01-12",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-01-13",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-01-13",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-01-12",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-01-04",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-01-09",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-10",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-13",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-02-13",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-10",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-02-15",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-14",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-02-14",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-21",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-21",
+   "ASK"
+  ],
+  [
+   "MA",
+   "2017-02-16",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-22",
+   "BID"
+  ],
+  [
+   "MA",
+   "2017-02-15",
+   "ASK"
+  ]
+ ],
+ "seconds": 2454
+}
