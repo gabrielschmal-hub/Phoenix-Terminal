@@ -1,0 +1,256 @@
+{
+ "stocks": {
+  "BRK-B": {
+   "days": 17,
+   "source": "dukascopy",
+   "code": "BRKBUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00011,
+   "rows_1m": 780,
+   "sessions": 2
+  },
+  "C": {
+   "days": 55,
+   "source": "dukascopy",
+   "code": "CUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 19317,
+   "sessions": 50
+  },
+  "CAT": {
+   "days": 7,
+   "source": "dukascopy",
+   "code": "CATUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 1168,
+   "sessions": 3
+  },
+  "CMCSA": {
+   "days": 70,
+   "source": "dukascopy",
+   "code": "CMCSAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.067,
+   "rows_1m": 13482,
+   "sessions": 35,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "COP": {
+   "days": 11,
+   "source": "dukascopy",
+   "code": "COPUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 4290,
+   "sessions": 11
+  },
+  "COST": {
+   "days": 50,
+   "source": "dukascopy",
+   "code": "COSTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 15565,
+   "sessions": 40
+  },
+  "CRM": {
+   "days": 38,
+   "source": "dukascopy",
+   "code": "CRMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 12856,
+   "sessions": 33
+  },
+  "CSCO": {
+   "days": 14,
+   "source": "dukascopy",
+   "code": "CSCOUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00024,
+   "rows_1m": 767,
+   "sessions": 2
+  },
+  "CVX": {
+   "days": 27,
+   "source": "dukascopy",
+   "code": "CVXUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00023,
+   "rows_1m": 2340,
+   "sessions": 6
+  },
+  "DHR": {
+   "days": 30,
+   "source": "dukascopy",
+   "code": "DHRUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.12793,
+   "rows_1m": 10916,
+   "sessions": 28,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  }
+ },
+ "pulled_at": "2026-12-19T12:38:19.682402+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 1467,
+ "m5_rows": 16330,
+ "failed_files": 79,
+ "failed_sample": [
+  [
+   "BRK-B",
+   "2018-02-07",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2018-02-09",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2018-02-08",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2018-02-19",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2023-05-29",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2023-05-29",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2023-06-19",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2023-06-19",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2019-04-19",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2023-07-03",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2023-07-03",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2023-07-04",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2023-07-04",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2024-07-04",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2026-06-19",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2026-06-19",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2026-07-03",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2026-07-03",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2026-08-25",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2026-09-07",
+   "ASK"
+  ],
+  [
+   "BRK-B",
+   "2026-08-25",
+   "BID"
+  ],
+  [
+   "BRK-B",
+   "2026-09-07",
+   "BID"
+  ],
+  [
+   "C",
+   "2017-04-19",
+   "ASK"
+  ],
+  [
+   "C",
+   "2017-04-19",
+   "BID"
+  ],
+  [
+   "C",
+   "2017-04-20",
+   "ASK"
+  ],
+  [
+   "CAT",
+   "2024-04-24",
+   "BID"
+  ],
+  [
+   "CAT",
+   "2024-04-25",
+   "ASK"
+  ],
+  [
+   "CMCSA",
+   "2019-08-15",
+   "BID"
+  ],
+  [
+   "CMCSA",
+   "2019-08-15",
+   "ASK"
+  ],
+  [
+   "CMCSA",
+   "2019-08-16",
+   "BID"
+  ]
+ ],
+ "seconds": 1112
+}
