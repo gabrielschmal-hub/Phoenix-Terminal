@@ -1,0 +1,99 @@
+{
+ "stocks": {
+  "MA": {
+   "days": 7,
+   "source": "none",
+   "code": "MAUSUSD"
+  },
+  "MCD": {
+   "days": 5,
+   "source": "dukascopy",
+   "code": "MCDUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 390,
+   "sessions": 1
+  },
+  "META": {
+   "days": 5,
+   "source": "dukascopy",
+   "code": "FBUSUSD",
+   "scale": 1000,
+   "median_close_diff": 2e-05,
+   "rows_1m": 390,
+   "sessions": 1
+  },
+  "MRK": {
+   "days": 8,
+   "source": "yahoo",
+   "code": "MRKUSUSD",
+   "sessions": 0
+  },
+  "MS": {
+   "days": 2,
+   "source": "none",
+   "code": "MSUSUSD"
+  },
+  "MSFT": {
+   "days": 8,
+   "source": "dukascopy",
+   "code": "MSFTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 390,
+   "sessions": 1
+  },
+  "NEE": {
+   "days": 69,
+   "source": "dukascopy",
+   "code": "NEEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00033,
+   "rows_1m": 23523,
+   "sessions": 61
+  },
+  "NFLX": {
+   "days": 48,
+   "source": "dukascopy",
+   "code": "NFLXUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.00015,
+   "rows_1m": 18327,
+   "sessions": 47
+  },
+  "NKE": {
+   "days": 8,
+   "source": "dukascopy",
+   "code": "NKEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00011,
+   "rows_1m": 1560,
+   "sessions": 4
+  },
+  "NOW": {
+   "days": 10,
+   "source": "dukascopy",
+   "code": "NOWUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.49947,
+   "rows_1m": 1935,
+   "sessions": 5,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  }
+ },
+ "pulled_at": "2026-12-19T12:37:07.813304+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 837,
+ "m5_rows": 9315,
+ "failed_files": 1,
+ "failed_sample": [
+  [
+   "MA",
+   "2020-11-26",
+   "ASK"
+  ]
+ ],
+ "seconds": 242
+}
