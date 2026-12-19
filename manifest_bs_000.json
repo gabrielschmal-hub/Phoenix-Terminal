@@ -1,0 +1,117 @@
+{
+ "stocks": {
+  "AAPL": {
+   "days": 148,
+   "source": "dukascopy",
+   "code": "AAPLUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.0003,
+   "rows_1m": 55973,
+   "sessions": 144
+  },
+  "ABBV": {
+   "days": 152,
+   "source": "yahoo",
+   "code": "ABBVUSUSD",
+   "sessions": 31
+  },
+  "ABT": {
+   "days": 107,
+   "source": "dukascopy",
+   "code": "ABTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 41474,
+   "sessions": 107
+  },
+  "ACN": {
+   "days": 90,
+   "source": "dukascopy",
+   "code": "ACNUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 14450,
+   "sessions": 38
+  },
+  "ADBE": {
+   "days": 99,
+   "source": "dukascopy",
+   "code": "ADBEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00014,
+   "rows_1m": 38314,
+   "sessions": 99
+  },
+  "AMAT": {
+   "days": 15,
+   "source": "dukascopy",
+   "code": "AMATUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 5306,
+   "sessions": 15
+  },
+  "AMC": {
+   "days": 3,
+   "source": "none",
+   "code": "AMCUSUSD"
+  },
+  "AMD": {
+   "days": 3,
+   "source": "dukascopy",
+   "code": "AMDUSUSD",
+   "scale": 1000,
+   "median_close_diff": 5e-05,
+   "rows_1m": 1164,
+   "sessions": 3
+  },
+  "AMGN": {
+   "days": 31,
+   "source": "dukascopy",
+   "code": "AMGNUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 11518,
+   "sessions": 30
+  },
+  "AMT": {
+   "days": 1,
+   "source": "dukascopy",
+   "code": "AMTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00047,
+   "rows_1m": 390,
+   "sessions": 1
+  }
+ },
+ "pulled_at": "2026-12-19T07:48:37.633139+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 3269,
+ "m5_rows": 33956,
+ "failed_files": 4,
+ "failed_sample": [
+  [
+   "AAPL",
+   "2016-12-19",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2016-12-27",
+   "BID"
+  ],
+  [
+   "AAPL",
+   "2016-12-28",
+   "ASK"
+  ],
+  [
+   "AMGN",
+   "2024-08-19",
+   "ASK"
+  ]
+ ],
+ "seconds": 561
+}
