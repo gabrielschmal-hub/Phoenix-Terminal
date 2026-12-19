@@ -1,0 +1,123 @@
+{
+ "stocks": {
+  "BMY": {
+   "days": 34,
+   "source": "dukascopy",
+   "code": "BMYUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 9012,
+   "sessions": 25
+  },
+  "BRK-B": {
+   "days": 136,
+   "source": "dukascopy",
+   "code": "BRKBUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 43448,
+   "sessions": 112
+  },
+  "BTI": {
+   "days": 4,
+   "source": "none",
+   "code": "BTIUSUSD"
+  },
+  "BUD": {
+   "days": 16,
+   "source": "none",
+   "code": "BUDUSUSD"
+  },
+  "C": {
+   "days": 35,
+   "source": "dukascopy",
+   "code": "CUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00012,
+   "rows_1m": 13251,
+   "sessions": 34
+  },
+  "CAT": {
+   "days": 24,
+   "source": "dukascopy",
+   "code": "CATUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.0003,
+   "rows_1m": 9309,
+   "sessions": 24
+  },
+  "CCL": {
+   "days": 8,
+   "source": "none",
+   "code": "CCLUSUSD"
+  },
+  "CMCSA": {
+   "days": 105,
+   "source": "dukascopy",
+   "code": "CMCSAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.06711,
+   "rows_1m": 29722,
+   "sessions": 79,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "COP": {
+   "days": 2,
+   "source": "dukascopy",
+   "code": "COPUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.0,
+   "rows_1m": 390,
+   "sessions": 1
+  },
+  "COST": {
+   "days": 91,
+   "source": "dukascopy",
+   "code": "COSTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00017,
+   "rows_1m": 34221,
+   "sessions": 88
+  }
+ },
+ "pulled_at": "2026-12-19T07:50:40.228989+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 2536,
+ "m5_rows": 28218,
+ "failed_files": 6,
+ "failed_sample": [
+  [
+   "CMCSA",
+   "2021-09-01",
+   "ASK"
+  ],
+  [
+   "COP",
+   "2023-10-17",
+   "BID"
+  ],
+  [
+   "COP",
+   "2023-10-17",
+   "ASK"
+  ],
+  [
+   "COST",
+   "2019-06-14",
+   "BID"
+  ],
+  [
+   "COST",
+   "2018-08-24",
+   "ASK"
+  ],
+  [
+   "COST",
+   "2019-06-17",
+   "ASK"
+  ]
+ ],
+ "seconds": 678
+}
