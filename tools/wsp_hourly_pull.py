@@ -94,7 +94,7 @@ def bars(df, rule):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(); ap.add_argument("--windows", default="input/wsp_hourly_windows.csv")
-    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--tickers", default=""); ap.add_argument("--days", default="", help="CSV of ticker,date: pull exactly these days (buy-stop test)")
+    ap.add_argument("--out", default="out"); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--offset", type=int, default=0); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--tickers", default=""); ap.add_argument("--days", default="", help="CSV of ticker,date: pull exactly these days (buy-stop test)"); ap.add_argument("--stockdir", default="", help="Folder for per-stock files (default stocks / stocks_buystop)")
     a = ap.parse_args(argv)
     import yfinance as yf
     if a.days:
@@ -110,7 +110,7 @@ def main(argv=None):
         tickers = [t for t in a.tickers.split(",") if t in D]
     log(f"{len(W)} trades, {len(tickers)} stocks, {sum(len(D[t]) for t in tickers)} stock-days")
     os.makedirs(a.out, exist_ok=True)
-    tag = ("bs_" if a.days else "") + f"{a.offset:03d}"
+    tag = (a.stockdir + "_" if a.stockdir else ("bs_" if a.days else "")) + f"{a.offset:03d}"
     H, M5, man, failed = [], [], {"stocks": {}}, []
     yahoo_floor = date.today() - timedelta(days=725)
     t0 = time.time()
@@ -186,7 +186,7 @@ def main(argv=None):
             if info["source"] is None:
                 info["source"] = "none"
         man["stocks"][t] = info
-        sd = os.path.join(a.out, "stocks_buystop" if a.days else "stocks"); os.makedirs(sd, exist_ok=True)
+        sd = os.path.join(a.out, a.stockdir or ("stocks_buystop" if a.days else "stocks")); os.makedirs(sd, exist_ok=True)
         for lst, suffix in ((H, "hourly"), (M5, "m5")):
             got = [x for x in lst if len(x) and x["ticker"].iloc[0] == t]
             if got:
