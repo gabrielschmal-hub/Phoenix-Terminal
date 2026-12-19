@@ -1,0 +1,188 @@
+{
+ "stocks": {
+  "WMT": {
+   "days": 141,
+   "source": "dukascopy",
+   "code": "WMTUSUSD",
+   "scale": 1000,
+   "median_close_diff": 1.9993,
+   "rows_1m": 32845,
+   "sessions": 85,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "XOM": {
+   "days": 121,
+   "source": "dukascopy",
+   "code": "XOMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 38107,
+   "sessions": 98
+  },
+  "XYZ": {
+   "days": 1,
+   "source": "none",
+   "code": "XYZUSUSD"
+  }
+ },
+ "pulled_at": "2026-12-19T08:48:52.858856+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 1278,
+ "m5_rows": 14237,
+ "failed_files": 76,
+ "failed_sample": [
+  [
+   "WMT",
+   "2016-06-15",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2016-06-30",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2016-07-05",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-04-07",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2016-07-06",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2017-03-31",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-03-30",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2017-04-18",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-04-10",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-05-18",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-07-25",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-04-10",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2017-09-07",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-07-25",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2017-07-26",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-08-01",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-09-18",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-09-18",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2017-10-20",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2019-02-19",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2017-10-20",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2019-02-19",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2018-01-05",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2018-09-10",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2019-03-18",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2018-01-17",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2018-01-05",
+   "ASK"
+  ],
+  [
+   "WMT",
+   "2019-03-19",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2019-04-05",
+   "BID"
+  ],
+  [
+   "WMT",
+   "2019-04-10",
+   "BID"
+  ]
+ ],
+ "seconds": 616
+}
