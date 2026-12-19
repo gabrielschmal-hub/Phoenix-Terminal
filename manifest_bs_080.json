@@ -1,0 +1,239 @@
+{
+ "stocks": {
+  "SHEL": {
+   "days": 107,
+   "source": "yahoo",
+   "code": "SHELUSUSD",
+   "sessions": 26
+  },
+  "SHOP": {
+   "days": 7,
+   "source": "yahoo",
+   "code": "SHOPUSUSD",
+   "sessions": 5
+  },
+  "SLB": {
+   "days": 16,
+   "source": "none",
+   "code": "SLBUSUSD"
+  },
+  "SNY": {
+   "days": 9,
+   "source": "none",
+   "code": "SNYUSUSD"
+  },
+  "T": {
+   "days": 70,
+   "source": "dukascopy",
+   "code": "TUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.32383,
+   "rows_1m": 18790,
+   "sessions": 55,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "TM": {
+   "days": 86,
+   "source": "yahoo",
+   "code": "TMUSUSD",
+   "sessions": 11
+  },
+  "TMO": {
+   "days": 106,
+   "source": "dukascopy",
+   "code": "TMOUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00022,
+   "rows_1m": 26901,
+   "sessions": 70
+  },
+  "TMUS": {
+   "days": 63,
+   "source": "dukascopy",
+   "code": "TMUSUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 17070,
+   "sessions": 44
+  },
+  "TSLA": {
+   "days": 11,
+   "source": "dukascopy",
+   "code": "TSLAUSUSD",
+   "scale": 1000,
+   "median_close_diff": 1.9999,
+   "rows_1m": 4290,
+   "sessions": 11,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "TSM": {
+   "days": 114,
+   "source": "dukascopy",
+   "code": "TSMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00023,
+   "rows_1m": 26197,
+   "sessions": 68
+  }
+ },
+ "pulled_at": "2026-12-19T08:37:43.983918+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 2026,
+ "m5_rows": 19247,
+ "failed_files": 64,
+ "failed_sample": [
+  [
+   "T",
+   "2019-12-19",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-03",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-11-08",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2018-11-08",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2018-10-01",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-09-16",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-07-06",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-09-16",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-09-30",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-09-30",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-10-21",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-01-10",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-10-22",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-07-06",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-10-27",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-11-03",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2020-11-03",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2021-02-12",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-10-21",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2021-05-28",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-10-22",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2020-10-27",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2021-06-29",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2021-02-12",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2021-08-09",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2021-06-28",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2021-06-28",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2021-06-29",
+   "ASK"
+  ],
+  [
+   "TMO",
+   "2021-07-02",
+   "BID"
+  ],
+  [
+   "TMO",
+   "2021-05-28",
+   "BID"
+  ]
+ ],
+ "seconds": 1109
+}
