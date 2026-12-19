@@ -1,0 +1,241 @@
+{
+ "stocks": {
+  "PG": {
+   "days": 122,
+   "source": "dukascopy",
+   "code": "PGUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00018,
+   "rows_1m": 34071,
+   "sessions": 89
+  },
+  "PLD": {
+   "days": 1,
+   "source": "none",
+   "code": "PLDUSUSD"
+  },
+  "PLTR": {
+   "days": 2,
+   "source": "yahoo",
+   "code": "PLTRUSUSD",
+   "sessions": 2
+  },
+  "PM": {
+   "days": 52,
+   "source": "dukascopy",
+   "code": "PMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00062,
+   "rows_1m": 11178,
+   "sessions": 29
+  },
+  "PYPL": {
+   "days": 28,
+   "source": "dukascopy",
+   "code": "PYPLUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 6240,
+   "sessions": 16
+  },
+  "QCOM": {
+   "days": 22,
+   "source": "dukascopy",
+   "code": "QCOMUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00027,
+   "rows_1m": 8578,
+   "sessions": 22
+  },
+  "RTX": {
+   "days": 103,
+   "source": "dukascopy",
+   "code": "RTXUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00025,
+   "rows_1m": 13575,
+   "sessions": 35
+  },
+  "RY": {
+   "days": 15,
+   "source": "yahoo",
+   "code": "RYUSUSD",
+   "sessions": 11
+  },
+  "SAP": {
+   "days": 134,
+   "source": "yahoo",
+   "code": "SAPUSUSD",
+   "sessions": 6
+  },
+  "SBUX": {
+   "days": 2,
+   "source": "dukascopy",
+   "code": "SBUXUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00032,
+   "rows_1m": 779,
+   "sessions": 2
+  }
+ },
+ "pulled_at": "2026-12-19T08:46:05.062932+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 1481,
+ "m5_rows": 14984,
+ "failed_files": 144,
+ "failed_sample": [
+  [
+   "PG",
+   "2016-03-08",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-03-21",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-05-11",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-03-04",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-05-11",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-06-13",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-09",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-13",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-06-15",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-09",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-06-10",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-23",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-15",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-03-21",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-03-08",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-07-14",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-06-21",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-07-11",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-07-13",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-07-11",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-06-23",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-07-13",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-07-14",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-02",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-02",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-08-10",
+   "ASK"
+  ],
+  [
+   "PG",
+   "2016-08-10",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-25",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-15",
+   "BID"
+  ],
+  [
+   "PG",
+   "2016-08-26",
+   "BID"
+  ]
+ ],
+ "seconds": 1825
+}
