@@ -1,0 +1,243 @@
+{
+ "stocks": {
+  "NKE": {
+   "days": 63,
+   "source": "dukascopy",
+   "code": "NKEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00019,
+   "rows_1m": 4679,
+   "sessions": 12
+  },
+  "NOW": {
+   "days": 25,
+   "source": "dukascopy",
+   "code": "NOWUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.4999,
+   "rows_1m": 8413,
+   "sessions": 23,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "NVDA": {
+   "days": 34,
+   "source": "dukascopy",
+   "code": "NVDAUSUSD",
+   "scale": 10000,
+   "median_close_diff": 0.89999,
+   "rows_1m": 12870,
+   "sessions": 33,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  },
+  "NVO": {
+   "days": 116,
+   "source": "none",
+   "code": "NVOUSUSD"
+  },
+  "NVS": {
+   "days": 85,
+   "source": "yahoo",
+   "code": "NVSUSUSD",
+   "sessions": 31
+  },
+  "ORCL": {
+   "days": 111,
+   "source": "dukascopy",
+   "code": "ORCLUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00016,
+   "rows_1m": 35833,
+   "sessions": 93
+  },
+  "PCG": {
+   "days": 48,
+   "source": "none",
+   "code": "PCGUSUSD"
+  },
+  "PDD": {
+   "days": 3,
+   "source": "yahoo",
+   "code": "PDDUSUSD",
+   "sessions": 1
+  },
+  "PEP": {
+   "days": 157,
+   "source": "dukascopy",
+   "code": "PEPUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.00013,
+   "rows_1m": 43986,
+   "sessions": 113
+  },
+  "PFE": {
+   "days": 53,
+   "source": "dukascopy",
+   "code": "PFEUSUSD",
+   "scale": 1000,
+   "median_close_diff": 0.054,
+   "rows_1m": 17212,
+   "sessions": 49,
+   "warning": "Dukascopy close differs from Yahoo by more than 1%"
+  }
+ },
+ "pulled_at": "2026-12-19T08:18:30.982470+00:00",
+ "trades": 0,
+ "trades_with_signal_day": 0,
+ "trades_fully_covered": 0,
+ "hourly_rows": 2475,
+ "m5_rows": 25019,
+ "failed_files": 85,
+ "failed_sample": [
+  [
+   "NKE",
+   "2018-04-27",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-02-27",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-04-04",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-05-22",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-05-16",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-02-26",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-04-04",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-06-05",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-06-05",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-05-24",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-05-25",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-06-06",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-05-22",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-06-06",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-07-26",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-05-21",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-07-26",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-06",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-06-04",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-09",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-08-08",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-02",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-20",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-08-07",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2018-08-21",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2019-01-18",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-09",
+   "ASK"
+  ],
+  [
+   "NKE",
+   "2018-08-02",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2019-01-18",
+   "BID"
+  ],
+  [
+   "NKE",
+   "2019-01-23",
+   "BID"
+  ]
+ ],
+ "seconds": 659
+}
