@@ -6402,6 +6402,16 @@ def run_spx_daily(period="1y"):
                                          "asof": bars[-1]["date"] if bars else None},
                            _validate_spx)
         bars = _yf_fill_last("^GSPC", bars)
+        # 20 Dec 2026: the Terminal's SPX chart reads outputs/charts/SPX.json, which nothing wrote (the chart
+        # files come from the stock pull, and ^GSPC is not a stock), so the SPX page had no daily chart.
+        # Write it from these same bars; the Terminal adds today's bar from the 5-minute lane on top.
+        try:
+            write_charts({"SPX": [(b["date"], b["o"] if b["o"] is not None else b["c"],
+                                   b["h"] if b["h"] is not None else b["c"],
+                                   b["l"] if b["l"] is not None else b["c"], b["c"], b["v"])
+                                  for b in bars if b.get("c") is not None]}, tickers=["SPX"])
+        except Exception as e:
+            print(f"[spx_daily] SPX chart file skipped: {e}")
         print(f"[spx_daily] wrote outputs/spx_daily.json ({len(bars)} daily bars, "
               f"through {bars[-1]['date'] if bars else 'n/a'})")
         return bars
