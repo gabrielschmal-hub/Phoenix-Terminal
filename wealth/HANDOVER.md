@@ -63,6 +63,17 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
   ongoing; they stack. Chart shows scenario vs as now; tiles show the gap; banner says the month
   money runs out; month-by-month table. Tests: features.py now 26 checks.
 
+- 2026-12-20 · v2.5 · Spending report: exclude categories (per device, per plan) and tap a
+  category to see each purchase by month (also from Overview's top spending). Letters open as
+  full reports: key-figure tiles, day/week/month bars, where it went vs usual, biggest purchases,
+  watch list and next 7 days (weekly), month-end state (monthly), subscriptions, goals, summary.
+  Search: magnifier in the top bar, ⌘K / Ctrl+K or "/": pages, actions, categories, accounts,
+  scheduled payments, transactions by payee, memo, category or amount. Scheduled payments
+  (meta.scheduled): weekly to yearly or once, shown on the calendar, in next 7 days, letters and
+  Subscriptions; optional auto-record on the day (uncleared, memo "Scheduled"), skipped if a
+  matching entry exists within 3 days. Detected charges can be scheduled or hidden
+  (meta.radarHide). Phone top bar: "Wealth" word hidden under 430 px to fit. Tests: 42.
+
 ## Open
 - Settings controls for text size, contrast, colour-blind colours, reduced motion.
 - YNAB import of full history (use YNAB's own export, then the built-in importer; check
