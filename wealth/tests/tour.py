@@ -5,6 +5,7 @@ from playwright.async_api import async_playwright
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else str(pathlib.Path(__file__).resolve().parent / "shots")); OUT.mkdir(exist_ok=True)
 URL = (pathlib.Path(__file__).resolve().parent.parent / "web" / "index.html").as_uri() + "?demo"
 PAGES = ["overview", "budget", "accounts", "reports"]
+REPORTS = ["cal", "subs", "letters"]
 async def main():
     bad = []
     async with async_playwright() as p:
@@ -21,6 +22,18 @@ async def main():
                     sw = await pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
                     if sw > 0: bad.append(f"{scheme} {w}px #{v}: sideways scroll {sw}px")
                     await pg.screenshot(path=str(OUT / f"{v}-{w}-{scheme}.png"), full_page=(w < 500))
+                for r in REPORTS:
+                    await pg.goto(URL + "#reports"); await pg.wait_for_timeout(300)
+                    await pg.click(f'[data-act="report"][data-v="{r}"]'); await pg.wait_for_timeout(500)
+                    sw = await pg.evaluate("document.documentElement.scrollWidth - window.innerWidth")
+                    if sw > 0: bad.append(f"{scheme} {w}px report {r}: sideways scroll {sw}px")
+                    await pg.screenshot(path=str(OUT / f"report-{r}-{w}-{scheme}.png"), full_page=(w < 500))
+                await pg.goto(URL + "#overview"); await pg.wait_for_timeout(400)
+                if await pg.locator(".ltr-card").count():
+                    await pg.locator(".ltr-card").first.click(); await pg.wait_for_timeout(400)
+                    await pg.screenshot(path=str(OUT / f"letter-{w}-{scheme}.png"))
+                    await pg.click('[data-act="letterDone"]'); await pg.wait_for_timeout(200)
+                else: bad.append(f"{scheme} {w}px: no letter card on overview")
                 for e in errs: bad.append(f"{scheme} {w}px console: {e}")
                 await ctx.close()
         await b.close()

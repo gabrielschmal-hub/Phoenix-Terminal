@@ -32,9 +32,21 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
   (light default, system font, blue accent, tokens with colour-blind and contrast hooks),
   moved onto plans, plan switcher and sharing in Settings, sample-data preview. Tour passes.
 
+- 2026-12-20 · v2.1 · Press motion (spring), page entrances once per page, progress bars grow
+  in, Ready to Assign counts up once a day; all off with reduced motion. Pinch and double-tap
+  zoom off; fields 16 px on phones.
+- 2026-12-20 · v2.2 · Reports → Calendar (daily spending heat map, Monday weeks, tap a day,
+  expected charges marked, Safe today), Subscriptions (radar: steady payee + rhythm + price;
+  price rises flagged; falls back to memo, then category + amount when there's no payee),
+  Letters (weekly / monthly / quarterly, toggled in Settings, kept on the device; weekly judges
+  everyday categories only and warns which ones run out before month end). Overview: unread
+  letters on top, Safe to spend today + next 7 days. "Everyday" = categories used on 2.5+
+  days a month over the last 3 full months.
+
 ## Open
 - Settings controls for text size, contrast, colour-blind colours, reduced motion.
 - YNAB import of full history (use YNAB's own export, then the built-in importer; check
   balances match YNAB account by account).
 - Signed-out page with sample data before sign-in.
+- Letter preferences and read state are per device; move to the plan per person later.
 - Phone widget (after 1 Feb).
