@@ -43,10 +43,26 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
   letters on top, Safe to spend today + next 7 days. "Everyday" = categories used on 2.5+
   days a month over the last 3 full months.
 
+- 2026-12-20 · v2.3 · Quick add (+ opens a number pad; usual combos and recent categories as
+  chips; payee picks its usual category). Payee memory (2+ uses, 60%+ share). Import matches
+  bank rows to hand-typed entries (same account and amount within 3 days), fills their payee,
+  and categorises new rows from history. Can I afford it? (Overview). Payday setting (Settings)
+  drives Safe to spend and the weekly letter. Goal dates on balance/by-date targets. Month-end
+  sweep card in the last 3 days. Shared plans: who added what (t.by), activity feed, optional
+  equal split with settle up (meta.split). Face ID lock (passkey on the device, asks after 2 min
+  away). Hide amounts (eye button). Letter notifications: sw.js, wealth.push_subs, edge function
+  wealth-letters-push (verify_jwt off; checks x-cron-key from Vault), pg_cron Mon 06:30 UTC,
+  1st 06:35, quarter 06:40; notices carry no figures. Line icons option. Month close summary
+  (days 1–7, once per month per device). Scripts 002 and 003 applied. Tests: tests/features.py
+  (20 checks incl. virtual passkey) + tour.
+
 ## Open
 - Settings controls for text size, contrast, colour-blind colours, reduced motion.
 - YNAB import of full history (use YNAB's own export, then the built-in importer; check
   balances match YNAB account by account).
 - Signed-out page with sample data before sign-in.
 - Letter preferences and read state are per device; move to the plan per person later.
+- Notifications need a real iPhone test (Home Screen app, iOS 16.4+); the sender is tested with a dry run and a fake device.
+- "Paid by" is set in quick add only; the full transaction sheet doesn't show it yet.
+- Face ID lock is a screen lock on the device (passkey checked locally), not a second sign-in factor.
 - Phone widget (after 1 Feb).
