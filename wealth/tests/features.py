@@ -38,10 +38,33 @@ async def main():
           return document.querySelector('.sheet')?.innerText || '' }""")
         check("import recognises the matching rent payment", "already" in r.lower(), r[:200])
         # 4 afford
-        await pg.evaluate("closeSheet(); go('overview')"); await pg.wait_for_timeout(400)
+        await pg.evaluate("closeSheet(); S.report = 'fc'; go('reports')"); await pg.wait_for_timeout(400)
+        check("safe to spend sits on Forecast, not Overview", await pg.locator(".wk-card").count() == 1)
         await pg.locator('[data-act="afford"]').first.click(); await pg.fill("#af-amt", "400"); await pg.dispatch_event("#af-amt", "input"); await pg.wait_for_timeout(150)
         out = await pg.text_content("#af-out"); check("afford check answers", "short" in out or "Safe to spend" in out, out[:120])
         await pg.screenshot(path=str(OUT / "afford.png")); await pg.evaluate("closeSheet()")
+        # what-if: lose the job from next month
+        await pg.evaluate("closeSheet(); S.report = 'fc'; go('reports')"); await pg.wait_for_timeout(300)
+        await pg.click('[data-act="wiPreset"][data-v="job"]'); await pg.wait_for_timeout(200)
+        await pg.click('[data-act="wiSave"]'); await pg.wait_for_timeout(300)
+        txt = await pg.text_content("#app")
+        check("what-if 'I lose my job' shows when money runs out", "run out in" in txt and "Your scenario" in txt, txt[txt.find("What if"):txt.find("What if")+80])
+        await pg.screenshot(path=str(OUT / "whatif.png"), full_page=True)
+        await pg.click('[data-act="wiPreset"][data-v="cut"]'); await pg.wait_for_timeout(200); await pg.click('[data-act="wiSave"]'); await pg.wait_for_timeout(200)
+        check("what-ifs stack", await pg.evaluate("wiList().length") == 2)
+        rows = await pg.evaluate("(() => { const b = wiBase(); const a = wiProject(b, []), c = wiProject(b, wiList()); return [a[11].bal, c[11].bal, c[0].inc, b.inc] })()")
+        check("job loss: no income from next month, balance lower than as now", rows[2] == 0 and rows[1] < rows[0], str(rows))
+        await pg.evaluate("S.meta.whatif = []; render()")
+        # one-off only touches its month
+        await pg.evaluate("S.meta.whatif = [{id:'x', type:'oneoff', from: addMonths(curMonth(), 2), amount: -100000}]")
+        d = await pg.evaluate("(() => { const b = wiBase(); const a = wiProject(b, []), c = wiProject(b, wiList()); return [a[0].bal - c[0].bal, a[1].bal - c[1].bal, a[5].bal - c[5].bal] })()")
+        check("one-off of €1,000 lands in its month only", d == [0, 100000, 100000], str(d))
+        await pg.evaluate("S.meta.whatif = []; render()")
+        # spacing on Overview: every block at least 16px apart
+        await pg.evaluate("go('overview')"); await pg.wait_for_timeout(300)
+        gaps = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#app .ltr-card, #app .hero, #app .grid.g4, #app .fccard')]; const r = els.map(e => e.getBoundingClientRect());
+          const g = []; for (let i = 1; i < r.length; i++) g.push(Math.round(r[i].top - r[i-1].bottom)); return g; })()""")
+        check("overview blocks are 16px apart", all(x >= 15 for x in gaps), str(gaps))
         # 5 payday
         left1 = await pg.evaluate("safeToSpend().left"); await pg.evaluate("S.meta.settings.payday = 27"); left2 = await pg.evaluate("safeToSpend().left")
         check("payday 27 stretches the days (12 → 7 on 20 Dec)", left1 == 12 and left2 == 7, f"{left1}, {left2}")

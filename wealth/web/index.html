@@ -183,11 +183,17 @@ select.qa-chip{padding:6px 12px;color:var(--inkLight)}
 .cal-sum{display:flex;gap:18px} .cal-sum span{display:flex;flex-direction:column} .cal-sum b{font-size:17px}
 @media (max-width:700px){ .cal-grid{gap:4px} .cal-v{font-size:9.5px} .cal-sum{gap:14px;width:100%} }
 .rad-up{display:inline-block;font-size:11px;font-weight:700;color:var(--amber);background:var(--amberBg);padding:1px 6px;border-radius:999px;margin-left:4px}
-.ltr-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;margin:14px 0 0;padding:16px 18px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accentT);color:var(--ink)}
+.ltr-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;margin:16px 0 0;padding:16px 18px;border-radius:var(--r);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accentT);color:var(--ink)}
 .ltr-head{font-size:16px;font-weight:700;line-height:1.35}
 .ltr-more{font-size:13px;font-weight:600;color:var(--accent)}
 .ltr-p{font-size:15px;line-height:1.55;margin:0 0 12px}
-.wk-card{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start}
+.wk-card{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:start}
+.wi-presets{display:flex;gap:8px;flex-wrap:wrap}
+.wi-table td,.wi-table th{padding:9px 16px}
+.wi-line{stroke-dasharray:1200;stroke-dashoffset:1200;animation:wi-draw 1s var(--ease) forwards}
+@keyframes wi-draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion: reduce){ .wi-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0} }
+:root[data-motion="reduce"] .wi-line{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 @media (max-width:700px){ .wk-card{grid-template-columns:1fr} }
 /* ---------- motion and touch (mo-) — design system: easing, durations, never on refresh ---------- */
 :root{ --spring:cubic-bezier(.3,1.25,.45,1); }
@@ -226,10 +232,10 @@ button:active,.btn:active,.pw-plan:active,.pxlinks a:active{transform:scale(.95)
 .big{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .row{display:flex;align-items:center;gap:10px} .between{justify-content:space-between}
-.grid{display:grid;gap:12px}
+.grid{display:grid;gap:16px}
 .g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
 @media (max-width:600px){ .g4 .big{font-size:19px} .g4 .card{padding:13px 14px} }
-.hero{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:12px;margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:16px;margin:16px 0}
 @media (max-width:900px){ .hero{grid-template-columns:1fr 1fr} .hero .rtacard{grid-column:1/-1;order:-1} }
 .sect{margin:28px 4px 10px;display:flex;align-items:center;justify-content:space-between}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:1px}
@@ -1084,7 +1090,7 @@ function sweepCard(){
   if (total < 500 || !canEdit()) return "";
   const dests = cats().filter(c => !c.ccAccount && !c.hidden && !ev.some(e => e.id === c.id) && (goalCats().includes(c) || /sav|invest|risparm|emerg|goal/i.test(c.name)));
   if (!dests.length) return "";
-  return `<div class="card sw-card" style="margin-top:14px"><span class="clabel">Month-end sweep</span>
+  return `<div class="card sw-card" style="margin-top:16px"><span class="clabel">Month-end sweep</span>
     <p style="margin:8px 0 10px;font-weight:600">${money(total)} is left in your everyday categories. Give it a job before the month ends?</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><select id="sw-dst" style="flex:1;min-width:160px;padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card)">${dests.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}</select>
     <button class="btn primary" data-act="sweepGo">Move ${money(total)}</button><button class="btn ghost" data-act="sweepSkip">Not now</button></div></div>`;
@@ -1123,7 +1129,7 @@ function settleCard(){
   const bal = splitBalances(), me = myUid(), mine = Math.round(bal[me] || 0);
   const owe = Object.entries(bal).filter(([u, v]) => u !== me && v > 0).sort((a, b) => b[1] - a[1]);
   const txt = Math.abs(mine) < 50 ? "You're all square." : mine > 0 ? `You're owed <b>${money(mine)}</b>.` : `You owe <b>${money(-mine)}</b>${owe.length ? " to " + esc(memberName(owe[0][0])) : ""}.`;
-  return `<div class="card sp-card" style="margin-top:14px"><div class="row between" style="gap:10px;flex-wrap:wrap"><span><span class="clabel">Shared costs · split equally</span><div style="margin-top:6px;font-size:16px">${txt}</div></span>
+  return `<div class="card sp-card" style="margin-top:16px"><div class="row between" style="gap:10px;flex-wrap:wrap"><span><span class="clabel">Shared costs · split equally</span><div style="margin-top:6px;font-size:16px">${txt}</div></span>
     ${mine < -50 && owe.length ? `<button class="btn primary sm" data-act="settleUp" data-v="${esc(owe[0][0])}" data-id="${-mine}">Settle ${money(-mine)}</button>` : ""}</div></div>`;
 }
 function settleUp(to, amount){
@@ -1251,6 +1257,162 @@ function maybeMonthClose(){
     const step = t => { const k = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - k, 3); n.textContent = money(Math.round(Math.abs(to2) * e)); if (k < 1 && n.isConnected) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   });
+}
+
+/* ================= v2.4 forecast with what-if scenarios (wi-) =================
+   Scenarios live in the plan (meta.whatif) so they follow you across devices. Each one changes
+   income, spending or a single month from a chosen month on, for a set number of months or for
+   good. The projection starts from today's money in your budget accounts. */
+const WI_TYPES = {
+  stop:   { label: "Income stops", hint: "e.g. losing a job", unit: "eur", field: "Income left each month", def: 0 },
+  income: { label: "Income changes", hint: "a raise, fewer hours, a bonus month", unit: "pct", field: "Change", def: 10 },
+  spend:  { label: "Spending changes", hint: "for one category or everything", unit: "either", field: "Change", def: -10 },
+  oneoff: { label: "One-off", hint: "a bonus, a car repair, a trip", unit: "eur", field: "Amount (− for a cost)", def: -500 },
+};
+const wiList = () => (S.meta && S.meta.whatif) || [];
+function wiActive(e, m){ if (m < e.from) return false; if (!e.months) return true; return monthsBetween(e.from, m).length <= e.months; }
+function wiBase(){
+  const now = curMonth(), look = S.fc.look || 3, E = engine(), months = [];
+  for (let k = 1; k <= 24 && months.length < look; k++){ const m = addMonths(now, -k); if (m < E.first) break; const f = monthFlows(m); if (f.inn || f.out) months.push(m); }
+  if (!months.length) return null;
+  const flows = months.map(monthFlows), n = months.length;
+  const inc = flows.reduce((s, f) => s + f.inn, 0) / n, out = flows.reduce((s, f) => s + f.out, 0) / n;
+  const catAvg = {}; for (const m of months){ const o = spendByCatBetween(m + "-01", m + "-31"); for (const k in o) catAvg[k] = (catAvg[k] || 0) + o[k] / n; }
+  const cash = accts().filter(a => a.onBudget && !a.closed).reduce((s, a) => s + (E.bal[a.id] || 0), 0);
+  const nets = flows.map(f => f.inn - f.out);
+  return { months, n, inc, out, catAvg, cash, lo: Math.min(...nets), hi: Math.max(...nets) };
+}
+function wiProject(b, events){
+  const rows = []; let bal = b.cash;
+  for (let k = 1; k <= 12; k++){
+    const m = addMonths(curMonth(), k), on = events.filter(e => wiActive(e, m));
+    let inc = b.inc, out = b.out, once = 0;
+    const stop = on.find(e => e.type === "stop"); if (stop) inc = stop.amount || 0;
+    for (const e of on.filter(e => e.type === "income")) inc = e.unit === "pct" ? inc * (1 + e.pct / 100) : inc + (e.amount || 0);
+    for (const e of on.filter(e => e.type === "spend")){
+      const baseC = e.cat ? (b.catAvg[e.cat] || 0) : b.out;
+      out += e.unit === "pct" ? baseC * e.pct / 100 : (e.amount || 0);
+    }
+    for (const e of events.filter(e => e.type === "oneoff" && e.from === m)) once += e.amount || 0;
+    inc = Math.max(0, inc); out = Math.max(0, out);
+    const net = Math.round(inc - out + once); bal += net;
+    rows.push({ m, k, inc: Math.round(inc), out: Math.round(out), once, net, bal });
+  }
+  return rows;
+}
+function wiDescribe(e){
+  const when = `from ${monthLabel(e.from, true)} ${e.from.slice(0, 4)}${e.months ? ` for ${e.months} month${e.months === 1 ? "" : "s"}` : ""}`;
+  if (e.type === "stop") return `${e.amount ? `${money(e.amount)} a month still coming in` : "No income"} · ${when}`;
+  if (e.type === "income") return `Income ${e.unit === "pct" ? (e.pct >= 0 ? "+" : "") + e.pct + "%" : (e.amount >= 0 ? "+" : "−") + money(Math.abs(e.amount)) + " a month"} · ${when}`;
+  if (e.type === "spend") return `${e.cat && cat(e.cat) ? esc(cat(e.cat).name) : "All spending"} ${e.unit === "pct" ? (e.pct >= 0 ? "+" : "") + e.pct + "%" : (e.amount >= 0 ? "+" : "−") + money(Math.abs(e.amount)) + " a month"} · ${when}`;
+  return `${e.amount >= 0 ? "Money in" : "Cost"} ${money(Math.abs(e.amount))} in ${monthLabel(e.from)}`;
+}
+function wiChart(base, scen, b){
+  const W = Math.round(Math.min(900, Math.max(320, (document.getElementById("app").clientWidth || 640) - 40))), H = 240, L = 52, R = 14, T = 14, B = 28;
+  const bp = [b.cash, ...base.map(r => r.bal)], sp = scen ? [b.cash, ...scen.map(r => r.bal)] : null;
+  const lo = [b.cash, ...base.map((r, i) => b.cash + Math.round(b.lo) * (i + 1))], hi = [b.cash, ...base.map((r, i) => b.cash + Math.round(b.hi) * (i + 1))];
+  const vals = [...bp, ...(sp || []), ...lo, ...hi, 0];
+  let max = Math.max(...vals), min = Math.min(...vals); const pad = (max - min) * .08 || 10000; max += pad; min = Math.min(0, min - pad);
+  const x = k => L + (W - L - R) * k / 12, y = v => T + (max - v) / (max - min) * (H - T - B);
+  let g = "";
+  for (let k = 0; k <= 4; k++){ const v = min + (max - min) * k / 4, yy = y(v); g += `<line x1="${L}" x2="${W - R}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-dasharray="2 4"/><text x="${L - 6}" y="${(yy + 4).toFixed(1)}" text-anchor="end">${esc(compact(v))}</text>`; }
+  if (min < 0) g += `<line x1="${L}" x2="${W - R}" y1="${y(0).toFixed(1)}" y2="${y(0).toFixed(1)}" stroke="var(--red)" stroke-opacity=".55"/>`;
+  g += `<path d="M${hi.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join("L")}L${lo.map((v, k) => [x(12 - k), y(lo[12 - k])]).map(([a, c]) => `${a.toFixed(1)},${c.toFixed(1)}`).join("L")}Z" fill="var(--accent)" fill-opacity=".10"/>`;
+  g += `<polyline points="${bp.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${sp ? "var(--inkFade)" : "var(--accent)"}" stroke-width="${sp ? 2 : 2.5}" ${sp ? 'stroke-dasharray="6 5"' : ""} stroke-linejoin="round"/>`;
+  if (sp) g += `<polyline class="wi-line" points="${sp.map((v, k) => `${x(k).toFixed(1)},${y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round"/>`;
+  const main = sp || bp;
+  [0, 3, 6, 12].forEach(k => { g += `<circle cx="${x(k).toFixed(1)}" cy="${y(main[k]).toFixed(1)}" r="${k ? 4.5 : 3.5}" fill="${k ? "var(--accent)" : "var(--ink)"}"><title>${k ? `In ${k} months` : "Today"}: ${esc(moneyR(main[k]))}</title></circle>`; });
+  for (let k = 0; k <= 12; k += 3) g += `<text x="${x(k).toFixed(1)}" y="${H - 8}" text-anchor="middle">${k ? esc(monthLabel(addMonths(curMonth(), k), true)) : "Today"}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img" aria-label="Projected money in budget accounts over the next 12 months">${g}</svg>`;
+}
+function safeCard(){
+  const s = safeToSpend(), up = expectedBetween(today(), addDays(today(), 6));
+  return `<div class="card wk-card"><div><span class="clabel">Safe to spend today</span><div class="big">${s.perDay == null ? "—" : money(s.perDay)}</div>
+      <div class="muted small">${s.left} day${s.left === 1 ? "" : "s"} to ${payday() === 1 ? "month end" : "payday"}${s.cats.length ? ` · from ${s.cats.map(c => esc(c.name)).join(", ")}` : ""}</div>
+      <button class="btn sm" style="margin-top:10px" data-act="afford">Can I afford it?</button></div>
+    <div><span class="clabel">Next 7 days</span>${up.length ? `<div class="small" style="margin-top:6px">${up.slice(0, 4).map(r => `${esc(dateLabel(r.next))} · ${esc(r.name)} <b>${money(r.amount)}</b>`).join("<br>")}${up.length > 4 ? `<br><span class="muted">+${up.length - 4} more</span>` : ""}</div>` : `<div class="muted small" style="margin-top:6px">No regular charges expected.</div>`}</div></div>`;
+}
+function forecastView(){
+  const b = wiBase();
+  if (!b) return `${safeCard()}<div class="panel empty" style="margin-top:16px"><h2>Not enough history yet</h2><p>Record a month of income and spending — or import your bank history — and Phoenix Wealth projects where your balance is heading.</p><button class="btn" data-act="import">Import history</button></div>`;
+  const ev = wiList(), base = wiProject(b, []), scen = ev.length ? wiProject(b, ev) : null, rows = scen || base;
+  const out0 = rows.find(r => r.bal < 0), baseOut = base.find(r => r.bal < 0);
+  const tile = k => { const r = rows[k - 1], d = r.bal - b.cash, vs = scen ? r.bal - base[k - 1].bal : 0;
+    return `<div class="card fctile"><span class="clabel">${k} months · ${esc(monthLabel(r.m, true))}</span><div class="big" style="font-size:24px;${r.bal < 0 ? "color:var(--red)" : ""}">${moneyR(r.bal)}</div>
+      <div class="delta ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${moneyR(Math.abs(d))} from today</div>${scen ? `<div class="muted small">${vs >= 0 ? "+" : "−"}${moneyR(Math.abs(vs))} vs. as now</div>` : ""}</div>`; };
+  const basis = `your last ${b.n} month${b.n === 1 ? "" : "s"} (${esc(monthLabel(b.months[b.n - 1], true))}–${esc(monthLabel(b.months[0], true))})`;
+  const months = Math.floor(b.cash / Math.max(1, b.out));
+  return `${safeCard()}
+  <div class="panel" style="margin-top:16px">
+    <span class="clabel">Money in your budget accounts today</span><div class="big">${money(b.cash)}</div>
+    <p class="muted small" style="margin:6px 0 14px">As now: earning about <b style="color:var(--ink)">${money(Math.round(b.inc))}</b> and spending about <b style="color:var(--ink)">${money(Math.round(b.out))}</b> a month, based on ${basis}. That covers about <b style="color:var(--ink)">${months} month${months === 1 ? "" : "s"}</b> of spending with no income.</p>
+    ${wiChart(base, scen, b)}
+    <div class="legend">${scen ? `<span><i style="background:var(--accent)"></i>Your scenario</span><span><i style="background:var(--inkFade)"></i>As now</span>` : `<span><i style="background:var(--accent)"></i>Expected</span>`}<span><i style="background:var(--accent);opacity:.3"></i>Range: your worst to best month</span></div>
+  </div>
+  <div class="grid fcgrid">${tile(3)}${tile(6)}${tile(12)}</div>
+  ${out0 ? `<div class="overbar" style="margin-top:16px"><span class="cnt">!</span><span class="grow1" style="white-space:normal"><b>${scen ? "In this scenario your" : "At this pace your"} budget accounts run out in ${esc(monthLabel(out0.m))}.</b>${scen && !baseOut ? ` <span class="muted small">As things are now, they don't run out in the next 12 months.</span>` : ""}</span></div>`
+    : scen ? `<div class="banner" style="margin-top:16px;background:var(--greenBg);border-color:transparent">In this scenario your budget accounts stay above zero for the next 12 months; lowest point <b>${moneyR(Math.min(...scen.map(r => r.bal)))}</b> in ${esc(monthLabel(scen.reduce((a, r) => r.bal < a.bal ? r : a).m))}.</div>` : ""}
+  <div class="sect"><span class="clabel">What if…</span>${ev.length ? `<button class="btn ghost sm" data-act="wiClear">Clear all</button>` : ""}</div>
+  <div class="wi-presets">
+    <button class="qa-chip" data-act="wiPreset" data-v="job">I lose my job</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="raise">Raise +10%</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="less">Less income next quarter</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="more">More income next month</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="cut">Spend less on…</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="oneoff">A big cost or bonus</button>
+    <button class="qa-chip" data-act="wiPreset" data-v="custom">Build my own</button></div>
+  ${ev.length ? `<div class="list" style="margin-top:12px">${ev.map(e => `<div class="li"><span class="grow1"><span class="t">${esc(WI_TYPES[e.type].label)}</span><span class="s">${wiDescribe(e)}</span></span><button class="btn sm" data-act="wiEdit" data-id="${e.id}">Edit</button><button class="btn sm ghost" data-act="wiDel" data-id="${e.id}" aria-label="Remove">✕</button></div>`).join("")}</div>` : `<p class="muted small" style="margin:10px 4px 0">Add one or more changes and the chart shows them against things as they are now. They stack: for example “Income stops from March” plus “Eating out −50%”.</p>`}
+  <div class="sect"><span class="clabel">Month by month</span><label class="f" style="margin:0;min-width:160px"><select data-fc="look" aria-label="Base it on"><option value="3" ${S.fc.look == 3 ? "selected" : ""}>Based on last 3 months</option><option value="6" ${S.fc.look == 6 ? "selected" : ""}>Based on last 6 months</option><option value="12" ${S.fc.look == 12 ? "selected" : ""}>Based on last 12 months</option></select></label></div>
+  <div class="panel" style="padding:6px 0"><div class="scroll-x"><table class="ptable wi-table"><thead><tr><th>Month</th><th style="text-align:right">In</th><th style="text-align:right">Out</th><th style="text-align:right">Balance</th></tr></thead>
+    <tbody>${rows.map(r => `<tr><td>${esc(monthLabel(r.m, true))} ${r.m.slice(2, 4)}${r.once ? ` <span class="muted small">${r.once > 0 ? "+" : "−"}${moneyR(Math.abs(r.once))}</span>` : ""}</td><td style="text-align:right">${moneyR(r.inc)}</td><td style="text-align:right">${moneyR(r.out)}</td><td style="text-align:right;font-weight:600;${r.bal < 0 ? "color:var(--red)" : ""}">${moneyR(r.bal)}</td></tr>`).join("")}</tbody></table></div></div>
+  <p class="muted small">A projection from your own history, not a promise. Tracking accounts like investments are left as they are.</p>`;
+}
+function wiSheet(e){
+  const isNew = !e.id; e = { id: e.id || newId(), type: e.type || "income", from: e.from || addMonths(curMonth(), 1), months: e.months ?? null, unit: e.unit || (WI_TYPES[e.type || "income"].unit === "pct" ? "pct" : "eur"), pct: e.pct ?? WI_TYPES[e.type || "income"].def, amount: e.amount ?? (WI_TYPES[e.type || "income"].unit === "eur" ? WI_TYPES[e.type || "income"].def * 100 : 0), cat: e.cat || "" };
+  S.wiDraft = e;
+  const monthsOpt = Array.from({ length: 12 }, (_, i) => addMonths(curMonth(), i + 1));
+  const paint = () => {
+    const d = S.wiDraft, T = WI_TYPES[d.type], el = $("#wi-body"); if (!el) return;
+    const showUnit = T.unit === "either" || d.type === "income";
+    el.innerHTML = `
+      <div class="seg" role="group" aria-label="Kind of change">${Object.entries(WI_TYPES).map(([k, t]) => `<button data-act="wiType" data-v="${k}" aria-pressed="${d.type === k}">${t.label.split(" ")[0]}</button>`).join("")}</div>
+      <p class="muted small" style="margin:0 0 10px">${esc(T.label)} — ${esc(T.hint)}</p>
+      ${d.type === "spend" ? `<label class="f">Which spending<select id="wi-cat"><option value="">Everything</option>${catOptions(d.cat, false).replace(/<option value="">[^<]*<\/option>/, "")}</select></label>` : ""}
+      <div class="f2"><label class="f">${d.type === "oneoff" ? "In" : "Starting"}<select id="wi-from">${monthsOpt.map(m => `<option value="${m}" ${d.from === m ? "selected" : ""}>${esc(monthLabel(m))}</option>`).join("")}</select></label>
+      ${d.type === "oneoff" ? "" : `<label class="f">For<select id="wi-months">${[[null, "Ongoing"], [1, "1 month"], [2, "2 months"], [3, "3 months (a quarter)"], [6, "6 months"], [12, "12 months"]].map(([v, l]) => `<option value="${v ?? ""}" ${(d.months ?? "") === (v ?? "") ? "selected" : ""}>${l}</option>`).join("")}</select></label>`}</div>
+      <div class="f2">${showUnit ? `<label class="f">As<select id="wi-unit"><option value="pct" ${d.unit === "pct" ? "selected" : ""}>Percent</option><option value="eur" ${d.unit === "eur" ? "selected" : ""}>Amount a month</option></select></label>` : ""}
+      <label class="f">${d.unit === "pct" && showUnit ? "Change (%)" : esc(T.field)}${d.unit === "pct" && showUnit ? `<input id="wi-val" inputmode="decimal" value="${d.pct}">` : `<input id="wi-val" inputmode="decimal" value="${d.amount ? plain(d.amount) : (d.type === "stop" ? "0" : "")}">`}</label></div>
+      <p class="muted small" id="wi-help" style="margin:0">${d.type === "spend" ? "Use − to spend less, e.g. −20 (%) or −50 (€)." : d.type === "income" ? "Use − for less income, e.g. −20 (%)." : d.type === "stop" ? "Benefits or other income that would continue; 0 if none." : "Use − for a cost, e.g. −1200 for a car repair."}</p>`;
+    const rd = () => { const dd = S.wiDraft; dd.from = $("#wi-from").value; if ($("#wi-months")) dd.months = $("#wi-months").value ? Number($("#wi-months").value) : null;
+      if ($("#wi-unit")) dd.unit = $("#wi-unit").value; if ($("#wi-cat")) dd.cat = $("#wi-cat").value || "";
+      const raw = $("#wi-val").value; if (dd.unit === "pct" && (WI_TYPES[dd.type].unit === "either" || dd.type === "income")) dd.pct = Number(String(raw).replace(",", ".").replace(/[^\d.-]/g, "")) || 0; else dd.amount = parseAmount(raw); };
+    el.querySelectorAll("select,input").forEach(i => { i.addEventListener("change", () => { rd(); if (i.id === "wi-unit") paint(); }); i.addEventListener("input", rd); });
+  };
+  openSheet(`<h2>${isNew ? "Add a what-if" : "Edit what-if"}</h2><div id="wi-body"></div>
+    <div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="wiSave">${isNew ? "Add to forecast" : "Save"}</button></div>`, () => paint());
+  S.wiPaint = paint;
+}
+function wiSave(){
+  const d = S.wiDraft; if (!d) return;
+  if (d.type !== "oneoff" && d.type !== "stop" && !(d.unit === "pct" ? d.pct : d.amount)){ toast("Enter the change"); return; }
+  if (d.type === "oneoff" && !d.amount){ toast("Enter the amount"); return; }
+  const clean = { id: d.id, type: d.type, from: d.from, months: d.type === "oneoff" ? null : d.months };
+  if (d.type === "income" || d.type === "spend"){ clean.unit = d.unit; if (d.unit === "pct") clean.pct = d.pct; else clean.amount = d.amount; }
+  else clean.amount = d.amount || 0;
+  if (d.type === "spend" && d.cat) clean.cat = d.cat;
+  const l = (S.meta.whatif = S.meta.whatif || []), i = l.findIndex(x => x.id === d.id);
+  if (i > -1) l[i] = clean; else l.push(clean);
+  save("meta"); closeSheet(); render(); toast("Forecast updated");
+}
+function wiPreset(v){
+  const next = addMonths(curMonth(), 1);
+  if (v === "job") return wiSheet({ type: "stop", from: next, months: null, amount: 0 });
+  if (v === "raise") return wiSheet({ type: "income", from: next, months: null, unit: "pct", pct: 10 });
+  if (v === "less") return wiSheet({ type: "income", from: next, months: 3, unit: "pct", pct: -20 });
+  if (v === "more") return wiSheet({ type: "income", from: next, months: 1, unit: "eur", amount: 50000 });
+  if (v === "cut") return wiSheet({ type: "spend", from: next, months: null, unit: "pct", pct: -20, cat: (everydayCats()[0] || {}).id || "" });
+  if (v === "oneoff") return wiSheet({ type: "oneoff", from: next, amount: -100000 });
+  return wiSheet({ type: "income", from: next });
 }
 
 /* ---- sample data (?demo): realistic, internally consistent, nothing saved ----
@@ -1706,7 +1868,6 @@ function overviewView(){
   return head + `
   ${unc ? `<div class="banner gold row between" style="flex-wrap:wrap"><span><b>${unc} transaction${unc === 1 ? "" : "s"}</b> need${unc === 1 ? "s" : ""} a category before they count in your budget.</span><button class="btn sm" data-act="showUncat">Review</button></div>` : ""}
   ${letterCard()}
-  ${weekCard()}
   ${sweepCard()}
   ${settleCard()}
   <div class="hero">
@@ -1932,38 +2093,10 @@ function fcChart(f){
   for (let k = 0; k <= 12; k += 3) g += `<text x="${x(k).toFixed(1)}" y="${H-8}" text-anchor="middle">${k ? esc(monthLabel(addMonths(curMonth(), k), true)) : "Today"}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block" role="img" aria-label="Projected balance over the next 12 months">${g}</svg>`;
 }
-function forecastView(){
-  const f = forecast(), F = S.fc;
-  if (!f.n) return `<div class="panel empty"><h2>Not enough history yet</h2><p>Record a month of income and spending — or import your bank history — and Phoenix Wealth projects where your balance is heading.</p><button class="btn" data-act="import">Import history</button></div>`;
-  const tile = k => { const p = f.at(k), d = p.base - f.cash; return `<div class="card fctile"><span class="clabel">${k} months</span><div class="big" style="font-size:24px;${p.base < 0 ? "color:var(--red)" : ""}">${moneyR(p.base)}</div>
-    <div class="delta ${d >= 0 ? "up" : "down"}">${d >= 0 ? "▲" : "▼"} ${moneyR(Math.abs(d))}</div><div class="muted small fcrange" style="margin-top:2px">${moneyR(p.lo)} – ${moneyR(p.hi)}</div></div>`; };
-  const basis = f.partial ? `this month so far — an early estimate` : `your last ${f.n} month${f.n === 1 ? "" : "s"} (${esc(monthLabel(f.months[f.n-1].m, true))}–${esc(monthLabel(f.months[0].m, true))})`;
-  const goalsLeft = f.goals.reduce((s, g) => s + g.left, 0);
-  return `<div class="panel">
-      <span class="clabel">Money in your budget accounts today</span><div class="big">${money(f.cash)}</div>
-      <p class="muted small" style="margin:6px 0 14px">If you keep earning about <b style="color:var(--ink)">${money(f.inc)}</b> and spending about <b style="color:var(--ink)">${money(f.spend)}</b> a month, you ${f.net >= 0 ? "add" : "lose"} <b class="${f.net >= 0 ? "up" : "down"}">${money(Math.abs(f.net))}</b> a month. Based on ${basis}.</p>
-      ${fcChart(f)}
-      <div class="legend"><span><i style="background:var(--gold)"></i>Expected</span><span><i style="background:var(--gold);opacity:.35"></i>Range: your worst to best month</span></div>
-    </div>
-    <div class="grid fcgrid">${tile(3)}${tile(6)}${tile(12)}</div>
-    ${f.runway !== null ? `<div class="overbar" style="margin-top:14px"><span class="cnt">!</span><span class="grow1" style="white-space:normal"><b>At this pace your budget accounts run out in about ${f.runway} month${f.runway === 1 ? "" : "s"}.</b> <span class="muted small">Cutting spending by ${money(-f.net)} a month would hold your balance steady.</span></span></div>` : ""}
-    ${f.goals.length && f.net > 0 ? `<div class="banner gold" style="margin-top:14px">Your savings goals still need <b>${money(goalsLeft)}</b>. At ${money(f.net)} a month that's about <b>${Math.ceil(goalsLeft / f.net)} month${Math.ceil(goalsLeft / f.net) === 1 ? "" : "s"}</b> of saving.</div>` : ""}
-    <div class="sect"><span class="clabel">What if…</span>${F.adj || F.extra || F.look !== 3 ? `<button class="btn ghost sm" data-act="fcReset">Reset</button>` : ""}</div>
-    <div class="panel">
-      <div class="f2">
-        <label class="f">Base it on<select data-fc="look"><option value="3" ${F.look===3?"selected":""}>Last 3 months</option><option value="6" ${F.look===6?"selected":""}>Last 6 months</option><option value="12" ${F.look===12?"selected":""}>Last 12 months</option></select></label>
-        <label class="f">Extra income or saving each month<input data-fc="extra" inputmode="decimal" value="${F.extra ? plain(F.extra) : ""}" placeholder="0.00"></label>
-      </div>
-      <label class="f">Spending ${F.adj === 0 ? "as it is" : F.adj < 0 ? `${-F.adj}% lower` : `${F.adj}% higher`} · ${money(f.spend)} a month
-        <input type="range" min="-50" max="50" step="5" value="${F.adj}" data-fc="adj" style="padding:0;accent-color:var(--gold);background:none;border:0;margin-top:10px"></label>
-      ${f.rate !== null ? `<p class="muted small" style="margin:0">Savings rate: <b style="color:var(--ink)">${f.rate}%</b> of income.${f.other ? ` Tracking accounts (${money(f.other)}) are kept as they are.` : ""}</p>` : ""}
-    </div>
-    <p class="muted small">A projection from your own history, not a promise: one-off costs, raises or investment returns aren't included.</p>`;
-}
 function forecastCard(){
   const f = forecast(); if (!f.n) return "";
   const p = f.at(12);
-  return `<a class="card fccard" href="#reports" data-act="openForecast" style="display:block;text-decoration:none;color:inherit;margin-top:12px">
+  return `<a class="card fccard" href="#reports" data-act="openForecast" style="display:block;text-decoration:none;color:inherit;margin-top:16px">
     <div class="row between" style="flex-wrap:wrap;gap:8px"><span class="clabel">If you carry on like this</span><span class="muted small">Forecast ›</span></div>
     <div class="row" style="gap:18px;flex-wrap:wrap;margin-top:8px">${[3, 6, 12].map(k => { const v = f.at(k).base; return `<div><span class="muted small">${k} months</span><div style="font-weight:700;font-size:19px;letter-spacing:-.02em;${v < 0 ? "color:var(--red)" : ""}">${moneyR(v)}</div></div>`; }).join("")}
     <div style="margin-left:auto;align-self:flex-end" class="delta ${f.net >= 0 ? "up" : "down"}">${f.net >= 0 ? "▲" : "▼"} ${moneyR(Math.abs(f.net))}/month</div></div></a>`;
@@ -2955,6 +3088,12 @@ document.addEventListener("click", e => {
     case "report": S.report = v; render(); break;
     case "openForecast": e.preventDefault(); S.report = "fc"; go("reports"); break;
     case "fcReset": S.fc = { look: 3, adj: 0, extra: 0 }; render(); break;
+    case "wiPreset": wiPreset(v); break;
+    case "wiEdit": { const e = wiList().find(x => x.id === id); if (e) wiSheet({ ...e }); break; }
+    case "wiDel": S.meta.whatif = wiList().filter(x => x.id !== id); save("meta"); render(); break;
+    case "wiClear": S.meta.whatif = []; save("meta"); render(); break;
+    case "wiType": { const d = S.wiDraft, T = WI_TYPES[v]; d.type = v; d.unit = T.unit === "eur" ? "eur" : "pct"; d.pct = T.unit === "eur" ? 0 : T.def; d.amount = T.unit === "eur" ? T.def * 100 : 0; if (v === "oneoff") d.months = null; S.wiPaint && S.wiPaint(); break; }
+    case "wiSave": wiSave(); break;
     case "saveSettings": { S.meta.settings.payday = Number($("#s-payday").value) || 1; S.meta.settings.icons = $("#s-icons").value; setLetterPrefs({ weekly: $("#s-ltr-weekly").checked, monthly: $("#s-ltr-monthly").checked, quarterly: $("#s-ltr-quarterly").checked }); pushSyncPrefs(); setDisplay({ text: $("#s-text").value, contrast: $("#s-contrast").value, cb: $("#s-cb").value, motion: $("#s-motion").value }); S.meta.settings.currency = $("#s-cur").value; const th = $("#s-theme").value; if (th) setTheme(th); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } save("meta"); closeSheet(); render(); break; }
     case "export": offerDownload("phoenix-wealth.json", JSON.stringify({meta: S.meta, assign: S.assign, tx: S.tx, moves: S.moves || []}, null, 2)); break;
     case "exportCsv": {

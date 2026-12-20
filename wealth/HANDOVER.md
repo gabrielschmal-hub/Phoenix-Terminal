@@ -56,6 +56,13 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
   (days 1–7, once per month per device). Scripts 002 and 003 applied. Tests: tests/features.py
   (20 checks incl. virtual passkey) + tour.
 
+- 2026-12-20 · v2.4 · Overview spacing: every block 16 px apart. Safe to spend, next 7 days
+  and Can I afford it? moved from Overview to Reports → Forecast. Forecast rebuilt with what-if
+  scenarios saved in the plan (meta.whatif): income stops, income changes (% or €), spending
+  changes (one category or all, % or €), one-offs; each from a chosen month, for N months or
+  ongoing; they stack. Chart shows scenario vs as now; tiles show the gap; banner says the month
+  money runs out; month-by-month table. Tests: features.py now 26 checks.
+
 ## Open
 - Settings controls for text size, contrast, colour-blind colours, reduced motion.
 - YNAB import of full history (use YNAB's own export, then the built-in importer; check
