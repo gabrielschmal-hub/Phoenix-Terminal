@@ -5,53 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Phoenix Wealth">
-<meta name="theme-color" content="#020F1F">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Phoenix Wealth</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Phoenix tokens — the same values Phoenix resolves at runtime (dark default, cream light). */
+/* Design system tokens (Web app design system, Part 1). Light by default; dark follows the
+   device unless the person picks Light or Dark. Old variable names are kept as aliases so
+   every existing component picks the new look up without being rewritten:
+   --gold → --accent, --muted → --inkLight, --faint → --inkFade, --zeroBg → --fill. */
 :root{
-  --bg:#020F1F; --card:#071A2D; --card2:#0B2036; --line:#17344E; --line2:#2A5578; --hair:rgba(148,168,186,.09);
-  --ink:#FFFFFF; --inkMed:#E8EDF2; --muted:#94A8BA; --faint:#5E748A;
-  --gold:#E08A46; --onGold:#1A120B; --logo:#E8792B; --goldBg:rgba(224,138,70,.12);
-  --green:#4FD08A; --greenBg:rgba(79,208,138,.12); --red:#F0736C; --redBg:rgba(240,115,108,.12);
-  --amber:#E3B45F; --amberBg:rgba(227,180,95,.12); --zeroBg:rgba(148,168,186,.10);
-  --navBg:rgba(2,15,31,.84); --shadow:0 1px 0 rgba(255,255,255,.02) inset;
-  --c1:#E08A46; --c2:#4FD08A; --c3:#6FA8DC; --c4:#E3B45F; --c5:#B794F6; --c6:#4FC6D6; --c7:#F0736C; --c8:#94A8BA;
-  --r:16px; --ease:cubic-bezier(.2,.8,.3,1);
-  color-scheme:dark; box-sizing:border-box;
+  --bg:#F5F4F0; --card:#FFFFFF; --card2:#F5F4F0; --rail:#ECEBE6;
+  --line:rgba(60,60,67,.13); --line2:rgba(60,60,67,.22); --hair:rgba(60,60,67,.08); --fill:rgba(120,120,128,.12);
+  --ink:#1D1D1F; --inkMed:#3A3A3C; --inkLight:#6E6E73; --inkFade:#6E6E73;
+  --accent:#0A66E4; --accentT:rgba(10,102,228,.12); --onAccent:#FFFFFF; --brand:#F28C28;
+  --green:#1F8F4E; --red:#D63B32; --amber:#A8650A;
+  --greenBg:rgba(31,143,78,.12); --redBg:rgba(214,59,50,.10); --amberBg:rgba(168,101,10,.12);
+  --pillUp:#34A853; --pillDn:#E5483D;
+  --navBg:rgba(245,244,240,.86);
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --c1:#0A66E4; --c2:#1F8F4E; --c3:#5E5CE6; --c4:#A8650A; --c5:#AF52DE; --c6:#0E8A9A; --c7:#D63B32; --c8:#8E8E93;
+  --gold:var(--accent); --onGold:var(--onAccent); --goldBg:var(--accentT); --logo:var(--brand);
+  --muted:var(--inkLight); --faint:var(--inkFade); --zeroBg:var(--fill);
+  --r:18px; --rin:12px; --gap:16px; --ease:cubic-bezier(.22,.8,.24,1);
+  color-scheme:light; box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme: light){
-  :root:not([data-theme="dark"]){
-    --bg:#F6EFE4; --card:#FFFDF9; --card2:#FAF4EB; --line:rgba(108,84,58,.17); --line2:rgba(108,84,58,.36); --hair:rgba(108,84,58,.09);
-    --ink:#241A12; --inkMed:#3A2C21; --muted:#6E5D4C; --faint:#9A8672;
-    --gold:#B85520; --onGold:#FFFFFF; --logo:#C2632A; --goldBg:rgba(184,85,32,.09);
-    --green:#15693F; --greenBg:rgba(21,105,63,.09); --red:#A62B24; --redBg:rgba(166,43,36,.08);
-    --amber:#8F6412; --amberBg:rgba(143,100,18,.10); --zeroBg:rgba(108,84,58,.07);
-    --navBg:rgba(246,239,228,.88); --shadow:0 1px 18px rgba(92,70,44,.06);
-    --c1:#B85520; --c2:#15693F; --c3:#2F6CA8; --c4:#8F6412; --c5:#6D46B0; --c6:#11788A; --c7:#A62B24; --c8:#6E5D4C;
-    color-scheme:light;
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --card:#1C1C1E; --card2:#2C2C2E; --rail:#161618;
+    --line:rgba(84,84,88,.55); --line2:rgba(120,120,128,.5); --hair:rgba(84,84,88,.35); --fill:rgba(120,120,128,.24);
+    --ink:#F5F5F7; --inkMed:#D1D1D6; --inkLight:#AEAEB2; --inkFade:#98989D;
+    --accent:#3B8BFF; --accentT:rgba(59,139,255,.18);
+    --green:#30D158; --red:#FF453A; --amber:#FFB340;
+    --greenBg:rgba(48,209,88,.14); --redBg:rgba(255,69,58,.14); --amberBg:rgba(255,179,64,.14);
+    --pillUp:#2DB34F; --navBg:rgba(0,0,0,.82); --shadow:none;
+    --c1:#3B8BFF; --c2:#30D158; --c3:#7D7AFF; --c4:#FFB340; --c5:#DA8FFF; --c6:#40C8E0; --c7:#FF453A; --c8:#98989D;
+    color-scheme:dark;
   }
 }
-:root[data-theme="light"]{
-  --bg:#F6EFE4; --card:#FFFDF9; --card2:#FAF4EB; --line:rgba(108,84,58,.17); --line2:rgba(108,84,58,.36); --hair:rgba(108,84,58,.09);
-  --ink:#241A12; --inkMed:#3A2C21; --muted:#6E5D4C; --faint:#9A8672;
-  --gold:#B85520; --onGold:#FFFFFF; --logo:#C2632A; --goldBg:rgba(184,85,32,.09);
-  --green:#15693F; --greenBg:rgba(21,105,63,.09); --red:#A62B24; --redBg:rgba(166,43,36,.08);
-  --amber:#8F6412; --amberBg:rgba(143,100,18,.10); --zeroBg:rgba(108,84,58,.07);
-  --navBg:rgba(246,239,228,.88); --shadow:0 1px 18px rgba(92,70,44,.06);
-  --c1:#B85520; --c2:#15693F; --c3:#2F6CA8; --c4:#8F6412; --c5:#6D46B0; --c6:#11788A; --c7:#A62B24; --c8:#6E5D4C;
-  color-scheme:light;
+:root[data-theme="dark"]{
+  --bg:#000000; --card:#1C1C1E; --card2:#2C2C2E; --rail:#161618;
+  --line:rgba(84,84,88,.55); --line2:rgba(120,120,128,.5); --hair:rgba(84,84,88,.35); --fill:rgba(120,120,128,.24);
+  --ink:#F5F5F7; --inkMed:#D1D1D6; --inkLight:#AEAEB2; --inkFade:#98989D;
+  --accent:#3B8BFF; --accentT:rgba(59,139,255,.18);
+  --green:#30D158; --red:#FF453A; --amber:#FFB340;
+  --greenBg:rgba(48,209,88,.14); --redBg:rgba(255,69,58,.14); --amberBg:rgba(255,179,64,.14);
+  --pillUp:#2DB34F; --navBg:rgba(0,0,0,.82); --shadow:none;
+  --c1:#3B8BFF; --c2:#30D158; --c3:#7D7AFF; --c4:#FFB340; --c5:#DA8FFF; --c6:#40C8E0; --c7:#FF453A; --c8:#98989D;
+  color-scheme:dark;
 }
-:root[data-theme="dark"]{ color-scheme:dark; }
+/* higher contrast and colour-blind settings (Settings → Display) */
+:root[data-contrast="more"][data-contrast]{ --inkFade:#48484A; --inkLight:#48484A; --line:rgba(60,60,67,.32); }
+:root[data-text="large"] #app{zoom:1.12}
+:root[data-motion="reduce"] *,:root[data-motion="reduce"] *::before,:root[data-motion="reduce"] *::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+:root[data-cb="on"][data-cb]{ --green:#0A66E4; --red:#C2570C; --greenBg:rgba(10,102,228,.12); --redBg:rgba(194,87,12,.12); --pillUp:#0A66E4; --pillDn:#C2570C; }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"])[data-cb="on"][data-cb]{ --green:#4C9BFF; --red:#FF9F43; --greenBg:rgba(76,155,255,.16); --redBg:rgba(255,159,67,.16); }
+  :root:not([data-theme="light"])[data-contrast="more"][data-contrast]{ --inkFade:#D1D1D6; --inkLight:#D1D1D6; --line:rgba(120,120,128,.75); } }
+:root[data-theme="dark"][data-cb="on"]{ --green:#4C9BFF; --red:#FF9F43; --greenBg:rgba(76,155,255,.16); --redBg:rgba(255,159,67,.16); }
+:root[data-theme="dark"][data-contrast="more"]{ --inkFade:#D1D1D6; --inkLight:#D1D1D6; --line:rgba(120,120,128,.75); }
+
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);-webkit-text-size-adjust:100%}
 html,body{margin:0}
@@ -59,7 +76,7 @@ html{height:100%}
 body{min-height:100%;min-height:100dvh;display:flex;flex-direction:column}
 #app{flex:1 0 auto;width:100%;overflow-x:clip}
 #pxnav{overflow-x:clip}
-body{background:var(--bg);color:var(--ink);font:14.5px/1.55 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -71,7 +88,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pxbrand{display:flex;align-items:center;gap:9px;flex:none;border:0;background:none;padding:0}
 .pxbrand svg{width:28px;height:22px;display:block}
 .pxbrand svg path{fill:var(--logo)}
-.pxbrand .wm{font-size:19px;font-weight:800;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
+.pxbrand .wm{font-size:19px;font-weight:700;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}
 .pxbrand .wm span{font-weight:500;color:var(--muted);margin-left:4px;letter-spacing:-.02em}
 .pxlinks{display:flex;gap:2px;margin-left:8px;min-width:0}
 .pxlinks a{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--muted);padding:8px 12px;border-radius:10px;cursor:pointer;text-decoration:none;position:relative;white-space:nowrap;transition:background .18s var(--ease),color .18s}
@@ -87,7 +104,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .thbtn{display:none;border:1px solid var(--line);background:var(--card);width:34px;height:34px;border-radius:999px;place-items:center;color:var(--muted)}
 .thbtn svg{width:16px;height:16px}
 .pxprof{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
-.pxprof .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--onGold);display:grid;place-items:center;font-weight:800;font-size:12px}
+.pxprof .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--onGold);display:grid;place-items:center;font-weight:700;font-size:12px}
 .pxprof .nm{font-weight:600;font-size:13px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pxprof .cv{color:var(--muted);font-size:10px}
 /* tablets in portrait: compact chrome, everything stays in one line */
@@ -110,18 +127,25 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 }
 @media (max-width:370px){ .pxbrand .wm span{display:none} }
 
+[hidden]{display:none !important}   /* components set display themselves; hidden must still win */
+/* ---------- plans (pw-) ---------- */
+.pw-plans{display:grid;gap:8px;margin:8px 0 4px}
+.pw-plan{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:12px 14px;min-height:44px;border-radius:var(--rin);border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.pw-plan span{font-size:13px;color:var(--inkLight)}
+.pw-plan.on{border-color:var(--accent);background:var(--accentT)}
+.pw-plan.pw-new{border-style:dashed}
 /* ---------- page ---------- */
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px 140px}
 @media (max-width:900px){ .wrap{padding:0 16px 150px} }
 .pxhead{padding:30px 0 20px;display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
 .pxhead .tt{flex:1;min-width:220px}
-.pxhead h1{font-weight:800;letter-spacing:-.03em;font-size:30px;line-height:1.15;margin:0}
+.pxhead h1{font-weight:700;letter-spacing:-.01em;font-size:34px;line-height:1.15;margin:0}
 .pxhead p{margin:6px 0 0;font-size:14px;color:var(--muted)}
-@media (max-width:700px){ .pxhead{padding:22px 0 16px} .pxhead h1{font-size:24px} }
+@media (max-width:700px){ .pxhead{padding:22px 0 16px} .pxhead h1{font-size:28px} }
 .clabel{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .card,.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
 .panel{margin-bottom:16px}
-.big{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.big{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .row{display:flex;align-items:center;gap:10px} .between{justify-content:space-between}
 .grid{display:grid;gap:12px}
@@ -150,7 +174,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-block}
 
 /* ready to assign — the loud element */
 .rtacard{border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow);transition:background .3s var(--ease)}
-.rtacard .amt{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.rtacard .amt{font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .rtacard.pos{background:var(--greenBg);border-color:color-mix(in srgb,var(--green) 30%,transparent)} .rtacard.pos .amt{color:var(--green)}
 .rtacard.neg{background:var(--redBg);border-color:color-mix(in srgb,var(--red) 30%,transparent)} .rtacard.neg .amt{color:var(--red)}
 .rtacard .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -209,7 +233,7 @@ button.li:hover{background:var(--card2)}
 .dayhd+.li::before{display:none}
 .amt-pos{color:var(--green);font-weight:700;white-space:nowrap}
 .amt-neg{color:var(--ink);font-weight:700;white-space:nowrap}
-.clr{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:10px;font-weight:800;color:var(--muted);background:none;flex:none;transition:background .15s}
+.clr{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--muted);background:none;flex:none;transition:background .15s}
 .clr.on{background:var(--green);border-color:var(--green);color:var(--bg)}
 .acctic{width:34px;height:34px;border-radius:10px;background:var(--card2);display:grid;place-items:center;color:var(--gold);flex:none}
 .acctic svg{width:17px;height:17px}
@@ -222,7 +246,7 @@ button.li:hover{background:var(--card2)}
 @media (min-width:701px){.sheet{border-radius:20px}}
 @keyframes fade{from{opacity:0}} @keyframes rise{from{transform:translateY(14px);opacity:0}}
 @media (prefers-reduced-motion: reduce){ .overlay,.sheet{animation:none} *{transition:none !important} }
-.sheet h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px}
+.sheet h2{font-size:19px;font-weight:700;letter-spacing:-.02em;margin:0 0 14px}
 .sheet h3{font-size:14px;font-weight:700;margin:0 0 8px}
 .sheet .panel{background:var(--card2);box-shadow:none;border-color:var(--hair)}
 label.f{display:block;margin-bottom:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -248,7 +272,7 @@ label.f input:focus,label.f select:focus,label.f textarea:focus{border-color:var
 .banner{border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:13.5px;background:var(--amberBg);border:1px solid color-mix(in srgb,var(--amber) 28%,transparent)}
 .banner.gold{background:var(--goldBg);border-color:color-mix(in srgb,var(--gold) 28%,transparent)}
 .scroll-x{overflow-x:auto}
-svg text{fill:var(--muted);font:11px "Plus Jakarta Sans",system-ui,sans-serif}
+svg text{fill:var(--inkFade);font:11px -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
 .stack{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--zeroBg);margin:14px 0 18px;gap:2px}
 .legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px;flex-wrap:wrap}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
@@ -256,7 +280,7 @@ svg text{fill:var(--muted);font:11px "Plus Jakarta Sans",system-ui,sans-serif}
 .empty p{color:var(--muted);max-width:46ch;margin:8px auto 18px}
 .welcome{max-width:520px;margin:48px auto}
 .welcome .mark svg{width:56px;height:44px} .welcome .mark path{fill:var(--logo)}
-.welcome h1{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:18px 0 10px}
+.welcome h1{font-size:36px;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:18px 0 10px}
 .welcome h1 em{font-style:italic;color:var(--gold)}
 @media (max-width:700px){ .welcome{margin:28px auto} .welcome h1{font-size:30px} }
 .authlinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -289,10 +313,10 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
 @media (hover:none){ .hint{display:inline} }
 /* overspent bar */
 .overbar{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 12px;border-radius:14px;margin:0 0 14px;background:var(--redBg);border:1px solid color-mix(in srgb,var(--red) 30%,transparent)}
-.overbar .cnt{width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.overbar .cnt{width:24px;height:24px;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 .overbar .grow1{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .coverhead{margin:-22px -22px 0;padding:22px;text-align:center;background:var(--redBg);border-bottom:1px solid color-mix(in srgb,var(--red) 25%,transparent);border-radius:20px 20px 0 0}
-.coverhead .amt{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;background:var(--red);color:var(--bg);font-weight:800;font-size:18px}
+.coverhead .amt{display:inline-block;margin-top:10px;padding:4px 14px;border-radius:999px;background:var(--red);color:var(--bg);font-weight:700;font-size:18px}
 /* target & auto choices */
 .tchoices{display:grid;gap:6px;margin-bottom:14px}
 .tchoice{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;border:1px solid var(--line);border-radius:13px;cursor:pointer;transition:border-color .15s,background .15s}
@@ -368,9 +392,10 @@ const TEMPLATE = [
 
 /* ---------------- persistence: one storage adapter, two homes ----------------
    Inside claude.ai → the artifact's private per-person store (data/users/<id>/…).
-   Anywhere else (the Vercel site) → the Phoenix Wealth Supabase project, table
-   wealth_docs, where row-level security lets each signed-in person reach only
-   their own rows. Same documents in both: meta, assign, tx-YYYY-MM. */
+   Anywhere else (the Vercel site) → the Phoenix Wealth Supabase project, schema
+   wealth, reached only through the pw_* functions, one set of documents per plan.
+   With ?demo in the address → sample data held in memory, nothing saved.
+   Same documents everywhere: meta, assign, moves, tx-YYYY-MM. */
 const SUPA = { url: "https://jbhhgxgkypjotyaqehzu.supabase.co", key: "sb_publishable_JFQf-suKuonfKYTAyFMsrA_puiJI2Sz", authKey: "phoenix.wealth.auth" };
 let BACKEND = null, DB = null, UID = null, session = null;
 const dirty = new Set(), inflight = new Set(); let flushTimer = null;
@@ -382,6 +407,7 @@ function docBody(id){
   if (id.startsWith("tx-")) return { list: S.tx[id.slice(3)] || [] };
 }
 function save(...ids){
+  if (!canEdit()){ toast("You can view this plan but not change it"); return; }
   ids.forEach(id => dirty.add(id));
   renderSaveState();
   if (S.mode !== "cloud") return;
@@ -417,25 +443,49 @@ async function freshToken(){
   await refreshing;
   return session.access_token;
 }
-async function rest(method, q, body, extra = {}){
-  const t = await freshToken();
-  const r = await fetch(SUPA.url + "/rest/v1/wealth_docs" + q, { method, headers: { apikey: SUPA.key, Authorization: "Bearer " + t, "Content-Type": "application/json", ...extra }, body: body ? JSON.stringify(body) : undefined });
-  if (r.status === 401){ storeSession(null); throw Object.assign(new Error("signed out"), { status: 401 }); }
-  if (!r.ok){ const j = await r.json().catch(() => ({})); throw Object.assign(new Error(j.message || ("HTTP " + r.status)), { status: r.status, code: j.code }); }
-  if (r.status === 204 || r.status === 201) return null;
-  return r.json().catch(() => null);
-}
+/* Plans: every budget belongs to a plan; a plan can have several members (owner, editor,
+   viewer). The browser only calls the pw_* database functions, which check the invite
+   list and the person's role on the plan themselves (see sql/001_wealth.sql). */
+const PLAN_KEY = "phoenix.wealth.plan";
 async function amAllowed(){
-  const t = await freshToken();
-  const r = await fetch(SUPA.url + "/rest/v1/rpc/wealth_am_i_allowed", { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: "{}" });
-  if (!r.ok) return true;          // the database still enforces it on every read and write
-  return (await r.json()) === true;
+  try { return (await rpc("pw_am_i_allowed", {})) === true; }
+  catch (e) { if (e.status === 401) throw e; return true; }   // the database still enforces it on every read and write
 }
 async function supaLoad(){
-  if (!S.allowChecked){ const ok = await amAllowed(); if (!ok){ const em = session?.email; storeSession(null); S.authMsg = `${em || "This account"} isn't on the Phoenix Wealth access list yet.`; throw Object.assign(new Error("not allowed"), { status: 401 }); } S.allowChecked = true; }
-  const rows = await rest("GET", "?select=doc_id,body,rev");
+  if (!S.allowChecked){ const ok = await amAllowed(); if (!ok){ const em = session?.email; storeSession(null); S.authMsg = `${em || "This account"} isn't on the Phoenix Wealth invite list yet. Ask Gabriel to add you.`; throw Object.assign(new Error("not allowed"), { status: 401 }); } S.allowChecked = true; }
+  S.plans = await rpc("pw_my_plans", {}) || [];
+  if (!S.plans.length){
+    await rpc("pw_create_plan", { p_name: "My plan", p_currency: "EUR" });
+    S.plans = await rpc("pw_my_plans", {}) || [];
+  }
+  let want = S.plan?.plan_id; if (!want){ try { want = localStorage.getItem(PLAN_KEY); } catch(_) {} }
+  S.plan = S.plans.find(p => p.plan_id === want) || S.plans[0];
+  try { localStorage.setItem(PLAN_KEY, S.plan.plan_id); } catch(_) {}
+  const rows = await rpc("pw_load", { p_plan: S.plan.plan_id });
   applyDocs((rows || []).map(r => ({ id: r.doc_id, data: r.body, rev: r.rev })), true);
 }
+async function switchPlan(id){
+  if (!S.plans.some(p => p.plan_id === id) || id === S.plan?.plan_id) return;
+  if (dirty.size){ try { await flush(); } catch(_) {} }
+  if (dirty.size){ toast("Still saving — try again in a moment"); return; }
+  resetSync(); S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate();
+  S.plan = S.plans.find(p => p.plan_id === id); try { localStorage.setItem(PLAN_KEY, id); } catch(_) {}
+  closeSheet(); S.mode = "loading"; render();
+  try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; }
+  go("budget"); toast(`Switched to ${S.plan ? S.plan.name : "plan"}`);
+}
+async function newPlan(name){
+  name = (name || "").trim(); if (!name){ toast("Give the plan a name"); return; }
+  try { const id = await rpc("pw_create_plan", { p_name: name, p_currency: S.meta?.settings?.currency || "EUR" }); S.plans = await rpc("pw_my_plans", {}) || []; await switchPlan(id); }
+  catch (e){ toast("Couldn't create the plan: " + e.message); }
+}
+async function sharePlan(){
+  const email = ($("#sh-email")?.value || "").trim().toLowerCase(), role = $("#sh-role")?.value || "editor";
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast("Enter their e-mail address"); return; }
+  try { await rpc("pw_share", { p_plan: S.plan.plan_id, p_email: email, p_role: role }); $("#sh-email").value = ""; toast(`${email} can open “${S.plan.name}” at their next sign-in`); }
+  catch (e){ toast(/owner/.test(e.message) ? "Only the plan's owner can share it" : "Couldn't share: " + e.message); }
+}
+const canEdit = () => BACKEND !== "supabase" || !S.plan || S.plan.role !== "viewer";
 
 /* ---------------- safe sync: never overwrite another device's changes ----------------
    Each stored document has a version number. A save only goes through if nobody changed the
@@ -510,7 +560,7 @@ async function rpc(fn, args){
 async function supaSave(id){
   for (let attempt = 0; attempt < 6; attempt++){
     const body = docBody(id);
-    const res = await rpc("wealth_save", { p_doc: id, p_body: body, p_rev: REV[id] || 0 });
+    const res = await rpc("pw_save", { p_plan: S.plan.plan_id, p_doc: id, p_body: body, p_rev: REV[id] || 0 });
     if (res.ok){ REV[id] = res.rev; BASE[id] = clone(body); return; }
     // someone else saved first: merge their version with ours, then try again on top of theirs
     const merged = merge3(id, BASE[id], docBody(id), res.body);
@@ -543,7 +593,8 @@ async function flush(){
         S.authMsg = "You were signed out. Sign in again with your password — your unsaved changes are kept on this screen and will be saved straight after.";
         render(); return;
       }
-      if (e && (e.code === "quota_exceeded" || e.code === "23514")) { toast("That month holds too much data to save. Export and split it."); dirty.delete(id); }
+      if (e && e.code === "42501"){ toast("You can view this plan but not change it"); dirty.delete(id); }
+      else if (e && (e.code === "quota_exceeded" || e.code === "23514")) { toast("That month holds too much data to save. Export and split it."); dirty.delete(id); }
       else if (e && (e.code === "invalid_argument" || e.code === "revoked")) { toast("Changes can't be saved with your current access."); dirty.clear(); }
       else toast("Couldn't save — retrying.");
     } finally { inflight.delete(id); }
@@ -578,12 +629,78 @@ function applyDocs(docs, definitive){
 async function wipeAll(){
   const ids = ["meta", "assign", "moves", ...Object.keys(S.tx).map(m => "tx-" + m)];
   resetSync();
-  if (BACKEND === "supabase") return rest("DELETE", "?user_id=eq." + encodeURIComponent(session.uid), null, { Prefer: "return=minimal" });
+  if (BACKEND === "supabase"){   // empty every document of this plan (owner only); hourly backups keep 30 days
+    if (S.plan.role !== "owner") throw new Error("only the owner can delete a plan's data");
+    const empty = id => id === "meta" ? {} : id === "assign" ? { months: {} } : { list: [] };
+    for (const id of ids){ const r = await rpc("pw_save", { p_plan: S.plan.plan_id, p_doc: id, p_body: empty(id), p_rev: REV[id] || 0 }); if (!r.ok) throw new Error("changed elsewhere"); }
+    return;
+  }
   if (BACKEND === "claude") return Promise.all(ids.map(id => col().doc(id).delete()));
+}
+
+/* ---- sample data (?demo): realistic, internally consistent, nothing saved ----
+   Four months of a fictional household in Milan. Used for the signed-out preview,
+   screenshots and the browser tests, so reviews judge the design, not the noise. */
+function sampleData(){
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const id = (() => { let n = 0; return p => p + (++n).toString(36); })();
+  const g = { cc: {id: id("g"), name: "Credit card payments", sys: "cc"}, bills: {id: id("g"), name: "Bills"}, life: {id: id("g"), name: "Everyday"}, goals: {id: id("g"), name: "Goals"} };
+  const A = { cur: {id: id("a"), name: "Current account", type: "checking", onBudget: true}, card: {id: id("a"), name: "Credit card", type: "credit", onBudget: true},
+              sav: {id: id("a"), name: "Savings", type: "savings", onBudget: true}, inv: {id: id("a"), name: "ETF portfolio", type: "investment", onBudget: false} };
+  const C = {}; const cat = (k, grp, name, emoji, target) => (C[k] = {id: id("c"), group: grp.id, name, emoji, ...(target ? {target} : {})});
+  C.cc = {id: id("c"), group: g.cc.id, name: A.card.name, ccAccount: A.card.id};
+  cat("rent", g.bills, "Rent", "🏠", {type: "monthly", amount: 95000});
+  cat("power", g.bills, "Electricity", "⚡", {type: "setaside", amount: 6000});
+  cat("net", g.bills, "Internet", "🌐", {type: "monthly", amount: 2990});
+  cat("phone", g.bills, "Phone", "📱", {type: "monthly", amount: 1200});
+  cat("subs", g.bills, "Subscriptions", "🔁", {type: "monthly", amount: 3300});
+  cat("food", g.life, "Groceries", "🛒", {type: "monthly", amount: 40000});
+  cat("out", g.life, "Eating out", "🍽️", {type: "monthly", amount: 15000});
+  cat("move", g.life, "Transport", "🚇", {type: "monthly", amount: 3900});
+  cat("shop", g.life, "Shopping", "🛍️");
+  cat("gym", g.life, "Gym", "🏋️", {type: "monthly", amount: 5500});
+  cat("emerg", g.goals, "Emergency fund", "🛟", {type: "balance", amount: 600000});
+  cat("trip", g.goals, "Vacation", "✈️", {type: "bydate", amount: 120000, due: addMonths(curMonth(), 6)});
+  cat("gifts", g.goals, "Gifts", "🎁", {type: "setaside", amount: 5000});
+  const meta = { settings: { currency: "EUR", created: addMonths(curMonth(), -3) + "-01", app: PHX.app, schema: PHX.schema },
+    accounts: Object.values(A), groups: [g.cc, g.bills, g.life, g.goals], cats: Object.values(C) };
+  const tx = {}, assign = {}, end = today();
+  const put = (date, account, amount, payee, c, extra) => { if (date > end) return; const m = mk(date); (tx[m] = tx[m] || []).push({id: id("t"), ts: 0, date, account, amount, payee, cat: c, cleared: date < end, ...extra}); };
+  const first = addMonths(curMonth(), -3);
+  put(first + "-01", A.cur.id, 180000, "Starting balance", "rta", {start: true});
+  put(first + "-01", A.sav.id, 450000, "Starting balance", "rta", {start: true});
+  put(first + "-01", A.card.id, -38000, "Starting balance", "start", {start: true});
+  put(first + "-01", A.inv.id, 1520000, "Starting balance", null, {start: true});
+  for (let i = 0; i < 4; i++){
+    const m = addMonths(first, i), d = n => `${m}-${pad(n)}`;
+    put(d(1), A.cur.id, 285000, "Acme S.p.A. — salary", "rta");
+    put(d(2), A.cur.id, -95000, "Landlord", C.rent.id);
+    put(d(5), A.card.id, -2990, "Fastweb", C.net.id); put(d(6), A.card.id, -1200, "Iliad", C.phone.id);
+    put(d(7), A.card.id, -1799, "Netflix", C.subs.id); put(d(9), A.card.id, -1099, "Spotify", C.subs.id);
+    put(d(3), A.cur.id, -3900, "ATM Milano", C.move.id); put(d(4), A.card.id, -5500, "Virgin Active", C.gym.id);
+    if (i % 3 === 1) put(d(12), A.cur.id, -16800, "A2A Energia", C.power.id);
+    [3, 8, 13, 17, 22, 27].forEach(n => put(d(n), A.card.id, -Math.round(4500 + rnd() * 5200), rnd() < .5 ? "Esselunga" : "Carrefour Express", C.food.id));
+    [6, 14, 20, 26].forEach(n => put(d(n), A.card.id, -Math.round(1800 + rnd() * 3400), ["Pizzeria Da Michele", "Sushi Bar", "Bar Magenta", "Deliveroo"][Math.floor(rnd() * 4)], C.out.id));
+    if (rnd() < .8) put(d(18), A.card.id, -Math.round(3000 + rnd() * 9000), rnd() < .5 ? "Zara" : "Amazon", C.shop.id);
+    put(d(25), A.cur.id, -30000, "Transfer to savings", null, {xfer: A.sav.id});
+    put(d(28), A.cur.id, -72000, "Card payment", null, {xfer: A.card.id});
+    put(d(15), A.inv.id, Math.round((rnd() - .35) * 30000), "Market value change", null);
+    const a = assign[m] = {};
+    [["rent", 95000], ["power", 6000], ["net", 2990], ["phone", 1200], ["subs", 3300], ["food", 40000], ["out", 15000], ["move", 3900], ["shop", 8000], ["gym", 5500], ["emerg", 80000], ["trip", 20000], ["gifts", 5000]]
+      .forEach(([k, v]) => a[C[k].id] = v);
+    if (i === 0){ a[C.cc.id] = 38000; a[C.emerg.id] += 550000; }
+  }
+  return { meta, assign, tx, moves: [] };
+}
+function bootDemo(){
+  BACKEND = "demo"; const d = sampleData();
+  S.meta = d.meta; S.assign = d.assign; S.tx = d.tx; S.moves = d.moves; S.userName = "Sample";
+  S.mode = "local"; invalidate(); render();
 }
 
 /* ---- boot ---- */
 async function boot(){
+  if (/[?&]demo\b/.test(location.search)) return bootDemo();
   render();
   const inClaude = !!(window.claude && window.claude.use);
   if (!inClaude) return bootSupabase();
@@ -664,7 +781,7 @@ async function signOut(){
     try { if (session) await fetch(SUPA.url + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + session.access_token } }); } catch(_) {}
     storeSession(null);
   }
-  resetSync(); S.allowChecked = false; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; dirty.clear(); invalidate(); closeSheet(); S.mode = "auth"; render();
+  resetSync(); S.allowChecked = false; S.plan = null; S.plans = []; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; dirty.clear(); invalidate(); closeSheet(); S.mode = "auth"; render();
 }
 function openNewPasswordSheet(){
   openSheet(`<h2>Set a new password</h2><label class="f">New password<input id="np" type="password" autocomplete="new-password" minlength="8"></label>
@@ -780,7 +897,9 @@ function budgetFor(target){
   let future = 0;
   for (const m in S.assign) if (m > target) for (const k in S.assign[m]) if (cat(k)) future += S.assign[m][k];
   // assignments to deleted categories still count against income
-  const rta = income - assignedCum - overspendPrior - future;
+  // A past month shows today's Ready to Assign, as YNAB does: later months' assignments would
+  // otherwise make every old month look over-assigned.
+  const rta = target < curMonth() ? budgetFor(curMonth()).rta : income - assignedCum - overspendPrior - future;
   const visible = cats().filter(c => !c.hidden);
   let assignedT = 0, activityT = 0, availableT = 0, underfunded = 0, overspent = [];
   for (const c of cats()){
@@ -840,6 +959,12 @@ function applyTheme(t){
 }
 function setTheme(t){ try { localStorage.setItem(PHX.themeKey, t); } catch(_) {} applyTheme(t); render(); }
 applyTheme(storedTheme());
+/* display settings (design system: text size, higher contrast, colour-blind colours, reduced motion) — this device only */
+let DISP = {};
+function applyDisplay(){ const r = document.documentElement; ["text", "contrast", "cb", "motion"].forEach(k => { if (DISP[k]) r.dataset[k] = DISP[k]; else delete r.dataset[k]; }); }
+function setDisplay(d){ DISP = d; try { localStorage.setItem("phoenix.wealth.display", JSON.stringify(d)); } catch(_) {} applyDisplay(); }
+try { DISP = JSON.parse(localStorage.getItem("phoenix.wealth.display") || "{}") || {}; } catch(_) { DISP = {}; }
+applyDisplay();
 matchMedia("(prefers-color-scheme: light)").addEventListener?.("change", () => applyTheme(storedTheme()));
 
 /* ---------------- icons (Phoenix stroke set, 16px / 1.5) ---------------- */
@@ -881,11 +1006,11 @@ function render(){
   if (S.mode === "unreachable" && !ready){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>Check your connection. Phoenix Wealth tries again each time you come back to this page.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
   if (!ready){ renderNav(false); app.innerHTML = welcomeView(); return; }
   renderNav(true);
-  const banner = S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Preview mode.</b> Nothing is saved here. Open Phoenix Wealth from its published link while signed in to keep your data in your private space.</div>` : "";
+  const banner = S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "";
   const v = { overview: overviewView, budget: budgetView, accounts: accountsView, reports: reportsView }[S.view] || overviewView;
   const y = window.scrollY;
   renderSaveState();
-  app.innerHTML = banner + v() + `<footer class="pxfoot">Phoenix Wealth · part of Phoenix OS · your data is private to you</footer>`;
+  app.innerHTML = banner + v() + `<footer class="pxfoot">Phoenix Wealth${S.plan ? " · " + esc(S.plan.name) + (S.plan.members > 1 ? " · shared with " + (S.plan.members - 1) + (S.plan.members === 2 ? " person" : " people") : " · private to you") : ""}</footer>`;
   window.scrollTo(0, y);
 }
 function authView(){
@@ -893,7 +1018,8 @@ function authView(){
   return `<section class="welcome">
     <div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg></div>
     <h1>Every euro with a job, and your wealth at its <em>peak</em>.</h1>
-    <p class="muted">Sign in to Phoenix Wealth. Your budget is private to your account — nobody else, the people who run Phoenix included, can open it from the app.</p>
+    <p class="muted">A budget where every euro has a job. Phoenix Wealth is invite-only: each plan is private to the people in it, and nobody else can open it.</p>
+    <div class="actions" style="justify-content:flex-start;margin-top:14px"><a class="btn" href="?demo#overview">Look around with sample data</a></div>
     <div class="panel" style="margin-top:22px">
       ${S.authNote ? `<div class="banner gold">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
@@ -910,7 +1036,7 @@ function welcomeView(){
   return `<section class="welcome">
     <div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg></div>
     <h1>Every euro with a job, and your wealth at its <em>peak</em>.</h1>
-    <p class="muted">Phoenix Wealth is a zero-based budget: you assign the money you actually have to categories, then spend from them. Your budget lives in your own private space — other people who open Phoenix Wealth see only their own.</p>
+    <p class="muted">Phoenix Wealth is a zero-based budget: you assign the money you actually have to categories, then spend from them. This plan is private to its members. Start fresh below, or bring your YNAB plan over with Settings → Import a file.</p>
     <div class="panel" style="margin-top:22px">
       <label class="f">Currency<select id="w-cur">${curs.map(c => `<option ${c==="EUR"?"selected":""}>${c}</option>`).join("")}</select></label>
       <label class="f">Categories to start with
@@ -1188,7 +1314,7 @@ function forecastCard(){
   const p = f.at(12);
   return `<a class="card fccard" href="#reports" data-act="openForecast" style="display:block;text-decoration:none;color:inherit;margin-top:12px">
     <div class="row between" style="flex-wrap:wrap;gap:8px"><span class="clabel">If you carry on like this</span><span class="muted small">Forecast ›</span></div>
-    <div class="row" style="gap:18px;flex-wrap:wrap;margin-top:8px">${[3, 6, 12].map(k => { const v = f.at(k).base; return `<div><span class="muted small">${k} months</span><div style="font-weight:800;font-size:19px;letter-spacing:-.02em;${v < 0 ? "color:var(--red)" : ""}">${moneyR(v)}</div></div>`; }).join("")}
+    <div class="row" style="gap:18px;flex-wrap:wrap;margin-top:8px">${[3, 6, 12].map(k => { const v = f.at(k).base; return `<div><span class="muted small">${k} months</span><div style="font-weight:700;font-size:19px;letter-spacing:-.02em;${v < 0 ? "color:var(--red)" : ""}">${moneyR(v)}</div></div>`; }).join("")}
     <div style="margin-left:auto;align-self:flex-end" class="delta ${f.net >= 0 ? "up" : "down"}">${f.net >= 0 ? "▲" : "▼"} ${moneyR(Math.abs(f.net))}/month</div></div></a>`;
 }
 
@@ -1418,15 +1544,26 @@ function promptSheet(title, label, value, cb){
 function openSettings(){
   const curs = ["EUR","USD","GBP","CHF","BRL","CAD","AUD","JPY","SEK","NOK","DKK","PLN"];
   const cur = S.meta?.settings?.currency || "EUR";
-  const where = BACKEND === "supabase" ? `Signed in as <b>${esc(session?.email || "")}</b>. Your budget is stored in the Phoenix Wealth database, where only your account can read or change it.`
+  const ROLE = { owner: "Owner", editor: "Can edit", viewer: "Can view" };
+  const plansHtml = BACKEND === "supabase" && S.plan ? `<h3 style="margin-top:4px">Plans</h3>
+    <div class="pw-plans">${S.plans.map(p => `<button class="pw-plan${p.plan_id === S.plan.plan_id ? " on" : ""}" data-act="switchPlan" data-id="${esc(p.plan_id)}" aria-pressed="${p.plan_id === S.plan.plan_id}"><b>${esc(p.name)}</b><span>${ROLE[p.role] || esc(p.role)} · ${p.members} ${p.members === 1 ? "person" : "people"}</span></button>`).join("")}
+      <button class="pw-plan pw-new" data-act="newPlan"><b>New plan</b><span>A separate budget, e.g. for a household</span></button></div>
+    ${S.plan.role === "owner" ? `<div class="panel" style="margin-top:12px"><h3 style="margin:0 0 4px">Share “${esc(S.plan.name)}”</h3><p class="muted small" style="margin:0 0 10px">They sign in with their own e-mail and see this plan next to their own. They must be on the Phoenix Wealth invite list.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><input id="sh-email" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px;padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card)"><select id="sh-role" style="padding:9px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card)"><option value="editor">Can edit</option><option value="viewer">Can view</option></select><button class="btn primary" data-act="sharePlan">Share</button></div></div>` : ""}` : "";
+  const where = BACKEND === "supabase" ? `Signed in as <b>${esc(session?.email || "")}</b>. You're in <b>${esc(S.plan?.name || "")}</b>; only its members can open it.`
     : S.mode === "cloud" ? `${S.userName ? `Signed in as <b>${esc(S.userName)}</b>. ` : ""}Your budget is saved in your private Phoenix Wealth space. Other people who open it can't read it, and you can't read theirs.` : "Preview mode: changes aren't saved.";
   openSheet(`<h2>Settings</h2>
-    <p class="muted small" style="margin-top:-6px">${where}</p>
+    <p class="muted small" style="margin-top:-6px">${where}</p>${plansHtml}
     ${S.meta ? `<div class="f2"><label class="f">Currency<select id="s-cur">${curs.map(c => `<option ${c===cur?"selected":""}>${c}</option>`).join("")}</select></label>
     <label class="f">Theme<select id="s-theme"><option value="">Match my device</option><option value="dark" ${storedTheme()==="dark"?"selected":""}>Dark</option><option value="light" ${storedTheme()==="light"?"selected":""}>Light</option></select></label></div>
+    <h3 style="margin-top:6px">Display</h3>
+    <div class="f2"><label class="f">Text size<select id="s-text"><option value="">Standard</option><option value="large" ${DISP.text==="large"?"selected":""}>Larger</option></select></label>
+    <label class="f">Contrast<select id="s-contrast"><option value="">Standard</option><option value="more" ${DISP.contrast==="more"?"selected":""}>Higher</option></select></label>
+    <label class="f">Colours for up and down<select id="s-cb"><option value="">Green and red</option><option value="on" ${DISP.cb==="on"?"selected":""}>Blue and orange (colour-blind safe)</option></select></label>
+    <label class="f">Motion<select id="s-motion"><option value="">Match my device</option><option value="reduce" ${DISP.motion==="reduce"?"selected":""}>Reduce</option></select></label></div>
     <h3 style="margin-top:6px">Your data</h3>
     <div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="import">Import a file</button><button class="btn" data-act="export">Back up (JSON)</button><button class="btn" data-act="exportCsv">Transactions (CSV)</button></div>
-    <div class="panel" style="margin-top:16px;border-color:color-mix(in srgb,var(--red) 40%,transparent)"><h3>Delete my budget</h3><p class="muted small">Removes every account, transaction, category and assignment you've stored. Type DELETE to confirm.</p><div class="row"><input id="s-del" placeholder="DELETE" style="flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)"><button class="btn danger" data-act="wipe">Delete everything</button></div></div>` : ""}
+    <div class="panel" style="margin-top:16px;border-color:color-mix(in srgb,var(--red) 40%,transparent)"><h3>Delete this plan's data</h3><p class="muted small">Removes every account, transaction, category and assignment in this plan, for all its members. Backups are kept for 30 days. Type DELETE to confirm.</p><div class="row"><input id="s-del" placeholder="DELETE" style="flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)"><button class="btn danger" data-act="wipe">Delete everything</button></div></div>` : ""}
     <div class="actions">${BACKEND === "supabase" ? `<button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button>` : ""}<button class="btn" data-act="cancel">Close</button>${S.meta ? `<button class="btn primary" data-act="saveSettings">Save</button>` : ""}</div>`);
 }
 async function offerDownload(filename, data){
@@ -2113,7 +2250,7 @@ document.addEventListener("click", e => {
     case "report": S.report = v; render(); break;
     case "openForecast": e.preventDefault(); S.report = "fc"; go("reports"); break;
     case "fcReset": S.fc = { look: 3, adj: 0, extra: 0 }; render(); break;
-    case "saveSettings": { S.meta.settings.currency = $("#s-cur").value; const th = $("#s-theme").value; if (th) setTheme(th); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } save("meta"); closeSheet(); render(); break; }
+    case "saveSettings": { setDisplay({ text: $("#s-text").value, contrast: $("#s-contrast").value, cb: $("#s-cb").value, motion: $("#s-motion").value }); S.meta.settings.currency = $("#s-cur").value; const th = $("#s-theme").value; if (th) setTheme(th); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } save("meta"); closeSheet(); render(); break; }
     case "export": offerDownload("phoenix-wealth.json", JSON.stringify({meta: S.meta, assign: S.assign, tx: S.tx, moves: S.moves || []}, null, 2)); break;
     case "exportCsv": {
       const rows = [["Date","Account","Payee","Category","Memo","Amount","Cleared"]];
@@ -2121,6 +2258,9 @@ document.addEventListener("click", e => {
       offerDownload("phoenix-wealth-transactions.csv", rows.map(r => r.map(x => `"${String(x).replace(/"/g,'""')}"`).join(",")).join("\n")); break;
     }
     case "wipe": wipe(); break;
+    case "switchPlan": switchPlan(id); break;
+    case "newPlan": closeSheet(); promptSheet("New plan", "Plan name", "", n => newPlan(n)); break;
+    case "sharePlan": sharePlan(); break;
     case "import": closeSheet(); openImport(id || (S.view === "accounts" && S.account && S.account !== "__uncat" ? S.account : null)); break;
     case "signout": signOut(); break;
     case "auth": S.authEmail = ($("#au-email")?.value || "").trim(); doAuth(v); break;
