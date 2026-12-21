@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-18 05:47 UTC",
+ "asof": "2026-12-21 05:38 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
  "note": "",
- "exec_export": "2026-11-30T20:51:43.381Z",
+ "exec_export": "2026-12-18T16:03:23.055Z",
  "ticker_count": 2088,
- "trade_count": 19699,
+ "trade_count": 19706,
  "tickers": {
   "ACN": [
    {
@@ -112922,6 +112922,18 @@
    },
    {
     "in_universe": true,
+    "date": "2026-11-10",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-20",
     "member": "Gilbert Cisneros",
     "chamber": "House",
@@ -131626,6 +131638,18 @@
   "SYK": [
    {
     "in_universe": true,
+    "date": "2026-11-30",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-27",
     "member": "Thomas H. Kean",
     "chamber": "House",
@@ -136148,6 +136172,18 @@
    }
   ],
   "AKAM": [
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -202736,6 +202772,18 @@
   ],
   "NVT": [
    {
+    "in_universe": true,
+    "date": "2026-11-03",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
+   {
     "ticker": "NVT",
     "date": "2026-04-15",
     "member": "Thomas H. Kean",
@@ -214623,6 +214671,18 @@
    }
   ],
   "MTZ": [
+   {
+    "in_universe": true,
+    "date": "2026-11-03",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-08-21",
@@ -229343,6 +229403,18 @@
    }
   ],
   "ESAB": [
+   {
+    "in_universe": true,
+    "date": "2026-11-12",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-09-29",
@@ -255989,6 +256061,18 @@
   ],
   "TLN": [
    {
+    "in_universe": true,
+    "date": "2026-11-10",
+    "member": "Thomas H. Kean",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-17",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -265293,14 +265377,14 @@
   ]
  },
  "status": {
-  "written": "2026-12-18",
+  "written": "2026-12-21",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
-    "rows": 10283,
-    "last_30d": 76,
+    "rows": 10290,
+    "last_30d": 34,
     "newest_tx": "2026-12-09",
-    "newest_filed": "2026-12-16"
+    "newest_filed": "2026-12-17"
    },
    "OGE 278-T via Open Cabinet": {
     "rows": 8376,

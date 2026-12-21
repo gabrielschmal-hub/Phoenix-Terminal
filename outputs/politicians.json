@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-18 05:47 UTC",
+ "asof": "2026-12-21 05:38 UTC",
  "source": "House Clerk PTR + Senate mirror",
  "member_count": 131,
  "members": {
@@ -84798,15 +84798,15 @@
    "member": "Thomas H. Kean",
    "chamber": "House",
    "state": "",
-   "trade_count": 127,
-   "buy_notional_est": 488500,
-   "sell_notional_est": 1042000,
+   "trade_count": 134,
+   "buy_notional_est": 512500,
+   "sell_notional_est": 1074000,
    "first_trade": "2024-12-13",
-   "last_trade": "2026-10-27",
+   "last_trade": "2026-11-30",
    "top_tickers": [
     [
      "SYK",
-     11
+     12
     ],
     [
      "JNJ",
@@ -84815,6 +84815,14 @@
     [
      "MSFT",
      6
+    ],
+    [
+     "ESAB",
+     5
+    ],
+    [
+     "NVT",
+     5
     ],
     [
      "GOOGL",
@@ -84827,10 +84835,6 @@
     [
      "FCNCA",
      5
-    ],
-    [
-     "ESAB",
-     4
     ],
     [
      "ABT",
@@ -84847,13 +84851,100 @@
     [
      "MKL",
      4
-    ],
-    [
-     "CHKP",
-     4
     ]
    ],
    "trades": [
+    {
+     "in_universe": true,
+     "date": "2026-11-30",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "SYK"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "AKAM"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-12",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "ESAB"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-10",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "FIS"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-10",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "TLN"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-03",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "NVT"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-03",
+     "member": "Thomas H. Kean",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-17",
+     "source": "House Clerk PTR",
+     "ticker": "MTZ"
+    },
     {
      "in_universe": true,
      "date": "2026-10-27",

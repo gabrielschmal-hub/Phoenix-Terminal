@@ -1,7 +1,7 @@
 {
  "schema": "phoenix.signals.index/1",
- "asof": "2026-12-18 05:40 UTC",
- "days": 94,
+ "asof": "2026-12-21 05:33 UTC",
+ "days": 95,
  "first": "2026-08-10",
  "last": null,
  "log": [
@@ -654,6 +654,13 @@
    "file": "signals_2026-12-18.json",
    "trade": 264,
    "invest": 62,
+   "regime": "POLICY_TIGHTENING"
+  },
+  {
+   "date": "2026-12-21",
+   "file": "signals_2026-12-21.json",
+   "trade": 376,
+   "invest": 64,
    "regime": "POLICY_TIGHTENING"
   },
   {

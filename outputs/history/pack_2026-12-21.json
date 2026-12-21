@@ -1,0 +1,625 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-12-21",
+ "asof": "2026-12-21 06:06 UTC",
+ "market": {
+  "regime": "POLICY_TIGHTENING",
+  "regime_held_weeks": 2,
+  "spx": {
+   "last": 7301.33,
+   "chg_1d_pct": 1.46,
+   "vs_50d_pct": -1.85,
+   "vs_200d_pct": -1.06
+  },
+  "vix": 17.39,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -12.7,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": 0.31,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7301.33
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7301.33,
+   "d1_pct": 1.46,
+   "w1_pct": 3.33,
+   "m1_pct": -0.3
+  },
+  "ndx": {
+   "last": 24888.18,
+   "d1_pct": 1.92,
+   "w1_pct": 5.51,
+   "m1_pct": 1.88
+  },
+  "dow": {
+   "last": 49574.63,
+   "d1_pct": 1.23,
+   "w1_pct": 1.19,
+   "m1_pct": -1.24
+  },
+  "rut": {
+   "last": 2687.17,
+   "d1_pct": 0.72,
+   "w1_pct": 1.55,
+   "m1_pct": -1.0
+  },
+  "gold": {
+   "last": 3677.9,
+   "d1_pct": -1.52,
+   "w1_pct": -1.76,
+   "m1_pct": -1.71
+  },
+  "wti": {
+   "last": 81.25,
+   "d1_pct": -0.32,
+   "w1_pct": 5.25,
+   "m1_pct": -2.41
+  },
+  "btc": {
+   "last": 45703.0,
+   "d1_pct": 2.08,
+   "w1_pct": -2.62,
+   "m1_pct": -27.44
+  },
+  "dxy": {
+   "last": 106.29,
+   "d1_pct": 0.23,
+   "w1_pct": 0.74,
+   "m1_pct": 2.34
+  },
+  "vix": {
+   "last": 17.39,
+   "d1_pct": -14.67,
+   "w1_pct": -25.2,
+   "m1_pct": -29.19
+  },
+  "usdjpy": {
+   "last": 161.5,
+   "d1_pct": -0.4,
+   "w1_pct": -0.04,
+   "m1_pct": 1.25
+  },
+  "tnx": {
+   "last": 4.98,
+   "d1_bp": 1,
+   "w1_bp": 10,
+   "m1_bp": -9
+  },
+  "us02": {
+   "last": 4.81,
+   "d1_bp": 0,
+   "w1_bp": 7,
+   "m1_bp": 1
+  },
+  "real10": {
+   "last": 2.86,
+   "d1_bp": 0,
+   "w1_bp": 7,
+   "m1_bp": -2
+  },
+  "hy": {
+   "last": 3.71,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.73,
+   "prev_print": 3.72
+  },
+  "curve_2s10s_bp": 17,
+  "curve_2s10s_chg_1m_bp": -10,
+  "absent": [],
+  "rows": 251
+ },
+ "regime_gates": {
+  "regime": "POLICY_TIGHTENING",
+  "held_weeks": 2,
+  "since": "2026-12-07",
+  "drivers": [
+   {
+    "key": "cpi_yoy",
+    "label": "CPI y/y",
+    "value": 3.73,
+    "op": ">",
+    "threshold": 2.5,
+    "clear_by": 1.23,
+    "ok": true
+   },
+   {
+    "key": "dd",
+    "label": "Drawdown",
+    "value": -6.53,
+    "op": ">",
+    "threshold": -12,
+    "clear_by": 5.47,
+    "ok": true
+   },
+   {
+    "key": "real_3m",
+    "label": "Real 10Y 3m change (bp)",
+    "value": 32.0,
+    "op": ">",
+    "threshold": 25,
+    "clear_by": 7.0,
+    "ok": true
+   },
+   {
+    "key": "us02_3m",
+    "label": "2Y yield 3m change (bp)",
+    "value": 28.0,
+    "op": ">",
+    "threshold": 40,
+    "clear_by": -12.0,
+    "ok": false
+   }
+  ],
+  "watch": [
+   {
+    "if": "CPI y/y falls below 2.5",
+    "now": 3.73,
+    "threshold": 2.5,
+    "distance": 1.23,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Drawdown falls below -12",
+    "now": -6.53,
+    "threshold": -12,
+    "distance": 5.47,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   },
+   {
+    "if": "Real 10Y 3m change (bp) falls below 25",
+    "now": 32.0,
+    "threshold": 25,
+    "distance": 7.0,
+    "then": "POLICY_TIGHTENING no longer qualifies"
+   }
+  ],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": 0.009999999999999787
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 376,
+  "top": [
+   {
+    "ticker": "LIND",
+    "industry": "Hotels/Resorts/Cruise lines",
+    "trade_score": 78,
+    "atr14_pct": 0.29,
+    "mcap_B": 1.68,
+    "breakout": true,
+    "days_on_list": 131,
+    "profitability": "marginal",
+    "pos_vs_high": -0.1,
+    "surge": 280,
+    "dollar_vol_M": 131.6,
+    "stop_pct_2_5atr": 0.72
+   },
+   {
+    "ticker": "ARDT",
+    "industry": "Hospital/Nursing management",
+    "trade_score": 70,
+    "atr14_pct": 3.76,
+    "mcap_B": 1.29,
+    "breakout": false,
+    "days_on_list": 22,
+    "profitability": "unknown",
+    "pos_vs_high": 0.0,
+    "surge": 31,
+    "dollar_vol_M": 17.5,
+    "stop_pct_2_5atr": 9.4
+   },
+   {
+    "ticker": "BIP",
+    "industry": "Alternative power generation",
+    "trade_score": 68,
+    "atr14_pct": 3.03,
+    "mcap_B": 16.75,
+    "breakout": true,
+    "days_on_list": 28,
+    "profitability": "marginal",
+    "pos_vs_high": -0.1,
+    "surge": 257,
+    "dollar_vol_M": 187.3,
+    "stop_pct_2_5atr": 7.57
+   },
+   {
+    "ticker": "LFST",
+    "industry": "Medical/Nursing services",
+    "trade_score": 68,
+    "atr14_pct": 4.49,
+    "mcap_B": 3.57,
+    "breakout": true,
+    "days_on_list": 134,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 113,
+    "dollar_vol_M": 145.3,
+    "stop_pct_2_5atr": 11.23
+   },
+   {
+    "ticker": "SHOP",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 65,
+    "atr14_pct": 5.2,
+    "mcap_B": 140.12,
+    "breakout": false,
+    "days_on_list": 67,
+    "profitability": "marginal",
+    "pos_vs_high": -4.7,
+    "surge": 50,
+    "dollar_vol_M": 2521.1,
+    "stop_pct_2_5atr": 13.0
+   },
+   {
+    "ticker": "RELY",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 63,
+    "atr14_pct": 4.39,
+    "mcap_B": 4.35,
+    "breakout": false,
+    "days_on_list": 129,
+    "profitability": "profitable",
+    "pos_vs_high": -1.7,
+    "surge": -5,
+    "dollar_vol_M": 94.1,
+    "stop_pct_2_5atr": 10.97
+   },
+   {
+    "ticker": "SEPN",
+    "industry": "Biotechnology",
+    "trade_score": 63,
+    "atr14_pct": 4.93,
+    "mcap_B": 1.57,
+    "breakout": false,
+    "days_on_list": 134,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 4,
+    "dollar_vol_M": 19.0,
+    "stop_pct_2_5atr": 12.32
+   },
+   {
+    "ticker": "BTSG",
+    "industry": "Medical/Nursing services",
+    "trade_score": 62,
+    "atr14_pct": 4.1,
+    "mcap_B": 13.19,
+    "breakout": false,
+    "days_on_list": 49,
+    "profitability": "profitable",
+    "pos_vs_high": -4.6,
+    "surge": 44,
+    "dollar_vol_M": 248.5,
+    "stop_pct_2_5atr": 10.25
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-09-30",
+  "accumulating": [],
+  "distributing": [],
+  "notable": [
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 14792625484,
+    "sector": null
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 10917930511,
+    "sector": null
+   },
+   {
+    "ticker": "MCO",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 6484531807,
+    "sector": null
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5378997000,
+    "sector": null
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 5019719296,
+    "sector": null
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4447740626,
+    "sector": null
+   },
+   {
+    "ticker": "TSM",
+    "manager": "Coatue (Laffont)",
+    "action": "ADD",
+    "value_usd": 4305233363,
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4242816725,
+    "sector": null
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "FIS",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "SYK",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "AKAM",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "NVT",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "MTZ",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "ESAB",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "TLN",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "GOOGL",
+    "member": "Grace Meng",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-16",
+    "sector": null
+   },
+   {
+    "ticker": "LHX",
+    "member": "Grace Meng",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-16",
+    "sector": null
+   },
+   {
+    "ticker": "SVBT",
+    "member": "Mark Messmer",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-16",
+    "sector": null
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-12-21",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 10290,
+     "last_30d": 34,
+     "newest_tx": "2026-12-09",
+     "newest_filed": "2026-12-17"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 8376,
+     "last_30d": 0,
+     "newest_tx": "2026-09-24",
+     "newest_filed": "2026-11-01"
+    },
+    "Senate eFD": {
+     "rows": 1040,
+     "last_30d": 1,
+     "newest_tx": "2026-12-01",
+     "newest_filed": "2026-12-15"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 1.01,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": false
+ },
+ "news": {
+  "date": "2026-12-18",
+  "asof": "2026-12-21 05:20 UTC",
+  "headline": "Stocks rise a third day and the week ends up 3.3% \u2014 but Micron falls 6% after a record quarter",
+  "standfirst": "The S&P rose 1.46% and the Nasdaq 1.92% for a third straight gain. The Bank of Japan raised rates to 1.5%, and Micron fell 6.2%. February WTI settled $80.69, now the contract this brief follows. The book is flat; Q4 -2.39, all realised.",
+  "themes": [
+   {
+    "kicker": "What's next",
+    "right": "a short holiday week",
+    "title": "Christmas week",
+    "items": [
+     {
+      "tone": "c-cb",
+      "tag": "WTI",
+      "html": "<b>January WTI last trade</b>",
+      "when": "Mon \u00b7 2026-12-21",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "EIA",
+      "html": "<b>EIA weekly oil inventories</b>",
+      "when": "Wed \u00b7 2026-12-23",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "NYSE",
+      "html": "<b>US markets closed for Christmas</b>",
+      "when": "Fri \u00b7 2026-12-25",
+      "kind": "calendar"
+     }
+    ],
+    "note": "<b>Next week is short.</b> January WTI stops trading on Monday, the EIA reports inventories on Wednesday, and US markets are closed on Friday for Christmas."
+   }
+  ],
+  "ondeck": "<b>Next week is short.</b> January WTI stops trading on Monday, the EIA reports inventories on Wednesday, and US markets are closed on Friday for Christmas.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-12-21 05:20 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-12-21 05:20 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-12-21 05:33 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-12-21 05:40 UTC",
+   "quarter": "2026-09-30"
+  },
+  "congress_trades": {
+   "asof": "2026-12-21 05:38 UTC",
+   "status": {
+    "written": "2026-12-21",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 10290,
+      "last_30d": 34,
+      "newest_tx": "2026-12-09",
+      "newest_filed": "2026-12-17"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 8376,
+      "last_30d": 0,
+      "newest_tx": "2026-09-24",
+      "newest_filed": "2026-11-01"
+     },
+     "Senate eFD": {
+      "rows": 1040,
+      "last_30d": 1,
+      "newest_tx": "2026-12-01",
+      "newest_filed": "2026-12-15"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-12-21 05:20 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-12-18",
+  "changes": [
+   {
+    "kind": "market",
+    "what": "vix",
+    "was": 20.38,
+    "now": 17.39,
+    "why": "volatility repriced"
+   },
+   {
+    "kind": "screener",
+    "what": "new in the top setups",
+    "was": null,
+    "now": "LIND, SHOP, RELY, SEPN",
+    "why": "names the engine ranked highest that were not there yesterday"
+   }
+  ]
+ }
+}

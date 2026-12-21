@@ -1,112 +1,112 @@
 {
  "schema": "phoenix-fact-pack/1",
- "date": "2026-12-18",
- "asof": "2026-12-18 06:19 UTC",
+ "date": "2026-12-21",
+ "asof": "2026-12-21 06:06 UTC",
  "market": {
   "regime": "POLICY_TIGHTENING",
   "regime_held_weeks": 2,
   "spx": {
-   "last": 7196.6,
-   "chg_1d_pct": 3.19,
-   "vs_50d_pct": -3.38,
-   "vs_200d_pct": -2.45
+   "last": 7301.33,
+   "chg_1d_pct": 1.46,
+   "vs_50d_pct": -1.85,
+   "vs_200d_pct": -1.06
   },
-  "vix": 20.38,
+  "vix": 17.39,
   "dxy": null,
   "us10y": null,
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -32.0,
+   "net_B": -12.7,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": 2.86,
+   "dist_to_flip_pct": 0.31,
    "call_wall": null,
    "put_wall": null,
-   "spot": 7196.6
+   "spot": 7301.33
   }
  },
  "macro": {
   "spx": {
-   "last": 7196.6,
-   "d1_pct": 3.19,
-   "w1_pct": 2.13,
-   "m1_pct": -1.96
+   "last": 7301.33,
+   "d1_pct": 1.46,
+   "w1_pct": 3.33,
+   "m1_pct": -0.3
   },
   "ndx": {
-   "last": 24420.18,
-   "d1_pct": 4.14,
-   "w1_pct": 4.65,
-   "m1_pct": 0.38
+   "last": 24888.18,
+   "d1_pct": 1.92,
+   "w1_pct": 5.51,
+   "m1_pct": 1.88
   },
   "dow": {
-   "last": 48973.79,
-   "d1_pct": 2.21,
-   "w1_pct": -0.36,
-   "m1_pct": -3.52
+   "last": 49574.63,
+   "d1_pct": 1.23,
+   "w1_pct": 1.19,
+   "m1_pct": -1.24
   },
   "rut": {
-   "last": 2667.86,
-   "d1_pct": 2.34,
-   "w1_pct": 0.56,
-   "m1_pct": -1.26
+   "last": 2687.17,
+   "d1_pct": 0.72,
+   "w1_pct": 1.55,
+   "m1_pct": -1.0
   },
   "gold": {
-   "last": 3734.6,
-   "d1_pct": 2.63,
-   "w1_pct": -0.3,
-   "m1_pct": -3.35
+   "last": 3677.9,
+   "d1_pct": -1.52,
+   "w1_pct": -1.76,
+   "m1_pct": -1.71
   },
   "wti": {
-   "last": 81.51,
-   "d1_pct": 4.05,
-   "w1_pct": -0.49,
-   "m1_pct": -5.23
+   "last": 81.25,
+   "d1_pct": -0.32,
+   "w1_pct": 5.25,
+   "m1_pct": -2.41
   },
   "btc": {
-   "last": 43989.0,
-   "d1_pct": -0.56,
-   "w1_pct": -12.76,
-   "m1_pct": -32.17
+   "last": 45703.0,
+   "d1_pct": 2.08,
+   "w1_pct": -2.62,
+   "m1_pct": -27.44
   },
   "dxy": {
-   "last": 106.05,
-   "d1_pct": -0.53,
-   "w1_pct": 0.36,
-   "m1_pct": 2.47
+   "last": 106.29,
+   "d1_pct": 0.23,
+   "w1_pct": 0.74,
+   "m1_pct": 2.34
   },
   "vix": {
-   "last": 20.38,
-   "d1_pct": -14.26,
-   "w1_pct": -22.3,
-   "m1_pct": -19.95
+   "last": 17.39,
+   "d1_pct": -14.67,
+   "w1_pct": -25.2,
+   "m1_pct": -29.19
   },
   "usdjpy": {
-   "last": 162.14,
-   "d1_pct": 0.22,
-   "w1_pct": 0.65,
-   "m1_pct": 1.64
+   "last": 161.5,
+   "d1_pct": -0.4,
+   "w1_pct": -0.04,
+   "m1_pct": 1.25
   },
   "tnx": {
-   "last": 4.97,
-   "d1_bp": 8,
-   "w1_bp": 4,
-   "m1_bp": -13
-  },
-  "us02": {
-   "last": 4.71,
-   "d1_bp": 0,
-   "w1_bp": -7,
+   "last": 4.98,
+   "d1_bp": 1,
+   "w1_bp": 10,
    "m1_bp": -9
   },
-  "real10": {
-   "last": 2.81,
+  "us02": {
+   "last": 4.81,
    "d1_bp": 0,
-   "w1_bp": 1,
-   "m1_bp": -8
+   "w1_bp": 7,
+   "m1_bp": 1
+  },
+  "real10": {
+   "last": 2.86,
+   "d1_bp": 0,
+   "w1_bp": 7,
+   "m1_bp": -2
   },
   "hy": {
-   "last": 3.89,
+   "last": 3.71,
    "d1_bp": 0,
    "w1_bp": 0,
    "m1_bp": 0
@@ -115,8 +115,8 @@
    "last": 3.73,
    "prev_print": 3.72
   },
-  "curve_2s10s_bp": 26,
-  "curve_2s10s_chg_1m_bp": -4,
+  "curve_2s10s_bp": 17,
+  "curve_2s10s_chg_1m_bp": -10,
   "absent": [],
   "rows": 251
  },
@@ -137,10 +137,10 @@
    {
     "key": "dd",
     "label": "Drawdown",
-    "value": -7.87,
+    "value": -6.53,
     "op": ">",
     "threshold": -12,
-    "clear_by": 4.13,
+    "clear_by": 5.47,
     "ok": true
    },
    {
@@ -172,9 +172,9 @@
    },
    {
     "if": "Drawdown falls below -12",
-    "now": -7.87,
+    "now": -6.53,
     "threshold": -12,
-    "distance": 4.13,
+    "distance": 5.47,
     "then": "POLICY_TIGHTENING no longer qualifies"
    },
    {
@@ -199,119 +199,119 @@
   }
  },
  "screener": {
-  "n_candidates": 264,
+  "n_candidates": 376,
   "top": [
+   {
+    "ticker": "LIND",
+    "industry": "Hotels/Resorts/Cruise lines",
+    "trade_score": 78,
+    "atr14_pct": 0.29,
+    "mcap_B": 1.68,
+    "breakout": true,
+    "days_on_list": 131,
+    "profitability": "marginal",
+    "pos_vs_high": -0.1,
+    "surge": 280,
+    "dollar_vol_M": 131.6,
+    "stop_pct_2_5atr": 0.72
+   },
    {
     "ticker": "ARDT",
     "industry": "Hospital/Nursing management",
-    "trade_score": 69,
-    "atr14_pct": 3.8,
+    "trade_score": 70,
+    "atr14_pct": 3.76,
     "mcap_B": 1.29,
     "breakout": false,
-    "days_on_list": 19,
+    "days_on_list": 22,
     "profitability": "unknown",
-    "pos_vs_high": -1.7,
-    "surge": 31,
-    "dollar_vol_M": 22.6,
-    "stop_pct_2_5atr": 9.5
-   },
-   {
-    "ticker": "LFST",
-    "industry": "Medical/Nursing services",
-    "trade_score": 67,
-    "atr14_pct": 4.76,
-    "mcap_B": 3.57,
-    "breakout": true,
-    "days_on_list": 131,
-    "profitability": "profitable",
     "pos_vs_high": 0.0,
-    "surge": 113,
-    "dollar_vol_M": 143.6,
-    "stop_pct_2_5atr": 11.9
+    "surge": 31,
+    "dollar_vol_M": 17.5,
+    "stop_pct_2_5atr": 9.4
    },
    {
     "ticker": "BIP",
     "industry": "Alternative power generation",
-    "trade_score": 64,
-    "atr14_pct": 3.83,
+    "trade_score": 68,
+    "atr14_pct": 3.03,
     "mcap_B": 16.75,
-    "breakout": false,
-    "days_on_list": 25,
+    "breakout": true,
+    "days_on_list": 28,
     "profitability": "marginal",
-    "pos_vs_high": -1.0,
+    "pos_vs_high": -0.1,
     "surge": 257,
-    "dollar_vol_M": 184.6,
-    "stop_pct_2_5atr": 9.57
+    "dollar_vol_M": 187.3,
+    "stop_pct_2_5atr": 7.57
    },
    {
-    "ticker": "GKOS",
-    "industry": "Medical specialties",
-    "trade_score": 64,
-    "atr14_pct": 4.11,
-    "mcap_B": 7.71,
-    "breakout": false,
-    "days_on_list": 131,
-    "profitability": "lossmaking",
-    "pos_vs_high": 0.0,
-    "surge": 7,
-    "dollar_vol_M": 343.5,
-    "stop_pct_2_5atr": 10.28
-   },
-   {
-    "ticker": "CDNA",
-    "industry": "Medical specialties",
-    "trade_score": 62,
-    "atr14_pct": 5.33,
-    "mcap_B": 1.29,
-    "breakout": false,
-    "days_on_list": 122,
+    "ticker": "LFST",
+    "industry": "Medical/Nursing services",
+    "trade_score": 68,
+    "atr14_pct": 4.49,
+    "mcap_B": 3.57,
+    "breakout": true,
+    "days_on_list": 134,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
-    "surge": -10,
-    "dollar_vol_M": 97.6,
-    "stop_pct_2_5atr": 13.32
+    "surge": 113,
+    "dollar_vol_M": 145.3,
+    "stop_pct_2_5atr": 11.23
+   },
+   {
+    "ticker": "SHOP",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 65,
+    "atr14_pct": 5.2,
+    "mcap_B": 140.12,
+    "breakout": false,
+    "days_on_list": 67,
+    "profitability": "marginal",
+    "pos_vs_high": -4.7,
+    "surge": 50,
+    "dollar_vol_M": 2521.1,
+    "stop_pct_2_5atr": 13.0
+   },
+   {
+    "ticker": "RELY",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 63,
+    "atr14_pct": 4.39,
+    "mcap_B": 4.35,
+    "breakout": false,
+    "days_on_list": 129,
+    "profitability": "profitable",
+    "pos_vs_high": -1.7,
+    "surge": -5,
+    "dollar_vol_M": 94.1,
+    "stop_pct_2_5atr": 10.97
+   },
+   {
+    "ticker": "SEPN",
+    "industry": "Biotechnology",
+    "trade_score": 63,
+    "atr14_pct": 4.93,
+    "mcap_B": 1.57,
+    "breakout": false,
+    "days_on_list": 134,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 4,
+    "dollar_vol_M": 19.0,
+    "stop_pct_2_5atr": 12.32
    },
    {
     "ticker": "BTSG",
     "industry": "Medical/Nursing services",
-    "trade_score": 61,
-    "atr14_pct": 4.2,
+    "trade_score": 62,
+    "atr14_pct": 4.1,
     "mcap_B": 13.19,
     "breakout": false,
-    "days_on_list": 46,
+    "days_on_list": 49,
     "profitability": "profitable",
-    "pos_vs_high": -7.0,
+    "pos_vs_high": -4.6,
     "surge": 44,
-    "dollar_vol_M": 237.3,
-    "stop_pct_2_5atr": 10.5
-   },
-   {
-    "ticker": "FOX",
-    "industry": "Broadcasting",
-    "trade_score": 61,
-    "atr14_pct": 2.73,
-    "mcap_B": 19.76,
-    "breakout": false,
-    "days_on_list": 95,
-    "profitability": "profitable",
-    "pos_vs_high": -6.3,
-    "surge": 12,
-    "dollar_vol_M": 64.6,
-    "stop_pct_2_5atr": 6.83
-   },
-   {
-    "ticker": "DIS",
-    "industry": "Movies/Entertainment",
-    "trade_score": 60,
-    "atr14_pct": 1.97,
-    "mcap_B": 177.91,
-    "breakout": false,
-    "days_on_list": 46,
-    "profitability": "profitable",
-    "pos_vs_high": -3.3,
-    "surge": 34,
-    "dollar_vol_M": 1664.3,
-    "stop_pct_2_5atr": 4.92
+    "dollar_vol_M": 248.5,
+    "stop_pct_2_5atr": 10.25
    }
   ],
   "leaning": [],
@@ -381,6 +381,62 @@
   ],
   "congress_recent": [
    {
+    "ticker": "FIS",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "SYK",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "AKAM",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "NVT",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "MTZ",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "ESAB",
+    "member": "Thomas H. Kean",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
+    "ticker": "TLN",
+    "member": "Thomas H. Kean",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-17",
+    "sector": null
+   },
+   {
     "ticker": "GOOGL",
     "member": "Grace Meng",
     "side": "buy",
@@ -403,74 +459,18 @@
     "amount": "$1,001 - $15,000",
     "filed": "2026-12-16",
     "sector": null
-   },
-   {
-    "ticker": "ACN",
-    "member": "Gilbert Cisneros",
-    "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "ANET",
-    "member": "Gilbert Cisneros",
-    "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "ANET",
-    "member": "Gilbert Cisneros",
-    "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "MSFT",
-    "member": "Josh Gottheimer",
-    "side": "buy",
-    "amount": "$50,001 - $100,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "MSFT",
-    "member": "Josh Gottheimer",
-    "side": "sell",
-    "amount": "$250,001 - $500,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "MSFT",
-    "member": "Josh Gottheimer",
-    "side": "sell",
-    "amount": "$100,001 - $250,000",
-    "filed": "2026-12-15",
-    "sector": null
-   },
-   {
-    "ticker": "MSFT",
-    "member": "Josh Gottheimer",
-    "side": "sell",
-    "amount": "$15,001 - $50,000",
-    "filed": "2026-12-15",
-    "sector": null
    }
   ],
   "note": null,
   "congress_status": {
-   "written": "2026-12-18",
+   "written": "2026-12-21",
    "dropped_impossible_dates": 0,
    "sources": {
     "House Clerk PTR": {
-     "rows": 10283,
-     "last_30d": 76,
+     "rows": 10290,
+     "last_30d": 34,
      "newest_tx": "2026-12-09",
-     "newest_filed": "2026-12-16"
+     "newest_filed": "2026-12-17"
     },
     "OGE 278-T via Open Cabinet": {
      "rows": 8376,
@@ -512,28 +512,28 @@
   "over_cap": false
  },
  "news": {
-  "date": "2026-12-17",
-  "asof": "2026-12-18 05:20 UTC",
-  "headline": "Nvidia leads a 3% rally as Lutnick defends it \u2014 and oil jumps 4% after eight tankers are hit",
-  "standfirst": "The S&P rose 3.19% and the Nasdaq 4.14% as Nvidia jumped 11.75% after Commerce Secretary Lutnick's Senate testimony. WTI rose 4.05% to $81.51. Micron beat but fell after hours. The book is flat; Q4 -2.39, all realised.",
+  "date": "2026-12-18",
+  "asof": "2026-12-21 05:20 UTC",
+  "headline": "Stocks rise a third day and the week ends up 3.3% \u2014 but Micron falls 6% after a record quarter",
+  "standfirst": "The S&P rose 1.46% and the Nasdaq 1.92% for a third straight gain. The Bank of Japan raised rates to 1.5%, and Micron fell 6.2%. February WTI settled $80.69, now the contract this brief follows. The book is flat; Q4 -2.39, all realised.",
   "themes": [
    {
     "kicker": "What's next",
-    "right": "the BoJ, then the WTI roll",
-    "title": "The Bank of Japan on Friday",
+    "right": "a short holiday week",
+    "title": "Christmas week",
     "items": [
-     {
-      "tone": "c-cb",
-      "tag": "BOJ",
-      "html": "<b>Bank of Japan decision</b>",
-      "when": "Fri \u00b7 2026-12-18",
-      "kind": "calendar"
-     },
      {
       "tone": "c-cb",
       "tag": "WTI",
       "html": "<b>January WTI last trade</b>",
       "when": "Mon \u00b7 2026-12-21",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "EIA",
+      "html": "<b>EIA weekly oil inventories</b>",
+      "when": "Wed \u00b7 2026-12-23",
       "kind": "calendar"
      },
      {
@@ -544,40 +544,40 @@
       "kind": "calendar"
      }
     ],
-    "note": "<b>The Bank of Japan decides on Friday.</b> Micron's after-hours drop is the first test of Thursday's chip rally. January WTI stops trading on Monday, so the brief moves to the February contract from Friday's session."
+    "note": "<b>Next week is short.</b> January WTI stops trading on Monday, the EIA reports inventories on Wednesday, and US markets are closed on Friday for Christmas."
    }
   ],
-  "ondeck": "<b>The Bank of Japan decides on Friday.</b> Micron's after-hours drop is the first test of Thursday's chip rally. January WTI stops trading on Monday, so the brief moves to the February contract from Friday's session.",
+  "ondeck": "<b>Next week is short.</b> January WTI stops trading on Monday, the EIA reports inventories on Wednesday, and US markets are closed on Friday for Christmas.",
   "note": null
  },
  "provenance": {
   "macro": {
-   "asof": "2026-12-18 05:20 UTC",
+   "asof": "2026-12-21 05:20 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2026-12-18 05:20 UTC",
+   "asof": "2026-12-21 05:20 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2026-12-18 05:40 UTC",
+   "asof": "2026-12-21 05:33 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2026-12-18 05:49 UTC",
+   "asof": "2026-12-21 05:40 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2026-12-18 05:47 UTC",
+   "asof": "2026-12-21 05:38 UTC",
    "status": {
-    "written": "2026-12-18",
+    "written": "2026-12-21",
     "dropped_impossible_dates": 0,
     "sources": {
      "House Clerk PTR": {
-      "rows": 10283,
-      "last_30d": 76,
+      "rows": 10290,
+      "last_30d": 34,
       "newest_tx": "2026-12-09",
-      "newest_filed": "2026-12-16"
+      "newest_filed": "2026-12-17"
      },
      "OGE 278-T via Open Cabinet": {
       "rows": 8376,
@@ -598,26 +598,26 @@
    }
   },
   "wire": {
-   "asof": "2026-12-18 05:20 UTC"
+   "asof": "2026-12-21 05:20 UTC"
   }
  },
  "missing": [],
  "changed": {
   "first_pack": false,
-  "prev_date": "2026-12-17",
+  "prev_date": "2026-12-18",
   "changes": [
    {
     "kind": "market",
     "what": "vix",
-    "was": 23.77,
-    "now": 20.38,
+    "was": 20.38,
+    "now": 17.39,
     "why": "volatility repriced"
    },
    {
     "kind": "screener",
     "what": "new in the top setups",
     "was": null,
-    "now": "ARDT, LFST, BTSG",
+    "now": "LIND, SHOP, RELY, SEPN",
     "why": "names the engine ranked highest that were not there yesterday"
    }
   ]

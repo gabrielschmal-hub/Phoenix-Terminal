@@ -1,31 +1,7 @@
 {
- "asof": "2026-12-18 05:20 UTC",
- "count": 95,
+ "asof": "2026-12-21 05:20 UTC",
+ "count": 92,
  "events": [
-  {
-   "date": "2026-12-17",
-   "type": "ECB",
-   "label": "ECB decision",
-   "detail": "Rate decision 14:15 CET.",
-   "importance": "medium",
-   "short": "ECB"
-  },
-  {
-   "date": "2026-12-18",
-   "type": "BoJ",
-   "label": "BoJ decision",
-   "detail": "Bank of Japan rate decision.",
-   "importance": "medium",
-   "short": "BoJ"
-  },
-  {
-   "date": "2026-12-18",
-   "type": "OPEX",
-   "label": "Triple witching",
-   "detail": "Index, options and futures expire together; the largest positioning reset of the quarter.",
-   "importance": "high",
-   "short": "Triple witching"
-  },
   {
    "date": "2026-12-23",
    "type": "PCE",
