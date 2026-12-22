@@ -108,3 +108,13 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
 
 ## v2.8.1 · 22 Dec 2026 · desert lock screen (live, approved by Gabriel)
 - The Face ID lock uses the dune photo (`#lk`, `showLock`/`hideLock`); unlocking fades past the ridge into the app. The sample-data note on the product page sits at the bottom of the first screen (`.lp-note`). Full-screen photos use `100lvh` so they reach behind Safari's floating bar, and the status-bar strip (`body::before`) is off on these screens.
+
+## v2.9 · 22 Dec 2026 · Your budgets, and trips with friends (live 23 Dec)
+- **Your budgets** (`#budgets`, `bdView` in `web/trips.js`): opens from the budget's name at the top of the app. Lists budgets (what's left to assign; for budgets not open, the last figure seen on this device) and trips (what you owe or are owed). New budget, new trip, share.
+- **Trips** (`#trip/<id>`, `web/trips.js`, `sql/006_trips.sql`): own tables, never linked to a plan. Expenses split equally, by amount or by shares, whole cents; settle up in as few payments as possible (exact up to 12 people with a balance). Changing an expense needs its current version, so nobody overwrites anybody. The earlier version and removed expenses are kept 30 days.
+- **Private link** (`#t=<32 hex>`): a friend picks a name and gets a key for that one trip, kept in their browser; the database stores only its fingerprint. With an account the trip joins the account. Everyone in the trip can send the link; whoever made it can replace it, which also signs out every guest. Signed-out visitors can call six trip functions, each useless without a valid link or key.
+- **Your part in your budget** (`tpApply`): one transaction per expense you're in, id `tp_<item>_<person>`, split into your category and "Owed by friends" (`cat.owed`). That category carries a negative balance from month to month, is never "overspent" and never counts as spending (`budgetFor`, `spendTx`, `spendingByCat`, `monthFlows`, `chipCls`, `targetLine`). A bank copy of the same payment shows under "Worth a look".
+- Not in yet: expenses in another currency than the trip's, receipts, notifications for trips.
+- Checked: Gabriel's real plan, 42 months, every figure identical before and after the engine change.
+- **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
+

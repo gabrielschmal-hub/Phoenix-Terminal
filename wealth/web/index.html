@@ -125,6 +125,12 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
   .pxlinks .ic{width:20px;height:20px}
   .fab{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
 }
+.bd-sw{display:inline-flex;align-items:center;gap:7px;min-height:40px;min-width:0;max-width:210px;padding:0 12px;border:0;border-radius:999px;background:var(--fill,rgba(120,120,128,.12));color:var(--ink);font-weight:600;font-size:14px} .bd-sw span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .bd-sw svg{width:10px;height:6px;flex:none;color:var(--muted)}
+.thsw{display:none} .thbtn{display:grid}   /* the switch gave way to the budget name */
+@media (max-width:700px){ .pxbrand:has(+ .bd-sw:not([hidden])) .wm{display:none} .bd-sw{flex:0 1 auto} }
+@media (min-width:701px){ .pxbrand:has(+ .bd-sw:not([hidden])) .wm span{display:none} .pxlinks{margin-left:0} .pxlinks a{padding:8px 10px} .pxprof .nm,.pxprof .cv{display:none} .pxprof{padding:3px} .bd-sw{max-width:180px} }
+@media (min-width:701px) and (max-width:1060px){ .bd-sw{max-width:140px;padding:0 10px} .pxbrand:has(+ .bd-sw:not([hidden])) .wm{display:none} }
+@media (min-width:701px) and (max-width:860px){ .bd-sw{max-width:92px} .navin{gap:8px} .pxlinks a{padding:8px 6px} .pxlinks .ic{display:none} }
 @media (max-width:430px){ .pxbrand .wm span{display:none} }   /* room for search, hide and profile on phones */
 
 [hidden]{display:none !important}   /* components set display themselves; hidden must still win */
@@ -530,6 +536,7 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
 <body>
 <nav id="pxnav" aria-label="Phoenix Wealth"><div class="navin">
   <button class="pxbrand" data-act="tab" data-v="overview" aria-label="Phoenix Wealth, overview"><svg viewBox="0 0 89 69" aria-hidden="true"><path fill-rule="evenodd" d="M3.90 3.70 L5.00 9.40 L9.20 17.70 L23.60 27.30 L22.60 27.80 L11.50 22.00 L10.90 23.10 L14.20 30.80 L17.10 33.70 L28.70 40.30 L30.60 42.70 L29.60 42.80 L22.60 38.10 L21.00 38.50 L22.20 41.80 L25.10 45.70 L35.80 51.60 L36.10 54.60 L38.80 55.30 L39.00 57.40 L43.40 64.70 L44.70 63.80 L45.10 61.50 L48.70 56.80 L49.30 54.10 L51.60 53.80 L52.60 51.10 L61.80 46.70 L64.70 43.80 L67.00 39.10 L65.30 37.60 L65.50 37.00 L71.70 32.80 L74.90 27.40 L76.00 22.70 L75.00 22.30 L70.70 25.60 L65.10 28.20 L60.70 31.60 L57.10 33.20 L53.20 36.60 L54.30 33.20 L60.50 28.10 L63.80 27.70 L75.80 19.70 L79.70 15.80 L84.00 5.10 L84.00 3.70 L83.20 3.20 L77.70 7.60 L64.10 16.20 L61.30 19.80 L57.10 21.20 L53.10 24.20 L47.20 30.10 L44.90 34.80 L45.80 39.40 L43.40 41.50 L41.30 38.50 L42.00 34.80 L40.90 31.50 L34.80 24.20 L27.90 19.30 L26.00 19.40 L24.70 17.20 L10.20 7.60 L6.80 4.20 L4.70 3.20 Z M49.70 42.30 L47.60 47.70 L45.90 49.70 L47.60 52.30 L46.90 52.90 L43.30 50.80 L43.00 49.90 L45.30 46.20 Z M24.30 28.30 L26.40 28.10 L29.70 30.30 L33.60 34.20 L33.80 35.50 Z M64.60 38.20 L63.70 39.60 L54.70 45.60 L53.30 45.70 L59.20 40.30 Z"/></svg><span class="wm">Phoenix<span>Wealth</span></span></button>
+  <button class="bd-sw" id="bdBtn" data-act="bdOpen" aria-label="Your budgets and trips" hidden><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="pxlinks" id="pxlinks"></div>
   <div class="navright">
     <div class="thsw" role="group" aria-label="Theme"><button data-act="theme" data-v="light" id="thLight">Light</button><button data-act="theme" data-v="dark" id="thDark">Dark</button></div>
@@ -686,7 +693,7 @@ async function switchPlan(id){
   S.plan = S.plans.find(p => p.plan_id === id); try { localStorage.setItem(PLAN_KEY, id); } catch(_) {}
   closeSheet(); S.mode = "loading"; render();
   try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; }
-  go("budget"); toast(`Switched to ${S.plan ? S.plan.name : "plan"}`);
+  go("overview"); toast(`Switched to ${S.plan ? S.plan.name : "plan"}`);
 }
 async function newPlan(name){
   name = (name || "").trim(); if (!name){ toast("Give the plan a name"); return; }
@@ -863,7 +870,7 @@ function spendTx(){
   return allLegs().filter(t => {
     const a = acct(t.account); if (!a || !a.onBudget || !t.cat || t.cat === "rta" || t.cat === "start") return false;
     if (t.xfer && acct(t.xfer)?.onBudget) return false;
-    const c = cat(t.cat); return !!c && !c.ccAccount;
+    const c = cat(t.cat); return !!c && !c.ccAccount && !c.owed;
   });
 }
 const dayKey = d => d;                                    // dates are already YYYY-MM-DD
@@ -1254,7 +1261,7 @@ function feedCard(){
 const splitOn = () => !!(S.meta?.split?.on && S.members && S.members.length > 1);
 function splitBalances(){
   const since = S.meta.split.since || "0000", ms = S.members, bal = {}; ms.forEach(m => bal[m.user_id] = 0);
-  for (const t of spendTx()){ if (t.date < since) continue; const payer = t.paidBy || t.by; if (!payer || !(payer in bal)) continue;
+  for (const t of spendTx()){ if (t.date < since || t.trip) continue; const payer = t.paidBy || t.by; if (!payer || !(payer in bal)) continue;
     const amt = -t.amount, share = amt / ms.length; bal[payer] += amt; ms.forEach(m => bal[m.user_id] -= share); }
   for (const s of (S.meta.split.settle || [])){ if (s.from in bal) bal[s.from] += s.amount; if (s.to in bal) bal[s.to] -= s.amount; }
   return bal;                                           // positive: others owe them; negative: they owe
@@ -1990,7 +1997,7 @@ function ppPlan(m){
   for (const x of ms){ const o = spendByCatBetween(x + "-01", x + "-31"); for (const k in o) avg[k] = (avg[k] || 0) + o[k] / ms.length; }
   const G = { bills: ["Bills and essentials", []], every: ["Everyday", []], goals: ["Goals", []], extra: ["The rest", []] };
   let left = Math.max(0, B.rta); const total = left;
-  const want = c => { const r = B.rows[c.id]; if (r.available < 0) return -r.available + (r.need || 0); if (c.target) return r.need; const a = Math.round((avg[c.id] || 0) / 100) * 100; return a < 500 ? 0 : Math.max(0, a - Math.max(0, r.carryIn) - r.assigned); };
+  const want = c => { const r = B.rows[c.id]; if (c.owed) return 0; if (r.available < 0) return -r.available + (r.need || 0); if (c.target) return r.need; const a = Math.round((avg[c.id] || 0) / 100) * 100; return a < 500 ? 0 : Math.max(0, a - Math.max(0, r.carryIn) - r.assigned); };
   for (const c of cats()){ if (c.hidden && B.rows[c.id].available >= 0) continue; const w = want(c); if (w <= 0) continue;
     const isGoal = c.target && (c.target.type === "bydate" || c.target.type === "balance"), k = isGoal ? "goals" : ev.has(c.id) ? "every" : c.ccAccount || isEss(c) || B.rows[c.id].available < 0 ? "bills" : "extra";
     G[k][1].push({ c, want: w }); }
@@ -2046,7 +2053,7 @@ function tidyList(){ return cached("tidy", () => {
     for (let i = 1; i < l.length; i++){ const a = l[i - 1], b = l[i], pa = normPayee(a.payee), pb = normPayee(b.payee), gap = daysBetween(a.date, b.date);
       if (b.dupOk || Math.abs(b.amount) < 200 || gap > 3) continue;
       const same = pa && pa === pb ? habit[pa + "|" + b.amount] < 4 : pa && pb ? false : pa || pb ? a.sched || b.sched || (Math.abs(b.amount) >= 1000 && a.cat === b.cat) : gap === 0 && a.cat === b.cat && Math.abs(b.amount) >= 1000 && habit["|" + b.amount] < 4 && (a.memo || "") === (b.memo || "");
-      if (same) out.push({ k: "dup", t: b, o: a }); } }
+      if (same || (!a.trip !== !b.trip && Math.abs(b.amount) >= 200)) out.push(b.trip && !a.trip ? { k: "dup", t: a, o: b } : { k: "dup", t: b, o: a }); } }
   return out;
 }); }
 V26.tdOpen = () => {
@@ -2246,7 +2253,7 @@ V26.meOpen = () => openSheet(`<h2>Your account</h2>
     <h3 style="margin-top:20px">Password</h3><label class="f">New password<input id="me-p" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></label>
     <div class="actions" style="justify-content:flex-start"><button class="btn" data-act="mePw">Change password</button></div>
     <h3 style="margin-top:20px">Your data</h3><div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="export">Download everything (JSON)</button><button class="btn" data-act="exportCsv">Transactions (CSV)</button><button class="btn" data-act="pvOpen">Who can see what</button></div>
-    <details class="me-d"><summary>Delete my account</summary><p class="muted small">Deletes your sign-in and every plan only you are in. In plans you share, you leave and the plan stays with the others. If you own a shared plan, hand it over first. Backups are erased after 30 days.</p>
+    <details class="me-d"><summary>Delete my account</summary><p class="muted small">Deletes your sign-in and every plan only you are in. In plans you share, you leave and the plan stays with the others. If you own a shared plan, hand it over first. Trips you made pass to someone else with an account, or are deleted if nobody else has one; your name stays on what you paid. Backups are erased after 30 days.</p>
       <label class="f">Type your e-mail to confirm<input id="me-x" type="email" autocomplete="off"></label><button class="btn danger" data-act="meDelete">Delete my account</button></details>
     <div class="actions"><button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button><button class="btn" data-act="cancel">Close</button></div>`);
 V26.meName = async () => { const n = $("#me-n").value.trim(); if (!n){ toast("Type your name"); return; } if (!canRpc()) return demoOnly(); try { await rpc("pw_set_name", { p_name: n }); S.userName = n; await loadMembers(); render(); toast("Name saved"); } catch (e){ toast(rpcMsg(e)); } };
@@ -2255,7 +2262,7 @@ V26.meDelete = async () => { if (!canRpc()) return demoOnly(); if ($("#me-x").va
   try { if (dirty.size) await flush(); await rpc("pw_delete_account", {}); dirty.clear(); storeSession(null); try { ["phoenix.wealth.push", "phoenix.wealth.lock", PLAN_KEY].forEach(k => localStorage.removeItem(k)); } catch(_) {} S.authNote = "Your account is deleted."; await signOut(); } catch (e){ toast(rpcMsg(e)); } };
 V26.authUp = (id, v) => { S.authEmail = ($("#au-email")?.value || "").trim(); S.authUp = !!v; S.authMsg = S.authNote = ""; render(); if (!/^#(join|signin)/.test(location.hash)) history.replaceState(null, "", location.pathname + "#signin"); };
 V26.authHome = () => { S.authMsg = S.authNote = ""; S.noLanding = false; S.authUp = undefined; if (location.hash) location.hash = ""; render(); };
-V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix Wealth.</li><li><b>Gabriel runs the service.</b> His app shows him your name, e-mail and when you last signed in, never your money. As the person who looks after the database he could technically reach the stored data, as with any service; he doesn't, and there is no screen for it.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix Wealth never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, the database provider. Pages are served by Vercel.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul><div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
+V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix Wealth.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>Gabriel runs the service.</b> His app shows him your name, e-mail and when you last signed in, never your money. As the person who looks after the database he could technically reach the stored data, as with any service; he doesn't, and there is no screen for it.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix Wealth never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, the database provider. Pages are served by Vercel.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul><div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
 
 const ROLE_L = { owner: "Owner", editor: "Can edit", viewer: "Can view" };
 V26.plOpen = async () => {
@@ -2440,7 +2447,7 @@ async function bootSupabase(){
     history.replaceState(null, "", location.pathname + "#overview"); S.view = "overview";
   } else if (h.get("error_description")) { S.authMsg = h.get("error_description").replace(/\+/g, " "); history.replaceState(null, "", location.pathname); }
   loadSession();
-  if (!session){ S.mode = "auth"; render(); return; }
+  if (!session){ if (window.Trips && Trips.guest()) return; S.mode = "auth"; render(); return; }
   S.userName = (session.email || "").split("@")[0];
   try { await supaLoad(); S.mode = "cloud"; render(); if (recovery) openNewPasswordSheet(); }
   catch (e){ if (e.status === 401 || !session){ S.mode = "auth"; } else S.mode = S.meta ? "cloud" : "unreachable"; render(); }
@@ -2614,7 +2621,7 @@ function budgetFor(target){
     if (m < target){
       for (const c of cats()){
         const av = rows[c.id].available;
-        if (av < 0){ overspendPrior += -av; lastOverspend += -av; carry[c.id] = 0; } else carry[c.id] = av;
+        if (av < 0 && !c.owed){ overspendPrior += -av; lastOverspend += -av; carry[c.id] = 0; } else carry[c.id] = av;   // owed: with friends, not overspent
       }
     }
   }
@@ -2630,7 +2637,7 @@ function budgetFor(target){
     const r = rows[c.id]; assignedT += r.assigned; activityT += r.activity; availableT += r.available;
     r.need = needFor(c, r, target);
     underfunded += r.need;
-    if (r.available < 0) overspent.push(c);
+    if (r.available < 0 && !c.owed) overspent.push(c);
   }
   const prevOver = (() => { // overspending from the month just before target, which reduces this month's RTA
     if (target <= first) return 0;
@@ -2645,12 +2652,13 @@ function budgetForNoRecurse(m){
     const b = E.byMonth[mm] || {act:{}}, asg = S.assign[mm] || {}; over = 0;
     for (const c of cats()){
       const av = (carry[c.id]||0) + (asg[c.id]||0) + (b.act[c.id]||0);
-      if (av < 0){ over += -av; carry[c.id] = 0; } else carry[c.id] = av;
+      if (av < 0 && !c.owed){ over += -av; carry[c.id] = 0; } else carry[c.id] = av;
     }
   }
   return over;
 }
 function chipCls(c, r){
+  if (c.owed) return "zero";
   if (r.available < 0) return "neg";
   if (r.need > 0) return "warn";
   if (r.available === 0) return "zero";
@@ -2705,7 +2713,7 @@ const IC = {
 const TABS = [["overview","Overview","Where this month stands"],["budget","Budget","Give every euro a job"],["accounts","Accounts","Balances and the transactions behind them"],["reports","Reports","Where your money went, and where you stand"]];
 
 /* ---------------- routing (#hash, like Phoenix) ---------------- */
-function viewFromHash(){ const h = (location.hash || "").replace(/^#/, "").toLowerCase(); return TABS.some(t => t[0] === h) ? h : "overview"; }
+function viewFromHash(){ const h = (location.hash || "").replace(/^#/, "").toLowerCase(); return h === "budgets" ? h : /^(trip\/|t=)/.test(h) ? "trip" : TABS.some(t => t[0] === h) ? h : "overview"; }
 function go(v){ S.account = null; S.editCats = false; if (location.hash !== "#" + v) location.hash = v; else { S.view = v; render(); } window.scrollTo(0, 0); }
 window.addEventListener("hashchange", () => { S.view = viewFromHash(); S.account = null; S.editCats = false; window.scrollTo(0, 0); render(); window.scrollTo(0, 0); });
 S.view = viewFromHash();
@@ -2717,6 +2725,7 @@ function renderNav(show){
   $("#pxAv").textContent = n ? n[0].toUpperCase() : "·";
   $("#pxNm").textContent = n ? n.split(/[ ._]/)[0] : "Profile";
   $(".pxprof").hidden = S.mode === "auth";
+  const bd = $("#bdBtn"); bd.hidden = !show || !S.plan; if (S.plan) bd.firstElementChild.textContent = S.plan.name;
 }
 function pageHead(title, sub, right){
   return `<header class="pxhead"><div class="tt"><h1>${esc(title)}</h1>${sub ? `<p>${sub}</p>` : ""}</div>${right || ""}</header>`;
@@ -2725,7 +2734,8 @@ function render(){
   S.hideNow = hideOn(); document.documentElement.classList.toggle("hd-on", S.hideNow); paintHideBtn();
   const app = $("#app");
   const ready = S.meta && S.meta.settings;
-  $("#fab").hidden = !ready || !accts().length || S.mode === "auth";
+  const fab = $("#fab"); fab.hidden = !ready || !accts().length || S.mode === "auth"; if (fab.dataset.act !== "newTx"){ fab.dataset.act = "newTx"; fab.textContent = "+ Transaction"; }
+  if (window.Trips && Trips.takes()) return Trips.render(app);
   const land = S.mode === "auth" && wantLanding(); if (!land && window.PhoenixLanding) PhoenixLanding.unmount();
   if (land){ auBg(true); renderNav(false); app.innerHTML = ""; loadLanding(); return; }
   auBg();
@@ -2938,7 +2948,7 @@ function periodMonths(p){
 }
 function spendingByCat(months){
   const E = engine(), sums = {};
-  for (const m of months){ const b = E.byMonth[m]; if (!b) continue; for (const k in b.act){ const c = cat(k); if (!c || c.ccAccount) continue; sums[k] = (sums[k]||0) + b.act[k]; } }
+  for (const m of months){ const b = E.byMonth[m]; if (!b) continue; for (const k in b.act){ const c = cat(k); if (!c || c.ccAccount || c.owed) continue; sums[k] = (sums[k]||0) + b.act[k]; } }
   return Object.entries(sums).map(([k, v]) => ({id: k, name: cat(k).name, v: -v})).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
 }
 /* ---------------- forecast: "if you carry on like this" ---------------- */
@@ -2951,7 +2961,7 @@ function monthFlows(m){
     if (t.start) continue;
     const a = acct(t.account), x = t.xfer ? acct(t.xfer) : null;
     let v = 0;
-    if (!x){ if (a && a.onBudget) v = t.amount; }
+    if (!x){ if (a && a.onBudget) v = t.trip ? legs(t).reduce((s, p) => s + (cat(p.cat)?.owed ? 0 : p.amount), 0) : t.amount; }   // from a trip: only your part
     else if (a && x && a.onBudget !== x.onBudget) v = a.onBudget ? t.amount : -t.amount;
     if (v > 0) inn += v; else out -= v;
   }
@@ -3115,6 +3125,7 @@ function catOptions(sel, inflow){
   return o;
 }
 function openTxSheet(t, preset){
+  if (t && t.trip && window.Trips && Trips.fromTx(t)) return;
   const openAcc = accts().filter(a => !a.closed || (t && (a.id === t.account || a.id === t.xfer)));
   TXK = t ? (t.xfer ? "xfer" : t.amount > 0 ? "in" : "out") : "out";
   let from = t?.account || (acct(S.account) ? S.account : null) || openAcc.find(a => a.onBudget)?.id || openAcc[0]?.id, to = t?.xfer || "", amt = t ? Math.abs(t.amount) : 0;
@@ -3689,6 +3700,7 @@ function needFor(c, r, m){
   return 0;
 }
 function targetLine(c, r){
+  if (c.owed) return { text: r.available < 0 ? `${money(-r.available)} comes back when friends pay` : r.available > 0 ? `${money(r.available)} set aside to pay friends` : "Nobody owes anybody", cls: "zero", pct: null };
   const t = c.target;
   if (c.ccAccount){
     const owed = -(engine().bal[c.ccAccount] || 0);
@@ -4059,7 +4071,8 @@ document.addEventListener("input", e => {
 });
 window.addEventListener("beforeunload", e => { if (dirty.size || inflight.size){ flush(); e.preventDefault(); e.returnValue = ""; } });
 
-boot();
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();   // trips.js loads first
 </script>
+<script src="trips.js"></script>
 </body>
 </html>

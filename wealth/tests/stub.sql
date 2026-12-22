@@ -1,0 +1,14 @@
+create role anon; create role authenticated; create role service_role;
+create schema auth; create schema extensions; create schema net; create schema vault; create schema cron; create schema wealth_admin; create schema wealth_backup;
+create table auth.users(id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz);
+create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
+create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt()->>'sub','')::uuid $$;
+grant usage on schema auth to public; grant execute on all functions in schema auth to public;
+create table net.q(url text, body jsonb); create function net.http_post(url text, body jsonb, headers jsonb) returns bigint language sql as $$ insert into net.q values(url,body); select 1::bigint $$;
+create table vault.decrypted_secrets(name text, decrypted_secret text); insert into vault.decrypted_secrets values('pw_cron_key','k');
+create function cron.schedule(text,text,text) returns bigint language sql as $$ select 1::bigint $$;
+create table wealth_admin.invites(email text primary key, added_at timestamptz not null default now()); create table wealth_admin.settings(id int primary key, signups_open boolean not null); insert into wealth_admin.settings values(1,false);
+create function wealth_admin.guard_signup() returns trigger language plpgsql security definer set search_path='' as $$ begin if (select signups_open from wealth_admin.settings where id=1) or exists(select 1 from wealth_admin.invites i where i.email=lower(coalesce(new.email,''))) then return new; end if; raise exception 'SIGNUPS_CLOSED'; end $$;
+create trigger g before insert on auth.users for each row execute function wealth_admin.guard_signup();
+insert into wealth_admin.invites(email) values('gabrielschmal@gmail.com'),('bea@x.it'),('carl@x.it');
+insert into auth.users(id,email) values('00000000-0000-0000-0000-00000000000a','gabrielschmal@gmail.com'),('00000000-0000-0000-0000-00000000000b','bea@x.it'),('00000000-0000-0000-0000-00000000000c','carl@x.it');
