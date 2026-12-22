@@ -465,6 +465,16 @@ svg text{fill:var(--inkFade);font:11px -apple-system,BlinkMacSystemFont,system-u
 .authlinks{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
 .authlinks button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:4px 0}
 .authlinks button:hover{color:var(--gold)}
+/* sign in / create account, over the dune from the product page */
+#aubg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#A9BDF2;pointer-events:none} #aubg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 83%;transform:scale(1.05);transition:transform 1.8s cubic-bezier(.22,.8,.24,1)} #aubg.in img{transform:none} #aubg.up img{transform:scale(1.42)}
+#aubg.leave{z-index:60;opacity:0;transition:opacity .8s ease .1s} #aubg.leave img{transform:scale(2.3);transition-duration:1s}
+html.au-on #pxnav{display:none} html.au-on #app{position:relative;z-index:1;max-width:none;padding:0;margin:0;color:#1D1D1F} html.au-on #app .empty{color:#1D1D1F;padding-top:38svh;background:none;border:0;box-shadow:none} html.au-on #app .empty p{color:#1D1D1F;font-size:19px}
+.au{max-width:1240px;min-height:100svh;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 64px;align-items:center;box-sizing:border-box}
+.au .au-t{align-self:start;padding-top:clamp(40px,13svh,150px)} .au .mark{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;letter-spacing:-.02em;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));min-height:42px;padding:0;border:0;background:none;color:inherit} .au .mark svg{width:27px;height:21px} .au .mark path{fill:#1D1D1F}
+.au h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em;font-weight:600;margin:0;max-width:8.5em} .au .au-t p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin:18px 0 0;max-width:23em;color:#1D1D1F}
+.au .panel{border:0;border-radius:26px;padding:24px;margin:0;box-shadow:0 18px 50px rgba(70,20,0,.22);color:var(--ink)} .au label.f{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-bottom:14px} .au label.f input{padding:13px 14px;border-radius:13px} .au .authlinks{margin-top:8px} .au .authlinks button{min-height:40px;font-weight:500;font-size:14px} .au .au-sw{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-align:center} .au .au-sw .lnk{min-height:40px;font-size:15px} .au .au-ab{margin:0;text-align:center}
+@media (max-width:860px){ .au{display:block;padding:calc(max(74px,10.5svh) + env(safe-area-inset-top,0px)) 20px 30px} .au .au-t{padding:0} .au h1{font-size:clamp(36px,11vw,54px);max-width:none} .au .au-t p{font-size:16.5px;margin-top:10px} .au .panel{margin:20px 0 0;max-width:440px;padding:18px;border-radius:24px} #aubg img{object-position:50% 100%;transform-origin:88% 82%} #aubg.up img{transform:scale(1.4)} .au .au-ab{display:none} }
+@media (prefers-reduced-motion:reduce){ #aubg,#aubg img{transition:none!important} }
 footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0 0}
 
 .mobemo{display:none}
@@ -2448,6 +2458,7 @@ async function doAuth(kind){
   } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "That e-mail and password don't match."
     : /rate limit/i.test(e.message) ? "Too many sign-in e-mails were sent in the last hour. Please wait a little and try again — if you already have an account, sign in with your password instead."
     : /database error saving new user|signups_closed/i.test(e.message) ? "Phoenix Wealth is invite-only while we test it. If you already have an account, sign in with your password."
+    : /not authorized/i.test(e.message) ? "E-mails can't be sent to this address yet. Use your password, or ask Gabriel."
     : /not confirmed/i.test(e.message) ? "Confirm your e-mail first: open the link we sent you, then sign in here."
     : /already registered/i.test(e.message) ? "That e-mail already has an account. Sign in with your password, or use “Forgot password”."
     : e.message; }
@@ -2694,7 +2705,8 @@ function render(){
   const ready = S.meta && S.meta.settings;
   $("#fab").hidden = !ready || !accts().length || S.mode === "auth";
   const land = S.mode === "auth" && wantLanding(); if (!land && window.PhoenixLanding) PhoenixLanding.unmount();
-  if (land){ renderNav(false); app.innerHTML = ""; loadLanding(); return; }
+  if (land){ auBg(true); renderNav(false); app.innerHTML = ""; loadLanding(); return; }
+  auBg();
   if (S.mode === "auth"){ renderNav(false); app.innerHTML = authView(); return; }
   if (S.mode === "loading"){ renderNav(false); app.innerHTML = `<div class="empty"><p>Loading your budget…</p></div>`; return; }
   if (S.mode === "unreachable" && !ready){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>Check your connection. Phoenix Wealth tries again each time you come back to this page.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
@@ -2735,22 +2747,32 @@ function loadLanding(){
   if (loadLanding.busy) return; loadLanding.busy = 1; const x = document.createElement("script"); x.src = "landing.js";
   x.onload = () => { loadLanding.busy = 0; if (!window.PhoenixLanding) S.noLanding = true; render(); }; x.onerror = () => { loadLanding.busy = 0; S.noLanding = true; render(); }; document.head.appendChild(x);
 }
+/* The dune stays put while the form redraws: signing in shows the whole ridge, creating an account moves closer to the walkers, and getting in walks past them. */
+function auBg(gone){
+  let b = $("#aubg"); const on = !gone && (S.mode === "auth" || (b && S.mode === "loading" && !b.classList.contains("leave")));
+  document.documentElement.classList.toggle("au-on", !!on);
+  if (!on){ if (b && !b.classList.contains("leave")){ if (gone) b.remove(); else { b.classList.add("leave"); setTimeout(() => b.remove(), 1100); } } return; }
+  if (b && b.classList.contains("leave")){ b.remove(); b = null; }
+  if (!b){ b = document.createElement("div"); b.id = "aubg"; b.setAttribute("aria-hidden", "true"); b.innerHTML = `<picture><source media="(max-width:860px)" srcset="landing/hike-p.webp"><img src="landing/hike.webp" alt=""></picture>`; document.body.prepend(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); }
+  if (S.mode === "auth") b.classList.toggle("up", authIsUp());
+}
+function authIsUp(){ return S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
-  const busy = S.authBusy ? "disabled" : "", up = S.authUp ?? /^#join/.test(location.hash);
-  return `<section class="welcome">
-    <div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg></div>
+  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), home = LANDING && !isStandalone();
+  return `<section class="welcome au">
+    <div class="au-t"><${home ? `button type="button" data-act="authHome" aria-label="Phoenix Wealth, back to the product page"` : "div"} class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix Wealth</${home ? "button" : "div"}>
     <h1>${up ? "Create your account" : "Welcome back"}</h1>
-    <p class="muted">${up ? "Use the e-mail Gabriel let in, and choose a password. Your plan is private to you and the people you add." : "Your plan opens only for you and the people in it."}</p>
-    <div class="panel" style="margin-top:22px">
+    <p>${up ? "Use the e-mail Gabriel let in, and choose a password." : "Your plan opens only for you and the people in it."}</p></div>
+    <div class="panel">
       ${S.authNote ? `<div class="banner gold" role="status">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" role="alert" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
       <label class="f">E-mail<input id="au-email" type="email" autocomplete="email" inputmode="email" value="${esc(S.authEmail || "")}" placeholder="you@example.com"></label>
       <label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 8 characters" : ""}"></label>
-      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:46px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : up ? "Create account" : "Sign in"}</button></div>
-      <div class="authlinks">${up ? "" : `<button data-act="auth" data-v="link" ${busy}>E-mail me a sign-in link</button><button data-act="auth" data-v="reset" ${busy}>Forgot password</button>`}</div>
+      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : up ? "Create account" : "Sign in"}</button></div>
+      ${up ? "" : `<div class="authlinks"><button data-act="auth" data-v="link" ${busy}>E-mail me a sign-in link</button><button data-act="auth" data-v="reset" ${busy}>Forgot password</button></div>`}
+      <p class="au-sw">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : "Create your account"}</button></p>
+      ${!home ? "" : `<p class="au-ab"><button class="lnk" data-act="authHome">About Phoenix Wealth</button></p>`}
     </div>
-    <p class="small" style="margin-top:16px">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : "Create your account"}</button></p>
-    ${isStandalone() || !LANDING ? "" : `<p class="small muted"><button class="lnk" data-act="authHome">About Phoenix Wealth</button></p>`}
   </section>`;
 }
 /* ---- welcome / setup ---- */
@@ -4004,7 +4026,7 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("keydown", e => { if (e.target.dataset && e.target.dataset.assign && e.key === "Enter") e.target.blur(); });
 document.addEventListener("focusin", e => { if (e.target.dataset && e.target.dataset.assign) setTimeout(() => e.target.select(), 0); });
-document.addEventListener("keydown", e => { if (e.key === "Enter" && (e.target.id === "au-pw" || e.target.id === "au-email")){ S.authEmail = ($("#au-email")?.value || "").trim(); doAuth("signin"); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && (e.target.id === "au-pw" || e.target.id === "au-email")){ S.authEmail = ($("#au-email")?.value || "").trim(); doAuth(authIsUp() ? "signup" : "signin"); } });
 let searchT = null;
 document.addEventListener("input", e => {
   if (e.target.dataset.act === "search"){

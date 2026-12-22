@@ -96,3 +96,8 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
 - "Paid by" is set in quick add only; the full transaction sheet doesn't show it yet.
 - Face ID lock is a screen lock on the device (passkey checked locally), not a second sign-in factor.
 - Phone widget (after 1 Feb).
+
+## v2.7 · 22 Dec 2026 · desert sign-in (live, approved by Gabriel)
+- Sign in / Create account sit over the dune photo from the product page (`auBg()`, `#aubg`, `.au`). The background is one element outside `#app`, so redraws don't restart it; `up` moves closer for a new account, `leave` walks past the ridge into the app. The logo goes back to the product page. Enter now creates the account when that form is open.
+- Measured the same day: the app re-downloads the whole plan every 60 seconds while open (290 KB raw, about 41 KB compressed for Gabriel's plan). Fix before inviting many people: ask only for documents changed since the last revision.
+- Accounts are created without confirming the e-mail address (auto-confirm is on). Before inviting more people: own e-mail sender + confirmation.
