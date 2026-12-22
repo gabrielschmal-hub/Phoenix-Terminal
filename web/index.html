@@ -1626,6 +1626,18 @@ html.light .wbx .ed-w .w-tag{color:#FFFDF9}
 .wbx .ed-cal>span:nth-child(n+3){font:12px var(--mono);color:var(--inkFade);white-space:nowrap}
 .wfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 24px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--inkFade)}
 @media(max-width:600px){.wbx .ed-page{padding:16px 16px 26px}.wbx .ed-call{font-size:23px}.wbar .wt small{display:none}}
+
+/* 22 Dec 2026 · Big money: politicians and funds, trades of $50k or more */
+.bigm .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.bigm h4{margin:0 0 4px;font:600 12px var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.bmr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 6px;border:0;border-radius:0!important;border-top:1px solid var(--line);background:none;color:inherit;text-align:left;font:inherit;cursor:pointer;min-height:48px}
+.bmr:hover{background:rgba(127,127,127,.07)}
+.bmr .n{flex:1;min-width:0}.bmr .n b{display:block;font-size:14.5px}.bmr .n small{display:block;font-size:12px;color:var(--inkLight);line-height:1.35}
+.bmr .a{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.bmr .a small{display:block;font-weight:400;font-size:12px;color:var(--inkLight)}
+.bmv{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin:2px 0 12px}
+.bmv>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.bmv i{display:block;font-style:normal;font-size:12px;color:var(--inkLight)}.bmv b{display:block;font-size:17px;margin:1px 0}.bmv small{font-size:12.5px;color:var(--inkLight);line-height:1.4;display:block}
+.bmf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+@media (max-width:760px){.bigm .two,.bmv{grid-template-columns:1fr}.bmf .pills button{padding-left:10px;padding-right:10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -2946,12 +2958,13 @@ function smartEvents(tk){
   return ev.filter(e=>/^\d{4}-\d{2}-\d{2}/.test(e.date||"")).sort((a,b)=>a.date.localeCompare(b.date));
 }
 let roSm=null;
+/* 22 Dec 2026: history is asked for once per name (S.smHist); a stock without any used to redraw itself forever and freeze the page */
 function renderSmart(){
   const el=$("smBody"), tk=S.sym; if(!el) return;
   if(!S.mcp){ el.innerHTML=`<div class="empty">Smart money appears when Supabase is connected.</div>`; return; }
   const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty skel">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
   if(d.err){ el.innerHTML=`<div class="warn">Couldn't read the filings (${esc(/load failed|network|fetch/i.test(d.err)?"the connection dropped":d.err)}). <button class="mini" data-retry="smart">Try again</button></div>`; return; }
-  let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); if(!bars.length&&OWN()&&!(S.hist[tk]&&S.hist[tk].loading)) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
+  let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); if(!bars.length&&OWN()&&!(S.hist[tk]&&S.hist[tk].loading)&&!(S.smHist=S.smHist||{})[tk]&&(S.smHist[tk]=1)) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
   const funds=Array.isArray(d.funds)?d.funds:[], lq=funds.map(f=>f.quarter).sort().slice(-1)[0], fq=funds.filter(f=>f.quarter===lq), cnt=a=>fq.filter(f=>f.action===a).length;
   const top=fq.slice().sort((a,b)=>(+b.value_usd||0)-(+a.value_usd||0)).slice(0,6);
   $("smNote").textContent=`${ev.length} filings · Form 4 ${esc(d.asof?.ins?String(d.asof.ins).slice(0,10):"")} · Congress ${esc(d.asof?.pol?String(d.asof.pol).slice(0,10):"")}`;
@@ -4667,6 +4680,60 @@ spxGexHtml=(function(orig){ return function(){ let h=orig(); const g=idxGamma("S
 /* the quotes themselves already refresh every 5 minutes (above); repaint Mission Control shortly after each refresh */
 setInterval(()=>{ try{ if(S.tab==="markets"&&!document.hidden&&!$("modal").classList.contains("show")) renderMarkets(); }catch(e){} },5*60e3+20e3);
 
+
+/* 22 Dec 2026 · Big money (Gabriel): are politicians and funds buying or selling a stock in size? Only trades of $50k or more.
+   Politicians report a range, so their totals are the low end ("$350K+"). Option trades are listed but not added up: a sold call and
+   a bought put point the same way, and the filings don't say which it was. Funds are the 13F managers Phoenix tracks, latest quarter. */
+S.bmTab="pol"; S.bmDays=90; S.bmWho="all"; S.bmSide="all"; S.big=null;
+async function loadBig(){ if(!S.mcp||S.big) return; S.big={loading:true}; try{ const r=await PXCore.get("big_moves"); S.big=r[0]||{pol:[],funds:[]}; }catch(e){ S.big={err:errText(e),at:Date.now()}; }
+  if(S.tab==="markets") paintBig(); if($("smBody")) paintBigStock(); }
+function bmSide(b,s){ return b<=0&&s<=0?null:b>=2*s?"buy":s>=2*b?"sell":"mix"; }
+const bmD=d=>String(dShort(d)||"").replace(/^[A-Za-z]{3,4},? /,"");
+function bmAgg(days,who){ const B=S.big||{}, cut=new Date(Date.now()-days*864e5).toISOString().slice(0,10), m={}, g=t=>m[t]=m[t]||{tk:t,p:{b:0,s:0,who:new Set(),opt:0,last:"",n:0,list:[]},f:{b:0,s:0,nb:0,ns:0,list:[]}};
+  for(const x of B.pol||[]){ if(x.filed<cut||(who&&(x.ch==="Executive")!==(who==="pres"))) continue; const p=g(x.tk).p; p.list.push(x); p.who.add(x.who); if(x.filed>p.last) p.last=x.filed; if(x.opt){ p.opt++; continue; } p.n++; x.side==="buy"?p.b+=x.lo:p.s+=x.lo; }
+  for(const x of B.funds||[]){ const f=g(x.tk).f; f.list.push(x); if(x.side==="buy"){ f.b+=x.usd; f.nb++; } else { f.s+=x.usd; f.ns++; } }
+  for(const t in m){ const o=m[t]; o.p.side=bmSide(o.p.b,o.p.s); o.f.side=bmSide(o.f.b,o.f.s); o.p.net=o.p.b-o.p.s; o.f.net=o.f.b-o.f.s; } return m; }
+const bmUsd=v=>v>=1e6&&v<1e9?"$"+f2(v/1e6,v>=1e7?0:1)+"M":usdK(v);
+const BMW={buy:["High buying","up"],sell:["High selling","dn"],mix:["Both ways",""]};
+function bmPolLine(p){ const w=[...p.who]; return `${w[0]||""}${w.length>1?" + "+(w.length-1)+" more":""}`; }
+function bmRow(o,kind){ const p=kind==="pol"||kind==="pres"?o.p:o.f, v=Math.abs(p.net);
+  const pl=kind==="pol"||kind==="pres", sub=pl?`${esc(bmPolLine(p))} · filed ${esc(bmD(p.last))}`:kind==="both"?`Politicians ${bmUsd(Math.abs(o.p.net))}+ · funds ${bmUsd(Math.abs(o.f.net))}`:`${p.nb} bought · ${p.ns} sold`;
+  return `<button class="bmr" data-route="stock-${esc(o.tk.toLowerCase())}">${logoHtml(o.tk)}<span class="n"><b>${esc(o.tk)}</b><small>${sub}</small></span>${kind==="both"?"":`<span class="a ${p.net>=0?"up":"dn"}">${bmUsd(v)}${pl?"+":""}</span>`}</button>`; }
+function bmPick(kind,side){ const m=Object.values(bmAgg(S.bmDays,kind==="both"||kind==="fund"?null:kind)); if(kind==="both") return m.filter(o=>o.p.side===side&&o.f.side===side).sort((a,b)=>Math.abs(b.p.net)-Math.abs(a.p.net));
+  const k=kind==="fund"?"f":"p"; return m.filter(o=>o[k].side===side).sort((a,b)=>Math.abs(b[k].net)-Math.abs(a[k].net)); }
+function bigHtml(){ const B=S.big; if(!B||B.loading) return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b></div><div class="empty skel">Reading politicians' and funds' filings…</div></div>`;
+  if(B.err) return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b></div><div class="warn">Couldn't read the filings. <button class="mini" data-bm="retry">Try again</button></div></div>`;
+  const k=S.bmTab, col=(side,t)=>{ const L=bmPick(k,side); return `<div><h4 class="${side==="buy"?"up":"dn"}">${t}${L.length?" · "+L.length:""}</h4>${L.slice(0,5).map(o=>bmRow(o,k)).join("")||`<p class="mut" style="font-size:13px;margin:8px 0">Nothing above $50k.</p>`}</div>`; };
+  const note=k==="pol"||k==="pres"?`${k==="pol"?"Members of Congress":"The President's disclosures"}, trades of $50k or more filed in the last ${S.bmDays} days. They report a range, so amounts are the low end. Filings can come up to 45 days after the trade.`
+    :k==="fund"?`Net moves of the ${new Set(B.funds.map(f=>f.who)).size} big funds Phoenix tracks, quarter ended ${esc(bmD(B.q))}. Filed up to 45 days after the quarter, so this shows what they did then, not today.`
+    :`Stocks where politicians (last ${S.bmDays} days) and tracked funds (quarter ended ${esc(bmD(B.q))}) lean the same way.`;
+  return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b><span class="mut">trades of $50k or more</span></div>
+    <div class="bmf"><div class="pills">${[["pol","Congress"],["pres","President"],["fund","Funds"],["both","Both agree"]].map(([v,l])=>`<button data-bmtab="${v}" class="${k===v?"on":""}">${l}</button>`).join("")}</div></div>
+    <div class="two">${col("buy","Buying")}${col("sell","Selling")}</div>
+    <p class="gxnote" style="font-size:12px;color:var(--inkLight);margin:8px 2px 0">${note} <button class="mini" data-bm="all">See all</button></p></div>`; }
+function paintBig(){ const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; if(!S.big) loadBig(); host.querySelectorAll(".bigm").forEach(x=>x.remove());
+  const a=host.querySelector(".gxp")||[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",bigHtml()); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",bigHtml()); } }
+renderMarkets=(function(orig){ return function(){ orig(); paintBig(); }; })(renderMarkets);
+function bigSheet(){ const B=S.big||{}, cut=new Date(Date.now()-S.bmDays*864e5).toISOString().slice(0,10), rows=[];
+  if(S.bmWho!=="fund") for(const x of B.pol||[]) if(x.filed>=cut&&(S.bmWho==="all"||(x.ch==="Executive")===(S.bmWho==="pres"))&&(S.bmSide==="all"||x.side===S.bmSide)) rows.push({tk:x.tk,who:x.who,sub:`${x.opt?"option · ":""}traded ${bmD(x.date)}, filed ${bmD(x.filed)}`,side:x.side,v:x.lo,t:`${bmUsd(x.lo)}–${bmUsd(x.hi)}`,d:x.filed});
+  if(S.bmWho==="all"||S.bmWho==="fund") for(const x of B.funds||[]) if(S.bmSide==="all"||x.side===S.bmSide) rows.push({tk:x.tk,who:x.who,sub:`${({NEW:"new position",ADD:"added",TRIM:"trimmed",EXIT:"sold out"})[x.act]||x.act} · quarter ended ${bmD(B.q)}`,side:x.side,v:x.usd,t:bmUsd(x.usd),d:B.q});
+  rows.sort((a,b)=>S.bmWho==="pol"||S.bmWho==="pres"?b.d.localeCompare(a.d)||b.v-a.v:b.v-a.v); const pill=(key,opts)=>`<div class="pills">${opts.map(([v,l])=>`<button data-bmset="${key}:${v}" class="${String(S[key])===String(v)?"on":""}">${l}</button>`).join("")}</div>`;
+  $("sheet").innerHTML=`<h3 id="mTitle">Big money · $50k or more</h3><div class="bmf">${pill("bmWho",[["all","Everyone"],["pol","Congress"],["pres","President"],["fund","Funds"]])}${pill("bmSide",[["all","Both"],["buy","Buys"],["sell","Sells"]])}${S.bmWho!=="fund"?pill("bmDays",[[30,"30 days"],[90,"90 days"],[365,"1 year"]]):""}</div>
+    <div class="chain" style="max-height:58vh">${rows.slice(0,200).map(r=>`<button class="bmr" data-route="stock-${esc(r.tk.toLowerCase())}">${logoHtml(r.tk)}<span class="n"><b>${esc(r.tk)}</b><small>${esc(r.who)} · ${esc(r.sub)}</small></span><span class="a ${r.side==="buy"?"up":"dn"}">${r.side==="buy"?"Bought":"Sold"}<small>${esc(r.t)}</small></span></button>`).join("")||`<div class="empty">Nothing matches.</div>`}</div>
+    <p class="mut" style="font-size:12px;margin:8px 0 0">${rows.length>200?`The 200 ${S.bmWho==="pol"||S.bmWho==="pres"?"newest":"largest"} of ${rows.length}.`:`${rows.length} trades.`} The day range applies to politicians; funds report once a quarter.</p>
+    <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
+/* the answer for one stock, above its Smart money chart */
+function paintBigStock(){ const el=$("smBody"); if(!el||!S.mcp||!el.querySelector(".smtools")) return; el.querySelectorAll(".bmv").forEach(x=>x.remove()); if(!S.big){ loadBig(); return; } if(S.big.loading||S.big.err) return;
+  const o=bmAgg(90)[TK_ALIAS[S.sym]||S.sym], p=o&&o.p, f=o&&o.f, W=s=>s?BMW[s]:["Quiet",""];
+  const pt=p&&p.side?`${bmUsd(p.b)}${p.b?"+":""} bought, ${bmUsd(p.s)}${p.s?"+":""} sold by ${p.who.size} ${p.who.size===1?"politician":"politicians"}`:"No share trades of $50k or more";
+  const ft=f&&f.side?`${bmUsd(f.b)} bought by ${f.nb}, ${bmUsd(f.s)} sold by ${f.ns}`:"No tracked fund moved more than $50k";
+  el.insertAdjacentHTML("afterbegin",`<div class="bmv"><div><i>Politicians · last 90 days</i><b class="${W(p&&p.side)[1]}">${W(p&&p.side)[0]}</b><small>${pt}${p&&p.opt?` · plus ${p.opt} option trade${p.opt>1?"s":""}`:""}</small></div><div><i>Funds · quarter ended ${esc(bmD(S.big.q))}</i><b class="${W(f&&f.side)[1]}">${W(f&&f.side)[0]}</b><small>${ft}</small></div></div>`); }
+renderSmart=(function(orig){ return function(){ const d=S.smart[S.sym], M=S.big&&S.big.mul; if(d&&M&&Array.isArray(d.funds)&&!d.funds._k){ for(const f of d.funds) if(M[f.manager]&&f.value_usd!=null) f.value_usd=+f.value_usd*M[f.manager]; Object.defineProperty(d.funds,"_k",{value:1}); } orig(); paintBigStock(); }; })(renderSmart);
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("[data-bmtab],[data-bm],[data-bmset]"); if(!t) return;
+  if(t.dataset.bmtab){ S.bmTab=t.dataset.bmtab; paintBig(); return; }
+  if(t.dataset.bm==="retry"){ S.big=null; paintBig(); return; }
+  if(t.dataset.bm==="all"){ S.bmWho=S.bmTab==="fund"?"fund":S.bmTab==="both"?"all":S.bmTab; bigSheet(); return; }
+  if(t.dataset.bmset){ const [k,v]=t.dataset.bmset.split(":"); S[k]=k==="bmDays"?+v:v; bigSheet(); if(k==="bmDays") paintBig(); } });
 }
 </script>
 </body>
