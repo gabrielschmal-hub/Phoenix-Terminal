@@ -2733,7 +2733,7 @@ function wantLanding(){ return LANDING && BACKEND === "supabase" && !isStandalon
 function loadLanding(){
   if (window.PhoenixLanding) return PhoenixLanding.mount();
   if (loadLanding.busy) return; loadLanding.busy = 1; const x = document.createElement("script"); x.src = "landing.js";
-  x.onload = () => { loadLanding.busy = 0; render(); }; x.onerror = () => { loadLanding.busy = 0; S.noLanding = true; render(); }; document.head.appendChild(x);
+  x.onload = () => { loadLanding.busy = 0; if (!window.PhoenixLanding) S.noLanding = true; render(); }; x.onerror = () => { loadLanding.busy = 0; S.noLanding = true; render(); }; document.head.appendChild(x);
 }
 function authView(){
   const busy = S.authBusy ? "disabled" : "", up = S.authUp ?? /^#join/.test(location.hash);
