@@ -1,9 +1,9 @@
 {
- "asof": "2026-12-22 06:11 UTC",
+ "asof": "2026-12-22 11:39 UTC",
  "date": "2026-12-22",
  "summary": {
-  "pass": 34,
-  "warn": 2,
+  "pass": 33,
+  "warn": 3,
   "fail": 0
  },
  "checks": [
@@ -95,14 +95,14 @@
    "id": "chains.coverage",
    "area": "data",
    "status": "pass",
-   "detail": "132 of 107 names have an option chain on file",
+   "detail": "159 of 107 names have an option chain on file",
    "where": "step mme_chains (CBOE)"
   },
   {
    "id": "bars.coverage",
    "area": "data",
    "status": "pass",
-   "detail": "132 of 132 names have Yahoo bars (chart read, patterns, realised vol)",
+   "detail": "158 of 159 names have Yahoo bars (chart read, patterns, realised vol)",
    "where": "step ic_screen (_ic_hist, Yahoo)"
   },
   {
@@ -116,14 +116,14 @@
    "id": "screen.rules",
    "area": "options",
    "status": "pass",
-   "detail": "28 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
+   "detail": "27 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
    "where": "run_ic_screen (outputs/ic_screen.json)"
   },
   {
    "id": "screen.proposed",
    "area": "options",
    "status": "pass",
-   "detail": "4 proposed of 28 winners",
+   "detail": "3 proposed of 27 winners",
    "where": "run_ic_screen"
   },
   {
@@ -136,8 +136,8 @@
   {
    "id": "dossier.sections",
    "area": "dossier",
-   "status": "pass",
-   "detail": "missing: dealer 2, earnings 2",
+   "status": "warn",
+   "detail": "missing: chart 1, dealer 2, earnings 2",
    "where": "run_dossier (names in outputs/dossier.json 'missing_names')"
   },
   {
@@ -179,7 +179,7 @@
    "id": "news",
    "area": "data",
    "status": "pass",
-   "detail": "185 Finnhub calls, 146/184 names with news, 0 failed",
+   "detail": "211 Finnhub calls, 175/210 names with news, 0 failed",
    "where": "run_news (Finnhub)"
   },
   {
@@ -193,7 +193,7 @@
    "id": "portfolios.inputs",
    "area": "portfolios",
    "status": "pass",
-   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 4",
+   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 3",
    "where": "run_portfolios (stocks.json trade/invest books, ic_screen proposed, Supabase portfolios)"
   },
   {
@@ -256,7 +256,7 @@
    "id": "heartbeats",
    "area": "pipeline",
    "status": "warn",
-   "detail": "32 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 165 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 257 rows lacked 22 sessions of history \u00b7 log 2026- | fast: 104/95 ok \u00b7 failed: CSPX.L: HTTP 403 | mme_chains: 132/159 names \u00b7 81536 contracts \u00b7 failed 27 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 82} \u00b7 from Yahoo 82 \u00b7 stal | senate_efd: 13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH B",
+   "detail": "35 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 165 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 257 rows lacked 22 sessions of history \u00b7 log 2026- | fast: 104/95 ok \u00b7 failed: CSPX.L: HTTP 403 | mme_chains: 159/159 names \u00b7 96572 contracts \u00b7 failed 0 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 88} \u00b7 from Yahoo 105 \u00b7 stal | iv_em: 160 requested (160 tier A) \u00b7 0 straddle \u00b7 0 iv-proxy \u00b7 0 no chain \u00b7 160 failures \u00b7 995 on file \u00b7 137s | senate_efd: 13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH B",
    "where": "heartbeats table"
   }
  ]

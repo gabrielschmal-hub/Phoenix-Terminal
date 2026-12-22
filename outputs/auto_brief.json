@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22 06:04 UTC",
+ "asof": "2026-12-22 11:36 UTC",
  "date": "2026-12-22",
  "parser": "phoenix-auto",
  "headline": "S&P 500 +0.56%: energy strongest at +1.51%",
@@ -9,13 +9,13 @@
   "items": [
    {
     "tag": "1",
-    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.0</b>.",
+    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.64</b>.",
     "tone": "",
     "when": ""
    },
    {
     "tag": "2",
-    "html": "<b>Biggest moves Phoenix follows:</b> <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79% \u2014 1 initiation; <b>TGT</b> -4.58% \u2014 1 initiation (DLTR).",
+    "html": "<b>Biggest moves Phoenix follows:</b> <b>ALAB</b> -6.70%; <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79% \u2014 1 initiation.",
     "tone": "",
     "when": ""
    },
@@ -27,7 +27,7 @@
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (25 stories), Oil & energy (10 stories), Tech & AI (8 stories), Inflation (4 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (21 stories), Tech & AI (14 stories), Oil & energy (5 stories), China & trade (5 stories).",
     "tone": "",
     "when": ""
    }
@@ -94,7 +94,7 @@
  },
  "macro": {
   "kicker": "The macro",
-  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.0."
+  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.64."
  },
  "screener": {
   "kicker": "The screener",
@@ -102,28 +102,21 @@
    {
     "tag": "OPT",
     "ticker": "KRE",
-    "html": "<b>KRE</b> Mar19 \u221263C +69C \u00b7 1.53 \u2014 EV 5.7%, 3.9% at the conservative vol",
+    "html": "<b>KRE</b> Mar19 \u221263C +69C \u00b7 1.53 \u2014 EV 5.9%, 4.1% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
     "ticker": "NFLX",
-    "html": "<b>NFLX</b> Jan22 \u221262P +53P \u00b7 2.37 \u2014 EV 3.8%, 2.9% at the conservative vol",
+    "html": "<b>NFLX</b> Jan22 \u221262P +53P \u00b7 2.37 \u2014 EV 5.7%, 4.9% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
-    "ticker": "BAC",
-    "html": "<b>BAC</b> Jan22 \u221248C +51C \u00b7 0.85 \u2014 EV 2.5%, 1.8% at the conservative vol; news: a legal or regulatory matter in the news",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "TAC",
-    "ticker": "SHOP",
-    "html": "<b>SHOP</b> rank 72.0 \u2014 industry leading (rank 14/121, +0.8% vs SPX over a month); stop raised to 163.35, just under the put wall 165.0 (was 147.13); news: 1 initiation",
+    "ticker": "BA",
+    "html": "<b>BA</b> Jan29 \u2212165C +180C \u00b7 4.13 \u2014 EV 1.9%, 1.9% at the conservative vol; news: 1 upgrade (Army); 1 initiation",
     "tone": "",
     "when": ""
    },
@@ -138,6 +131,13 @@
     "tag": "TAC",
     "ticker": "FOX",
     "html": "<b>FOX</b> rank 71.0 \u2014 industry leading (rank 3/121, +1.8% vs SPX over a month); no dealer levels (no option chain on file)",
+    "tone": "",
+    "when": ""
+   },
+   {
+    "tag": "TAC",
+    "ticker": "PGNY",
+    "html": "<b>PGNY</b> rank 69.0 \u2014 industry leading (rank 14/121, +0.8% vs SPX over a month)",
     "tone": "",
     "when": ""
    }
@@ -158,26 +158,14 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (25), Oil & energy (10), Tech & AI (8), Inflation (4), China & trade (3), Earnings season (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (21), Tech & AI (14), Oil & energy (5), China & trade (5), Inflation (4), Earnings season (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
    {
-    "tag": "DIAL",
-    "html": "Market dial 20 \u2192 <b>55</b> (caution)",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "NEW",
-    "html": "New on the options list: KRE",
-    "tone": "",
-    "when": ""
-   },
-   {
     "tag": "OFF",
-    "html": "Off the options list: JPM, NOW, UNH, WFC, XOM",
+    "html": "Off the options list: BAC",
     "tone": "",
     "when": ""
    },
@@ -196,14 +184,13 @@
  "ondeck": "Wed 23 Dec PCE inflation; Wed 23 Dec GDP Q3 (third); Thu 24 Dec Early close 13:00 ET \u00b7 Christmas Eve; Fri 25 Dec Market closed \u00b7 Christmas",
  "sources": {
   "prices": "Yahoo daily bars (Phoenix)",
-  "news": "Finnhub (free tier), 146 names with news, condensed by rules",
+  "news": "Finnhub (free tier), 175 names with news, condensed by rules",
   "data": "dossier, market dial, ledger, locked book, options screen, forward-test recap"
  },
  "_state": {
   "dial": 55,
   "proposed": [
    "BA",
-   "BAC",
    "KRE",
    "NFLX"
   ]

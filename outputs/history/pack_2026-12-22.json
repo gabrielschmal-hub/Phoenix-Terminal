@@ -1,7 +1,7 @@
 {
  "schema": "phoenix-fact-pack/1",
  "date": "2026-12-22",
- "asof": "2026-12-22 06:11 UTC",
+ "asof": "2026-12-22 11:39 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 1,
@@ -11,16 +11,16 @@
    "vs_50d_pct": -1.09,
    "vs_200d_pct": -0.45
   },
-  "vix": 17.0,
+  "vix": 17.64,
   "dxy": null,
   "us10y": null,
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -4.21,
+   "net_B": -2.79,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": -0.27,
+   "dist_to_flip_pct": 0.18,
    "call_wall": null,
    "put_wall": null,
    "spot": 7349.16
@@ -64,10 +64,10 @@
    "m1_pct": -1.53
   },
   "btc": {
-   "last": 45703.0,
-   "d1_pct": 2.08,
-   "w1_pct": -2.62,
-   "m1_pct": -27.44
+   "last": 44984.0,
+   "d1_pct": -1.57,
+   "w1_pct": -1.56,
+   "m1_pct": -27.33
   },
   "dxy": {
    "last": 106.16,
@@ -454,7 +454,7 @@
  },
  "news": {
   "date": "2026-12-21",
-  "asof": "2026-12-22 05:20 UTC",
+  "asof": "2026-12-22 10:55 UTC",
   "headline": "A fourth straight gain for stocks \u2014 as the ten-year closes above 5%",
   "standfirst": "The S&P rose 0.66% for a fourth straight gain, its best four-day run since April 2025, while the ten-year yield closed at 5.02%. February WTI rose 1.21% to $81.67. The book is flat; Q4 -2.39, all realised.",
   "themes": [
@@ -493,23 +493,23 @@
  },
  "provenance": {
   "macro": {
-   "asof": "2026-12-22 05:20 UTC",
+   "asof": "2026-12-22 10:55 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2026-12-22 05:20 UTC",
+   "asof": "2026-12-22 10:55 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2026-12-22 05:35 UTC",
+   "asof": "2026-12-22 11:10 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2026-12-22 05:43 UTC",
+   "asof": "2026-12-22 11:14 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2026-12-22 05:41 UTC",
+   "asof": "2026-12-22 11:13 UTC",
    "status": {
     "written": "2026-12-22",
     "dropped_impossible_dates": 0,
@@ -539,7 +539,7 @@
    }
   },
   "wire": {
-   "asof": "2026-12-22 05:20 UTC"
+   "asof": "2026-12-22 10:55 UTC"
   }
  },
  "missing": [],

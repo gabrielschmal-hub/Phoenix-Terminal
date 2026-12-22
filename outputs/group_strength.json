@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22 05:41 UTC",
+ "asof": "2026-12-22 11:13 UTC",
  "spx_m1": 2.42,
  "spx_m3": -5.35,
  "note": "m1/m3 = cap-weighted 1-month / 3-month return. vs_spx = that minus SPX over the same window. above_50 = the group's index is above its 10-week average (~50 trading days). ok = above its trend AND beating the index over a month \u2014 the gate the ten-year test validated. rank_m3 = 1 is the strongest.",
@@ -430,10 +430,10 @@
   },
   "Financial conglomerates": {
    "m1": -69.25,
-   "m3": -71.8,
+   "m3": -71.81,
    "w1": 1.05,
    "vs_spx_m1": -71.67,
-   "vs_spx_m3": -66.45,
+   "vs_spx_m3": -66.46,
    "above_50": false,
    "rising_50": false,
    "rank_m3": 121,
@@ -1872,10 +1872,10 @@
   },
   "Health technology": {
    "m1": -3.18,
-   "m3": 3.08,
+   "m3": 3.07,
    "w1": 0.26,
    "vs_spx_m1": -5.6,
-   "vs_spx_m3": 8.43,
+   "vs_spx_m3": 8.42,
    "above_50": false,
    "rising_50": false,
    "rank_m3": 7,
