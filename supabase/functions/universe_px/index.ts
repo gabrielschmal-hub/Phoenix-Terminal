@@ -2,7 +2,8 @@
 //
 // Replaces the GitHub "Phoenix Fast Lane (Yahoo, 15 min)" run, which took ~10 minutes of Actions time per run
 // and would have used ~5,700 minutes a month on a private repo. Two tiers, both from universe_meta:
-//   tier "top"  ~1,150 names (1,000 largest US stocks + 150 largest US ETFs + index/sector ETFs): every 5 minutes
+//   tier "top"  ~1,150 names (1,000 largest US stocks + 150 largest US ETFs + index/sector ETFs): every 2 minutes
+//               (22 Dec 2026, was 5; on test before going to 1 minute)
 //   tier "all"  everything else (~5,700 names: smaller US, Europe): every 15 minutes
 // pg_cron calls this function with the vault JWT (see px_call_fn). Body: {"tier":"top"} or {"tier":"all"}
 // ({"slice":i,"of":n} splits a tier if it ever needs to). Yahoo's spark endpoint takes 20 symbols per request, so a
@@ -12,6 +13,9 @@
 // reads prices_live first and prices_universe second, so every stock page gets these prices. No intraday ticks.
 // Gates, cheapest first: freeze switch, then hours on weekdays: top 09:25-16:10 ET; all 03:00-16:10 ET so European
 // listings refresh through their own session (body {"force":true} skips only the hours gate).
+// AUTOMATIC SLOW-DOWN (22 Dec 2026): when Yahoo refuses requests (HTTP 401/403/429/999, or a fifth of the groups fail) the
+// run is logged as blocked, no one-by-one retries are sent, and for the next hour the top tier runs every 5 minutes at most.
+// Every run writes a row to px_price_runs (coverage, seconds, failures, median age of the quotes).
 // A failed symbol keeps its previous price; a heartbeat (lane yahoo_top / yahoo_all) says how many were written.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
@@ -22,6 +26,8 @@ const UA = { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Appl
 const BUDGET_MS = 115_000;       // stop fetching here and write what we have (worker limit is 150 s)
 const SPARK_N = 20;              // symbols per spark request
 const POOL = 6;                  // requests in flight
+const MAX_CHART = 150;           // one-by-one retries per run, so a bad spark run cannot turn into a thousand calls
+const REFUSED = /HTTP (401|403|429|999)\b/;
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
@@ -94,6 +100,13 @@ Deno.serve(async (req) => {
   const open = c.dow >= 1 && c.dow <= 5 && c.min >= (tier === "all" ? 3 * 60 : 9 * 60 + 25) && c.min <= 16 * 60 + 10;
   if (!open && body?.force !== true) return json({ skip: "market closed", et: c.stamp });
 
+  if (tier === "top" && body?.force !== true) {
+    const { data: runs } = await SB.from("px_price_runs").select("ts,blocked").eq("tier", "top")
+      .gte("ts", new Date(Date.now() - 3600e3).toISOString()).order("ts", { ascending: false }).limit(60);
+    if (runs?.some((r: any) => r.blocked) && Date.now() - Date.parse(runs[0].ts) < 285_000)
+      return json({ skip: "slowed to 5 minutes: Yahoo refused requests in the last hour", et: c.stamp });
+  }
+
   const meta: { ticker: string; currency: string }[] = []; let error: any = null;
   for (let k = 0; k < 20000; k += 1000) {                      // the API returns at most 1,000 rows per read
     const r = await SB.from("universe_meta").select("ticker,currency").eq("tier", tier).order("ticker").range(k, k + 999);
@@ -107,10 +120,13 @@ Deno.serve(async (req) => {
   // 1) spark in groups of 20; 2) whatever spark missed, one chart call each
   const got: Record<string, Q> = {}, until = t0 + BUDGET_MS;
   const groups: string[][] = []; for (let k = 0; k < syms.length; k += SPARK_N) groups.push(syms.slice(k, k + SPARK_N));
-  let sparkErr = "";
-  await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g)); } catch (e) { sparkErr = (e as Error).message; throw e; } }, until);
-  const miss = syms.filter((s) => !got[s]);
+  let sparkErr = "", failed = 0, refused = false;
+  await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g)); } catch (e) { sparkErr = (e as Error).message; failed++; if (REFUSED.test(sparkErr)) refused = true; throw e; } }, until);
+  const blocked = refused || failed >= Math.max(2, groups.length * 0.2);
+  const miss = blocked ? [] : syms.filter((s) => !got[s]).slice(0, MAX_CHART);
   await pool(miss, POOL + 2, async (s) => { const q = await chart(s); if (q) got[s] = q; }, until);
+  const ages = Object.values(got).filter((q) => q.ts).map((q) => (Date.now() - Date.parse(q.ts!)) / 1000).sort((a, b) => a - b);
+  const medianAge = ages.length ? Math.round(ages[Math.floor(ages.length / 2)]) : null;
 
   const now = new Date().toISOString();
   const rows = Object.entries(got).map(([t, q]) => {
@@ -118,7 +134,7 @@ Deno.serve(async (req) => {
     // so the universe file's currency is only the fallback.
     const cur = q.cur || ccy[t], pence = cur === "GBp" || cur === "GBX", k = pence ? 0.01 : 1;
     return { ticker: t, last: +(q.last * k).toFixed(4), prev_close: q.prev ? +(q.prev * k).toFixed(4) : null,
-             currency: pence ? "GBP" : cur, source: "yahoo_" + tier, quote_date: q.qd, updated_at: now };
+             currency: pence ? "GBP" : cur, source: "yahoo_" + tier, quote_date: q.qd, quote_ts: q.ts, updated_at: now };
   });
   let written = 0, werr = "";
   for (let k = 0; k < rows.length; k += 500) {
@@ -127,6 +143,8 @@ Deno.serve(async (req) => {
   }
   const cov = syms.length ? written / syms.length : 0;
   const note = `${tier}${of > 1 ? ` ${slice + 1}/${of}` : ""}: ${written}/${syms.length} (${(cov * 100).toFixed(0)}%) in ${((Date.now() - t0) / 1000).toFixed(0)}s · ${c.stamp}${sparkErr ? " · spark: " + sparkErr : ""}${werr ? " · write: " + werr : ""}`;
-  await beat(cov >= 0.8 && !werr, note);
-  return json({ ok: !werr, tier, slice, of, symbols: syms.length, written, spark_failed: !!sparkErr, seconds: (Date.now() - t0) / 1000 });
+  await beat(cov >= 0.8 && !werr, note + (blocked ? " · Yahoo refusing: slowed to 5 min" : ""));
+  await SB.from("px_price_runs").insert({ tier, symbols: syms.length, written, seconds: +((Date.now() - t0) / 1000).toFixed(1),
+    requests: groups.length + miss.length, failed, blocked, median_age_s: medianAge, note: note.slice(0, 300) });
+  return json({ ok: !werr, tier, slice, of, symbols: syms.length, written, spark_failed: !!sparkErr, blocked, median_age_s: medianAge, seconds: (Date.now() - t0) / 1000 });
 });

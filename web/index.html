@@ -2019,7 +2019,7 @@ function renderQuote(){
   { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
   const SW={REALTIME:["Live","Real-time prices from IBKR"],FROZEN:["Frozen","Market closed: IBKR shows the last frozen quotes"],DELAYED:["Delayed","IBKR prices delayed 15 minutes"],FROZEN_DELAYED:["Frozen, delayed","Market closed: last delayed quotes from IBKR"]};
-  if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"5-min quote":"No live price"; b.title=pw.phx?"Prices from Phoenix's 5-minute snapshot; IBKR not connected":"No price source connected"; }
+  if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"Phoenix quote":"No live price"; b.title=pw.phx?(window.PX_STANDALONE?"Refreshed every 2 minutes in US hours for the biggest US stocks and ETFs, every 5 to 15 for the rest; IBKR not connected":"Prices from Phoenix's 5-minute snapshot; IBKR not connected"):"No price source connected"; }
   else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="Live"; b.title=SW.REALTIME[1]; }
   else if(st){ b.className="badge b-warn"; const w=SW[st]||[st.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()),"IBKR status "+st]; b.textContent=w[0]; b.title=w[1]; }
   else { b.className="badge b-warn"; b.textContent="IBKR"; b.title="Connected to IBKR"; }
@@ -3726,7 +3726,10 @@ document.addEventListener("toggle",e=>{ if(e.target.dataset&&e.target.dataset.pf
 function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers(),...alertSyms()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
   for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
-setInterval(()=>{ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } },300000);
+/* 22 Dec 2026: on the website prices refresh every 2 minutes, 20 s after each collection (px-universe-top); inside claude.ai (Phoenix's 5-minute prices) every 5 */
+const PX_REFRESH_S=120;
+function pxRefresh(){ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } }
+{ const slot=()=>Math.floor((Date.now()-20e3)/((window.PX_STANDALONE?PX_REFRESH_S:300)*1e3)); let last=slot(); setInterval(()=>{ const n=slot(); if(n===last||document.hidden) return; last=n; pxRefresh(); },5000); }
 function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!=="chart"){ el.innerHTML=""; return; }
   const sym=S.sym, m=mmeRow(sym); if(S.smart[sym]===undefined) loadSmart(sym);
   if(S.scr1[sym]===undefined){ S.scr1[sym]=null; PXCore.get("scr_one",sym).then(r=>{ S.scr1[sym]=r&&r[0]&&r[0].row?r[0].row:false; if(S.sym===sym) renderPxView(); }).catch(()=>{ S.scr1[sym]=false; }); }
@@ -4118,11 +4121,11 @@ function newestQuote(){ let n=0; for(const k in (S.pq||{})){ const v=Date.parse(
 function hm(t){ return new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); }
 function problemNow(){ const today=new Date().toISOString().slice(0,10), dis=pdis(), sbk=($("sbDot")||{}).className||"", ibk=($("ibDot")||{}).className||"";
   if(!navigator.onLine) return {k:"off",t:"You're offline",b:"Prices and Phoenix data will update when your connection is back."};
-  if(/\bbad\b/.test(sbk)) return {k:"bad",t:"Can't reach Phoenix right now",b:`You're seeing what loaded ${S._phxOk?"at "+hm(S._phxOk):"earlier"}. It tries again every 5 minutes.`,a:[["Try again","retryphx",1]]};
+  if(/\bbad\b/.test(sbk)) return {k:"bad",t:"Can't reach Phoenix right now",b:`You're seeing what loaded ${S._phxOk?"at "+hm(S._phxOk):"earlier"}. It tries again every few minutes.`,a:[["Try again","retryphx",1]]};
   const nq=newestQuote(), ss=(typeof nySession==="function")?nySession():{k:"closed"};
-  if(!S.live&&nq&&ss.k==="reg"&&Date.now()-nq>25*60000&&dis.stale!==today) return {k:"warn",t:`Prices are ${Math.round((Date.now()-nq)/60000)} minutes old`,b:`The New York market is open, but Phoenix's 5-minute prices haven't updated since ${hm(nq)}.`,a:[["Refresh","refresh",1],["Hide for today","d:stale"]]};
+  if(!S.live&&nq&&ss.k==="reg"&&Date.now()-nq>25*60000&&dis.stale!==today) return {k:"warn",t:`Prices are ${Math.round((Date.now()-nq)/60000)} minutes old`,b:`The New York market is open, but Phoenix's prices haven't updated since ${hm(nq)}.`,a:[["Refresh","refresh",1],["Hide for today","d:stale"]]};
   if(/\bbad\b/.test(ibk)&&$("connBtn")&&$("connBtn").style.display!=="none") return {k:"bad",t:"Couldn't connect to IBKR",b:$("ibTxt").textContent,a:[["Try again","retryib",1]]};
-  if(!S.live&&dis.ibkr!==today) return {k:"info",t:"Live IBKR prices aren't connected",b:"Stock prices come from Phoenix every 5 minutes and option chains are delayed 15 minutes. Orders are off either way.",a:[["What this means","conn"],["Hide for today","d:ibkr"]]};
+  if(!S.live&&dis.ibkr!==today) return {k:"info",t:"Live IBKR prices aren't connected",b:"Stock prices come from Phoenix every 2 minutes for the biggest US names (5 to 15 for the rest) and option chains are delayed 15 minutes. Orders are off either way.",a:[["What this means","conn"],["Hide for today","d:ibkr"]]};
   return null; }
 function paintProblems(){ let el=$("pstate"); if(!el){ const nav=document.querySelector("main nav.topnav"); if(!nav) return; el=document.createElement("div"); el.id="pstate"; el.setAttribute("aria-live","polite"); nav.after(el); }
   const p=prefs().banners===false?null:problemNow(), key=p?p.k+p.t:"";
@@ -4167,7 +4170,7 @@ function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), 
         +rowH(`<span style="display:inline-flex;align-items:center;gap:8px"><i class="setdot" data-k="${sbk}"></i>Phoenix</span>`,esc($("sbTxt").textContent))
         +rowH("Data checks",esc($("chkSum").textContent),`<button class="sbtn" data-setgo="checks">Open</button>`)
         +rowH("Orders","Locked. This terminal can't place, change or cancel orders.",`<span class="sv">&#128274;</span>`),
-        S.live?"":"Live IBKR prices need the Phoenix Bridge running next to IBKR's gateway. Until then prices come from Phoenix every 5 minutes and option chains are 15 minutes delayed.")
+        S.live?"":"Live IBKR prices need the Phoenix Bridge running next to IBKR's gateway. Until then prices come from Phoenix every 2 minutes for the biggest US names (5 to 15 for the rest) and option chains are 15 minutes delayed.")
   ].join("")+`<p class="setnote" style="margin-top:18px;text-align:center">Phoenix Terminal · read-only</p>`;
   sh.classList.add("set");
   sh.innerHTML=`<div class="sethd"><h3 id="mTitle">Settings</h3><button id="mClose" type="button">Done</button></div><div class="setnav">${SET_SECS.map(([id,l])=>`<button type="button" data-setnav="${id}" class="${id===S._setOpen?"on":""}">${l}</button>`).join("")}</div><div class="setbody">${body}</div>`;
