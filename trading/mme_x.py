@@ -220,7 +220,8 @@ def run_check(now=None, R=None, X=None, data=None, write=True):
     new_rows = []
     funnel_n = {"priced": 0, "pass": 0}
     cands = []
-    for tk in sorted(rows):
+    entries_on = X.get("entries", True) is not False       # 22 Dec 2026: switched off in the rules file; exits still run
+    for tk in sorted(rows) if entries_on else []:
         p = px.get(tk)
         if p is None or tk in held:
             continue
@@ -279,7 +280,8 @@ def run_check(now=None, R=None, X=None, data=None, write=True):
             nx = len({x.split()[1] for x in exits})
             ft.notify(f"MME-X · {len(entries)} buy{'s' if len(entries) != 1 else ''} · {nx} stop{'s' if nx != 1 else ''}",
                       events + [f"{sess} session · {stamp} · experimental 23/5 arm, $2,000 account shown"])
-        data.heartbeat("mme_x", data_ok, f"{stamp} {sess} · fresh {len(px)}/{len(tks)} · buys {len(entries)} · stops {len(exits)}")
+        data.heartbeat("mme_x", data_ok, f"{stamp} {sess} · fresh {len(px)}/{len(tks)} · buys {len(entries)} · stops {len(exits)}"
+                       + ("" if entries_on else " · no new trades (switched off 22 Dec)"))
     out["_new"] = new_rows
     return out
 

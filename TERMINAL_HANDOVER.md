@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**22 Dec — MME-X wound down (Gabriel).** `"entries": false` in controls/mme_x_rules_v0_1.json: no new trades; NVDA and SOFI (21 Dec) run to their exits. The cron job now runs 13-21 UTC and only while an arm X trade is open, so it ends itself. Why: no quotes outside 09:30-16:00 ET, 3 of 5 names repeated arm C. Restart steps are in migration 20261222000300.
+
 **22 Dec — Bottom bar and iPhone safe area.** `viewport-fit=cover` added (env() was 0 without it, so the bar sat on the edge); `--bb` is the gap under the bar and ticker wheel (safe area minus 4px, at least 10px, at least 24px in the home-screen app); the page fades out behind the bar.
 
 **22 Dec — Big money (Gabriel's ask).** Mission Control panel and a strip above each stock's Smart money: are politicians and funds buying or selling in size, trades of $50k+ only. View `big_moves` (px-core, ~75 ms), cleaned by `T.bigMoves`; UI in index.html (`bigHtml`, `bigSheet`, `paintBigStock`). Politicians file ranges, so totals are the low end; window 30/90/365 days by filing date; Congress and President apart (Trump's disclosures crowd out Congress); option trades listed, never summed. Funds: 13F roster, latest quarter, |share change| x quarter-end price. "High buying/selling" = one side at least twice the other. Duquesne and Baupost file values in thousands (1,000x too small in institutional_holdings.json): detected against market prices and scaled in the page. Also fixed: `renderSmart` redrew forever and froze the page for a stock with no price history (`S.smHist`).

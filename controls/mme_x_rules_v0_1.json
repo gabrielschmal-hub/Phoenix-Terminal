@@ -1,4 +1,6 @@
 {
+  "entries": false,
+  "entries_note": "22 Dec 2026, Gabriel: no new trades. No price source covers the hours outside 09:30-16:00 ET (0 of 76 names fresh), so the arm only repeated arm C. Open trades (NVDA, SOFI of 21 Dec) run to their exits. Set to true to restart once overnight prices exist, and restore the 15-minute schedule.",
   "schema_version": 1,
   "rule_set": "MME-X",
   "version": "0.1",

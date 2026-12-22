@@ -8,7 +8,7 @@ from trading import mme_ft as M
 from trading import mme_x as XM
 
 R = M.load_rules()
-X = XM.load_x()
+X = {**XM.load_x(), "entries": True}        # the engine; the live rules have entries off since 22 Dec 2026
 UTC = timezone.utc
 
 
@@ -164,3 +164,18 @@ def test_v150_engine_ignores_arm_x():
     et_pre = T(2026, 12, 7, 13, 0)     # 08:00 ET
     assert not M.in_rth(et_pre) and M.in_rth(T(2026, 12, 7, 14, 30)) and M.in_rth(T(2026, 12, 7, 21, 0))
     assert not M.in_rth(T(2026, 12, 7, 21, 5))
+
+
+def test_switched_off_takes_no_new_trades_but_still_exits(monkeypatch):
+    """22 Dec 2026: entries off. The same entry check buys nothing; a trade already open still leaves at its stop."""
+    assert XM.load_x()["entries"] is False
+    OFF = {**X, "entries": False}
+    monkeypatch.setattr(M, "notify", lambda *a, **k: True)
+    t1 = T(2026, 12, 7, 6, 0)
+    F = FakeX(ROWS, {"AAA": [q(t1 - timedelta(minutes=3), 200.6)]}, "2026-12-04")
+    assert XM.run_check(t1, R, OFF, F)["entries"] == [] and F.trs == []
+    assert XM.run_check(t1, R, X, F)["entries"] == ["AAA"]                 # opened while entries were on
+    t3 = T(2026, 12, 7, 10, 0)
+    F.q["AAA"].append(q(t3 - timedelta(minutes=2), 195.0))
+    XM.run_check(t3, R, OFF, F)
+    assert all(t["status"] == "closed" for t in F.trs) and F.trs
