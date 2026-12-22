@@ -1,95 +1,34 @@
 {
- "asof": "2026-12-21 05:20 UTC",
- "regime": "POLICY_TIGHTENING",
- "confidence": 38.6,
+ "asof": "2026-12-22 05:20 UTC",
+ "regime": "NO_CLEAR",
+ "confidence": 0.0,
  "confidence_note": "regime score, not a calibrated probability (A4)",
- "scores": {
-  "POLICY_TIGHTENING": 38.6
- },
- "secondary_tag": "INFLATIONARY",
+ "scores": {},
+ "secondary_tag": null,
  "inputs": {
-  "wti_12m": 43.4,
-  "wti_3m": -18.99,
-  "wti_vs_2yr": 8.62,
+  "wti_12m": 43.51,
+  "wti_3m": -11.88,
+  "wti_vs_2yr": 8.71,
   "cpi_yoy": 3.73,
   "cpi_chg_3m": 0.01,
-  "spx_3m": -4.56,
-  "spx_1m": 5.66,
-  "dd": -6.53,
-  "trail_dd": -6.53,
-  "spx_off_low": 3.33,
+  "spx_3m": -5.09,
+  "spx_1m": 0.71,
+  "dd": -5.92,
+  "trail_dd": -5.92,
+  "spx_off_low": 4.0,
   "fresh_high": false,
-  "us02_3m": 28.0,
-  "real_3m": 32.0,
-  "vix": 17.39,
-  "vix_3m_chg": 17.42,
-  "hy": 369.0
+  "us02_3m": 4.0,
+  "real_3m": 17.0,
+  "vix": 17.0,
+  "vix_3m_chg": 14.32,
+  "hy": 380.0
  },
  "explain": {
-  "regime": "POLICY_TIGHTENING",
-  "held_weeks": 2,
-  "since": "2026-12-07",
-  "drivers": [
-   {
-    "key": "cpi_yoy",
-    "label": "CPI y/y",
-    "value": 3.73,
-    "op": ">",
-    "threshold": 2.5,
-    "clear_by": 1.23,
-    "ok": true
-   },
-   {
-    "key": "dd",
-    "label": "Drawdown",
-    "value": -6.53,
-    "op": ">",
-    "threshold": -12,
-    "clear_by": 5.47,
-    "ok": true
-   },
-   {
-    "key": "real_3m",
-    "label": "Real 10Y 3m change (bp)",
-    "value": 32.0,
-    "op": ">",
-    "threshold": 25,
-    "clear_by": 7.0,
-    "ok": true
-   },
-   {
-    "key": "us02_3m",
-    "label": "2Y yield 3m change (bp)",
-    "value": 28.0,
-    "op": ">",
-    "threshold": 40,
-    "clear_by": -12.0,
-    "ok": false
-   }
-  ],
-  "watch": [
-   {
-    "if": "CPI y/y falls below 2.5",
-    "now": 3.73,
-    "threshold": 2.5,
-    "distance": 1.23,
-    "then": "POLICY_TIGHTENING no longer qualifies"
-   },
-   {
-    "if": "Drawdown falls below -12",
-    "now": -6.53,
-    "threshold": -12,
-    "distance": 5.47,
-    "then": "POLICY_TIGHTENING no longer qualifies"
-   },
-   {
-    "if": "Real 10Y 3m change (bp) falls below 25",
-    "now": 32.0,
-    "threshold": 25,
-    "distance": 7.0,
-    "then": "POLICY_TIGHTENING no longer qualifies"
-   }
-  ],
+  "regime": "NO_CLEAR",
+  "held_weeks": 1,
+  "since": "2026-12-21",
+  "drivers": [],
+  "watch": [],
   "runner_up": {
    "regime": "ENERGY_GRIND",
    "score": null,

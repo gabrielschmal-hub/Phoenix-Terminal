@@ -1,25 +1,25 @@
 {
- "asof": "2026-12-21 05:20 UTC",
+ "asof": "2026-12-22 05:20 UTC",
  "source": "yahoo_vix_indices",
  "note": "4-point index term structure (9D/30D/3M/6M), auto-generated. A manually uploaded VX futures ladder can overwrite this file and survives failed pulls (guarded writes).",
- "spot": 17.39,
+ "spot": 17.0,
  "spot_source": "macro_daily_close",
  "futures": [
   {
    "label": "9D",
-   "value": 14.29
+   "value": 14.83
   },
   {
    "label": "30D",
-   "value": 17.39
+   "value": 17.0
   },
   {
    "label": "3M",
-   "value": 20.29
+   "value": 19.89
   },
   {
    "label": "6M",
-   "value": 22.32
+   "value": 22.18
   }
  ]
 }

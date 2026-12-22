@@ -1,12 +1,24 @@
 {
- "asof": "2026-12-21 05:38 UTC",
+ "asof": "2026-12-22 05:41 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
  "note": "",
  "exec_export": "2026-12-18T16:03:23.055Z",
- "ticker_count": 2088,
- "trade_count": 19706,
+ "ticker_count": 2090,
+ "trade_count": 19733,
  "tickers": {
   "ACN": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-11-20",
@@ -18978,6 +18990,18 @@
   "AVGO": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-12",
     "member": "John J Mr McGuire",
     "chamber": "House",
@@ -22469,6 +22493,18 @@
    }
   ],
   "NVDA": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-11-30",
@@ -33324,6 +33360,18 @@
   "AMD": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-20",
     "member": "Gilbert Cisneros",
     "chamber": "House",
@@ -36404,6 +36452,18 @@
    }
   ],
   "AAPL": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-11-16",
@@ -59489,6 +59549,18 @@
   ],
   "AEE": [
    {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -69531,6 +69603,18 @@
   "CAT": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-09-28",
     "member": "Lisa McClain",
     "chamber": "House",
@@ -72773,6 +72857,18 @@
   "DHR": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-09-02",
     "member": "Kevin Hern",
     "chamber": "House",
@@ -73877,6 +73973,18 @@
    }
   ],
   "ETN": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-12-01",
@@ -96523,6 +96631,18 @@
   "DECK": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-09-18",
     "member": "Gilbert Cisneros",
     "chamber": "House",
@@ -101836,6 +101956,18 @@
    }
   ],
   "PANW": [
+   {
+    "in_universe": false,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": false,
     "date": "2026-11-19",
@@ -108331,6 +108463,18 @@
    }
   ],
   "MPC": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-10-15",
@@ -118547,6 +118691,18 @@
   "AMAT": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-26",
     "member": "Josh Gottheimer",
     "chamber": "House",
@@ -121735,6 +121891,18 @@
    }
   ],
   "DELL": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-11-20",
@@ -128160,6 +128328,18 @@
    }
   ],
   "NKE": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -153802,6 +153982,18 @@
   ],
   "BKNG": [
    {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -156718,6 +156910,18 @@
    }
   ],
   "GEV": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -161448,6 +161652,18 @@
    }
   ],
   "VRT": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-11-09",
@@ -171724,6 +171940,18 @@
   "ADSK": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-02",
     "member": "Byron Donalds",
     "chamber": "House",
@@ -181710,6 +181938,18 @@
   "AEIS": [
    {
     "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-12",
     "member": "Gilbert Cisneros",
     "chamber": "House",
@@ -185249,6 +185489,18 @@
    }
   ],
   "AXP": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -197175,6 +197427,18 @@
   ],
   "ALB": [
    {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -197510,6 +197774,18 @@
    }
   ],
   "CEG": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -211861,6 +212137,18 @@
   ],
   "BKR": [
    {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -219882,6 +220170,18 @@
    }
   ],
   "EVRG": [
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -265374,17 +265674,45 @@
     "reported": "2026-12-16",
     "source": "House Clerk PTR"
    }
+  ],
+  "ANT": [
+   {
+    "in_universe": false,
+    "date": "2026-11-19",
+    "member": "John James",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   }
+  ],
+  "VMRK": [
+   {
+    "in_universe": false,
+    "date": "2026-12-11",
+    "member": "Dan Newhouse",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "SP",
+    "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   }
   ]
  },
  "status": {
-  "written": "2026-12-21",
+  "written": "2026-12-22",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
-    "rows": 10290,
-    "last_30d": 34,
-    "newest_tx": "2026-12-09",
-    "newest_filed": "2026-12-17"
+    "rows": 10317,
+    "last_30d": 60,
+    "newest_tx": "2026-12-11",
+    "newest_filed": "2026-12-18"
    },
    "OGE 278-T via Open Cabinet": {
     "rows": 8376,

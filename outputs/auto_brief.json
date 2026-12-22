@@ -1,33 +1,33 @@
 {
- "asof": "2026-12-21 05:59 UTC",
- "date": "2026-12-21",
+ "asof": "2026-12-22 06:04 UTC",
+ "date": "2026-12-22",
  "parser": "phoenix-auto",
- "headline": "Nasdaq 100 +1.57%: energy strongest at +2.32%",
- "standfirst": "The market dial reads 20/100 (stress): macro regime a stress regime; SPX dealer gamma negative: dealers amplify moves; SPX vs 200-day below its 200-day: a downtrend; SPX vs 50-day below its 50-day. No position needs action today.",
+ "headline": "S&P 500 +0.56%: energy strongest at +1.51%",
+ "standfirst": "The market dial reads 55/100 (caution): SPX dealer gamma negative: dealers amplify moves; SPX vs 200-day below its 200-day: a downtrend; SPX vs 50-day below its 50-day. No position needs action today.",
  "recap": {
   "note": "<b>1 stock position</b> and <b>0 option trades</b> open; stock heat <b>0.0R</b> of 3R. Nothing to act on.",
   "items": [
    {
     "tag": "1",
-    "html": "<b>Nasdaq 100 +1.57%.</b> S&P 500 <b>+1.48%</b>, Russell 2000 <b>+0.71%</b>, Dow <b>+1.28%</b>. Strongest group energy <b>+2.32%</b>, weakest biotech <b>-1.30%</b>. VIX <b>17.39</b>.",
+    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.0</b>.",
     "tone": "",
     "when": ""
    },
    {
     "tag": "2",
-    "html": "<b>Biggest moves Phoenix follows:</b> <b>RBRK</b> +9.67%; <b>NKE</b> -6.65%; <b>MU</b> -6.22%; <b>ECO</b> +5.91%.",
+    "html": "<b>Biggest moves Phoenix follows:</b> <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79% \u2014 1 initiation; <b>TGT</b> -4.58% \u2014 1 initiation (DLTR).",
     "tone": "",
     "when": ""
    },
    {
     "tag": "3",
-    "html": "<b>Across assets:</b> Long Treasuries (TLT) <b>+0.11%</b>, Gold (GLD) <b>-1.53%</b>, Oil (USO) <b>+0.44%</b>, Bitcoin fund (IBIT) <b>-0.88%</b>.",
+    "html": "<b>Across assets:</b> Long Treasuries (TLT) <b>-0.45%</b>, Gold (GLD) <b>-0.81%</b>, Oil (USO) <b>+0.97%</b>, Bitcoin fund (IBIT) <b>-2.13%</b>.",
     "tone": "",
     "when": ""
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (32 stories), Tech & AI (10 stories), China & trade (7 stories), Oil & energy (6 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (25 stories), Oil & energy (10 stories), Tech & AI (8 stories), Inflation (4 stories).",
     "tone": "",
     "when": ""
    }
@@ -36,57 +36,57 @@
  },
  "stance": {
   "kicker": "The stance",
-  "title": "Stress: cut the trading parts",
-  "note": "New money splits core 60%, tactical 10%, risky 5%, cash 25%. Day score 60.8 \u2014 TRADE CAREFULLY."
+  "title": "Caution: smaller trading parts",
+  "note": "New money splits core 60%, tactical 15%, risky 8%, cash 18%. Day score 55.0 \u2014 TRADE CAREFULLY."
  },
  "markets": {
   "kicker": "The market",
   "items": [
    {
     "tag": "SPY",
-    "html": "S&P 500 <b>+1.48%</b>",
+    "html": "S&P 500 <b>+0.56%</b>",
     "tone": "up",
     "when": ""
    },
    {
     "tag": "QQQ",
-    "html": "Nasdaq 100 <b>+1.57%</b>",
+    "html": "Nasdaq 100 <b>+0.19%</b>",
     "tone": "up",
     "when": ""
    },
    {
     "tag": "IWM",
-    "html": "Russell 2000 <b>+0.71%</b>",
+    "html": "Russell 2000 <b>+0.29%</b>",
     "tone": "up",
     "when": ""
    },
    {
     "tag": "DIA",
-    "html": "Dow <b>+1.28%</b>",
+    "html": "Dow <b>+0.41%</b>",
     "tone": "up",
     "when": ""
    },
    {
     "tag": "XLE",
-    "html": "energy <b>+2.32%</b>",
+    "html": "energy <b>+1.51%</b>",
     "tone": "up",
     "when": ""
    },
    {
-    "tag": "XLY",
-    "html": "consumer discretionary <b>+2.00%</b>",
+    "tag": "XLI",
+    "html": "industrials <b>+0.80%</b>",
     "tone": "up",
     "when": ""
    },
    {
-    "tag": "XBI",
-    "html": "biotech <b>-1.30%</b>",
+    "tag": "XLP",
+    "html": "staples <b>-1.12%</b>",
     "tone": "dn",
     "when": ""
    },
    {
-    "tag": "KRE",
-    "html": "regional banks <b>-0.23%</b>",
+    "tag": "SMH",
+    "html": "semiconductors <b>-0.73%</b>",
     "tone": "dn",
     "when": ""
    }
@@ -94,50 +94,50 @@
  },
  "macro": {
   "kicker": "The macro",
-  "note": "Regime POLICY_TIGHTENING; SPX -1.9% vs its 50-day and -1.1% vs its 200-day; SPX dealer gamma negative; VIX 17.39."
+  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.0."
  },
  "screener": {
   "kicker": "The screener",
   "items": [
    {
     "tag": "OPT",
-    "ticker": "JPM",
-    "html": "<b>JPM</b> Jan15 \u2212305C +325C \u00b7 5.84 \u2014 EV 5.8%, 5.8% at the conservative vol; news: 2 upgrades",
+    "ticker": "KRE",
+    "html": "<b>KRE</b> Mar19 \u221263C +69C \u00b7 1.53 \u2014 EV 5.7%, 3.9% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
     "ticker": "NFLX",
-    "html": "<b>NFLX</b> Jan22 \u221258P +53P \u00b7 1.28 \u2014 EV 4.9%, 4.4% at the conservative vol",
+    "html": "<b>NFLX</b> Jan22 \u221262P +53P \u00b7 2.37 \u2014 EV 3.8%, 2.9% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
-    "ticker": "WFC",
-    "html": "<b>WFC</b> Jan22 \u221278C +84C \u00b7 1.76 \u2014 EV 4.0%, 3.9% at the conservative vol; news: 1 upgrade",
+    "ticker": "BAC",
+    "html": "<b>BAC</b> Jan22 \u221248C +51C \u00b7 0.85 \u2014 EV 2.5%, 1.8% at the conservative vol; news: a legal or regulatory matter in the news",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
-    "ticker": "LIND",
-    "html": "<b>LIND</b> rank 83.0 \u2014 industry leading (rank 3/121, +4.6% vs SPX over a month); no dealer levels (no option chain on file); news: M&A: a deal reported; a legal or regulatory matter in the news",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "TAC",
-    "ticker": "ARDT",
-    "html": "<b>ARDT</b> rank 75.0 \u2014 industry leading (rank 12/121, +4.8% vs SPX over a month); stop raised to 17.32, just under the put wall 17.5 (was 15.82)",
+    "ticker": "SHOP",
+    "html": "<b>SHOP</b> rank 72.0 \u2014 industry leading (rank 14/121, +0.8% vs SPX over a month); stop raised to 163.35, just under the put wall 165.0 (was 147.13); news: 1 initiation",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
     "ticker": "BIP",
-    "html": "<b>BIP</b> rank 73.0 \u2014 industry leading (rank 1/121, +21.0% vs SPX over a month); stop raised to 44.55, just under the put wall 45.0 (was 43.11)",
+    "html": "<b>BIP</b> rank 71.0 \u2014 industry leading (rank 1/121, +10.6% vs SPX over a month); stop raised to 44.55, just under the put wall 45.0 (was 44.08)",
+    "tone": "",
+    "when": ""
+   },
+   {
+    "tag": "TAC",
+    "ticker": "FOX",
+    "html": "<b>FOX</b> rank 71.0 \u2014 industry leading (rank 3/121, +1.8% vs SPX over a month); no dealer levels (no option chain on file)",
     "tone": "",
     "when": ""
    }
@@ -150,7 +150,7 @@
    {
     "tag": "GOOG",
     "ticker": "GOOG",
-    "html": "+1.21% on the day; chart bearish; 1 upgrade",
+    "html": "+2.61% on the day; chart bearish",
     "tone": "",
     "when": ""
    }
@@ -158,32 +158,32 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (32), Tech & AI (10), China & trade (7), Oil & energy (6), Jobs & growth (3), Inflation (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (25), Oil & energy (10), Tech & AI (8), Inflation (4), China & trade (3), Earnings season (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
    {
     "tag": "DIAL",
-    "html": "Market dial 10 \u2192 <b>20</b> (stress)",
+    "html": "Market dial 20 \u2192 <b>55</b> (caution)",
     "tone": "",
     "when": ""
    },
    {
     "tag": "NEW",
-    "html": "New on the options list: NOW, UNH",
+    "html": "New on the options list: KRE",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OFF",
-    "html": "Off the options list: AAPL, MSFT, UBER",
+    "html": "Off the options list: JPM, NOW, UNH, WFC, XOM",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TEST",
-    "html": "Options forward test: this week <b>+$4,347</b>, this month <b>\u2212$7,402</b>; 161 closed at plan.",
+    "html": "Options forward test: this week <b>+$4,255</b>, this month <b>\u2212$7,495</b>; 161 closed at plan.",
     "tone": "",
     "when": ""
    }
@@ -191,25 +191,21 @@
  },
  "invalidation": {
   "kicker": "What would change this",
-  "note": "The dial moving into caution (risk-on \u2265 70, caution 45\u201369, stress < 45). Inputs: macro regime, SPX dealer gamma, VIX level and curve, SPX against its 50- and 200-day."
+  "note": "The dial moving into stress (risk-on \u2265 70, caution 45\u201369, stress < 45). Inputs: macro regime, SPX dealer gamma, VIX level and curve, SPX against its 50- and 200-day."
  },
  "ondeck": "Wed 23 Dec PCE inflation; Wed 23 Dec GDP Q3 (third); Thu 24 Dec Early close 13:00 ET \u00b7 Christmas Eve; Fri 25 Dec Market closed \u00b7 Christmas",
  "sources": {
   "prices": "Yahoo daily bars (Phoenix)",
-  "news": "Finnhub (free tier), 154 names with news, condensed by rules",
+  "news": "Finnhub (free tier), 146 names with news, condensed by rules",
   "data": "dossier, market dial, ledger, locked book, options screen, forward-test recap"
  },
  "_state": {
-  "dial": 20,
+  "dial": 55,
   "proposed": [
    "BA",
    "BAC",
-   "JPM",
-   "NFLX",
-   "NOW",
-   "UNH",
-   "WFC",
-   "XOM"
+   "KRE",
+   "NFLX"
   ]
  }
 }
