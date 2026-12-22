@@ -1,19 +1,25 @@
 {
- "asof": "2026-12-21 05:54 UTC",
+ "asof": "2026-12-22 05:04 UTC",
  "date": "2026-12-21",
  "source": "Phoenix, computed on the 2026-12-21 chain: CBOE delayed, all expiries to 180d, strikes within \u00b135%, business-day T/262, sticky-strike BS gamma, dealers long calls / short puts, 200-pt 0.6-1.4x flip sweep (crossing nearest spot; if none, strikes within \u00b160% and all expiries, 0.4-1.6x), walls = closest round strike at >=25% of side max (vendor gamma), EM from ATM IV of nearest expiry >=3bd",
  "source_file": null,
  "from_upload": 0,
- "from_phoenix": 63,
+ "from_phoenix": 57,
  "read": null,
  "regime_changes": [],
  "universe": 76,
- "covered": 63,
+ "covered": 57,
  "missing": [
+  "IBM",
   "LRCX",
+  "VZ",
+  "ABBV",
+  "SLB",
   "CAT",
   "GEV",
   "LIN",
+  "NEM",
+  "FCX",
   "SHW",
   "ECL",
   "DUK",
@@ -26,7 +32,7 @@
   "OKTA"
  ],
  "dropped": [],
- "stale": 13,
+ "stale": 25,
  "note": "Regime: green = spot a full expected move or more above the flip; amber = above but within one move; red = below the flip. Status: AT WALL within 0.25 moves of a wall, NEARING within one, ON FLIP within 0.15, NEAR FLIP within one.",
  "groups": {
   "green": [
@@ -223,7 +229,7 @@
     "level": 580,
     "net_gex_B": 0.12,
     "asof": "2026-12-10 05:22 UTC",
-    "stale_days": 11,
+    "stale_days": 12,
     "close": 573.98,
     "close_date": "2026-12-09",
     "pct_to_resist": 1.0,
@@ -236,508 +242,6 @@
      "clean_streak": 0,
      "join_from": "2026-11-23",
      "needs": 3
-    }
-   },
-   {
-    "ticker": "COP",
-    "spot": 129.81,
-    "support": 125.0,
-    "flip": 129.55,
-    "resist": 135.0,
-    "em": 0.03,
-    "em_src": "atm_iv",
-    "dist_flip_em": 8.2,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.05,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 4.0,
-    "pct_to_support": -3.7,
-    "src": "phoenix",
-    "support_tiered": [
-     125.0,
-     120.0,
-     115.0
-    ],
-    "resist_tiered": [
-     145.0,
-     135.0,
-     140.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": 0.013,
-    "contracts": 399,
-    "profile": [
-     {
-      "strike": 117.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 1
-     },
-     {
-      "strike": 118.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 6
-     },
-     {
-      "strike": 119.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 12
-     },
-     {
-      "strike": 120.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 7672,
-      "poi": 8897
-     },
-     {
-      "strike": 121.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 17
-     },
-     {
-      "strike": 122.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3,
-      "poi": 104
-     },
-     {
-      "strike": 123.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 29,
-      "poi": 68
-     },
-     {
-      "strike": 124.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 32,
-      "poi": 62
-     },
-     {
-      "strike": 125.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 9127,
-      "poi": 6090
-     },
-     {
-      "strike": 126.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 55,
-      "poi": 67
-     },
-     {
-      "strike": 127.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 323,
-      "poi": 51
-     },
-     {
-      "strike": 128.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 209,
-      "poi": 17
-     },
-     {
-      "strike": 129.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 744,
-      "poi": 41
-     },
-     {
-      "strike": 130.0,
-      "call_gex_B": 0.046,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.046,
-      "coi": 16693,
-      "poi": 5343
-     },
-     {
-      "strike": 131.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 232,
-      "poi": 140
-     },
-     {
-      "strike": 132.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 51,
-      "poi": 20
-     },
-     {
-      "strike": 133.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 153,
-      "poi": 62
-     },
-     {
-      "strike": 134.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 88,
-      "poi": 54
-     },
-     {
-      "strike": 135.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 5900,
-      "poi": 5729
-     },
-     {
-      "strike": 136.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 148,
-      "poi": 103
-     },
-     {
-      "strike": 137.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 865,
-      "poi": 91
-     },
-     {
-      "strike": 138.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 261,
-      "poi": 111
-     },
-     {
-      "strike": 139.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 226,
-      "poi": 179
-     },
-     {
-      "strike": 140.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 8742,
-      "poi": 2508
-     },
-     {
-      "strike": 141.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 98,
-      "poi": 2
-     },
-     {
-      "strike": 142.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 112,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "COP closed $129.81. It sits 8.2 expected moves above its flip at $129.55. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 125 wall, resistance at the 135 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-03",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "GE",
-    "spot": 339.44,
-    "support": 330.0,
-    "flip": 338.76,
-    "resist": 350.0,
-    "em": 0.08,
-    "em_src": "atm_iv",
-    "dist_flip_em": 8.2,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.03,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 3.1,
-    "pct_to_support": -2.8,
-    "src": "phoenix",
-    "support_tiered": [
-     330.0,
-     300.0,
-     320.0
-    ],
-    "resist_tiered": [
-     370.0,
-     350.0,
-     360.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": 0.008,
-    "contracts": 430,
-    "profile": [
-     {
-      "strike": 310.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3131,
-      "poi": 5072
-     },
-     {
-      "strike": 315.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 12,
-      "poi": 353
-     },
-     {
-      "strike": 317.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 10,
-      "poi": 6
-     },
-     {
-      "strike": 320.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5964,
-      "poi": 4594
-     },
-     {
-      "strike": 322.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 29,
-      "poi": 17
-     },
-     {
-      "strike": 325.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 238,
-      "poi": 154
-     },
-     {
-      "strike": 327.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 53,
-      "poi": 18
-     },
-     {
-      "strike": 330.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 3891,
-      "poi": 3018
-     },
-     {
-      "strike": 332.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 22,
-      "poi": 20
-     },
-     {
-      "strike": 335.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 130,
-      "poi": 69
-     },
-     {
-      "strike": 337.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 12,
-      "poi": 2
-     },
-     {
-      "strike": 340.0,
-      "call_gex_B": 0.0199,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0199,
-      "coi": 10188,
-      "poi": 2117
-     },
-     {
-      "strike": 342.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 50,
-      "poi": 18
-     },
-     {
-      "strike": 345.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 355,
-      "poi": 74
-     },
-     {
-      "strike": 347.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 16,
-      "poi": 7
-     },
-     {
-      "strike": 350.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 12103,
-      "poi": 20974
-     },
-     {
-      "strike": 352.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 190,
-      "poi": 15
-     },
-     {
-      "strike": 355.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 331,
-      "poi": 3
-     },
-     {
-      "strike": 357.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 60,
-      "poi": 0
-     },
-     {
-      "strike": 360.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 5575,
-      "poi": 439
-     },
-     {
-      "strike": 362.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 8,
-      "poi": 0
-     },
-     {
-      "strike": 365.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 251,
-      "poi": 0
-     },
-     {
-      "strike": 367.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 21,
-      "poi": 0
-     },
-     {
-      "strike": 370.0,
-      "call_gex_B": 0.0002,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0002,
-      "coi": 16188,
-      "poi": 444
-     }
-    ],
-    "flip_wide": false,
-    "read": "GE closed $339.44. It sits 8.2 expected moves above its flip at $338.76. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 330 wall, resistance at the 350 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 3,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-20",
-     "hour": "amc",
-     "past": false
     }
    },
    {
@@ -754,7 +258,7 @@
     "level": 235,
     "net_gex_B": 0.01,
     "asof": "2026-12-18 05:21 UTC",
-    "stale_days": 3,
+    "stale_days": 4,
     "close": 233.97,
     "close_date": "2026-12-17",
     "pct_to_resist": 0.4,
@@ -1223,7 +727,7 @@
     "level": 170,
     "net_gex_B": 0.09,
     "asof": "2026-12-10 05:22 UTC",
-    "stale_days": 11,
+    "stale_days": 12,
     "close": 170.38,
     "close_date": "2026-12-09",
     "pct_to_resist": 2.7,
@@ -1240,313 +744,6 @@
     "earn": {
      "date": "2027-01-20",
      "hour": "bmo",
-     "past": false
-    }
-   },
-   {
-    "ticker": "V",
-    "spot": 428.21,
-    "support": 425.0,
-    "flip": 427.53,
-    "resist": 430.0,
-    "em": 0.11,
-    "em_src": "atm_iv",
-    "dist_flip_em": 6.4,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.4,
-    "pct_to_support": -0.7,
-    "src": "phoenix",
-    "support_tiered": [
-     425.0,
-     405.0,
-     420.0
-    ],
-    "resist_tiered": [
-     430.0,
-     440.0,
-     435.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": 0.0,
-    "contracts": 668,
-    "profile": [
-     {
-      "strike": 387.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 3
-     },
-     {
-      "strike": 390.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4234,
-      "poi": 3575
-     },
-     {
-      "strike": 395.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1055,
-      "poi": 3071
-     },
-     {
-      "strike": 397.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1,
-      "poi": 4
-     },
-     {
-      "strike": 400.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 13360,
-      "poi": 14199
-     },
-     {
-      "strike": 402.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 26
-     },
-     {
-      "strike": 405.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 3001,
-      "poi": 3616
-     },
-     {
-      "strike": 407.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 30,
-      "poi": 74
-     },
-     {
-      "strike": 410.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5522,
-      "poi": 2105
-     },
-     {
-      "strike": 412.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 10,
-      "poi": 75
-     },
-     {
-      "strike": 415.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2873,
-      "poi": 2376
-     },
-     {
-      "strike": 417.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 20,
-      "poi": 100
-     },
-     {
-      "strike": 420.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 4027,
-      "poi": 2445
-     },
-     {
-      "strike": 422.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 73,
-      "poi": 174
-     },
-     {
-      "strike": 425.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0002,
-      "net_gex_B": -0.0002,
-      "coi": 4200,
-      "poi": 2379
-     },
-     {
-      "strike": 427.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 79,
-      "poi": 17
-     },
-     {
-      "strike": 430.0,
-      "call_gex_B": 0.0007,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0007,
-      "coi": 4049,
-      "poi": 3324
-     },
-     {
-      "strike": 432.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 197,
-      "poi": 22
-     },
-     {
-      "strike": 435.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 3027,
-      "poi": 2151
-     },
-     {
-      "strike": 437.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 84,
-      "poi": 139
-     },
-     {
-      "strike": 440.0,
-      "call_gex_B": 0.0002,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0002,
-      "coi": 4612,
-      "poi": 1294
-     },
-     {
-      "strike": 442.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 42,
-      "poi": 2
-     },
-     {
-      "strike": 445.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3663,
-      "poi": 398
-     },
-     {
-      "strike": 447.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 97,
-      "poi": 0
-     },
-     {
-      "strike": 450.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 5636,
-      "poi": 199
-     },
-     {
-      "strike": 452.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 44,
-      "poi": 0
-     },
-     {
-      "strike": 455.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3837,
-      "poi": 143
-     },
-     {
-      "strike": 457.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 84,
-      "poi": 0
-     },
-     {
-      "strike": 460.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 4142,
-      "poi": 78
-     },
-     {
-      "strike": 465.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1365,
-      "poi": 7
-     },
-     {
-      "strike": 467.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2,
-      "poi": 0
-     },
-     {
-      "strike": 470.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2900,
-      "poi": 24
-     }
-    ],
-    "flip_wide": false,
-    "read": "V closed $428.21. It sits 6.4 expected moves above its flip at $427.53. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 425 wall, resistance at the 430 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-27",
-     "hour": "",
      "past": false
     }
    },
@@ -2069,196 +1266,103 @@
     }
    },
    {
-    "ticker": "SLB",
-    "spot": 44.82,
-    "support": 44.0,
-    "flip": 44.6,
-    "resist": 45.0,
-    "em": 0.04,
-    "em_src": "atm_iv",
-    "dist_flip_em": 5.0,
+    "ticker": "V",
+    "spot": 410.81,
+    "support": 400,
+    "flip": 380.98,
+    "resist": 415,
+    "em": 6.16,
+    "em_src": "1.5% stand-in",
+    "dist_flip_em": 4.8,
     "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.01,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.4,
-    "pct_to_support": -1.8,
+    "status": "NEARING WALL",
+    "level": 415,
+    "net_gex_B": 0.05,
+    "asof": "2026-12-10 05:22 UTC",
+    "stale_days": 12,
+    "close": 410.81,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 1.0,
+    "pct_to_support": -2.6,
     "src": "phoenix",
-    "support_tiered": [
-     40.0,
-     44.0,
-     42.0
-    ],
-    "resist_tiered": [
-     45.0,
-     50.0,
-     48.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": 0.007,
-    "contracts": 301,
-    "profile": [
-     {
-      "strike": 40.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 3
-     },
-     {
-      "strike": 41.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3,
-      "poi": 415
-     },
-     {
-      "strike": 41.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 102
-     },
-     {
-      "strike": 42.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 337,
-      "poi": 334
-     },
-     {
-      "strike": 42.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 2574,
-      "poi": 19647
-     },
-     {
-      "strike": 43.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 267,
-      "poi": 216
-     },
-     {
-      "strike": 43.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2017,
-      "poi": 81
-     },
-     {
-      "strike": 44.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 430,
-      "poi": 217
-     },
-     {
-      "strike": 44.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 83,
-      "poi": 15
-     },
-     {
-      "strike": 45.0,
-      "call_gex_B": 0.008,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.008,
-      "coi": 7500,
-      "poi": 15244
-     },
-     {
-      "strike": 45.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 72,
-      "poi": 28
-     },
-     {
-      "strike": 46.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 221,
-      "poi": 773
-     },
-     {
-      "strike": 46.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 32,
-      "poi": 25
-     },
-     {
-      "strike": 47.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 162,
-      "poi": 89
-     },
-     {
-      "strike": 47.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 24295,
-      "poi": 13167
-     },
-     {
-      "strike": 48.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 642,
-      "poi": 253
-     },
-     {
-      "strike": 48.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 17,
-      "poi": 0
-     },
-     {
-      "strike": 49.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 321,
-      "poi": 174
-     }
-    ],
-    "flip_wide": false,
-    "read": "SLB closed $44.82. It sits 5.0 expected moves above its flip at $44.60. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 44 wall, resistance at the 45 wall.",
     "sector5": true,
     "watch": false,
     "trial": {
      "joined": "2026-11-24",
-     "clean_streak": 1,
+     "clean_streak": 0,
      "join_from": "2026-11-23",
      "needs": 3
     },
     "earn": {
-     "date": "2027-01-21",
+     "date": "2027-01-27",
+     "hour": "",
+     "past": false
+    }
+   },
+   {
+    "ticker": "COP",
+    "spot": 135.0,
+    "support": 130,
+    "flip": 120.1,
+    "resist": 140,
+    "em": 3.18,
+    "em_src": "options",
+    "dist_flip_em": 4.7,
+    "regime": "green",
+    "status": "",
+    "level": null,
+    "net_gex_B": 0.01,
+    "asof": "2026-12-10 05:22 UTC",
+    "stale_days": 12,
+    "close": 135.0,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 3.7,
+    "pct_to_support": -3.7,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-02-03",
+     "hour": "amc",
+     "past": false
+    }
+   },
+   {
+    "ticker": "GE",
+    "spot": 321.13,
+    "support": 320,
+    "flip": 299.34,
+    "resist": 330,
+    "em": 4.82,
+    "em_src": "1.5% stand-in",
+    "dist_flip_em": 4.5,
+    "regime": "green",
+    "status": "AT WALL",
+    "level": 320,
+    "net_gex_B": 0.02,
+    "asof": "2026-12-18 05:23 UTC",
+    "stale_days": 4,
+    "close": 321.13,
+    "close_date": "2026-12-17",
+    "pct_to_resist": 2.8,
+    "pct_to_support": -0.4,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-01-20",
      "hour": "amc",
      "past": false
     }
@@ -2277,7 +1381,7 @@
     "level": 92,
     "net_gex_B": 0.01,
     "asof": "2026-11-26 05:03 UTC",
-    "stale_days": 25,
+    "stale_days": 26,
     "close": null,
     "close_date": null,
     "pct_to_resist": 2.3,
@@ -2597,607 +1701,6 @@
     }
    },
    {
-    "ticker": "NEE",
-    "spot": 82.24,
-    "support": 82.0,
-    "flip": 82.09,
-    "resist": 83.0,
-    "em": 0.04,
-    "em_src": "atm_iv",
-    "dist_flip_em": 3.8,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.9,
-    "pct_to_support": -0.3,
-    "src": "phoenix",
-    "support_tiered": [
-     80.0,
-     82.0,
-     75.0
-    ],
-    "resist_tiered": [
-     85.0,
-     83.0,
-     90.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": 0.001,
-    "contracts": 312,
-    "profile": [
-     {
-      "strike": 75.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 5415,
-      "poi": 18363
-     },
-     {
-      "strike": 76.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 11,
-      "poi": 74
-     },
-     {
-      "strike": 77.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3,
-      "poi": 825
-     },
-     {
-      "strike": 77.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3444,
-      "poi": 9411
-     },
-     {
-      "strike": 78.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 21,
-      "poi": 2731
-     },
-     {
-      "strike": 79.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 75,
-      "poi": 852
-     },
-     {
-      "strike": 80.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 10316,
-      "poi": 16087
-     },
-     {
-      "strike": 81.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 491,
-      "poi": 269
-     },
-     {
-      "strike": 82.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 1220,
-      "poi": 129
-     },
-     {
-      "strike": 82.5,
-      "call_gex_B": 0.0017,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0017,
-      "coi": 5800,
-      "poi": 9495
-     },
-     {
-      "strike": 83.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 957,
-      "poi": 635
-     },
-     {
-      "strike": 84.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 345,
-      "poi": 393
-     },
-     {
-      "strike": 85.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 21350,
-      "poi": 13701
-     },
-     {
-      "strike": 86.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1393,
-      "poi": 7
-     },
-     {
-      "strike": 87.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 257,
-      "poi": 1
-     },
-     {
-      "strike": 87.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 13848,
-      "poi": 6693
-     },
-     {
-      "strike": 88.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 543,
-      "poi": 1
-     },
-     {
-      "strike": 89.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 970,
-      "poi": 0
-     },
-     {
-      "strike": 90.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 21528,
-      "poi": 1677
-     }
-    ],
-    "flip_wide": false,
-    "read": "NEE closed $82.24. It sits 3.8 expected moves above its flip at $82.09. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 82 wall, resistance at the 83 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-25",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "FCX",
-    "spot": 50.89,
-    "support": 50.0,
-    "flip": 50.8,
-    "resist": 55.0,
-    "em": 0.03,
-    "em_src": "atm_iv",
-    "dist_flip_em": 3.6,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 8.1,
-    "pct_to_support": -1.7,
-    "src": "phoenix",
-    "support_tiered": [
-     50.0,
-     45.0,
-     49.0
-    ],
-    "resist_tiered": [
-     55.0,
-     58.0,
-     52.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": -0.0,
-    "contracts": 381,
-    "profile": [
-     {
-      "strike": 46.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 18,
-      "poi": 580
-     },
-     {
-      "strike": 46.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 7,
-      "poi": 26
-     },
-     {
-      "strike": 47.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2000,
-      "poi": 13656
-     },
-     {
-      "strike": 47.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 613,
-      "poi": 3439
-     },
-     {
-      "strike": 48.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 290,
-      "poi": 855
-     },
-     {
-      "strike": 48.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 8,
-      "poi": 127
-     },
-     {
-      "strike": 49.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 344,
-      "poi": 675
-     },
-     {
-      "strike": 49.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 73,
-      "poi": 62
-     },
-     {
-      "strike": 50.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0002,
-      "net_gex_B": -0.0002,
-      "coi": 15973,
-      "poi": 27205
-     },
-     {
-      "strike": 51.0,
-      "call_gex_B": 0.0003,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0003,
-      "coi": 530,
-      "poi": 1707
-     },
-     {
-      "strike": 52.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 632,
-      "poi": 271
-     },
-     {
-      "strike": 52.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 5339,
-      "poi": 3969
-     },
-     {
-      "strike": 53.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 434,
-      "poi": 1583
-     },
-     {
-      "strike": 54.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 691,
-      "poi": 236
-     },
-     {
-      "strike": 55.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 29741,
-      "poi": 23918
-     }
-    ],
-    "flip_wide": false,
-    "read": "FCX closed $50.89. It sits 3.6 expected moves above its flip at $50.80. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 50 wall, resistance at the 55 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-20",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "ABBV",
-    "spot": 285.17,
-    "support": 280.0,
-    "flip": 285.05,
-    "resist": 290.0,
-    "em": 0.04,
-    "em_src": "atm_iv",
-    "dist_flip_em": 3.4,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.01,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 1.7,
-    "pct_to_support": -1.8,
-    "src": "phoenix",
-    "support_tiered": [
-     270.0,
-     280.0,
-     260.0
-    ],
-    "resist_tiered": [
-     290.0,
-     300.0,
-     320.0
-    ],
-    "rolloff_friday_B": -0.001,
-    "rolloff_opex_B": -0.0,
-    "contracts": 432,
-    "profile": [
-     {
-      "strike": 260.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5922,
-      "poi": 9487
-     },
-     {
-      "strike": 262.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 1
-     },
-     {
-      "strike": 265.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5,
-      "poi": 234
-     },
-     {
-      "strike": 267.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 90
-     },
-     {
-      "strike": 270.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 4184,
-      "poi": 6826
-     },
-     {
-      "strike": 272.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3,
-      "poi": 167
-     },
-     {
-      "strike": 275.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 94,
-      "poi": 937
-     },
-     {
-      "strike": 277.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 32
-     },
-     {
-      "strike": 280.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 6536,
-      "poi": 5158
-     },
-     {
-      "strike": 282.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 40,
-      "poi": 129
-     },
-     {
-      "strike": 285.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.007,
-      "net_gex_B": -0.007,
-      "coi": 418,
-      "poi": 390
-     },
-     {
-      "strike": 287.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 110,
-      "poi": 31
-     },
-     {
-      "strike": 290.0,
-      "call_gex_B": 0.0002,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0002,
-      "coi": 5518,
-      "poi": 3650
-     },
-     {
-      "strike": 292.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 192,
-      "poi": 52
-     },
-     {
-      "strike": 295.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 458,
-      "poi": 87
-     },
-     {
-      "strike": 297.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 44,
-      "poi": 1
-     },
-     {
-      "strike": 300.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 15977,
-      "poi": 1825
-     },
-     {
-      "strike": 302.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 123,
-      "poi": 0
-     },
-     {
-      "strike": 305.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 992,
-      "poi": 2
-     },
-     {
-      "strike": 307.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 21,
-      "poi": 0
-     },
-     {
-      "strike": 310.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 7662,
-      "poi": 319
-     },
-     {
-      "strike": 312.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 24,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "ABBV closed $285.17. It sits 3.4 expected moves above its flip at $285.05. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 280 wall, resistance at the 290 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-02",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
     "ticker": "SPCX",
     "spot": 154.56,
     "support": 150.0,
@@ -3414,7 +1917,7 @@
     "level": 1380,
     "net_gex_B": 0.05,
     "asof": "2026-12-10 05:22 UTC",
-    "stale_days": 11,
+    "stale_days": 12,
     "close": 1379.07,
     "close_date": "2026-12-09",
     "pct_to_resist": 0.1,
@@ -3806,6 +2309,40 @@
     }
    },
    {
+    "ticker": "JNJ",
+    "spot": 276.65,
+    "support": 270,
+    "flip": 260.46,
+    "resist": 280,
+    "em": 5.35,
+    "em_src": "options",
+    "dist_flip_em": 3.0,
+    "regime": "green",
+    "status": "NEARING WALL",
+    "level": 280,
+    "net_gex_B": 0.05,
+    "asof": "2026-12-10 05:22 UTC",
+    "stale_days": 12,
+    "close": 276.65,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 1.2,
+    "pct_to_support": -2.4,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-01-26",
+     "hour": "amc",
+     "past": false
+    }
+   },
+   {
     "ticker": "SNOW",
     "spot": 280.92,
     "support": 280,
@@ -3819,7 +2356,7 @@
     "level": 280,
     "net_gex_B": 0.01,
     "asof": "2026-12-16 05:23 UTC",
-    "stale_days": 5,
+    "stale_days": 6,
     "close": 280.92,
     "close_date": "2026-12-15",
     "pct_to_resist": 1.5,
@@ -3845,7 +2382,7 @@
     "level": 645,
     "net_gex_B": 0.05,
     "asof": "2026-11-19 05:02 UTC",
-    "stale_days": 32,
+    "stale_days": 33,
     "close": null,
     "close_date": null,
     "pct_to_resist": 0.3,
@@ -3861,217 +2398,6 @@
     },
     "earn": {
      "date": "2027-01-27",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "JNJ",
-    "spot": 254.11,
-    "support": 250.0,
-    "flip": 253.8,
-    "resist": 260.0,
-    "em": 0.12,
-    "em_src": "atm_iv",
-    "dist_flip_em": 2.5,
-    "regime": "green",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 2.3,
-    "pct_to_support": -1.6,
-    "src": "phoenix",
-    "support_tiered": [
-     250.0,
-     240.0,
-     245.0
-    ],
-    "resist_tiered": [
-     260.0,
-     255.0,
-     270.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": -0.0,
-    "contracts": 390,
-    "profile": [
-     {
-      "strike": 230.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3353,
-      "poi": 10382
-     },
-     {
-      "strike": 232.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 14
-     },
-     {
-      "strike": 235.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 13,
-      "poi": 540
-     },
-     {
-      "strike": 237.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 24
-     },
-     {
-      "strike": 240.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 3440,
-      "poi": 13621
-     },
-     {
-      "strike": 242.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 96
-     },
-     {
-      "strike": 245.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 31,
-      "poi": 1029
-     },
-     {
-      "strike": 247.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 58
-     },
-     {
-      "strike": 250.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0007,
-      "net_gex_B": -0.0007,
-      "coi": 6464,
-      "poi": 15748
-     },
-     {
-      "strike": 252.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 45,
-      "poi": 55
-     },
-     {
-      "strike": 255.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 385,
-      "poi": 469
-     },
-     {
-      "strike": 257.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 126,
-      "poi": 30
-     },
-     {
-      "strike": 260.0,
-      "call_gex_B": 0.0003,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0003,
-      "coi": 7963,
-      "poi": 8669
-     },
-     {
-      "strike": 262.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 68,
-      "poi": 15
-     },
-     {
-      "strike": 265.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1064,
-      "poi": 236
-     },
-     {
-      "strike": 267.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 141,
-      "poi": 18
-     },
-     {
-      "strike": 270.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 9103,
-      "poi": 7472
-     },
-     {
-      "strike": 272.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 149,
-      "poi": 0
-     },
-     {
-      "strike": 275.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 562,
-      "poi": 2
-     },
-     {
-      "strike": 277.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 108,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "JNJ closed $254.11. It sits 2.5 expected moves above its flip at $253.80. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 250 wall, resistance at the 260 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-26",
      "hour": "amc",
      "past": false
     }
@@ -4696,7 +3022,7 @@
     "level": null,
     "net_gex_B": 0.0,
     "asof": "2026-11-12 13:32 UTC",
-    "stale_days": 39,
+    "stale_days": 40,
     "close": null,
     "close_date": null,
     "pct_to_resist": 2.4,
@@ -5195,6 +3521,74 @@
     }
    },
    {
+    "ticker": "KO",
+    "spot": 95.0,
+    "support": 92,
+    "flip": 92.09,
+    "resist": 98,
+    "em": 1.43,
+    "em_src": "1.5% stand-in",
+    "dist_flip_em": 2.0,
+    "regime": "green",
+    "status": "",
+    "level": null,
+    "net_gex_B": 0.03,
+    "asof": "2026-12-14 05:22 UTC",
+    "stale_days": 8,
+    "close": 95.0,
+    "close_date": "2026-12-11",
+    "pct_to_resist": 3.2,
+    "pct_to_support": -3.2,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-02-08",
+     "hour": "amc",
+     "past": false
+    }
+   },
+   {
+    "ticker": "NEE",
+    "spot": 84.71,
+    "support": 82,
+    "flip": 81.96,
+    "resist": 88,
+    "em": 1.41,
+    "em_src": "options",
+    "dist_flip_em": 2.0,
+    "regime": "green",
+    "status": "",
+    "level": null,
+    "net_gex_B": 0.02,
+    "asof": "2026-12-10 05:22 UTC",
+    "stale_days": 12,
+    "close": 84.71,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 3.9,
+    "pct_to_support": -3.2,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-01-25",
+     "hour": "amc",
+     "past": false
+    }
+   },
+   {
     "ticker": "SOFI",
     "spot": 13.25,
     "support": 13.0,
@@ -5281,6 +3675,40 @@
     "read": "SOFI closed $13.25, within a normal session\u2019s move of its 13.50 wall, about 0.7 expected moves below it (1.9% higher), where gamma concentrates and dealers sell into strength. It is not being pressed yet. Its flip sits $0.72 lower at $12.53, so the wall is the level in play.",
     "earn": {
      "date": "2027-01-28",
+     "hour": "amc",
+     "past": false
+    }
+   },
+   {
+    "ticker": "TMUS",
+    "spot": 164.03,
+    "support": 160,
+    "flip": 155.15,
+    "resist": 165,
+    "em": 4.56,
+    "em_src": "options",
+    "dist_flip_em": 1.9,
+    "regime": "green",
+    "status": "AT WALL",
+    "level": 165,
+    "net_gex_B": 0.0,
+    "asof": "2026-11-18 19:21 UTC",
+    "stale_days": 34,
+    "close": null,
+    "close_date": null,
+    "pct_to_resist": 0.6,
+    "pct_to_support": -2.5,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-02-09",
      "hour": "amc",
      "past": false
     }
@@ -6575,6 +5003,40 @@
     }
    },
    {
+    "ticker": "HD",
+    "spot": 354.94,
+    "support": 350,
+    "flip": 338.52,
+    "resist": 360,
+    "em": 11.12,
+    "em_src": "options",
+    "dist_flip_em": 1.5,
+    "regime": "green",
+    "status": "NEARING WALL",
+    "level": 360,
+    "net_gex_B": 0.06,
+    "asof": "2026-12-10 05:21 UTC",
+    "stale_days": 12,
+    "close": 354.94,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 1.4,
+    "pct_to_support": -1.4,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-02-23",
+     "hour": "bmo",
+     "past": false
+    }
+   },
+   {
     "ticker": "NVDA",
     "spot": 141.88,
     "support": 140.0,
@@ -7310,9 +5772,77 @@
      "hour": "",
      "past": false
     }
+   },
+   {
+    "ticker": "MCD",
+    "spot": 272.28,
+    "support": 270,
+    "flip": 267.72,
+    "resist": 275,
+    "em": 4.27,
+    "em_src": "options",
+    "dist_flip_em": 1.1,
+    "regime": "green",
+    "status": "NEARING WALL",
+    "level": 275,
+    "net_gex_B": 0.02,
+    "asof": "2026-12-10 05:21 UTC",
+    "stale_days": 12,
+    "close": 272.28,
+    "close_date": "2026-12-09",
+    "pct_to_resist": 1.0,
+    "pct_to_support": -0.8,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-02-09",
+     "hour": "amc",
+     "past": false
+    }
    }
   ],
   "amber": [
+   {
+    "ticker": "RTX",
+    "spot": 194.69,
+    "support": 190,
+    "flip": 190.74,
+    "resist": 195,
+    "em": 4.45,
+    "em_src": "options",
+    "dist_flip_em": 0.9,
+    "regime": "amber",
+    "status": "AT WALL",
+    "level": 195,
+    "net_gex_B": 0.01,
+    "asof": "2026-12-03 05:03 UTC",
+    "stale_days": 19,
+    "close": null,
+    "close_date": null,
+    "pct_to_resist": 0.2,
+    "pct_to_support": -2.4,
+    "src": "phoenix",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
+    "earn": {
+     "date": "2027-01-26",
+     "hour": "",
+     "past": false
+    }
+   },
    {
     "ticker": "SNDK",
     "spot": 92.18,
@@ -8803,177 +7333,6 @@
     "read": "SPY closed $728.59, 0.7 expected moves above its 725 wall, where dealers buy into weakness, so it tends to support. Its flip sits $725.41, 0.6 moves below."
    },
    {
-    "ticker": "RTX",
-    "spot": 201.7,
-    "support": 200.0,
-    "flip": 201.6,
-    "resist": 202.5,
-    "em": 0.2,
-    "em_src": "atm_iv",
-    "dist_flip_em": 0.5,
-    "regime": "amber",
-    "status": "NEAR FLIP",
-    "level": 201.59668929680825,
-    "net_gex_B": -0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.4,
-    "pct_to_support": -0.8,
-    "src": "phoenix",
-    "support_tiered": [
-     200.0,
-     175.0,
-     195.0
-    ],
-    "resist_tiered": [
-     202.5,
-     210.0,
-     220.0
-    ],
-    "rolloff_friday_B": 0.0,
-    "rolloff_opex_B": -0.0,
-    "contracts": 328,
-    "profile": [
-     {
-      "strike": 185.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 791,
-      "poi": 4015
-     },
-     {
-      "strike": 187.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 57
-     },
-     {
-      "strike": 190.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2024,
-      "poi": 5025
-     },
-     {
-      "strike": 192.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 315
-     },
-     {
-      "strike": 195.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1433,
-      "poi": 3328
-     },
-     {
-      "strike": 197.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 603,
-      "poi": 523
-     },
-     {
-      "strike": 200.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.001,
-      "net_gex_B": -0.001,
-      "coi": 6745,
-      "poi": 4018
-     },
-     {
-      "strike": 202.5,
-      "call_gex_B": 0.0003,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0003,
-      "coi": 420,
-      "poi": 24
-     },
-     {
-      "strike": 205.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 209,
-      "poi": 87
-     },
-     {
-      "strike": 207.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 82,
-      "poi": 5
-     },
-     {
-      "strike": 210.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 9156,
-      "poi": 2279
-     },
-     {
-      "strike": 212.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 60,
-      "poi": 0
-     },
-     {
-      "strike": 215.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 891,
-      "poi": 36
-     },
-     {
-      "strike": 217.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 28,
-      "poi": 0
-     },
-     {
-      "strike": 220.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 8319,
-      "poi": 906
-     }
-    ],
-    "flip_wide": false,
-    "read": "RTX closed $201.70. It sits 0.5 expected moves above its flip at $201.60. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 200 wall, resistance at the 202.50 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-26",
-     "hour": "",
-     "past": false
-    }
-   },
-   {
     "ticker": "INTC",
     "spot": 58.87,
     "support": 55.0,
@@ -9297,7 +7656,7 @@
     "level": 195,
     "net_gex_B": 0.0,
     "asof": "2026-11-19 05:02 UTC",
-    "stale_days": 32,
+    "stale_days": 33,
     "close": null,
     "close_date": null,
     "pct_to_resist": 1.2,
@@ -9731,7 +8090,7 @@
     "level": 140,
     "net_gex_B": -0.0,
     "asof": "2026-12-10 05:22 UTC",
-    "stale_days": 11,
+    "stale_days": 12,
     "close": 139.07,
     "close_date": "2026-12-09",
     "pct_to_resist": 0.7,
@@ -9752,439 +8111,69 @@
     }
    },
    {
-    "ticker": "IBM",
-    "spot": 276.58,
-    "support": 275.0,
-    "flip": 276.64,
-    "resist": 280.0,
-    "em": 0.14,
-    "em_src": "atm_iv",
-    "dist_flip_em": -0.5,
+    "ticker": "MRK",
+    "spot": 136.15,
+    "support": 135,
+    "flip": 138.46,
+    "resist": 140,
+    "em": 3.27,
+    "em_src": "options",
+    "dist_flip_em": -0.7,
     "regime": "red",
-    "status": "NEAR FLIP",
-    "level": 276.64464320981114,
-    "net_gex_B": 0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 1.2,
-    "pct_to_support": -0.6,
+    "status": "NEARING WALL",
+    "level": 135,
+    "net_gex_B": -0.0,
+    "asof": "2026-12-17 05:22 UTC",
+    "stale_days": 5,
+    "close": 136.15,
+    "close_date": "2026-12-16",
+    "pct_to_resist": 2.8,
+    "pct_to_support": -0.8,
     "src": "phoenix",
-    "support_tiered": [
-     275.0,
-     270.0,
-     260.0
-    ],
-    "resist_tiered": [
-     280.0,
-     285.0,
-     310.0
-    ],
-    "rolloff_friday_B": -0.0,
-    "rolloff_opex_B": 0.001,
-    "contracts": 628,
-    "profile": [
-     {
-      "strike": 250.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4200,
-      "poi": 7920
-     },
-     {
-      "strike": 252.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4,
-      "poi": 55
-     },
-     {
-      "strike": 255.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4291,
-      "poi": 4182
-     },
-     {
-      "strike": 257.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 13,
-      "poi": 235
-     },
-     {
-      "strike": 260.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 11931,
-      "poi": 6080
-     },
-     {
-      "strike": 262.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 72,
-      "poi": 83
-     },
-     {
-      "strike": 265.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4040,
-      "poi": 2079
-     },
-     {
-      "strike": 267.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 123,
-      "poi": 86
-     },
-     {
-      "strike": 270.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 9620,
-      "poi": 4320
-     },
-     {
-      "strike": 272.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 155,
-      "poi": 22
-     },
-     {
-      "strike": 275.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.001,
-      "net_gex_B": -0.001,
-      "coi": 5693,
-      "poi": 2388
-     },
-     {
-      "strike": 277.5,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 103,
-      "poi": 34
-     },
-     {
-      "strike": 280.0,
-      "call_gex_B": 0.0017,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0017,
-      "coi": 11244,
-      "poi": 3995
-     },
-     {
-      "strike": 282.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 162,
-      "poi": 28
-     },
-     {
-      "strike": 285.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 6612,
-      "poi": 1487
-     },
-     {
-      "strike": 287.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 80,
-      "poi": 49
-     },
-     {
-      "strike": 290.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 6301,
-      "poi": 1823
-     },
-     {
-      "strike": 292.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 135,
-      "poi": 0
-     },
-     {
-      "strike": 295.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3591,
-      "poi": 161
-     },
-     {
-      "strike": 297.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 55,
-      "poi": 2
-     },
-     {
-      "strike": 300.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 19350,
-      "poi": 3053
-     },
-     {
-      "strike": 302.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 9,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "IBM closed $276.58. It sits 0.5 expected moves below its flip at $276.64. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 275 wall below the flip, not support; resistance at the 280 wall.",
+    "sector5": true,
+    "watch": false,
+    "trial": {
+     "joined": "2026-11-24",
+     "clean_streak": 0,
+     "join_from": "2026-11-23",
+     "needs": 3
+    },
     "earn": {
-     "date": "2027-01-26",
+     "date": "2027-02-02",
      "hour": "amc",
      "past": false
     }
    },
    {
-    "ticker": "KO",
-    "spot": 93.38,
-    "support": 93.0,
-    "flip": 93.46,
-    "resist": 95.0,
-    "em": 0.09,
-    "em_src": "atm_iv",
-    "dist_flip_em": -0.9,
+    "ticker": "CVX",
+    "spot": 196.88,
+    "support": 195,
+    "flip": 200.7,
+    "resist": 200,
+    "em": 4.56,
+    "em_src": "options",
+    "dist_flip_em": -0.8,
     "regime": "red",
-    "status": "NEAR FLIP",
-    "level": 93.45821151920845,
-    "net_gex_B": -0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 1.7,
-    "pct_to_support": -0.4,
+    "status": "NEARING WALL",
+    "level": 200,
+    "net_gex_B": -0.02,
+    "asof": "2026-12-16 05:24 UTC",
+    "stale_days": 6,
+    "close": 196.88,
+    "close_date": "2026-12-15",
+    "pct_to_resist": 1.6,
+    "pct_to_support": -1.0,
     "src": "phoenix",
-    "support_tiered": [
-     93.0,
-     90.0,
-     92.0
-    ],
-    "resist_tiered": [
-     95.0,
-     94.0,
-     100.0
-    ],
-    "rolloff_friday_B": -0.001,
-    "rolloff_opex_B": -0.0,
-    "contracts": 397,
-    "profile": [
-     {
-      "strike": 85.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 13730,
-      "poi": 23662
-     },
-     {
-      "strike": 86.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2,
-      "poi": 147
-     },
-     {
-      "strike": 87.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 26,
-      "poi": 254
-     },
-     {
-      "strike": 87.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 15448,
-      "poi": 29607
-     },
-     {
-      "strike": 88.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 17,
-      "poi": 982
-     },
-     {
-      "strike": 89.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 48,
-      "poi": 1243
-     },
-     {
-      "strike": 90.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0003,
-      "net_gex_B": -0.0003,
-      "coi": 11905,
-      "poi": 36380
-     },
-     {
-      "strike": 91.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 113,
-      "poi": 1327
-     },
-     {
-      "strike": 92.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 269,
-      "poi": 1475
-     },
-     {
-      "strike": 92.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0025,
-      "net_gex_B": -0.0025,
-      "coi": 15243,
-      "poi": 20897
-     },
-     {
-      "strike": 93.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.001,
-      "net_gex_B": -0.001,
-      "coi": 2583,
-      "poi": 1495
-     },
-     {
-      "strike": 94.0,
-      "call_gex_B": 0.0002,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0002,
-      "coi": 7425,
-      "poi": 892
-     },
-     {
-      "strike": 95.0,
-      "call_gex_B": 0.0018,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0018,
-      "coi": 36915,
-      "poi": 17159
-     },
-     {
-      "strike": 96.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2261,
-      "poi": 1003
-     },
-     {
-      "strike": 97.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1692,
-      "poi": 135
-     },
-     {
-      "strike": 97.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 17033,
-      "poi": 9949
-     },
-     {
-      "strike": 98.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 990,
-      "poi": 39
-     },
-     {
-      "strike": 99.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 929,
-      "poi": 14
-     },
-     {
-      "strike": 100.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 36021,
-      "poi": 4182
-     },
-     {
-      "strike": 101.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 881,
-      "poi": 2
-     },
-     {
-      "strike": 102.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1406,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "KO closed $93.38. It sits 0.9 expected moves below its flip at $93.46. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 93 wall below the flip, not support; resistance at the 95 wall.",
     "sector5": true,
     "watch": false,
     "trial": {
      "joined": "2026-11-24",
-     "clean_streak": 1,
+     "clean_streak": 0,
      "join_from": "2026-11-23",
      "needs": 3
     },
     "earn": {
-     "date": "2027-02-08",
+     "date": "2027-01-28",
      "hour": "amc",
      "past": false
     }
@@ -10203,7 +8192,7 @@
     "level": 7300,
     "net_gex_B": -12.7,
     "asof": "2026-12-21 05:20 UTC",
-    "stale_days": 0,
+    "stale_days": 1,
     "close": null,
     "close_date": null,
     "pct_to_resist": 0.7,
@@ -13097,7 +11086,7 @@
     "level": null,
     "net_gex_B": -0.01,
     "asof": "2026-11-19 05:02 UTC",
-    "stale_days": 32,
+    "stale_days": 33,
     "close": null,
     "close_date": null,
     "pct_to_resist": 4.1,
@@ -13326,7 +11315,7 @@
     "level": 1050,
     "net_gex_B": -0.03,
     "asof": "2026-12-14 05:22 UTC",
-    "stale_days": 7,
+    "stale_days": 8,
     "close": 1049.5,
     "close_date": "2026-12-11",
     "pct_to_resist": 0.0,
@@ -13360,7 +11349,7 @@
     "level": 270,
     "net_gex_B": -0.02,
     "asof": "2026-11-19 05:03 UTC",
-    "stale_days": 32,
+    "stale_days": 33,
     "close": null,
     "close_date": null,
     "pct_to_resist": 2.3,
@@ -13739,233 +11728,6 @@
     }
    },
    {
-    "ticker": "MCD",
-    "spot": 282.6,
-    "support": 280.0,
-    "flip": 282.71,
-    "resist": 285.0,
-    "em": 0.04,
-    "em_src": "atm_iv",
-    "dist_flip_em": -3.0,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.02,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.8,
-    "pct_to_support": -0.9,
-    "src": "phoenix",
-    "support_tiered": [
-     280.0,
-     275.0,
-     255.0
-    ],
-    "resist_tiered": [
-     290.0,
-     285.0,
-     300.0
-    ],
-    "rolloff_friday_B": -0.0,
-    "rolloff_opex_B": 0.0,
-    "contracts": 428,
-    "profile": [
-     {
-      "strike": 255.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1412,
-      "poi": 2654
-     },
-     {
-      "strike": 257.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 56
-     },
-     {
-      "strike": 260.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5009,
-      "poi": 5763
-     },
-     {
-      "strike": 262.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1,
-      "poi": 74
-     },
-     {
-      "strike": 265.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1083,
-      "poi": 2604
-     },
-     {
-      "strike": 267.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 37
-     },
-     {
-      "strike": 270.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5946,
-      "poi": 6308
-     },
-     {
-      "strike": 272.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 10,
-      "poi": 197
-     },
-     {
-      "strike": 275.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2285,
-      "poi": 1492
-     },
-     {
-      "strike": 277.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 28,
-      "poi": 275
-     },
-     {
-      "strike": 280.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0004,
-      "net_gex_B": -0.0004,
-      "coi": 11469,
-      "poi": 7789
-     },
-     {
-      "strike": 282.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.011,
-      "net_gex_B": -0.011,
-      "coi": 128,
-      "poi": 143
-     },
-     {
-      "strike": 285.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 2792,
-      "poi": 1664
-     },
-     {
-      "strike": 287.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 170,
-      "poi": 109
-     },
-     {
-      "strike": 290.0,
-      "call_gex_B": 0.0004,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0004,
-      "coi": 7830,
-      "poi": 1906
-     },
-     {
-      "strike": 292.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 260,
-      "poi": 0
-     },
-     {
-      "strike": 295.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3781,
-      "poi": 313
-     },
-     {
-      "strike": 297.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 118,
-      "poi": 0
-     },
-     {
-      "strike": 300.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 13995,
-      "poi": 1549
-     },
-     {
-      "strike": 302.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 55,
-      "poi": 0
-     },
-     {
-      "strike": 305.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2529,
-      "poi": 45
-     },
-     {
-      "strike": 310.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 6839,
-      "poi": 452
-     }
-    ],
-    "flip_wide": false,
-    "read": "MCD closed $282.60. It sits 3.0 expected moves below its flip at $282.71. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 280 wall below the flip, not support; resistance at the 285 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-09",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
     "ticker": "BA",
     "spot": 156.6,
     "support": 155.0,
@@ -14156,364 +11918,6 @@
     },
     "earn": {
      "date": "2027-01-25",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "VZ",
-    "spot": 50.11,
-    "support": 49.0,
-    "flip": 50.21,
-    "resist": 51.0,
-    "em": 0.02,
-    "em_src": "atm_iv",
-    "dist_flip_em": -4.0,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.01,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 1.8,
-    "pct_to_support": -2.2,
-    "src": "phoenix",
-    "support_tiered": [
-     49.0,
-     48.0,
-     47.0
-    ],
-    "resist_tiered": [
-     51.0,
-     55.0,
-     52.0
-    ],
-    "rolloff_friday_B": 0.001,
-    "rolloff_opex_B": -0.008,
-    "contracts": 371,
-    "profile": [
-     {
-      "strike": 45.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 23,
-      "poi": 170
-     },
-     {
-      "strike": 46.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 10192,
-      "poi": 19765
-     },
-     {
-      "strike": 46.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 29,
-      "poi": 541
-     },
-     {
-      "strike": 47.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 30577,
-      "poi": 21743
-     },
-     {
-      "strike": 47.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1226,
-      "poi": 766
-     },
-     {
-      "strike": 48.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 30190,
-      "poi": 7475
-     },
-     {
-      "strike": 48.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 691,
-      "poi": 69
-     },
-     {
-      "strike": 49.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 18549,
-      "poi": 3333
-     },
-     {
-      "strike": 49.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 337,
-      "poi": 8
-     },
-     {
-      "strike": 50.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0145,
-      "net_gex_B": -0.0145,
-      "coi": 69448,
-      "poi": 10190
-     },
-     {
-      "strike": 51.0,
-      "call_gex_B": 0.0006,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0006,
-      "coi": 6772,
-      "poi": 13
-     },
-     {
-      "strike": 52.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2493,
-      "poi": 31
-     },
-     {
-      "strike": 52.5,
-      "call_gex_B": 0.0005,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0005,
-      "coi": 35567,
-      "poi": 1342
-     },
-     {
-      "strike": 53.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 321,
-      "poi": 8
-     },
-     {
-      "strike": 54.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 33,
-      "poi": 16
-     },
-     {
-      "strike": 55.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 26946,
-      "poi": 1098
-     }
-    ],
-    "flip_wide": false,
-    "read": "VZ closed $50.11. It sits 4.0 expected moves below its flip at $50.21. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 49 wall below the flip, not support; resistance at the 51 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-28",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "CVX",
-    "spot": 200.57,
-    "support": 200.0,
-    "flip": 200.97,
-    "resist": 202.5,
-    "em": 0.1,
-    "em_src": "atm_iv",
-    "dist_flip_em": -4.1,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.02,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 1.0,
-    "pct_to_support": -0.3,
-    "src": "phoenix",
-    "support_tiered": [
-     200.0,
-     195.0,
-     190.0
-    ],
-    "resist_tiered": [
-     210.0,
-     205.0,
-     220.0
-    ],
-    "rolloff_friday_B": -0.0,
-    "rolloff_opex_B": -0.012,
-    "contracts": 313,
-    "profile": [
-     {
-      "strike": 182.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 30
-     },
-     {
-      "strike": 185.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 9396,
-      "poi": 20562
-     },
-     {
-      "strike": 187.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3,
-      "poi": 139
-     },
-     {
-      "strike": 190.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 4906,
-      "poi": 11872
-     },
-     {
-      "strike": 192.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 545,
-      "poi": 392
-     },
-     {
-      "strike": 195.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 8633,
-      "poi": 9078
-     },
-     {
-      "strike": 197.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2572,
-      "poi": 27
-     },
-     {
-      "strike": 200.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0147,
-      "net_gex_B": -0.0147,
-      "coi": 14742,
-      "poi": 12927
-     },
-     {
-      "strike": 202.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 181,
-      "poi": 158
-     },
-     {
-      "strike": 205.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 989,
-      "poi": 533
-     },
-     {
-      "strike": 207.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 395,
-      "poi": 12
-     },
-     {
-      "strike": 210.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 24174,
-      "poi": 11043
-     },
-     {
-      "strike": 212.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 132,
-      "poi": 0
-     },
-     {
-      "strike": 215.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1773,
-      "poi": 52
-     },
-     {
-      "strike": 217.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 21,
-      "poi": 0
-     },
-     {
-      "strike": 220.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 16824,
-      "poi": 3684
-     }
-    ],
-    "flip_wide": false,
-    "read": "CVX closed $200.57. It sits 4.1 expected moves below its flip at $200.97. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 200 wall below the flip, not support; resistance at the 202.50 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-01-28",
      "hour": "amc",
      "past": false
     }
@@ -14754,273 +12158,6 @@
     }
    },
    {
-    "ticker": "HD",
-    "spot": 332.2,
-    "support": 330.0,
-    "flip": 332.7,
-    "resist": 335.0,
-    "em": 0.08,
-    "em_src": "atm_iv",
-    "dist_flip_em": -6.2,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 0.8,
-    "pct_to_support": -0.7,
-    "src": "phoenix",
-    "support_tiered": [
-     330.0,
-     325.0,
-     320.0
-    ],
-    "resist_tiered": [
-     340.0,
-     335.0,
-     350.0
-    ],
-    "rolloff_friday_B": -0.0,
-    "rolloff_opex_B": -0.001,
-    "contracts": 572,
-    "profile": [
-     {
-      "strike": 300.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1291,
-      "poi": 7843
-     },
-     {
-      "strike": 302.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 13
-     },
-     {
-      "strike": 305.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 114,
-      "poi": 2119
-     },
-     {
-      "strike": 307.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 0,
-      "poi": 20
-     },
-     {
-      "strike": 310.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2755,
-      "poi": 5837
-     },
-     {
-      "strike": 312.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 25,
-      "poi": 53
-     },
-     {
-      "strike": 315.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 311,
-      "poi": 2220
-     },
-     {
-      "strike": 317.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 30,
-      "poi": 7
-     },
-     {
-      "strike": 320.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2666,
-      "poi": 10942
-     },
-     {
-      "strike": 322.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3,
-      "poi": 34
-     },
-     {
-      "strike": 325.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 687,
-      "poi": 1989
-     },
-     {
-      "strike": 327.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 123,
-      "poi": 17
-     },
-     {
-      "strike": 330.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0008,
-      "net_gex_B": -0.0008,
-      "coi": 4820,
-      "poi": 6984
-     },
-     {
-      "strike": 332.5,
-      "call_gex_B": 0.0016,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0016,
-      "coi": 109,
-      "poi": 29
-     },
-     {
-      "strike": 335.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 1261,
-      "poi": 1246
-     },
-     {
-      "strike": 337.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 72,
-      "poi": 14
-     },
-     {
-      "strike": 340.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 2874,
-      "poi": 3153
-     },
-     {
-      "strike": 342.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 26,
-      "poi": 6
-     },
-     {
-      "strike": 345.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 889,
-      "poi": 1268
-     },
-     {
-      "strike": 347.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 38,
-      "poi": 6
-     },
-     {
-      "strike": 350.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 7330,
-      "poi": 5400
-     },
-     {
-      "strike": 352.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 31,
-      "poi": 0
-     },
-     {
-      "strike": 355.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 1120,
-      "poi": 1128
-     },
-     {
-      "strike": 357.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 46,
-      "poi": 0
-     },
-     {
-      "strike": 360.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 8973,
-      "poi": 2209
-     },
-     {
-      "strike": 362.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 12,
-      "poi": 0
-     },
-     {
-      "strike": 365.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2603,
-      "poi": 136
-     }
-    ],
-    "flip_wide": false,
-    "read": "HD closed $332.20. It sits 6.2 expected moves below its flip at $332.70. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 330 wall below the flip, not support; resistance at the 335 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-23",
-     "hour": "bmo",
-     "past": false
-    }
-   },
-   {
     "ticker": "IBIT",
     "spot": 26.07,
     "support": 26.0,
@@ -15145,647 +12282,6 @@
     ],
     "flip_wide": false,
     "read": "IBIT closed $26.07, pressing its 26 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $7.53 higher at $33.60."
-   },
-   {
-    "ticker": "NEM",
-    "spot": 106.12,
-    "support": 105.0,
-    "flip": 106.47,
-    "resist": 110.0,
-    "em": 0.03,
-    "em_src": "atm_iv",
-    "dist_flip_em": -13.4,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.0,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 3.7,
-    "pct_to_support": -1.1,
-    "src": "phoenix",
-    "support_tiered": [
-     105.0,
-     100.0,
-     95.0
-    ],
-    "resist_tiered": [
-     110.0,
-     115.0,
-     120.0
-    ],
-    "rolloff_friday_B": -0.0,
-    "rolloff_opex_B": -0.003,
-    "contracts": 489,
-    "profile": [
-     {
-      "strike": 96.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 34,
-      "poi": 202
-     },
-     {
-      "strike": 97.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 28,
-      "poi": 135
-     },
-     {
-      "strike": 97.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 615,
-      "poi": 3423
-     },
-     {
-      "strike": 98.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 46,
-      "poi": 247
-     },
-     {
-      "strike": 99.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 32,
-      "poi": 60
-     },
-     {
-      "strike": 100.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 5718,
-      "poi": 22615
-     },
-     {
-      "strike": 101.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 98,
-      "poi": 201
-     },
-     {
-      "strike": 102.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 129,
-      "poi": 111
-     },
-     {
-      "strike": 103.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 131,
-      "poi": 78
-     },
-     {
-      "strike": 104.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 40,
-      "poi": 40
-     },
-     {
-      "strike": 105.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0041,
-      "net_gex_B": -0.0041,
-      "coi": 4435,
-      "poi": 14550
-     },
-     {
-      "strike": 106.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0002,
-      "net_gex_B": -0.0002,
-      "coi": 122,
-      "poi": 61
-     },
-     {
-      "strike": 107.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 148,
-      "poi": 86
-     },
-     {
-      "strike": 108.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 164,
-      "poi": 136
-     },
-     {
-      "strike": 109.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 139,
-      "poi": 170
-     },
-     {
-      "strike": 110.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 8663,
-      "poi": 8153
-     },
-     {
-      "strike": 111.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 193,
-      "poi": 241
-     },
-     {
-      "strike": 112.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 98,
-      "poi": 239
-     },
-     {
-      "strike": 113.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 134,
-      "poi": 22
-     },
-     {
-      "strike": 114.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 179,
-      "poi": 33
-     },
-     {
-      "strike": 115.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 11971,
-      "poi": 12787
-     },
-     {
-      "strike": 116.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 91,
-      "poi": 223
-     }
-    ],
-    "flip_wide": false,
-    "read": "NEM closed $106.12. It sits 13.4 expected moves below its flip at $106.47. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 105 wall below the flip, not support; resistance at the 110 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-17",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "TMUS",
-    "spot": 164.96,
-    "support": 160.0,
-    "flip": 165.13,
-    "resist": 170.0,
-    "em": 0.01,
-    "em_src": "atm_iv",
-    "dist_flip_em": -16.3,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": 0.16,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 3.1,
-    "pct_to_support": -3.0,
-    "src": "phoenix",
-    "support_tiered": [
-     160.0,
-     155.0,
-     150.0
-    ],
-    "resist_tiered": [
-     170.0,
-     175.0,
-     180.0
-    ],
-    "rolloff_friday_B": 0.001,
-    "rolloff_opex_B": 0.081,
-    "contracts": 303,
-    "profile": [
-     {
-      "strike": 149.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 15
-     },
-     {
-      "strike": 150.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1900,
-      "poi": 4211
-     },
-     {
-      "strike": 152.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1,
-      "poi": 56
-     },
-     {
-      "strike": 155.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3152,
-      "poi": 3071
-     },
-     {
-      "strike": 157.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 332,
-      "poi": 27
-     },
-     {
-      "strike": 160.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 4502,
-      "poi": 3772
-     },
-     {
-      "strike": 162.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 37,
-      "poi": 4
-     },
-     {
-      "strike": 165.0,
-      "call_gex_B": 0.1361,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.1361,
-      "coi": 2219,
-      "poi": 6876
-     },
-     {
-      "strike": 167.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 172,
-      "poi": 3
-     },
-     {
-      "strike": 170.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 2902,
-      "poi": 2892
-     },
-     {
-      "strike": 172.5,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 16,
-      "poi": 0
-     },
-     {
-      "strike": 175.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 3242,
-      "poi": 1831
-     },
-     {
-      "strike": 180.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 6819,
-      "poi": 878
-     }
-    ],
-    "flip_wide": false,
-    "read": "TMUS closed $164.96. It sits 16.3 expected moves below its flip at $165.13. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 160 wall below the flip, not support; resistance at the 170 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-09",
-     "hour": "amc",
-     "past": false
-    }
-   },
-   {
-    "ticker": "MRK",
-    "spot": 136.02,
-    "support": 135.0,
-    "flip": 136.28,
-    "resist": 140.0,
-    "em": 0.01,
-    "em_src": "atm_iv",
-    "dist_flip_em": -30.2,
-    "regime": "red",
-    "status": "",
-    "level": null,
-    "net_gex_B": -0.02,
-    "asof": "2026-12-21",
-    "stale_days": 0,
-    "close": null,
-    "close_date": null,
-    "pct_to_resist": 2.9,
-    "pct_to_support": -0.7,
-    "src": "phoenix",
-    "support_tiered": [
-     135.0,
-     130.0,
-     120.0
-    ],
-    "resist_tiered": [
-     140.0,
-     150.0,
-     145.0
-    ],
-    "rolloff_friday_B": -0.006,
-    "rolloff_opex_B": -0.0,
-    "contracts": 417,
-    "profile": [
-     {
-      "strike": 124.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 44
-     },
-     {
-      "strike": 125.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 3820,
-      "poi": 9767
-     },
-     {
-      "strike": 126.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 0,
-      "poi": 73
-     },
-     {
-      "strike": 127.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2,
-      "poi": 183
-     },
-     {
-      "strike": 128.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 2,
-      "poi": 89
-     },
-     {
-      "strike": 129.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 1,
-      "poi": 310
-     },
-     {
-      "strike": 130.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0001,
-      "net_gex_B": -0.0001,
-      "coi": 5974,
-      "poi": 13244
-     },
-     {
-      "strike": 131.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 11,
-      "poi": 87
-     },
-     {
-      "strike": 132.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 7,
-      "poi": 105
-     },
-     {
-      "strike": 133.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 128,
-      "poi": 691
-     },
-     {
-      "strike": 134.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0,
-      "net_gex_B": -0.0,
-      "coi": 44,
-      "poi": 49
-     },
-     {
-      "strike": 135.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0014,
-      "net_gex_B": -0.0014,
-      "coi": 5446,
-      "poi": 13161
-     },
-     {
-      "strike": 136.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": -0.0155,
-      "net_gex_B": -0.0155,
-      "coi": 248,
-      "poi": 99
-     },
-     {
-      "strike": 137.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 147,
-      "poi": 237
-     },
-     {
-      "strike": 138.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 122,
-      "poi": 177
-     },
-     {
-      "strike": 139.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 288,
-      "poi": 124
-     },
-     {
-      "strike": 140.0,
-      "call_gex_B": 0.0001,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0001,
-      "coi": 6758,
-      "poi": 9498
-     },
-     {
-      "strike": 141.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 461,
-      "poi": 123
-     },
-     {
-      "strike": 142.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 247,
-      "poi": 190
-     },
-     {
-      "strike": 143.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 522,
-      "poi": 29
-     },
-     {
-      "strike": 144.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 615,
-      "poi": 84
-     },
-     {
-      "strike": 145.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 15094,
-      "poi": 4654
-     },
-     {
-      "strike": 146.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 555,
-      "poi": 38
-     },
-     {
-      "strike": 147.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 564,
-      "poi": 42
-     },
-     {
-      "strike": 148.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 664,
-      "poi": 12
-     },
-     {
-      "strike": 149.0,
-      "call_gex_B": 0.0,
-      "put_gex_B": 0.0,
-      "net_gex_B": 0.0,
-      "coi": 156,
-      "poi": 0
-     }
-    ],
-    "flip_wide": false,
-    "read": "MRK closed $136.02. It sits 30.2 expected moves below its flip at $136.28. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 135 wall below the flip, not support; resistance at the 140 wall.",
-    "sector5": true,
-    "watch": false,
-    "trial": {
-     "joined": "2026-11-24",
-     "clean_streak": 1,
-     "join_from": "2026-11-23",
-     "needs": 3
-    },
-    "earn": {
-     "date": "2027-02-02",
-     "hour": "amc",
-     "past": false
-    }
    }
   ]
  },
@@ -15959,7 +12455,7 @@
    "level": 170,
    "net_gex_B": 0.09,
    "asof": "2026-12-10 05:22 UTC",
-   "stale_days": 11,
+   "stale_days": 12,
    "close": 170.38,
    "close_date": "2026-12-09",
    "pct_to_resist": 2.7,
@@ -16279,6 +12775,40 @@
    }
   },
   {
+   "ticker": "GE",
+   "spot": 321.13,
+   "support": 320,
+   "flip": 299.34,
+   "resist": 330,
+   "em": 4.82,
+   "em_src": "1.5% stand-in",
+   "dist_flip_em": 4.5,
+   "regime": "green",
+   "status": "AT WALL",
+   "level": 320,
+   "net_gex_B": 0.02,
+   "asof": "2026-12-18 05:23 UTC",
+   "stale_days": 4,
+   "close": 321.13,
+   "close_date": "2026-12-17",
+   "pct_to_resist": 2.8,
+   "pct_to_support": -0.4,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-01-20",
+    "hour": "amc",
+    "past": false
+   }
+  },
+  {
    "ticker": "SPCX",
    "spot": 154.56,
    "support": 150.0,
@@ -16495,7 +13025,7 @@
    "level": 1380,
    "net_gex_B": 0.05,
    "asof": "2026-12-10 05:22 UTC",
-   "stale_days": 11,
+   "stale_days": 12,
    "close": 1379.07,
    "close_date": "2026-12-09",
    "pct_to_resist": 0.1,
@@ -16529,7 +13059,7 @@
    "level": 280,
    "net_gex_B": 0.01,
    "asof": "2026-12-16 05:23 UTC",
-   "stale_days": 5,
+   "stale_days": 6,
    "close": 280.92,
    "close_date": "2026-12-15",
    "pct_to_resist": 1.5,
@@ -16555,7 +13085,7 @@
    "level": 645,
    "net_gex_B": 0.05,
    "asof": "2026-11-19 05:02 UTC",
-   "stale_days": 32,
+   "stale_days": 33,
    "close": null,
    "close_date": null,
    "pct_to_resist": 0.3,
@@ -17078,6 +13608,74 @@
    }
   },
   {
+   "ticker": "TMUS",
+   "spot": 164.03,
+   "support": 160,
+   "flip": 155.15,
+   "resist": 165,
+   "em": 4.56,
+   "em_src": "options",
+   "dist_flip_em": 1.9,
+   "regime": "green",
+   "status": "AT WALL",
+   "level": 165,
+   "net_gex_B": 0.0,
+   "asof": "2026-11-18 19:21 UTC",
+   "stale_days": 34,
+   "close": null,
+   "close_date": null,
+   "pct_to_resist": 0.6,
+   "pct_to_support": -2.5,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-02-09",
+    "hour": "amc",
+    "past": false
+   }
+  },
+  {
+   "ticker": "RTX",
+   "spot": 194.69,
+   "support": 190,
+   "flip": 190.74,
+   "resist": 195,
+   "em": 4.45,
+   "em_src": "options",
+   "dist_flip_em": 0.9,
+   "regime": "amber",
+   "status": "AT WALL",
+   "level": 195,
+   "net_gex_B": 0.01,
+   "asof": "2026-12-03 05:03 UTC",
+   "stale_days": 19,
+   "close": null,
+   "close_date": null,
+   "pct_to_resist": 0.2,
+   "pct_to_support": -2.4,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-01-26",
+    "hour": "",
+    "past": false
+   }
+  },
+  {
    "ticker": "MRVL",
    "spot": 175.57,
    "support": 175.0,
@@ -17489,7 +14087,7 @@
    "level": 140,
    "net_gex_B": -0.0,
    "asof": "2026-12-10 05:22 UTC",
-   "stale_days": 11,
+   "stale_days": 12,
    "close": 139.07,
    "close_date": "2026-12-09",
    "pct_to_resist": 0.7,
@@ -17523,7 +14121,7 @@
    "level": 7300,
    "net_gex_B": -12.7,
    "asof": "2026-12-21 05:20 UTC",
-   "stale_days": 0,
+   "stale_days": 1,
    "close": null,
    "close_date": null,
    "pct_to_resist": 0.7,
@@ -20174,7 +16772,7 @@
    "level": 1050,
    "net_gex_B": -0.03,
    "asof": "2026-12-14 05:22 UTC",
-   "stale_days": 7,
+   "stale_days": 8,
    "close": 1049.5,
    "close_date": "2026-12-11",
    "pct_to_resist": 0.0,
@@ -20319,615 +16917,6 @@
    ],
    "flip_wide": false,
    "read": "IBIT closed $26.07, pressing its 26 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $7.53 higher at $33.60."
-  },
-  {
-   "ticker": "RTX",
-   "spot": 201.7,
-   "support": 200.0,
-   "flip": 201.6,
-   "resist": 202.5,
-   "em": 0.2,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.5,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 201.59668929680825,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.4,
-   "pct_to_support": -0.8,
-   "src": "phoenix",
-   "support_tiered": [
-    200.0,
-    175.0,
-    195.0
-   ],
-   "resist_tiered": [
-    202.5,
-    210.0,
-    220.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 328,
-   "profile": [
-    {
-     "strike": 185.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 791,
-     "poi": 4015
-    },
-    {
-     "strike": 187.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 0,
-     "poi": 57
-    },
-    {
-     "strike": 190.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 2024,
-     "poi": 5025
-    },
-    {
-     "strike": 192.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 0,
-     "poi": 315
-    },
-    {
-     "strike": 195.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 1433,
-     "poi": 3328
-    },
-    {
-     "strike": 197.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 603,
-     "poi": 523
-    },
-    {
-     "strike": 200.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.001,
-     "net_gex_B": -0.001,
-     "coi": 6745,
-     "poi": 4018
-    },
-    {
-     "strike": 202.5,
-     "call_gex_B": 0.0003,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0003,
-     "coi": 420,
-     "poi": 24
-    },
-    {
-     "strike": 205.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 209,
-     "poi": 87
-    },
-    {
-     "strike": 207.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 82,
-     "poi": 5
-    },
-    {
-     "strike": 210.0,
-     "call_gex_B": 0.0001,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0001,
-     "coi": 9156,
-     "poi": 2279
-    },
-    {
-     "strike": 212.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 60,
-     "poi": 0
-    },
-    {
-     "strike": 215.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 891,
-     "poi": 36
-    },
-    {
-     "strike": 217.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 28,
-     "poi": 0
-    },
-    {
-     "strike": 220.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 8319,
-     "poi": 906
-    }
-   ],
-   "flip_wide": false,
-   "read": "RTX closed $201.70. It sits 0.5 expected moves above its flip at $201.60. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 200 wall, resistance at the 202.50 wall.",
-   "sector5": true,
-   "watch": false,
-   "trial": {
-    "joined": "2026-11-24",
-    "clean_streak": 1,
-    "join_from": "2026-11-23",
-    "needs": 3
-   },
-   "earn": {
-    "date": "2027-01-26",
-    "hour": "",
-    "past": false
-   }
-  },
-  {
-   "ticker": "IBM",
-   "spot": 276.58,
-   "support": 275.0,
-   "flip": 276.64,
-   "resist": 280.0,
-   "em": 0.14,
-   "em_src": "atm_iv",
-   "dist_flip_em": -0.5,
-   "regime": "red",
-   "status": "NEAR FLIP",
-   "level": 276.64464320981114,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.2,
-   "pct_to_support": -0.6,
-   "src": "phoenix",
-   "support_tiered": [
-    275.0,
-    270.0,
-    260.0
-   ],
-   "resist_tiered": [
-    280.0,
-    285.0,
-    310.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.001,
-   "contracts": 628,
-   "profile": [
-    {
-     "strike": 250.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 4200,
-     "poi": 7920
-    },
-    {
-     "strike": 252.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 4,
-     "poi": 55
-    },
-    {
-     "strike": 255.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 4291,
-     "poi": 4182
-    },
-    {
-     "strike": 257.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 13,
-     "poi": 235
-    },
-    {
-     "strike": 260.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 11931,
-     "poi": 6080
-    },
-    {
-     "strike": 262.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 72,
-     "poi": 83
-    },
-    {
-     "strike": 265.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 4040,
-     "poi": 2079
-    },
-    {
-     "strike": 267.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 123,
-     "poi": 86
-    },
-    {
-     "strike": 270.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0001,
-     "net_gex_B": -0.0001,
-     "coi": 9620,
-     "poi": 4320
-    },
-    {
-     "strike": 272.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 155,
-     "poi": 22
-    },
-    {
-     "strike": 275.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.001,
-     "net_gex_B": -0.001,
-     "coi": 5693,
-     "poi": 2388
-    },
-    {
-     "strike": 277.5,
-     "call_gex_B": 0.0001,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0001,
-     "coi": 103,
-     "poi": 34
-    },
-    {
-     "strike": 280.0,
-     "call_gex_B": 0.0017,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0017,
-     "coi": 11244,
-     "poi": 3995
-    },
-    {
-     "strike": 282.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 162,
-     "poi": 28
-    },
-    {
-     "strike": 285.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 6612,
-     "poi": 1487
-    },
-    {
-     "strike": 287.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 80,
-     "poi": 49
-    },
-    {
-     "strike": 290.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 6301,
-     "poi": 1823
-    },
-    {
-     "strike": 292.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 135,
-     "poi": 0
-    },
-    {
-     "strike": 295.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 3591,
-     "poi": 161
-    },
-    {
-     "strike": 297.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 55,
-     "poi": 2
-    },
-    {
-     "strike": 300.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 19350,
-     "poi": 3053
-    },
-    {
-     "strike": 302.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 9,
-     "poi": 0
-    }
-   ],
-   "flip_wide": false,
-   "read": "IBM closed $276.58. It sits 0.5 expected moves below its flip at $276.64. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 275 wall below the flip, not support; resistance at the 280 wall.",
-   "earn": {
-    "date": "2027-01-26",
-    "hour": "amc",
-    "past": false
-   }
-  },
-  {
-   "ticker": "KO",
-   "spot": 93.38,
-   "support": 93.0,
-   "flip": 93.46,
-   "resist": 95.0,
-   "em": 0.09,
-   "em_src": "atm_iv",
-   "dist_flip_em": -0.9,
-   "regime": "red",
-   "status": "NEAR FLIP",
-   "level": 93.45821151920845,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.7,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    93.0,
-    90.0,
-    92.0
-   ],
-   "resist_tiered": [
-    95.0,
-    94.0,
-    100.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": -0.0,
-   "contracts": 397,
-   "profile": [
-    {
-     "strike": 85.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 13730,
-     "poi": 23662
-    },
-    {
-     "strike": 86.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 2,
-     "poi": 147
-    },
-    {
-     "strike": 87.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 26,
-     "poi": 254
-    },
-    {
-     "strike": 87.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0001,
-     "net_gex_B": -0.0001,
-     "coi": 15448,
-     "poi": 29607
-    },
-    {
-     "strike": 88.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 17,
-     "poi": 982
-    },
-    {
-     "strike": 89.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 48,
-     "poi": 1243
-    },
-    {
-     "strike": 90.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0003,
-     "net_gex_B": -0.0003,
-     "coi": 11905,
-     "poi": 36380
-    },
-    {
-     "strike": 91.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0,
-     "net_gex_B": -0.0,
-     "coi": 113,
-     "poi": 1327
-    },
-    {
-     "strike": 92.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0001,
-     "net_gex_B": -0.0001,
-     "coi": 269,
-     "poi": 1475
-    },
-    {
-     "strike": 92.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.0025,
-     "net_gex_B": -0.0025,
-     "coi": 15243,
-     "poi": 20897
-    },
-    {
-     "strike": 93.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": -0.001,
-     "net_gex_B": -0.001,
-     "coi": 2583,
-     "poi": 1495
-    },
-    {
-     "strike": 94.0,
-     "call_gex_B": 0.0002,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0002,
-     "coi": 7425,
-     "poi": 892
-    },
-    {
-     "strike": 95.0,
-     "call_gex_B": 0.0018,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0018,
-     "coi": 36915,
-     "poi": 17159
-    },
-    {
-     "strike": 96.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 2261,
-     "poi": 1003
-    },
-    {
-     "strike": 97.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 1692,
-     "poi": 135
-    },
-    {
-     "strike": 97.5,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 17033,
-     "poi": 9949
-    },
-    {
-     "strike": 98.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 990,
-     "poi": 39
-    },
-    {
-     "strike": 99.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 929,
-     "poi": 14
-    },
-    {
-     "strike": 100.0,
-     "call_gex_B": 0.0001,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0001,
-     "coi": 36021,
-     "poi": 4182
-    },
-    {
-     "strike": 101.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 881,
-     "poi": 2
-    },
-    {
-     "strike": 102.0,
-     "call_gex_B": 0.0,
-     "put_gex_B": 0.0,
-     "net_gex_B": 0.0,
-     "coi": 1406,
-     "poi": 0
-    }
-   ],
-   "flip_wide": false,
-   "read": "KO closed $93.38. It sits 0.9 expected moves below its flip at $93.46. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 93 wall below the flip, not support; resistance at the 95 wall.",
-   "sector5": true,
-   "watch": false,
-   "trial": {
-    "joined": "2026-11-24",
-    "clean_streak": 1,
-    "join_from": "2026-11-23",
-    "needs": 3
-   },
-   "earn": {
-    "date": "2027-02-08",
-    "hour": "amc",
-    "past": false
-   }
   },
   {
    "ticker": "PLTR",
@@ -21122,7 +17111,7 @@
    "level": 580,
    "net_gex_B": 0.12,
    "asof": "2026-12-10 05:22 UTC",
-   "stale_days": 11,
+   "stale_days": 12,
    "close": 573.98,
    "close_date": "2026-12-09",
    "pct_to_resist": 1.0,
@@ -21151,7 +17140,7 @@
    "level": 235,
    "net_gex_B": 0.01,
    "asof": "2026-12-18 05:21 UTC",
-   "stale_days": 3,
+   "stale_days": 4,
    "close": 233.97,
    "close_date": "2026-12-17",
    "pct_to_resist": 0.4,
@@ -21826,6 +17815,40 @@
    }
   },
   {
+   "ticker": "V",
+   "spot": 410.81,
+   "support": 400,
+   "flip": 380.98,
+   "resist": 415,
+   "em": 6.16,
+   "em_src": "1.5% stand-in",
+   "dist_flip_em": 4.8,
+   "regime": "green",
+   "status": "NEARING WALL",
+   "level": 415,
+   "net_gex_B": 0.05,
+   "asof": "2026-12-10 05:22 UTC",
+   "stale_days": 12,
+   "close": 410.81,
+   "close_date": "2026-12-09",
+   "pct_to_resist": 1.0,
+   "pct_to_support": -2.6,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-01-27",
+    "hour": "",
+    "past": false
+   }
+  },
+  {
    "ticker": "SO",
    "spot": 92.9,
    "support": 92,
@@ -21839,7 +17862,7 @@
    "level": 92,
    "net_gex_B": 0.01,
    "asof": "2026-11-26 05:03 UTC",
-   "stale_days": 25,
+   "stale_days": 26,
    "close": null,
    "close_date": null,
    "pct_to_resist": 2.3,
@@ -22525,6 +18548,40 @@
    "read": "AMD closed $514.60, within a normal session\u2019s move of its 520 wall, about 0.3 expected moves below it (1.0% higher), where gamma concentrates and dealers sell into strength. It is not being pressed yet. Its flip sits $55.46 lower at $459.14, so the wall is the level in play.",
    "earn": {
     "date": "2027-02-01",
+    "hour": "amc",
+    "past": false
+   }
+  },
+  {
+   "ticker": "JNJ",
+   "spot": 276.65,
+   "support": 270,
+   "flip": 260.46,
+   "resist": 280,
+   "em": 5.35,
+   "em_src": "options",
+   "dist_flip_em": 3.0,
+   "regime": "green",
+   "status": "NEARING WALL",
+   "level": 280,
+   "net_gex_B": 0.05,
+   "asof": "2026-12-10 05:22 UTC",
+   "stale_days": 12,
+   "close": 276.65,
+   "close_date": "2026-12-09",
+   "pct_to_resist": 1.2,
+   "pct_to_support": -2.4,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-01-26",
     "hour": "amc",
     "past": false
    }
@@ -24500,6 +20557,40 @@
    }
   },
   {
+   "ticker": "HD",
+   "spot": 354.94,
+   "support": 350,
+   "flip": 338.52,
+   "resist": 360,
+   "em": 11.12,
+   "em_src": "options",
+   "dist_flip_em": 1.5,
+   "regime": "green",
+   "status": "NEARING WALL",
+   "level": 360,
+   "net_gex_B": 0.06,
+   "asof": "2026-12-10 05:21 UTC",
+   "stale_days": 12,
+   "close": 354.94,
+   "close_date": "2026-12-09",
+   "pct_to_resist": 1.4,
+   "pct_to_support": -1.4,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-02-23",
+    "hour": "bmo",
+    "past": false
+   }
+  },
+  {
    "ticker": "NVDA",
    "spot": 141.88,
    "support": 140.0,
@@ -25233,6 +21324,40 @@
    "earn": {
     "date": "2027-02-03",
     "hour": "",
+    "past": false
+   }
+  },
+  {
+   "ticker": "MCD",
+   "spot": 272.28,
+   "support": 270,
+   "flip": 267.72,
+   "resist": 275,
+   "em": 4.27,
+   "em_src": "options",
+   "dist_flip_em": 1.1,
+   "regime": "green",
+   "status": "NEARING WALL",
+   "level": 275,
+   "net_gex_B": 0.02,
+   "asof": "2026-12-10 05:21 UTC",
+   "stale_days": 12,
+   "close": 272.28,
+   "close_date": "2026-12-09",
+   "pct_to_resist": 1.0,
+   "pct_to_support": -0.8,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-02-09",
+    "hour": "amc",
     "past": false
    }
   },
@@ -26894,7 +23019,7 @@
    "level": 195,
    "net_gex_B": 0.0,
    "asof": "2026-11-19 05:02 UTC",
-   "stale_days": 32,
+   "stale_days": 33,
    "close": null,
    "close_date": null,
    "pct_to_resist": 1.2,
@@ -26915,6 +23040,74 @@
    }
   },
   {
+   "ticker": "MRK",
+   "spot": 136.15,
+   "support": 135,
+   "flip": 138.46,
+   "resist": 140,
+   "em": 3.27,
+   "em_src": "options",
+   "dist_flip_em": -0.7,
+   "regime": "red",
+   "status": "NEARING WALL",
+   "level": 135,
+   "net_gex_B": -0.0,
+   "asof": "2026-12-17 05:22 UTC",
+   "stale_days": 5,
+   "close": 136.15,
+   "close_date": "2026-12-16",
+   "pct_to_resist": 2.8,
+   "pct_to_support": -0.8,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-02-02",
+    "hour": "amc",
+    "past": false
+   }
+  },
+  {
+   "ticker": "CVX",
+   "spot": 196.88,
+   "support": 195,
+   "flip": 200.7,
+   "resist": 200,
+   "em": 4.56,
+   "em_src": "options",
+   "dist_flip_em": -0.8,
+   "regime": "red",
+   "status": "NEARING WALL",
+   "level": 200,
+   "net_gex_B": -0.02,
+   "asof": "2026-12-16 05:24 UTC",
+   "stale_days": 6,
+   "close": 196.88,
+   "close_date": "2026-12-15",
+   "pct_to_resist": 1.6,
+   "pct_to_support": -1.0,
+   "src": "phoenix",
+   "sector5": true,
+   "watch": false,
+   "trial": {
+    "joined": "2026-11-24",
+    "clean_streak": 0,
+    "join_from": "2026-11-23",
+    "needs": 3
+   },
+   "earn": {
+    "date": "2027-01-28",
+    "hour": "amc",
+    "past": false
+   }
+  },
+  {
    "ticker": "CEG",
    "spot": 264.01,
    "support": 260,
@@ -26928,7 +23121,7 @@
    "level": 270,
    "net_gex_B": -0.02,
    "asof": "2026-11-19 05:03 UTC",
-   "stale_days": 32,
+   "stale_days": 33,
    "close": null,
    "close_date": null,
    "pct_to_resist": 2.3,
@@ -29768,2881 +25961,6 @@
    ],
    "flip_wide": false,
    "read": "IWM closed $267.51. It sits 4.8 expected moves below its flip at $277.60. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 265 wall below the flip, not support; the 270 wall is also below the flip, high-energy rather than resistance."
-  },
-  "GLD": {
-   "ticker": "GLD",
-   "spot": 334.98,
-   "support": 330.0,
-   "flip": 347.79,
-   "resist": 340.0,
-   "em": 4.54,
-   "em_src": "atm_iv",
-   "dist_flip_em": -2.8,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.44,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.5,
-   "pct_to_support": -1.5,
-   "src": "phoenix",
-   "support_tiered": [
-    330.0,
-    320.0,
-    325.0
-   ],
-   "resist_tiered": [
-    350.0,
-    370.0,
-    360.0
-   ],
-   "rolloff_friday_B": 0.008,
-   "rolloff_opex_B": -0.362,
-   "contracts": 2213,
-   "flip_wide": false,
-   "read": "GLD closed $334.98. It sits 2.8 expected moves below its flip at $347.79. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 330 wall below the flip, not support; the 340 wall is also below the flip, high-energy rather than resistance."
-  },
-  "SLV": {
-   "ticker": "SLV",
-   "spot": 38.7,
-   "support": 38.0,
-   "flip": 37.5,
-   "resist": 40.0,
-   "em": 1.01,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.2,
-   "regime": "green",
-   "status": "NEARING WALL",
-   "level": 38.0,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 3.4,
-   "pct_to_support": -1.8,
-   "src": "phoenix",
-   "support_tiered": [
-    35.0,
-    37.0,
-    38.0
-   ],
-   "resist_tiered": [
-    40.0,
-    43.0,
-    42.0
-   ],
-   "rolloff_friday_B": 0.001,
-   "rolloff_opex_B": 0.006,
-   "contracts": 994,
-   "flip_wide": false,
-   "read": "SLV closed $38.70, 0.7 expected moves above its 38 wall, where dealers buy into weakness, so it tends to support. Its flip sits $37.50, 1.2 moves below."
-  },
-  "TLT": {
-   "ticker": "TLT",
-   "spot": 80.4,
-   "support": 80.0,
-   "flip": 79.73,
-   "resist": 81.0,
-   "em": 0.45,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.5,
-   "regime": "green",
-   "status": "NEARING WALL",
-   "level": 80.0,
-   "net_gex_B": 0.27,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.7,
-   "pct_to_support": -0.5,
-   "src": "phoenix",
-   "support_tiered": [
-    80.0,
-    78.0,
-    79.0
-   ],
-   "resist_tiered": [
-    82.0,
-    83.0,
-    85.0
-   ],
-   "rolloff_friday_B": 0.007,
-   "rolloff_opex_B": 0.111,
-   "contracts": 927,
-   "flip_wide": false,
-   "read": "TLT closed $80.40, 0.9 expected moves above its 80 wall, where dealers buy into weakness, so it tends to support. Its flip sits $79.73, 1.5 moves below."
-  },
-  "IEF": {
-   "ticker": "IEF",
-   "spot": 90.96,
-   "support": 90.0,
-   "flip": 88.47,
-   "resist": 92.0,
-   "em": 0.28,
-   "em_src": "atm_iv",
-   "dist_flip_em": 9.0,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.22,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.1,
-   "pct_to_support": -1.1,
-   "src": "phoenix",
-   "support_tiered": [
-    90.0,
-    89.0,
-    88.0
-   ],
-   "resist_tiered": [
-    93.0,
-    94.0,
-    92.0
-   ],
-   "rolloff_friday_B": -0.009,
-   "rolloff_opex_B": 0.023,
-   "contracts": 315,
-   "flip_wide": false,
-   "read": "IEF closed $90.96. It sits 9.0 expected moves above its flip at $88.47. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 90 wall, resistance at the 92 wall."
-  },
-  "LQD": {
-   "ticker": "LQD",
-   "spot": 103.2,
-   "support": 100.0,
-   "flip": 104.13,
-   "resist": 105.0,
-   "em": 0.29,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.2,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.36,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.7,
-   "pct_to_support": -3.1,
-   "src": "phoenix",
-   "support_tiered": [
-    100.0,
-    95.0,
-    90.0
-   ],
-   "resist_tiered": [
-    105.0,
-    110.0,
-    115.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.184,
-   "contracts": 336,
-   "flip_wide": false,
-   "read": "LQD closed $103.20. It sits 3.2 expected moves below its flip at $104.13. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 100 wall below the flip, not support; resistance at the 105 wall."
-  },
-  "EEM": {
-   "ticker": "EEM",
-   "spot": 57.23,
-   "support": 57.0,
-   "flip": 62.02,
-   "resist": 60.0,
-   "em": 0.85,
-   "em_src": "atm_iv",
-   "dist_flip_em": -5.6,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 57.0,
-   "net_gex_B": -0.12,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.8,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    57.0,
-    56.0
-   ],
-   "resist_tiered": [
-    62.0,
-    60.0,
-    61.0
-   ],
-   "rolloff_friday_B": 0.001,
-   "rolloff_opex_B": -0.071,
-   "contracts": 634,
-   "flip_wide": false,
-   "read": "EEM closed $57.23, near its 57 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $4.79 higher at $62.02."
-  },
-  "FXI": {
-   "ticker": "FXI",
-   "spot": 30.91,
-   "support": 30.0,
-   "flip": 32.0,
-   "resist": 31.0,
-   "em": 0.36,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.0,
-   "regime": "red",
-   "status": "AT WALL",
-   "level": 31.0,
-   "net_gex_B": -0.03,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.3,
-   "pct_to_support": -2.9,
-   "src": "phoenix",
-   "support_tiered": [
-    30.0,
-    29.0,
-    28.0
-   ],
-   "resist_tiered": [
-    32.0,
-    33.0,
-    31.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.023,
-   "contracts": 346,
-   "flip_wide": false,
-   "read": "FXI closed $30.91, pressing its 31 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $1.09 higher at $32.00."
-  },
-  "XLF": {
-   "ticker": "XLF",
-   "spot": 54.99,
-   "support": 54.0,
-   "flip": 57.78,
-   "resist": 56.0,
-   "em": 0.44,
-   "em_src": "atm_iv",
-   "dist_flip_em": -6.3,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.19,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.8,
-   "pct_to_support": -1.8,
-   "src": "phoenix",
-   "support_tiered": [
-    50.0,
-    54.0,
-    52.0
-   ],
-   "resist_tiered": [
-    56.0,
-    58.0,
-    57.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": -0.12,
-   "contracts": 645,
-   "flip_wide": false,
-   "read": "XLF closed $54.99. It sits 6.3 expected moves below its flip at $57.78. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 54 wall below the flip, not support; the 56 wall is also below the flip, high-energy rather than resistance."
-  },
-  "XLP": {
-   "ticker": "XLP",
-   "spot": 88.44,
-   "support": 88.0,
-   "flip": 97.17,
-   "resist": 90.0,
-   "em": 0.8,
-   "em_src": "atm_iv",
-   "dist_flip_em": -10.9,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 88.0,
-   "net_gex_B": -0.28,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.8,
-   "pct_to_support": -0.5,
-   "src": "phoenix",
-   "support_tiered": [
-    85.0,
-    86.0,
-    87.0
-   ],
-   "resist_tiered": [
-    90.0,
-    92.0,
-    94.0
-   ],
-   "rolloff_friday_B": 0.001,
-   "rolloff_opex_B": -0.2,
-   "contracts": 501,
-   "flip_wide": false,
-   "read": "XLP closed $88.44, near its 88 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $8.73 higher at $97.17."
-  },
-  "XLU": {
-   "ticker": "XLU",
-   "spot": 42.98,
-   "support": 42.0,
-   "flip": 43.88,
-   "resist": 44.0,
-   "em": 0.18,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.9,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.03,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.4,
-   "pct_to_support": -2.3,
-   "src": "phoenix",
-   "support_tiered": [
-    41.0,
-    40.0,
-    42.0
-   ],
-   "resist_tiered": [
-    45.0,
-    44.0,
-    47.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.011,
-   "contracts": 380,
-   "flip_wide": false,
-   "read": "XLU closed $42.98. It sits 4.9 expected moves below its flip at $43.88. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 42 wall below the flip, not support; resistance at the 44 wall."
-  },
-  "SOXX": {
-   "ticker": "SOXX",
-   "spot": 149.07,
-   "support": 145.0,
-   "flip": 137.31,
-   "resist": 150.0,
-   "em": 3.98,
-   "em_src": "atm_iv",
-   "dist_flip_em": 3.0,
-   "regime": "green",
-   "status": "AT WALL",
-   "level": 150.0,
-   "net_gex_B": 0.04,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.6,
-   "pct_to_support": -2.7,
-   "src": "phoenix",
-   "support_tiered": [
-    140.0,
-    130.0,
-    145.0
-   ],
-   "resist_tiered": [
-    160.0,
-    150.0,
-    165.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.056,
-   "contracts": 1090,
-   "flip_wide": false,
-   "read": "SOXX closed $149.07, pressing its 150 wall from just below, where gamma concentrates and dealers sell into strength. On a hold above 150, the same dealers buy pullbacks back toward it, so the wall should firm up as support from above. Its flip sits $11.76 lower at $137.31, so this is a wall test, not a flip story."
-  },
-  "KRE": {
-   "ticker": "KRE",
-   "spot": 61.72,
-   "support": 60.0,
-   "flip": 70.37,
-   "resist": 62.0,
-   "em": 0.73,
-   "em_src": "atm_iv",
-   "dist_flip_em": -11.8,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 62.0,
-   "net_gex_B": -0.13,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.5,
-   "pct_to_support": -2.8,
-   "src": "phoenix",
-   "support_tiered": [
-    60.0,
-    55.0,
-    58.0
-   ],
-   "resist_tiered": [
-    62.0,
-    63.0,
-    64.0
-   ],
-   "rolloff_friday_B": -0.005,
-   "rolloff_opex_B": -0.086,
-   "contracts": 615,
-   "flip_wide": false,
-   "read": "KRE closed $61.72, near its 62 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $8.65 higher at $70.37."
-  },
-  "GDX": {
-   "ticker": "GDX",
-   "spot": 77.37,
-   "support": 75.0,
-   "flip": 80.59,
-   "resist": 78.0,
-   "em": 1.96,
-   "em_src": "atm_iv",
-   "dist_flip_em": -1.6,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 78.0,
-   "net_gex_B": -0.02,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.8,
-   "pct_to_support": -3.1,
-   "src": "phoenix",
-   "support_tiered": [
-    75.0,
-    74.0,
-    72.0
-   ],
-   "resist_tiered": [
-    80.0,
-    78.0,
-    85.0
-   ],
-   "rolloff_friday_B": -0.002,
-   "rolloff_opex_B": -0.027,
-   "contracts": 910,
-   "flip_wide": false,
-   "read": "GDX closed $77.37, near its 78 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $3.22 higher at $80.59."
-  },
-  "USO": {
-   "ticker": "USO",
-   "spot": 136.68,
-   "support": 135.0,
-   "flip": 135.25,
-   "resist": 140.0,
-   "em": 2.61,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.5,
-   "regime": "amber",
-   "status": "NEARING WALL",
-   "level": 135.0,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.4,
-   "pct_to_support": -1.2,
-   "src": "phoenix",
-   "support_tiered": [
-    120.0,
-    130.0,
-    125.0
-   ],
-   "resist_tiered": [
-    145.0,
-    150.0,
-    140.0
-   ],
-   "rolloff_friday_B": 0.002,
-   "rolloff_opex_B": 0.009,
-   "contracts": 1502,
-   "flip_wide": false,
-   "read": "USO closed $136.68, 0.6 expected moves above its 135 wall, where dealers buy into weakness, so it tends to support. Its flip sits $135.25, 0.5 moves below."
-  },
-  "WFC": {
-   "ticker": "WFC",
-   "spot": 76.7,
-   "support": 75.0,
-   "flip": 82.96,
-   "resist": 80.0,
-   "em": 1.24,
-   "em_src": "atm_iv",
-   "dist_flip_em": -5.0,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.03,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.3,
-   "pct_to_support": -2.2,
-   "src": "phoenix",
-   "support_tiered": [
-    75.0,
-    70.0,
-    76.0
-   ],
-   "resist_tiered": [
-    85.0,
-    80.0,
-    77.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.016,
-   "contracts": 396,
-   "flip_wide": false,
-   "read": "WFC closed $76.70. It sits 5.0 expected moves below its flip at $82.96. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 75 wall below the flip, not support; the 80 wall is also below the flip, high-energy rather than resistance."
-  },
-  "PFE": {
-   "ticker": "PFE",
-   "spot": 25.86,
-   "support": 25.0,
-   "flip": 26.53,
-   "resist": 26.0,
-   "em": 0.34,
-   "em_src": "atm_iv",
-   "dist_flip_em": -2.0,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 26.0,
-   "net_gex_B": -0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.5,
-   "pct_to_support": -3.3,
-   "src": "phoenix",
-   "support_tiered": [
-    25.0,
-    23.0,
-    24.0
-   ],
-   "resist_tiered": [
-    27.0,
-    26.0,
-    28.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.01,
-   "contracts": 269,
-   "flip_wide": false,
-   "read": "PFE closed $25.86, near its 26 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $0.67 higher at $26.53."
-  },
-  "NOW": {
-   "ticker": "NOW",
-   "spot": 79.8,
-   "support": 76.0,
-   "flip": 90.95,
-   "resist": 80.0,
-   "em": 2.32,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.8,
-   "regime": "red",
-   "status": "AT WALL",
-   "level": 80.0,
-   "net_gex_B": -0.02,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.3,
-   "pct_to_support": -4.8,
-   "src": "phoenix",
-   "support_tiered": [
-    70.0,
-    75.0,
-    76.0
-   ],
-   "resist_tiered": [
-    90.0,
-    80.0,
-    84.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.01,
-   "contracts": 520,
-   "flip_wide": false,
-   "read": "NOW closed $79.80, pressing its 80 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $11.15 higher at $90.95."
-  },
-  "UBER": {
-   "ticker": "UBER",
-   "spot": 59.9,
-   "support": 59.0,
-   "flip": 62.59,
-   "resist": 62.0,
-   "em": 1.14,
-   "em_src": "atm_iv",
-   "dist_flip_em": -2.4,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 59.0,
-   "net_gex_B": -0.02,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 3.5,
-   "pct_to_support": -1.5,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    59.0,
-    53.0
-   ],
-   "resist_tiered": [
-    65.0,
-    64.0,
-    62.0
-   ],
-   "rolloff_friday_B": 0.004,
-   "rolloff_opex_B": -0.013,
-   "contracts": 383,
-   "flip_wide": false,
-   "read": "UBER closed $59.90, near its 59 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $2.69 higher at $62.59."
-  },
-  "HYG": {
-   "ticker": "HYG",
-   "spot": 76.04,
-   "support": 75.0,
-   "flip": 77.2,
-   "resist": 77.0,
-   "em": 0.12,
-   "em_src": "atm_iv",
-   "dist_flip_em": -9.4,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -2.86,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.3,
-   "pct_to_support": -1.4,
-   "src": "phoenix",
-   "support_tiered": [
-    75.0,
-    74.0,
-    73.0
-   ],
-   "resist_tiered": [
-    77.0,
-    78.0,
-    80.0
-   ],
-   "rolloff_friday_B": -0.024,
-   "rolloff_opex_B": -1.14,
-   "contracts": 309,
-   "flip_wide": false,
-   "read": "HYG closed $76.04. It sits 9.4 expected moves below its flip at $77.20. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 75 wall below the flip, not support; the 77 wall is also below the flip, high-energy rather than resistance."
-  },
-  "EFA": {
-   "ticker": "EFA",
-   "spot": 97.66,
-   "support": 97.0,
-   "flip": 102.37,
-   "resist": 100.0,
-   "em": 1.2,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.9,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 97.0,
-   "net_gex_B": -0.18,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.4,
-   "pct_to_support": -0.7,
-   "src": "phoenix",
-   "support_tiered": [
-    97.0,
-    95.0,
-    91.0
-   ],
-   "resist_tiered": [
-    100.0,
-    101.0,
-    103.0
-   ],
-   "rolloff_friday_B": -0.004,
-   "rolloff_opex_B": -0.079,
-   "contracts": 760,
-   "flip_wide": false,
-   "read": "EFA closed $97.66, near its 97 wall from above. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not support: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $4.71 higher at $102.37."
-  },
-  "XLE": {
-   "ticker": "XLE",
-   "spot": 60.09,
-   "support": 59.0,
-   "flip": 59.97,
-   "resist": 64.0,
-   "em": 0.63,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.2,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 59.96958085192366,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 6.5,
-   "pct_to_support": -1.8,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    59.0,
-    56.0
-   ],
-   "resist_tiered": [
-    65.0,
-    66.0,
-    64.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": 0.022,
-   "contracts": 728,
-   "flip_wide": false,
-   "read": "XLE closed $60.09. It sits 0.2 expected moves above its flip at $59.97. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 59 wall, resistance at the 64 wall."
-  },
-  "XLI": {
-   "ticker": "XLI",
-   "spot": 162.96,
-   "support": 160.0,
-   "flip": 176.29,
-   "resist": 165.0,
-   "em": 1.81,
-   "em_src": "atm_iv",
-   "dist_flip_em": -7.4,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.14,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.3,
-   "pct_to_support": -1.8,
-   "src": "phoenix",
-   "support_tiered": [
-    160.0,
-    155.0,
-    150.0
-   ],
-   "resist_tiered": [
-    165.0,
-    170.0,
-    180.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": -0.058,
-   "contracts": 743,
-   "flip_wide": false,
-   "read": "XLI closed $162.96. It sits 7.4 expected moves below its flip at $176.29. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 160 wall below the flip, not support; the 165 wall is also below the flip, high-energy rather than resistance."
-  },
-  "SMH": {
-   "ticker": "SMH",
-   "spot": 471.06,
-   "support": 460.0,
-   "flip": 471.3,
-   "resist": 475.0,
-   "em": 11.16,
-   "em_src": "atm_iv",
-   "dist_flip_em": -0.0,
-   "regime": "red",
-   "status": "ON FLIP",
-   "level": 471.29647628760415,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.8,
-   "pct_to_support": -2.3,
-   "src": "phoenix",
-   "support_tiered": [
-    450.0,
-    460.0,
-    420.0
-   ],
-   "resist_tiered": [
-    500.0,
-    480.0,
-    485.0
-   ],
-   "rolloff_friday_B": 0.004,
-   "rolloff_opex_B": -0.03,
-   "contracts": 1911,
-   "flip_wide": false,
-   "read": "SMH closed $471.06. Its flip sits at $471.30, so spot is 0.1% below the line where net dealer gamma crosses zero. With spot on that line the hedging has little lean, so a small move should decide which side holds. On its flip, a fraction of a normal move decides which regime SMH trades in."
-  },
-  "EWZ": {
-   "ticker": "EWZ",
-   "spot": 29.21,
-   "support": null,
-   "flip": 30.77,
-   "resist": null,
-   "em": 0.45,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.5,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.03,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": null,
-   "pct_to_support": null,
-   "src": "phoenix",
-   "support_tiered": [],
-   "resist_tiered": [],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.011,
-   "contracts": 822,
-   "flip_wide": false,
-   "read": "EWZ closed $29.21. It sits 3.5 expected moves below its flip at $30.77. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run.."
-  },
-  "COIN": {
-   "ticker": "COIN",
-   "spot": 95.1,
-   "support": 90.0,
-   "flip": 90.07,
-   "resist": 97.0,
-   "em": 3.96,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.3,
-   "regime": "green",
-   "status": "NEARING WALL",
-   "level": 97.0,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.0,
-   "pct_to_support": -5.4,
-   "src": "phoenix",
-   "support_tiered": [
-    90.0,
-    85.0,
-    86.0
-   ],
-   "resist_tiered": [
-    99.0,
-    100.0,
-    105.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.003,
-   "contracts": 422,
-   "flip_wide": false,
-   "read": "COIN closed $95.10, within a normal session\u2019s move of its 97 wall, about 0.5 expected moves below it (2.0% higher), where gamma concentrates and dealers sell into strength. It is not being pressed yet. Its flip sits $5.03 lower at $90.07, so the wall is the level in play."
-  },
-  "NKE": {
-   "ticker": "NKE",
-   "spot": 31.84,
-   "support": 31.0,
-   "flip": 36.17,
-   "resist": 35.0,
-   "em": 0.73,
-   "em_src": "atm_iv",
-   "dist_flip_em": -5.9,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 9.9,
-   "pct_to_support": -2.6,
-   "src": "phoenix",
-   "support_tiered": [
-    30.0,
-    31.0,
-    29.0
-   ],
-   "resist_tiered": [
-    35.0,
-    34.0,
-    33.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.005,
-   "contracts": 282,
-   "flip_wide": false,
-   "read": "NKE closed $31.84. It sits 5.9 expected moves below its flip at $36.17. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 31 wall below the flip, not support; the 35 wall is also below the flip, high-energy rather than resistance."
-  },
-  "CRM": {
-   "ticker": "CRM",
-   "spot": 158.18,
-   "support": 155.0,
-   "flip": 196.61,
-   "resist": 160.0,
-   "em": 3.38,
-   "em_src": "atm_iv",
-   "dist_flip_em": -11.4,
-   "regime": "red",
-   "status": "NEARING WALL",
-   "level": 160.0,
-   "net_gex_B": -0.03,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.2,
-   "pct_to_support": -2.0,
-   "src": "phoenix",
-   "support_tiered": [
-    150.0,
-    155.0,
-    145.0
-   ],
-   "resist_tiered": [
-    180.0,
-    170.0,
-    175.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.023,
-   "contracts": 420,
-   "flip_wide": false,
-   "read": "CRM closed $158.18, near its 160 wall from below. This wall sits below the flip in negative gamma, so it is a potential high-energy level, not resistance: a push through can run to the next shelf, and it is also where price can reverse sharply. Its flip sits $38.43 higher at $196.61."
-  },
-  "DIA": {
-   "ticker": "DIA",
-   "spot": 495.34,
-   "support": 490.0,
-   "flip": 494.6,
-   "resist": 500.0,
-   "em": 0.06,
-   "em_src": "atm_iv",
-   "dist_flip_em": 11.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.07,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.9,
-   "pct_to_support": -1.1,
-   "src": "phoenix",
-   "support_tiered": [
-    490.0,
-    485.0,
-    460.0
-   ],
-   "resist_tiered": [
-    500.0,
-    510.0,
-    525.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.027,
-   "contracts": 1390,
-   "flip_wide": false,
-   "read": "DIA closed $495.34. It sits 11.8 expected moves above its flip at $494.60. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 490 wall, resistance at the 500 wall."
-  },
-  "XLK": {
-   "ticker": "XLK",
-   "spot": 168.27,
-   "support": 167.5,
-   "flip": 168.39,
-   "resist": 170.0,
-   "em": 0.04,
-   "em_src": "atm_iv",
-   "dist_flip_em": -2.9,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.0,
-   "pct_to_support": -0.5,
-   "src": "phoenix",
-   "support_tiered": [
-    160.0,
-    167.5,
-    165.0
-   ],
-   "resist_tiered": [
-    170.0,
-    175.0,
-    172.5
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 952,
-   "flip_wide": false,
-   "read": "XLK closed $168.27. It sits 2.9 expected moves below its flip at $168.39. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 167.50 wall below the flip, not support; resistance at the 170 wall."
-  },
-  "XBI": {
-   "ticker": "XBI",
-   "spot": 158.43,
-   "support": 155.0,
-   "flip": 158.67,
-   "resist": 160.0,
-   "em": 0.08,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.1,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.0,
-   "pct_to_support": -2.2,
-   "src": "phoenix",
-   "support_tiered": [
-    155.0,
-    150.0,
-    140.0
-   ],
-   "resist_tiered": [
-    160.0,
-    175.0,
-    165.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.003,
-   "contracts": 627,
-   "flip_wide": false,
-   "read": "XBI closed $158.43. It sits 3.1 expected moves below its flip at $158.67. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 155 wall below the flip, not support; resistance at the 160 wall."
-  },
-  "ARKK": {
-   "ticker": "ARKK",
-   "spot": 76.7,
-   "support": 75.0,
-   "flip": 76.64,
-   "resist": 77.0,
-   "em": 0.04,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.5,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.4,
-   "pct_to_support": -2.2,
-   "src": "phoenix",
-   "support_tiered": [
-    75.0,
-    76.0,
-    73.0
-   ],
-   "resist_tiered": [
-    77.0,
-    85.0,
-    79.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.001,
-   "contracts": 596,
-   "flip_wide": false,
-   "read": "ARKK closed $76.70. It sits 1.5 expected moves above its flip at $76.64. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 75 wall, resistance at the 77 wall."
-  },
-  "KWEB": {
-   "ticker": "KWEB",
-   "spot": 21.82,
-   "support": 21.5,
-   "flip": 21.76,
-   "resist": 22.0,
-   "em": 0.04,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.3,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.8,
-   "pct_to_support": -1.5,
-   "src": "phoenix",
-   "support_tiered": [
-    21.0,
-    21.5,
-    20.0
-   ],
-   "resist_tiered": [
-    22.0,
-    24.0,
-    23.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.003,
-   "contracts": 258,
-   "flip_wide": false,
-   "read": "KWEB closed $21.82. It sits 1.3 expected moves above its flip at $21.76. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 21.50 wall, resistance at the 22 wall."
-  },
-  "C": {
-   "ticker": "C",
-   "spot": 110.44,
-   "support": 110.0,
-   "flip": 110.63,
-   "resist": 115.0,
-   "em": 0.11,
-   "em_src": "atm_iv",
-   "dist_flip_em": -1.8,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.1,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    110.0,
-    105.0,
-    97.5
-   ],
-   "resist_tiered": [
-    115.0,
-    120.0,
-    125.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 488,
-   "flip_wide": false,
-   "read": "C closed $110.44. It sits 1.8 expected moves below its flip at $110.63. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 110 wall below the flip, not support; resistance at the 115 wall."
-  },
-  "MS": {
-   "ticker": "MS",
-   "spot": 168.21,
-   "support": 167.5,
-   "flip": 168.32,
-   "resist": 170.0,
-   "em": 0.17,
-   "em_src": "atm_iv",
-   "dist_flip_em": -0.7,
-   "regime": "red",
-   "status": "NEAR FLIP",
-   "level": 168.3181766557538,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.1,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    167.5,
-    165.0,
-    160.0
-   ],
-   "resist_tiered": [
-    170.0,
-    175.0,
-    190.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 392,
-   "flip_wide": false,
-   "read": "MS closed $168.21. It sits 0.7 expected moves below its flip at $168.32. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 167.50 wall below the flip, not support; resistance at the 170 wall."
-  },
-  "AXP": {
-   "ticker": "AXP",
-   "spot": 302.22,
-   "support": 300.0,
-   "flip": 302.13,
-   "resist": 310.0,
-   "em": 0.07,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.2,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.05,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.6,
-   "pct_to_support": -0.7,
-   "src": "phoenix",
-   "support_tiered": [
-    300.0,
-    290.0,
-    270.0
-   ],
-   "resist_tiered": [
-    310.0,
-    320.0,
-    305.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 455,
-   "flip_wide": false,
-   "read": "AXP closed $302.22. It sits 1.2 expected moves above its flip at $302.13. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 300 wall, resistance at the 310 wall."
-  },
-  "PYPL": {
-   "ticker": "PYPL",
-   "spot": 55.37,
-   "support": 55.0,
-   "flip": 55.48,
-   "resist": 57.0,
-   "em": 0.05,
-   "em_src": "atm_iv",
-   "dist_flip_em": -2.0,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.9,
-   "pct_to_support": -0.7,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    50.0,
-    52.0
-   ],
-   "resist_tiered": [
-    57.0,
-    56.0,
-    60.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.001,
-   "contracts": 322,
-   "flip_wide": false,
-   "read": "PYPL closed $55.37. It sits 2.0 expected moves below its flip at $55.48. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 55 wall below the flip, not support; resistance at the 57 wall."
-  },
-  "OXY": {
-   "ticker": "OXY",
-   "spot": 50.14,
-   "support": 50.0,
-   "flip": 50.24,
-   "resist": 51.0,
-   "em": 0.02,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.0,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.7,
-   "pct_to_support": -0.3,
-   "src": "phoenix",
-   "support_tiered": [
-    50.0,
-    45.0,
-    48.0
-   ],
-   "resist_tiered": [
-    51.0,
-    52.0,
-    55.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.003,
-   "contracts": 323,
-   "flip_wide": false,
-   "read": "OXY closed $50.14. It sits 4.0 expected moves below its flip at $50.24. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 50 wall below the flip, not support; resistance at the 51 wall."
-  },
-  "PEP": {
-   "ticker": "PEP",
-   "spot": 139.37,
-   "support": 135.0,
-   "flip": 139.14,
-   "resist": 140.0,
-   "em": 0.07,
-   "em_src": "atm_iv",
-   "dist_flip_em": 3.4,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.5,
-   "pct_to_support": -3.1,
-   "src": "phoenix",
-   "support_tiered": [
-    135.0,
-    125.0,
-    130.0
-   ],
-   "resist_tiered": [
-    140.0,
-    145.0,
-    155.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 410,
-   "flip_wide": false,
-   "read": "PEP closed $139.37. It sits 3.4 expected moves above its flip at $139.14. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 135 wall, resistance at the 140 wall."
-  },
-  "TGT": {
-   "ticker": "TGT",
-   "spot": 166.83,
-   "support": 165.0,
-   "flip": 166.81,
-   "resist": 167.5,
-   "em": 0.16,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.1,
-   "regime": "amber",
-   "status": "ON FLIP",
-   "level": 166.81159260278508,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.4,
-   "pct_to_support": -1.1,
-   "src": "phoenix",
-   "support_tiered": [
-    165.0,
-    155.0,
-    150.0
-   ],
-   "resist_tiered": [
-    167.5,
-    175.0,
-    170.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.001,
-   "contracts": 320,
-   "flip_wide": false,
-   "read": "TGT closed $166.83. Its flip sits at $166.81, so spot is 0.0% above the line where net dealer gamma crosses zero. With spot on that line the hedging has little lean, so a small move should decide which side holds. On its flip, a fraction of a normal move decides which regime TGT trades in."
-  },
-  "SBUX": {
-   "ticker": "SBUX",
-   "spot": 104.88,
-   "support": 100.0,
-   "flip": 104.67,
-   "resist": 110.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 8.1,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.1,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.9,
-   "pct_to_support": -4.7,
-   "src": "phoenix",
-   "support_tiered": [
-    100.0,
-    95.0,
-    90.0
-   ],
-   "resist_tiered": [
-    110.0,
-    115.0,
-    120.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.065,
-   "contracts": 377,
-   "flip_wide": false,
-   "read": "SBUX closed $104.88. It sits 8.1 expected moves above its flip at $104.67. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 100 wall, resistance at the 110 wall."
-  },
-  "DIS": {
-   "ticker": "DIS",
-   "spot": 129.12,
-   "support": 125.0,
-   "flip": 128.87,
-   "resist": 130.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 7.7,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.7,
-   "pct_to_support": -3.2,
-   "src": "phoenix",
-   "support_tiered": [
-    125.0,
-    120.0,
-    115.0
-   ],
-   "resist_tiered": [
-    130.0,
-    140.0,
-    135.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": 0.001,
-   "contracts": 451,
-   "flip_wide": false,
-   "read": "DIS closed $129.12. It sits 7.7 expected moves above its flip at $128.87. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 125 wall, resistance at the 130 wall."
-  },
-  "CSCO": {
-   "ticker": "CSCO",
-   "spot": 130.97,
-   "support": 130.0,
-   "flip": 131.05,
-   "resist": 135.0,
-   "em": 0.01,
-   "em_src": "atm_iv",
-   "dist_flip_em": -9.2,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 3.1,
-   "pct_to_support": -0.7,
-   "src": "phoenix",
-   "support_tiered": [
-    130.0,
-    125.0,
-    120.0
-   ],
-   "resist_tiered": [
-    135.0,
-    140.0,
-    145.0
-   ],
-   "rolloff_friday_B": 0.002,
-   "rolloff_opex_B": 0.0,
-   "contracts": 608,
-   "flip_wide": false,
-   "read": "CSCO closed $130.97. It sits 9.2 expected moves below its flip at $131.05. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 130 wall below the flip, not support; resistance at the 135 wall."
-  },
-  "ABNB": {
-   "ticker": "ABNB",
-   "spot": 184.37,
-   "support": 180.0,
-   "flip": 184.0,
-   "resist": 185.0,
-   "em": 0.09,
-   "em_src": "atm_iv",
-   "dist_flip_em": 4.0,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.3,
-   "pct_to_support": -2.4,
-   "src": "phoenix",
-   "support_tiered": [
-    180.0,
-    175.0,
-    165.0
-   ],
-   "resist_tiered": [
-    185.0,
-    195.0,
-    190.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.001,
-   "contracts": 369,
-   "flip_wide": false,
-   "read": "ABNB closed $184.37. It sits 4.0 expected moves above its flip at $184.00. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 180 wall, resistance at the 185 wall."
-  },
-  "SHOP": {
-   "ticker": "SHOP",
-   "spot": 165.71,
-   "support": 165.0,
-   "flip": 166.01,
-   "resist": 170.0,
-   "em": 0.16,
-   "em_src": "atm_iv",
-   "dist_flip_em": -1.9,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.6,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    165.0,
-    162.5,
-    160.0
-   ],
-   "resist_tiered": [
-    170.0,
-    175.0,
-    185.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 626,
-   "flip_wide": false,
-   "read": "SHOP closed $165.71. It sits 1.9 expected moves below its flip at $166.01. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 165 wall below the flip, not support; resistance at the 170 wall."
-  },
-  "TXN": {
-   "ticker": "TXN",
-   "spot": 299.9,
-   "support": 290.0,
-   "flip": 300.01,
-   "resist": 305.0,
-   "em": 0.02,
-   "em_src": "atm_iv",
-   "dist_flip_em": -6.1,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.2,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.7,
-   "pct_to_support": -3.3,
-   "src": "phoenix",
-   "support_tiered": [
-    290.0,
-    270.0,
-    295.0
-   ],
-   "resist_tiered": [
-    305.0,
-    320.0,
-    310.0
-   ],
-   "rolloff_friday_B": 0.001,
-   "rolloff_opex_B": 0.037,
-   "contracts": 599,
-   "flip_wide": false,
-   "read": "TXN closed $299.90. It sits 6.1 expected moves below its flip at $300.01. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 290 wall below the flip, not support; resistance at the 305 wall."
-  },
-  "TTWO": {
-   "ticker": "TTWO",
-   "spot": 210.01,
-   "support": 200.0,
-   "flip": 210.48,
-   "resist": 215.0,
-   "em": 0.0,
-   "em_src": "atm_iv",
-   "dist_flip_em": -118.8,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -7.29,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.4,
-   "pct_to_support": -4.8,
-   "src": "phoenix",
-   "support_tiered": [
-    200.0,
-    190.0,
-    185.0
-   ],
-   "resist_tiered": [
-    225.0,
-    240.0,
-    215.0
-   ],
-   "rolloff_friday_B": -0.083,
-   "rolloff_opex_B": -2.018,
-   "contracts": 380,
-   "flip_wide": false,
-   "read": "TTWO closed $210.01. It sits 118.8 expected moves below its flip at $210.48. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 200 wall below the flip, not support; resistance at the 215 wall."
-  },
-  "VSAT": {
-   "ticker": "VSAT",
-   "spot": 64.24,
-   "support": 60.0,
-   "flip": 64.06,
-   "resist": 65.0,
-   "em": 0.06,
-   "em_src": "atm_iv",
-   "dist_flip_em": 2.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.2,
-   "pct_to_support": -6.6,
-   "src": "phoenix",
-   "support_tiered": [
-    60.0,
-    55.0
-   ],
-   "resist_tiered": [
-    65.0,
-    70.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 72,
-   "flip_wide": false,
-   "read": "VSAT closed $64.24. It sits 2.8 expected moves above its flip at $64.06. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 60 wall, resistance at the 65 wall."
-  },
-  "BHP": {
-   "ticker": "BHP",
-   "spot": 74.02,
-   "support": 70.0,
-   "flip": 73.98,
-   "resist": 75.0,
-   "em": 0.07,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.6,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 73.9782635327249,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.3,
-   "pct_to_support": -5.4,
-   "src": "phoenix",
-   "support_tiered": [
-    70.0,
-    65.0
-   ],
-   "resist_tiered": [
-    75.0,
-    80.0,
-    85.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 160,
-   "flip_wide": false,
-   "read": "BHP closed $74.02. It sits 0.6 expected moves above its flip at $73.98. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 70 wall, resistance at the 75 wall."
-  },
-  "SHEL": {
-   "ticker": "SHEL",
-   "spot": 93.62,
-   "support": 93.0,
-   "flip": 93.55,
-   "resist": 95.0,
-   "em": 0.09,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.8,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 93.54689467554086,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.5,
-   "pct_to_support": -0.7,
-   "src": "phoenix",
-   "support_tiered": [
-    92.0,
-    85.0,
-    90.0
-   ],
-   "resist_tiered": [
-    95.0,
-    94.0,
-    100.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 287,
-   "flip_wide": false,
-   "read": "SHEL closed $93.62. It sits 0.8 expected moves above its flip at $93.55. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 93 wall, resistance at the 95 wall."
-  },
-  "WCN": {
-   "ticker": "WCN",
-   "spot": 169.62,
-   "support": 165.0,
-   "flip": 169.28,
-   "resist": 190.0,
-   "em": 0.02,
-   "em_src": "atm_iv",
-   "dist_flip_em": 15.9,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 12.0,
-   "pct_to_support": -2.7,
-   "src": "phoenix",
-   "support_tiered": [
-    165.0,
-    160.0,
-    155.0
-   ],
-   "resist_tiered": [
-    190.0,
-    180.0,
-    185.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 87,
-   "flip_wide": false,
-   "read": "WCN closed $169.62. It sits 15.9 expected moves above its flip at $169.28. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 165 wall, resistance at the 190 wall."
-  },
-  "TTE": {
-   "ticker": "TTE",
-   "spot": 81.58,
-   "support": 80.0,
-   "flip": 81.44,
-   "resist": 85.0,
-   "em": 0.08,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.2,
-   "pct_to_support": -1.9,
-   "src": "phoenix",
-   "support_tiered": [
-    80.0,
-    75.0,
-    70.0
-   ],
-   "resist_tiered": [
-    85.0,
-    90.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 132,
-   "flip_wide": false,
-   "read": "TTE closed $81.58. It sits 1.8 expected moves above its flip at $81.44. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 80 wall, resistance at the 85 wall."
-  },
-  "IGV": {
-   "ticker": "IGV",
-   "spot": 104.43,
-   "support": 100.0,
-   "flip": 104.27,
-   "resist": 105.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 6.2,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.5,
-   "pct_to_support": -4.2,
-   "src": "phoenix",
-   "support_tiered": [
-    100.0,
-    90.0,
-    95.0
-   ],
-   "resist_tiered": [
-    105.0,
-    110.0,
-    120.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.003,
-   "contracts": 690,
-   "flip_wide": false,
-   "read": "IGV closed $104.43. It sits 6.2 expected moves above its flip at $104.27. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 100 wall, resistance at the 105 wall."
-  },
-  "XLV": {
-   "ticker": "XLV",
-   "spot": 178.04,
-   "support": 175.0,
-   "flip": 178.03,
-   "resist": 180.0,
-   "em": 0.01,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.6,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 178.03287978972696,
-   "net_gex_B": -0.12,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.1,
-   "pct_to_support": -1.7,
-   "src": "phoenix",
-   "support_tiered": [
-    175.0,
-    160.0,
-    177.5
-   ],
-   "resist_tiered": [
-    180.0,
-    185.0,
-    200.0
-   ],
-   "rolloff_friday_B": -0.001,
-   "rolloff_opex_B": -0.058,
-   "contracts": 601,
-   "flip_wide": false,
-   "read": "XLV closed $178.04. It sits 0.6 expected moves above its flip at $178.03. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 175 wall, resistance at the 180 wall."
-  },
-  "XLY": {
-   "ticker": "XLY",
-   "spot": 117.67,
-   "support": 115.0,
-   "flip": 117.65,
-   "resist": 120.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.6,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 117.65272510285405,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.0,
-   "pct_to_support": -2.3,
-   "src": "phoenix",
-   "support_tiered": [
-    115.0,
-    110.0,
-    105.0
-   ],
-   "resist_tiered": [
-    120.0,
-    125.0,
-    132.5
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.002,
-   "contracts": 383,
-   "flip_wide": false,
-   "read": "XLY closed $117.67. It sits 0.6 expected moves above its flip at $117.65. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 115 wall, resistance at the 120 wall."
-  },
-  "XLB": {
-   "ticker": "XLB",
-   "spot": 48.96,
-   "support": 48.0,
-   "flip": 48.88,
-   "resist": 50.0,
-   "em": 0.01,
-   "em_src": "atm_iv",
-   "dist_flip_em": 6.7,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.02,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.1,
-   "pct_to_support": -2.0,
-   "src": "phoenix",
-   "support_tiered": [
-    48.0,
-    47.0,
-    46.0
-   ],
-   "resist_tiered": [
-    50.0,
-    52.0,
-    51.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.014,
-   "contracts": 332,
-   "flip_wide": false,
-   "read": "XLB closed $48.96. It sits 6.7 expected moves above its flip at $48.88. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 48 wall, resistance at the 50 wall."
-  },
-  "EWY": {
-   "ticker": "EWY",
-   "spot": 125.38,
-   "support": 125.0,
-   "flip": 125.63,
-   "resist": 140.0,
-   "em": 0.06,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.0,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.02,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 11.7,
-   "pct_to_support": -0.3,
-   "src": "phoenix",
-   "support_tiered": [
-    125.0,
-    120.0,
-    110.0
-   ],
-   "resist_tiered": [
-    140.0,
-    130.0,
-    135.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.003,
-   "contracts": 1243,
-   "flip_wide": false,
-   "read": "EWY closed $125.38. It sits 4.0 expected moves below its flip at $125.63. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 125 wall below the flip, not support; resistance at the 140 wall."
-  },
-  "IYR": {
-   "ticker": "IYR",
-   "spot": 100.78,
-   "support": 100.0,
-   "flip": 100.6,
-   "resist": 105.0,
-   "em": 0.05,
-   "em_src": "atm_iv",
-   "dist_flip_em": 3.7,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.01,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 4.2,
-   "pct_to_support": -0.8,
-   "src": "phoenix",
-   "support_tiered": [
-    100.0,
-    95.0,
-    90.0
-   ],
-   "resist_tiered": [
-    105.0,
-    115.0,
-    102.5
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.01,
-   "contracts": 244,
-   "flip_wide": false,
-   "read": "IYR closed $100.78. It sits 3.7 expected moves above its flip at $100.60. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 100 wall, resistance at the 105 wall."
-  },
-  "GS": {
-   "ticker": "GS",
-   "spot": 822.92,
-   "support": 820.0,
-   "flip": 822.19,
-   "resist": 825.0,
-   "em": 0.4,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.3,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    820.0,
-    800.0,
-    810.0
-   ],
-   "resist_tiered": [
-    825.0,
-    830.0,
-    835.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": -0.001,
-   "contracts": 1383,
-   "flip_wide": false,
-   "read": "GS closed $822.92. It sits 1.8 expected moves above its flip at $822.19. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 820 wall, resistance at the 825 wall."
-  },
-  "LOW": {
-   "ticker": "LOW",
-   "spot": 218.2,
-   "support": 210.0,
-   "flip": 217.77,
-   "resist": 220.0,
-   "em": 0.11,
-   "em_src": "atm_iv",
-   "dist_flip_em": 4.1,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.8,
-   "pct_to_support": -3.8,
-   "src": "phoenix",
-   "support_tiered": [
-    210.0,
-    195.0,
-    215.0
-   ],
-   "resist_tiered": [
-    220.0,
-    230.0,
-    222.5
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 305,
-   "flip_wide": false,
-   "read": "LOW closed $218.20. It sits 4.1 expected moves above its flip at $217.77. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 210 wall, resistance at the 220 wall."
-  },
-  "ADBE": {
-   "ticker": "ADBE",
-   "spot": 205.09,
-   "support": 200.0,
-   "flip": 205.23,
-   "resist": 210.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": -5.5,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.04,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.4,
-   "pct_to_support": -2.5,
-   "src": "phoenix",
-   "support_tiered": [
-    200.0,
-    195.0,
-    185.0
-   ],
-   "resist_tiered": [
-    210.0,
-    220.0,
-    230.0
-   ],
-   "rolloff_friday_B": -0.009,
-   "rolloff_opex_B": -0.002,
-   "contracts": 505,
-   "flip_wide": false,
-   "read": "ADBE closed $205.09. It sits 5.5 expected moves below its flip at $205.23. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 200 wall below the flip, not support; resistance at the 210 wall."
-  },
-  "DE": {
-   "ticker": "DE",
-   "spot": 622.73,
-   "support": 620.0,
-   "flip": 623.89,
-   "resist": 640.0,
-   "em": 0.31,
-   "em_src": "atm_iv",
-   "dist_flip_em": -3.8,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.8,
-   "pct_to_support": -0.4,
-   "src": "phoenix",
-   "support_tiered": [
-    620.0,
-    600.0,
-    610.0
-   ],
-   "resist_tiered": [
-    640.0,
-    660.0,
-    630.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 475,
-   "flip_wide": false,
-   "read": "DE closed $622.73. It sits 3.8 expected moves below its flip at $623.89. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 620 wall below the flip, not support; resistance at the 640 wall."
-  },
-  "VLO": {
-   "ticker": "VLO",
-   "spot": 357.36,
-   "support": 350.0,
-   "flip": 356.68,
-   "resist": 360.0,
-   "em": 0.05,
-   "em_src": "atm_iv",
-   "dist_flip_em": 15.1,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.7,
-   "pct_to_support": -2.1,
-   "src": "phoenix",
-   "support_tiered": [
-    340.0,
-    350.0,
-    330.0
-   ],
-   "resist_tiered": [
-    360.0,
-    370.0,
-    380.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 463,
-   "flip_wide": false,
-   "read": "VLO closed $357.36. It sits 15.1 expected moves above its flip at $356.68. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 350 wall, resistance at the 360 wall."
-  },
-  "MPC": {
-   "ticker": "MPC",
-   "spot": 359.81,
-   "support": 350.0,
-   "flip": 360.42,
-   "resist": 370.0,
-   "em": 0.02,
-   "em_src": "atm_iv",
-   "dist_flip_em": -27.0,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.05,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.8,
-   "pct_to_support": -2.7,
-   "src": "phoenix",
-   "support_tiered": [
-    350.0,
-    340.0,
-    320.0
-   ],
-   "resist_tiered": [
-    370.0,
-    380.0,
-    400.0
-   ],
-   "rolloff_friday_B": 0.035,
-   "rolloff_opex_B": 0.035,
-   "contracts": 227,
-   "flip_wide": false,
-   "read": "MPC closed $359.81. It sits 27.0 expected moves below its flip at $360.42. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 350 wall below the flip, not support; resistance at the 370 wall."
-  },
-  "TER": {
-   "ticker": "TER",
-   "spot": 245.48,
-   "support": 240.0,
-   "flip": 245.97,
-   "resist": 250.0,
-   "em": 0.12,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.1,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.8,
-   "pct_to_support": -2.2,
-   "src": "phoenix",
-   "support_tiered": [
-    240.0,
-    230.0,
-    220.0
-   ],
-   "resist_tiered": [
-    250.0,
-    260.0,
-    270.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 439,
-   "flip_wide": false,
-   "read": "TER closed $245.48. It sits 4.1 expected moves below its flip at $245.97. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 240 wall below the flip, not support; resistance at the 250 wall."
-  },
-  "ARDT": {
-   "ticker": "ARDT",
-   "spot": 17.83,
-   "support": 17.5,
-   "flip": 17.82,
-   "resist": 20.0,
-   "em": 0.14,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.1,
-   "regime": "amber",
-   "status": "ON FLIP",
-   "level": 17.82245004748551,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 12.2,
-   "pct_to_support": -1.9,
-   "src": "phoenix",
-   "support_tiered": [
-    17.5
-   ],
-   "resist_tiered": [
-    20.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 22,
-   "flip_wide": false,
-   "read": "ARDT closed $17.83. Its flip sits at $17.82, so spot is 0.1% above the line where net dealer gamma crosses zero. With spot on that line the hedging has little lean, so a small move should decide which side holds. On its flip, a fraction of a normal move decides which regime ARDT trades in."
-  },
-  "BIP": {
-   "ticker": "BIP",
-   "spot": 47.42,
-   "support": 45.0,
-   "flip": 47.1,
-   "resist": 50.0,
-   "em": 0.19,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.7,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 5.4,
-   "pct_to_support": -5.1,
-   "src": "phoenix",
-   "support_tiered": [
-    45.0
-   ],
-   "resist_tiered": [
-    50.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 39,
-   "flip_wide": false,
-   "read": "BIP closed $47.42. It sits 1.7 expected moves above its flip at $47.10. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 45 wall, resistance at the 50 wall."
-  },
-  "LFST": {
-   "ticker": "LFST",
-   "spot": 15.15,
-   "support": 15.0,
-   "flip": 15.17,
-   "resist": 16.0,
-   "em": 0.01,
-   "em_src": "atm_iv",
-   "dist_flip_em": -1.5,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 5.6,
-   "pct_to_support": -1.0,
-   "src": "phoenix",
-   "support_tiered": [
-    15.0,
-    14.0,
-    13.0
-   ],
-   "resist_tiered": [
-    16.0,
-    17.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 47,
-   "flip_wide": false,
-   "read": "LFST closed $15.15. It sits 1.5 expected moves below its flip at $15.17. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 15 wall below the flip, not support; resistance at the 16 wall."
-  },
-  "RELY": {
-   "ticker": "RELY",
-   "spot": 26.68,
-   "support": 24.0,
-   "flip": 26.54,
-   "resist": 27.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 5.3,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.2,
-   "pct_to_support": -10.0,
-   "src": "phoenix",
-   "support_tiered": [
-    24.0,
-    26.0,
-    25.0
-   ],
-   "resist_tiered": [
-    27.0,
-    30.0,
-    28.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 57,
-   "flip_wide": false,
-   "read": "RELY closed $26.68. It sits 5.3 expected moves above its flip at $26.54. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 24 wall, resistance at the 27 wall."
-  },
-  "SEPN": {
-   "ticker": "SEPN",
-   "spot": 53.6,
-   "support": 50.0,
-   "flip": 52.89,
-   "resist": 55.0,
-   "em": 0.21,
-   "em_src": "atm_iv",
-   "dist_flip_em": 3.4,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.6,
-   "pct_to_support": -6.7,
-   "src": "phoenix",
-   "support_tiered": [
-    50.0
-   ],
-   "resist_tiered": [
-    55.0,
-    60.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 30,
-   "flip_wide": false,
-   "read": "SEPN closed $53.60. It sits 3.4 expected moves above its flip at $52.89. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 50 wall, resistance at the 55 wall."
-  },
-  "BTSG": {
-   "ticker": "BTSG",
-   "spot": 69.54,
-   "support": 65.0,
-   "flip": 69.4,
-   "resist": 70.0,
-   "em": 0.03,
-   "em_src": "atm_iv",
-   "dist_flip_em": 4.0,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.7,
-   "pct_to_support": -6.5,
-   "src": "phoenix",
-   "support_tiered": [
-    65.0,
-    60.0
-   ],
-   "resist_tiered": [
-    70.0,
-    75.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 57,
-   "flip_wide": false,
-   "read": "BTSG closed $69.54. It sits 4.0 expected moves above its flip at $69.40. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 65 wall, resistance at the 70 wall."
-  },
-  "CDNA": {
-   "ticker": "CDNA",
-   "spot": 88.1,
-   "support": 85.0,
-   "flip": 87.95,
-   "resist": 90.0,
-   "em": 0.09,
-   "em_src": "atm_iv",
-   "dist_flip_em": 1.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.2,
-   "pct_to_support": -3.5,
-   "src": "phoenix",
-   "support_tiered": [
-    85.0,
-    80.0,
-    75.0
-   ],
-   "resist_tiered": [
-    90.0,
-    100.0,
-    95.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 68,
-   "flip_wide": false,
-   "read": "CDNA closed $88.10. It sits 1.8 expected moves above its flip at $87.95. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 85 wall, resistance at the 90 wall."
-  },
-  "GKOS": {
-   "ticker": "GKOS",
-   "spot": 267.19,
-   "support": 260.0,
-   "flip": 267.73,
-   "resist": 270.0,
-   "em": 0.13,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.1,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 1.1,
-   "pct_to_support": -2.7,
-   "src": "phoenix",
-   "support_tiered": [
-    260.0,
-    250.0,
-    230.0
-   ],
-   "resist_tiered": [
-    270.0,
-    300.0,
-    290.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 69,
-   "flip_wide": false,
-   "read": "GKOS closed $267.19. It sits 4.1 expected moves below its flip at $267.73. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 260 wall below the flip, not support; resistance at the 270 wall."
-  },
-  "KNTK": {
-   "ticker": "KNTK",
-   "spot": 58.24,
-   "support": 55.0,
-   "flip": 57.34,
-   "resist": 60.0,
-   "em": 0.11,
-   "em_src": "atm_iv",
-   "dist_flip_em": 7.8,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 3.0,
-   "pct_to_support": -5.6,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    50.0
-   ],
-   "resist_tiered": [
-    60.0,
-    65.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 34,
-   "flip_wide": false,
-   "read": "KNTK closed $58.24. It sits 7.8 expected moves above its flip at $57.34. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 55 wall, resistance at the 60 wall."
-  },
-  "RBRK": {
-   "ticker": "RBRK",
-   "spot": 131.25,
-   "support": 130.0,
-   "flip": 130.98,
-   "resist": 135.0,
-   "em": 0.13,
-   "em_src": "atm_iv",
-   "dist_flip_em": 2.1,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.9,
-   "pct_to_support": -1.0,
-   "src": "phoenix",
-   "support_tiered": [
-    115.0,
-    130.0,
-    125.0
-   ],
-   "resist_tiered": [
-    135.0,
-    140.0,
-    150.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 398,
-   "flip_wide": false,
-   "read": "RBRK closed $131.25. It sits 2.1 expected moves above its flip at $130.98. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 130 wall, resistance at the 135 wall."
-  },
-  "ADT": {
-   "ticker": "ADT",
-   "spot": 9.94,
-   "support": 9.0,
-   "flip": 9.87,
-   "resist": 10.0,
-   "em": 0.0,
-   "em_src": "atm_iv",
-   "dist_flip_em": 13.5,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.6,
-   "pct_to_support": -9.5,
-   "src": "phoenix",
-   "support_tiered": [
-    9.0
-   ],
-   "resist_tiered": [
-    10.0,
-    11.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 32,
-   "flip_wide": false,
-   "read": "ADT closed $9.94. It sits 13.5 expected moves above its flip at $9.87. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 9 wall, resistance at the 10 wall."
-  },
-  "FOX": {
-   "ticker": "FOX",
-   "spot": 61.15,
-   "support": 55.0,
-   "flip": 61.43,
-   "resist": 65.0,
-   "em": 0.06,
-   "em_src": "atm_iv",
-   "dist_flip_em": -4.7,
-   "regime": "red",
-   "status": "",
-   "level": null,
-   "net_gex_B": -0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 6.3,
-   "pct_to_support": -10.1,
-   "src": "phoenix",
-   "support_tiered": [
-    55.0,
-    60.0
-   ],
-   "resist_tiered": [
-    65.0,
-    70.0
-   ],
-   "rolloff_friday_B": -0.0,
-   "rolloff_opex_B": -0.0,
-   "contracts": 20,
-   "flip_wide": false,
-   "read": "FOX closed $61.15. It sits 4.7 expected moves below its flip at $61.43. In negative gamma, dealers sell into weakness and buy into strength, with less stable price action implied and moves more likely to run. A potential high-energy level at the 55 wall below the flip, not support; resistance at the 65 wall."
-  },
-  "ECO": {
-   "ticker": "ECO",
-   "spot": 82.59,
-   "support": 80.0,
-   "flip": 82.47,
-   "resist": 85.0,
-   "em": 0.16,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.7,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 82.47031849655409,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.9,
-   "pct_to_support": -3.1,
-   "src": "phoenix",
-   "support_tiered": [
-    80.0,
-    75.0
-   ],
-   "resist_tiered": [
-    85.0,
-    90.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 94,
-   "flip_wide": false,
-   "read": "ECO closed $82.59. It sits 0.7 expected moves above its flip at $82.47. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 80 wall, resistance at the 85 wall."
-  },
-  "HNGE": {
-   "ticker": "HNGE",
-   "spot": 131.15,
-   "support": 125.0,
-   "flip": 130.86,
-   "resist": 135.0,
-   "em": 0.06,
-   "em_src": "atm_iv",
-   "dist_flip_em": 4.5,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 2.9,
-   "pct_to_support": -4.7,
-   "src": "phoenix",
-   "support_tiered": [
-    125.0,
-    115.0,
-    120.0
-   ],
-   "resist_tiered": [
-    135.0,
-    140.0,
-    145.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 78,
-   "flip_wide": false,
-   "read": "HNGE closed $131.15. It sits 4.5 expected moves above its flip at $130.86. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 125 wall, resistance at the 135 wall."
-  },
-  "CON": {
-   "ticker": "CON",
-   "spot": 44.64,
-   "support": 40.0,
-   "flip": 43.36,
-   "resist": 45.0,
-   "em": 0.02,
-   "em_src": "atm_iv",
-   "dist_flip_em": 58.4,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.8,
-   "pct_to_support": -10.4,
-   "src": "phoenix",
-   "support_tiered": [
-    40.0
-   ],
-   "resist_tiered": [
-    45.0,
-    50.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 23,
-   "flip_wide": false,
-   "read": "CON closed $44.64. It sits 58.4 expected moves above its flip at $43.36. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 40 wall, resistance at the 45 wall."
-  },
-  "FRO": {
-   "ticker": "FRO",
-   "spot": 47.67,
-   "support": 45.0,
-   "flip": 47.59,
-   "resist": 48.0,
-   "em": 0.09,
-   "em_src": "atm_iv",
-   "dist_flip_em": 0.8,
-   "regime": "amber",
-   "status": "NEAR FLIP",
-   "level": 47.59332846528309,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 0.7,
-   "pct_to_support": -5.6,
-   "src": "phoenix",
-   "support_tiered": [
-    45.0,
-    46.0,
-    44.0
-   ],
-   "resist_tiered": [
-    48.0,
-    50.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 147,
-   "flip_wide": false,
-   "read": "FRO closed $47.67. It sits 0.8 expected moves above its flip at $47.59. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 45 wall, resistance at the 48 wall."
-  },
-  "RPRX": {
-   "ticker": "RPRX",
-   "spot": 66.67,
-   "support": 65.0,
-   "flip": 66.31,
-   "resist": 70.0,
-   "em": 0.07,
-   "em_src": "atm_iv",
-   "dist_flip_em": 5.5,
-   "regime": "green",
-   "status": "",
-   "level": null,
-   "net_gex_B": 0.0,
-   "asof": "2026-12-21",
-   "stale_days": 0,
-   "close": null,
-   "close_date": null,
-   "pct_to_resist": 5.0,
-   "pct_to_support": -2.5,
-   "src": "phoenix",
-   "support_tiered": [
-    65.0,
-    60.0
-   ],
-   "resist_tiered": [
-    70.0,
-    75.0
-   ],
-   "rolloff_friday_B": 0.0,
-   "rolloff_opex_B": 0.0,
-   "contracts": 47,
-   "flip_wide": false,
-   "read": "RPRX closed $66.67. It sits 5.5 expected moves above its flip at $66.31. In positive gamma, dealers sell into strength and buy into weakness, so a tighter, more orderly range is the base case. Support at the 65 wall, resistance at the 70 wall."
   }
  },
  "events": [
@@ -32749,15 +26067,6 @@
    "kind": "earnings",
    "ticker": "NFLX",
    "label": "NFLX earnings",
-   "detail": "after the close",
-   "importance": "high",
-   "r05": false
-  },
-  {
-   "date": "2027-01-20",
-   "kind": "earnings",
-   "ticker": "FCX",
-   "label": "FCX earnings",
    "detail": "after the close",
    "importance": "high",
    "r05": false
