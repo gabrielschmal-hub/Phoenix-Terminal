@@ -11559,13 +11559,78 @@ def run_mme_map():
         _mme_archive((up_meta or {}).get("date") if up_fresh else (chains_date or str(today)), out)
     except Exception as e:
         print(f"[mmemap] archive FAILED (non-fatal): {e}")
+    try:
+        _chain_source_track((up_meta or {}).get("date") if up_fresh else (chains_date or str(today)), out)
+    except Exception as e:
+        print(f"[chainsrc] tracker FAILED (non-fatal): {e}")
     sb_heartbeat("mme_map", len(out) >= max(5, len(names) // 2),
                  f"{len(out)}/{len(names)} · {n_up} from upload · {len(stand)} standouts · missing {len(missing)}")
     return out
 
 
+def _chain_source_track(map_date, rows, keep_days=60):
+    """Which names' option chains came from Yahoo instead of CBOE, and how their levels move (Gabriel, 22 Dec 2026).
+    CBOE stopped rebuilding many option files; those names now read Yahoo. outputs/chain_sources.json keeps, per name,
+    the source every day with spot / flip / walls / net GEX and the day-on-day change, the days a name switched source,
+    and the per-ticker GEX names that read Yahoo. Re-running a date replaces that date's entry."""
+    import os, json
+    d = str(map_date or "")[:10]
+    if len(d) != 10:
+        return None
+    fp = os.path.join(OUTPUTS_DIR, "chain_sources.json")
+    try:
+        st = json.load(open(fp))
+    except Exception:
+        st = {}
+    names, switches, gexy = st.get("names") or {}, st.get("switches") or [], st.get("gex_yahoo") or {}
+
+    def pct(a, b):
+        return round((a / b - 1) * 100, 2) if a and b else None
+    today_y = []
+    for r in rows:
+        tk, src = r.get("ticker"), r.get("chain_src") or ("upload" if r.get("src") == "upload" else "cboe")
+        if not tk or str(r.get("asof") or d)[:10] != d:
+            continue            # an old row carried forward has no source for today
+        n = names.setdefault(tk, {"history": []})
+        h = [x for x in n["history"] if x.get("d") != d]
+        prev = h[-1] if h else None
+        e = {"d": d, "src": src, "spot": r.get("spot"), "flip": r.get("flip"), "put_wall": r.get("support"),
+             "call_wall": r.get("resist"), "net_gex_B": r.get("net_gex_B"), "regime": r.get("regime")}
+        if prev:
+            e["flip_chg_pct"] = pct(e["flip"], prev.get("flip"))
+            e["spot_chg_pct"] = pct(e["spot"], prev.get("spot"))
+            if prev.get("src") != src:
+                e["switched_from"] = prev.get("src")
+                switches = [x for x in switches if not (x["d"] == d and x["tk"] == tk)]
+                switches.append({"d": d, "tk": tk, "from": prev.get("src"), "to": src,
+                                 "flip_before": prev.get("flip"), "flip_after": e["flip"], "flip_chg_pct": e.get("flip_chg_pct")})
+        h.append(e)
+        n["history"] = h[-keep_days:]
+        n["src_today"] = src
+        ys = [x["d"] for x in n["history"] if x.get("src") == "yahoo"]
+        n["days_yahoo"] = len(ys)
+        n["first_yahoo"], n["last_yahoo"] = (ys[0], ys[-1]) if ys else (None, None)
+        if src == "yahoo":
+            today_y.append(tk)
+    gexy[d] = sorted(set(_GEX_YAHOO))
+    gexy = {k: gexy[k] for k in sorted(gexy)[-keep_days:]}
+    out = {"asof": _now(), "date": d,
+           "note": "Option-chain source per name: cboe = CBOE delayed file; yahoo = Yahoo chain, used when CBOE's file is "
+                   "older than the previous weekday (CBOE stopped rebuilding many files in Nov-Dec 2026). History keeps "
+                   f"{keep_days} days of spot, flip, walls and net GEX with the day-on-day change; switches lists every "
+                   "change of source with the flip either side.",
+           "today": {"yahoo": sorted(today_y), "yahoo_n": len(today_y),
+                     "cboe_n": sum(1 for v in names.values() if v.get("history") and v["history"][-1]["d"] == d and v["history"][-1]["src"] == "cboe"),
+                     "gex_yahoo": gexy[d]},
+           "switches": switches[-300:], "gex_yahoo": gexy, "names": names}
+    write_json("chain_sources", out)
+    print(f"[chainsrc] {d}: MME map from Yahoo {len(today_y)} ({', '.join(sorted(today_y)) or 'none'}) · per-ticker GEX from Yahoo "
+          f"{len(gexy[d])} · source switches today {sum(1 for x in switches if x['d'] == d)}")
+    return out
+
+
 MME_ARCHIVE_KEYS = ("ticker", "spot", "flip", "em", "em_src", "dist_flip_em", "regime", "status", "support", "resist",
-                    "net_gex_B", "stale_days", "src", "flip_wide", "watch", "index", "sector5", "earn")
+                    "net_gex_B", "stale_days", "src", "chain_src", "flip_wide", "watch", "index", "sector5", "earn")
 
 
 def _mme_archive_row(r):
