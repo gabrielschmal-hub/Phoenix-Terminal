@@ -83,7 +83,7 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
 - **People** (sql/004): `pw_request_access` is the only function open to anyone; `pw_me`, `pw_set_name`, `pw_delete_account`, `pw_plan_people`, `pw_member_set`, `pw_invite_cancel`, `pw_leave`, `pw_rename_plan`, `pw_delete_plan`, `pw_admin_people`, `pw_admin_set`. Admins are in `wealth_admin.admins`. Sign-ups stay closed to anyone not let in. `#join` opens "Create your account".
 - **Product page** (`web/landing.js`, photos in `web/landing/`, licences in `web/landing/CREDITS.md`): live since 22 Dec 2026, approved by Gabriel. Real photographs and pieces of the real app captured from the sample household. `LANDING = false` in index.html turns it off. It shows only to signed-out visitors in a browser, never in the Home Screen app or on `#join` / `#signin`. To change it, edit `tests/landing_build/landing.src.js` and run `build.py` (paths at the top); `cap.py` re-captures the app pieces. Tests: `tests/landing.py`. Rejected before: drawn or particle scenes ("super AI").
 - **Checked against the design system and the checklist** (22 Dec 2026): sample data labelled on the product page, footer links at least 40 px tall, 90-day chart labels at least 11 px on phones. Deliberate differences on the product page only: black buttons instead of accent blue, white and light grey backgrounds, always light.
-- **Tests**: `tests/features.py` (64), `tests/people.py` (25, pretend server), `tests/tour.py`, `node tests/headline.mjs`, `tests/people.sql` (56 access rules, on a local throwaway Postgres with stubs for auth, vault, net and cron; run 001 to 004 first).
+- **Tests**: `tests/features.py` (64), `tests/people.py` (25, pretend server), `tests/tour.py`, `node tests/headline.mjs`, `tests/people.sql` (62 access rules, on a local throwaway Postgres with stubs for auth, vault, net and cron; run 001 to 005 first), `tests/sync.py` (10).
 - Order for a release: database script, then the notice function, then the site.
 
 ## Open
@@ -99,5 +99,12 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
 
 ## v2.7 · 22 Dec 2026 · desert sign-in (live, approved by Gabriel)
 - Sign in / Create account sit over the dune photo from the product page (`auBg()`, `#aubg`, `.au`). The background is one element outside `#app`, so redraws don't restart it; `up` moves closer for a new account, `leave` walks past the ridge into the app. The logo goes back to the product page. Enter now creates the account when that form is open.
-- Measured the same day: the app re-downloads the whole plan every 60 seconds while open (290 KB raw, about 41 KB compressed for Gabriel's plan). Fix before inviting many people: ask only for documents changed since the last revision.
 - Accounts are created without confirming the e-mail address (auto-confirm is on). Before inviting more people: own e-mail sender + confirmation.
+
+## v2.8 · 22 Dec 2026 · sending only what changed (live)
+- The check every 60 seconds and on coming back to the app now calls `pw_sync(plan, {doc: rev})` (`sql/005_sync.sql`) instead of loading the whole plan. The answer holds only newer documents, the caller's plans and the people in the plan. Nothing new means no redraw. Measured on Gabriel's plan before compression: 290,894 bytes before, 773 after.
+- `supaSync()` falls back to `supaLoad()` when the function is missing, the document count differs, or the person is no longer in the plan. `applyDocs` ignores a document older than the one already saved from this device. Versions are reset when the plan changes.
+- Order to publish: `005_sync.sql` first, then the app. Tests: `tests/sync.py` (10), `tests/people.sql` (62; run 001 to 005 first, without the pg_net line locally).
+
+## v2.8.1 · 22 Dec 2026 · desert lock screen (live, approved by Gabriel)
+- The Face ID lock uses the dune photo (`#lk`, `showLock`/`hideLock`); unlocking fades past the ridge into the app. The sample-data note on the product page sits at the bottom of the first screen (`.lp-note`). Full-screen photos use `100lvh` so they reach behind Safari's floating bar, and the status-bar strip (`body::before`) is off on these screens.

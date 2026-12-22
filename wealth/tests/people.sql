@@ -14,6 +14,7 @@ insert into wealth.push_subs(endpoint,user_id,p256dh,auth) values('https://b','0
 select pg_temp.t('second add script run is harmless', 'select 1', '1');
 select pg_temp.be(:C);
 select pg_temp.t('stranger cannot load', format('select count(*) from public.pw_load(%L)', :'p'), 'ERR no access%');
+select pg_temp.t('sync gives a stranger nothing', format('select (public.pw_sync(%L)->>''docs'') is null and not (public.pw_sync(%L) ? ''members'')', :'p', :'p'), 'true');
 select pg_temp.t('stranger cannot see people', format('select public.pw_plan_people(%L)', :'p'), 'ERR no access%');
 select pg_temp.t('stranger cannot rename', format('select public.pw_rename_plan(%L,''x'')', :'p'), 'ERR Only%');
 select pg_temp.t('stranger cannot delete plan', format('select public.pw_delete_plan(%L)', :'p'), 'ERR Only%');
@@ -36,6 +37,10 @@ select pg_temp.t('member cannot share on', format('select public.pw_share(%L,''q
 select pg_temp.be(:B);
 select pg_temp.t('owner makes carl a viewer', format('select public.pw_member_set(%L,''00000000-0000-0000-0000-00000000000c'',''viewer'')::text', :'p'), '');
 select pg_temp.be(:C);
+select pg_temp.t('sync: a member with nothing gets everything', format('select (r->>''n'')||''/''||jsonb_array_length(r->''docs'')||''/''||jsonb_array_length(r->''members'') from public.pw_sync(%L) r', :'p'), '2/2/2');
+select pg_temp.t('sync: an up-to-date app gets no documents', format('select (r->>''n'')||''/''||jsonb_array_length(r->''docs'') from public.pw_sync(%L, (select jsonb_object_agg(doc_id, rev) from public.pw_load(%L))) r', :'p', :'p'), '2/0');
+select pg_temp.t('sync: only the document that is behind', format('select string_agg(d->>''doc_id'', '','') from jsonb_array_elements(public.pw_sync(%L, (select jsonb_object_agg(doc_id, case when doc_id=''meta'' then 0 else rev end) from public.pw_load(%L)))->''docs'') d', :'p', :'p'), 'meta');
+select pg_temp.t('sync: odd input is safe', format('select jsonb_array_length(public.pw_sync(%L, ''[1,2]'')->''docs'')', :'p'), '2');
 select pg_temp.t('viewer cannot save', format('select public.pw_save(%L,''meta'',''{}'',1)', :'p'), 'ERR no write%');
 select pg_temp.be(:B);
 select pg_temp.t('owner cannot leave', format('select public.pw_leave(%L)', :'p'), 'ERR You own%');
@@ -82,3 +87,4 @@ select pg_temp.t('digest holds one plan', 'select string_agg(k,'','' order by k)
 select pg_temp.t('carl deletes his account', 'select public.pw_delete_account()::text', '');
 select pg_temp.t('his plan and documents are gone', format('select (select count(*) from wealth.docs)||''/''||(select count(*) from wealth.plans)||''/''||(select count(*) from auth.users where email=''carl@x.it'')'), '0/0/0');
 select pg_temp.t('one notice, not five', 'select (count(*)<=2)::text from net.q', 'true');
+select pg_temp.t('sync is closed to signed-out visitors', 'select has_function_privilege(''anon'',''public.pw_sync(uuid,jsonb)'',''execute'')::text||has_function_privilege(''authenticated'',''public.pw_sync(uuid,jsonb)'',''execute'')::text', 'falsetrue');

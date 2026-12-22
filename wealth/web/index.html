@@ -466,7 +466,8 @@ svg text{fill:var(--inkFade);font:11px -apple-system,BlinkMacSystemFont,system-u
 .authlinks button{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;padding:4px 0}
 .authlinks button:hover{color:var(--gold)}
 /* sign in / create account, over the dune from the product page */
-#aubg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#A9BDF2;pointer-events:none} #aubg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 83%;transform:scale(1.05);transition:transform 1.8s cubic-bezier(.22,.8,.24,1)} #aubg.in img{transform:none} #aubg.up img{transform:scale(1.42)}
+html.au-on body::before,html.lk-on body::before,html.lp-on body::before{display:none}
+#aubg{position:fixed;inset:0 0 auto;height:100lvh;z-index:0;overflow:hidden;background:#A9BDF2;pointer-events:none} #aubg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 83%;transform:scale(1.05);transition:transform 1.8s cubic-bezier(.22,.8,.24,1)} #aubg.in img{transform:none} #aubg.up img{transform:scale(1.42)}
 #aubg.leave{z-index:60;opacity:0;transition:opacity .8s ease .1s} #aubg.leave img{transform:scale(2.3);transition-duration:1s}
 html.au-on #pxnav{display:none} html.au-on #app{position:relative;z-index:1;max-width:none;padding:0;margin:0;color:#1D1D1F} html.au-on #app .empty{color:#1D1D1F;padding-top:38svh;background:none;border:0;box-shadow:none} html.au-on #app .empty p{color:#1D1D1F;font-size:19px}
 .au{max-width:1240px;min-height:100svh;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 64px;align-items:center;box-sizing:border-box}
@@ -474,7 +475,13 @@ html.au-on #pxnav{display:none} html.au-on #app{position:relative;z-index:1;max-
 .au h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em;font-weight:600;margin:0;max-width:8.5em} .au .au-t p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin:18px 0 0;max-width:23em;color:#1D1D1F}
 .au .panel{border:0;border-radius:26px;padding:24px;margin:0;box-shadow:0 18px 50px rgba(70,20,0,.22);color:var(--ink)} .au label.f{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-bottom:14px} .au label.f input{padding:13px 14px;border-radius:13px} .au .authlinks{margin-top:8px} .au .authlinks button{min-height:40px;font-weight:500;font-size:14px} .au .au-sw{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-align:center} .au .au-sw .lnk{min-height:40px;font-size:15px} .au .au-ab{margin:0;text-align:center}
 @media (max-width:860px){ .au{display:block;padding:calc(max(74px,10.5svh) + env(safe-area-inset-top,0px)) 20px 30px} .au .au-t{padding:0} .au h1{font-size:clamp(36px,11vw,54px);max-width:none} .au .au-t p{font-size:16.5px;margin-top:10px} .au .panel{margin:20px 0 0;max-width:440px;padding:18px;border-radius:24px} #aubg img{object-position:50% 100%;transform-origin:88% 82%} #aubg.up img{transform:scale(1.4)} .au .au-ab{display:none} }
-@media (prefers-reduced-motion:reduce){ #aubg,#aubg img{transition:none!important} }
+/* the lock screen uses the same dune; unlocking walks past the ridge into the app */
+#lk.lk{position:fixed;inset:0 0 auto;height:100lvh;z-index:9000;display:block;background:#A9BDF2;overflow:hidden;color:#1D1D1F;padding:0} #lk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 83%} 
+#lk .lk-in{position:relative;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(100px,17svh,190px) 24px 0;text-align:left;display:block} #lk .mark{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;letter-spacing:-.02em} #lk .mark svg{width:27px;height:21px} #lk .mark path{fill:#1D1D1F}
+#lk h2{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em;font-weight:600;margin:0;color:#1D1D1F} #lk p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin:14px 0 0;color:#1D1D1F} #lk .btn{margin:24px 0 0;min-height:50px;padding:0 30px;font-size:17px}
+#lk.leave{opacity:0;pointer-events:none;transition:opacity .75s ease .15s} #lk.leave img{transform:scale(2.3);transition:transform 1s cubic-bezier(.4,0,.7,.6)} #lk.leave .lk-in{opacity:0;transition:opacity .25s}
+@media (max-width:860px){ #lk img{object-position:50% 100%;transform-origin:88% 82%} #lk .lk-in{padding-top:calc(max(84px,12svh) + env(safe-area-inset-top,0px))} }
+@media (prefers-reduced-motion:reduce){ #aubg,#aubg img,#lk,#lk img{transition:none!important} }
 footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0 0}
 
 .mobemo{display:none}
@@ -650,12 +657,26 @@ async function supaLoad(){
     await rpc("pw_create_plan", { p_name: "My plan", p_currency: "EUR" });
     S.plans = await rpc("pw_my_plans", {}) || [];
   }
-  let want = S.plan?.plan_id; if (!want){ try { want = localStorage.getItem(PLAN_KEY); } catch(_) {} }
+  const before = S.plan?.plan_id; let want = before; if (!want){ try { want = localStorage.getItem(PLAN_KEY); } catch(_) {} }
   S.plan = S.plans.find(p => p.plan_id === want) || S.plans[0];
+  if (before && before !== S.plan.plan_id) resetSync();   // versions belong to one plan
   try { localStorage.setItem(PLAN_KEY, S.plan.plan_id); } catch(_) {}
   const rows = await rpc("pw_load", { p_plan: S.plan.plan_id });
   await Promise.all([loadMembers(), S.me ? null : loadMe()]);
   applyDocs((rows || []).map(r => ({ id: r.doc_id, data: r.body, rev: r.rev })), true);
+}
+/* The regular check while the app is open: asks only for documents newer than the ones here, and redraws only if something changed. */
+async function supaSync(){
+  if (!S.plan || !S.meta) return supaLoad();
+  const pid = S.plan.plan_id; let r;
+  try { r = await rpc("pw_sync", { p_plan: pid, p_have: REV }); } catch (e){ if (e.status === 404) return supaLoad(); throw e; }
+  if (!S.plan || S.plan.plan_id !== pid) return;                              // switched plan meanwhile
+  if (!r || !r.docs) return supaLoad();                                       // no longer in this plan
+  const docs = r.docs.map(d => ({ id: d.doc_id, data: d.body, rev: d.rev })), was = J([S.plans, S.members]);
+  S.plans = r.plans || S.plans; S.plan = S.plans.find(p => p.plan_id === pid) || S.plan; S.members = S.plan.members > 1 ? r.members || [] : [];
+  const other = J([S.plans, S.members]) !== was;
+  if (docs.length) applyDocs(docs, false); else if (other) render();
+  if (!dirty.size && !inflight.size && Object.keys(REV).length !== r.n) return supaLoad();   // counts differ: start over from the full plan
 }
 async function switchPlan(id){
   if (!S.plans.some(p => p.plan_id === id) || id === S.plan?.plan_id) return;
@@ -805,6 +826,7 @@ function applyDocs(docs, definitive){
       if (BACKEND === "claude" && J(v) !== J(BASE[d.id])){ setDoc(d.id, merge3(d.id, BASE[d.id], docBody(d.id), v)); BASE[d.id] = clone(v); dirty.add(d.id); }
       return;
     }
+    if (d.rev != null && REV[d.id] > d.rev) return;                           // an answer sent before our last save
     if (d.rev != null) REV[d.id] = d.rev;
     BASE[d.id] = clone(v);
     if (d.id === "meta"){ const {v: _v, ...rest} = v; S.meta = JSON.parse(JSON.stringify(rest)); }
@@ -1275,12 +1297,12 @@ async function unlock(){
   } catch (e){ const n = $("#lk-msg"); if (n) n.textContent = "Not unlocked. Try again."; }
 }
 function showLock(){
-  if (!lockCfg() || document.getElementById("lk")) return;
+  if (!lockCfg()) return; const old = document.getElementById("lk"); if (old){ if (!old.classList.contains("leave")) return; old.remove(); }
   const d = document.createElement("div"); d.id = "lk"; d.className = "lk";
-  d.innerHTML = `<div class="lk-in"><div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg></div><h2>Phoenix Wealth is locked</h2><p class="muted" id="lk-msg">Unlock with Face ID to see your money.</p><button class="btn primary" data-act="unlock">Unlock</button></div>`;
+  d.innerHTML = `<picture><source media="(max-width:860px)" srcset="landing/hike-p.webp"><img src="landing/hike.webp" alt=""></picture><div class="lk-in"><div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix Wealth</div><h2>Welcome back</h2><p id="lk-msg" role="status">Unlock with Face ID to see your money.</p><button class="btn primary" data-act="unlock">Unlock</button></div>`;
   document.body.appendChild(d); document.documentElement.classList.add("lk-on");
 }
-function hideLock(){ const d = $("#lk"); if (d) d.remove(); document.documentElement.classList.remove("lk-on"); }
+function hideLock(){ const d = $("#lk"); if (d && !d.classList.contains("leave")){ d.classList.add("leave"); d.inert = true; setTimeout(() => d.remove(), matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 950); } document.documentElement.classList.remove("lk-on"); }
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "hidden") S.hiddenAt = Date.now();
   else if (lockCfg() && S.hiddenAt && Date.now() - S.hiddenAt > 120000) showLock();     // after 2 minutes away
@@ -2423,9 +2445,9 @@ async function bootSupabase(){
   try { await supaLoad(); S.mode = "cloud"; render(); if (recovery) openNewPasswordSheet(); }
   catch (e){ if (e.status === 401 || !session){ S.mode = "auth"; } else S.mode = S.meta ? "cloud" : "unreachable"; render(); }
 }
-setInterval(() => { if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size && !document.querySelector(".sheet,.ctxmenu") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) supaLoad().catch(() => {}); }, 60000);
+setInterval(() => { if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size && !document.querySelector(".sheet,.ctxmenu") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) supaSync().catch(() => {}); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size) supaLoad().catch(() => {});
+  if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size) supaSync().catch(() => {});
   if (document.visibilityState === "visible" && BACKEND === "supabase" && dirty.size) flush();
   if (document.visibilityState === "hidden" && dirty.size) flush();
 });
@@ -2748,12 +2770,13 @@ function loadLanding(){
   x.onload = () => { loadLanding.busy = 0; if (!window.PhoenixLanding) S.noLanding = true; render(); }; x.onerror = () => { loadLanding.busy = 0; S.noLanding = true; render(); }; document.head.appendChild(x);
 }
 /* The dune stays put while the form redraws: signing in shows the whole ridge, creating an account moves closer to the walkers, and getting in walks past them. */
+const DUNE = `<picture><source media="(max-width:860px)" srcset="landing/hike-p.webp"><img src="landing/hike.webp" alt=""></picture>`;
 function auBg(gone){
   let b = $("#aubg"); const on = !gone && (S.mode === "auth" || (b && S.mode === "loading" && !b.classList.contains("leave")));
   document.documentElement.classList.toggle("au-on", !!on);
   if (!on){ if (b && !b.classList.contains("leave")){ if (gone) b.remove(); else { b.classList.add("leave"); setTimeout(() => b.remove(), 1100); } } return; }
   if (b && b.classList.contains("leave")){ b.remove(); b = null; }
-  if (!b){ b = document.createElement("div"); b.id = "aubg"; b.setAttribute("aria-hidden", "true"); b.innerHTML = `<picture><source media="(max-width:860px)" srcset="landing/hike-p.webp"><img src="landing/hike.webp" alt=""></picture>`; document.body.prepend(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); }
+  if (!b){ b = document.createElement("div"); b.id = "aubg"; b.setAttribute("aria-hidden", "true"); b.innerHTML = DUNE; document.body.prepend(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); }
   if (S.mode === "auth") b.classList.toggle("up", authIsUp());
 }
 function authIsUp(){ return S.authUp ?? /^#join/.test(location.hash); }
