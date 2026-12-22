@@ -165,6 +165,8 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**22 Dec — CBOE stale files → Yahoo fallback, with tracking.** CBOE's own server stopped rebuilding option files for many symbols (cache-busted requests still return ALAB 23 Nov, LRCX 12 Dec, SNOW 15 Dec; AAPL/SPY rebuild on request; plain quotes fresh for all; not a block on us). 22 Dec map: 12 names on old levels (ALAB, MA, PM, WMB, CEG, SO, BRK.B, LLY, PG, TJX, COST, SNOW, ARM) and 14 missing (LRCX, CAT, GEV, LIN, SHW, ECL, DUK, AEP, WELL, PLD, EQIX, AMT, SPG, OKTA). Fix: `CHAIN_YAHOO_FOR_MME = True`, `GEX_YAHOO_FALLBACK = True` (Yahoo when CBOE's file is older than the previous weekday; indices stay CBOE), one Yahoo fetch per name per run, IV solved from the last trade when Yahoo reports ≈0 outside US hours (`_iv_from_price`). Website `chain` function does the same and labels `source`. Tracking: `outputs/chain_sources.json` (snapshot row too) — per name 60 days of source, spot, flip, walls, net GEX and day-on-day change; `switches` = every source change with flip before/after; `gex_yahoo` = per-ticker GEX names from Yahoo per day; `chain_src` also in history/mme_levels_YYYY.jsonl; log line `[chainsrc]`. Temporary function `cboe_probe` (service role only) still deployed.
+
 **v48 (17 Dec, evening) — layout fixes, news and bars for any ticker, retries.**
 - *Sector ETF cards:* one fixed layout (ticker | price; sector | today; 1M/3M/YTD in three equal columns; 50-day line). The old 3-column grid made the sector name and the 1M/3M/YTD numbers collide when the sidebar was open.
 - *Collapsed sidebar:* toggle icon centred (it hung 9 px right), active row 40 px like the others (was 34), settings centred; the connection dots and theme switch stay visible when collapsed.
