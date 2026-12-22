@@ -62,7 +62,7 @@ async def main():
         await pg.evaluate("S.meta.whatif = []; render()")
         # spacing on Overview: every block at least 16px apart
         await pg.evaluate("go('overview')"); await pg.wait_for_timeout(300)
-        gaps = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#app .ltr-card, #app .hero, #app .grid.g4, #app .fccard')]; const r = els.map(e => e.getBoundingClientRect());
+        gaps = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#app .ltr-card, #app .ov-now, #app .ov-2')]; const r = els.map(e => e.getBoundingClientRect());
           const g = []; for (let i = 1; i < r.length; i++) g.push(Math.round(r[i].top - r[i-1].bottom)); return g; })()""")
         check("overview blocks are 16px apart", all(x >= 15 for x in gaps), str(gaps))
         # v2.5 spending filter + tap-through
@@ -124,7 +124,10 @@ async def main():
         check("phone top bar fits (profile not clipped)", r)
         # 5 payday
         left1 = await pg.evaluate("safeToSpend().left"); await pg.evaluate("S.meta.settings.payday = 27"); left2 = await pg.evaluate("safeToSpend().left")
-        check("payday 27 stretches the days (12 → 7 on 20 Dec)", left1 == 12 and left2 == 7, f"{left1}, {left2}")
+        import datetime, calendar
+        d = datetime.date.today(); last = calendar.monthrange(d.year, d.month)[1]
+        nx = d.replace(day=27) if d.day < 27 else (d.replace(day=1) + datetime.timedelta(days=32)).replace(day=27)
+        check("payday 27 changes how long the money must last", left1 == last - d.day + 1 and left2 == (nx - d).days, f"{left1}, {left2}")
         await pg.evaluate("S.meta.settings.payday = 1")
         # 6 goal dates
         txt = await pg.evaluate("etaText(cats().find(c => c.name === 'Vacation'))"); check("goal date shown for Vacation", "at this pace" in txt, txt)
@@ -136,6 +139,56 @@ async def main():
         await pg.evaluate("S.meta.settings.icons = 'line'; render()"); check("line icons render", await pg.locator(".ic-line svg").count() > 3)
         await pg.evaluate("go('budget')"); await pg.wait_for_timeout(300)
         await pg.screenshot(path=str(OUT / "icons-line.png"))
+        # ---------- v2.6 ----------
+        await pg.evaluate("closeSheet(); bootDemo(); go('overview')"); await pg.wait_for_timeout(300)
+        # splits: every total still adds up
+        r = await pg.evaluate("""() => { const E0 = JSON.stringify(engine().bal), B0 = budgetFor(curMonth()), food = cats().find(c => c.name === 'Groceries').id, shop = cats().find(c => c.name === 'Shopping').id, card = acct(accts().find(a => a.type === 'credit').id), cc = ccCatFor(card.id).id;
+          const before = [B0.rows[food].activity, B0.rows[shop].activity, B0.rows[cc].activity, B0.rta];
+          putTx({ id: 'sp1', ts: 1, date: today(), account: card.id, amount: -10000, payee: 'Test', cat: null, parts: [{ cat: food, amount: -7000 }, { cat: shop, amount: -3000 }] });
+          const B = budgetFor(curMonth()); const a = [B.rows[food].activity - before[0], B.rows[shop].activity - before[1], B.rows[cc].activity - before[2], B.rta - before[3], engine().bal[card.id] - JSON.parse(E0)[card.id], uncategorized().some(t => t.id === 'sp1')];
+          removeTx('sp1'); return [a, JSON.stringify(engine().bal) === E0]; }""")
+        check("a split purchase lands in each category, the card and the balance", r == [[-7000, -3000, 10000, 0, -10000, False], True], str(r))
+        await pg.evaluate("openTxSheet(null)"); await pg.fill("#t-amt", "50"); await pg.fill("#t-payee", "Coop"); await pg.click('[data-act="splitStart"]')
+        await pg.select_option('[data-tsp="cat"][data-i="0"]', label="Groceries"); await pg.fill('[data-tsp="amt"][data-i="0"]', "30"); await pg.select_option('[data-tsp="cat"][data-i="1"]', label="Gifts")
+        await pg.click('[data-act="saveTx"]'); await pg.wait_for_timeout(150); check("a split that doesn't add up isn't saved", await pg.locator("#t-amt").count() == 1)
+        await pg.click('[data-act="splitFill"]'); await pg.click('[data-act="saveTx"]'); await pg.wait_for_timeout(200)
+        r = await pg.evaluate("(() => { const t = allTx().filter(isSplit).sort((a, b) => b.ts - a.ts)[0]; return [t.amount, t.parts.map(p => p.amount), t.cat] })()"); check("split form saves both lines", r == [-5000, [-3000, -2000], None], str(r))
+        # editing keeps who added it
+        r = await pg.evaluate("(() => { const t = allTx().find(x => x.by === 'luca' && !x.xfer && x.cat && !x.start && !isSplit(x)); openTxSheet(t); saveTx(t.id); const n = findTx(t.id).t; return [n.by, n.paidBy || null, n.amount === t.amount] })()"); check("editing keeps the author", r == ["luca", None, True], str(r))
+        # refunds and duplicates
+        r = await pg.evaluate("tidyList().map(x => [x.k, x.t.payee])"); check("refund and duplicate are spotted", ["refund", "Decathlon"] in r and ["dup", "Trattoria Milanese"] in r and len(r) == 2, str(r))
+        await pg.evaluate("V26.tdOpen()"); inc0 = await pg.evaluate("budgetFor(curMonth()).income"); await pg.click('[data-act="tdRefund"]'); await pg.wait_for_timeout(200)
+        check("a refund goes back to its category and stops being income", await pg.evaluate("budgetFor(curMonth()).income") == inc0 - 4990 and await pg.evaluate("cat(allTx().find(t => t.payee === 'Decathlon' && t.amount > 0).cat).name") == "Shopping")
+        n0 = await pg.evaluate("allTx().length"); await pg.click('[data-act="tdDel"]'); await pg.wait_for_timeout(200); check("the duplicate can be deleted", await pg.evaluate("allTx().length") == n0 - 1 and await pg.evaluate("tidyList().length") == 0)
+        # 90 days
+        r = await pg.evaluate("(() => { const R = radar90(); return [R.days.length, R.days[0].bal === R.start + R.days[0].ev.reduce((s, e) => s + e.amount, 0), R.sal.amount, R.sal.day, R.days.filter(d => d.ev.some(e => e.pay)).length, R.days.every((d, i) => !i || d.bal === R.days[i-1].bal + d.ev.reduce((s, e) => s + e.amount, 0) - R.pace), !!R.below] })()")
+        check("90 days: starts from today's balance, finds the salary, adds up day by day", r[0] == 91 and r[1] and r[2] == 285000 and r[3] == 1 and r[4] == 3 and r[5] and not r[6], str(r))
+        r = await pg.evaluate("(() => { S.meta.scheduled = [{ id: 'big', name: 'Roof', amount: -450000, cat: cats()[1].id, account: accts()[0].id, freq: 'once', start: addDays(today(), 5), auto: false }]; invalidate(); render(); const R = radar90(); return [R.below && R.below.d === addDays(today(), 5), document.querySelector('.r9').innerText.includes('You may drop below'), document.querySelector('.r9').innerText.includes('from Savings'), todoList()[0].a] })()")
+        check("90 days warns, says when, and where the money could come from", r == [True, True, True, "r9Open"], str(r))
+        await pg.screenshot(path=str(OUT / "radar-warning.png"), full_page=True)
+        await pg.evaluate("S.meta.scheduled = []; invalidate(); render()")
+        await pg.locator(".r9-svg").first.focus(); await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight"); check("the 90-day line can be read with the arrow keys", "24 Dec" in (await pg.locator(".r9-read").first.inner_text()))
+        # payday plan never assigns more than there is, and approving matches what was shown
+        r = await pg.evaluate("""(() => { putTx({ id: 'pay', ts: 1, date: today(), account: accts()[0].id, amount: 285000, payee: 'Acme', cat: 'rta' }); render(); const t = todoList()[0]; V26.ppOpen(); PP.m = addMonths(curMonth(), 1); ppPaint(); const P = ppPlan(PP.m), used = P.out.reduce((s, b) => s + b.give, 0), r0 = budgetFor(curMonth()).rta;
+          document.querySelector('[data-act="ppGo"]').click(); return [t.a, used <= P.total, r0 - budgetFor(curMonth()).rta === used, P.out.map(b => b.k).join(), todoList().some(x => x.t.includes('landed'))] })()""")
+        check("payday plan: bills first, never more than there is, asks once", r == ["ppOpen", True, True, "bills,every,goals,extra", False], str(r))
+        # goals
+        r = await pg.evaluate("""(() => { const g = goalPlan(250000, 0, addMonths(curMonth(), 4), 0), room = goalRoom(); return [g.n, g.per, goalJudge(room * 2, room * 10, 'x').k, goalJudge(100, 1000, 'x').k] })()"""); check("goals: months and amount, and an honest no", r == [5, 50000, "no", "ok"], str(r))
+        await pg.evaluate("V26.goNew()"); await pg.fill("#go-n", "Japan"); await pg.fill("#go-a", "2500"); await pg.wait_for_timeout(100); check("goal sheet gives a verdict", "a month for" in await pg.inner_text("#go-o")); await pg.click('[data-act="goSave"]'); await pg.wait_for_timeout(200)
+        check("the goal shows on the Overview", "Japan" in await pg.inner_text(".go") and await pg.evaluate("cats().find(c => c.name === 'Japan').target.type") == "bydate")
+        # essentials
+        r = await pg.evaluate("(() => { const a = lifestyle(); const g = cats().find(c => c.name === 'Gym'); const e0 = isEss(g); g.ess = true; invalidate(); const b = lifestyle(); return [e0, b.ess > a.ess, Math.round(a.ess + a.opt) === Math.round(b.ess + b.opt), b.mEss < a.mEss, a.mEss > a.mAll] })()"); check("essential tag changes the months covered, not the total", r == [False, True, True, True, True], str(r))
+        # renewals and life events
+        r = await pg.evaluate("(() => { S.meta.renewals = [{ id: 'r', name: 'Gym', date: addDays(today(), 20), every: 12, notice: 14 }]; const a = rnDue().length; V26.rnSeen('r'); return [a, rnDue().length] })()"); check("renewal warns before the notice period, once", r == [1, 0], str(r))
+        await pg.evaluate("S.meta.whatif = []; V26.leOpen('', 'car')"); await pg.click('[data-act="leSave"]'); await pg.wait_for_timeout(300); check("a life event adds its what-ifs", await pg.evaluate("wiList().map(e => e.type).join()") == "oneoff,spend,spend"); await pg.evaluate("S.meta.whatif = []")
+        # who spent what
+        r = await pg.evaluate("(() => { const m = [curMonth()], t = x => { S.who = x; return spendTx().filter(q => mk(q.date) === m[0] && (!x || whoPaid(q) === x)).reduce((s, q) => s - q.amount, 0) }; const r = [t(null), t('me'), t('luca')]; S.who = null; return r })()"); check("you + partner = household", r[0] == r[1] + r[2], str(r))
+        # the story
+        await pg.evaluate("go('overview'); openStory('weekly')"); await pg.wait_for_timeout(300); n = await pg.locator(".st-p i").count(); check("the letter opens as a story", 4 <= n <= 6, str(n))
+        for _ in range(n - 1): await pg.click(".st-next")
+        check("it ends with one thing to do", "One thing to do" in await pg.inner_text(".st-c") or "Nothing to do" in await pg.inner_text(".st-c")); await pg.keyboard.press("Escape"); check("Escape closes it", await pg.locator(".st").count() == 0)
+        for k in ["monthly", "quarterly"]: await pg.evaluate(f"openStory('{k}')"); await pg.wait_for_timeout(100); await pg.keyboard.press("Escape")
+        await pg.evaluate("location.hash = 'story-weekly'"); await pg.reload(); await pg.wait_for_timeout(700); check("a tapped notice opens the story", await pg.locator(".st").count() == 1); await pg.keyboard.press("Escape")
         # 8-9 shared plan: feed and split
         await pg.evaluate("closeSheet(); go('overview')"); await pg.wait_for_timeout(300)
         await pg.evaluate("""() => { session = { uid: 'u1', email: 'g@x' }; S.members = [{user_id:'u1',name:'Gabriel',role:'owner'},{user_id:'u2',name:'Ana',role:'editor'}];
@@ -151,6 +204,7 @@ async def main():
         await ctx.close()
         # 7 sweep (30 Dec) and 14 month close (2 Jan)
         ctx, pg, errs = await page(b, when="2026-12-30T10:00:00+01:00")
+        await pg.evaluate("setAssigned(curMonth(), cats().find(c => c.name === 'Groceries').id, 70000); render()"); await pg.wait_for_timeout(200)
         check("month-end sweep appears on 30 Dec", await pg.locator(".sw-card").count() == 1)
         await pg.screenshot(path=str(OUT / "sweep.png"))
         if await pg.locator(".sw-card").count():

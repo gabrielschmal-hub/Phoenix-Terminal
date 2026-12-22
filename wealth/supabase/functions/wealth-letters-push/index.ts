@@ -1,38 +1,45 @@
-// Sends "your letter is ready" to devices that asked for it. Called by pg_cron only.
-// The notice carries no money figures: the letter itself is written on the person's
-// device from their plan. Keys live in Supabase Vault and are read through a function
-// only the service role may call.
+// Sends letter notices to devices that asked for them, and tells the admin when someone asks to join.
+// Called by the database only (pg_cron and pw_request_access), checked by a shared key.
+// A notice names a category and a percentage, never an amount; people who chose "discreet" get neither.
+// Notices are encrypted to the device. Keys live in Supabase Vault and only the service role can read them.
 import webpush from "npm:web-push@3.6.7";
+import { headline, quiet, type Notice } from "./headline.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const rpc = async (fn: string, args: unknown) => {
   const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SRK, Authorization: `Bearer ${SRK}`, "Content-Type": "application/json" }, body: JSON.stringify(args) });
-  if (!r.ok) throw new Error(`${fn}: HTTP ${r.status} ${await r.text()}`);
+  if (!r.ok) throw new Error(`${fn}: HTTP ${r.status}`);
   const t = await r.text(); return t ? JSON.parse(t) : null;
 };
-const TEXT: Record<string, { title: string; body: string; view: string }> = {
-  weekly: { title: "Your weekly letter is ready", body: "Last week, what you can spend per day, and what's coming up.", view: "overview" },
-  monthly: { title: "Your monthly letter is ready", body: "How last month went, in a minute's read.", view: "overview" },
-  quarterly: { title: "Your quarterly letter is ready", body: "The bigger picture of the last three months.", view: "overview" },
-};
+const LETTERS = ["weekly", "monthly", "quarterly"];
+type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean };
 
 Deno.serve(async (req) => {
   try {
     const cfg = await rpc("pw_push_config", {});
-    if (!cfg || req.headers.get("x-cron-key") !== cfg.cron_key) return new Response("forbidden", { status: 403 });
+    if (!cfg || !cfg.cron_key || req.headers.get("x-cron-key") !== cfg.cron_key) return new Response("forbidden", { status: 403 });
     const { kind, dry } = await req.json().catch(() => ({}));
-    if (!TEXT[kind]) return new Response(JSON.stringify({ error: "kind must be weekly, monthly or quarterly" }), { status: 400 });
+    if (!LETTERS.includes(kind) && kind !== "access") return new Response(JSON.stringify({ error: "unknown kind" }), { status: 400 });
     webpush.setVapidDetails("mailto:gabrielschmal@gmail.com", cfg.vapid_public, cfg.vapid_private);
-    const targets: { endpoint: string; p256dh: string; auth: string }[] = await rpc("pw_push_targets", { p_kind: kind }) || [];
+    const targets: Target[] = await rpc("pw_push_targets", { p_kind: kind }) || [];
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }), from = new Date(Date.now() - 500 * 864e5).toISOString().slice(0, 7);
+    const written = new Map<string, Notice>();
+    const noticeFor = async (t: Target): Promise<Notice> => {
+      if (kind === "access") return { title: "Someone is asking to join Phoenix Wealth", body: "Open to let them in or decline." };
+      if (t.quiet) return quiet(kind);
+      if (!written.has(t.user_id)) { let n = quiet(kind); try { n = headline(kind, await rpc("pw_push_digest", { p_user: t.user_id, p_from: from }) || {}, today); } catch (_) { /* fall back to the plain notice */ } written.set(t.user_id, n); }
+      return written.get(t.user_id)!;
+    };
     const sent: string[] = [], gone: string[] = [], failed: string[] = [];
-    if (!dry) for (const t of targets) {
+    for (const t of targets) {
+      const n = await noticeFor(t); if (dry) continue;
       try {
-        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...TEXT[kind], kind }), { TTL: 60 * 60 * 24 });
+        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...n, kind, view: kind === "access" ? "people" : "story-" + kind }), { TTL: 60 * 60 * 24 });
         sent.push(t.endpoint);
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode;
-        if (code === 404 || code === 410) gone.push(t.endpoint); else failed.push(String(code || (e as Error).message));
+        if (code === 404 || code === 410) gone.push(t.endpoint); else failed.push(String(code || "error"));
       }
     }
     if (sent.length || gone.length) await rpc("pw_push_done", { p_sent: sent, p_gone: gone });

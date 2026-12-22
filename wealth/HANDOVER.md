@@ -74,6 +74,17 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
   matching entry exists within 3 days. Detected charges can be scheduled or hidden
   (meta.radarHide). Phone top bar: "Wealth" word hidden under 430 px to fit. Tests: 42.
 
+## v2.6 · 22 Dec 2026 · product page, other people, 90 days
+- **Overview** answers three things: where you stand, what to do now (`todoList()`, most urgent first), what's coming (`radar90()`: day-by-day balance from scheduled payments, detected charges, the usual pay found by `salaryGuess()` and an average daily spend). Floor and accounts are in the 90-day sheet (`settings.floor`, `settings.flowAcc`). Safe to spend stays on Forecast, as Gabriel asked.
+- **Payday plan** `ppPlan(month)`; `settings.payDone` = the pay already dealt with. **Goals** `goalJudge()` compares with the money really left over in the last three full months.
+- **Splits**: `t.parts=[{cat,amount}]`, `t.cat=null`. Totals go through `legs()/allLegs()`. **Refunds, duplicates**: `tidyList()`; answers are kept on the transaction (`refundOf`, `refundOk`, `dupOk`).
+- `cat.ess` true/false (else guessed by name), `meta.renewals`, life events = several what-ifs with a `name`.
+- **Letter**: opens as a story (`openStory`), full report behind it. Notices name a category and a percentage, never an amount (`headline.ts`); "discreet" is `push_subs.quiet`. `#story-weekly` and `#people` are the links notices open.
+- **People** (sql/004): `pw_request_access` is the only function open to anyone; `pw_me`, `pw_set_name`, `pw_delete_account`, `pw_plan_people`, `pw_member_set`, `pw_invite_cancel`, `pw_leave`, `pw_rename_plan`, `pw_delete_plan`, `pw_admin_people`, `pw_admin_set`. Admins are in `wealth_admin.admins`. Sign-ups stay closed to anyone not let in. `#join` opens "Create your account".
+- **Product page**: not published. The first version was rejected (too "AI"); the next one uses real photographs. Hooks for it stay in index.html behind `LANDING = false`.
+- **Tests**: `tests/features.py` (64), `tests/people.py` (25, pretend server), `tests/tour.py`, `node tests/headline.mjs`, `tests/people.sql` (56 access rules, on a local throwaway Postgres with stubs for auth, vault, net and cron; run 001 to 004 first).
+- Order for a release: database script, then the notice function, then the site.
+
 ## Open
 - Settings controls for text size, contrast, colour-blind colours, reduced motion.
 - YNAB import of full history (use YNAB's own export, then the built-in importer; check
