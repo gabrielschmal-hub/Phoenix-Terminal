@@ -1846,7 +1846,8 @@ function sampleChain(){
 }
 
 /* ---------------- loading ---------------- */
-async function loadSymbol(sym){
+const TK_ALIAS={GOOGL:"GOOG"};   /* Google is always GOOG (22 Dec 2026) */
+async function loadSymbol(sym){ sym=TK_ALIAS[sym]||sym;
   S.sym=sym; S.legs=[]; S.chain=[]; S.daily=[]; S.q={}; S.loading=true; S.chainNote="";
   S.spot = S.wl[sym]?.last || SAMPLE[sym] || S.spot;
   renderAll(); renderFin(); renderSmart(); loadSymPx(sym); loadOptOne(sym); if(S.tab==="mme") renderMme(); if(S.tab==="research") renderResearch();
@@ -2087,9 +2088,9 @@ document.addEventListener("click",e=>{ const li=e.target.closest(".today li[data
 var QS={sel:0,items:[]};
 const QS_PAGES=[["markets","Mission Control","mission"],["screener","Screener","screener"],["chart","Stocks","stocks"],["options","Options","options"],["mme","MME","mme"],["tests","Tests","tests"],["portfolio","Portfolio","portfolio"],["research","Research","research"]];
 function qsIcon(k){ const n=document.querySelector(`#tabSeg [data-t="${k}"] .ni`); return n?n.outerHTML:""; }
-function qsItems(q){ q=q.trim(); const Q=q.toUpperCase(), out=[];
+function qsItems(q){ q=q.trim(); let Q=q.toUpperCase(); if(Q==="GOOGL") Q="GOOG"; const out=[];
   const names={}; try{ for(const r of (S.scr&&S.scr.rows)||[]) names[r.t]=r.n||""; }catch(e){}
-  const tks=[...new Set([...wlTickers(), ...Object.keys(names)])];
+  const tks=[...new Set([...wlTickers(), ...Object.keys(names)])].filter(t=>t!=="GOOGL");
   const tkHit=tks.map(t=>{ const n=names[t]||"", N=n.toUpperCase(); const sc=!Q?(wlTickers().includes(t)?1:0):t===Q?100:t.startsWith(Q)?60-t.length:N.startsWith(Q)?30:N.includes(Q)&&Q.length>1?10:0; return {t,n,sc}; }).filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,Q?7:5);
   const openQ=Q&&/^[A-Z][A-Z0-9.]{0,5}$/.test(Q)&&!tkHit.some(x=>x.t===Q)?{g:"Tickers",h:`<span class="qtk">${esc(Q)}</span><span class="mut">Open ${esc(Q)}</span>`,run:()=>{ location.hash="stock-"+Q.toLowerCase(); }}:null;
   if(openQ&&(Q.length>=3||!tkHit.length)) out.push(openQ);

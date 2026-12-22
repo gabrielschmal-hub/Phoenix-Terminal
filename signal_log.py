@@ -1,4 +1,3 @@
-import time
 #!/usr/bin/env python3
 """
 PHOENIX SIGNAL LOG — append-only record of what the screener said, then what happened.
@@ -37,7 +36,7 @@ variable. 1.5x and 2.0x are descriptive columns only: picking the best of three 
 seeing the data is how a losing screener gets kept alive. See scorecard()["decision_variable"].
 --------------------------------------------------------------------------------------------------
 """
-import os, sys, json, datetime as dt
+import os, sys, json, time, datetime as dt
 import pandas as pd
 
 STOP_ATR = 2.5           # position policy and pre-registered decision variable: 2.5 x ATR(14)
@@ -58,6 +57,32 @@ def sb():
     url = os.environ["SUPABASE_URL"].strip().rstrip("/")
     key = os.environ["SUPABASE_SERVICE_ROLE_KEY"].strip()
     return create_client(url, key)
+
+
+def fetch_all(make, page=1000):
+    """Every row of a query. PostgREST returns at most 1,000 rows per read whatever .limit() says (22 Dec 2026):
+    past 1,000 signals the twin, the scorecard and the mark would silently have worked on a part of the log."""
+    out, k = [], 0
+    while True:
+        part = make().range(k, k + page - 1).execute().data or []
+        out += part
+        if len(part) < page:
+            return out
+        k += page
+
+
+BACKFILL = "seed/signal_backfill.json"
+
+
+def load_backfill(path=BACKFILL):
+    """Signals of 19 Sep - 21 Dec 2026, when an older upload of this file broke the append (PGRST204 on dollar_vol_M).
+    screener_triggers keeps only each ticker's latest trigger, so the missing days were rebuilt from the stocks.json
+    committed each day with the rule of refresh_screener_watchers(60); the same rebuild gives 598 of the 600 rows
+    logged live on 4-17 Sep. Rows carry engine='rebuilt_from_git' and no entry_ref."""
+    try:
+        return json.load(open(path))["rows"]
+    except Exception:
+        return []
 
 
 def load_universe(path="universe.csv"):
@@ -113,8 +138,13 @@ def load_profitability(history_dir="outputs/history", stocks_path="outputs/stock
     return {"by_date": by_date, "latest": latest}
 
 
-CAND_FIELDS = ("mcap_B", "breakout", "days_on_list", "pos_vs_high", "surge",
-               "industry_mom_3m", "dollar_vol_M", "trade_score")
+# Column names as Postgres actually stores them. An unquoted mixed-case identifier in a
+# CREATE TABLE is folded to lower case, so the migration's mcap_B became mcap_b; the append
+# sent mcap_B and PostgREST rejected the whole batch (PGRST204, 3 Sep). The engine snapshot
+# still uses the mixed-case keys, hence the mapping.
+CAND_FIELDS = ("mcap_b", "breakout", "days_on_list", "pos_vs_high", "surge",
+               "industry_mom_3m", "dollar_vol_m", "trade_score")
+SNAP_KEY = {"mcap_b": "mcap_B", "dollar_vol_m": "dollar_vol_M"}      # column -> key in signals_<date>.json
 MARKET_FIELDS = ("regime", "regime_held_weeks", "gex_regime", "spx_close",
                  "spx_vs_50d_pct", "spx_vs_200d_pct", "vix")
 
@@ -150,7 +180,8 @@ def load_snapshots(history_dir="outputs/history"):
             key = (day, str(t).strip())
             if key in cand:                         # trade book wins over invest for the same name
                 continue
-            cand[key] = {k: r.get(k) for k in CAND_FIELDS if r.get(k) is not None}
+            cand[key] = {k: r.get(SNAP_KEY.get(k, k)) for k in CAND_FIELDS
+                         if r.get(SNAP_KEY.get(k, k)) is not None}
     return {"cand": cand, "market": market}
 
 
@@ -245,7 +276,7 @@ def build_rows(triggers, prior, today, universe, profit, now=None,
                "opp_score": t.get("opp_score"), "rank": t.get("rank"),
                "sector": u.get("sector"), "industry": u.get("industry"),
                "profitability": profit_lookup(profit, d.isoformat(), tk),
-               "data_asof": asof, "data_age_min": age_min, "engine": engine}
+               "data_asof": asof, "data_age_min": age_min, "engine": t.get("engine") or engine}
         row["profitable_ocf"] = profit_bool(row["profitability"])
         row.update(snapshot_fields(snap, d.isoformat(), tk))     # lens fields, frozen today
 
@@ -253,7 +284,7 @@ def build_rows(triggers, prior, today, universe, profit, now=None,
         # Only accepted when the live quote is from the signal day itself. Never enters the
         # scorecard — `close` from the daily bar is the only price the measurement trusts.
         lq = live.get(tk)
-        if lq and lq.get("last") is not None:
+        if lq and lq.get("last") is not None and not t.get("engine"):
             try:
                 qd = pd.Timestamp(lq.get("quote_ts")).date()
             except Exception:
@@ -274,7 +305,7 @@ def enrich_profitability(s, profit):
     engine has never classified stays null: filling is not guessing.
     """
     try:
-        rows = s.table("signal_log").select("date,ticker").is_("profitability", "null").limit(5000).execute().data
+        rows = fetch_all(lambda: s.table("signal_log").select("date,ticker").is_("profitability", "null").order("date").order("ticker"))
     except Exception as e:
         print(f"[signal_log] enrich skipped ({e})"); return 0
     n = 0
@@ -295,8 +326,8 @@ def enrich_lenses(s, snap):
     if not snap or not snap.get("cand"):
         return 0
     try:
-        rows = (s.table("signal_log").select("date,ticker," + ",".join(CAND_FIELDS + MARKET_FIELDS))
-                .is_("mcap_B", "null").limit(5000).execute().data)
+        rows = fetch_all(lambda: s.table("signal_log").select("date,ticker," + ",".join(CAND_FIELDS + MARKET_FIELDS))
+                         .is_("mcap_b", "null").order("date").order("ticker"))
     except Exception as e:
         print(f"[signal_log] lens enrich skipped ({e})"); return 0
     n = 0
@@ -315,12 +346,18 @@ def enrich_lenses(s, snap):
 def cmd_append():
     s = sb()
     today = dt.date.today()
-    trig = s.table("screener_triggers").select("*").execute().data
-    since = (today - dt.timedelta(days=90)).isoformat()      # wide enough to date backfilled asofs
-    prior = s.table("signal_log").select("date,ticker,age_days").gte("date", since).execute().data
+    trig = fetch_all(lambda: s.table("screener_triggers").select("*").order("ticker"))
+    back = load_backfill()
+    have = {(str(_asof_day(t["asof"], today)), str(t["ticker"]).strip()) for t in back}
+    gap = {d for d, _ in have}
+    # inside the rebuilt days the rebuilt list is the whole list: the live table only has each ticker's last trigger
+    trig = back + [t for t in trig if str(_asof_day(t.get("asof"), today)) not in gap]
+    first = min([dt.date.fromisoformat(d) for d in gap] + [today])
+    since = min(today - dt.timedelta(days=90), first - dt.timedelta(days=30)).isoformat()      # wide enough to date backfilled asofs
+    prior = fetch_all(lambda: s.table("signal_log").select("date,ticker,age_days").gte("date", since).order("date").order("ticker"))
     try:
         live = {r["ticker"]: r for r in
-                s.table("prices_live").select("ticker,last,quote_ts").execute().data}
+                fetch_all(lambda: s.table("prices_live").select("ticker,last,quote_ts").order("ticker"))}
     except Exception as e:
         print(f"[signal_log] prices_live unavailable ({e}) — entry_ref will be null")
         live = {}
@@ -339,11 +376,8 @@ def cmd_append():
     if not rows:
         print(f"[signal_log] {today}: nothing new to append ({len(trig)} triggers, all already logged)")
         return
-    s.table("signal_log").upsert(rows, on_conflict="date,ticker", ignore_duplicates=True).execute()
-    os.makedirs("outputs", exist_ok=True)
-    with open("outputs/signal_log.jsonl", "a") as f:        # git-tracked twin: survives a DB accident
-        for r in rows:
-            f.write(json.dumps(r, default=str) + "\n")
+    for k in range(0, len(rows), 500):
+        s.table("signal_log").upsert(rows[k:k + 500], on_conflict="date,ticker", ignore_duplicates=True).execute()
     by_day = {}
     for r in rows:
         by_day[r["date"]] = by_day.get(r["date"], 0) + 1
@@ -466,9 +500,9 @@ def cmd_mark():
     import yfinance as yf
     s = sb()
     today = dt.date.today()
-    due = (s.table("signal_log").select("*").is_("r_20d", "null")
-           .lte("date", (today - dt.timedelta(days=2)).isoformat())
-           .order("date").limit(2000).execute().data)
+    due = fetch_all(lambda: s.table("signal_log").select("*").is_("r_20d", "null")
+                    .lte("date", (today - dt.timedelta(days=2)).isoformat())
+                    .order("date").order("ticker"))
     if not due:
         print("[signal_log] nothing to mark")
         _beat(s, True, "nothing due")
@@ -649,7 +683,7 @@ LENSES = {
     "sector":        lambda r: r.get("sector"),
     "industry":      lambda r: r.get("industry"),
     "profitability": lambda r: r.get("profitability"),
-    "mcap":          lambda r: _bucket_mcap(r.get("mcap_B")),
+    "mcap":          lambda r: _bucket_mcap(r.get("mcap_b")),
     "atr":           lambda r: _bucket_atr(r.get("atr_pct")),
     "regime":        lambda r: r.get("regime"),
     "gex_regime":    lambda r: r.get("gex_regime"),
@@ -693,8 +727,21 @@ def lenses(marked):
     return out
 
 
+def write_twin(rows, path="outputs/signal_log.jsonl"):
+    """Git-tracked copy of the whole log, rewritten in full on every report. Complete, sorted,
+    idempotent: a fresh checkout does not start it from zero, and a DB accident has a fallback."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    rows = sorted(rows, key=lambda r: (str(r.get("date")), str(r.get("ticker"))))
+    with open(path, "w") as f:
+        for r in rows:
+            f.write(json.dumps(r, default=str, sort_keys=True) + "\n")
+    return len(rows)
+
+
 def cmd_report():
-    rows = sb().table("signal_log").select("*").limit(20000).execute().data
+    c = sb()
+    rows = fetch_all(lambda: c.table("signal_log").select("*").order("date").order("ticker"))
+    print(f"[signal_log] twin: {write_twin(rows)} rows -> outputs/signal_log.jsonl")
     sc = scorecard(rows)
     print(json.dumps(sc, indent=1))
     g = sc.get("atr_grid") or {}
@@ -708,6 +755,31 @@ def cmd_report():
     json.dump(sc, open("outputs/signal_scorecard.json", "w"), indent=1)
 
 
+def cmd_check():
+    """Fail the job if the log is in a state that a green run must never hide.
+
+    3 Sep 2026: the first nightly mark did not run (GitHub skipped the cron) and nothing said so.
+    A workflow that exits 0 with zero rows marked is worse than one that fails: it looks like
+    patience. Run after mark; exit 1 when rows are due and none carry a mark.
+    """
+    s = sb()
+    today = dt.date.today()
+    due_cut = (today - dt.timedelta(days=2)).isoformat()
+    rows = fetch_all(lambda: s.table("signal_log").select("date,close,bars_marked,r_20d,is_new").lte("date", due_cut).order("date").order("ticker"))
+    due = len(rows)
+    marked = sum(1 for r in rows if r.get("bars_marked"))
+    closed = sum(1 for r in rows if r.get("close") is not None)
+    at_h = sum(1 for r in rows if r.get("r_20d") is not None)
+    print(f"[signal_log] check: {due} rows due (date <= {due_cut}) · {marked} marked · {closed} with close · {at_h} at horizon")
+    if due and marked == 0:
+        print("[signal_log] CHECK FAILED: rows are due and none is marked. Yahoo blocked, or the mark never ran.")
+        sys.exit(1)
+    if due and closed < marked:
+        print("[signal_log] CHECK FAILED: marked rows without an entry close — the latch did not fill.")
+        sys.exit(1)
+    print("[signal_log] check ok")
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "append"
-    {"append": cmd_append, "mark": cmd_mark, "report": cmd_report}[cmd]()
+    {"append": cmd_append, "mark": cmd_mark, "report": cmd_report, "check": cmd_check}[cmd]()

@@ -366,3 +366,44 @@ def test_twin_is_a_full_sorted_export_not_an_append(tmp_path):
     lines = p.read_text().strip().split("\n")
     assert json.loads(lines[0])["ticker"] == "A" and json.loads(lines[1])["ticker"] == "B"
     assert S.write_twin(rows[:1], str(p)) == 1 and len(p.read_text().strip().split("\n")) == 1, "rewritten, not appended"
+
+
+# ---- 22 Dec 2026: reads past 1,000 rows, and the rebuilt days of 19 Sep - 21 Dec
+class _FakeQ:
+    def __init__(self, db, t): self.db, self.t, self.f, self.op, self.r = db, t, [], None, (0, 999)
+    def select(self, *_): return self
+    def order(self, *_): return self
+    def is_(self, c, _v): self.f.append(lambda r: r.get(c) is None); return self
+    def gte(self, c, v): self.f.append(lambda r: str(r[c]) >= v); return self
+    def eq(self, c, v): self.f.append(lambda r: r[c] == v); return self
+    def range(self, a, b): self.r = (a, min(b, a + 999)); return self
+    def upsert(self, rows, **_): self.op = rows; return self
+    def update(self, u): self.op = u; return self
+    def execute(self):
+        T = self.db.setdefault(self.t, [])
+        if isinstance(self.op, list):
+            for r in self.op:
+                assert all(k == k.lower() for k in r), "mixed-case column"
+            have = {(x["date"], x["ticker"]) for x in T}
+            T += [r for r in self.op if (r["date"], r["ticker"]) not in have]
+        class R: data = [r for r in T if all(f(r) for f in self.f)][self.r[0]:self.r[1] + 1]
+        return R
+
+
+def test_append_fills_the_rebuilt_days_once_and_reads_past_1000_rows(monkeypatch, tmp_path):
+    db = {"screener_triggers": [{"ticker": "LIVE", "trigger": 1.0, "atr_pct": 2.0, "asof": "2026-12-22 05:30 UTC"},
+                                {"ticker": "ONLYLAST", "trigger": 1.0, "atr_pct": 2.0, "asof": "2026-10-01 05:30 UTC"}],
+          "signal_log": [{"date": "2026-09-1%d" % (i % 9), "ticker": "T%d" % i, "age_days": 1, "profitability": "x", "mcap_b": 1}
+                         for i in range(1500)], "prices_live": []}
+    class C:
+        def table(self, t): return _FakeQ(db, t)
+    monkeypatch.setattr(S, "sb", lambda: C())
+    monkeypatch.setattr(S, "enrich_profitability", lambda *a: 0); monkeypatch.setattr(S, "enrich_lenses", lambda *a: 0)
+    assert len(S.fetch_all(lambda: C().table("signal_log").select("*"))) == 1500
+    n_back = len(S.load_backfill())
+    assert n_back > 3000
+    S.cmd_append(); n = len(db["signal_log"])
+    assert n == 1500 + n_back + 1                        # every rebuilt row, plus the live one; ONLYLAST is not in the rebuilt list
+    assert not any(r["ticker"] == "ONLYLAST" for r in db["signal_log"])
+    assert {r["engine"] for r in db["signal_log"][1500:]} == {"rebuilt_from_git", "screener_triggers"}
+    S.cmd_append(); assert len(db["signal_log"]) == n   # a second run adds nothing

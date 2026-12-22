@@ -3589,7 +3589,7 @@ def compute_industry_breadth(stock_data, universe):
     tot, above = defaultdict(int), defaultdict(int)
     for tk, info in universe.items():
         if not info.get("cap_primary", True):
-            continue          # one vote per issuer: GOOG must not second GOOGL
+            continue          # one vote per issuer: GOOGL must not second GOOG
         bars = stock_data.get(tk)
         if not bars or len(bars) < 60:
             continue
@@ -6439,6 +6439,9 @@ def run_spx_daily(period="1y"):
 _UNIVERSE_SLICE_LOGGED = set()
 
 
+PREFERRED_CLASS = {"GOOG": "GOOGL"}      # share class Phoenix uses -> the one it replaces
+
+
 def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("stock",)):
     """Load ticker -> {sector, industry, market_cap, name, ...} from a committed CSV.
     PROVENANCE (B4, closed 2026-07-20): sector/industry labels are exported
@@ -6508,6 +6511,13 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
         _UNIVERSE_SLICE_LOGGED.add((path, markets, asset_types))   # once per run, not once per caller
         print(f"[universe] {len(uni)} rows loaded from {path}; {outside} rows outside "
               f"markets={list(markets)} asset_types={list(asset_types)} left for their own engines")
+
+    # Google is always GOOG here, never GOOGL (Gabriel, 22 Dec 2026): GOOG is the issuer's primary line. Done on load
+    # because universe.csv is rebuilt upstream with GOOGL as primary.
+    for _use, _alt in PREFERRED_CLASS.items():
+        if _use in uni and _alt in uni:
+            uni[_use].update(cap_primary=True, primary_ticker="")
+            uni[_alt].update(cap_primary=False, primary_ticker=_use)
 
     # ---- overrides ---------------------------------------------------------
     # universe.csv is rebuilt upstream in Colab, so a hand-edit there is lost
@@ -10222,7 +10232,7 @@ def _held_and_planned_tickers():
     return out
 
 
-EARNINGS_ALWAYS = ["GOOG", "GOOGL", "TSLA", "MSFT", "META", "AMZN", "AAPL",
+EARNINGS_ALWAYS = ["GOOG", "TSLA", "MSFT", "META", "AMZN", "AAPL",
                    "NVDA", "SNOW", "AMD", "AVGO", "NFLX"]
 
 
