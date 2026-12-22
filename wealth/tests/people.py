@@ -29,8 +29,8 @@ async def main():
             c = await b.new_context(viewport={"width": w, "height": 844}, locale="en-GB", timezone_id="Europe/Rome"); await c.route("**/*.supabase.co/**", srv.handle); g = await c.new_page(); g.errs = []
             g.on("pageerror", lambda e: g.errs.append(str(e))); g.on("dialog", lambda d: asyncio.ensure_future(d.accept())); await g.goto("http://localhost:8765/index.html" + hash_); await g.wait_for_timeout(900); return c, g
         # signed out
-        s = Srv(); c, g = await open_(s)
-        check("signed-out visitors get the sign-in form", "Welcome back" in await g.inner_text(".welcome h1")); check("nothing was asked of the server", s.calls == [], s.calls); await g.screenshot(path=str(OUT / "signin.png"))
+        s = Srv(); c, g = await open_(s); check("signed-out visitors get the product page", await g.locator("#lp h1").count() == 1); await g.click('.lp-nav [data-lp="in"]'); await g.wait_for_timeout(500)
+        check("and its Sign in opens the sign-in form", "Welcome back" in await g.inner_text(".welcome h1")); check("nothing was asked of the server", s.calls == [], s.calls); await g.screenshot(path=str(OUT / "signin.png"))
         await g.click('[data-act="authUp"]'); check("and can switch to creating an account", "Create your account" in await g.inner_text(".welcome h1")); check("no errors", not g.errs, g.errs); await c.close()
         # an invitation link → account → first run → first plan
         s = Srv(admin=False); s.req = []; c, g = await open_(s, "#join"); check("an invitation opens 'Create your account'", "Create your account" in await g.inner_text(".welcome h1")); await g.screenshot(path=str(OUT / "join.png"))

@@ -2728,7 +2728,7 @@ function countUpOnce(){
 document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
 /* The public page shows to people who aren't signed in. The Home Screen app, an invitation link (#join),
    a sign-in link (#signin) and any sign-in message go straight to the form. */
-const LANDING = false;      // the product page is being redone; until then signed-out visitors get the sign-in form
+const LANDING = true;       // the product page (landing.js) greets signed-out visitors; false sends them straight to the sign-in form
 function wantLanding(){ return LANDING && BACKEND === "supabase" && !isStandalone() && !S.authMsg && !S.authNote && !S.authBusy && !S.prevUid && !S.noLanding && !/^#(join|signin)/.test(location.hash); }
 function loadLanding(){
   if (window.PhoenixLanding) return PhoenixLanding.mount();
