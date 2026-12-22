@@ -10794,7 +10794,13 @@ CBOE_HOSTS = ("cdn-api.cboe.com", "cdn.cboe.com")
 # Yahoo fallback for names CBOE still has no fresh file for. MME map names stay CBOE-only (Gabriel's rule:
 # MME options data comes from CBOE via Phoenix) unless this is switched on.
 CHAIN_YAHOO_FALLBACK = True
-CHAIN_YAHOO_FOR_MME = False
+# 22 Dec 2026 (Gabriel): CBOE's own server stopped rebuilding option files for ~60% of symbols (ALAB frozen at 23 Nov,
+# LRCX 12 Dec, SNOW 15 Dec, ARM 19 Dec; cache-busted requests miss CloudFront and still get the old file), while AAPL,
+# SPY and other big names rebuild on request. CBOE stays first; when its file is older than the last session the
+# MME names and the per-ticker GEX read Yahoo's chain instead, labelled "Yahoo · CBOE stale".
+CHAIN_YAHOO_FOR_MME = True
+GEX_YAHOO_FALLBACK = True
+_YAHOO_CHAIN_CACHE = {}       # {TICKER: (spot, rows)} for this run: the chain step and the GEX step share one fetch
 # alert when fewer than this share of the requested names has a fresh chain, or any forward-test name is missing
 CHAIN_ALERT_MIN_SHARE = 0.90
 # Since 20 Nov 2026 CBOE answers 403 to a bare "Mozilla/5.0" (tested 21 Nov from Supabase: a full browser
@@ -10926,6 +10932,7 @@ def _cboe_chain(symbol):
 
 
 _CBOE_SPOT_SRC = {}
+_GEX_YAHOO = []           # names whose per-ticker GEX came from Yahoo this run (CBOE file stale)
 _SPOT_CLOSE = {}          # {TICKER: (official close, source, session date)} for this run
 
 
@@ -10975,13 +10982,32 @@ def run_gex_ticker(sym, out_dir=None):
     try:
         spot, chain, note = _cboe_chain(symbol)
     except Exception as e:
-        return None, f"fetch failed: {e}"
-    if not spot or not chain:
+        spot, chain, note = None, [], f"fetch failed: {e}"
+    src = "CBOE delayed chain (free) - real OI"
+    band = float(os.environ.get("GEX_STOCK_BAND", "0.20")); max_dte = int(os.environ.get("GEX_STOCK_DTE", "90"))
+    min_dte = int(os.environ.get("GEX_MIN_DTE", "1"))
+    if (not spot or not chain) and GEX_YAHOO_FALLBACK and not symbol.startswith("_"):
+        # 22 Dec 2026: CBOE's file is stale (or missing) for this name -> Yahoo's chain, labelled
+        try:
+            from datetime import date
+            today = date.today()
+            ys, yr = _yahoo_chain_rows(sym, today, max_dte=max_dte, band=band, max_expiries=8)
+        except Exception as e:
+            ys, yr = None, []
+            note = f"{note}; Yahoo {type(e).__name__}"
+        if ys and yr:
+            from datetime import datetime
+            rows = [{"strike": r[2], "T_years": max((datetime.strptime(r[0], "%Y-%m-%d").date() - today).days, 1) / 365.0,
+                     "kind": "call" if r[1] == "C" else "put", "open_interest": float(r[3]), "iv": float(r[4])}
+                    for r in yr if r[3] > 0 and r[4] > 0 and (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days >= min_dte]
+            spot, src = ys, f"Yahoo option chain - real OI (CBOE stale: {str(note)[:60]})"
+            _GEX_YAHOO.append(sym)
+        else:
+            return None, note
+    elif not spot or not chain:
         return None, note
-    rows, _ = _cboe_rows(chain, spot,
-                         band=float(os.environ.get("GEX_STOCK_BAND", "0.20")),
-                         max_dte=int(os.environ.get("GEX_STOCK_DTE", "90")),
-                         min_dte=int(os.environ.get("GEX_MIN_DTE", "1")))
+    else:
+        rows, _ = _cboe_rows(chain, spot, band=band, max_dte=max_dte, min_dte=min_dte)
     if len(rows) < 12:
         return None, f"thin chain ({len(rows)} contracts)"
     res = gex_engine(rows, spot, scale=1.0)
@@ -10993,7 +11019,8 @@ def run_gex_ticker(sym, out_dir=None):
     if _c and _c[0]:
         res["close"], res["close_src"], res["close_date"] = round(_c[0], 2), _c[1], _c[2]
     res["asof"] = _now()
-    res["source"] = "CBOE delayed chain (free) - real OI"
+    res["source"] = src
+    res["chain_src"] = "yahoo" if src.startswith("Yahoo") else "cboe"
     prof = res.get("profile") or []
     total_oi = sum((p.get("coi", 0) + p.get("poi", 0)) for p in prof)
     res["stock_validity"] = ("ok" if len(prof) >= 6 and total_oi >= 500
@@ -11127,7 +11154,7 @@ def _mme_compute_from_chains(ch):
         roll_f = sum(dgex(c) for c in contracts if c["expiry"] == fri) / 1e9 if fri else None
         roll_o = sum(dgex(c) for c in contracts if c["expiry"] == opex) / 1e9 if opex else None
         out[tk] = {"spot": spot, "flip": flip, "net_gex_B": net_B, "em": em, "flip_side": flip_side, "flip_bound": flip_bound,
-                   "flip_wide": flip_wide,
+                   "flip_wide": flip_wide, "chain_src": "yahoo" if v.get("source") == "yahoo" else "cboe",
                    "resist": walls.get("call_wall"), "support": walls.get("put_wall"),
                    "resist_tiered": [x.get("strike") if isinstance(x, dict) else x for x in (walls.get("call_tiered") or [])][:3],
                    "support_tiered": [x.get("strike") if isinstance(x, dict) else x for x in (walls.get("put_tiered") or [])][:3],
@@ -11405,7 +11432,8 @@ def run_mme_map():
                 "flip_side": c.get("flip_side"), "flip_bound": c.get("flip_bound"),
                 "em": round(em, 2), "dist_flip_em": -99.0 if neg else 99.0, "regime": "red" if neg else "green",
                 "status": "NO FLIP \u00b7 " + ("NEGATIVE GAMMA ACROSS" if neg else "POSITIVE GAMMA ACROSS"), "level": None, "stale_days": 0}
-            r.update({"src": "phoenix", "em_src": "atm_iv" if c["em"] else "1.5% stand-in", "net_gex_B": c["net_gex_B"],
+            r.update({"src": "phoenix", "chain_src": c.get("chain_src") or "cboe",
+                      "em_src": "atm_iv" if c["em"] else "1.5% stand-in", "net_gex_B": c["net_gex_B"],
                       "support_tiered": c["support_tiered"], "resist_tiered": c["resist_tiered"],
                       "rolloff_friday_B": c["rolloff_friday_B"], "rolloff_opex_B": c["rolloff_opex_B"],
                       "contracts": c["contracts"], "profile": c["profile"], "flip_wide": bool(c.get("flip_wide"))})
@@ -11774,7 +11802,48 @@ def run_mme_chains(max_dte=180, band=0.35):
 
 def _yahoo_chain_rows(tk, today, max_dte=180, band=0.35, max_expiries=10):
     """One name's option chain from Yahoo in the mme_chains row shape
-    [expiry, cp, strike, open_interest, iv, gamma, bid, ask]; gamma is Black-Scholes from Yahoo's IV."""
+    [expiry, cp, strike, open_interest, iv, gamma, bid, ask]; gamma is Black-Scholes from Yahoo's IV.
+    One broad fetch per name per run (180 days, +-35%, 10 expiries), shared through _YAHOO_CHAIN_CACHE and
+    narrowed to what each caller asked for."""
+    from datetime import datetime
+    key = tk.upper()
+    if key not in _YAHOO_CHAIN_CACHE:
+        _YAHOO_CHAIN_CACHE[key] = _yahoo_chain_fetch(tk, today)
+    spot, rows = _YAHOO_CHAIN_CACHE[key]
+    if not spot:
+        return spot, []
+    keep, exps = [], []
+    for r in rows:
+        dte = (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days
+        if dte <= 0 or dte > max_dte or abs(r[2] / spot - 1) > band:
+            continue
+        if r[0] not in exps:
+            if len(exps) >= max_expiries:
+                continue
+            exps.append(r[0])
+        keep.append(r)
+    return spot, keep
+
+
+def _iv_from_price(S, K, T, px, cp):
+    """Black-Scholes implied vol (r = 0) from an option price, by bisection; 0 when the price is at or under intrinsic."""
+    import math
+    def N(x): return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+    def price(v):
+        d1 = (math.log(S / K) + 0.5 * v * v * T) / (v * math.sqrt(T)); d2 = d1 - v * math.sqrt(T)
+        return S * N(d1) - K * N(d2) if cp == "C" else K * N(-d2) - S * N(-d1)
+    intr = max(S - K if cp == "C" else K - S, 0)
+    if not (px > intr + 0.005) or T <= 0:
+        return 0.0
+    lo, hi = 0.01, 5.0
+    for _ in range(60):
+        m = (lo + hi) / 2
+        if price(m) > px: hi = m
+        else: lo = m
+    return round((lo + hi) / 2, 4)
+
+
+def _yahoo_chain_fetch(tk, today, max_dte=180, band=0.35, max_expiries=10):
     import time, math
     from datetime import datetime
     import yfinance as yf
@@ -11801,6 +11870,10 @@ def _yahoo_chain_rows(tk, today, max_dte=180, band=0.35, max_expiries=10):
                 K = _yf_num(x.get("strike")); oi = int(_yf_num(x.get("openInterest"))); iv = _yf_num(x.get("impliedVolatility"))
                 if K <= 0 or oi <= 0 or abs(K / spot - 1) > band:
                     continue
+                if iv < 0.02 and _yf_num(x.get("lastPrice")) > 0:
+                    # 22 Dec 2026: outside US hours Yahoo gives bid/ask 0 and an IV of ~0 (the morning run is pre-market);
+                    # solve the vol back from the last trade instead
+                    iv = _iv_from_price(spot, K, max(dte, 1) / 365.0, _yf_num(x.get("lastPrice")), cp)
                 g = compute_greeks(spot, K, dte / 365.0, 0.0, 0.0, iv)[0] if iv > 0 else 0.0
                 rows.append([e, cp, K, oi, round(iv, 4), round(g, 6), round(_yf_num(x.get("bid")), 2), round(_yf_num(x.get("ask")), 2)])
     return spot, rows
@@ -15497,7 +15570,7 @@ def run_gex_stocks_cboe(tickers=None, limit=None):
             print(f"[gexc]   {i+1}/{len(order)}  ok={ok} thin={thin} fail={fail}")
         time.sleep(0.35)
     print(f"[gexc] wrote {ok} per-ticker GEX files "
-          f"({thin} thin chains, {fail} failures) · spot sources {_CBOE_SPOT_SRC}")
+          f"({thin} thin chains, {fail} failures) · spot sources {_CBOE_SPOT_SRC} · from Yahoo (CBOE stale) {len(_GEX_YAHOO)}")
     try:
         _open = [t for t in order[:12]]
         _have = [t for t in _open if os.path.exists(os.path.join(out_dir, t.replace("/", "-").replace(".", "-") + ".json"))]
