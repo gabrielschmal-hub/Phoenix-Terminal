@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Phoenix Terminal</title>
 <style>
 :root{--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
@@ -1638,6 +1638,21 @@ html.light .wbx .ed-w .w-tag{color:#FFFDF9}
 .bmv>div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}.bmv i{display:block;font-style:normal;font-size:12px;color:var(--inkLight)}.bmv b{display:block;font-size:17px;margin:1px 0}.bmv small{font-size:12.5px;color:var(--inkLight);line-height:1.4;display:block}
 .bmf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 @media (max-width:760px){.bigm .two,.bmv{grid-template-columns:1fr}.bmf .pills button{padding-left:10px;padding-right:10px;font-size:13px}}
+
+/* 22 Dec 2026 · the bottom bar clears the iPhone's home line and rounded corners. viewport-fit=cover (above) makes the safe-area values real;
+   --bb is the gap under the bar. On the home-screen app it is never under 24px, even if the phone reports no inset. */
+:root{--sb:env(safe-area-inset-bottom,0px);--bb:max(10px,calc(var(--sb) - 4px))}
+@media (display-mode:standalone) and (max-width:700px),(display-mode:standalone) and (min-width:701px) and (max-width:1100px) and (orientation:portrait){:root{--bb:max(24px,calc(var(--sb) - 4px))}}
+body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (max-width:700px),(min-width:701px) and (max-width:1100px) and (orientation:portrait){
+  #tabSeg,.tkw{bottom:var(--bb)!important}
+  .tkp{bottom:calc(var(--bb) + 72px)!important}
+  .pxnewver{bottom:calc(var(--bb) + 78px)!important}
+  body{padding-bottom:calc(var(--bb) + 84px)!important}
+  /* the page fades out behind the bar instead of showing half-cut lines around it */
+  .app::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(var(--bb) + 84px);z-index:45;pointer-events:none;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 88%,transparent) 55%,var(--bg))}
+  .modal .sheet{max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - var(--sb))}
+}
 </style>
 </head>
 <body>
@@ -4719,7 +4734,7 @@ function bigSheet(){ const B=S.big||{}, cut=new Date(Date.now()-S.bmDays*864e5).
   if(S.bmWho==="all"||S.bmWho==="fund") for(const x of B.funds||[]) if(S.bmSide==="all"||x.side===S.bmSide) rows.push({tk:x.tk,who:x.who,sub:`${({NEW:"new position",ADD:"added",TRIM:"trimmed",EXIT:"sold out"})[x.act]||x.act} · quarter ended ${bmD(B.q)}`,side:x.side,v:x.usd,t:bmUsd(x.usd),d:B.q});
   rows.sort((a,b)=>S.bmWho==="pol"||S.bmWho==="pres"?b.d.localeCompare(a.d)||b.v-a.v:b.v-a.v); const pill=(key,opts)=>`<div class="pills">${opts.map(([v,l])=>`<button data-bmset="${key}:${v}" class="${String(S[key])===String(v)?"on":""}">${l}</button>`).join("")}</div>`;
   $("sheet").innerHTML=`<h3 id="mTitle">Big money · $50k or more</h3><div class="bmf">${pill("bmWho",[["all","Everyone"],["pol","Congress"],["pres","President"],["fund","Funds"]])}${pill("bmSide",[["all","Both"],["buy","Buys"],["sell","Sells"]])}${S.bmWho!=="fund"?pill("bmDays",[[30,"30 days"],[90,"90 days"],[365,"1 year"]]):""}</div>
-    <div class="chain" style="max-height:58vh">${rows.slice(0,200).map(r=>`<button class="bmr" data-route="stock-${esc(r.tk.toLowerCase())}">${logoHtml(r.tk)}<span class="n"><b>${esc(r.tk)}</b><small>${esc(r.who)} · ${esc(r.sub)}</small></span><span class="a ${r.side==="buy"?"up":"dn"}">${r.side==="buy"?"Bought":"Sold"}<small>${esc(r.t)}</small></span></button>`).join("")||`<div class="empty">Nothing matches.</div>`}</div>
+    <div class="chain" style="max-height:min(58vh,calc(100dvh - 460px));min-height:200px">${rows.slice(0,200).map(r=>`<button class="bmr" data-route="stock-${esc(r.tk.toLowerCase())}">${logoHtml(r.tk)}<span class="n"><b>${esc(r.tk)}</b><small>${esc(r.who)} · ${esc(r.sub)}</small></span><span class="a ${r.side==="buy"?"up":"dn"}">${r.side==="buy"?"Bought":"Sold"}<small>${esc(r.t)}</small></span></button>`).join("")||`<div class="empty">Nothing matches.</div>`}</div>
     <p class="mut" style="font-size:12px;margin:8px 0 0">${rows.length>200?`The 200 ${S.bmWho==="pol"||S.bmWho==="pres"?"newest":"largest"} of ${rows.length}.`:`${rows.length} trades.`} The day range applies to politicians; funds report once a quarter.</p>
     <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 /* the answer for one stock, above its Smart money chart */
