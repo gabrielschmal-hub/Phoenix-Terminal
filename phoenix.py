@@ -11001,7 +11001,6 @@ def run_gex_ticker(sym, out_dir=None):
                      "kind": "call" if r[1] == "C" else "put", "open_interest": float(r[3]), "iv": float(r[4])}
                     for r in yr if r[3] > 0 and r[4] > 0 and (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days >= min_dte]
             spot, src = ys, f"Yahoo option chain - real OI (CBOE stale: {str(note)[:60]})"
-            _GEX_YAHOO.append(sym)
         else:
             return None, note
     elif not spot or not chain:
@@ -11021,6 +11020,8 @@ def run_gex_ticker(sym, out_dir=None):
     res["asof"] = _now()
     res["source"] = src
     res["chain_src"] = "yahoo" if src.startswith("Yahoo") else "cboe"
+    if res["chain_src"] == "yahoo":
+        _GEX_YAHOO.append(sym)                         # only names that really got levels from Yahoo
     prof = res.get("profile") or []
     total_oi = sum((p.get("coi", 0) + p.get("poi", 0)) for p in prof)
     res["stock_validity"] = ("ok" if len(prof) >= 6 and total_oi >= 500
@@ -11612,7 +11613,8 @@ def _chain_source_track(map_date, rows, keep_days=60):
         n["first_yahoo"], n["last_yahoo"] = (ys[0], ys[-1]) if ys else (None, None)
         if src == "yahoo":
             today_y.append(tk)
-    gexy[d] = sorted(set(_GEX_YAHOO))
+    # an upload re-runs the map in its own process, where no GEX was fetched: add to the day's list, never blank it
+    gexy[d] = sorted(set(gexy.get(d) or []) | set(_GEX_YAHOO))
     gexy = {k: gexy[k] for k in sorted(gexy)[-keep_days:]}
     out = {"asof": _now(), "date": d,
            "note": "Option-chain source per name: cboe = CBOE delayed file; yahoo = Yahoo chain, used when CBOE's file is "
