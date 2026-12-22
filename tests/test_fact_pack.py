@@ -19,6 +19,12 @@ def _load(tmp):
     return ns
 
 
+def _ago(n):
+    """The pack keeps 45 days of filings, so a fixed date in the seed made this test fail from 20 Oct 2026 on."""
+    import datetime as dt
+    return (dt.date.today() - dt.timedelta(days=n)).isoformat()
+
+
 def _write(tmp, name, obj):
     os.makedirs(tmp, exist_ok=True)
     json.dump(obj, open(os.path.join(str(tmp), name + ".json"), "w"))
@@ -52,7 +58,7 @@ def _seed(tmp, **over):
                     "GOOG": [{"manager": "Tiger", "action": "TRIM", "value_usd": 4.0e8, "quarter": "2026-06-30"}],
                     "BAC": [{"manager": "Viking", "action": "HOLD", "value_usd": 9.9e9, "quarter": "2026-06-30"}]}}))
     _write(tmp, "congress_trades", over.get("cong", {"asof": "2026-09-05", "status": {"quiet": [], "absent_chambers": ["Senate"]},
-        "tickers": {"CRNX": [{"date": "2026-09-01", "reported": "2026-09-04", "member": "Nancy Pelosi",
+        "tickers": {"CRNX": [{"date": _ago(5), "reported": _ago(2), "member": "Nancy Pelosi",
                               "side": "buy", "amount": "$250,001 - $500,000"}]}}))
     _write(tmp, "wire", over.get("wire", {"generated": "2026-09-05 06:00 UTC", "accounts": {"gabriel": {
         "date": "2026-09-05", "headline": "Payrolls decide the week",

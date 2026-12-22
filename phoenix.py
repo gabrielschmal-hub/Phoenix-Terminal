@@ -2760,7 +2760,7 @@ def compute_greeks(S, K, T, r, q, sigma):
     return gamma, vanna, charm
 
 
-def gex_engine(chain, spot, scale=1.0):
+def gex_engine(chain, spot, scale=1.0, floors=(20, 50000, 1000)):
     """
     PURE FUNCTION. Compute dealer gamma/vanna/charm exposure from an options chain.
 
@@ -2818,7 +2818,8 @@ def gex_engine(chain, spot, scale=1.0):
     n_strikes = len(strikes)
     # A healthy SPX/SPY chain has hundreds of strikes and millions of OI near spot.
     # If we have very few strikes, tiny OI, or zero puts, the pull is broken.
-    bad_pull = (n_strikes < 20) or (total_oi < 50000) or (total_put_oi < 1000)
+    # floors = (strikes, total OI, put OI): index values by default; per-ticker reads pass GEX_STOCKS' own floors (22 Dec 2026)
+    bad_pull = (n_strikes < floors[0]) or (total_oi < floors[1]) or (total_put_oi < floors[2])
     if bad_pull:
         return {
             "asof": _now(),
@@ -10985,26 +10986,26 @@ def cboe_spot(symbol, data, closes=None, cutoff=None):
     return (c, "current_price") if c else (None, "none")
 
 
-def run_gex_ticker(sym, out_dir=None):
-    """Per-ticker GEX from CBOE, scored by gex_engine - same rules as SPX."""
+def run_gex_ticker(sym, out_dir=None, chain_row=None):
+    """Per-ticker GEX from CBOE, scored by gex_engine - same rules as SPX.
+    chain_row: a Yahoo chain already read by run_mme_chains (see run_gex_from_chains); CBOE is then not asked again."""
     import os, json
     symbol = sym if sym.startswith("_") else sym.upper()
     try:
-        spot, chain, note = _cboe_chain(symbol)
+        spot, chain, note = _cboe_chain(symbol) if chain_row is None else (None, [], "no fresh CBOE file")
     except Exception as e:
         spot, chain, note = None, [], f"fetch failed: {e}"
     src = "CBOE delayed chain (free) - real OI"
     band = float(os.environ.get("GEX_STOCK_BAND", "0.20")); max_dte = int(os.environ.get("GEX_STOCK_DTE", "90"))
     min_dte = int(os.environ.get("GEX_MIN_DTE", "1"))
-    if (not spot or not chain) and GEX_YAHOO_FALLBACK and not symbol.startswith("_"):
-        # 22 Dec 2026: CBOE's file is stale (or missing) for this name -> Yahoo's chain, labelled
-        try:
-            from datetime import date
-            today = date.today()
-            ys, yr = _yahoo_chain_rows(sym, today, max_dte=max_dte, band=band, max_expiries=8)
-        except Exception as e:
-            ys, yr = None, []
-            note = f"{note}; Yahoo {type(e).__name__}"
+    if (not spot or not chain) and GEX_YAHOO_FALLBACK and chain_row is not None:
+        # 22 Dec 2026: CBOE's file is stale (or missing) for this name -> Yahoo's chain, labelled. Never fetched here: asking
+        # Yahoo for ~100 chains at this point got the whole run rate-limited and left iv_em with 160 failures.
+        from datetime import date, datetime
+        today = date.today()
+        ys = chain_row.get("spot")
+        yr = [r for r in chain_row.get("rows") or [] if ys and abs(r[2] / ys - 1) <= band
+              and (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days <= max_dte]
         if ys and yr:
             from datetime import datetime
             rows = [{"strike": r[2], "T_years": max((datetime.strptime(r[0], "%Y-%m-%d").date() - today).days, 1) / 365.0,
@@ -11019,7 +11020,8 @@ def run_gex_ticker(sym, out_dir=None):
         rows, _ = _cboe_rows(chain, spot, band=band, max_dte=max_dte, min_dte=min_dte)
     if len(rows) < 12:
         return None, f"thin chain ({len(rows)} contracts)"
-    res = gex_engine(rows, spot, scale=1.0)
+    fl = (20, 50000, 1000) if symbol.startswith("_") else (GEX_STOCKS["min_strikes"], GEX_STOCKS["min_total_oi"], GEX_STOCKS["min_put_oi"])
+    res = gex_engine(rows, spot, scale=1.0, floors=fl)
     if res.get("error"):
         return None, res["error"]
     res["ticker"] = sym
@@ -11852,7 +11854,7 @@ def run_mme_chains(max_dte=180, band=0.35):
           + (f" ({','.join(_CBOE_STATE['stale_names'][:10])})" if _CBOE_STATE['stale_names'] else "")
           + f" · file dates {_CBOE_STATE.get('dates')}"
           + (f" · forward-test names still missing: {','.join(miss_fwd)}" if miss_fwd else " · every forward-test name fetched"))
-    share = (n_ok - len(yahoo_names)) / max(1, len(names))        # judged on CBOE alone, so Yahoo cannot hide a CBOE break
+    share = n_ok / max(1, len(names))        # 22 Dec 2026: Yahoo counts, it is the accepted stand-in; the note says how many
     healthy = share >= CHAIN_ALERT_MIN_SHARE and not miss_fwd
     sb_heartbeat("mme_chains", healthy,
                  f"{n_ok}/{len(names)} names · {n_rows} contracts · failed {len(fails)} · 429s {_CBOE_STATE['n429']}"
@@ -11869,7 +11871,7 @@ def run_mme_chains(max_dte=180, band=0.35):
                 top[k] = top.get(k, 0) + 1
             why = ", ".join(f"{k} ({v})" for k, v in sorted(top.items(), key=lambda kv: -kv[1])[:3]) or "unknown"
             _cv1_push("Phoenix · option data incomplete",
-                      f"CBOE gave fresh chains for {n_ok - len(yahoo_names)} of {len(names)} names ({round(share * 100)}%). Main causes: {why}."
+                      f"Fresh option chains for {n_ok} of {len(names)} names ({round(share * 100)}%). Main causes: {why}."
                       + (f" Forward-test names missing: {', '.join(miss_fwd[:12])}." if miss_fwd else "")
                       + f" From Yahoo: {len(yahoo_names)}.", priority="high", tags="warning", source="data_health")
         except Exception as e:
@@ -11929,7 +11931,7 @@ def _yahoo_chain_fetch(tk, today, max_dte=180, band=0.35, max_expiries=10):
     if hist is None or hist.empty:
         return None, []
     spot = float(hist["Close"].dropna().iloc[-1])
-    rows, n_exp = [], 0
+    rows, n_exp, lost = [], 0, 0
     for e in (t.options or []):
         dte = (datetime.strptime(e, "%Y-%m-%d").date() - today).days
         if dte <= 0 or dte > max_dte:
@@ -11937,9 +11939,19 @@ def _yahoo_chain_fetch(tk, today, max_dte=180, band=0.35, max_expiries=10):
         if n_exp >= max_expiries:
             break
         n_exp += 1
-        try:
-            oc = t.option_chain(e)
-        except Exception:
+        oc = None
+        for wait in (0, 20, 45):          # Yahoo throttles in bursts; a pause clears it
+            if wait:
+                time.sleep(wait)
+            try:
+                oc = t.option_chain(e); break
+            except Exception as ex:
+                if "RateLimit" not in type(ex).__name__ and "Too Many" not in str(ex):
+                    break
+        if oc is None:
+            lost += 1
+            if lost > 1:                  # half a chain gives wrong walls and a wrong flip: better none, said plainly
+                raise RuntimeError("Yahoo refused part of the chain")
             continue
         time.sleep(0.3)
         for df, cp in ((oc.calls, "C"), (oc.puts, "P")):
@@ -15661,6 +15673,43 @@ def run_gex_stocks_cboe(tickers=None, limit=None):
     return ok
 
 
+def run_gex_from_chains():
+    """Second pass of the per-ticker GEX, after run_mme_chains: the names CBOE had no fresh file for are scored from the
+    Yahoo chain that step has just read, so no extra request goes out. Files written today are left alone."""
+    import os, json
+    from datetime import datetime, timezone
+    try:
+        full = json.load(open(os.path.join("_work", "ic_chains_full.json")))
+    except Exception as e:
+        print(f"[gexy] no chains from this run ({e}) - skipped"); return 0
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if full.get("date") != today:
+        print(f"[gexy] chains are from {full.get('date')} - skipped"); return 0
+    out_dir = os.path.join(OUTPUTS_DIR, "gex_stocks"); os.makedirs(out_dir, exist_ok=True)
+    ok, bad = [], {}
+    for tk, c in (full.get("names") or {}).items():
+        if c.get("source") != "yahoo":
+            continue
+        fp = os.path.join(out_dir, tk.replace("/", "-").replace(".", "-") + ".json")
+        try:
+            if str(json.load(open(fp)).get("asof"))[:10] == today:
+                continue
+        except Exception:
+            pass
+        try:
+            res, note = run_gex_ticker(tk, out_dir=out_dir, chain_row=c)
+        except Exception as e:
+            res, note = None, f"{type(e).__name__}: {str(e)[:60]}"
+        if res:
+            ok.append(tk)
+        else:
+            bad[tk] = note
+    print(f"[gexy] per-ticker GEX from Yahoo chains: {len(ok)} written ({', '.join(ok[:15])}{'...' if len(ok) > 15 else ''}) · "
+          f"{len(bad)} too thin or failed" + (f" ({'; '.join(f'{k}: {v}' for k, v in list(bad.items())[:4])})" if bad else ""))
+    sb_heartbeat("gex_yahoo", True, f"{len(ok)} names from Yahoo chains · {len(bad)} too thin")
+    return len(ok)
+
+
 _OSI = __import__("re").compile(r"([A-Z^_]+)(\d{6})([CP])(\d{8})$")
 
 
@@ -17850,7 +17899,13 @@ def run_fact_pack(account="gabriel"):
     trades, n8 = _pk_read("trades")
     missing = [x for x in (n1, n2, n3, n4, n5, n6, n7, n8, n9) if x]
 
+    # 22 Dec 2026: the ranked lists carry industry, not sector, so "accumulating / distributing" was always empty.
+    # The universe file has every name's sector; the lists still win where they do carry one.
     sector = {}
+    try:
+        sector = {tk: v["sector"] for tk, v in load_universe_from_csv().items() if v.get("sector")}
+    except Exception as e:
+        print(f"[pack] universe sectors unavailable: {e}")
     for r in ((stocks or {}).get("trade_ranked") or []) + ((stocks or {}).get("invest_ranked") or []):
         if r.get("ticker") and r.get("sector"):
             sector[r["ticker"]] = r["sector"]
@@ -18465,6 +18520,7 @@ def run_full():
     step("earnings_refresh", run_earnings_refresh)
     step("iv_em",          run_iv_em,         optional=True)   # implied vol + expected move, two-tier
     step("mme_chains",     run_mme_chains,    optional=True)   # raw CBOE chains for the universe, one file, for the MME task
+    step("gex_yahoo",      run_gex_from_chains, optional=True)   # names CBOE has no fresh file for, from the chains just read
     step("mme_map",        run_mme_map,       optional=True)   # the dealer map: every name vs its walls and flip
     step("mme_test",       run_mme_test,      optional=True)   # Phoenix 2.0 Trading module: the MME forward test (FT-1.3) morning review
     step("ic_screen",      run_ic_screen,     optional=True)   # iron condor tournament

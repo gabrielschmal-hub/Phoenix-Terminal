@@ -27,6 +27,13 @@ def client(url, key):
 
 OLD_GET, _ = client(os.environ["OLD_SUPABASE_URL"], os.environ["OLD_SUPABASE_SERVICE_ROLE_KEY"])
 NEW_GET, NEW_POST = client(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SERVICE_ROLE_KEY"])
+# 22 Dec 2026: Phoenix's own Supabase project is paused. Then there is nothing to compare, which is not a disagreement.
+try:
+    OLD_GET("snapshots?select=name&limit=1")
+except requests.exceptions.ConnectionError:
+    print("Phoenix's database is paused or unreachable: no parity run today"); sys.exit(0)
+except Exception:
+    pass
 DAY = (os.environ.get("PARITY_DAY") or "").strip() or (datetime.now(timezone.utc) - timedelta(hours=6)).date().isoformat()
 SINCE = os.environ.get("PARITY_SINCE") or (date.fromisoformat(DAY) - timedelta(days=7)).isoformat()
 

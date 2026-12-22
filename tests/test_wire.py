@@ -44,9 +44,10 @@ def test_hyphen_weeklies_still_work(tmp_path):
 
 
 def test_a_name_that_cannot_be_parsed_is_reported_not_ignored(tmp_path):
-    d = _mk(tmp_path, ["Phoenix Wire Gabriel 2026-09-05.html", "phoenix_wire_gabriel_2026-09-04.html"])
+    # spaces are accepted since 17 Nov 2026 (files saved from the phone); a date in the wrong order is not
+    d = _mk(tmp_path, ["Phoenix Wire Gabriel 05-09-2026.html", "phoenix_wire_gabriel_2026-09-04.html"])
     best, _, skipped = _discover(d)
-    assert len(skipped) == 1 and "Phoenix Wire Gabriel" in skipped[0], "spaces must be surfaced, not swallowed"
+    assert len(skipped) == 1 and "Phoenix Wire Gabriel" in skipped[0], "an unreadable name must be surfaced, not swallowed"
     assert best["gabriel"][0] == "2026-09-04"
 
 

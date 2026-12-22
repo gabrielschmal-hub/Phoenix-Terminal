@@ -132,8 +132,9 @@ Deno.serve(async (req: Request) => {
   const sorted = [...watch]
     .sort((a, b) => (PRIO[a.bucket] ?? 9) - (PRIO[b.bucket] ?? 9));
   const yahooSyms = sorted.filter((w) => w.bucket === "macro_index");
+  // European listings (CSPX.L ...) answer HTTP 403 on Finnhub's free plan; universe_px prices them from Yahoo (22 Dec 2026)
   const tickers = sorted.filter((w) => w.bucket !== "macro_index")
-    .map((w) => w.ticker);
+    .map((w) => w.ticker).filter((t) => !/\.(L|DE|MI|PA|AS|SW|BR|MC)$/.test(t));
 
   // ---- Yahoo branch: REAL index levels (SPX, BTC, DXY, VIX...) ----
   // Same source the daily engine trusts; unofficial endpoint, so every

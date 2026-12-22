@@ -1787,7 +1787,7 @@ const ymdLabel = ymd => !ymd ? "" : new Date(Date.UTC(+ymd.slice(0,4),+ymd.slice
 // MME universe: Elliott's 26-name GEX scan, with DELL in place of MP (Oct 2026)
 const WATCH = ["AAPL","ALAB","AMD","AMZN","ARM","AVGO","CRWD","DELL","GOOG","HOOD","IBIT","IBM","INTC","LRCX","META","MRVL","MSFT","MU","NVDA","ORCL","PLTR","QCOM","SNDK","SNOW","SOFI","TSLA"];
 const SAMPLE = {AAPL:300,ALAB:300,AMD:480,AMZN:270,ARM:270,AVGO:420,CRWD:220,DELL:130,GOOG:350,HOOD:95,IBIT:36,IBM:235,INTC:100,LRCX:325,META:612,MRVL:215,MSFT:500,MU:880,NVDA:220,ORCL:145,PLTR:170,QCOM:163,SNDK:1300,SNOW:330,SOFI:17,TSLA:330}; // placeholder levels for sample mode only
-const S = {sym:"META",conid:null,spot:SAMPLE.META,q:{},hist:null,daily:[],tf:"1D",px:{trades:[],funnel:null,alerts:[],tape:[],err:null,at:null,loading:false,arm:"all",allNames:false},asset:"stock",view:"table",tab:"chart",exps:[],expId:null,expDate:null,chain:[],legs:[],evalFrac:0,ivShift:0,mcp:null,live:false,status:"",showPct:false,wl:{},chainNote:"",loading:false,stock:{side:"BUY",type:"LMT",qty:0,lim:0,stop:0,risk:50}};
+const S = {sym:"META",conid:null,spot:SAMPLE.META,q:{},hist:null,daily:[],tf:"1D",px:{trades:[],funnel:null,alerts:[],tape:[],err:null,at:null,loading:false,arm:"all",allNames:false},asset:"stock",view:"table",tab:"markets",exps:[],expId:null,expDate:null,chain:[],legs:[],evalFrac:0,ivShift:0,mcp:null,live:false,status:"",showPct:false,wl:{},chainNote:"",loading:false,stock:{side:"BUY",type:"LMT",qty:0,lim:0,stop:0,risk:50}};
 window.PXT={get S(){ return S; }}; /* read-only handle for tests */
 let roC=null, roS=null, roI=null;
 let conids = {}; try{ conids = JSON.parse(localStorage.getItem("pxt_conids")||"{}"); }catch(e){}
@@ -3671,9 +3671,12 @@ function openInbox(){ loadInbox(); const pend=pendingOrders(), al=(S.px.alerts||
 const HASH_TABS={mission:"markets",screener:"screener",stocks:"chart",options:"options",mme:"mme",tests:"tests",portfolio:"portfolio",research:"research"}, TAB_HASH={markets:"mission",screener:"screener",chart:"stocks",options:"options",mme:"mme",tests:"tests",portfolio:"portfolio",research:"research"};
 function wantHash(){ if(S.tab==="chart") return S.order&&S.order.ticker===S.sym&&S.order.src==="mme"?"order-"+S.order.id:"stock-"+String(S.sym).toLowerCase(); if(S.tab==="portfolio"&&String(S.pfAcct).startsWith("pf:")) return "pf-"+S.pfAcct.slice(3); return TAB_HASH[S.tab]||""; }
 function syncHash(){ if(!S.hashReady) return; const h=wantHash(); if(!h) return; try{ if(location.hash!=="#"+h) history.replaceState(null,"","#"+h); }catch(e){} }
+/* 22 Dec 2026: the address keeps the last page (#stock-meta), so a reopened tab, a restored app or a saved link opened on a stock.
+   A fresh open now goes to Mission Control. Kept: a reload within 30 seconds, and notification links (?n=1, orders, tests). */
+const FRESH_OPEN=(()=>{ let t=0; try{ t=+sessionStorage.getItem("px_last")||0; }catch(e){} const mark=()=>{ if(!document.hidden) try{ sessionStorage.setItem("px_last",Date.now()); }catch(e){} }; mark(); setInterval(mark,5000); addEventListener("pagehide",()=>{ try{ sessionStorage.setItem("px_last",Date.now()); }catch(e){} }); return Date.now()-t>30000; })();
 /* notifications from Phoenix's engine still carry the old app's "?pane=mmetest#mission": open the MME test instead */
 /* 20 Dec 2026: with no page in the address the Terminal opens on Mission Control, not the chart */
-const INIT_HASH=/[?&]pane=mmetest/.test(location.search)&&(!location.hash||location.hash==="#mission")?"#tests":(location.hash&&location.hash!=="#"?location.hash:"#mission");
+const INIT_HASH=/[?&]pane=options/.test(location.search)&&!location.hash?"#options":/[?&]pane=mmetest/.test(location.search)&&(!location.hash||location.hash==="#mission")?"#tests":(location.hash&&location.hash!=="#"&&!(FRESH_OPEN&&!/[?&]n=1/.test(location.search)&&!/^#(order-|tests)/.test(location.hash))?location.hash:"#mission");
 function route(hh){ const h=decodeURIComponent((typeof hh==="string"?hh:(location.hash||"")).replace(/^#/,"")).toLowerCase(); S.hashReady=true; if(!h){ syncHash(); return false; } let m;
   if((m=h.match(/^order-(\d{1,9})$/))){ openOrderById(+m[1]); return true; }
   if((m=h.match(/^stock-([a-z0-9.]{1,9})$/))&&okTk(m[1].toUpperCase())){ S.tab="chart"; S.asset="stock"; loadSymbol(m[1].toUpperCase()); return true; }
@@ -3963,7 +3966,8 @@ async function resolveAll(){
 async function goLive(){
   setIb("warn","Interactive Brokers — connecting…");
   try{
-    await loadSymbol(S.sym); route(INIT_HASH);
+    const dl=/^#?(stock|order)-/.test(INIT_HASH); if(!dl) route(INIT_HASH);   /* the page first, IBKR after: it used to sit on the stock page until IBKR answered */
+    await loadSymbol(S.sym); if(dl) route(INIT_HASH);
     if(!S.conid) return;
     await resolveAll(); startWatches(); startPhoenix();
   }catch(e){ const m=String((e&&(e.code||e.message))||e); setIb("bad",/not.?connected|not.?granted|no.?server|server_|unauthor|denied/i.test(m)?"Interactive Brokers isn't connected for you. Add the Interactive Brokers connector to your Claude account and reload: you'll see your own account, read-only.":errText(e),true); startPhoenix(); }
