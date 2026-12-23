@@ -279,6 +279,23 @@ function buildYahoo(j: any, name: string | null, fx: number) {
 }
 const YUA = { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" };
 async function yget(u: string) { const r = await fetch(u, { headers: YUA }); if (!r.ok) { await r.body?.cancel(); throw new Error("Yahoo HTTP " + r.status); } return await r.json(); }
+// 23 Dec 2026: without Yahoo's cookie and crumb the answer can be "ok" but empty, so an empty answer is asked again with them
+let ck: { cookie: string; crumb: string; at: number } | null = null;
+async function crumb() {
+  if (ck && Date.now() - ck.at < 30 * 60e3) return ck;
+  const r = await fetch("https://fc.yahoo.com/", { headers: YUA }); await r.body?.cancel();
+  const cookie = (r.headers.get("set-cookie") || "").split(";")[0];
+  const c = await fetch("https://query2.finance.yahoo.com/v1/test/getcrumb", { headers: { ...YUA, Cookie: cookie } }), t = (await c.text()).trim();
+  if (!c.ok || !t || t.length > 40) throw new Error("Yahoo HTTP " + (c.ok ? "no crumb" : c.status));
+  return ck = { cookie, crumb: t, at: Date.now() };
+}
+const hasRows = (j: any) => (j?.timeseries?.result ?? []).some((x: any) => (x?.quarterlyTotalRevenue ?? []).some((v: any) => v?.reportedValue));
+async function yseries(u: string) {
+  const j = await yget(u); if (hasRows(j)) return j;
+  const k = await crumb(), r = await fetch(u + "&crumb=" + encodeURIComponent(k.crumb), { headers: { ...YUA, Cookie: k.cookie } });
+  if (!r.ok) { await r.body?.cancel(); throw new Error("Yahoo HTTP " + r.status); }
+  return await r.json();
+}
 const fxOf = new Map<string, number>([["USD", 1]]);
 async function fxUsd(cur: string) {
   if (!fxOf.has(cur)) {
@@ -293,16 +310,17 @@ async function modeYfin(t0: number) {
   const due = (await allRows<{ ticker: string; last_q: string | null; y_checked_at: string | null }>((a, b) => SB.from("sec_fin").select("ticker,last_q,y_checked_at")
     .or(`last_q.is.null,last_q.lt.${late}`).or(`y_checked_at.is.null,y_checked_at.lt."${week}"`).order("ticker").range(a, b)))
     .sort((a, b) => Number(top.has(b.ticker)) - Number(top.has(a.ticker)) || a.ticker.localeCompare(b.ticker));
-  let done = 0, better = 0, fail = 0, stop = "";
+  let done = 0, better = 0, fail = 0, stop = "", empty = "";
   for (const x of due.slice(0, YF_PER_CALL)) {
     if (Date.now() - t0 > BUDGET) break;
     try {
       const now = new Date(), p2 = Math.floor(now.getTime() / 1000), types = Object.values(YF).map((v) => "quarterly" + v).join(",");
-      const j = await yget(`https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(x.ticker)}?symbol=${encodeURIComponent(x.ticker)}&type=${types}&period1=${p2 - 3 * 366 * 86400}&period2=${p2}`);
+      const j = await yseries(`https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(x.ticker)}?symbol=${encodeURIComponent(x.ticker)}&type=${types}&period1=${p2 - 3 * 366 * 86400}&period2=${p2}`);
       const cur = (j?.timeseries?.result ?? []).flatMap((r: any) => r?.quarterlyTotalRevenue ?? []).find((v: any) => v?.currencyCode)?.currencyCode ?? "USD";
       const { data: nm } = await SB.from("sec_cik").select("name").eq("ticker", x.ticker).maybeSingle();
       const f: any = buildYahoo(j, nm?.name ?? null, await fxUsd(cur)), lq = f.quarters.at(-1)?.q ?? null;
       if (cur !== "USD") f.currency = cur;
+      if (!lq && !empty) empty = x.ticker + " " + JSON.stringify(j).slice(0, 400);
       const upd: any = { y_checked_at: now.toISOString() };
       if (lq && (!x.last_q || days(x.last_q, lq) > 20)) { Object.assign(upd, { f, nq: f.quarters.length, last_q: lq, updated_at: now.toISOString() }); better++; }
       const { error } = await SB.from("sec_fin").update(upd).eq("ticker", x.ticker); if (error) throw error;
@@ -315,7 +333,7 @@ async function modeYfin(t0: number) {
     await sleep(900);
   }
   if (stop && !done) throw new Error(`${stop}: Yahoo refused, tried again at the next run`);
-  return `${done} read, ${better} brought up to date, ${fail} failed, ${Math.max(0, due.length - done)} still to check${stop ? " · stopped: " + stop : ""}`;
+  return `${done} read, ${better} brought up to date, ${fail} failed, ${Math.max(0, due.length - done)} still to check${stop ? " · stopped: " + stop : ""}${empty ? " · empty: " + empty : ""}`;
 }
 async function modeFin(t0: number) {
   const ck = await allRows<{ ticker: string; cik: number }>((a, b) => SB.from("sec_cik").select("ticker,cik").range(a, b));
