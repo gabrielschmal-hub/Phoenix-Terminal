@@ -1330,7 +1330,7 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .secind{border-top:1px solid var(--line)}.secind summary{display:flex;align-items:center;gap:6px;padding:9px 0;cursor:pointer;list-style:none}.secind summary::-webkit-details-marker{display:none}
 .sin{flex:1;min-width:0;font-weight:600;font-size:14px}.sin small{display:block;font-weight:400;font-size:11.5px;color:var(--inkFade)}
 @media(max-width:700px){.secperf{grid-template-columns:repeat(2,1fr)}.secnames{grid-template-columns:1fr}.etfg{grid-template-columns:1fr}.etfc{grid-template-columns:auto 1fr auto auto auto auto;align-items:center}.etfc .e50{grid-column:1/-1}.etfc .em{grid-row:auto}
-.optable th:nth-child(3),.optable td:nth-child(3),.optable th:nth-child(4),.optable td:nth-child(4),.optable th:nth-child(7),.optable td:nth-child(7),.optable th:nth-child(8),.optable td:nth-child(8){display:none}.econp .mrow svg{display:none}.econp .mrow{grid-template-columns:minmax(0,1fr) auto 70px}}
+.optable th:nth-child(3),.optable td:nth-child(3),.optable th:nth-child(4),.optable td:nth-child(4),.optable th:nth-child(7),.optable td:nth-child(7),.optable th:nth-child(8),.optable td:nth-child(8){display:none}.optable th,.optable td{padding-left:4px!important;padding-right:4px!important}.optable .opsys{padding-left:6px;padding-right:6px}.optable .stpd{padding:2px 6px}.econp .mrow svg{display:none}.econp .mrow{grid-template-columns:minmax(0,1fr) auto 70px}}
 /* collapsed sidebar polish: no floating pill, a clean square highlight */
 @media(min-width:1101px){
   html.railC .sidenav #tabSeg>.ind{display:none!important}
@@ -2048,6 +2048,8 @@ function gammaState(sym){ const px=sym===S.sym?S.spot:(S.wl[sym]||{}).last, m=lv
 function gammaBadge(sym){ const g=gammaState(sym); if(!g) return "";
   const prev=S.gstate[sym]; S.gstate[sym]={pos:g.pos,flip:g.flip}; if(prev&&prev.flip===g.flip&&prev.pos!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"positive":"negative"} gamma at ${f2(g.px)}`);
   return `<div class="gbadge ${g.pos?"pos":"neg"}" title="Price ${f2(g.px)} against the gamma flip ${f2(g.flip)} (${esc(g.from)}). ${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."} Updates with every price."><b>${g.pos?"▲ Positive gamma":"▼ Negative gamma"}</b><span>${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip ${f2(g.flip)}</span></div>`; }
+/* how often a ticker's price is collected (the quotes view says so per name): 1, 5 or 15 minutes */
+function evL(n){ n=n==null?5:+n; return n===1?"minute":n<=5?"5 min":"15 min"; }
 function renderQuote(){
   setTimeout(()=>{ try{ updateGex(); }catch(e){} },0);   /* the GEX panel's spot line and regime follow every price */
   const q=S.q||{}, ch=q.change||{}, ba=q["bid-ask"]||{}, iv=q["implied-vol-underlying"]?.annual_iv, pct=q["implied-volatility-percentile"]?.high_52w;
@@ -2063,7 +2065,7 @@ function renderQuote(){
   { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
   const SW={REALTIME:["Live","Real-time prices from IBKR"],FROZEN:["Frozen","Market closed: IBKR shows the last frozen quotes"],DELAYED:["Delayed","IBKR prices delayed 15 minutes"],FROZEN_DELAYED:["Frozen, delayed","Market closed: last delayed quotes from IBKR"]};
-  if(!S.live){ b.className="badge b-warn"; b.textContent=pw.phx?"Phoenix quote":"No live price"; b.title=pw.phx?(window.PX_STANDALONE?"Refreshed every minute in US hours for the biggest US stocks and ETFs, every 5 to 15 for the rest; IBKR not connected":"Prices from Phoenix's 5-minute snapshot; IBKR not connected"):"No price source connected"; }
+  if(!S.live){ b.className="badge b-warn"; const us=!/\.[A-Z]{1,2}$/.test(S.sym)||/\.[ABC]$/.test(S.sym); b.textContent=pw.phx?(us&&nySession().k!=="reg"?"Market closed":"Every "+evL(pw.every)):"No live price"; b.title=pw.phx?`${S.sym} is updated every ${evL(pw.every)} while ${us?"US markets are":"its market is"} open. IBKR not connected.`:"No price source connected"; }
   else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="Live"; b.title=SW.REALTIME[1]; }
   else if(st){ b.className="badge b-warn"; const w=SW[st]||[st.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()),"IBKR status "+st]; b.textContent=w[0]; b.title=w[1]; }
   else { b.className="badge b-warn"; b.textContent="IBKR"; b.title="Connected to IBKR"; }
@@ -2544,7 +2546,7 @@ async function ownFile(sym){ if(own().files[sym]!==undefined) return own().files
     if(yd&&yd.length>25&&(!last||yd[yd.length-1]>last)) own().files[sym]={...y,asof:(y.asof||"")+" (Yahoo; engine file "+(last?"ends "+last:"missing")+")"}; }catch(e){} }
   return own().files[sym]; }
 function prevWeekdayNY(){ const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})); for(let i=1;i<6;i++){ const t=new Date(n-i*864e5), w=t.getDay(); if(w&&w<6) return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); } return ""; }
-async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=r&&r[0]; if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts}; } } return q; }catch(e){ return null; } }
+async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=r&&r[0]; if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts,every:q.every}; } } return q; }catch(e){ return null; } }
 function ownSeries(f,key){ const c=f&&f.chart&&f.chart[key]; if(!c||!c.d) return []; return c.d.map((d,i)=>({t:Date.parse(d+"T21:00:00Z"),o:+c.o[i],h:+c.h[i],l:+c.l[i],c:+c.c[i],v:+(c.v&&c.v[i])||0})).filter(b=>isFinite(b.t)&&isFinite(b.c)); }
 function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars; const qd=String(q.quote_ts||"").slice(0,10), last=bars[bars.length-1], ld=new Date(last.t).toISOString().slice(0,10), p=+q.last;
   if(weekly){ const sameWk=Date.parse(qd)-last.t<7*864e5; if(sameWk){ bars[bars.length-1]={...last,c:p,h:Math.max(last.h,p),l:Math.min(last.l,p)}; return bars; } }
@@ -2558,7 +2560,7 @@ async function loadChartOwn(sym,tf){
     const by=new Map(); for(const x of ticks){ const t=+x.t, p=+x.last; if(!isFinite(t)||!(p>0)) continue; const k=Math.floor(t/(step*6e4))*step*6e4, b=by.get(k); if(!b) by.set(k,{t:k,o:p,h:p,l:p,c:p,v:0}); else { b.h=Math.max(b.h,p); b.l=Math.min(b.l,p); b.c=p; } }
     bars=[...by.values()].sort((a,b)=>a.t-b.t); src="5-minute price lane"; }
   if(sym!==S.sym||tf!==S.tf) return;
-  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(tf==="1D"||tf==="1W"?"No price history on file for "+sym+".":"No intraday prices for "+sym+": only names on the 5-minute watch list have them. Try 1D."); return; }
+  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(tf==="1D"||tf==="1W"?"No price history on file for "+sym+".":"No intraday prices for "+sym+": only the test and watch-list names have 5m, 15m and 1h charts. Try 1D."); return; }
   chart.setData(sym,tf,bars); updateChart(); }
 /* CBOE chain through the terminal's own function */
 function ymd3(d){ return ymd3_(d); }
@@ -2600,7 +2602,7 @@ async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.
     const qd=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); if(qd>today||qd<=b[b.length-1].date&&qd!==today) continue;   /* the quote's own session: today, or the last session when Phoenix's file stops before it */
     const prev=b.filter(x=>x.date<qd); if(!prev.length) continue; const base=+prev[prev.length-1].c;
     const p=direct?+q.last:(q.chg_pct!=null?base*(1+(+q.chg_pct)/100):null); if(!(p>0)) continue;
-    S.mkLive[k]={bars:[...prev,{date:qd,c:p}],live:qd===today?{p,ts:parseTs(q.quote_ts)}:null,src:direct?"5-min":"est. from "+etf}; }
+    S.mkLive[k]={bars:[...prev,{date:qd,c:p}],live:qd===today?{p,ts:parseTs(q.quote_ts)}:null,src:direct?"every "+evL(q.every):"est. from "+etf}; }
   if(S.tab==="markets") renderMarkets(); }
 async function loadChart(){
   const tf=S.tf, sym=S.sym;
@@ -2760,7 +2762,7 @@ function reconcile(){
     const hist=(Array.isArray(t.stop_hist)?t.stop_hist:[]).slice().sort((a,b)=>String(a.d).localeCompare(String(b.d)));
     const stopOn=d=>{ let s=+(t.entry?.stop0??t.stop); for(const h of hist) if(String(h.d)<=d) s=+h.to; return s; };
     for(const row of S.px.tape.filter(x=>x.ticker===t.ticker&&String(x.d)>=String(t.d_open))){
-      const s=stopOn(String(row.d)); if(+row.lo<s) out.push(`${t.ticker} (${t.arm}/${t.acct}): the 5-minute tape traded ${f2(+row.lo)} on ${row.d}, under the ${f2(s)} stop in force that day. Phoenix books stop touches at the next morning review (R13), so this exit is still to be booked.`);
+      const s=stopOn(String(row.d)); if(+row.lo<s) out.push(`${t.ticker} (${t.arm}/${t.acct}): prices went to ${f2(+row.lo)} on ${row.d}, under the ${f2(s)} stop in force that day. Phoenix books stop touches at the next morning review (R13), so this exit is still to be booked.`);
     }
     for(const a of S.px.alerts.filter(a=>a.ticker===t.ticker&&a.kind==="stop"&&String(a.d)>=String(t.d_open))) out.push(`${t.ticker} (${t.arm}/${t.acct}): stopped, the price went through the stop at ${f2(+a.px)} (${fmtWhen(a.at)}). The exact result is booked at the next 06:00 review.`);
   }
@@ -3044,7 +3046,7 @@ function richText(h){ return String(h||"").split(/(<b>|<\/b>)/).map(p=>p==="<b>"
 /* ---- live market tiles from IBKR (closes from daily bars; the snapshot only during the regular session) ---- */
 const MK_IB={SPX:{cid:416904,sec:"IND",ex:"CBOE"},NDX:{cid:416843,sec:"IND",ex:"NASDAQ"},RUT:{cid:416888,sec:"IND",ex:"RUSSELL"},US10Y:{cid:416921,sec:"IND",ex:"CBOE",div:10},TLT:{sym:"TLT",sec:"STK"}};
 S.mkLive={}; S.mkLiveAt=0;
-async function loadMkLive(force){ if(!S.mcp) return; if(S.mcp.phoenixOnly){ if(!OWN()||!S.mk) return; if(!force&&Date.now()-S.mkLiveAt<4*60e3) return; S.mkLiveAt=Date.now(); return loadMkOwn(); } if(!force&&Date.now()-S.mkLiveAt<5*60e3) return; S.mkLiveAt=Date.now();
+async function loadMkLive(force){ if(!S.mcp) return; if(S.mcp.phoenixOnly){ if(!OWN()||!S.mk) return; if(!force&&Date.now()-S.mkLiveAt<50e3) return; S.mkLiveAt=Date.now(); return loadMkOwn(); } if(!force&&Date.now()-S.mkLiveAt<5*60e3) return; S.mkLiveAt=Date.now();
   const ses=nySession().k;
   await Promise.all(Object.entries(MK_IB).map(async([k,c])=>{ try{
     const cid=c.cid||await resolveConid(c.sym), dv=c.div||1;
@@ -3106,7 +3108,7 @@ function renderMarkets(){
   const lastS=lastSessionDate(), ses=nySession().k;
   let mkSrc=""; const tiles=order.map(k=>{ const lv=S.mkLive[k], b=lv?lv.bars:((ins[k]||{}).bars||[]); if(b.length<2) return ""; const l=b[b.length-1].c, p=b[b.length-2].c, ch=(l/p-1)*100, ld=b[b.length-1].date;
     const isLive=lv&&lv.live&&ses==="reg", crypto=k==="BTC", stale=!isLive&&!crypto&&ld<lastS;
-    const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?(!lv.src||lv.src==="IBKR"?"IBKR":/^est/.test(lv.src)?"Phoenix 5-min, "+lv.src:lv.src==="5-min"?"Phoenix 5-min":lv.src):"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
+    const st=isLive?`${lv.src||"IBKR"} · ${new Date(lv.live.ts||Date.now()).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})} NY${lv.live.st&&/DELAYED/.test(lv.live.st)?" · 15-min delay":""}`:`${lv?(!lv.src||lv.src==="IBKR"?"IBKR":/^(est|every)/.test(lv.src)?"Phoenix, "+lv.src:lv.src):"Phoenix"} · ${crypto?"":"close "}${dShort(ld)}`;
     const dec=k==="US10Y"||k==="HYOAS"?2:l>1000?0:2, unit=k==="US10Y"||k==="HYOAS"?"%":"";
     if(!mkSrc) mkSrc=stampHtml(st,stale);
     return `<div class="mrow" title="${esc(st)}"><span>${esc(NM[k]||k)}${stale?'<small class="mdate">'+esc(dShort(ld))+'</small>':''}</span>${spark(b.slice(-60))}<span class="v">${f2(l,dec)}${unit}</span><span style="text-align:right"><span class="pill ${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span></span></div>`; }).join("");
@@ -3787,7 +3789,7 @@ document.addEventListener("toggle",e=>{ if(e.target.dataset&&e.target.dataset.pf
 /* ================= v8: Phoenix view, phone tabs, Phoenix quotes as the second price source ================= */
 function openMoreTabs(){ $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div><div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...wlTickers(),...alertSyms()])].filter(okTk); PXCore.get("quotes",tks).then(rows=>{ S.pq={}; for(const r of rows) S.pq[r.ticker]=r;
-  for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
+  for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts,every:r.every}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
 /* 23 Dec 2026: on the website prices refresh every minute (was 2), 20 s after each collection (px-universe-top); inside claude.ai (Phoenix's 5-minute prices) every 5 */
 const PX_REFRESH_S=60;
 function pxRefresh(){ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } }
@@ -4251,13 +4253,16 @@ document.addEventListener("click",async e=>{ const b=e.target.closest("#setPush"
 setTimeout(()=>{ paintPush(); pullHits(); },5000);
 function privacySheet(){ const sh=$("sheet"); sh.classList.add("set");
   sh.innerHTML=`<div class="sethd"><button class="setbtn" data-setnav="priv" type="button">&#8249; Settings</button><h3 id="mTitle" style="text-align:center">Privacy notice</h3><button id="mClose" type="button">Done</button></div><div class="setbody priv">
-  <p class="setnote" style="margin:10px 0 0">Draft for Gabriel and Aldemar to approve before members are invited.</p>
-  <h5>Who runs it</h5><p>Phoenix Terminal is a private, invite-only tool run by Gabriel and Aldemar Schmal. It shows Phoenix's research and, when connected, your own Interactive Brokers data. It is read-only.</p>
-  <h5>What's kept</h5><ul><li>Your email address and sign-in, handled by Supabase.</li><li>What you save: watchlists, ticker notes, list order and price alerts. Only you can see them.</li><li>Settings on this device, such as theme, text size and recent messages. These stay in your browser.</li></ul>
-  <h5>What isn't</h5><ul><li>Your IBKR username or password. IBKR data is shown to you and not stored by the terminal.</li><li>Payment details.</li><li>Trading instructions: the terminal can't place, change or cancel orders.</li></ul>
-  <h5>Where it lives</h5><p>The website is hosted by Vercel and the database and sign-in by Supabase. Company logos load from tickerlogos.com, which sees the address of your browser.</p>
-  <h5>How long</h5><p>Until you delete it, or your membership ends and you ask for it to be removed.</p>
-  <h5>Your choices</h5><p>You can download your data or clear this device from Settings at any time. To see, correct or delete everything saved with your account, write to Gabriel.</p></div>`; $("modal").classList.add("show"); }
+  <p class="setnote" style="margin:10px 0 0">Draft of 23 December 2026, for Gabriel and Aldemar to approve before members are invited.</p>
+  <h5>Who runs it</h5><p>Phoenix Terminal is a private, invitation-only tool run by Gabriel and Aldemar Schmal. It shows Phoenix's market research. It is read-only: it can't place, change or cancel orders.</p>
+  <h5>What we keep</h5><ul><li>Your email address and sign-in, so that only invited people get in.</li><li>What you save: watchlists, notes, list order, model portfolios and price alerts. When an alert is reached, we also keep the stock, price and time for 90 days.</li><li>If you turn on notifications: an address for that device and your choice of what to send. It is deleted when you turn them off.</li><li>Theme, text size and other settings of this device stay in your browser.</li></ul>
+  <h5>What we don't keep</h5><ul><li>Your Interactive Brokers username or password.</li><li>Payment details.</li><li>Anything for advertising. There are no trackers or visitor statistics.</li></ul>
+  <h5>If Interactive Brokers is connected</h5><p>Positions, balances and prices pass through our database on the way to the screen and are deleted after two days. One account is shared by everyone who can open Terminal, so members see the same positions.</p>
+  <h5>Who can see it</h5><p>Other members can't see what you save. Gabriel and Aldemar run the database, so they could; they look only to fix a problem or when you ask.</p>
+  <h5>Where it lives</h5><p>The database and sign-in are with Supabase, in Ireland. The website is hosted by Vercel. Notifications travel through Apple, Google or Mozilla, depending on your device. Company logos load from tickerlogos.com. Like any website, these services see your internet address and keep short technical logs.</p>
+  <h5>How long</h5><p>Until you delete it, or within 30 days after you leave.</p>
+  <h5>Your rights</h5><p>You can download your data and reset this device in Settings. To see, correct or delete everything saved with your account, write to Gabriel. You can also complain to your data protection authority; in Italy that is the Garante per la protezione dei dati personali.</p>
+  <h5>Changes</h5><p>If this notice changes, you'll be told in Terminal before the change applies.</p></div>`; $("modal").classList.add("show"); }
 function exportData(){ const dev={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(/^pxt_/.test(k)&&!/session|token/i.test(k)) dev[k]=localStorage.getItem(k); } }catch(e){}
   const out={exported:new Date().toISOString(),app:"Phoenix Terminal",account:{lists:S.wls.user,notes:S.wls.notes||{},order:S.wls.order||[],alerts:alerts()},settings:prefs(),device:dev};
   const fn="phoenix-terminal-data-"+out.exported.slice(0,10)+".json", body=JSON.stringify(out,null,2);
@@ -4533,7 +4538,7 @@ function sectorSheet(secName,indName){ const H=S.hm; if(!H||!H.inds) return; con
     ${lead.length?`<p class="sf" style="font-size:14px;margin:12px 0 4px">Leading today: ${best.map(r=>`<span class="tk" data-secgo="${esc(r.t)}">${esc(r.t)}</span> <b class="${cls(r.ch)}">${pc_(r.ch)}</b>`).join(", ")}. Lagging: ${worst.map(r=>`<span class="tk" data-secgo="${esc(r.t)}">${esc(r.t)}</span> <b class="${cls(r.ch)}">${pc_(r.ch)}</b>`).join(", ")}.</p>`:""}
     <div class="kick">Biggest names</div><div class="secnames top">${top.map(r=>`<button type="button" class="secn" data-secgo="${esc(r.t)}"><b>${esc(r.t)}</b><span class="mut">${esc(r.n||"")} · ${big(r.mc)}</span><span class="sv ${cls(r.ch)}${r.old?" old":""}">${pc_(r.ch)}</span></button>`).join("")}</div>
     <div class="kick" style="display:flex;align-items:center"><span style="flex:1">Industries</span><span class="secth">1D</span><span class="secth">1W</span><span class="secth">1M</span></div>${indRows}
-    <p class="mut" style="font-size:12px;margin:10px 0 0">Names: US stocks above $10B in Phoenix's universe. Their day moves come from Phoenix's 5-minute run where it covers them, otherwise from Phoenix's last two daily files (faded).</p>
+    <p class="mut" style="font-size:12px;margin:10px 0 0">Names: US stocks above $10B in Phoenix's universe. Their day moves come from today's prices (every minute for the biggest names), otherwise from Phoenix's last two daily files (faded).</p>
     <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose" data-hsx>Close</button></div></div>`;
   $("modal").classList.add("show"); const op=$("sheet").querySelector(".secind[open]"); if(op) setTimeout(()=>op.scrollIntoView({block:"start",behavior:RM()?"auto":"smooth"}),80); }
 document.addEventListener("click",e=>{ const h=e.target.closest("[data-hsec]"); if(h&&!e.target.closest("[data-go]")){ e.preventDefault(); sectorSheet(h.dataset.hsec,h.dataset.hind||null); return; }
@@ -4582,10 +4587,10 @@ heatHtml=function(per){ loadHeat(); const H=S.hm; if(!H||H.loading&&!H.rows) ret
     for(const t of inner){ const w=t.w-G, h=t.h-G, nm=t.k, pct=t.ch==null?"—":(t.ch>=0?"+":"")+f2(t.ch,Math.abs(t.ch)>=10?1:2)+"%";
       const len=t.more?Math.max(6,nm.length+5):per==="d1"?Math.max(3,nm.length):Math.max(6,Math.min(16,...nm.split(/[\s/]+/).map(x=>x.length))), fs=(()=>{ if(per==="d1"&&!t.more) return Math.max(0,Math.min(30,(w-8)/(len*0.62),h/2.3)); let f=Math.min(t.more?13:14,(w-8)/(len*0.6)); for(let k=0;k<8;k++){ const lines=Math.ceil(nm.length*0.56*f/Math.max(1,w-8)); if(lines<=2&&f*(lines*1.12+1.5)<=h) break; f*=0.9; } return f; })(), lab=fs>=9&&w>=24&&h>=15, two=lab&&h>=fs*(per==="d1"&&!t.more?2.4:(Math.ceil(nm.length*0.56*fs/Math.max(1,w-8))*1.12+1.3));
       const attrs=t.tk?` data-go="${esc(t.tk)}"`:t.ind?` data-hsec="${esc(t.sec)}" data-hind="${esc(t.ind)}"`:t.more?` data-hsec="${esc(t.sec)}"`:"";
-      o+=`<div class="hm-c${t.more?" more":""}${t.old?" old":""}"${attrs} title="${esc((t.n||t.k)+" · "+pct+(t.old?" · Phoenix's last close (no 5-minute price)":""))}" style="left:${t.x}px;top:${t.y}px;width:${w}px;height:${h}px;background:${hmCol(t.ch,per)}">${lab?`<b class="${per==="d1"&&!t.more?"":"ind"}" style="font-size:${(t.more?Math.min(fs,13):fs).toFixed(1)}px">${esc(t.more?nm+" more":nm)}</b>${two?`<i style="font-size:${Math.max(9,Math.min(15,fs*0.6)).toFixed(1)}px">${pct}</i>`:""}`:""}</div>`; } }
+      o+=`<div class="hm-c${t.more?" more":""}${t.old?" old":""}"${attrs} title="${esc((t.n||t.k)+" · "+pct+(t.old?" · Phoenix's last close (no price today)":""))}" style="left:${t.x}px;top:${t.y}px;width:${w}px;height:${h}px;background:${hmCol(t.ch,per)}">${lab?`<b class="${per==="d1"&&!t.more?"":"ind"}" style="font-size:${(t.more?Math.min(fs,13):fs).toFixed(1)}px">${esc(t.more?nm+" more":nm)}</b>${two?`<i style="font-size:${Math.max(9,Math.min(15,fs*0.6)).toFixed(1)}px">${pct}</i>`:""}`:""}</div>`; } }
   const s=HM_SCALE[per]||3, key=[-s,-s*2/3,-s/3,0,s/3,s*2/3,s].map(v=>`<i style="background:${hmCol(v,per)}"></i>`).join(""), lq=H.live_at?new Date(H.live_at):null;
   const prev=H.u_asof?hmPrevSession(String(H.u_asof).slice(0,10)):null;
-  const note=per==="d1"?`The ${shown} biggest of ${total} US stocks above $10B; each sector's smaller names are pooled in its “+” tile. ${live} have a 5-minute price${lq?` (${esc(lq.toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))} Milan)`:""}; the rest show Phoenix's last close-to-close move${prev?` (${esc(dShort(prev))})`:""}. — means no price.`:`Industries sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))} · tap one for its sector.`;
+  const note=per==="d1"?`The ${shown} biggest of ${total} US stocks above $10B; each sector's smaller names are pooled in its “+” tile. ${live} have a price from today${lq?` (${esc(lq.toLocaleString("en-GB",{weekday:"short",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))} Milan)`:""}; the rest show Phoenix's last close-to-close move${prev?` (${esc(dShort(prev))})`:""}. — means no price.`:`Industries sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))} · tap one for its sector.`;
   return `<div class="hm" style="height:${Hh}px;max-width:${W}px">${o}</div><div class="hm-key"><span>−${s}%</span>${key}<span>+${s}%</span></div><p class="hm-note">${note}</p>`; };
 document.addEventListener("click",e=>{ if(e.target.closest("[data-hmretry]")){ S.hm=null; renderMarkets(); } });
 { let rt=null, lw=0; addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const w=($("mkTab")||{}).clientWidth||0; if(S.tab==="markets"&&Math.abs(w-lw)>30){ lw=w; renderMarkets(); } },250); }); }
@@ -4610,13 +4615,13 @@ heatHtml=(function(){ return function(per){ loadHeat(); const H=S.hm; if(!H||H.l
       const attrs=t.tk?` data-go="${esc(t.tk)}"`:t.ind?` data-hsec="${esc(t.sec)}" data-hind="${esc(t.ind)}"`:"";
       o+=`<div class="hm-c${t.old?" old":""}${t.ch==null?" nod":""}"${attrs} title="${esc((t.n||t.k)+" · "+pct+(t.old&&t.ch!=null?" · Phoenix's last close-to-close move":""))}" style="left:${t.x}px;top:${t.y}px;width:${w}px;height:${h}px;background:${hmCol(t.ch,per)}">${lab?`<b class="${per==="d1"?"":"ind"}" style="font-size:${fs.toFixed(1)}px">${esc(nm)}</b>${two?`<i style="font-size:${Math.max(9.5,Math.min(15,fs*0.58)).toFixed(1)}px">${t.ch==null?"—":pct}</i>`:""}`:""}</div>`; } }
   const s=HM_SCALE[per]||3, key=[-s,-s*2/3,-s/3,0,s/3,s*2/3,s].map(v=>`<i style="background:${hmCol(v,per)}"></i>`).join(""), lq=H.live_at?new Date(H.live_at):null, prev=H.u_asof?hmPrevSession(String(H.u_asof).slice(0,10)):null;
-  const note=per==="d1"?`The ${shown} biggest of ${total} US stocks above $10B (tap a sector for all of its names). <b>${live}</b> have a price from today's 5-minute run${lq?` (${esc(lq.toLocaleString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))} Milan)`:""}${nod?`; <b>${nod}</b> have no usable price today and show as dark tiles marked “—”`:""}; faded tiles use Phoenix's last daily move${prev?` (${esc(dShort(prev))})`:""}.`:`Industries sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))} · tap one for its sector.`;
+  const note=per==="d1"?`The ${shown} biggest of ${total} US stocks above $10B (tap a sector for all of its names). <b>${live}</b> have a price from the latest session${lq?` (${esc(lq.toLocaleString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"}))} Milan)`:""}${nod?`; <b>${nod}</b> have no usable price today and show as dark tiles marked “—”`:""}; faded tiles use Phoenix's last daily move${prev?` (${esc(dShort(prev))})`:""}.`:`Industries sized by market cap · Phoenix's industry returns as of ${esc(dShort(String(H.ind_asof||"").slice(0,10)))} · tap one for its sector.`;
   return `<div class="hm" style="height:${Hh}px;max-width:${W}px">${o}</div><div class="hm-key"><span>−${s}%</span>${key}<span>+${s}%</span><span class="hm-nod"><i></i>no price</span></div><p class="hm-note">${note}</p>`; }; })();
 /* sector sheet: use the same honest day move, and say how many names are actually priced today */
 sectorSheet=(function(orig){ return function(secName,indName){ const H=S.hm; if(H&&H.rows&&!H._v44){ H._v44=true; const lastS=lastSessionDate(); for(const r of H.rows){ const fresh=r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS; if(!fresh&&r.d1p!=null&&Math.abs(r.d1p)<0.005) r.d1p=null; } }
   orig(secName,indName); const sh=$("sheet"); if(!sh) return; for(const v of sh.querySelectorAll(".sv")) if(/^--$/.test(v.textContent.trim())){ v.textContent="—"; v.title="no price today"; }
   if(H&&H.rows){ const lastS=lastSessionDate(), imap={}; for(const i of H.inds||[]) imap[i.ind]=i; const names=H.rows.filter(r=>((imap[r.ind]||{}).sec||r.sec)===secName), fr=names.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
-    const p=sh.querySelector(".secperf"); if(p) p.insertAdjacentHTML("afterend",`<p class="mut" style="font-size:12.5px;margin:8px 0 0">${fr} of ${names.length} names have a price from today's 5-minute run; the rest show Phoenix's last daily move, or “—” when there is none. The 1-day sector figure is Phoenix's industry return for its last daily file.</p>`); } }; })(sectorSheet);
+    const p=sh.querySelector(".secperf"); if(p) p.insertAdjacentHTML("afterend",`<p class="mut" style="font-size:12.5px;margin:8px 0 0">${fr} of ${names.length} names have a price from the latest session; the rest show Phoenix's last daily move, or “—” when there is none. The 1-day sector figure is Phoenix's industry return for its last daily file.</p>`); } }; })(sectorSheet);
 /* sector ETFs: today's move on the card, and a sheet with the fund's top holdings and how each is doing today */
 S.etfTop=undefined; S.etfQ=S.etfQ||{};
 function etfTopLoad(){ if(S.etfTop!==undefined||!S.mcp) return; S.etfTop=null; PXCore.get("etf_top").then(r=>{ const m={}; for(const x of r||[]) m[x.etf]={top:Array.isArray(x.top)?x.top:[],name:x.name}; S.etfTop=m; const all=[...Object.keys(m),...Object.values(m).flatMap(x=>x.top)].filter(okTk); return PXCore.get("quotes",[...new Set(all)]); }).then(q=>{ for(const r of q||[]) S.etfQ[r.ticker]=r; if(S.tab==="markets") renderMarkets(); }).catch(()=>{ S.etfTop=false; }); }
@@ -4631,7 +4636,7 @@ function etfSheet(k){ const v=((S.mk&&S.mk.spdr)||{})[k]||{}, T=(S.etfTop&&S.etf
     <div class="secperf">${[["Today",d&&d.fresh?d.ch:null,!d?"no price":d.fresh?"":"last "+dShort(d.d)],["1 month",+v.m1],["3 months",+v.m3],["Year to date",+v.y]].map(([l,x,sub])=>`<div><span>${l}</span><b class="${cls(x)}">${l==="Today"&&x!=null?(x>=0?"+":"")+f2(x,2)+"%":pc_(x)}</b>${sub?`<small class="mut" style="display:block;font-size:11.5px">${esc(sub)}</small>`:""}</div>`).join("")}</div>
     ${v.close!=null?`<p class="mut" style="font-size:12.5px;margin:8px 0 0">Close ${f2(+v.close)} on ${esc(dShort(String(v.date||"")))} · ${v.above?"above":"below"} its 50-day average${gap!=null?` by ${f2(Math.abs(gap),1)}%`:""}.</p>`:""}
     <div class="kick">Top holdings${T.top.length?` · ${fresh} of ${T.top.length} priced today`:""}</div>${T.top.length?`<div class="secnames">${rows}</div>`:`<p class="mut">Holdings are not on file for this fund yet.</p>`}
-    <p class="mut" style="font-size:12px;margin:10px 0 0">Holdings: the fund's ten largest positions from Phoenix's ETF profiles, largest first (weights not on file). Day moves come from Phoenix's 5-minute run; “—” means no price today.</p>
+    <p class="mut" style="font-size:12px;margin:10px 0 0">Holdings: the fund's ten largest positions from Phoenix's ETF profiles, largest first (weights not on file). Day moves come from the latest prices; “—” means no price today.</p>
     <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="mini" data-hsgo="${esc(k)}">Open ${esc(k)} page</button><button id="mClose" data-hsx>Close</button></div></div>`;
   $("modal").classList.add("show"); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-etf]"); if(b){ etfSheet(b.dataset.etf); } });
@@ -4665,7 +4670,7 @@ function spxGexHtml(){ loadGexIdx(); const g=idxGamma("SPX");
   const walls=g.support!=null||g.resist!=null?`${g.support!=null?f2(+g.support,0):"—"} / ${g.resist!=null?f2(+g.resist,0):"—"}`:"—";
   const tone=g.band==="green"?"up":g.band==="red"?"dn":"";
   const ch=spxChg(g), chS=ch==null?"":`<span class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span> · `;
-  const cells=`<div class="gpx" title="SPX from the 5-minute price lane during US hours; the close otherwise. Refreshes every 5 minutes while Mission Control is open."><i>SPX now</i><b>${f2(g.px,2)}</b><small>${chS}${esc(when)}</small></div>
+  const cells=`<div class="gpx" title="SPX every 5 minutes during US hours; the close otherwise."><i>SPX now</i><b>${f2(g.px,2)}</b><small>${chS}${esc(when)}</small></div>
     <div class="${g.pos?"gpos":"gneg"}" title="${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."}"><i>Gamma</i><b>${g.pos?"▲ Positive":"▼ Negative"}</b><small>${g.pos?"dealers damp moves":"dealers amplify moves"}</small></div>
     <div title="SPX ${f2(g.px,2)} (${esc(when)}) against the flip ${f2(g.flip,2)}. EM ±${g.em?f2(g.em,2):"—"} (${esc("Phoenix MME rule")})."><i>To the flip</i><b class="${g.dist>=0?"up":"dn"}">${sg(g.dist)}%</b><small>${g.emd!=null?`<span class="${tone}">${sg(g.emd)} EM</span> · `:""}flip ${f2(g.flip,0)}</small></div>
     <div title="Net dealer gamma across all expiries, in dollars per 1% move in SPX, computed at the ${esc(closeD)} close. It is not moved with the live price."><i>Net GEX</i><b class="${g.net==null?"":g.net>=0?"up":"dn"}">${g.net==null?"—":(g.net>=0?"+":"−")+"$"+f2(Math.abs(g.net),1)+"B"}</b><small>per 1% move · at the close</small></div>
@@ -4677,9 +4682,11 @@ function spxChg(g){ try{ const lv=S.mkLive&&S.mkLive.SPX, b=lv?lv.bars:(((S.mk||
   const cd=lastSessionDateBefore(g.d), before=b.filter(x=>x.date<cd); if(!before.length) return null;   /* the close in the map vs the session before it */
   const pb=before[before.length-1]; if(Date.parse(cd)-Date.parse(pb.date)>4*864e5) return null;   /* history too old to give a true day change */
   const prev=+pb.c; return prev>0?(g.px/prev-1)*100:null; }catch(e){ return null; } }
-/* Mission Control keeps itself fresh: every minute it asks for new prices (the loader itself waits 4-5 minutes between pulls,
-   matching the 5-minute price lane) and redraws when they arrive. Only while the tab is visible and Mission Control is open. */
-setInterval(()=>{ try{ if(document.visibilityState!=="visible"||S.tab!=="markets"||!S.mcp) return; loadMkLive(); if(S.gidx&&Date.now()-S.gidx.at>20*60e3) loadGexIdx(); }catch(e){} },60e3);
+/* the heat map's day moves, every 2 minutes in US hours (the full heat map file, with sizes and industries, every 20) */
+function hmMoves(){ const H=S.hm; if(!OWN()||!H||!H.rows||nySession().k!=="reg"||Date.now()-(H.mAt||0)<115e3) return; H.mAt=Date.now();
+  PXCore.get("moves",null,{fresh:true}).then(r=>{ const m=new Map(((r&&r[0]&&r[0].rows)||[]).map(x=>[x[0],x])); for(const x of H.rows){ const q=m.get(x.t); if(q&&q[1]!=null&&String(q[2])>=String(x.qt||"")){ x.d1=+q[1]; x.qt=q[2]; } } }).catch(()=>{}); }
+/* Mission Control keeps itself fresh: every minute it asks for new prices and redraws when they arrive. Only while the tab is visible and Mission Control is open. */
+setInterval(()=>{ try{ if(document.visibilityState!=="visible"||S.tab!=="markets"||!S.mcp) return; loadMkLive(); hmMoves(); if(S.gidx&&Date.now()-S.gidx.at>20*60e3) loadGexIdx(); }catch(e){} },60e3);
 function lastSessionDateBefore(d){ if(!d) return ""; let t=new Date(String(d).slice(0,10)+"T12:00:00Z"); for(let i=0;i<7;i++){ t=new Date(t-864e5); const w=t.getUTCDay(); if(w&&w<6) return t.toISOString().slice(0,10); } return String(d).slice(0,10); }
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; const h=spxGexHtml(); if(!h) return;
   host.querySelectorAll(".gxp").forEach(x=>x.remove()); const a=[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",h); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",h); } }; })(renderMarkets);
@@ -4730,7 +4737,7 @@ idxPx=(function(orig){ return function(tk,r){ const o=orig(tk,r); if(o.how==="li
 spxChg=(function(orig){ return function(g){ if(g&&g.how==="last") return g.pct!=null?g.pct:null; return orig(g); }; })(spxChg);
 idxGamma=(function(orig){ return function(tk){ const g=orig(tk); if(!g) return g; const r=S.gidx.rows[tk], q=idxPx(tk,r); if(q.how==="last") g.pct=q.pct; return g; }; })(idxGamma);
 spxGexHtml=(function(orig){ return function(){ let h=orig(); const g=idxGamma("SPX"); if(g&&g.how==="last"){ const cd=dShort(lastSessionDate()), wrong=dShort(lastSessionDateBefore(g.d)); h=h.split("close "+wrong).join("close "+cd); } return h; }; })(spxGexHtml);
-/* the quotes themselves already refresh every 5 minutes (above); repaint Mission Control shortly after each refresh */
+/* the quotes themselves already refresh (above); repaint Mission Control shortly after each refresh */
 setInterval(()=>{ try{ if(S.tab==="markets"&&!document.hidden&&!$("modal").classList.contains("show")) renderMarkets(); }catch(e){} },5*60e3+20e3);
 
 

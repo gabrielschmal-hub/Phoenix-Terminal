@@ -148,6 +148,8 @@ const VIEWS = {
               post:r=>r.map(o=>{ const rows=(o.rows||[]).map(a=>({t:a[0],mc:+a[1]||0,ind:a[2],d1p:a[3]==null?null:+a[3],d1:a[4]==null?null:+a[4],qt:a[5],n:a[6]})), have=new Set();
                 const U=(o.urows||[]).map(a=>{ have.add(a[0]); return {t:a[0],mc:+a[1]||0,ind:a[2],d1p:a[3]==null?null:+a[3],d1:a[4]==null?null:+a[4],qt:a[5],n:a[6],sec:a[7],st:a[8],pvh:a[9]==null?null:+a[9],last:a[10]==null?null:+a[10]}; });
                 return {...o,rows:[...U,...rows.filter(x=>!have.has(x.t))].filter(x=>x.t!=="GOOGL"),urows:undefined,inds:(o.inds||[]).map(a=>({ind:a[0],sec:a[1],d1:+a[2],w1:+a[3],m1:+a[4],m3:+a[5],mc:+a[6]||0}))}; }) },
+  /* light refresh of the heat map's day moves: the ~1,150 names priced every minute */
+  moves:    { sql:()=>"select jsonb_agg(jsonb_build_array(p.ticker, round(p.chg_pct,2), p.quote_ts)) rows from prices_universe p join universe_meta m using (ticker) where m.tier='top' and p.quote_date >= current_date - 5" },
   mme_x:    { sql:()=>"select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20" },
   street:   { sql:()=>"select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400" },
   parity:   { sql:()=>`select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300` },

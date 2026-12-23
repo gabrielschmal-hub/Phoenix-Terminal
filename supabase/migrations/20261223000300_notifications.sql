@@ -69,11 +69,7 @@ begin
         and x->>'id' ~ '^[a-z0-9]{4,40}$' and x->>'sym' ~ '^[A-Za-z.]{1,8}$' and x->>'px' ~ '^[0-9]{1,8}(\.[0-9]{1,6})?$'
         and x->>'made' ~ '^20[0-9]{2}-[01][0-9]-[0-3][0-9]T[0-2][0-9]:[0-5][0-9]:[0-5][0-9](\.[0-9]+)?Z$')
     select a.*, p.last, p.quote_ts from a
-    cross join lateral (
-      select z.last, z.quote_ts from (
-        select last, quote_ts from prices_live where ticker = a.sym union all
-        select last, quote_ts from prices_universe where ticker = a.sym) z
-      where z.last > 0 and z.quote_ts is not null order by z.quote_ts desc limit 1) p
+    cross join lateral (select z.last, z.ts quote_ts from px_latest(array[a.sym]) z) p
     where a.rn <= 50 and p.quote_ts > a.made and p.quote_ts > now() - interval '4 hours'
       and ((a.dir = 'above' and p.last >= a.level) or (a.dir = 'below' and p.last <= a.level))
       and not exists (select 1 from price_alert_hits h where h.email = a.email and h.id = a.id)
@@ -107,6 +103,15 @@ select cron.unschedule(jobid) from cron.job where jobname = 'px-price-alerts';
 select cron.schedule('px-price-alerts', '* 7-23 * * 1-5', 'select public.px_price_alerts()');
 
 -- 3. a trade whose stop was touched today is called stopped, not open -----------------------------------------------------
+-- the newest price of each name from either lane (every minute for the ~1,150 biggest, every 5 for Phoenix's own list)
+create or replace function public.px_latest(p text[]) returns table (ticker text, last numeric, ts timestamptz)
+language sql stable security definer set search_path = public as $$
+  select distinct on (t) t, z.last, z.ts from (
+    select l.ticker t, l.last, coalesce(l.quote_ts, l.updated_at) ts from prices_live l where l.ticker = any(p) union all
+    select a, u.last, u.quote_ts from unnest(p) a join prices_universe u on u.ticker = regexp_replace(a, '^([A-Z]+)\.([ABC])$', '\1-\2')) z
+  where z.last > 0 and z.ts is not null order by t, z.ts desc $$;
+revoke all on function public.px_latest(text[]) from public, anon, authenticated;
+
 create or replace function public.px_mme_live_watch(p_test boolean default false) returns integer
 language plpgsql security definer set search_path = public as $$
 declare
@@ -117,7 +122,7 @@ begin
   -- p_test: skips the market-hours gate and sends to no device (a dry check of the logic)
   if not p_test and (extract(isodow from et) > 5 or et::time < time '09:30' or et::time > time '16:05') then return 0; end if;
   for r in
-    with px as (select ticker, last from prices_live where updated_at > now() - interval '15 minutes'),
+    with px as (select ticker, last from px_latest(array(select distinct x.ticker from mme_ft_trades x where x.status in ('open','pending'))) where ts > now() - interval '15 minutes'),
     c as (
       select t.ticker, (t.entry->>'limit')::numeric lim, min(t.stop) stop, string_agg(distinct t.arm, ' ' order by t.arm) arms, p.last
       from mme_ft_trades t join px p on p.ticker = t.ticker
@@ -133,7 +138,7 @@ begin
     end if;
   end loop;
   for r in
-    with px as (select ticker, last from prices_live where updated_at > now() - interval '15 minutes')
+    with px as (select ticker, last from px_latest(array(select distinct x.ticker from mme_ft_trades x where x.status in ('open','pending'))) where ts > now() - interval '15 minutes')
     select t.ticker, max(t.stop) stop, string_agg(distinct t.arm, ' ' order by t.arm) arms, p.last,
            avg((p.last - t.fill) / nullif(t.fill - coalesce((t.entry->>'stop0')::numeric, t.stop), 0)) rr
     from mme_ft_trades t join px p on p.ticker = t.ticker
@@ -171,7 +176,7 @@ begin
   if not p_test and (extract(isodow from et) > 5 or d_et = any(closed)
                      or not (et::time between time '10:30' and time '15:45' or is_close)) then return 0; end if;
   for r in
-    with px as (select ticker, last, updated_at from prices_live),
+    with px as (select ticker, last from px_latest(array(select distinct x.ticker from mme_ft_trades x where x.status in ('open','pending')))),
     o as (
       select t.ticker, p.last,
              avg(t.fill) fill, min(coalesce((t.entry->>'stop0')::numeric, t.stop)) stop0, max(t.stop) stop,
@@ -190,7 +195,7 @@ begin
   end loop;
   for r in
     select t.ticker, p.last, (t.entry->>'limit')::numeric lim, string_agg(distinct t.arm, ' ' order by t.arm) arms
-    from mme_ft_trades t join prices_live p on p.ticker = t.ticker
+    from mme_ft_trades t join px_latest(array(select distinct x.ticker from mme_ft_trades x where x.status = 'pending')) p on p.ticker = t.ticker
     where t.status = 'pending' and not t.dry and t.d_open = d_et
     group by t.ticker, p.last, (t.entry->>'limit')::numeric
   loop
@@ -222,3 +227,16 @@ begin
           case when p_test then 'https://nowhere.invalid/test' end);
   return array_length(lines, 1);
 end $$;
+
+-- the stop watch now looks every minute (was every five)
+select cron.unschedule(jobid) from cron.job where jobname = 'phoenix-mme-live';
+select cron.schedule('phoenix-mme-live', '* 13-21 * * 1-5', 'select public.px_mme_live_watch()');
+
+-- turning notifications off deletes the device's address (it was only marked inactive), as the privacy notice says
+create or replace function public.px_push_unsubscribe(p_endpoint text) returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  perform px_require_allowed();
+  delete from push_subs where endpoint = p_endpoint and (email = px_jwt_email() or email is null);
+end $$;
+delete from public.push_subs where not active;
