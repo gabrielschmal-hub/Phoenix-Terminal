@@ -1,6 +1,7 @@
-/* Phoenix Wealth: the page people see before they sign in.
+/* Phoenix Wealth: the product page, under the sign-in form. The form is the first screen (index.html), over a photograph
+   that stays in place; the hero here is see-through and continues on the same photograph.
    Real photographs (landing/CREDITS.md) and real pieces of the app, captured from the sample household.
-   Loaded by index.html only when nobody is signed in. API: PhoenixLanding.mount() / unmount(). */
+   Loaded by index.html only when nobody is signed in. API: PhoenixLanding.mount() / unmount() / to("hero" | "ask" | "in"). */
 (() => {
 const UI = /*FRAGMENTS*/;
 const $$ = (r, s) => [...r.querySelectorAll(s)], cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
@@ -26,20 +27,19 @@ const ALSO = [
 const pic = (n, alt, phone, eager) => `<picture>${phone ? `<source media="(max-width:760px)" srcset="landing/${n}-p.webp">` : ""}<img src="landing/${n}.webp" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;
 const ui = (k, cls, label) => `<div class="lp-ui ${cls}" role="img" aria-label="${label}"><div inert>${UI[k]}</div></div>`;
 const CSS = `
-html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on #app,html.lp-on #fab{display:none!important}
-#lp{color:#1D1D1F;background:#fff;font:19px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on #fab{display:none!important}
+#lp{position:relative;z-index:1;color:#1D1D1F;font:19px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 #lp *{box-sizing:border-box} #lp :where(h1,h2,h3,p):where(:not(.lp-ui *)){margin:0} #lp img{display:block} #lp .lp-in{max-width:1080px;margin:0 auto;padding:0 24px}
-#lp h1,#lp .lp-h{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+#lp .lp-h1,#lp .lp-h{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 #lp .lp-h{font-size:clamp(36px,5.2vw,64px);line-height:1.06} #lp .lp-t{font-size:clamp(18px,1.7vw,21px);color:#6E6E73;max-width:31em;margin-top:18px;text-wrap:pretty}
 #lp .lp-b{font:500 17px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;border:0;border-radius:999px;min-height:48px;padding:0 24px;cursor:pointer;background:#1D1D1F;color:#fff;transition:background-color .2s} #lp .lp-b:hover{background:#3A3A3C} #lp .lp-b:disabled{opacity:.5}
 #lp .lp-l{all:unset;cursor:pointer;font-size:17px;line-height:48px;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px} #lp :focus-visible{outline:3px solid #0A66E4;outline-offset:3px;border-radius:6px} #lp .lp-b:focus-visible{border-radius:999px}
-#lp .lp-nav{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background-color .3s} #lp .lp-nav.on{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
+#lp main>section{background:#fff} #lp .lp-nav{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);opacity:0;visibility:hidden;transform:translateY(-12px);transition:background-color .3s,opacity .3s,transform .3s,visibility .3s} #lp .lp-nav.in{opacity:1;visibility:visible;transform:none} #lp .lp-nav.on{background:rgba(255,255,255,.88);-webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%)}
 #lp .lp-nav .lp-in{display:flex;align-items:center;gap:26px;height:58px;max-width:1240px} #lp .lp-logo{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:600;letter-spacing:-.02em;margin-right:auto;white-space:nowrap} #lp .lp-logo b{font-weight:inherit} #lp .lp-sheet h3{margin-top:0} #lp .lp-logo svg{width:27px;height:21px;fill:#1D1D1F} #lp .lp-nav.on .lp-logo svg{fill:#F28C28} #lp .lp-nav .lp-l{font-size:15px;line-height:44px;text-decoration:none} #lp .lp-nav .lp-l:hover{text-decoration:underline} #lp .lp-nav .lp-b{min-height:34px;padding:0 16px;font-size:14.5px;position:relative} #lp .lp-nav .lp-b::after{content:"";position:absolute;inset:-5px 0}
 
-#lp .lp-hero{height:210svh;position:relative} #lp .lp-pin{position:sticky;top:0;height:100lvh;min-height:560px;overflow:hidden;background:#A9BDF2}
-#lp .lp-hero .lp-pin>picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 84%;transform:scale(calc(1 + var(--p,0)*.22))}
-#lp .lp-hero .lp-in{position:relative;height:100%;max-width:1240px} #lp .lp-ht{position:absolute;left:24px;top:clamp(104px,17svh,190px);max-width:640px;opacity:calc(1 - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-120px))}
-#lp h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em} #lp .lp-ht p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:25em;margin-top:22px} #lp .lp-note{position:absolute;left:24px;right:24px;top:calc(100svh - 20px);transform:translateY(-100%);font-size:13px;line-height:1.35;color:#fff;opacity:calc(1 - var(--p,0)*4)} #lp .lp-day .lp-sm{font-size:14px;color:#6E6E73;margin-top:16px} #lp .lp-c{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:26px;align-items:center}
+#lp main>.lp-hero{height:210svh;position:relative;background:none} #lp .lp-pin{position:sticky;top:0;height:100lvh;min-height:560px;overflow:hidden}
+#lp .lp-hero .lp-in{position:relative;height:100%;max-width:1240px} #lp .lp-ht{position:absolute;left:24px;top:clamp(104px,17svh,190px);max-width:640px;opacity:calc(var(--a,1) - var(--p,0)*2.6);transform:translateY(calc(var(--p,0)*-120px))}
+#lp .lp-h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em} #lp .lp-ht p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:25em;margin-top:22px} #lp .lp-note{position:absolute;left:24px;right:24px;top:calc(100svh - 20px);transform:translateY(-100%);font-size:13px;line-height:1.35;color:#fff;opacity:calc(1 - var(--p,0)*4)} #lp .lp-day .lp-sm{font-size:14px;color:#6E6E73;margin-top:16px} #lp .lp-c{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:26px;align-items:center}
 #lp .lp-ph{position:absolute;right:6%;top:23svh;width:clamp(290px,25vw,350px);padding:9px;border-radius:52px;background:#1D1D1F;transform:translate(calc(var(--c,0)*var(--p,0)),calc(var(--p,0)*var(--up,-15svh)))} #lp .lp-ph div{border-radius:43px;overflow:hidden;background:#F5F4F0;padding-top:16px} #lp .lp-ph img{width:100%;height:auto}
 
 #lp .lp-say{padding:24vh 0} #lp .lp-say p{font-size:clamp(30px,4.5vw,54px);line-height:1.16;font-weight:600;letter-spacing:-.028em;max-width:19em;text-wrap:pretty} #lp .lp-say i{font-style:normal;opacity:var(--o,1)}
@@ -71,8 +71,7 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 
 @media (max-width:860px){
 #lp .lp-nav .lp-x{display:none} #lp .lp-nav .lp-in{gap:14px;padding:0 18px;height:54px} #lp .lp-logo{font-size:17px} #lp .lp-logo svg{width:25px} #lp .lp-nav .lp-b{padding:0 14px}
-#lp .lp-note{text-align:center} #lp .lp-ht{left:24px;right:24px;top:max(92px,12svh)} #lp h1{font-size:clamp(36px,11.3vw,56px)} #lp .lp-ht p{font-size:18px;margin-top:16px} #lp .lp-c{margin-top:18px}
-#lp .lp-hero .lp-pin>picture img{object-position:50% 100%;transform-origin:68% 82%}
+#lp .lp-note{text-align:center} #lp .lp-ht{left:24px;right:24px;top:max(92px,12svh)} #lp .lp-h1{font-size:clamp(36px,11.3vw,56px)} #lp .lp-ht p{font-size:18px;margin-top:16px} #lp .lp-c{margin-top:18px}
 #lp .lp-ph{right:auto;left:50%;top:100svh;width:min(76vw,300px,37svh);transform:translate(-50%,calc(var(--p,0)*var(--up,-88svh)))}
 #lp .lp-say{padding:19vh 0} #lp .lp-day{padding:17vh 0 14vh} #lp .lp-day .lp-ui{margin:40px -8px 0} #lp .lp-day .r9{grid-template-columns:minmax(0,1fr);padding:24px 20px;border-radius:24px} #lp .lp-day .r9-soon{margin-top:12px} #lp .lp-day .r9-soon li{padding:11px 0}
 #lp .lp-gp picture{clip-path:inset(calc(var(--i,0)*8svh) calc(var(--i,0)*24px) round calc(var(--i,0)*24px))} #lp .lp-sheet{width:calc(100vw - 24px);max-width:440px;padding:22px 20px;border-radius:22px}
@@ -82,18 +81,19 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 #lp .lp-also{padding:17vh 0 14vh} #lp .lp-also dl{grid-template-columns:1fr;margin-top:36px} #lp .lp-faq .lp-in{grid-template-columns:minmax(0,1fr)} #lp .lp-faq{padding-bottom:15vh}
 #lp .lp-ask{grid-template-columns:1fr} #lp .lp-ask .lp-im{height:62svh} #lp .lp-ask .lp-tx{padding:56px 24px 72px} #lp form .lp-b{justify-self:stretch}
 }
-@media (max-width:500px){ #lp h1{text-wrap:wrap} }
+@media (max-width:500px){ #lp .lp-h1{text-wrap:wrap} }
 @media (max-width:360px){ #lp .lp-logo b{display:none} #lp .lp-sheet>div{zoom:.84} }
-@media (max-height:640px) and (min-width:861px){ #lp .lp-ht{top:84px} #lp h1{font-size:52px} }
-@media (prefers-reduced-motion:reduce){ #lp *{transition:none!important} #lp .lp-hero{height:auto} #lp .lp-grow{height:auto} #lp .lp-pin,#lp .lp-gp{position:relative} }
+@media (max-height:640px) and (min-width:861px){ #lp .lp-ht{top:84px} #lp .lp-h1{font-size:52px} }
+@media (prefers-reduced-motion:reduce){ #lp *{transition:none!important} #lp main>.lp-hero{height:auto} #lp .lp-grow{height:auto} #lp .lp-pin,#lp .lp-gp{position:relative} }
 `;
+const INV = () => !!(S.invite || window.Trips && Trips.pending());      // already invited: the form at the top is theirs
 const LOGO = `<svg viewBox="0 0 89 69" aria-hidden="true"><path fill-rule="evenodd" d="${MARKD}"/></svg>`;
 const SAY = "When your pay arrives, Phoenix Wealth sets aside what the month needs. Then it shows you the next 90 days of your account, so you see a tight week while there's still time to do something about it.";
 const html = mv => `<style>${CSS}</style>
-<nav class="lp-nav" aria-label="Phoenix Wealth"><div class="lp-in"><span class="lp-logo">${LOGO}<span>Phoenix<b> Wealth</b></span></span><button class="lp-l lp-x" type="button" data-to="lp-what">What it does</button><button class="lp-l lp-x" type="button" data-to="lp-faq">Questions</button><button class="lp-l" type="button" data-lp="in">Sign in</button><button class="lp-b" type="button" data-lp="ask">Ask to join</button></div></nav>
+<nav class="lp-nav" aria-label="Phoenix Wealth"><div class="lp-in"><span class="lp-logo">${LOGO}<span>Phoenix<b> Wealth</b></span></span><button class="lp-l lp-x" type="button" data-to="lp-what">What it does</button><button class="lp-l lp-x" type="button" data-to="lp-faq">Questions</button><button class="lp-l" type="button" data-lp="in">Sign in</button>${INV() ? "" : `<button class="lp-b" type="button" data-lp="ask">Ask to join</button>`}</div></nav>
 <main class="${mv ? "lp-mv" : ""}">
-<section class="lp-hero"><div class="lp-pin">${pic("hike", "Six people walking up the ridge of a red sand dune under a clear sky", 1, 1)}<div class="lp-in">
-  <div class="lp-ht"><h1>Know you're fine until payday.</h1><p>Phoenix Wealth is a budget for you and the people you live with. Free for friends and family.</p><div class="lp-c"><button class="lp-b" type="button" data-lp="ask">Ask to join</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button></div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
+<section class="lp-hero"><div class="lp-pin"><div class="lp-in">
+  <div class="lp-ht"><h2 class="lp-h1">Know you're fine until payday.</h2><p>Phoenix Wealth is a budget for you and the people you live with. Free for friends and family.</p><div class="lp-c"><button class="lp-b" type="button" data-lp="${INV() ? "in" : "ask"}">${INV() ? "Create your account" : "Ask to join"}</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button></div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
   <div class="lp-ph"><div><img src="landing/app.webp" width="1170" height="2532" alt="The Phoenix Wealth overview on a phone. It says: You're fine until payday."></div></div></div></div></section>
 <section class="lp-say" id="lp-what"><div class="lp-in"><p>${SAY.split(" ").map(w => `<i>${w}</i>`).join(" ")}</p></div></section>
 <section class="lp-pay"><div class="lp-in"><h2 class="lp-h">A plan for your pay, the day it lands.</h2><p class="lp-t">Bills are covered first, then everyday spending, then goals. Change what you like and approve it.</p></div>
@@ -111,19 +111,22 @@ const html = mv => `<style>${CSS}</style>
 </main>
 <footer><div class="lp-in"><span>Phoenix Wealth, made in Milan</span><button class="lp-l" type="button" data-lp="in">Sign in</button><button class="lp-l" type="button" data-lp="privacy">Who can see what</button><button class="lp-l" type="button" data-act="acLegal" data-v="privacy">Privacy notice</button><button class="lp-l" type="button" data-act="acLegal" data-v="terms">Terms of use</button><details><summary>Photographs</summary>Dune walkers, market and rooftops: Budgie Backgrounds, public domain (CC0). Sea: Nattu Adnan, Unsplash. Dolomites: Benjamin Voros, Unsplash. Footprints: David Emrich, Unsplash. Two walkers: Evening Breeze by Asahachi Kono, public domain (CC0).</details></div></footer>`;
 
-let el = null, off = [], theme;
+let el = null, off = [], jump = null;
 function mount(){
   if (el) return; const rm = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
-  theme = root.dataset.theme; root.dataset.theme = "light"; root.classList.add("lp-on");
+  root.classList.add("lp-on");
   el = document.createElement("div"); el.id = "lp"; el.innerHTML = html(!rm); document.body.appendChild(el);
   const on = (t, k, f, o) => { t.addEventListener(k, f, o); off.push(() => t.removeEventListener(k, f, o)); }, q = s => el.querySelector(s);
-  const nav = q(".lp-nav"), hero = q(".lp-hero"), pin = q(".lp-pin"), ph = q(".lp-ph"), say = q(".lp-say p"), words = $$(say, "i"), grow = q(".lp-grow"), gp = q(".lp-gp"), sheet = q(".lp-sheet"), day = q(".lp-day .lp-ui"), ims = $$(el, ".lp-im"), nt = q(".lp-nt");
+  const nav = q(".lp-nav"), hero = q(".lp-hero"), pin = q(".lp-pin"), ph = q(".lp-ph"), ht = q(".lp-ht"), say = q(".lp-say p"), words = $$(say, "i"), grow = q(".lp-grow"), gp = q(".lp-gp"), sheet = q(".lp-sheet"), day = q(".lp-day .lp-ui"), ims = $$(el, ".lp-im"), nt = q(".lp-nt");
   let raf = 0;
   const paint = () => { raf = 0; const vh = innerHeight, phone = innerWidth <= 860;
-    nav.classList.toggle("on", scrollY > hero.offsetHeight - 70 || rm && scrollY > 40);
+    const T = el.offsetTop, end = T + hero.offsetHeight, bg = document.getElementById("aubg");        // the form's height comes first
+    nav.classList.toggle("in", scrollY > T - 130); nav.classList.toggle("on", scrollY > end - vh + 30 || rm && scrollY > T + 40); if (bg) bg.classList.toggle("off", scrollY > end + 40);
+    const cue = document.querySelector(".au-cue"); if (cue) cue.style.opacity = cl(1 - scrollY / 140).toFixed(2);
     if (rm) return;
-    const h = cl(scrollY / (hero.offsetHeight - vh)); pin.style.setProperty("--p", ease(h).toFixed(4));
-    if (scrollY < hero.offsetHeight){ const H = ph.offsetHeight, top = ph.offsetTop; ph.style.setProperty("--up", Math.round((vh - H) / 2 + 22 - top) + "px"); if (!phone) ph.style.setProperty("--c", Math.round((ph.offsetParent.clientWidth - ph.offsetWidth) / 2 - ph.offsetLeft) + "px"); }
+    ht.style.setProperty("--a", cl((scrollY - T + vh * .42) / (vh * .3)).toFixed(3));       // the headline comes in once it's over the sky
+    const h = cl((scrollY - T) / (hero.offsetHeight - vh)); pin.style.setProperty("--p", ease(h).toFixed(4)); if (bg) bg.style.setProperty("--p", ease(h).toFixed(4));
+    if (scrollY < end){ const H = ph.offsetHeight, top = ph.offsetTop; ph.style.setProperty("--up", Math.round((vh - H) / 2 + 22 - top) + "px"); if (!phone) ph.style.setProperty("--c", Math.round((ph.offsetParent.clientWidth - ph.offsetWidth) / 2 - ph.offsetLeft) + "px"); }
     let r = say.getBoundingClientRect(); if (r.top < vh && r.bottom > 0){ const k = cl((vh * .82 - r.top) / (vh * .42 + r.height * .55)) * (words.length + 5); words.forEach((w, i) => w.style.setProperty("--o", (.16 + .84 * cl((k - i) / 5)).toFixed(2))); }
     r = grow.getBoundingClientRect(); if (r.top < vh && r.bottom > 0){ const run = r.height - vh; gp.style.setProperty("--i", (1 - ease(cl((vh * .55 - r.top) / (vh * .55)))).toFixed(3)); const p = cl(-r.top / run); gp.style.setProperty("--p", p.toFixed(3)); sheet.style.setProperty("--s", Math.pow(1 - cl((p - .08) / .62), 2).toFixed(4)); }
     r = day.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) day.style.setProperty("--d", cl((vh * .8 - r.top) / (vh * .55)).toFixed(3));
@@ -133,9 +136,10 @@ function mount(){
   on(window, "scroll", ask, { passive: true }); on(window, "resize", ask); on(q(".lp-ph img"), "load", ask); paint(); off.push(() => cancelAnimationFrame(raf));
   if (!rm){ const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ nt.classList.add("go"); io.disconnect(); } }, { rootMargin: "0px 0px -18% 0px" }); io.observe(nt.parentNode.lastElementChild); off.push(() => io.disconnect()); }
   const go = n => n.scrollIntoView({ behavior: rm || Math.abs(n.getBoundingClientRect().top) > innerHeight * 3 ? "instant" : "smooth" });
+  jump = k => { if (k === "in"){ root.scrollIntoView({ behavior: scrollY > innerHeight * 3 || rm ? "instant" : "smooth" }); if (matchMedia("(pointer:fine)").matches) document.getElementById("au-email")?.focus({ preventScroll: true }); }
+    else if (k === "ask"){ go(q(".lp-ask .lp-tx")); q("form input").focus({ preventScroll: true }); } else go(hero); };
   on(el, "click", e => { const b = e.target.closest("[data-lp],[data-to]"); if (!b) return; if (b.dataset.to) return go(q("#" + b.dataset.to)); const k = b.dataset.lp;
-    if (k === "in") location.hash = "signin"; else if (k === "try") location.href = "./?demo#overview"; else if (k === "privacy") V26.pvOpen();
-    else if (k === "ask"){ go(q(".lp-ask .lp-tx")); q("form input").focus({ preventScroll: true }); } });
+    if (k === "in" || k === "ask") jump(k); else if (k === "try") location.href = "./?demo#overview"; else if (k === "privacy") V26.pvOpen(); });
   const form = q("form"), msg = q(".lp-m"), say2 = (t, bad) => { msg.textContent = t; msg.classList.toggle("bad", !!bad); };
   on(form, "submit", async e => { e.preventDefault(); const n = form.n.value.trim(), m = form.e.value.trim();
     if (!n){ say2("Type your name.", 1); form.n.focus(); return; } if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){ say2("That e-mail doesn't look complete.", 1); form.e.focus(); return; } if (form.site.value){ say2("Sent."); return; }
@@ -144,6 +148,6 @@ function mount(){
       say2(`Sent. Once Gabriel lets you in, he sends you a personal link to create your account with ${m}.`); $$(form, "label").forEach(x => x.hidden = true); b.hidden = true; }
     catch (err){ say2(err.message && err.message.length < 90 && !/fetch/i.test(err.message) ? err.message : "It didn't go through. Check your connection and try again.", 1); } b.disabled = false; });
 }
-function unmount(){ if (!el) return; off.forEach(f => f()); off = []; el.remove(); el = null; const r = document.documentElement; r.classList.remove("lp-on"); if (theme) r.dataset.theme = theme; else delete r.dataset.theme; scrollTo(0, 0); }
-window.PhoenixLanding = { mount, unmount };
+function unmount(){ if (!el) return; off.forEach(f => f()); off = []; el.remove(); el = null; document.documentElement.classList.remove("lp-on"); const bg = document.getElementById("aubg"); if (bg){ bg.classList.remove("off"); bg.style.removeProperty("--p"); } scrollTo(0, 0); }
+window.PhoenixLanding = { mount, unmount, to: k => jump && el && jump(k) };
 })();

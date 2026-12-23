@@ -3,11 +3,13 @@
    a key for that one trip, kept on their device. The database checks every call again (sql/006_trips.sql). */
 "use strict";
 const TP = { list: null, t: null, id: null, link: null, peek: null, err: "", up: "", X: null };
-const TP_KEYS = "phoenix.wealth.trips", TP_RTA = "phoenix.wealth.rta", TP_PEND = "phoenix.wealth.tripLink";
+const TP_KEYS = "phoenix.wealth.trips", TP_RTA = "phoenix.wealth.rta", TP_PEND = "phoenix.wealth.tripLink", TP_ME = "phoenix.wealth.tripMe", TP_OWN = "phoenix.wealth.ownAsked";
 const TP_PHOTOS = [["sea", "Sea"], ["rock", "Mountains"], ["city", "City"], ["market", "Market"], ["dunes", "Desert"], ["", "No photo"]];
 const tpStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } };
 const tpKeep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
 const tpGuest = () => S.mode === "guest", tpKey = id => tpGuest() ? (tpStore(TP_KEYS, {})[id] || {}).key || "" : null;
+/* A guest on the way to an account: which trip and which name in it. Kept for this tab only. */
+const tpPend = () => { try { return JSON.parse(sessionStorage.getItem(TP_ME)); } catch (_) { return null; } }, tpPendSet = o => { try { o ? sessionStorage.setItem(TP_ME, JSON.stringify(o)) : sessionStorage.removeItem(TP_ME); } catch (_) {} };
 const tpHash = () => { const h = location.hash.slice(1).toLowerCase(); return { link: (h.match(/^t=([0-9a-f]{32})$/) || [])[1] || null, id: (h.match(/^trip\/([0-9a-z-]{4,40})$/) || [])[1] || null }; };
 
 document.head.insertAdjacentHTML("beforeend", `<style>
@@ -25,6 +27,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .tp-sum{font-size:14px;color:var(--muted);min-height:22px;margin:8px 0 0} .tp-sum.bad{color:var(--red);font-weight:600}
 .tp-ph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px} .tp-ph button{position:relative;height:76px;border-radius:14px;border:2px solid transparent;overflow:hidden;padding:0;background:var(--card2);color:var(--ink);font-weight:600;font-size:13.5px} .tp-ph img{width:100%;height:100%;object-fit:cover;display:block} .tp-ph button[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accentT)}
 .tp-w{display:grid;gap:10px;margin:18px 0} .tp-w .btn{min-height:52px;font-size:16.5px;justify-content:flex-start;text-align:left;padding:0 18px} .tp-join{max-width:520px;margin:0 auto;padding:22px 0 40px} .tp-join h1{font-size:34px;letter-spacing:-.025em;line-height:1.1;margin:20px 0 8px;font-weight:700}
+.tp-fin{padding:0 18px 0 0!important} .tp-fin a{flex:1;min-width:0;display:flex;align-items:center;gap:inherit;padding:14px 0 14px 18px;color:inherit;text-decoration:none} .tp-fin .btn{flex:none;min-height:40px} .tp-done{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px} .tp-done span{flex:1;min-width:min(100%,300px)} .tp-done .btn,.tp-fin .btn,#gsUp{min-height:40px;display:inline-flex;align-items:center;justify-content:center} .tp-un{display:flex;align-items:center;gap:6px;padding:4px 6px 4px 18px;border-radius:26px} .tp-un button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px;min-height:42px;padding:0 12px} .tp-own .row{gap:8px;margin-top:14px;flex-wrap:wrap} .tp-own .btn{min-height:44px}
 html.tp-guest .navright,html.tp-guest #pxlinks{display:none} html.tp-guest .pxbrand{pointer-events:none}
 .tp-set .li{padding:10px 4px} .tp-set .list{border:0;box-shadow:none;background:none} .tp-set .btn.sm{min-height:36px}
 @media (max-width:860px){ .tp-g{grid-template-columns:minmax(0,1fr)} .tp-side{display:contents} .tp-g section+section{margin-top:0} .tp-g .tp-me{order:-1} .tp-hd h1{font-size:30px} .tp-top{height:190px;margin-inline:-6px} }
@@ -91,9 +94,25 @@ function tpTakes(){
 /* Runs once per sign-in and per budget: an invitation waiting, the list of trips, and trips that count in this budget. */
 async function tpUp(){
   let p = tpHash().link; try { p = p || sessionStorage.getItem(TP_PEND); sessionStorage.removeItem(TP_PEND); } catch (_) {}
-  if (p) tpOpenLink(p); else if (S.view === "trip") tpRoute();
+  const me = tpPend(); if (me && S.mode === "cloud"){ tpPendSet(null); S.authUp = undefined; S.authName = S.authAsked = undefined; await tpMoveIn(me); }
+  else if (p) tpOpenLink(p); else if (S.view === "trip") tpRoute();
+  setTimeout(tpOwnAsk, 1500);
   try { await tpList(); } catch (_) { TP.listErr = true; if (S.view === "budgets") render(); }
   const L = S.meta?.tripLinks || {}; for (const x of TP.list || []) if (L[x.me] && !x.closed && x.id !== TP.id) try { const t = await tpCall("pw_trip_get", { p_trip: x.id, p_key: null, p_rev: 0 }); if (t && t.items && tpApply(t)) render(); } catch (_) {}
+}
+/* Signed in after being a guest: the trip (and any other this device had open) now belongs to the account. */
+async function tpMoveIn(me){
+  const keys = tpStore(TP_KEYS, {}); let ok = false;
+  for (const id of [me.trip, ...Object.keys(keys).filter(k => k !== me.trip && me.fresh)]) try {
+    let link = me.link, who = me.person; if (id !== me.trip){ const t = await rpc("pw_trip_get", { p_trip: id, p_key: keys[id].key, p_rev: 0 }); link = t.link; who = t.me; }
+    await rpc("pw_trip_join", { p_link: link, p_person: who, p_name: null }); delete keys[id]; if (id === me.trip) ok = true;
+  } catch (_) {}
+  tpKeep(TP_KEYS, keys); if (!ok) return tpOpenLink(me.link); go("budgets"); toast(`“${me.title}” is in your account now`);
+}
+/* Someone who only has other people's budgets hears once that they can have their own. */
+function tpOwnAsk(){
+  if (S.mode !== "cloud" || !S.me || !S.plan || S.plans.some(p => p.role === "owner") || tpStore(TP_OWN, 0) || document.querySelector(".sheet")) return; tpKeep(TP_OWN, 1);
+  openSheet(`<h2>Want a budget of your own too?</h2><p>You're in “${esc(S.plan.name)}”, which you share. You can also have one just for you: nobody else sees it, not even the people here.</p><p class="muted small">You can start it later under the budget's name at the top.</p><div class="actions"><button class="btn" data-act="cancel">Not now</button><button class="btn primary" data-act="bdNew" data-v="own">Start my own</button></div>`);
 }
 function tpRoute(){ const h = tpHash(); if (h.link) return tpOpenLink(h.link); if (!h.id) return; if (TP.id !== h.id){ TP.t = null; TP.err = ""; } TP.id = h.id; TP.link = TP.peek = null; tpLoad(h.id); }
 async function tpOpenLink(link){
@@ -115,7 +134,7 @@ document.addEventListener("visibilitychange", () => { if (!tpIdle() || BACKEND !
 function tpRender(app){
   const g = tpGuest(), fresh = S.lastView !== S.view + (TP.id || ""), y = window.scrollY; S.lastView = S.view + (TP.id || "");
   document.documentElement.classList.toggle("tp-guest", g); if (window.PhoenixLanding) PhoenixLanding.unmount(); auBg(g);
-  renderNav(!g); renderSaveState(); const fab = $("#fab"), can = S.view === "trip" && TP.t && !TP.t.closed; fab.hidden = !can; if (can){ fab.dataset.act = "tpNew"; fab.textContent = "+ Expense"; }
+  $("#gsUp").hidden = !(g && TP.t && BACKEND !== "demo"); renderNav(!g); renderSaveState(); const fab = $("#fab"), can = S.view === "trip" && TP.t && !TP.t.closed; fab.hidden = !can; if (can){ fab.dataset.act = "tpNew"; fab.textContent = "+ Expense"; }
   app.classList.toggle("mo-enter", fresh); if (fresh) setTimeout(() => app.classList.remove("mo-enter"), 1200);
   app.innerHTML = (S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "") + (S.view === "budgets" ? bdView() : tpView());
   window.scrollTo(0, fresh ? 0 : y);
@@ -128,14 +147,16 @@ function bdView(){
   const rta = p => p.plan_id === me && ready ? { v: budgetFor(curMonth()).rta, c: S.meta.settings.currency } : seen[p.plan_id];
   const who = p => { if (p.members < 2) return "Only you"; const o = p.plan_id === me ? (S.members || []).filter(m => m.user_id !== myUid()).map(m => m.name) : []; return o.length === 1 ? `You and ${esc(o[0])}` : `${p.members} people`; };
   const plans = (S.plans || []).map(p => { const r = rta(p); return `<button class="li" data-act="bdPlan" data-id="${esc(p.plan_id)}"${p.plan_id === me ? ' aria-current="true"' : ""}><span class="tp-av" aria-hidden="true">${esc((p.name || "?")[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name)}</span><span class="s">${who(p)}${p.plan_id === me ? ", open now" : p.role === "viewer" ? ", view only" : ""}</span></span>${r ? `<span class="tp-r">${tpMoney(r.v, r.c)}<small>to assign</small></span>` : ""}</button>`; }).join("");
-  const trips = TP.list === null ? `<div class="li muted">${TP.listErr ? "Your trips can't be reached right now." : "Loading…"}</div>` : TP.list.map(t => `<a class="li" href="#trip/${esc(t.id)}" style="text-decoration:none">${t.photo ? `<img class="tp-img" src="landing/${esc(t.photo)}.webp" alt="">` : `<span class="tp-av" aria-hidden="true">${esc(t.name[0].toUpperCase())}</span>`}<span class="grow1"><span class="t">${esc(t.name)}</span><span class="s">${t.people} ${t.people === 1 ? "person" : "people"}${t.closed ? ", finished" : ""}</span></span>${t.balance ? `<span class="tp-r ${t.balance > 0 ? "up" : "dn"}">${tpMoney(Math.abs(t.balance), t.currency)}<small>${t.balance > 0 ? "you’re owed" : "you owe"}</small></span>` : `<span class="tp-r"><small>${t.spent ? "Settled" : "No expenses yet"}</small></span>`}</a>`).join("");
-  return pageHead("Your budgets", "") + `<h2 class="bd-h">Budgets</h2><div class="list bd-l">${plans}</div>
-    <h2 class="bd-h">Trips and groups</h2>${trips ? `<div class="list bd-l">${trips}</div>` : `<div class="panel"><p style="margin:0">Going somewhere with friends, or sharing a flat? Everyone adds what they paid, and Phoenix Wealth works out who owes whom. Friends don't need an account.</p></div>`}
+  const owns = (S.plans || []).some(p => p.role === "owner"), mineRow = canRpc() && S.plans?.length && !owns ? `<button class="li" data-act="bdNew" data-v="own"><span class="tp-av" aria-hidden="true">+</span><span class="grow1"><span class="t">Start your own budget</span><span class="s">Only you will see it</span></span></button>` : "";
+  const done = (TP.list || []).filter(t => t.closed), fin = done.map(t => `<div class="li tp-fin"><a href="#trip/${esc(t.id)}">${t.photo ? `<img class="tp-img" src="landing/${esc(t.photo)}.webp" alt="">` : `<span class="tp-av" aria-hidden="true">${esc(t.name[0].toUpperCase())}</span>`}<span class="grow1"><span class="t">${esc(t.name)}</span><span class="s">${t.balance ? `${t.balance > 0 ? "You’re owed" : "You owe"} ${tpMoney(Math.abs(t.balance), t.currency)}` : t.spent ? `${tpMoney(t.spent, t.currency)}, settled` : "No expenses"}</span></span></a><button class="btn sm" data-act="${t.owner ? "tpDrop" : "tpHide"}" data-id="${esc(t.id)}" aria-label="${t.owner ? "Delete" : "Remove"} ${esc(t.name)}">${t.owner ? "Delete" : "Remove"}</button></div>`).join("");
+  const trips = TP.list === null ? `<div class="li muted">${TP.listErr ? "Your trips can't be reached right now." : "Loading…"}</div>` : TP.list.filter(t => !t.closed).map(t => `<a class="li" href="#trip/${esc(t.id)}" style="text-decoration:none">${t.photo ? `<img class="tp-img" src="landing/${esc(t.photo)}.webp" alt="">` : `<span class="tp-av" aria-hidden="true">${esc(t.name[0].toUpperCase())}</span>`}<span class="grow1"><span class="t">${esc(t.name)}</span><span class="s">${t.people} ${t.people === 1 ? "person" : "people"}</span></span>${t.balance ? `<span class="tp-r ${t.balance > 0 ? "up" : "dn"}">${tpMoney(Math.abs(t.balance), t.currency)}<small>${t.balance > 0 ? "you’re owed" : "you owe"}</small></span>` : `<span class="tp-r"><small>${t.spent ? "Settled" : "No expenses yet"}</small></span>`}</a>`).join("");
+  return pageHead("Your budgets", "") + `<h2 class="bd-h">Budgets</h2><div class="list bd-l">${plans}${mineRow}</div>
+    <h2 class="bd-h">Trips and groups</h2>${trips ? `<div class="list bd-l">${trips}</div>` : fin ? `<div class="panel"><p style="margin:0">No trip at the moment.</p></div>` : `<div class="panel"><p style="margin:0">Going somewhere with friends, or sharing a flat? Everyone adds what they paid, and Phoenix Wealth works out who owes whom. Friends don't need an account.</p></div>`}${fin ? `<h2 class="bd-h">Finished</h2><div class="list bd-l">${fin}</div>` : ""}
     <div class="bd-new"><button class="btn primary" data-act="tpMake">New trip or group</button>${BACKEND === "supabase" || BACKEND === "demo" ? `<button class="btn" data-act="bdNew">New budget</button>${S.plan ? `<button class="btn" data-act="plOpen">Share “${esc(S.plan.name)}”</button>` : ""}` : ""}</div>`;
 }
 V26.bdOpen = () => { closeSheet(); go("budgets"); if (!TP.t) TP.id = null; tpList().catch(() => {}); };
 V26.bdPlan = id => { if (id === S.plan?.plan_id) go("overview"); else switchPlan(id); };
-V26.bdNew = () => { if (!canRpc()) return demoOnly(); promptSheet("New budget", "Name", "", n => newPlan(n)); };
+V26.bdNew = (id, v) => { if (!canRpc()) return demoOnly(); promptSheet(v === "own" ? "Your own budget" : "New budget", "Name", v === "own" ? "My budget" : "", n => newPlan(n)); };
 
 /* ---------- a trip ---------- */
 function tpView(){
@@ -150,13 +171,23 @@ function tpView(){
       : `<button class="li" data-act="tpEdit" data-id="${esc(i.id)}"><span class="grow1"><span class="t">${esc(i.title)}</span><span class="s">${esc(tpNm(i.payer))} paid${ps.length === t.people.length ? "" : ps.length === 1 ? ", for " + esc(tpNm(ps[0], t, true)) : `, for ${ps.length} people`}</span></span><span class="tp-r">${tpMoney(i.amount)}<small>${my ? "your part " + tpMoney(my) : "not for you"}</small></span></button>`); }).join("");
   const rows = [...t.people].sort((x, y) => b[y.id] - b[x.id]).map(p => `<div class="li">${tpAv(p.id)}<span class="grow1"><span class="t">${esc(tpNm(p.id))}</span></span><span class="tp-r ${b[p.id] > 0 ? "up" : b[p.id] < 0 ? "dn" : ""}">${b[p.id] ? tpMoney(Math.abs(b[p.id])) : ""}<small>${b[p.id] > 0 ? (p.id === t.me ? "you’re owed" : "is owed") : b[p.id] < 0 ? (p.id === t.me ? "you owe" : "owes") : "even"}</small></span></div>`).join("");
   return back + (t.photo ? `<div class="tp-top"><img src="landing/${esc(t.photo)}.webp" alt=""></div>` : "") + `
-  <header class="tp-hd"><div><h1>${esc(t.name)}</h1><p>${esc(who)}</p></div><div class="row" style="flex:none;min-width:0"><button class="btn${alone || !t.items.length ? " primary" : ""}" data-act="tpShare">Invite friends</button><button class="btn" data-act="tpSettings">Edit</button></div></header>
-  ${t.closed ? `<div class="banner">This trip is finished. ${t.owner ? `<button class="lnk" data-act="tpDo" data-v="reopen">Reopen it</button> to make changes.` : "The person who made it can reopen it."}</div>` : ""}
+  <header class="tp-hd"><div><h1>${esc(t.name)}</h1><p>${esc(who)}</p></div><div class="row" style="flex:none;min-width:0">${t.closed ? "" : `<button class="btn${alone || !t.items.length ? " primary" : ""}" data-act="tpShare">Invite friends</button>`}<button class="btn" data-act="tpSettings">Edit</button></div></header>
+  ${t.closed ? `<div class="banner tp-done"><span>This trip is finished.${t.owner || g ? "" : " The person who made it can reopen it."}</span>${t.owner ? `<button class="btn sm" data-act="tpDo" data-v="reopen">Reopen</button><button class="btn sm danger" data-act="tpDrop" data-id="${esc(t.id)}">Delete trip</button>` : g ? "" : `<button class="btn sm" data-act="tpHide" data-id="${esc(t.id)}">Remove from my list</button>`}</div>` : ""}
   <div class="tp-g"><div><section><h2>Expenses</h2>${list ? `<div class="list tp-e">${list}</div>` : `<div class="panel"><p style="margin:0">${alone ? "Invite your friends, then add the first thing someone paid for." : "Nothing yet. Add the first thing someone paid for."}</p></div>`}</section></div>
-  <div class="tp-side"><section class="tp-me"><p>${mine > 0 ? "You’re owed" : mine < 0 ? "You owe" : t.items.length ? "You’re even" : "Balance"}</p><b class="tp-big ${mine > 0 ? "up" : mine < 0 ? "down" : ""}">${tpMoney(Math.abs(mine))}</b><p style="margin-top:6px">The trip cost ${tpMoney(spent)} so far. Your part is ${tpMoney(part)}.</p>${Object.values(b).some(Boolean) ? `<div class="row"><button class="btn primary" data-act="tpSettleUp">Settle up</button></div>` : ""}</section>
+  <div class="tp-side"><section class="tp-me"><p>${mine > 0 ? "You’re owed" : mine < 0 ? "You owe" : t.items.length ? "You’re even" : "Balance"}</p><b class="tp-big ${mine > 0 ? "up" : mine < 0 ? "down" : ""}">${tpMoney(Math.abs(mine))}</b><p style="margin-top:6px">The trip cost ${tpMoney(spent)} so far. Your part is ${tpMoney(part)}.</p>${Object.values(b).some(Boolean) ? `<div class="row"><button class="btn primary" data-act="tpSettleUp">Settle up</button></div>` : t.owner && !t.closed && t.items.length ? `<p style="margin-top:12px">Everyone is even. Is the trip over?</p><div class="row"><button class="btn" data-act="tpDo" data-v="close">Finish trip</button></div>` : ""}</section>
   ${t.people.length > 1 ? `<section><h2>Balances</h2><div class="list">${rows}</div></section>` : ""}${g ? "" : tpBudgetBox(t, part, mine)}
+  ${g ? `<section class="panel tp-own"><h2 style="margin:0 0 6px">Your own account</h2><p style="margin:0">Free. This trip moves into it, you can make trips yourself, and you get a budget that only you see.</p><div class="row"><button class="btn primary" data-act="tpSignup">Create my account</button><button class="btn ghost" data-act="tpSignup" data-v="in">I have one</button></div></section>` : ""}
   ${g ? `<section class="muted small" style="padding:0 4px">You're here as <b>${esc((t.people.find(p => p.id === t.me) || {}).name || "")}</b>. This page opens only this trip. <button class="lnk" data-act="tpNotMe">That's not me</button></section>` : ""}</div></div>
   <footer class="pxfoot">Phoenix Wealth, ${g ? "a trip shared with you" : "only people in this trip can see it"}</footer>`;
+}
+V26.tpSignup = (id, v) => { const t = TP.t; if (BACKEND === "demo" || !t) return demoOnly();
+  tpPendSet({ trip: t.id, link: t.link, person: t.me, key: tpKey(t.id), title: t.name, name: (t.people.find(p => p.id === t.me) || {}).name || "", fresh: v !== "in" });
+  S.authUp = v !== "in"; S.authMsg = S.authNote = ""; S.authAsked = S.authName = undefined; document.documentElement.classList.remove("tp-guest"); S.mode = "auth"; location.hash = "signin"; render(); window.scrollTo(0, 0); };
+V26.tpBack = () => { const t = tpPend(); tpPendSet(null); S.authUp = undefined; S.authMsg = S.authNote = ""; S.authAsked = S.authName = undefined; if (t) location.hash = "trip/" + t.trip; };
+/* Asks the database for this person's one-time code (sql/008). */
+async function tpInvite(T, email){
+  const r = await fetch(SUPA.url + "/rest/v1/rpc/pw_trip_signup", { method: "POST", headers: { apikey: SUPA.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_trip: T.trip, p_key: T.key, p_email: email }) }), j = await r.json().catch(() => null);
+  if (!r.ok) throw new Error(j && j.code === "42501" ? "This trip isn't open to you any more. Ask your friend for a new link." : (j && j.message) || "No connection. Try again."); return j;
 }
 V26.tpRetry = () => { TP.err = ""; if (TP.link) tpOpenLink(TP.link); else { render(); tpRoute(); } };
 V26.tpNotMe = () => { if (!confirm("Choose another name on this device?")) return; const k = tpStore(TP_KEYS, {}), l = TP.t.link; delete k[TP.id]; tpKeep(TP_KEYS, k); location.hash = "t=" + l; };
@@ -167,7 +198,7 @@ function tpJoinView(){
   return `<section class="tp-join">${p.photo ? `<div class="tp-top"><img src="landing/${esc(p.photo)}.webp" alt=""></div>` : ""}<h1>${esc(p.name)}</h1><p class="muted" style="font-size:17px;margin:0">${taken.length ? `${esc(taken.length > 1 ? taken.slice(0, -1).join(", ") + " and " + taken.at(-1) : taken[0])} ${taken.length > 1 ? "are" : "is"} in this trip. ` : ""}Which one are you?</p>
     <div class="tp-w">${free.map(x => `<button class="btn" data-act="tpJoin" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div>
     ${p.closed ? "" : `<label class="f">${free.length ? "Not on the list? Add your name" : "Your name"}<input id="tp-jn" maxlength="40" autocomplete="given-name"></label><button class="btn${free.length ? "" : " primary"}" data-act="tpJoin" style="min-height:46px">Join with this name</button>`}
-    <p class="muted small" style="margin-top:26px">${tpGuest() ? `No account needed. You'll see this trip's expenses and nothing else. <button class="lnk" data-act="tpSignin">I have a Phoenix Wealth account</button><br>Your name and what you add are kept for the people in this trip. <button class="lnk" data-act="acLegal" data-v="privacy">Privacy notice</button>` : "It joins your account. The others see your name and this trip's expenses, never your budget."}</p></section>`;
+    <p class="muted small" style="margin-top:26px">${tpGuest() ? `No account needed. You'll see this trip's expenses and nothing else. You can create your own account from inside the trip. <button class="lnk" data-act="tpSignin">I have a Phoenix Wealth account</button><br>Your name and what you add are kept for the people in this trip. <button class="lnk" data-act="acLegal" data-v="privacy">Privacy notice</button>` : "It joins your account. The others see your name and this trip's expenses, never your budget."}</p></section>`;
 }
 V26.tpSignin = () => { try { sessionStorage.setItem(TP_PEND, TP.link); } catch (_) {} TP.link = TP.peek = null; document.documentElement.classList.remove("tp-guest"); S.mode = "auth"; location.hash = "signin"; render(); };
 V26.tpJoin = async (id, v, e, el) => {
@@ -200,11 +231,22 @@ V26.tpSettings = () => { const t = TP.t; TP.setting = t.owner; TP.photo = t.phot
     <div class="actions"><button class="btn" data-act="cancel">Close</button></div></div>`); };
 V26.tpDo = async (id, v) => { const t = TP.t, open = b => TP.setting && document.querySelector(".tp-set") && b && V26.tpSettings();
   if (v === "newlink" && !confirm("Replace the link? The old one stops working, and friends without an account have to come in again with the new one.")) return;
-  if (v === "delete" && !confirm(`Delete “${t.name}” for everyone in it? What already counts in budgets stays there.`)) return;
+  if (v === "delete") return V26.tpDrop(t.id);
   if (v === "close" && Object.values(tpBal(t)).some(Boolean) && !confirm("Not everyone is even yet. Finish it anyway?")) return;
   const val = v === "rename" ? $("#tp-n").value.trim() : v === "photo" ? TP.photo : null; if (v === "rename" && !val){ toast("Type a name"); return; }
-  try { await tpCall("pw_trip_set", { p_trip: t.id, p_action: v, p_value: val }); if (v === "delete"){ closeSheet(); TP.t = null; TP.id = null; go("budgets"); await tpList(); toast("Trip deleted"); return; }
+  try { await tpCall("pw_trip_set", { p_trip: t.id, p_action: v, p_value: val });
     if (v === "close" || v === "reopen") closeSheet(); await tpAfter({ rename: "Name saved", newlink: "New link ready. Send it to your friends.", close: "Trip finished", reopen: "Trip reopened" }[v]); open(v !== "photo"); } catch (x){ toast(tpErr(x)); } };
+/* Deleting a trip: one question, then a few seconds to undo it. */
+const tpOut = async id => { closeSheet(); if (TP.id === id || S.view === "trip"){ TP.t = null; TP.id = null; go("budgets"); } TP.list = (TP.list || []).filter(t => t.id !== id); render(); await tpList().catch(() => {}); };
+function tpUndo(msg, fn, arg, name){
+  toast(msg); const el = document.querySelector(".toast"), b = document.createElement("button"); if (!el) return; const k = el.cloneNode(true); el.replaceWith(k); k.classList.add("tp-un"); b.textContent = "Undo"; k.append(b); const end = setTimeout(() => k.remove(), 9000);
+  b.onclick = async () => { clearTimeout(end); k.remove(); try { await tpCall(fn, arg); await tpList(); toast(`“${name}” is back`); } catch (x){ toast(tpErr(x)); } };
+}
+const tpOf = id => TP.t && TP.t.id === id ? { name: TP.t.name, n: TP.t.people.length, open: Object.values(tpBal(TP.t)).some(Boolean) } : (t => t && { name: t.name, n: t.people, open: !!t.balance })((TP.list || []).find(t => t.id === id));
+V26.tpDrop = id => { const t = tpOf(id); if (!t) return;
+  openSheet(`<h2>Delete “${esc(t.name)}”?</h2><p>${t.open ? "<b>Not everyone is even yet.</b> " : ""}${t.n > 1 ? `It goes for all ${t.n} people in it.` : "It goes with everything in it."} What already counts in a budget stays there.</p><div class="actions"><button class="btn" data-act="cancel">Keep it</button><button class="btn danger" data-act="tpDropGo" data-id="${esc(id)}">Delete trip</button></div>`); };
+V26.tpDropGo = async (id, v, e, el) => { const t = tpOf(id); el.disabled = true; try { await tpCall("pw_trip_set", { p_trip: id, p_action: "delete", p_value: null }); await tpOut(id); tpUndo("Trip deleted", "pw_trip_undelete", { p_trip: id }, t.name); } catch (x){ el.disabled = false; toast(tpErr(x)); } };
+V26.tpHide = async id => { const t = tpOf(id); try { await tpCall("pw_trip_hide", { p_trip: id, p_hide: true }); await tpOut(id); tpUndo("Removed from your list", "pw_trip_hide", { p_trip: id, p_hide: false }, t.name); } catch (x){ toast(tpErr(x)); } };
 V26.tpWho = async (id, v) => { const t = TP.t, p = t.people.find(x => x.id === id), run = async (n, msg) => { try { await tpCall("pw_trip_person", { p_trip: t.id, p_key: tpKey(t.id), p_action: v, p_person: id || null, p_name: n }); if (v === "remove" && id === t.me){ closeSheet(); TP.t = null; TP.id = null; if (tpGuest()){ const k = tpStore(TP_KEYS, {}); delete k[t.id]; tpKeep(TP_KEYS, k); location.hash = ""; } else { go("budgets"); tpList().catch(() => {}); } toast("You left the trip"); return; } await tpAfter(msg); V26.tpSettings(); } catch (x){ toast(tpErr(x)); } };
   if (v === "add"){ const n = $("#tp-a").value.trim(); if (!n){ toast("Type a name"); return; } return run(n, `${n} added`); }
   if (v === "rename") return promptSheet("Rename", "Name", p.name, n => run(n, "Name saved"));
@@ -319,14 +361,16 @@ function tpDemoData(){
 }
 async function tpDemo(fn, a){
   TPD = TPD || tpDemoData(); const c = x => JSON.parse(JSON.stringify(x)), t = TPD.find(x => x.id === a.p_trip), bump = () => { t.rev++; t.items.sort((x, y) => y.day.localeCompare(x.day)); };
-  if (fn === "pw_trips") return TPD.map(x => ({ id: x.id, name: x.name, currency: x.currency, photo: x.photo, rev: x.rev, closed: x.closed, owner: x.owner, me: x.me, people: x.people.length, spent: x.items.filter(i => i.kind === "expense").reduce((s, i) => s + i.amount, 0), balance: tpBal(x)[x.me] }));
+  if (fn === "pw_trip_undelete"){ TPD = [tpDemo.last, ...TPD]; return; }
+  if (fn === "pw_trips") return TPD.filter(x => !(x.hidden && x.closed)).map(x => ({ id: x.id, name: x.name, currency: x.currency, photo: x.photo, rev: x.rev, closed: x.closed, owner: x.owner, me: x.me, people: x.people.length, spent: x.items.filter(i => i.kind === "expense").reduce((s, i) => s + i.amount, 0), balance: tpBal(x)[x.me] }));
   if (fn === "pw_trip_new"){ const me = "p-" + newId(), x = { id: "demo-" + newId(), name: a.p_name, currency: a.p_currency, photo: a.p_photo, rev: 1, closed: false, link: "3".repeat(32), me, owner: true, people: [{ id: me, name: S.userName, account: true, joined: true }, ...a.p_people.map(n => ({ id: "p-" + newId(), name: n, account: false, joined: false }))], items: [] }; TPD.unshift(x); return x.id; }
   if (!t) throw Object.assign(new Error("no access to this trip"), { code: "42501" });
   if (fn === "pw_trip_get") return t.rev === a.p_rev ? { same: true, rev: t.rev } : c(t);
   if (fn === "pw_trip_item"){ const o = t.items.find(i => i.id === a.p_item.id); if (o && o.rev !== a.p_rev) return { ok: false, item: c(o) }; const n = { ...c(a.p_item), by: t.me, rev: (a.p_rev || 0) + 1 }; t.items = t.items.filter(i => i !== o).concat(n); bump(); return { ok: true, item: c(n) }; }
   if (fn === "pw_trip_item_del"){ t.items = t.items.filter(i => i.id !== a.p_id); bump(); return; }
   if (fn === "pw_trip_person"){ if (a.p_action === "add") t.people.push({ id: "p-" + newId(), name: a.p_name, account: false, joined: false }); else if (a.p_action === "rename") t.people.find(p => p.id === a.p_person).name = a.p_name; else { if (t.items.some(i => i.payer === a.p_person || i.split[a.p_person])) throw new Error("They are part of an expense. Take them out of it first."); t.people = t.people.filter(p => p.id !== a.p_person); } bump(); return; }
-  if (fn === "pw_trip_set"){ if (a.p_action === "rename") t.name = a.p_value; if (a.p_action === "photo") t.photo = a.p_value; if (a.p_action === "close") t.closed = true; if (a.p_action === "reopen") t.closed = false; if (a.p_action === "delete") TPD = TPD.filter(x => x !== t); bump(); }
+  if (fn === "pw_trip_set"){ if (a.p_action === "rename") t.name = a.p_value; if (a.p_action === "photo") t.photo = a.p_value; if (a.p_action === "close") t.closed = true; if (a.p_action === "reopen") t.closed = false; if (a.p_action === "delete"){ tpDemo.last = t; TPD = TPD.filter(x => x !== t); } bump(); }
+  if (fn === "pw_trip_hide") t.hidden = a.p_hide;
 }
 
-window.Trips = { takes: tpTakes, render: tpRender, guest: tpGuestStart, fromTx: tpFromTx };
+window.Trips = { takes: tpTakes, render: tpRender, guest: tpGuestStart, fromTx: tpFromTx, pending: tpPend, invite: tpInvite };

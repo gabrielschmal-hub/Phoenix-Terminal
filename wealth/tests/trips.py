@@ -94,7 +94,7 @@ async def main():
         cx, x = await person(None, start="t=" + link); await x.wait_for_selector(".empty h2"); check("the old link says it no longer works", "doesn't work any more" in await x.inner_text("#app"))
         # stop counting
         await a.evaluate("V26.tpUncount()"); await a.click('[data-act=tpUncountGo][data-v=remove]'); n = await a.evaluate("[engine().bal.a1, allTx().length, cats().some(c=>c.owed)]"); check("stop counting: her budget is as before", n == [100000, 1, False], n)
-        await a.evaluate("V26.tpDo('', 'delete')"); await a.wait_for_selector(".bd-new"); check("deleted trip leaves the list", "Sardinia" not in await a.inner_text("#app"))
+        await a.evaluate("V26.tpDo('', 'delete')"); await a.click("[data-act=tpDropGo]"); await a.wait_for_selector(".bd-new"); check("deleted trip leaves the list", "Sardinia" not in await a.inner_text("#app"))
         for w in ((a, "Bea"), (g, "Paolo"), (c, "Carl"), (x, "old link")): check("no errors for " + w[1], not w[0].errs, w[0].errs)
         # sums, by brute force
         r = await a.evaluate("""()=>{let bad=[];const R=n=>Math.floor(Math.random()*n);for(let k=0;k<4000;k++){const n=1+R(9),w={};for(let i=0;i<n;i++)w['p'+i]=R(4);if(!Object.values(w).some(Boolean))w.p0=1;const a=1+R(k%2?500:9e6),o=tpDivide(a,w,'s'+k),W=Object.values(w).reduce((x,y)=>x+y,0);if(Object.values(o).reduce((x,y)=>x+y,0)!==a||Object.keys(o).some(i=>Math.abs(o[i]-a*w[i]/W)>=1))bad.push(['divide',a,w,o]);}

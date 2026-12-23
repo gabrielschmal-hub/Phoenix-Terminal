@@ -479,15 +479,16 @@ html.au-on #pxnav{display:none} html.au-on #app{position:relative;z-index:1;max-
 .au{max-width:1240px;min-height:100svh;margin:0 auto;padding:40px 24px;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 64px;align-items:center;box-sizing:border-box}
 .au .au-t{align-self:start;padding-top:clamp(40px,13svh,150px)} .au .mark{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;letter-spacing:-.02em;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));min-height:42px;padding:0;border:0;background:none;color:inherit} .au .mark svg{width:27px;height:21px} .au .mark path{fill:#1D1D1F}
 .au h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em;font-weight:600;margin:0;max-width:8.5em} .au .au-t p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin:18px 0 0;max-width:23em;color:#1D1D1F}
-.au .panel{border:0;border-radius:26px;padding:24px;margin:0;box-shadow:0 18px 50px rgba(70,20,0,.22);color:var(--ink)} .au label.f{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-bottom:14px} .au label.f input{padding:13px 14px;border-radius:13px} .au .authlinks{margin-top:8px} .au .authlinks button{min-height:40px;font-weight:500;font-size:14px} .au .au-sw{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-align:center} .au .au-sw .lnk{min-height:40px;font-size:15px} .au .au-ab{margin:0;text-align:center}
-@media (max-width:860px){ .au{display:block;padding:calc(max(74px,10.5svh) + env(safe-area-inset-top,0px)) 20px 30px} .au .au-t{padding:0} .au h1{font-size:clamp(36px,11vw,54px);max-width:none} .au .au-t p{font-size:16.5px;margin-top:10px} .au .panel{margin:20px 0 0;max-width:440px;padding:18px;border-radius:24px} #aubg img{object-position:50% 100%;transform-origin:88% 82%} #aubg.up img{transform:scale(1.4)} .au .au-ab{display:none} }
+.au .panel{border:0;border-radius:26px;padding:24px;margin:0;box-shadow:0 18px 50px rgba(70,20,0,.22);color:var(--ink)} .au label.f{font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;margin-bottom:14px} .au label.f input{padding:13px 14px;border-radius:13px} .au .authlinks{margin-top:8px} .au .authlinks button{min-height:40px;font-weight:500;font-size:14px} .au .au-sw{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink);text-align:center} .au .au-sw .lnk{min-height:40px;font-size:15px} .au .au-ab{margin:0;text-align:center} .au-cue{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:9px;min-height:44px;padding:0 14px;border:0;background:none;color:#fff;font:600 16px/1 inherit;font-family:inherit;white-space:nowrap} .au-cue svg{width:14px;height:9px;animation:aucue 2.4s ease-in-out infinite} @keyframes aucue{0%,60%,100%{transform:none} 30%{transform:translateY(5px)}}
+#aubg picture{position:absolute;inset:0;transform-origin:36% 84%;transform:scale(calc(1 + var(--p,0)*.22))} #aubg.off{visibility:hidden} .au .au-back{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;padding:0;color:inherit;font:600 16px/1 inherit;font-family:inherit} #gsUp{display:none!important} html.tp-guest #gsUp:not([hidden]){display:inline-flex!important;margin-left:auto}
+@media (max-width:860px){ .au{display:flex;flex-direction:column;padding:calc(max(74px,10.5svh) + env(safe-area-inset-top,0px)) 20px calc(10px + env(safe-area-inset-bottom,0px))} .au-cue{position:static;transform:none;margin:auto auto 0;padding-top:12px} #aubg picture{transform-origin:68% 82%} .au .au-t{padding:0} .au h1{font-size:clamp(36px,11vw,54px);max-width:none} .au .au-t p{font-size:16.5px;margin-top:10px} .au .panel{margin:20px 0 0;max-width:440px;padding:18px;border-radius:24px} #aubg img{object-position:50% 100%;transform-origin:88% 82%} #aubg.up img{transform:scale(1.4)} .au .panel{width:100%;box-sizing:border-box} }
 /* the lock screen uses the same dune; unlocking walks past the ridge into the app */
 #lk.lk{position:fixed;inset:0 0 auto;height:100lvh;z-index:9000;display:block;background:#A9BDF2;overflow:hidden;color:#1D1D1F;padding:0} #lk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:36% 100%;transform-origin:36% 83%} 
 #lk .lk-in{position:relative;box-sizing:border-box;width:100%;max-width:1240px;margin:0 auto;padding:clamp(100px,17svh,190px) 24px 0;text-align:left;display:block} #lk .mark{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:9px;font-size:18px;font-weight:600;letter-spacing:-.02em} #lk .mark svg{width:27px;height:21px} #lk .mark path{fill:#1D1D1F}
 #lk h2{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em;font-weight:600;margin:0;color:#1D1D1F} #lk p{font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin:14px 0 0;color:#1D1D1F} #lk .btn{margin:24px 0 0;min-height:50px;padding:0 30px;font-size:17px}
 #lk.leave{opacity:0;pointer-events:none;transition:opacity .75s ease .15s} #lk.leave img{transform:scale(2.3);transition:transform 1s cubic-bezier(.4,0,.7,.6)} #lk.leave .lk-in{opacity:0;transition:opacity .25s}
 @media (max-width:860px){ #lk img{object-position:50% 100%;transform-origin:88% 82%} #lk .lk-in{padding-top:calc(max(84px,12svh) + env(safe-area-inset-top,0px))} }
-@media (prefers-reduced-motion:reduce){ #aubg,#aubg img,#lk,#lk img{transition:none!important} }
+@media (prefers-reduced-motion:reduce){ #aubg,#aubg img,#lk,#lk img{transition:none!important} .au-cue svg{animation:none} }
 footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0 0}
 
 .mobemo{display:none}
@@ -538,6 +539,7 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
   <button class="pxbrand" data-act="tab" data-v="overview" aria-label="Phoenix Wealth, overview"><svg viewBox="0 0 89 69" aria-hidden="true"><path fill-rule="evenodd" d="M3.90 3.70 L5.00 9.40 L9.20 17.70 L23.60 27.30 L22.60 27.80 L11.50 22.00 L10.90 23.10 L14.20 30.80 L17.10 33.70 L28.70 40.30 L30.60 42.70 L29.60 42.80 L22.60 38.10 L21.00 38.50 L22.20 41.80 L25.10 45.70 L35.80 51.60 L36.10 54.60 L38.80 55.30 L39.00 57.40 L43.40 64.70 L44.70 63.80 L45.10 61.50 L48.70 56.80 L49.30 54.10 L51.60 53.80 L52.60 51.10 L61.80 46.70 L64.70 43.80 L67.00 39.10 L65.30 37.60 L65.50 37.00 L71.70 32.80 L74.90 27.40 L76.00 22.70 L75.00 22.30 L70.70 25.60 L65.10 28.20 L60.70 31.60 L57.10 33.20 L53.20 36.60 L54.30 33.20 L60.50 28.10 L63.80 27.70 L75.80 19.70 L79.70 15.80 L84.00 5.10 L84.00 3.70 L83.20 3.20 L77.70 7.60 L64.10 16.20 L61.30 19.80 L57.10 21.20 L53.10 24.20 L47.20 30.10 L44.90 34.80 L45.80 39.40 L43.40 41.50 L41.30 38.50 L42.00 34.80 L40.90 31.50 L34.80 24.20 L27.90 19.30 L26.00 19.40 L24.70 17.20 L10.20 7.60 L6.80 4.20 L4.70 3.20 Z M49.70 42.30 L47.60 47.70 L45.90 49.70 L47.60 52.30 L46.90 52.90 L43.30 50.80 L43.00 49.90 L45.30 46.20 Z M24.30 28.30 L26.40 28.10 L29.70 30.30 L33.60 34.20 L33.80 35.50 Z M64.60 38.20 L63.70 39.60 L54.70 45.60 L53.30 45.70 L59.20 40.30 Z"/></svg><span class="wm">Phoenix<span>Wealth</span></span></button>
   <button class="bd-sw" id="bdBtn" data-act="bdOpen" aria-label="Your budgets and trips" hidden><span></span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div class="pxlinks" id="pxlinks"></div>
+  <button class="btn sm primary" id="gsUp" data-act="tpSignup" hidden>Create account</button>
   <div class="navright">
     <div class="thsw" role="group" aria-label="Theme"><button data-act="theme" data-v="light" id="thLight">Light</button><button data-act="theme" data-v="dark" id="thDark">Dark</button></div>
     <button class="savebtn" id="saveBtn" data-act="saveNow" hidden>Saved</button>
@@ -709,7 +711,7 @@ async function newPlan(name){
 async function sharePlan(){
   const email = ($("#sh-email")?.value || "").trim().toLowerCase(), role = $("#sh-role")?.value || "editor";
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ toast("Enter their e-mail address"); return; }
-  try { const st = await rpc("pw_share", { p_plan: S.plan.plan_id, p_email: email, p_role: role }); $("#sh-email").value = ""; toast(st === "waiting" ? `Invited. Gabriel needs to let ${email} in first.` : `${email} can open “${S.plan.name}” at their next sign-in`); V26.plOpen(); }
+  try { const st = await rpc("pw_share", { p_plan: S.plan.plan_id, p_email: email, p_role: role }); $("#sh-email").value = ""; if (st === "link") return plLink(email, true); toast(st === "waiting" ? `Invited. Gabriel needs to let ${email} in first.` : `${email} can open “${S.plan.name}” at their next sign-in`); V26.plOpen(); }
   catch (e){ toast(/owner/.test(e.message) ? "Only the plan's owner can share it" : "Couldn't share: " + e.message); }
 }
 const canEdit = () => BACKEND !== "supabase" || !S.plan || S.plan.role !== "viewer";
@@ -2272,8 +2274,16 @@ V26.mePw = async () => { const p = $("#me-p").value; if (!canRpc()) return demoO
 V26.meDelete = async () => { if (!canRpc()) return demoOnly(); if ($("#me-x").value.trim().toLowerCase() !== (session?.email || "").toLowerCase()){ toast("That isn't the e-mail you signed in with"); return; }
   try { if (dirty.size) await flush(); await rpc("pw_delete_account", {}); dirty.clear(); storeSession(null); try { ["phoenix.wealth.push", "phoenix.wealth.lock", PLAN_KEY].forEach(k => localStorage.removeItem(k)); } catch(_) {} S.authNote = "Your account is deleted."; await signOut(); } catch (e){ toast(rpcMsg(e)); } };
 V26.authUp = (id, v) => { S.authEmail = ($("#au-email")?.value || "").trim(); S.authUp = !!v; S.authMsg = S.authNote = ""; render(); if (!/^#(join|signin)/.test(location.hash)) history.replaceState(null, "", location.pathname + "#signin"); };
-V26.authHome = () => { S.authMsg = S.authNote = ""; S.noLanding = false; S.authUp = undefined; if (location.hash) location.hash = ""; render(); };
+V26.authHome = (id, v) => { if (window.PhoenixLanding) PhoenixLanding.to(v || "hero"); };
 V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix Wealth.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>The person who runs Phoenix Wealth</b> sees your name, e-mail, when you were last active and how much space you use, never your money. They look after the database, so they could technically reach the stored data, as with any service. There is no screen for it, and they don't look unless you ask them to fix something.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix Wealth never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, in Frankfurt. Pages come from Vercel, which also stores locked backups it can't open.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul>${acLinks()}<div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
+
+/* Someone you shared with who has no account yet: their personal link, sent from here. Only the admin can. */
+async function plLink(email, fresh){
+  let c; try { c = ((await rpc("pw_admin_people", {})).people.find(p => p.email === email) || {}).code; } catch (e){ toast(rpcMsg(e)); return; }
+  if (!c){ toast(`${email} can open “${S.plan.name}” at their next sign-in`); V26.plOpen(); return; }
+  openSheet(`<h2>${fresh ? "Shared. Now send the link" : "Send the link"}</h2><p><b>${esc(email)}</b> doesn't have an account yet. This personal link lets them create one. It works once and only for that e-mail.</p><p class="muted small">They'll see “${esc(S.plan.name)}”, and can start a budget of their own that only they see.</p><div class="actions"><button class="btn" data-act="plOpen">Later</button><button class="btn primary" data-act="adLink" data-id="${esc(email)}" data-v="${esc(c)}">Send the link</button></div>`);
+}
+V26.plLink = (id, v) => plLink(v);
 
 const ROLE_L = { owner: "Owner", editor: "Can edit", viewer: "Can view" };
 V26.plOpen = async () => {
@@ -2282,7 +2292,7 @@ V26.plOpen = async () => {
   const own = !S.plan || S.plan.role === "owner", me = myUid();
   openSheet(`<h2>People in “${esc(S.plan?.name || "Sample plan")}”</h2>
     <div class="list">${P.members.map(m => `<div class="li"><span class="fd-av" aria-hidden="true">${esc((m.name || "?")[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(m.name)}${m.user_id === me ? " (you)" : ""}</span><span class="s">${esc(m.email || ROLE_L[m.role])}</span></span>${own && m.user_id !== me ? `<select class="pl-r" data-plr="${esc(m.user_id)}" data-was="${m.role}" aria-label="What ${esc(m.name)} can do"><option value="editor" ${m.role === "editor" ? "selected" : ""}>Can edit</option><option value="viewer" ${m.role === "viewer" ? "selected" : ""}>Can view</option><option value="owner">Make owner</option><option value="remove">Remove</option></select>` : `<span class="muted small">${ROLE_L[m.role]}</span>`}</div>`).join("") || `<div class="li muted">Only you.</div>`}
-      ${P.invites.map(v => `<div class="li"><span class="fd-av" aria-hidden="true">✉︎</span><span class="grow1"><span class="t">${esc(v.email)}</span><span class="s">${v.allowed ? "Invited, hasn't opened it yet" : "Waiting for Gabriel to let them in"}</span></span>${own ? `<button class="btn sm ghost" data-act="plCancel" data-v="${esc(v.email)}">Cancel</button>` : ""}</div>`).join("")}</div>
+      ${P.invites.map(v => `<div class="li"><span class="fd-av" aria-hidden="true">✉︎</span><span class="grow1"><span class="t">${esc(v.email)}</span><span class="s">${v.allowed ? "Invited, hasn't opened it yet" : "Waiting for Gabriel to let them in"}</span></span>${own && v.allowed && S.me?.admin ? `<button class="btn sm" data-act="plLink" data-v="${esc(v.email)}">Send link</button>` : ""}${own ? `<button class="btn sm ghost" data-act="plCancel" data-v="${esc(v.email)}">Cancel</button>` : ""}</div>`).join("")}</div>
     ${own ? `<div class="panel" style="margin-top:16px"><h3 style="margin:0 0 4px">Add someone</h3><p class="muted small" style="margin:0 0 10px">They sign in with their own e-mail and see this plan next to their own. Everything in this plan will be visible to them.</p>
       <div class="row" style="gap:8px;flex-wrap:wrap"><input id="sh-email" class="fld" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px"><select id="sh-role" class="fld"><option value="editor">Can edit</option><option value="viewer">Can view</option></select><button class="btn primary" data-act="sharePlan">Share</button></div></div>` : ""}
     ${S.plan ? `<div class="actions" style="justify-content:flex-start">${own ? `<button class="btn sm" data-act="plRename">Rename plan</button>${S.plans.length > 1 ? `<button class="btn sm danger" data-act="plDelete">Delete plan</button>` : ""}` : `<button class="btn sm danger" data-act="plLeave">Leave this plan</button>`}</div>` : ""}
@@ -2303,10 +2313,10 @@ const agoTxt = d => { if (!d) return "never signed in"; const n = daysBetween(d.
 V26.adOpen = async () => {
   let D; try { D = await rpc("pw_admin_people", {}); } catch (e){ toast(rpcMsg(e)); return; }
   S.adminWaiting = D.requests.length; S.adPeople = D.people;
-  openSheet(`<h2>Who can use Phoenix Wealth</h2><p class="muted" style="margin-top:-6px">Only people you let in can create an account. You see who they are, never their money.</p>
+  openSheet(`<h2>Who can use Phoenix Wealth</h2><p class="muted" style="margin-top:-6px">An account needs your yes: here, by sharing a budget, or by being in a trip you made. You see who they are, never their money.</p>
     ${D.requests.length ? `<h3>Asking to join</h3>${D.requests.map(q => `<div class="td"><p><b>${esc(q.name || q.email)}</b><br><span class="muted small">${esc(q.email)}, ${esc(dateLabel(q.at.slice(0, 10)))}${q.via ? `, added to a plan by ${esc(q.via)}` : ""}</span>${q.note ? `<br>“${esc(q.note)}”` : ""}</p><div class="row" style="gap:8px"><button class="btn sm primary" data-act="adSet" data-v="approve" data-id="${esc(q.email)}">Let them in</button><button class="btn sm" data-act="adSet" data-v="decline" data-id="${esc(q.email)}">Decline</button></div></div>`).join("")}` : ""}
     <h3 style="margin-top:16px">Let someone in</h3><div class="row" style="gap:8px;flex-wrap:wrap"><input id="ad-e" class="fld" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px"><button class="btn primary" data-act="adInvite">Let them in</button></div>
-    <h3 style="margin-top:20px">People</h3><div class="list">${D.people.map(p => `<div class="li ad-p"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span>${p.name ? `<span class="s">${esc(p.email)}</span>` : ""}<span class="s">${p.joined ? agoTxt(p.seen) + adUse(p) : "hasn't signed up yet"}</span></span>${p.admin ? `<span class="muted small">Admin</span>` : `<span class="ad-b">${p.joined ? `<button class="btn sm" data-act="adSpace" data-id="${esc(p.email)}" data-v="${p.space || ""}">Space</button>${p.codes ? `<button class="btn sm" data-act="adCodes" data-id="${esc(p.email)}">Reset codes</button>` : ""}<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Block</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}" data-v="${esc(p.code || "")}">Send link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Undo</button>`}</span>`}</div>`).join("")}</div>
+    <h3 style="margin-top:20px">People</h3><div class="list">${D.people.map(p => `<div class="li ad-p"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span>${p.name ? `<span class="s">${esc(p.email)}</span>` : ""}<span class="s">${p.joined ? agoTxt(p.seen) + adUse(p) : "hasn't signed up yet"}</span>${p.via ? `<span class="s">came through ${esc(p.via)}</span>` : ""}</span>${p.admin ? `<span class="muted small">Admin</span>` : `<span class="ad-b">${p.joined ? `<button class="btn sm" data-act="adSpace" data-id="${esc(p.email)}" data-v="${p.space || ""}">Space</button>${p.codes ? `<button class="btn sm" data-act="adCodes" data-id="${esc(p.email)}">Reset codes</button>` : ""}<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Block</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}" data-v="${esc(p.code || "")}">Send link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Undo</button>`}</span>`}</div>`).join("")}</div>
     <div class="actions"><button class="btn" data-act="cancel">Close</button></div>`, null, { wide: true });
 };
 V26.adSet = async (id, v) => { if (v === "remove" && !confirm(`Stop ${id} from opening Phoenix Wealth? Their data stays, and letting them in again restores access.`)) return;
@@ -2474,7 +2484,8 @@ document.addEventListener("visibilitychange", () => {
 async function doAuth(kind){
   const email = ($("#au-email")?.value || "").trim(), pw = $("#au-pw")?.value || "", agreed = !!$("#au-ok")?.checked;
   if (!email || !/@/.test(email)){ S.authMsg = "Enter your e-mail address."; render(); return; }
-  S.authBusy = true; S.authMsg = ""; render();
+  const T = window.Trips ? Trips.pending() : null, nm = ($("#au-name")?.value || "").trim(); S.authEmail = email; if (T && kind === "signup"){ S.authName = nm; S.authOk = agreed; }
+  S.authBusy = true; S.authMsg = S.authNote = ""; render();
   const back = location.origin + location.pathname;
   try {
     if (kind === "signin"){
@@ -2490,9 +2501,15 @@ async function doAuth(kind){
     if (kind === "signup"){
       S.authOk = agreed; if (!agreed) throw new Error("Tick the box to agree to the terms first.");
       const bad = await pwProblem(pw, email); if (bad) throw new Error(bad);
-      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: S.invite || "" } });
+      let inv = S.invite || "";
+      if (!inv && T){ const r = await Trips.invite(T, email);
+        if (r.state === "have"){ S.authUp = false; S.authNote = `That e-mail already has an account. Sign in and “${T.title}” moves into it.`; S.authBusy = false; render(); return; }
+        if (r.state === "asked"){ S.authAsked = email; S.authBusy = false; render(); return; }
+        if (r.state !== "go") throw new Error("That e-mail already has an invitation of its own. Open the link that was sent to you, or use another e-mail.");
+        inv = r.code; }
+      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: inv } });
       S.termsOk = true;
-      if (j.access_token){ acceptSession(j); S.invite = ""; if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "cloud"; S.userName = email.split("@")[0]; await supaLoad(); render(); acAsk(); return; }
+      if (j.access_token){ acceptSession(j); S.invite = ""; if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "loading"; S.userName = nm || email.split("@")[0]; render(); if (nm) await rpc("pw_set_name", { p_name: nm }).catch(() => {}); await supaLoad(); S.mode = "cloud"; render(); acAsk(); return; }
       S.authNote = `Check ${email} and confirm your address, then sign in here.`;
     }
     if (kind === "link"){ await supaAuth("otp?redirect_to=" + encodeURIComponent(back), { email, create_user: true }); S.authNote = `We sent a sign-in link to ${email}. Open it on this device.`; }
@@ -2699,7 +2716,7 @@ function storedTheme(){
 }
 function effectiveTheme(){ return document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); }
 function applyTheme(t){
-  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  if (typeof auLight === "function" && auLight.was !== undefined) auLight.was = t || ""; else if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
   const e = effectiveTheme();
   $("#thLight").setAttribute("aria-pressed", e === "light"); $("#thDark").setAttribute("aria-pressed", e === "dark");
 }
@@ -2751,9 +2768,8 @@ function render(){
   const fab = $("#fab"); fab.hidden = !ready || !accts().length || S.mode === "auth"; if (fab.dataset.act !== "newTx"){ fab.dataset.act = "newTx"; fab.textContent = "+ Transaction"; }
   if (window.Trips && Trips.takes()) return Trips.render(app);
   const land = S.mode === "auth" && wantLanding(); if (!land && window.PhoenixLanding) PhoenixLanding.unmount();
-  if (land){ auBg(true); renderNav(false); app.innerHTML = ""; loadLanding(); return; }
   auBg();
-  if (S.mode === "auth"){ renderNav(false); app.innerHTML = authView(); return; }
+  if (S.mode === "auth"){ renderNav(false); app.innerHTML = authView(); if (land) loadLanding(); return; }
   if (S.mode === "loading"){ renderNav(false); app.innerHTML = `<div class="empty"><p>Loading your budget…</p></div>`; return; }
   if (S.mode === "unreachable" && !ready){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>Check your connection. Phoenix Wealth tries again each time you come back to this page.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
   if (!ready){ renderNav(false); app.innerHTML = welcomeView(); return; }
@@ -2784,18 +2800,22 @@ function countUpOnce(){
 }
 /* iOS ignores user-scalable=no in Safari; block pinch-zoom gestures directly. */
 document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
-/* The public page shows to people who aren't signed in. The Home Screen app, an invitation link (#join),
-   a sign-in link (#signin) and any sign-in message go straight to the form. */
-const LANDING = true;       // the product page (landing.js) greets signed-out visitors; false sends them straight to the sign-in form
-function wantLanding(){ return LANDING && BACKEND === "supabase" && !isStandalone() && !S.authMsg && !S.authNote && !S.authBusy && !S.prevUid && !S.needCode && !S.noLanding && !/^#(join|signin)/.test(location.hash); }
+/* Signed out, in the browser and in the Home Screen app, it's one page: the sign-in form over the dune, and the product page
+   (landing.js) underneath as you scroll. It loads after the form and never redraws it, so nothing typed is lost. */
+const LANDING = true;       // false leaves only the sign-in form
+function wantLanding(){ return LANDING && BACKEND === "supabase" && !S.needCode && !S.noLanding; }
 function loadLanding(){
   if (window.PhoenixLanding) return PhoenixLanding.mount();
   if (loadLanding.busy) return; loadLanding.busy = 1; const x = document.createElement("script"); x.src = "landing.js";
-  x.onload = () => { loadLanding.busy = 0; if (!window.PhoenixLanding) S.noLanding = true; render(); }; x.onerror = () => { loadLanding.busy = 0; S.noLanding = true; render(); }; document.head.appendChild(x);
+  const end = () => { loadLanding.busy = 0; if (!window.PhoenixLanding){ S.noLanding = true; document.querySelectorAll(".au-cue,.au-ask").forEach(e => e.remove()); } else if (S.mode === "auth" && wantLanding()) PhoenixLanding.mount(); };
+  x.onload = x.onerror = end; document.head.appendChild(x);
 }
+/* The signed-out page is always light, like its photographs; your own theme comes back when you're in. */
+function auLight(on){ const r = document.documentElement; if (on === (auLight.was !== undefined)) return; if (on){ auLight.was = r.dataset.theme || ""; r.dataset.theme = "light"; } else { if (auLight.was) r.dataset.theme = auLight.was; else delete r.dataset.theme; auLight.was = undefined; } }
 /* The dune stays put while the form redraws: signing in shows the whole ridge, creating an account moves closer to the walkers, and getting in walks past them. */
 const DUNE = `<picture><source media="(max-width:860px)" srcset="landing/hike-p.webp"><img src="landing/hike.webp" alt=""></picture>`;
 function auBg(gone){
+  auLight(!gone && S.mode === "auth");
   let b = $("#aubg"); const on = !gone && (S.mode === "auth" || (b && S.mode === "loading" && !b.classList.contains("leave")));
   document.documentElement.classList.toggle("au-on", !!on);
   if (!on){ if (b && !b.classList.contains("leave")){ if (gone) b.remove(); else { b.classList.add("leave"); setTimeout(() => b.remove(), 1100); } } return; }
@@ -2805,23 +2825,27 @@ function auBg(gone){
 }
 function authIsUp(){ return S.needCode && session ? false : S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
-  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), home = LANDING && !isStandalone(), code = S.needCode && !!session;
+  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T;
+  let known = !!S.prevUid; try { known = known || !!localStorage.getItem(PLAN_KEY); } catch (_) {}
+  const h = code ? "One more step" : up ? "Create your account" : known || T ? "Welcome back" : "Sign in";
+  const sub = code ? "Your password is right. Now the code from your phone." : T ? (up ? `“${esc(T.title)}” moves into it, and you get a budget of your own that only you see.` : `“${esc(T.title)}” moves into your account when you sign in.`) : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link from Gabriel." : known ? "Your plan opens only for you and the people in it." : `New here? ${more ? "Scroll down to see what Phoenix Wealth does." : "Phoenix Wealth is a budget for you and the people you live with."}`;
   return `<section class="welcome au">
-    <div class="au-t"><${home ? `button type="button" data-act="authHome" aria-label="Phoenix Wealth, back to the product page"` : "div"} class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix Wealth</${home ? "button" : "div"}>
-    <h1>${code ? "One more step" : up ? "Create your account" : "Welcome back"}</h1>
-    <p>${code ? "Your password is right. Now the code from your phone." : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link from Gabriel." : "Your plan opens only for you and the people in it."}</p></div>
-    ${code ? acCodeView() : up && !S.invite ? `<div class="panel"><p>Open the link he sent you, on this device. No link yet? Ask to join and he'll send you one.</p>
-      ${home ? `<div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="authHome" data-v="ask">Ask to join</button></div>` : ""}<p class="au-sw">Already have an account? <button class="lnk" data-act="authUp" data-v="">Sign in</button></p></div>` : `<div class="panel">
+    <div class="au-t"><div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix Wealth</div>
+    ${T ? `<button type="button" class="au-back" data-act="tpBack">‹ Back to ${esc(T.title)}</button>` : ""}<h1>${h}</h1>
+    <p>${sub}</p></div>
+    ${code ? acCodeView() : S.authAsked && T ? `<div class="panel" role="status"><h3 style="margin:0 0 8px">Your request is with Gabriel</h3><p style="margin:0">When he lets ${esc(S.authAsked)} in, he sends you a personal link to create your account. Until then the trip works as before.</p><div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="tpBack">Back to ${esc(T.title)}</button></div></div>` : !form ? `<div class="panel"><p>Open the link he sent you, on this device. No link yet? Ask to join and he'll send you one.</p>
+      ${more ? `<div class="actions au-ask" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="authHome" data-v="ask">Ask to join</button></div>` : ""}<p class="au-sw">Already have an account? <button class="lnk" data-act="authUp" data-v="">Sign in</button></p></div>` : `<div class="panel">
       ${S.authNote ? `<div class="banner gold" role="status">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" role="alert" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
+      ${up && T ? `<label class="f">Your name<input id="au-name" autocomplete="name" maxlength="40" value="${esc(S.authName ?? T.name)}"></label>` : ""}
       <label class="f">E-mail<input id="au-email" type="email" autocomplete="email" inputmode="email" value="${esc(S.authEmail || "")}" placeholder="you@example.com"></label>
       <label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 10 characters" : ""}"></label>
       ${up ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>I'm 18 or older and I agree to the <button type="button" class="lnk" data-act="acLegal" data-v="terms">terms of use</button>. The <button type="button" class="lnk" data-act="acLegal" data-v="privacy">privacy notice</button> says what is kept about me.</span></label>` : ""}
       <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : up ? "Create account" : "Sign in"}</button></div>
       ${up ? "" : `<div class="authlinks"><button data-act="auth" data-v="link" ${busy}>E-mail me a sign-in link</button><button data-act="auth" data-v="reset" ${busy}>Forgot password</button></div>`}
       <p class="au-sw">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : "Create your account"}</button></p>
-      ${!home ? "" : `<p class="au-ab"><button class="lnk" data-act="authHome">About Phoenix Wealth</button></p>`}
     </div>`}
+    ${more ? `<button type="button" class="au-cue" data-act="authHome">What Phoenix Wealth does<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>` : ""}
   </section>`;
 }
 /* ---- welcome / setup ---- */

@@ -126,6 +126,15 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.11 · 23 Dec 2026 · Invited people sign up, trips easy to delete, one signed-out page (built and tested, NOT live yet)
+- **From a trip** (`sql/008_invites.sql`, `pw_trip_signup`): a guest taps "Create account" in the trip. On a trip made by the admin, each person in it can make one account straight away (a one-time code for that e-mail; a corrected e-mail replaces an unused one; 8 tries at most). On anyone else's trip it becomes a request for the admin. It also becomes a request when the admin declined that e-mail, when the account exists but was blocked, or when somebody's budget is waiting for that e-mail. After signing up the trip moves into the account (`tpMoveIn` in `trips.js`) and the guest key is deleted. So whoever holds a trip link of the admin can sign up: replacing the link stops it.
+- **From a shared budget**: when the admin shares with someone new, they are let in at once and the app offers their personal link ("Send link", also next to pending names). Other people's shares still wait for the admin. Whoever only has shared budgets sees "Start your own budget" in Your budgets, and is told once.
+- The admin's list says how each person came (`invites.via`).
+- **Trips**: when everyone is even the owner is offered "Finish trip"; finished trips have their own section with Delete (owner, for everyone) or Remove (others, only from their list: `trip_people.hidden_at`, `pw_trip_hide`). Both have Undo (`pw_trip_undelete`, possible for the 30 days a deleted trip is kept).
+- **Signed out is one page**, in the browser and in the Home Screen app: the form is the first screen, the product page (`landing.js`) is under it, both over the same fixed photograph (`#aubg`). `landing.js` loads after the form and never redraws it. Always light; the person's theme comes back after sign-in (`auLight`).
+- Tests: `tests/invites.sql` (rules), `tests/invites.py` (screens against the throwaway Postgres).
+- **To publish, in this order**: `008_invites.sql`, then the site.
+
 ## v2.10 · 23 Dec 2026 · Protection, legal basics, backups (live 23 Dec, backup storage still to be made)
 - **Terms and privacy** (`web/account.js`, addresses `#privacy`, `#terms`): version `LEGAL_V`. Agreed at sign-up (box, 18+), stored by `pw_accept`; anyone who hasn't agreed to the current version is asked once, except the admin. Change the text → change `LEGAL_V`.
 - **Invitations**: letting someone in makes a one-time code; the link is `#join=<code>`. Without it an invited e-mail can't be claimed (`guard_signup`). An account can't change its e-mail (`guard_email`).
