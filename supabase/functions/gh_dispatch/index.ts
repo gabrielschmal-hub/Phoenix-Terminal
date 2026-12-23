@@ -24,11 +24,12 @@ const json = (o: unknown, status = 200) =>
   new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
 
 Deno.serve(async (req) => {
-  let wf = "";
-  try { wf = String((await req.json())?.workflow ?? ""); } catch { /* no body */ }
+  // manual:true = a repeat of the daily run during the day: refreshes the data and opens nothing in the options forward test
+  let wf = "", manual = false;
+  try { const b = await req.json(); wf = String(b?.workflow ?? ""); manual = b?.manual === true; } catch { /* no body */ }
   if (!(wf in ALLOWED)) return json({ ok: false, error: "workflow not allowed" }, 400);
   if (!REPO || /project-phoenix-/i.test(REPO)) return json({ ok: false, error: "GH_REPO is not set to the terminal's repo" }, 500);
-  const lane = "sched_" + wf.replace(".yaml", "").replace(/-/g, "_");
+  const lane = "sched_" + wf.replace(".yaml", "").replace(/-/g, "_") + (manual ? "_manual" : "");
   const token = Deno.env.get("GH_DISPATCH_TOKEN");
   const beat = (ok: boolean, note: string) =>
     SB.from("heartbeats").upsert({ lane, ts: new Date().toISOString(), ok, note });
@@ -37,7 +38,7 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: "GH_DISPATCH_TOKEN not set" }, 500);
   }
   const body: Record<string, unknown> = { ref: "main" };
-  if (Object.keys(ALLOWED[wf]).length) body.inputs = ALLOWED[wf];
+  if (Object.keys(ALLOWED[wf]).length) body.inputs = wf === "daily.yaml" && manual ? { scheduled: "false" } : ALLOWED[wf];
   let status = 0, text = "";
   for (let attempt = 1; attempt <= 3; attempt++) {              // GitHub hiccups: retry twice
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${wf}/dispatches`, {
