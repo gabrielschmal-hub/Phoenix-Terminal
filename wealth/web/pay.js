@@ -6,6 +6,9 @@ const PY = { on: false, plan: null, last: null, list: [], at: 0, key: null, poll
 /* While someone sets this up they switch between two apps, and iOS may reload this one. The key stays on the device until they finish, an hour at most. */
 const pyKeep = k => { try { k ? localStorage.setItem(PY_KEY, JSON.stringify({ k, u: session?.uid, t: Date.now() })) : localStorage.removeItem(PY_KEY); } catch (_) {} };
 const pyKept = () => { try { const o = JSON.parse(localStorage.getItem(PY_KEY)); if (o && o.u === session?.uid && Date.now() - o.t < 36e5) return o.k; if (o) localStorage.removeItem(PY_KEY); } catch (_) {} return null; };
+/* The ready-made shortcut, shared from an iPhone as an iCloud link. It asks for the key when it's added (import question on its Text action), and on iOS 27
+   it brings its automation along, switched off. Nobody but the person can switch it on. Empty: everyone gets the steps to build it by hand. */
+let PAY_LINK = ""; const PAY_NAME = "Phoenix Wealth";
 const pyHere = () => BACKEND === "demo" || !PY.plan || PY.plan === S.plan?.plan_id || !S.plans.some(p => p.plan_id === PY.plan);
 const pyCard = c => (c || "").toLowerCase().replace(/\s+/g, " ").trim();
 const pyWhen = at => { const d = new Date(at), day = isoDay(d); return { day, txt: `${day === today() ? "today" : day === addDays(today(), -1) ? "yesterday" : dShort(day)} at ${d.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" })}` }; };
@@ -95,7 +98,7 @@ V26.pyOpen = async () => { try { localStorage.setItem(PY_SEEN, "1"); } catch (_)
 function pySheet(){
   const other = PY.on && !pyHere() ? S.plans.find(p => p.plan_id === PY.plan) : null, steps = PY.key;
   const cp = (l, v) => `<button class="btn sm" data-act="pyCopy" data-v="${v}">${l}</button>`;
-  openSheet(`<h2>Purchases from Apple Pay</h2>${steps ? `<p class="muted" style="margin-top:-4px">Do this once, in the Shortcuts app on your iPhone. Come back here to copy each piece.</p>
+  const hand = `<p class="muted" style="margin-top:-4px">Do this once, in the Shortcuts app on your iPhone. Come back here to copy each piece.</p>
     <ol class="py-s"><li>Open Shortcuts, tap <b>Automation</b>, then <b>+</b>. Choose <b>Transaction</b>. On newer iPhones it's called <b>Wallet</b>.</li>
       <li>Tick your cards. Choose <b>Run Immediately</b> and leave <b>Notify When Run</b> off. Tap <b>Next</b>.</li>
       <li>Tap <b>New Blank Automation</b>, or <b>Create New Shortcut</b>. Add the action <b>Get Contents of URL</b>.</li>
@@ -103,14 +106,18 @@ function pySheet(){
       <li>Open the action with its small arrow. Set Method to <b>POST</b> and Request Body to <b>JSON</b>.</li>
       <li>Add four <b>Text</b> fields. Type the name on the left and fill in the right.
         <dl><div><dt>key</dt><dd>paste your key ${cp("Copy key", "key")}</dd></div><div><dt>amount</dt><dd><span>Shortcut Input, tap it, choose <b>Amount</b></span></dd></div><div><dt>shop</dt><dd><span>Shortcut Input, tap it, choose <b>Merchant</b></span></dd></div><div><dt>card</dt><dd><span>Shortcut Input, tap it, choose <b>Card</b></span></dd></div></dl></li>
-      <li>Tap <b>Done</b>. Then pay for something with your iPhone.</li></ol>
+      <li>Tap <b>Done</b>. Then pay for something with your iPhone.</li></ol>`, easy = !!PAY_LINK && !PY.hand;
+  openSheet(`<h2>Purchases from Apple Pay</h2>${steps ? `${easy ? `<ol class="py-s py-e"><li><b>Add the shortcut</b><p>Your key is copied for you. Paste it when Shortcuts asks for it.</p><a class="btn primary" href="${esc(PAY_LINK)}" target="_blank" rel="noopener" data-act="pyGet">Add the shortcut</a></li>
+      <li><b>Switch it on</b><p>Open the shortcut and turn its automation on. Apple leaves this one to you.</p><a class="btn" href="shortcuts://open-shortcut?name=${encodeURIComponent(PAY_NAME)}">Open it in Shortcuts</a></li>
+      <li><b>Pay for something</b><p>With Apple Pay, in a shop.</p></li></ol>
+    <details class="bk-fix py-o"><summary>No automation in the shortcut?</summary><p>iPhones with iOS 26 or older don't bring it along. Add it once:</p><ol class="py-s"><li>In Shortcuts, tap <b>Automation</b>, then <b>+</b>. Choose <b>Transaction</b> or <b>Wallet</b>.</li><li>Tick your cards, choose <b>Run Immediately</b>, tap <b>Next</b>.</li><li>Choose the shortcut <b>${PAY_NAME}</b>.</li></ol><p class="muted small">Still stuck? <button type="button" class="lnk" data-act="pyHand">Build it by hand</button>, or <button type="button" class="lnk" data-act="pyCopy" data-v="key">copy the key</button> again.</p></details>` : hand}
     <div class="banner py-w" id="py-wait" role="status"></div>
     <p class="muted small">Keep the key to yourself. It can only add purchases to your list. It can't read your budget. It's shown only now; you can make a new one at any time.</p><div class="actions"><button class="btn primary" data-act="pyShut">Done</button></div>`
   : PY.on ? `<div class="banner gold"><span><b>It's on.</b> ${PY.last ? `The last purchase arrived ${esc(pyWhen(PY.last).txt)}.` : "Nothing has arrived yet."}</span></div>
     ${other ? `<div class="pv-row"><span>Purchases go to <b>${esc(other.name)}</b></span><button class="btn sm" data-act="pyPlan">Send them here instead</button></div>` : ""}
     <h3>If one is missing</h3><ul class="py-u"><li>Check that mobile data is on for Wallet: Settings, Apps, Wallet.</li><li>The iPhone sometimes misses a payment, and online payments may not come through. Add those by hand.</li><li>Check your balance against the bank now and then. It finds what's missing.</li></ul>
     <div class="actions"><button class="btn danger" data-act="pyOff">Turn off</button><button class="btn" data-act="pyKey">New key</button><button class="btn primary" data-act="cancel">Close</button></div>`
-  : `<p>Pay with your iPhone and the purchase waits here, with the category you usually pick. One tap adds it.</p><p>Your bank isn't connected. Your phone sends the shop, the amount and the name of the card, nothing else. They're deleted from the waiting list when you add them, or after 60 days.</p><p class="muted small">You set it up once in the Shortcuts app, in about five minutes. It needs an iPhone with iOS 17 or later.</p>
+  : `<p>Pay with your iPhone and the purchase waits here, with the category you usually pick. One tap adds it.</p><p>Your bank isn't connected. Your phone sends the shop, the amount and the name of the card, nothing else. They're deleted from the waiting list when you add them, or after 60 days.</p><p class="muted small">You set it up once in the Shortcuts app, in about ${PAY_LINK ? "a minute" : "five minutes"}. It needs an iPhone with iOS 17 or later.</p>
     <div class="actions"><button class="btn" data-act="cancel">Not now</button><button class="btn primary" data-act="pyKey">Set it up</button></div>`}`);
   if (steps){ pyPaint(); clearInterval(PY.poll); PY.from = PY.from || Date.now(); PY.poll = setInterval(() => { if (!$("#py-wait")){ clearInterval(PY.poll); return; } if (document.visibilityState === "visible") pyLoad(true); }, 5000); }
 }
@@ -120,7 +127,9 @@ V26.pyKey = async () => {
   try { PY.key = await rpc("pw_pay_key", { p_plan: S.plan.plan_id }); pyKeep(PY.key); PY.on = true; PY.plan = S.plan.plan_id; PY.last = null; pySheet(); } catch (e){ toast(rpcMsg(e)); }
 };
 V26.pyCopy = async (id, v, e, el) => { const t = v === "key" ? PY.key : pyUrl(), was = el.textContent; try { await navigator.clipboard.writeText(t); el.textContent = "Copied"; setTimeout(() => { el.textContent = was; }, 1800); } catch (_) { const i = document.createElement("input"); i.value = t; i.readOnly = true; i.className = "py-i"; el.replaceWith(i); i.focus(); i.select(); toast("Copy it from here"); } };
-V26.pyShut = () => { clearInterval(PY.poll); PY.key = null; pyKeep(); closeSheet(); render(); };
+V26.pyGet = () => { try { navigator.clipboard.writeText(PY.key).catch(() => {}); } catch (_) {} };          // the link itself opens Shortcuts
+V26.pyHand = () => { PY.hand = true; pySheet(); };
+V26.pyShut = () => { clearInterval(PY.poll); PY.key = null; PY.hand = false; pyKeep(); closeSheet(); render(); };
 V26.pyPlan = async () => { try { await rpc("pw_pay_plan", { p_plan: S.plan.plan_id }); await pyLoad(true); pySheet(); } catch (e){ toast(rpcMsg(e)); } };
 V26.pyOff = async () => { if (!canRpc()) return demoOnly(); if (!confirm(`Turn this off?${PY.list.length ? ` ${PY.list.length} waiting ${PY.list.length === 1 ? "purchase goes" : "purchases go"} too.` : ""}`)) return; try { await rpc("pw_pay_off", {}); pyKeep(); Object.assign(PY, { on: false, plan: null, last: null, list: [], key: null }); closeSheet(); render(); toast("Off. You can delete the automation in Shortcuts."); } catch (e){ toast(rpcMsg(e)); } };
 
@@ -170,7 +179,7 @@ document.head.insertAdjacentHTML("beforeend", `<style>
 .py{margin:16px 0 0} .py-h{display:flex;align-items:center;gap:12px;margin-bottom:6px} .py-h .ov-h{margin:0} .py-h .grow1{flex:1;min-width:0} .py-h .btn{flex:none;min-height:42px}
 .py-r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;border:0;border-top:1px solid var(--hair);background:none;color:inherit;font:inherit;text-align:left} .py-r .grow1{flex:1;min-width:0} .py-r b{font-size:15px;font-weight:600} .py-r .grow1 b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .py-r .grow1 span{display:block;font-size:13px;color:var(--inkLight);line-height:1.4;margin-top:1px} .py-r em{font-style:normal;font-weight:600;color:var(--amber)} .py-a{font-variant-numeric:tabular-nums;white-space:nowrap}
 .py-q{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--hair);color:var(--inkLight);font-weight:600}
-.py-s{margin:0 0 14px;padding-left:22px;display:grid;gap:13px;line-height:1.45} .py-s li::marker{font-weight:600} .py-s dl{margin:8px 0 0} .py-s dl div{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--hair);padding:4px 0} .py-s dt{flex:none;width:66px;font-weight:600} .py-s dd{margin:0;flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .py-s dd .btn{margin-left:auto} .py-c{display:block;margin-top:8px} .py-s .btn{min-height:40px} .py-i{width:100%;font-size:16px} .py-u{margin:0 0 6px;padding-left:20px;display:grid;gap:7px;line-height:1.45}
+.py-s{margin:0 0 14px;padding-left:22px;display:grid;gap:13px;line-height:1.45} .py-s li::marker{font-weight:600} .py-s dl{margin:8px 0 0} .py-s dl div{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--hair);padding:4px 0} .py-s dt{flex:none;width:66px;font-weight:600} .py-s dd{margin:0;flex:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap} .py-s dd .btn{margin-left:auto} .py-e>li>b{display:block} .py-e p{margin:2px 0 9px;color:var(--inkLight)} .py-e>li:last-child p{margin-bottom:0} .py-e .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none} .py-o ol{margin-top:8px} .py-c{display:block;margin-top:8px} .py-s .btn{min-height:40px} .py-i{width:100%;font-size:16px} .py-u{margin:0 0 6px;padding-left:20px;display:grid;gap:7px;line-height:1.45}
 .bk-l{display:flex;align-items:center;gap:12px;margin-bottom:16px;padding:14px 16px} .bk-l .btn{flex:none;min-height:42px} #bk-out .list{margin:0 0 14px} #bk-out h3{margin:4px 0 8px} .bk-fix summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--accent)} .bk-fix .btn{min-height:42px;padding-block:0} .bk-fix .f select{width:100%;min-width:0;box-sizing:border-box}
 </style>`);
 window.Pay = { card: () => { if (BACKEND === "demo") pyDemo(); return pyCardHtml(); }, load: pyLoad, on: () => PY.on, todo: out => { pyTodo(out); bkTodo(out); }, line: a => `<div class="card bk-l"><span class="grow1"><b>${esc(bkLine(a))}</b></span><button class="btn" data-act="bkOpen" data-id="${esc(a.id)}">${a.type === "cash" ? "Count it" : "Check with bank"}</button></div>` };
