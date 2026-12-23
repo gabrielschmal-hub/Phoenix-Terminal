@@ -624,7 +624,7 @@ nav.topnav{justify-content:flex-end;min-height:34px}
 .pxv .pxchips{width:100%;display:flex;flex-wrap:wrap;gap:6px}
 .pxv .pxchips .chip{margin:0}
 .moregrid button{border:0!important;background:var(--fill)!important;border-radius:12px!important;font:500 15px var(--sans)!important;color:var(--ink);display:flex;align-items:center;gap:10px;padding:0 14px;text-align:left}
-.moregrid button[data-gotab]::after,.moregrid button[data-morechk]::after{content:"\203A";margin-left:auto;color:var(--inkLight);font-size:20px;line-height:1}
+.moregrid button[data-gotab]::after,.moregrid button[data-opensettings]::after{content:"\203A";margin-left:auto;color:var(--inkLight);font-size:20px;line-height:1}
 .moregrid .ni{display:block;color:var(--inkLight)}
 .sheet{border:0!important;border-radius:20px!important}
 .sheet #mClose{background:var(--fill);border:0;border-radius:999px;padding:0 18px}
@@ -1151,6 +1151,7 @@ textarea:focus-visible,#qsIn:focus-visible{outline:none!important}
 .setrow .sv{font:15px var(--sans);color:var(--inkLight);flex:none;text-align:right}
 .setnote{font:13px/1.45 var(--sans);color:var(--inkLight);margin:6px 4px 0}
 .setdot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--inkFade)}
+.setlink{width:100%;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink);border-radius:0}.setlink:first-child{border-top:0}.setlink .sv{display:inline-flex;align-items:center;gap:7px}.setlink .chev{width:8px;height:14px;flex:none;fill:none;stroke:var(--inkLight);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.sdl{display:inline-flex;align-items:center;gap:8px}.sethd h3.sub{font-size:17px;text-align:center}.setbody .setsec{margin-top:14px}
 .setdot[data-k=ok]{background:var(--green)}.setdot[data-k=warn]{background:var(--amber)}.setdot[data-k=bad]{background:var(--red)}
 .priv h5{font:600 15px var(--sans);margin:16px 0 4px}.priv p,.priv li{font:14px/1.5 var(--sans);color:var(--inkMed);margin:0 0 6px}.priv ul{padding-left:18px;margin:0 0 6px}
 .setbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--ink);font:500 13px var(--sans);cursor:pointer}
@@ -2125,7 +2126,7 @@ function qsItems(q){ q=q.trim(); let Q=q.toUpperCase(); if(Q==="GOOGL") Q="GOOG"
   if(openQ&&Q.length<3&&tkHit.length) out.push(openQ);
   for(const [k,l,h] of QS_PAGES) if(!Q||l.toUpperCase().includes(Q)) out.push({g:"Pages",h:`${qsIcon(k)}<span>${l}</span>`,run:()=>{ location.hash=h; }});
   const dark=document.documentElement.getAttribute("data-theme")==="dark";
-  const acts=[["Inbox","Open the inbox",()=>openInbox()],["Settings","Theme, text size, accessibility, alerts, privacy",()=>openSettings()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)],["Keyboard shortcuts","Every shortcut ( ? )",()=>keysSheet()]];
+  const acts=[["Inbox","Open the inbox",()=>openInbox()],["Settings","Theme, text size, notifications, privacy",()=>openSettings()],[dark?"Light mode":"Dark mode","Switch the theme",()=>setTheme(dark?"light":"dark")],["Analysis panel","Show or hide the analysis panel",()=>$("anaBtn").click()],["Full screen chart","Open the chart full screen",()=>{ location.hash="stock-"+String(S.sym).toLowerCase(); setTimeout(()=>$("fsBtn").click(),300); }],["Next ticker","Next name in the watchlist ( ] )",()=>swipeTo(1)],["Previous ticker","Previous name in the watchlist ( [ )",()=>swipeTo(-1)],["Keyboard shortcuts","Every shortcut ( ? )",()=>keysSheet()]];
   for(const [l,d,f] of acts) if(!Q||l.toUpperCase().includes(Q)||d.toUpperCase().includes(Q)) out.push({g:"Actions",h:`<span>${l}</span><span class="mut qn">${d}</span>`,run:f});
   return out; }
 function qsPaint(){ const L=$("qsList"); let g=""; L.innerHTML=QS.items.length?QS.items.map((x,i)=>{ const hd=x.g!==g?`<div class="qsg">${(g=x.g)}</div>`:""; return hd+`<div class="qsi${i===QS.sel?" on":""}" role="option" aria-selected="${i===QS.sel}" data-qi="${i}">${x.h}</div>`; }).join(""):`<p class="mut" style="padding:14px 16px;margin:0">No match. Press return to open it as a ticker.</p>`;
@@ -3815,10 +3816,8 @@ function sessTick(){ const ss=nySession(), el=$("sessLine"); if(!el) return; con
   const nxt=ss.k==="pre"?`regular open in ${mins(570-ss.t)}`:ss.k==="reg"?`closes in ${mins(ss.end-ss.t)}${ss.early?" (early close)":""}`:ss.k==="post"?`after hours until 20:00 ET`:"";
   el.innerHTML=`<i class="sdot ${ss.k}"></i>${SESS_L[ss.k]}${nxt?` · ${nxt}`:""}`; if(S._sess!==ss.k){ const was=S._sess; S._sess=ss.k; if(was){ S.rc={}; loadRegCloses(); renderAll(); } } }
 setInterval(sessTick,30000);
-function openMoreTabs(){ const ib=$("ibTxt").textContent, sb=$("sbTxt").textContent, th=document.documentElement.getAttribute("data-theme");
-  $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}</div>
-    ${window.PXS?PXS.moreHtml():""}<div class="kick">Status</div><p style="font-size:13.5px;margin:2px 0">${esc(ib)}</p><p style="font-size:13.5px;margin:2px 0">${esc(sb)}</p><p style="font-size:13.5px;margin:2px 0">&#128274; Orders locked · read-only</p>
-    <div class="moregrid" style="margin-top:8px"><button data-opensettings="1">Settings</button><button data-morechk="1">Checks · ${esc($("chkSum").textContent)}</button><button data-moreth="${th==="dark"?"light":"dark"}">${th==="dark"?"Light":"Dark"} theme</button></div>
+function openMoreTabs(){
+  $("sheet").innerHTML=`<h3 id="mTitle">More</h3><div class="moregrid">${[["screener","Screener"],["options","Options"],["mme","MME map"],["tests","Tests"],["research","Research"]].map(([t,l])=>`<button data-gotab="${t}">${(document.querySelector(`#tabSeg [data-t="${t}"] .ni`)||{outerHTML:""}).outerHTML}${l}</button>`).join("")}<button data-opensettings="1"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Settings</button></div>
     <div class="row" style="margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-morechk],[data-moreth],[data-ordmin]"); if(!a) return;
   if(a.dataset.morechk){ $("modal").classList.remove("show"); openChecks(); }
@@ -4143,7 +4142,7 @@ function alertCard(sym,L){ const mine=alerts().filter(a=>a.sym===sym), dflt=L?Ma
   const rows=mine.map(a=>`<div class="alrow"><div class="ald"><b class="num">${a.dir==="above"?"Above":"Below"} ${f2(a.px)}</b><small>${a.on?(L?`${f2(Math.abs(a.px/L-1)*100,1)}% away`:"Waiting"):`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`}</small></div><button class="alx" data-aldel="${esc(a.id)}" aria-label="Remove alert at ${f2(a.px)}">&times;</button></div>`).join("");
   return `<div class="card"><p class="lbl">Price alerts</p>${rows||`<p class="mut" style="margin:0;font-size:13px">None for ${esc(sym)} yet.</p>`}
     <form class="aladd" data-alform="${esc(sym)}"><input type="number" inputmode="decimal" step="0.01" min="0" value="${dflt}" aria-label="Alert price for ${esc(sym)}"><button type="submit">Add alert</button></form>
-    <p class="alhint">Above or below is set from today's price. You'll get a message here and in the Inbox.</p></div>`; }
+    <p class="alhint">Above or below is set from today's price. You'll get a message here while Terminal is open.</p></div>`; }
 document.addEventListener("submit",e=>{ const f=e.target.closest("[data-alform]"); if(!f) return; e.preventDefault(); const v=f.querySelector("input").value; if(alertAdd(f.dataset.alform,v)&&anaOpen) renderAna(); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-aldel]"); if(!b) return; alertDel(b.dataset.aldel); if(anaOpen) renderAna(); if(S._setOpen) openSettings(S._setOpen,true); });
 
@@ -4173,42 +4172,40 @@ addEventListener("online",paintProblems); addEventListener("offline",paintProble
 { const _ib=setIb, _sb=setSb; setIb=function(...a){ _ib(...a); paintProblems(); }; setSb=function(k,t){ _sb(k,t); if(k==="ok") S._phxOk=Date.now(); paintProblems(); }; }
 
 /* ---- Settings ---- */
-const SET_SECS=[["acct","Account"],["look","Appearance"],["a11y","Accessibility"],["note","Notifications"],["alerts","Price alerts"],["priv","Data & privacy"],["conn","Connections"]];
+/* 23 Dec 2026 · Settings is one short list; the rest sits one tap deeper. Pages: home, view, alerts, priv, conn. Old names still work. */
+const SET_PAGES={view:"Display and accessibility",alerts:"Price alerts",priv:"Privacy and data",conn:"Connections"}, SET_ALIAS={acct:"home",look:"home",note:"home",a11y:"view"};
 function segH(k,cur,opts){ return `<div class="seg2" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${String(cur)===String(v)}" class="${String(cur)===String(v)?"on":""}" data-setp="${k}" data-v="${v}">${l}</button>`).join("")}</div>`; }
 function swH(k,on,label){ return `<button type="button" class="tgl" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-setsw="${k}"></button>`; }
 function rowH(title,sub,ctl,id){ return `<div class="setrow"${id?` id="${id}"`:""}><div class="sl"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${ctl||""}</div>`; }
-function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), keepTop=keep&&md.classList.contains("show")?(sh.querySelector(".setbody")||{}).scrollTop:null;
-  S._setOpen=sec||"acct"; const web=!!window.PXS, ibk=(($("ibDot")||{}).className||"").replace("dot","").trim(), sbk=(($("sbDot")||{}).className||"").replace("dot","").trim();
-  const email=web&&window.PXS.email?window.PXS.email():"";
-  const al=alerts().slice().sort((a,b)=>(b.on-a.on)||a.sym.localeCompare(b.sym));
-  const sec_=(id,h,body,note)=>`<section class="setsec" id="set-${id}"><h4>${h}</h4><div class="setgrp">${body}</div>${note?`<p class="setnote">${note}</p>`:""}</section>`;
-  const body=[
-    sec_("acct","Account", web?rowH(email?esc(email):"Signed in","Phoenix members' terminal")+rowH("Notifications on this device","Alerts and order news, even when the tab is closed",`<button class="sbtn" data-pxs="push">Turn on</button>`)+rowH("Sign out","",`<button class="sbtn dng" data-pxs="out">Sign out</button>`)
-        : rowH("Signed in with claude.ai","Your IBKR connector and Phoenix access come from your Claude account")),
-    sec_("look","Appearance", rowH("Theme","Automatic follows your device",segH("theme",P.theme,[["auto","Automatic"],["light","Light"],["dark","Dark"]]))
-        +rowH("Text size","Everything except the chart grows or shrinks",segH("text",P.text,[["s","Small"],["m","Standard"],["l","Large"],["xl","Larger"]]))),
-    sec_("a11y","Accessibility", rowH("Reduce motion","Pages, sheets and prices change without moving"+(matchMedia("(prefers-reduced-motion: reduce)").matches?" · already on in your device settings":""),swH("motion",P.motion==="on","Reduce motion"))
-        +rowH("Increase contrast","Darker text and stronger lines",swH("contrast",P.contrast,"Increase contrast"))
-        +rowH("Up and down colours","For red-green colour blindness",segH("colors",P.colors,[["gr","Green · red"],["bo","Blue · orange"]]))
-        +rowH("Keyboard shortcuts","Press ? anywhere",`<button class="sbtn" data-setgo="keys">Show</button>`)),
-    sec_("note","Notifications", rowH("Pop-up messages","Short messages at the top of the screen. They're kept in the Inbox either way.",swH("toasts",P.toasts!==false,"Pop-up messages"))
-        +rowH("Show messages for","",segH("toastSec",P.toastSec||8,[[5,"5 s"],[8,"8 s"],[12,"12 s"]]))
-        +rowH("Problem notes","A note at the top when data is missing, late or off",swH("banners",P.banners!==false,"Problem notes"))),
-    sec_("alerts","Price alerts", al.length?al.map(a=>rowH(`${esc(a.sym)} ${a.dir} <span class="num">${f2(a.px)}</span>`, a.on?"Waiting":`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`,`<button class="alx sbtn dng" data-aldel="${esc(a.id)}" aria-label="Remove ${esc(a.sym)} alert">Remove</button>`)).join("")
-        : rowH("No alerts yet","Open a stock's Analysis panel to add one"), al.length?"Alerts are checked against the prices the terminal has, every 10 seconds while it's open. Without IBKR that's Phoenix's 5-minute price.":""),
-    sec_("priv","Data & privacy", rowH("Privacy notice","What's kept, where, and who can see it",`<button class="sbtn" data-setgo="privacy">Read</button>`)
-        +rowH("Download my data","Your lists, notes, alerts and settings as a file",`<button class="sbtn" data-setgo="export">Download</button>`)
-        +rowH("Clear this device","Resets settings, layout and recent messages here. Your lists stay in your account.",`<button class="sbtn dng" data-setgo="clear">Clear</button>`,"setClear")),
-    sec_("conn","Connections", rowH(`<span style="display:inline-flex;align-items:center;gap:8px"><i class="setdot" data-k="${ibk}"></i>Interactive Brokers</span>`,esc($("ibTxt").textContent))
-        +rowH(`<span style="display:inline-flex;align-items:center;gap:8px"><i class="setdot" data-k="${sbk}"></i>Phoenix</span>`,esc($("sbTxt").textContent))
-        +rowH("Data checks",esc($("chkSum").textContent),`<button class="sbtn" data-setgo="checks">Open</button>`)
-        +rowH("Orders","Locked. This terminal can't place, change or cancel orders.",`<span class="sv">&#128274;</span>`),
-        S.live?"":"Live IBKR prices need the Phoenix Bridge running next to IBKR's gateway. Until then prices come from Phoenix every minute for the biggest US names (5 to 15 for the rest) and option chains are 15 minutes delayed.")
-  ].join("")+`<p class="setnote" style="margin-top:18px;text-align:center">Phoenix Terminal · read-only</p>`;
+function linkH(id,title,val,k){ return `<button type="button" class="setrow setlink" data-setnav="${id}"><span class="sl"><b>${title}</b></span><span class="sv">${k?`<i class="setdot" data-k="${k}"></i>`:""}${val||""}</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6"/></svg></button>`; }
+function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), pg=SET_ALIAS[sec]||(SET_PAGES[sec]?sec:"home"), keepTop=keep&&md.classList.contains("show")?(sh.querySelector(".setbody")||{}).scrollTop:null;
+  S._setOpen=pg; const web=!!window.PXS, dot=id=>(($(id)||{}).className||"").replace("dot","").trim(), ibk=dot("ibDot"), sbk=dot("sbDot"), email=web&&window.PXS.email?window.PXS.email():"";
+  const al=alerts().slice().sort((a,b)=>(b.on-a.on)||a.sym.localeCompare(b.sym)), wait=al.filter(a=>a.on).length;
+  const grp=(b,note)=>`<section class="setsec"><div class="setgrp">${b}</div>${note?`<p class="setnote">${note}</p>`:""}</section>`;
+  const body={
+    home:()=>grp(web?rowH(email?esc(email):"Signed in","",`<button class="sbtn dng" data-pxs="out">Sign out</button>`):rowH("Signed in with claude.ai"))
+      +grp((web?rowH("Notifications on this device",`<span id="setPushT">${esc(S._pushT||"Test trades, stops and the morning review")}</span>`,`<button type="button" class="tgl" id="setPush" role="switch" aria-checked="${S._push==="on"}" aria-label="Notifications on this device"></button>`):"")+linkH("alerts","Price alerts",wait?wait+" waiting":"None"))
+      +grp(rowH("Theme","",segH("theme",P.theme,[["auto","Automatic"],["light","Light"],["dark","Dark"]]))+rowH("Text size","",segH("text",P.text,[["s","Small"],["m","Standard"],["l","Large"],["xl","Larger"]]))+linkH("view","Display and accessibility"))
+      +grp(linkH("conn","Connections",sbk==="bad"?"Phoenix not reached":S.live?"Phoenix and IBKR":"Phoenix",sbk)+linkH("priv","Privacy and data"))
+      +`<p class="setnote" style="margin-top:14px;text-align:center">Read-only: this terminal can't place, change or cancel orders.</p>`,
+    view:()=>grp(rowH("Reduce motion",matchMedia("(prefers-reduced-motion: reduce)").matches?"Already on in your device settings":"",swH("motion",P.motion==="on","Reduce motion"))+rowH("Increase contrast","Darker text and stronger lines",swH("contrast",P.contrast,"Increase contrast"))+rowH("Up and down colours","",segH("colors",P.colors,[["gr","Green · red"],["bo","Blue · orange"]])))
+      +grp(rowH("Pop-up messages","They're kept in the Inbox either way",swH("toasts",P.toasts!==false,"Pop-up messages"))+rowH("Problem notes","A note at the top when data is late or missing",swH("banners",P.banners!==false,"Problem notes")))
+      +(matchMedia("(hover:hover)").matches?grp(rowH("Keyboard shortcuts","",`<button class="sbtn" data-setgo="keys">Show</button>`)):""),
+    alerts:()=>grp(al.length?al.map(a=>rowH(`${esc(a.sym)} ${a.dir} <span class="num">${f2(a.px)}</span>`, a.on?"Waiting":`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`,`<button class="alx sbtn dng" data-aldel="${esc(a.id)}" aria-label="Remove ${esc(a.sym)} alert">Remove</button>`)).join(""):rowH("No alerts yet","Open a stock and tap Details to add one"),
+      "Price alerts are checked only while Terminal is open. They don't reach your phone when it's closed."),
+    priv:()=>grp(rowH("Privacy notice","What's kept, where, and who can see it",`<button class="sbtn" data-setgo="privacy">Read</button>`)+rowH("Download my data","Lists, notes, alerts and settings",`<button class="sbtn" data-setgo="export">Download</button>`)+rowH("Reset this device","Your lists stay in your account",`<button class="sbtn dng" data-setgo="clear">Reset</button>`,"setClear")),
+    conn:()=>grp(rowH(`<span class="sdl"><i class="setdot" data-k="${sbk}"></i>Phoenix</span>`,esc($("sbTxt").textContent))+rowH(`<span class="sdl"><i class="setdot" data-k="${ibk}"></i>Interactive Brokers</span>`,esc($("ibTxt").textContent))+rowH("Data checks",esc($("chkSum").textContent),`<button class="sbtn" data-setgo="checks">Open</button>`),
+      S.live?"":"Prices come from Phoenix: every minute for the biggest US names, every 5 to 15 for the rest. Option chains are 15 minutes behind.")
+  }[pg]();
   sh.classList.add("set");
-  sh.innerHTML=`<div class="sethd"><h3 id="mTitle">Settings</h3><button id="mClose" type="button">Done</button></div><div class="setnav">${SET_SECS.map(([id,l])=>`<button type="button" data-setnav="${id}" class="${id===S._setOpen?"on":""}">${l}</button>`).join("")}</div><div class="setbody">${body}</div>`;
+  sh.innerHTML=`<div class="sethd">${pg==="home"?"":`<button class="setbtn" data-setnav="home" type="button">&#8249; Settings</button>`}<h3 id="mTitle"${pg==="home"?"":' class="sub"'}>${pg==="home"?"Settings":SET_PAGES[pg]}</h3><button id="mClose" type="button">Done</button></div><div class="setbody setsec" style="margin-top:0">${body}</div>`;
   if(!md.classList.contains("show")) md.classList.add("show");
-  const sb=sh.querySelector(".setbody"); if(keepTop!=null) sb.scrollTop=keepTop; else if(sec&&sec!=="acct"){ const t=sh.querySelector("#set-"+sec); if(t) sb.scrollTop=t.offsetTop-sb.offsetTop-6; } }
+  if(keepTop!=null) sh.querySelector(".setbody").scrollTop=keepTop; if(pg==="home") paintPush(); }
+/* the notifications switch shows this device's real state, and turns it off as well as on */
+async function paintPush(){ if(!window.PXS||!PXS.pushState) return; const st=await PXS.pushState().catch(()=>"off"); S._push=st; const b=$("setPush"), t=$("setPushT"); if(!b) return; b.setAttribute("aria-checked",st==="on");
+  if(!S._pushT&&t) t.textContent=st==="no"?"On iPhone or iPad, add Terminal to the Home Screen first":st==="denied"?"Blocked in this device's settings":"Test trades, stops and the morning review"; }
+document.addEventListener("click",async e=>{ const b=e.target.closest("#setPush"); if(!b||b.disabled) return; const on=b.getAttribute("aria-checked")!=="true"; b.disabled=true; b.setAttribute("aria-checked",on);
+  try{ S._pushT=on?await PXS.pushOn():await PXS.pushOff(); S._push=on?"on":"off"; }catch(x){ S._pushT=x.message||String(x); } if($("setPushT")) $("setPushT").textContent=S._pushT; await paintPush(); b.disabled=false; setTimeout(()=>{ S._pushT=null; },6000); });
 function privacySheet(){ const sh=$("sheet"); sh.classList.add("set");
   sh.innerHTML=`<div class="sethd"><button class="setbtn" data-setnav="priv" type="button">&#8249; Settings</button><h3 id="mTitle" style="text-align:center">Privacy notice</h3><button id="mClose" type="button">Done</button></div><div class="setbody priv">
   <p class="setnote" style="margin:10px 0 0">Draft for Gabriel and Aldemar to approve before members are invited.</p>
@@ -4230,13 +4227,13 @@ function clearDevice(){ try{ const ks=[]; for(let i=0;i<localStorage.length;i++)
 document.addEventListener("click",e=>{
   const p=e.target.closest("[data-setp]"); if(p){ const k=p.dataset.setp, v=p.dataset.v; if(k==="theme"){ savePref("theme",v); if(v!=="auto") setTheme(v); applyPrefs(); openSettings(S._setOpen,true); } else setPref(k,k==="toastSec"?+v:v); return; }
   const s=e.target.closest("[data-setsw]"); if(s){ const k=s.dataset.setsw, on=s.getAttribute("aria-checked")!=="true"; setPref(k,k==="motion"?(on?"on":"auto"):on); return; }
-  const n=e.target.closest("[data-setnav]"); if(n){ const id=n.dataset.setnav; if(!$("sheet").querySelector(".setsec")) return openSettings(id); S._setOpen=id; $("sheet").querySelectorAll("[data-setnav]").forEach(b=>b.classList.toggle("on",b===n)); const sb=$("sheet").querySelector(".setbody"), t=$("sheet").querySelector("#set-"+id); if(sb&&t) sb.scrollTo({top:t.offsetTop-sb.offsetTop-6,behavior:RM()?"auto":"smooth"}); return; }
+  const n=e.target.closest("[data-setnav]"); if(n){ openSettings(n.dataset.setnav); const f=$("sheet").querySelector(".setbtn")||$("mClose"); if(f) f.focus({preventScroll:true}); return; }
   const g=e.target.closest("[data-setgo]"); if(g){ const a=g.dataset.setgo;
     if(a==="keys"){ S._setOpen=null; $("sheet").classList.remove("set"); keysSheet(); }
     else if(a==="checks"){ S._setOpen=null; $("sheet").classList.remove("set"); $("modal").classList.remove("show"); openChecks(); }
     else if(a==="privacy"){ S._setOpen=null; privacySheet(); }
     else if(a==="export") exportData();
-    else if(a==="clear"){ if(g.dataset.sure){ clearDevice(); } else { g.dataset.sure="1"; g.textContent="Tap to confirm"; setTimeout(()=>{ if(g.isConnected){ delete g.dataset.sure; g.textContent="Clear"; } },4000); } }
+    else if(a==="clear"){ if(g.dataset.sure){ clearDevice(); } else { g.dataset.sure="1"; g.textContent="Tap to confirm"; setTimeout(()=>{ if(g.isConnected){ delete g.dataset.sure; g.textContent="Reset"; } },4000); } }
     return; }
   if(e.target.closest("[data-opensettings]")){ openSettings(); } });
 /* the settings sheet is wider; other sheets go back to normal, and Settings forgets it was open once closed */

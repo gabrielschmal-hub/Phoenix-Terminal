@@ -216,6 +216,10 @@
     await rpc("px_push_subscribe", { p_sub: sub.toJSON(), p_label: (navigator.platform || "device") + " · terminal" });
     try { await rpc("px_push_test", { p_endpoint: sub.endpoint }); } catch (e) {}
     return "Notifications on. A test is on its way."; }
+  // this device's real state: "on", "off", "denied" (blocked in the browser) or "no" (this browser can't)
+  async function pushState() { if (!("Notification" in window) || !("PushManager" in window) || !swReg) return "no"; if (Notification.permission === "denied") return "denied";
+    const sub = await swReg.pushManager.getSubscription(); return sub && Notification.permission === "granted" ? "on" : "off"; }
+  async function pushOff() { const sub = swReg && await swReg.pushManager.getSubscription(); if (sub) { await rpc("px_push_unsubscribe", { p_endpoint: sub.endpoint }); await sub.unsubscribe(); } return "Notifications are off on this device."; }
   // Street research files sit in the private "street" bucket: a 10-minute signed link, for signed-in people on the allowlist
   async function signStreet(path) {
     const t = await token(); if (!t) throw new Error("Signed out");
@@ -230,7 +234,7 @@
   window.PXS = { fn,
     moreHtml: () => `<div class="kick">Account</div><p style="font-size:13.5px;margin:2px 0">Signed in as ${esc((sess && sess.email) || "")}</p>
       <div class="moregrid" style="margin-top:6px"><button data-pxs="push">Notifications on this device</button><button data-pxs="out">Sign out</button></div><p id="pxsMsg" class="mut" style="font-size:12.5px;margin:6px 0 0"></p>`,
-    email: () => (sess && sess.email) || "", pushOn, signOut, rpc, signStreet };
+    email: () => (sess && sess.email) || "", pushOn, pushOff, pushState, signOut, rpc, signStreet };
   // desktop: an Account button under the theme switch opens the same panel
   function acctButton() { const th = document.getElementById("themeSeg"); if (!th || document.getElementById("pxsAcct")) return;
     const b = document.createElement("button"); b.className = "checks-btn"; b.id = "pxsAcct"; b.textContent = "Account · notifications"; b.style.marginTop = "8px";
