@@ -6530,6 +6530,24 @@ _UNIVERSE_SLICE_LOGGED = set()
 PREFERRED_CLASS = {"GOOG": "GOOGL"}      # share class Phoenix uses -> the one it replaces
 
 
+_RETIRED = None
+
+
+def retired_tickers():
+    """Names that stopped trading (table retired_tickers, filled each morning by px_retire_dead). A frozen price sits near its
+    own high forever, so a company that was bought months ago kept showing up as a near miss (WBD, EA: 23 Dec 2026)."""
+    global _RETIRED
+    if _RETIRED is None:
+        try:
+            _RETIRED = {r["ticker"] for r in (_sb_get("retired_tickers", {"select": "ticker"}, limit=20000) or [])}
+            if _RETIRED:
+                print(f"[universe] {len(_RETIRED)} retired tickers left out")
+        except Exception as e:
+            print(f"[universe] retired tickers not read: {e}")
+            _RETIRED = set()
+    return _RETIRED
+
+
 def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("stock",)):
     """Load ticker -> {sector, industry, market_cap, name, ...} from a committed CSV.
     PROVENANCE (B4, closed 2026-07-20): sector/industry labels are exported
@@ -6567,7 +6585,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                   f"universe.csv, universe_2.csv, macroflow_universe.csv). "
                   f"Ticker filters that depend on it will be DISABLED.")
             return {}
-    uni, outside = {}, 0
+    uni, outside, gone = {}, 0, retired_tickers()
     with open(path, encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             try:
@@ -6575,6 +6593,8 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                 atype = (row.get("asset_type") or "stock").strip() or "stock"
                 if market not in markets or atype not in asset_types:
                     outside += 1
+                    continue
+                if row["ticker"] in gone or row["ticker"].replace(".", "-") in gone:
                     continue
                 uni[row["ticker"]] = {
                     "sector": row.get("sector", "") or "",
@@ -6629,7 +6649,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                     tk = (row.get("ticker") or "").strip().upper()
                     if not tk:
                         continue
-                    if tk in uni:
+                    if tk in uni or tk in gone:
                         continue          # the export wins; overrides only fill gaps
                     uni[tk] = {"sector": (row.get("sector") or "").strip(),
                                "industry": (row.get("industry") or "").strip(),
