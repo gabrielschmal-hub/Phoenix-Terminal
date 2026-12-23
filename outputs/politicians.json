@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22 05:41 UTC",
+ "asof": "2026-12-23 05:38 UTC",
  "source": "House Clerk PTR + Senate mirror",
  "member_count": 131,
  "members": {
@@ -28295,11 +28295,11 @@
    "member": "Jared Moskowitz",
    "chamber": "House",
    "state": "",
-   "trade_count": 187,
-   "buy_notional_est": 1058500,
-   "sell_notional_est": 756000,
+   "trade_count": 219,
+   "buy_notional_est": 1234500,
+   "sell_notional_est": 1027500,
    "first_trade": "2025-01-15",
-   "last_trade": "2026-07-13",
+   "last_trade": "2026-11-27",
    "top_tickers": [
     [
      "GS",
@@ -28307,11 +28307,27 @@
     ],
     [
      "AVGO",
-     7
+     8
     ],
     [
      "NVDA",
      7
+    ],
+    [
+     "AMAT",
+     6
+    ],
+    [
+     "HCA",
+     5
+    ],
+    [
+     "AXP",
+     5
+    ],
+    [
+     "MNST",
+     5
     ],
     [
      "COR",
@@ -28326,31 +28342,431 @@
      5
     ],
     [
-     "AMAT",
+     "PANW",
      4
     ],
     [
-     "HCA",
-     4
-    ],
-    [
-     "MNST",
-     4
-    ],
-    [
-     "ASML",
-     4
-    ],
-    [
-     "AXP",
-     4
-    ],
-    [
-     "ACN",
+     "UNH",
      4
     ]
    ],
    "trades": [
+    {
+     "in_universe": true,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "KO"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "PANW"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "TRV"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "CASY"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "SPCX"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "ANT"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-27",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "SEIC"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "CTAS"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "TRV"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "CASY"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "SPCX"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "ANT"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-25",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "SEIC"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "KO"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AMAT"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "TRV"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "CASY"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "HONA"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-20",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "DC",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "SEIC"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$15,001 - $50,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AVGO"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "GOOG"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$100,001 - $250,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AMZN"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AMZN"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "HCA"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "UNH"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "BRK.B"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "CRM"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AMAT"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "AXP"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "buy",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "MNST"
+    },
+    {
+     "in_universe": true,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "LUMN"
+    },
+    {
+     "in_universe": false,
+     "date": "2026-11-06",
+     "member": "Jared Moskowitz",
+     "chamber": "House",
+     "side": "sell",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock",
+     "owner": "",
+     "reported": "2026-12-21",
+     "source": "House Clerk PTR",
+     "ticker": "HONA"
+    },
     {
      "in_universe": true,
      "date": "2026-07-13",

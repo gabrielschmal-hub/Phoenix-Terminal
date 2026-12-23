@@ -1,12 +1,12 @@
 {
- "asof": "2026-12-22 11:10 UTC",
+ "asof": "2026-12-23 05:34 UTC",
  "count": 7068,
  "by_status": {
-  "passer": 195,
-  "dropped": 3095,
-  "near_miss": 437,
-  "no_data": 107,
-  "listed": 3063,
+  "passer": 197,
+  "dropped": 3073,
+  "near_miss": 456,
+  "no_data": 110,
+  "listed": 3061,
   "secondary": 171
  },
  "note": "Gate verdict for every universe name. 'miss' carries by-how-much where the gate has a distance.",
@@ -1184,7 +1184,7 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -26.8
+     "by": -28.4
     },
     {
      "g": "trend50",
@@ -1197,16 +1197,16 @@
     },
     {
      "g": "near_high",
-     "by": -44.7
+     "by": -46.0
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 18.11,
-   "pvh": -44.7,
-   "ext": 6.7,
+   "last": 17.7,
+   "pvh": -46.0,
+   "ext": 4.5,
    "sec": "Technology services",
    "ind": "Packaged software",
    "mc": 3.51,
@@ -36059,7 +36059,7 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -6.7
+     "by": -8.3
     },
     {
      "g": "trend50",
@@ -36072,16 +36072,16 @@
     },
     {
      "g": "near_high",
-     "by": -19.7
+     "by": -21.1
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 440.11,
-   "pvh": -19.7,
-   "ext": 2.0,
+   "last": 432.31,
+   "pvh": -21.1,
+   "ext": 0.4,
    "sec": "Producer manufacturing",
    "ind": "Electrical products",
    "mc": 28.5,
@@ -65018,7 +65018,7 @@
    "miss": [
     {
      "g": "trend50",
-     "by": -2.9,
+     "by": -0.8,
      "note": null
     },
     {
@@ -65027,12 +65027,12 @@
     },
     {
      "g": "near_high",
-     "by": -11.6
+     "by": -9.6
     }
    ],
-   "last": 95.28,
-   "pvh": -11.6,
-   "ext": -2.9,
+   "last": 97.51,
+   "pvh": -9.6,
+   "ext": -0.8,
    "sec": "Energy minerals",
    "ind": "Integrated oil",
    "mc": 221.21,
@@ -73857,11 +73857,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -28.5
+     "by": -27.4
     },
     {
      "g": "trend50",
-     "by": -14.4,
+     "by": -13.2,
      "note": null
     },
     {
@@ -73870,16 +73870,16 @@
     },
     {
      "g": "near_high",
-     "by": -51.4
+     "by": -50.6
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 3.83,
-   "pvh": -51.4,
-   "ext": -14.4,
+   "last": 3.89,
+   "pvh": -50.6,
+   "ext": -13.2,
    "sec": "Consumer non-durables",
    "ind": "Apparel/Footwear",
    "mc": 2.48,
@@ -79124,11 +79124,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -0.8
+     "by": -0.9
     },
     {
      "g": "trend50",
-     "by": -4.6,
+     "by": -4.7,
      "note": null
     },
     {
@@ -79137,16 +79137,16 @@
     },
     {
      "g": "near_high",
-     "by": -14.3
+     "by": -14.4
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 46.18,
-   "pvh": -14.3,
-   "ext": -4.6,
+   "last": 46.15,
+   "pvh": -14.4,
+   "ext": -4.7,
    "sec": "Consumer services",
    "ind": "Publishing: books/magazines",
    "mc": 2.31,
@@ -79162,11 +79162,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -2.8
+     "by": -1.5
     },
     {
      "g": "trend50",
-     "by": -8.1,
+     "by": -7.0,
      "note": null
     },
     {
@@ -79175,7 +79175,7 @@
     },
     {
      "g": "near_high",
-     "by": -16.5
+     "by": -15.4
     },
     {
      "g": "stage2",
@@ -79186,9 +79186,9 @@
      "by": null
     }
    ],
-   "last": 45.46,
-   "pvh": -16.5,
-   "ext": -8.1,
+   "last": 46.08,
+   "pvh": -15.4,
+   "ext": -7.0,
    "sec": "Consumer services",
    "ind": "Publishing: books/magazines",
    "mc": 2.31,
@@ -109071,8 +109071,8 @@
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
    "nm": "Deka Deutsche Boerse EUROGOV Germany Money Market UCITS ETF",
-   "last": 69.34,
-   "pvh": -1.6
+   "last": 69.33,
+   "pvh": -1.7
   },
   "0USE.DE": {
    "st": "listed",
@@ -110177,8 +110177,8 @@
    "ccy": "USD",
    "focus": "Equity \u00b7 Total market",
    "nm": "BNP Paribas Easy MSCI World Min TE Ucits ETF Accum Shs USD",
-   "last": 18.45,
-   "pvh": -6.4
+   "last": 18.39,
+   "pvh": -6.7
   },
   "ASRY.DE": {
    "st": "listed",
@@ -111341,8 +111341,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Materials",
    "nm": "iShares Essential Metals Producers UCITS ETF AccumUSD",
-   "last": 7.05,
-   "pvh": -30.2
+   "last": 6.97,
+   "pvh": -30.9
   },
   "CEBY.DE": {
    "st": "listed",
@@ -114768,8 +114768,8 @@
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
    "nm": "iShares EUR Govt Bond 10-15 Year UCITS ETF",
-   "last": 142.13,
-   "pvh": -4.8
+   "last": 141.44,
+   "pvh": -5.3
   },
   "EUN9.DE": {
    "st": "listed",
@@ -118255,8 +118255,8 @@
    "ccy": "CHF",
    "focus": "Equity \u00b7 Total market",
    "nm": "Invesco Markets II PLC - Invesco Europe Enhanced Equity UCITS ETF",
-   "last": 5.7,
-   "pvh": -2.9
+   "last": 5.71,
+   "pvh": -2.7
   },
   "IQGA.L": {
    "st": "listed",
@@ -119905,8 +119905,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
    "nm": "Multi Units LU - Amundi STOXX Europe 600 Basic Resources",
-   "last": 118.3,
-   "pvh": -21.4
+   "last": 117.28,
+   "pvh": -22.1
   },
   "LCCN.SW": {
    "st": "listed",
@@ -120235,8 +120235,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Energy",
    "nm": "Amundi STOXX Europe 600 Energy Screened UCITS ETF -Acc- Capitalisation",
-   "last": 111.8,
-   "pvh": -5.5
+   "last": 113.32,
+   "pvh": -4.3
   },
   "LQDA.L": {
    "st": "listed",
@@ -120280,8 +120280,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Information technology",
    "nm": "Multi Units Luxembourg SICAV - Amundi MSCI Semiconductors UCITS ETF Acc Capitalisation",
-   "last": 93.9,
-   "pvh": -25.6
+   "last": 90.35,
+   "pvh": -28.4
   },
   "LWCR.DE": {
    "st": "listed",
@@ -120454,8 +120454,8 @@
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
    "nm": "Amundi Euro Highest Rated Macro-Weighted Government Bond UCITS ETF Acc",
-   "last": 125.5,
-   "pvh": -2.4
+   "last": 125.17,
+   "pvh": -2.6
   },
   "LYMD.DE": {
    "st": "listed",
@@ -126515,7 +126515,7 @@
    "pvh": -1.3
   },
   "X500.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126525,10 +126525,12 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Large cap",
-   "nm": "Xtrackers S&P 500 Swap II UCITS ETF Accum-1C- USD"
+   "nm": "Xtrackers S&P 500 Swap II UCITS ETF Accum-1C- USD",
+   "last": 37.04,
+   "pvh": -4.2
   },
   "X57E.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126538,9 +126540,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "Xtrackers II Eurozone Government Bond 5-7 UCITS ETF Capitalisation 1C",
-   "last": 233.94,
-   "pvh": -2.5
+   "nm": "Xtrackers II Eurozone Government Bond 5-7 UCITS ETF Capitalisation 1C"
   },
   "X710.DE": {
    "st": "listed",
@@ -126571,7 +126571,7 @@
    "nm": "Xtrackers II Eurozone Government Bond 7-10 UCITS ETF 2C Hedged- Capitalisation"
   },
   "X7PS.SW": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126581,7 +126581,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Financials",
-   "nm": "Invesco STOXX Europe 600 Optimised Banks UCITS ETF"
+   "nm": "Invesco STOXX Europe 600 Optimised Banks UCITS ETF",
+   "last": 216.0,
+   "pvh": -15.8
   },
   "XAAG.DE": {
    "st": "listed",
@@ -126599,7 +126601,7 @@
    "pvh": -9.6
   },
   "XAD1.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126609,7 +126611,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Commodities \u00b7 Gold",
-   "nm": "Xtrackers Physical Gold EUR Hedged ETC"
+   "nm": "Xtrackers Physical Gold EUR Hedged ETC",
+   "last": 204.86,
+   "pvh": -32.3
   },
   "XAD2.DE": {
    "st": "listed",
@@ -126642,7 +126646,7 @@
    "pvh": -24.3
   },
   "XAD6.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126652,12 +126656,10 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Commodities \u00b7 Silver",
-   "nm": "Xtrackers Physical Silver ETC",
-   "last": 374.98,
-   "pvh": -58.0
+   "nm": "Xtrackers Physical Silver ETC"
   },
   "XAIX.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126667,10 +126669,12 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Theme",
-   "nm": "Xtrackers Artificial Intelligence & Big Data UCITS ETF"
+   "nm": "Xtrackers Artificial Intelligence & Big Data UCITS ETF",
+   "last": 205.1,
+   "pvh": -9.4
   },
   "XAMB.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126680,7 +126684,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Amundi MSCI World SRI Climate Paris Aligned UCITS ETF Accum EUR"
+   "nm": "Amundi MSCI World SRI Climate Paris Aligned UCITS ETF Accum EUR",
+   "last": 121.34,
+   "pvh": -2.5
   },
   "XASX.DE": {
    "st": "listed",
@@ -126953,7 +126959,7 @@
    "pvh": 0.0
   },
   "XDDX.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -126963,9 +126969,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Large cap",
-   "nm": "Xtrackers DAX ESG Screened UCITS ETF 1D",
-   "last": 158.62,
-   "pvh": -6.2
+   "nm": "Xtrackers DAX ESG Screened UCITS ETF 1D"
   },
   "XDEB.DE": {
    "st": "listed",
@@ -126998,7 +127002,7 @@
    "pvh": -2.3
   },
   "XDEM.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127008,9 +127012,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI World Momentum UCITS ETF",
-   "last": 78.27,
-   "pvh": -14.6
+   "nm": "Xtrackers MSCI World Momentum UCITS ETF"
   },
   "XDEP.DE": {
    "st": "listed",
@@ -127088,7 +127090,7 @@
    "pvh": -3.7
   },
   "XDJE.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127098,9 +127100,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Large cap",
-   "nm": "Xtrackers Nikkei 225 UCITS ETF",
-   "last": 92.29,
-   "pvh": -15.8
+   "nm": "Xtrackers Nikkei 225 UCITS ETF"
   },
   "XDJP.DE": {
    "st": "listed",
@@ -127208,7 +127208,7 @@
    "pvh": -8.1
   },
   "XDWD.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127218,9 +127218,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI World UCITS ETF",
-   "last": 139.75,
-   "pvh": -3.5
+   "nm": "Xtrackers MSCI World UCITS ETF"
   },
   "XDWF.DE": {
    "st": "listed",
@@ -127238,7 +127236,7 @@
    "pvh": -6.4
   },
   "XDWH.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127248,9 +127246,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Health care",
-   "nm": "Xtrackers MSCI World Health Care UCITS ETF",
-   "last": 60.78,
-   "pvh": -3.7
+   "nm": "Xtrackers MSCI World Health Care UCITS ETF"
   },
   "XDWI.DE": {
    "st": "listed",
@@ -127298,7 +127294,7 @@
    "pvh": -4.2
   },
   "XDWT.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127308,9 +127304,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Information technology",
-   "nm": "Xtrackers MSCI World Information Technology UCITS ETF",
-   "last": 118.06,
-   "pvh": -15.3
+   "nm": "Xtrackers MSCI World Information Technology UCITS ETF"
   },
   "XDWU.DE": {
    "st": "listed",
@@ -127358,7 +127352,7 @@
    "pvh": -8.8
   },
   "XEIN.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127368,9 +127362,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "Xtrackers II Eurozone Inflation-Linked Bond UCITS ETF",
-   "last": 242.22,
-   "pvh": -2.2
+   "nm": "Xtrackers II Eurozone Inflation-Linked Bond UCITS ETF"
   },
   "XEON.DE": {
    "st": "listed",
@@ -127474,8 +127466,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Large cap",
    "nm": "Xtrackers Vietnam Swap UCITS ETF 1C Capitalisation",
-   "last": 33.19,
-   "pvh": -11.6
+   "last": 33.12,
+   "pvh": -11.8
   },
   "XG01.DE": {
    "st": "listed",
@@ -127613,7 +127605,7 @@
    "pvh": -5.4
   },
   "XGSI.L": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127623,9 +127615,7 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "Xtrackers II Global Government Bond UCITS ETF",
-   "last": 13.36,
-   "pvh": -1.5
+   "nm": "Xtrackers II Global Government Bond UCITS ETF"
   },
   "XHYA.DE": {
    "st": "listed",
@@ -127643,7 +127633,7 @@
    "pvh": -1.6
   },
   "XHYG.L": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127653,9 +127643,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 High yield",
-   "nm": "Xtrackers II EUR HIGH YIELD CORPORATE BOND UCITS ETF (DR) Distribution 1D",
-   "last": 15.27,
-   "pvh": -1.5
+   "nm": "Xtrackers II EUR HIGH YIELD CORPORATE BOND UCITS ETF (DR) Distribution 1D"
   },
   "XIEE.DE": {
    "st": "listed",
@@ -127688,7 +127676,7 @@
    "pvh": -5.0
   },
   "XJSE.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127698,9 +127686,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "Xtrackers II Japan Government Bond UCITS ETF -1C- Capitalisation",
-   "last": 6.32,
-   "pvh": -0.8
+   "nm": "Xtrackers II Japan Government Bond UCITS ETF -1C- Capitalisation"
   },
   "XLFS.L": {
    "st": "listed",
@@ -127718,7 +127704,7 @@
    "pvh": -8.1
   },
   "XLKS.L": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127728,9 +127714,7 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Equity \u00b7 Information technology",
-   "nm": "Invesco Technology S&P US Select Sector UCITS ETF",
-   "last": 933.8,
-   "pvh": -18.8
+   "nm": "Invesco Technology S&P US Select Sector UCITS ETF"
   },
   "XLVS.L": {
    "st": "listed",
@@ -127774,8 +127758,8 @@
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
    "nm": "Xtrackers MSCI EM Asia Screened Swap UCITS ETF -1D- Distribution",
-   "last": 25.11,
-   "pvh": -15.4
+   "last": 24.59,
+   "pvh": -17.2
   },
   "XMAS.L": {
    "st": "listed",
@@ -127793,7 +127777,7 @@
    "pvh": -17.8
   },
   "XMAW.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127803,12 +127787,10 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI AC World Screened UCITS ETF Accum Shs -1C- EUR",
-   "last": 50.03,
-   "pvh": -4.7
+   "nm": "Xtrackers MSCI AC World Screened UCITS ETF Accum Shs -1C- EUR"
   },
   "XMED.L": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127818,9 +127800,7 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI EUROPE UCITS ETF Capitalisation 1C",
-   "last": 127.1,
-   "pvh": -10.7
+   "nm": "Xtrackers MSCI EUROPE UCITS ETF Capitalisation 1C"
   },
   "XMEM.DE": {
    "st": "listed",
@@ -127928,7 +127908,7 @@
    "pvh": -8.5
   },
   "XNKY.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127938,9 +127918,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Large cap",
-   "nm": "Xtrackers SICAV - Xtrackers Nikkei 225 UCITS ETF Capitalisation -IC-",
-   "last": 116.5,
-   "pvh": -12.3
+   "nm": "Xtrackers SICAV - Xtrackers Nikkei 225 UCITS ETF Capitalisation -IC-"
   },
   "XPXD.SW": {
    "st": "listed",
@@ -127958,7 +127936,7 @@
    "pvh": -6.9
   },
   "XQUI.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127968,12 +127946,10 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Asset allocation \u00b7 Target outcome",
-   "nm": "Xtrackers Portfolio Total Return UCITS ETF (DR) Capitalisation 1C",
-   "last": 355.95,
-   "pvh": -1.9
+   "nm": "Xtrackers Portfolio Total Return UCITS ETF (DR) Capitalisation 1C"
   },
   "XRS2.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -127983,9 +127959,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Small cap",
-   "nm": "Xtrackers Russell 2000 UCITS ETF",
-   "last": 369.35,
-   "pvh": -6.8
+   "nm": "Xtrackers Russell 2000 UCITS ETF"
   },
   "XRSM.DE": {
    "st": "listed",
@@ -128033,7 +128007,7 @@
    "pvh": -3.2
   },
   "XSLR.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128043,7 +128017,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Commodities \u00b7 Silver",
-   "nm": "Xtrackers IE Physical Silver ETC"
+   "nm": "Xtrackers IE Physical Silver ETC",
+   "last": 57.45,
+   "pvh": -6.2
   },
   "XSMC.SW": {
    "st": "listed",
@@ -128091,7 +128067,7 @@
    "pvh": -10.4
   },
   "XSX6.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128101,7 +128077,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers Stoxx Europe 600 UCITS ETF Capitalisation 1C"
+   "nm": "Xtrackers Stoxx Europe 600 UCITS ETF Capitalisation 1C",
+   "last": 166.94,
+   "pvh": -3.9
   },
   "XSX7.DE": {
    "st": "listed",
@@ -128179,7 +128157,7 @@
    "pvh": -7.3
   },
   "XUFN.L": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128189,7 +128167,9 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Equity \u00b7 Financials",
-   "nm": "Xtrackers MSCI USA Financials UCITS ETF"
+   "nm": "Xtrackers MSCI USA Financials UCITS ETF",
+   "last": 39.47,
+   "pvh": -8.5
   },
   "XUHA.L": {
    "st": "listed",
@@ -128237,7 +128217,7 @@
    "pvh": -6.5
   },
   "XUSE.L": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128245,12 +128225,14 @@
    "mc": 3.66,
    "mk": "EU",
    "at": "etf",
-   "ccy": "GBX",
+   "ccy": "GBP",
    "focus": "Equity \u00b7 Total market",
-   "nm": "iShares MSCI World ex-USA UCITS ETF AccumUSD"
+   "nm": "iShares MSCI World ex-USA UCITS ETF AccumUSD",
+   "last": 0.05,
+   "pvh": -4.9
   },
   "XUSW.L": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128258,9 +128240,11 @@
    "mc": 3.29,
    "mk": "EU",
    "at": "etf",
-   "ccy": "GBX",
+   "ccy": "GBP",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI USA Swap UCITS ETF"
+   "nm": "Xtrackers MSCI USA Swap UCITS ETF",
+   "last": 1.02,
+   "pvh": -5.0
   },
   "XUTC.L": {
    "st": "listed",
@@ -128338,7 +128322,7 @@
    "pvh": -16.6
   },
   "XWEU.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128348,10 +128332,12 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI World UCITS ETF Accum -2C- Hedged EUR"
+   "nm": "Xtrackers MSCI World UCITS ETF Accum -2C- Hedged EUR",
+   "last": 13.31,
+   "pvh": -7.5
   },
   "XWEV.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128361,7 +128347,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers MSCI World Value ESG UCITS ETF Accum -1C- USD"
+   "nm": "Xtrackers MSCI World Value ESG UCITS ETF Accum -1C- USD",
+   "last": 54.35,
+   "pvh": -2.9
   },
   "XWSC.DE": {
    "st": "listed",
@@ -128379,7 +128367,7 @@
    "pvh": -3.4
   },
   "XWTS.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128389,7 +128377,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Communication services",
-   "nm": "Xtrackers MSCI World Communication Services UCITS ETF"
+   "nm": "Xtrackers MSCI World Communication Services UCITS ETF",
+   "last": 29.48,
+   "pvh": -3.1
   },
   "XXSC.DE": {
    "st": "listed",
@@ -128437,7 +128427,7 @@
    "pvh": -0.1
   },
   "XZEA.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128447,7 +128437,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "Xtrackers SICAV - Xtrackers Zurich ESG Allocation Equities UCITS ETF Capitalisation -1C-"
+   "nm": "Xtrackers SICAV - Xtrackers Zurich ESG Allocation Equities UCITS ETF Capitalisation -1C-",
+   "last": 35.32,
+   "pvh": -4.8
   },
   "XZEM.DE": {
    "st": "listed",
@@ -128495,7 +128487,7 @@
    "pvh": -3.5
   },
   "XZMD.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128505,7 +128497,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Theme",
-   "nm": "Xtrackers MSCI USA ESG UCITS ETF 1D USD"
+   "nm": "Xtrackers MSCI USA ESG UCITS ETF 1D USD",
+   "last": 11.28,
+   "pvh": -6.9
   },
   "XZMJ.DE": {
    "st": "listed",
@@ -128523,7 +128517,7 @@
    "pvh": -7.1
   },
   "XZMU.L": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128533,7 +128527,9 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Equity \u00b7 Theme",
-   "nm": "Xtrackers MSCI USA ESG UCITS ETF Accum Shs -1C- USD"
+   "nm": "Xtrackers MSCI USA ESG UCITS ETF Accum Shs -1C- USD",
+   "last": 75.78,
+   "pvh": -11.5
   },
   "XZW0.DE": {
    "st": "listed",
@@ -128566,7 +128562,7 @@
    "pvh": -10.1
   },
   "YCSH.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128576,10 +128572,12 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Broad credit",
-   "nm": "iShares III PLC - iShares EUR Cash UCITS ETF"
+   "nm": "iShares III PLC - iShares EUR Cash UCITS ETF",
+   "last": 15.71,
+   "pvh": 0.0
   },
   "YEICB.MI": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128589,12 +128587,10 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "YourIndex SICAV - YIS MSCI EUR IG ESG Select Corporate Bond Capitalisation -UCITS ETF EUR-",
-   "last": 10.0,
-   "pvh": -0.9
+   "nm": "YourIndex SICAV - YIS MSCI EUR IG ESG Select Corporate Bond Capitalisation -UCITS ETF EUR-"
   },
   "YIE5P.MI": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128604,7 +128600,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "YOURINDEX SICAV - YIS 5+ Year EMU Government Bond Capitalisation -UCITS ETF-"
+   "nm": "YOURINDEX SICAV - YIS 5+ Year EMU Government Bond Capitalisation -UCITS ETF-",
+   "last": 9.59,
+   "pvh": -3.4
   },
   "YIEG.MI": {
    "st": "listed",
@@ -128622,7 +128620,7 @@
    "pvh": -2.2
   },
   "YII5P.MI": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128632,7 +128630,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "YOURINDEX SICAV - YIS 5+ Year Italian Government Bond Capitalisation -UCITS ETF-"
+   "nm": "YOURINDEX SICAV - YIS 5+ Year Italian Government Bond Capitalisation -UCITS ETF-",
+   "last": 9.94,
+   "pvh": -3.9
   },
   "YINA2.AS": {
    "st": "no_data",
@@ -128648,7 +128648,7 @@
    "nm": "YIS MSCI North America Universal Capitalisation -UCITS ETF-"
   },
   "YIUS2.MI": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128658,9 +128658,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "YOURINDEX SICAV - YIS MSCI USA Selection Capitalisation -UCITS ETF (USD Accumulation)-",
-   "last": 10.69,
-   "pvh": -9.0
+   "nm": "YOURINDEX SICAV - YIS MSCI USA Selection Capitalisation -UCITS ETF (USD Accumulation)-"
   },
   "YIUU2.AS": {
    "st": "no_data",
@@ -128706,7 +128704,7 @@
    "pvh": -7.9
   },
   "ZGLD.SW": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128716,10 +128714,12 @@
    "at": "etf",
    "ccy": "CHF",
    "focus": "Commodities \u00b7 Gold",
-   "nm": "Swisscanto (CH) Gold ETF EA CHF"
+   "nm": "Swisscanto (CH) Gold ETF EA CHF",
+   "last": 944.3,
+   "pvh": -23.2
   },
   "ZGLDHC.SW": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128729,7 +128729,9 @@
    "at": "etf",
    "ccy": "CHF",
    "focus": "Commodities \u00b7 Gold",
-   "nm": "Swisscanto (CH) Gold ETF EAH CHF"
+   "nm": "Swisscanto (CH) Gold ETF EAH CHF",
+   "last": 719.7,
+   "pvh": -33.9
   },
   "ZPDJ.DE": {
    "st": "listed",
@@ -128747,7 +128749,7 @@
    "pvh": -7.0
   },
   "ZPDX.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128757,12 +128759,10 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Total market",
-   "nm": "State Street SPDR STOXX Europe 600 SRI UCITS ETF Accum Unhedged EUR",
-   "last": 38.19,
-   "pvh": -4.0
+   "nm": "State Street SPDR STOXX Europe 600 SRI UCITS ETF Accum Unhedged EUR"
   },
   "ZPLA.SW": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128772,12 +128772,10 @@
    "at": "etf",
    "ccy": "CHF",
    "focus": "Commodities \u00b7 Platinum",
-   "nm": "Swisscanto (CH) Platinum ETF EA CHF",
-   "last": 336.55,
-   "pvh": -47.4
+   "nm": "Swisscanto (CH) Platinum ETF EA CHF"
   },
   "ZPR1.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128787,12 +128785,10 @@
    "at": "etf",
    "ccy": "USD",
    "focus": "Fixed income \u00b7 Investment grade",
-   "nm": "SSgA SPDR ETFs Europe I Plc - Blmb. 1-3 Month T-Bill ETF",
-   "last": 122.47,
-   "pvh": -0.0
+   "nm": "SSgA SPDR ETFs Europe I Plc - Blmb. 1-3 Month T-Bill ETF"
   },
   "ZPRC.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128802,9 +128798,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Fixed income \u00b7 Broad credit",
-   "nm": "State Street SPDR FTSE Global Convertible Bond UCITS ETF USD",
-   "last": 59.46,
-   "pvh": -4.8
+   "nm": "State Street SPDR FTSE Global Convertible Bond UCITS ETF USD"
   },
   "ZPRE.DE": {
    "st": "listed",
@@ -128822,7 +128816,7 @@
    "pvh": -6.2
   },
   "ZPRG.DE": {
-   "st": "listed",
+   "st": "no_data",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128832,9 +128826,7 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 High dividend yield",
-   "nm": "SSGA SPDR ETFs Europe I PLC - State Street SPDR S&P Global Dividend Aristocrats UCITS ETF Ptg USD",
-   "last": 34.66,
-   "pvh": -3.8
+   "nm": "SSGA SPDR ETFs Europe I PLC - State Street SPDR S&P Global Dividend Aristocrats UCITS ETF Ptg USD"
   },
   "ZPRR.DE": {
    "st": "listed",
@@ -128852,7 +128844,7 @@
    "pvh": -6.7
   },
   "ZPRS.DE": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128862,7 +128854,9 @@
    "at": "etf",
    "ccy": "EUR",
    "focus": "Equity \u00b7 Small cap",
-   "nm": "State Street SPDR MSCI World Small Cap UCITS ETF Accum.Shs USD"
+   "nm": "State Street SPDR MSCI World Small Cap UCITS ETF Accum.Shs USD",
+   "last": 128.9,
+   "pvh": -2.5
   },
   "ZPRX.DE": {
    "st": "listed",
@@ -128880,7 +128874,7 @@
    "pvh": -3.0
   },
   "ZSIL.SW": {
-   "st": "no_data",
+   "st": "listed",
    "gp": null,
    "miss": [],
    "sec": "",
@@ -128890,7 +128884,9 @@
    "at": "etf",
    "ccy": "CHF",
    "focus": "Commodities \u00b7 Silver",
-   "nm": "Swisscanto (CH) Silver ETF EA CHF"
+   "nm": "Swisscanto (CH) Silver ETF EA CHF",
+   "last": 106.5,
+   "pvh": -57.3
   },
   "ZSILHC.SW": {
    "st": "listed",
@@ -129064,9 +129060,9 @@
      "by": null
     }
    ],
-   "last": 3.98,
-   "pvh": -2.8,
-   "ext": 0.1,
+   "last": 4.09,
+   "pvh": -0.0,
+   "ext": 2.6,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 4.93,
@@ -129353,7 +129349,7 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -9.8
+     "by": -9.9
     },
     {
      "g": "trend50",
@@ -129366,16 +129362,16 @@
     },
     {
      "g": "near_high",
-     "by": -20.7
+     "by": -20.8
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 69.26,
-   "pvh": -20.7,
-   "ext": 1.3,
+   "last": 69.22,
+   "pvh": -20.8,
+   "ext": 1.2,
    "sec": "Producer manufacturing",
    "ind": "Electrical products",
    "mc": 179.8,
@@ -129707,7 +129703,7 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -6.0
+     "by": -5.8
     },
     {
      "g": "trend50",
@@ -129720,16 +129716,16 @@
     },
     {
      "g": "near_high",
-     "by": -20.0
+     "by": -19.8
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 70.1,
-   "pvh": -20.0,
-   "ext": 5.6,
+   "last": 70.25,
+   "pvh": -19.8,
+   "ext": 5.8,
    "sec": "Producer manufacturing",
    "ind": "Trucks/Construction/Farm machinery",
    "mc": 8.79,
@@ -129826,13 +129822,13 @@
    "st": "passer",
    "gp": 6,
    "miss": [],
-   "last": 26.36,
-   "pvh": -0.6,
-   "ext": 6.5,
+   "last": 26.04,
+   "pvh": -1.8,
+   "ext": 5.3,
    "sec": "Commercial services",
    "ind": "Personnel services",
    "mc": 5.14,
-   "brk": true,
+   "brk": false,
    "mk": "EU",
    "at": "stock",
    "ccy": "CHF",
@@ -130088,12 +130084,12 @@
   },
   "AEVS.SW": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 2,
    "miss": [
     {
      "g": "trend50",
-     "by": -0.3,
-     "note": null
+     "by": 0,
+     "note": "10w not rising"
     },
     {
      "g": "industry",
@@ -130101,20 +130097,16 @@
     },
     {
      "g": "near_high",
-     "by": -14.4
-    },
-    {
-     "g": "stage2",
-     "by": null
+     "by": -11.0
     },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 13.65,
-   "pvh": -14.4,
-   "ext": -0.3,
+   "last": 14.2,
+   "pvh": -11.0,
+   "ext": 3.3,
    "sec": "Health services",
    "ind": "Hospital/Nursing management",
    "mc": 1.36,
@@ -130313,21 +130305,8 @@
   },
   "AGT.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 4,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -0.4
-    },
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "stage2",
      "by": null
@@ -130337,9 +130316,9 @@
      "by": null
     }
    ],
-   "last": 2.54,
-   "pvh": -6.8,
-   "ext": 2.8,
+   "last": 2.75,
+   "pvh": 0.0,
+   "ext": 10.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.42,
@@ -130678,12 +130657,12 @@
    "miss": [
     {
      "g": "near_high",
-     "by": -20.4
+     "by": -19.8
     }
    ],
-   "last": 66.6,
-   "pvh": -20.4,
-   "ext": 5.9,
+   "last": 67.16,
+   "pvh": -19.8,
+   "ext": 6.7,
    "sec": "Health technology",
    "ind": "Medical specialties",
    "mc": 36.65,
@@ -131231,22 +131210,18 @@
    "nm": "Allianz SE"
   },
   "ALW.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
     }
    ],
-   "last": 13.82,
-   "pvh": -1.5,
-   "ext": 2.5,
+   "last": 14.61,
+   "pvh": 0.0,
+   "ext": 7.7,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 6.95,
@@ -131992,11 +131967,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -20.0
+     "by": -18.2
     },
     {
      "g": "trend50",
-     "by": -3.8,
+     "by": -1.8,
      "note": null
     },
     {
@@ -132005,7 +131980,7 @@
     },
     {
      "g": "near_high",
-     "by": -54.9
+     "by": -53.9
     },
     {
      "g": "stage2",
@@ -132016,9 +131991,9 @@
      "by": null
     }
    ],
-   "last": 39.25,
-   "pvh": -54.9,
-   "ext": -3.8,
+   "last": 40.15,
+   "pvh": -53.9,
+   "ext": -1.8,
    "sec": "Retail trade",
    "ind": "Food retail",
    "mc": 1.26,
@@ -132160,26 +132135,17 @@
    "nm": "Asker Healthcare Group AB"
   },
   "ASL.L": {
-   "st": "dropped",
-   "gp": 3,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": -0.1,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 18.48,
-   "pvh": -3.0,
-   "ext": -0.1,
+   "last": 19.66,
+   "pvh": 0.0,
+   "ext": 5.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.86,
@@ -132506,24 +132472,12 @@
   },
   "ATT.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -2.6
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -15.5
     },
     {
      "g": "stage2",
@@ -132534,9 +132488,9 @@
      "by": null
     }
    ],
-   "last": 6.55,
-   "pvh": -15.5,
-   "ext": 4.1,
+   "last": 7.34,
+   "pvh": -5.2,
+   "ext": 15.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 3.18,
@@ -133477,33 +133431,16 @@
    "nm": "Societe BIC SA"
   },
   "BBOX.L": {
-   "st": "dropped",
-   "gp": 2,
-   "miss": [
-    {
-     "g": "trend200",
-     "by": -4.2
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -16.2
-    },
-    {
-     "g": "stage2",
-     "by": null
-    }
-   ],
-   "last": 1.45,
-   "pvh": -16.2,
-   "ext": 0.5,
+   "st": "passer",
+   "gp": 6,
+   "miss": [],
+   "last": 1.82,
+   "pvh": 0.0,
+   "ext": 23.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 6.33,
-   "brk": false,
+   "brk": true,
    "mk": "EU",
    "at": "stock",
    "ccy": "GBP",
@@ -134244,24 +134181,12 @@
   },
   "BHMG.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
     {
-     "g": "trend200",
-     "by": -4.2
-    },
-    {
      "g": "trend50",
-     "by": -1.7,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -8.8
+     "by": 0,
+     "note": "10w not rising"
     },
     {
      "g": "stage2",
@@ -134272,9 +134197,9 @@
      "by": null
     }
    ],
-   "last": 4.01,
-   "pvh": -8.8,
-   "ext": -1.7,
+   "last": 4.4,
+   "pvh": 0.0,
+   "ext": 6.7,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.88,
@@ -134473,9 +134398,9 @@
      "by": null
     }
    ],
-   "last": 59.4,
-   "pvh": -2.6,
-   "ext": 7.3,
+   "last": 59.5,
+   "pvh": -2.5,
+   "ext": 7.5,
    "sec": "Finance",
    "ind": "Financial conglomerates",
    "mc": 3.81,
@@ -134847,7 +134772,7 @@
   },
   "BNKR.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 4,
    "miss": [
     {
      "g": "trend50",
@@ -134855,17 +134780,13 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 1.5,
-   "pvh": -3.5,
-   "ext": 2.6,
+   "last": 1.58,
+   "pvh": 0.0,
+   "ext": 7.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.87,
@@ -135286,7 +135207,7 @@
    "mc": 1.09,
    "mk": "EU",
    "at": "stock",
-   "ccy": "GBX",
+   "ccy": "GBP",
    "nm": "BioPharma Credit PLC USD"
   },
   "BPE.MI": {
@@ -135550,24 +135471,20 @@
   },
   "BRWM.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
-     "by": -12.4
+     "by": -11.2
     },
     {
      "g": "trend50",
-     "by": -2.0,
+     "by": -0.8,
      "note": null
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -23.8
+     "by": -22.7
     },
     {
      "g": "stage2",
@@ -135578,9 +135495,9 @@
      "by": null
     }
    ],
-   "last": 8.08,
-   "pvh": -23.8,
-   "ext": -2.0,
+   "last": 8.19,
+   "pvh": -22.7,
+   "ext": -0.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.6,
@@ -136841,13 +136758,9 @@
    "nm": "Georgia Capital Plc"
   },
   "CGT.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
@@ -137110,25 +137023,16 @@
   },
   "CLDN.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 3.81,
-   "pvh": -5.6,
-   "ext": 0.3,
+   "last": 5.92,
+   "pvh": 0.0,
+   "ext": 47.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.68,
@@ -137572,34 +137476,17 @@
    "nm": "Continental AG"
   },
   "CORD.L": {
-   "st": "dropped",
-   "gp": 1,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -1.1
-    },
-    {
-     "g": "trend50",
-     "by": -0.5,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 1.18,
-   "pvh": -7.1,
-   "ext": -0.5,
+   "last": 1.44,
+   "pvh": 0.0,
+   "ext": 18.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.29,
@@ -137918,13 +137805,9 @@
    "nm": "Croda International Plc"
   },
   "CRED-A.ST": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
@@ -138134,17 +138017,30 @@
    "nm": "CTP N.V."
   },
   "CTY.L": {
-   "st": "near_miss",
-   "gp": 5,
+   "st": "dropped",
+   "gp": 2,
    "miss": [
+    {
+     "g": "trend200",
+     "by": -1.3
+    },
+    {
+     "g": "trend50",
+     "by": -3.3,
+     "note": null
+    },
+    {
+     "g": "stage2",
+     "by": null
+    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 5.91,
-   "pvh": -2.0,
-   "ext": 0.3,
+   "last": 5.68,
+   "pvh": -5.9,
+   "ext": -3.3,
    "sec": "Finance",
    "ind": "Financial conglomerates",
    "mc": 4.13,
@@ -140168,21 +140064,17 @@
    "nm": "Edenred SA"
   },
   "EDIN.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 8.7,
-   "pvh": -1.8,
-   "ext": 0.6,
+   "last": 8.96,
+   "pvh": 0.0,
+   "ext": 3.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.47,
@@ -141566,17 +141458,8 @@
   },
   "ESCT.L": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 4,
    "miss": [
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "stage2",
      "by": null
@@ -141586,9 +141469,9 @@
      "by": null
     }
    ],
-   "last": 2.31,
-   "pvh": -5.3,
-   "ext": 3.6,
+   "last": 2.5,
+   "pvh": 0.0,
+   "ext": 11.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.1,
@@ -141793,24 +141676,12 @@
   },
   "EWI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
     {
-     "g": "trend200",
-     "by": -7.8
-    },
-    {
      "g": "trend50",
-     "by": -3.2,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -18.6
+     "by": 0,
+     "note": "10w not rising"
     },
     {
      "g": "stage2",
@@ -141821,9 +141692,9 @@
      "by": null
     }
    ],
-   "last": 2.35,
-   "pvh": -18.6,
-   "ext": -3.2,
+   "last": 2.88,
+   "pvh": -0.0,
+   "ext": 16.2,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.22,
@@ -142094,7 +141965,7 @@
   },
   "FCIT.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 4,
    "miss": [
     {
      "g": "trend50",
@@ -142102,17 +141973,13 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 3.39,
-   "pvh": -3.2,
-   "ext": 2.0,
+   "last": 3.57,
+   "pvh": 0.0,
+   "ext": 6.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 8.77,
@@ -142124,11 +141991,11 @@
   },
   "FCSS.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
-     "by": -11.3
+     "by": -7.1
     },
     {
      "g": "trend50",
@@ -142136,12 +142003,8 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -30.9
+     "by": -27.5
     },
     {
      "g": "stage2",
@@ -142152,9 +142015,9 @@
      "by": null
     }
    ],
-   "last": 2.28,
-   "pvh": -30.9,
-   "ext": 1.1,
+   "last": 2.39,
+   "pvh": -27.5,
+   "ext": 5.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.64,
@@ -142211,34 +142074,17 @@
    "nm": "FDJ United"
   },
   "FEV.L": {
-   "st": "dropped",
-   "gp": 1,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -0.5
-    },
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 4.15,
-   "pvh": -6.3,
-   "ext": 0.8,
+   "last": 4.3,
+   "pvh": -2.8,
+   "ext": 4.2,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.96,
@@ -142342,21 +142188,17 @@
    "nm": "Eiffage SA"
   },
   "FGT.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 8.93,
-   "pvh": -7.1,
-   "ext": 1.5,
+   "last": 9.63,
+   "pvh": 0.0,
+   "ext": 8.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.15,
@@ -143229,25 +143071,21 @@
   },
   "FSV.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 4,
    "miss": [
     {
      "g": "trend50",
-     "by": -0.3,
+     "by": -1.0,
      "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
     },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 4.67,
-   "pvh": -2.6,
-   "ext": -0.3,
+   "last": 4.64,
+   "pvh": -3.3,
+   "ext": -1.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.08,
@@ -143392,7 +143230,7 @@
    "miss": [
     {
      "g": "trend50",
-     "by": -3.5,
+     "by": -2.9,
      "note": null
     },
     {
@@ -143400,9 +143238,9 @@
      "by": null
     }
    ],
-   "last": 181.9,
-   "pvh": -7.4,
-   "ext": -3.5,
+   "last": 183.05,
+   "pvh": -6.8,
+   "ext": -2.9,
    "sec": "Health technology",
    "ind": "Pharmaceuticals: major",
    "mc": 49.9,
@@ -144354,25 +144192,16 @@
   },
   "GROW.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 6.69,
-   "pvh": -5.4,
-   "ext": 4.0,
+   "last": 8.73,
+   "pvh": 0.0,
+   "ext": 31.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.59,
@@ -144383,21 +144212,17 @@
    "nm": "Molten Ventures PLC"
   },
   "GSCT.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 1.91,
-   "pvh": -3.0,
-   "ext": 2.1,
+   "last": 1.97,
+   "pvh": -0.3,
+   "ext": 4.7,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.09,
@@ -144822,9 +144647,9 @@
    "st": "passer",
    "gp": 6,
    "miss": [],
-   "last": 229.4,
-   "pvh": -0.3,
-   "ext": 2.8,
+   "last": 231.0,
+   "pvh": 0.0,
+   "ext": 3.4,
    "sec": "Finance",
    "ind": "Multi-line insurance",
    "mc": 26.0,
@@ -145101,27 +144926,10 @@
   },
   "HGT.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 4,
    "miss": [
     {
-     "g": "trend200",
-     "by": -3.9
-    },
-    {
-     "g": "trend50",
-     "by": -2.2,
-     "note": null
-    },
-    {
      "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -31.5
-    },
-    {
-     "g": "stage2",
      "by": null
     },
     {
@@ -145129,9 +144937,9 @@
      "by": null
     }
    ],
-   "last": 3.67,
-   "pvh": -31.5,
-   "ext": -2.2,
+   "last": 5.38,
+   "pvh": 0.0,
+   "ext": 37.0,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 2.59,
@@ -145255,21 +145063,17 @@
    "nm": "HIAG Immobilien Holding AG"
   },
   "HICL.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 1.42,
+   "last": 1.58,
    "pvh": 0.0,
-   "ext": 3.0,
+   "ext": 13.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 3.57,
@@ -146142,24 +145946,12 @@
   },
   "IAD.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -2.0
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -9.3
     },
     {
      "g": "stage2",
@@ -146170,9 +145962,9 @@
      "by": null
     }
    ],
-   "last": 4.65,
-   "pvh": -9.3,
-   "ext": 1.3,
+   "last": 5.0,
+   "pvh": -2.4,
+   "ext": 8.1,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.34,
@@ -146276,24 +146068,16 @@
   },
   "ICGT.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -10.6
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 14.3,
-   "pvh": -10.6,
-   "ext": 2.4,
+   "last": 20.81,
+   "pvh": 0.0,
+   "ext": 42.4,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.24,
@@ -146650,13 +146434,9 @@
    "nm": "InterContinental Hotels Group PLC"
   },
   "IHP.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
@@ -146675,21 +146455,17 @@
    "nm": "IntegraFin Holdings PLC"
   },
   "III.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -40.6
+     "by": -29.8
     }
    ],
-   "last": 26.34,
-   "pvh": -40.6,
-   "ext": 2.0,
+   "last": 31.12,
+   "pvh": -29.8,
+   "ext": 18.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 39.43,
@@ -147016,9 +146792,9 @@
      "by": null
     }
    ],
-   "last": 1.43,
-   "pvh": -0.4,
-   "ext": 1.8,
+   "last": 1.51,
+   "pvh": 0.0,
+   "ext": 7.2,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 3.45,
@@ -147868,7 +147644,7 @@
   },
   "JAM.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 4,
    "miss": [
     {
      "g": "trend50",
@@ -147876,17 +147652,13 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 12.36,
-   "pvh": -1.1,
-   "ext": 2.7,
+   "last": 12.73,
+   "pvh": 0.0,
+   "ext": 5.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.74,
@@ -148075,24 +147847,20 @@
   },
   "JFJ.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
-     "by": -4.5
+     "by": -3.6
     },
     {
      "g": "trend50",
-     "by": -1.2,
+     "by": -0.3,
      "note": null
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -12.5
+     "by": -11.6
     },
     {
      "g": "stage2",
@@ -148103,9 +147871,9 @@
      "by": null
     }
    ],
-   "last": 7.51,
-   "pvh": -12.5,
-   "ext": -1.2,
+   "last": 7.58,
+   "pvh": -11.6,
+   "ext": -0.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.66,
@@ -148142,20 +147910,12 @@
   },
   "JGGI.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -1.0
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
     },
     {
      "g": "stage2",
@@ -148166,9 +147926,9 @@
      "by": null
     }
    ],
-   "last": 5.9,
-   "pvh": -7.6,
-   "ext": 0.7,
+   "last": 6.1,
+   "pvh": -4.4,
+   "ext": 3.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 4.59,
@@ -148209,24 +147969,12 @@
   },
   "JMGI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -4.8
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -13.8
     },
     {
      "g": "stage2",
@@ -148237,9 +147985,9 @@
      "by": null
     }
    ],
-   "last": 1.53,
-   "pvh": -13.8,
-   "ext": 1.6,
+   "last": 1.67,
+   "pvh": -5.8,
+   "ext": 10.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.14,
@@ -148326,13 +148074,9 @@
    "nm": "Jungheinrich AG Pref"
   },
   "JUP.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
@@ -150482,16 +150226,16 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -0.4
+     "by": -2.7
     },
     {
      "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
+     "by": -1.3,
+     "note": null
     },
     {
-     "g": "industry",
-     "by": null
+     "g": "near_high",
+     "by": -8.7
     },
     {
      "g": "stage2",
@@ -150502,9 +150246,9 @@
      "by": null
     }
    ],
-   "last": 11.92,
-   "pvh": -6.6,
-   "ext": 0.8,
+   "last": 11.65,
+   "pvh": -8.7,
+   "ext": -1.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.26,
@@ -151635,16 +151379,12 @@
   },
   "MNKS.L": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 3,
    "miss": [
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
     },
     {
      "g": "stage2",
@@ -151655,9 +151395,9 @@
      "by": null
     }
    ],
-   "last": 15.96,
-   "pvh": -5.1,
-   "ext": 3.1,
+   "last": 16.5,
+   "pvh": -1.9,
+   "ext": 6.2,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 3.38,
@@ -151669,29 +151409,16 @@
   },
   "MNTN.L": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": -0.7,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 0.02,
-   "pvh": -7.5,
-   "ext": -0.7,
+   "last": 0.03,
+   "pvh": 0.0,
+   "ext": 26.1,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.21,
@@ -152023,21 +151750,17 @@
    "nm": "M.P. Evans Group PLC"
   },
   "MRC.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 2.81,
-   "pvh": -2.6,
-   "ext": 1.9,
+   "last": 3.02,
+   "pvh": 0.0,
+   "ext": 8.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.45,
@@ -152358,21 +152081,17 @@
    "nm": "MTU Aero Engines AG"
   },
   "MUT.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 10.12,
-   "pvh": -1.6,
-   "ext": 0.7,
+   "last": 10.62,
+   "pvh": 0.0,
+   "ext": 5.1,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.29,
@@ -152459,10 +152178,19 @@
   },
   "MYI.L": {
    "st": "dropped",
-   "gp": 4,
+   "gp": 2,
    "miss": [
     {
-     "g": "industry",
+     "g": "trend200",
+     "by": -0.6
+    },
+    {
+     "g": "trend50",
+     "by": -3.0,
+     "note": null
+    },
+    {
+     "g": "stage2",
      "by": null
     },
     {
@@ -152470,9 +152198,9 @@
      "by": null
     }
    ],
-   "last": 3.77,
-   "pvh": -1.3,
-   "ext": 1.1,
+   "last": 3.6,
+   "pvh": -5.8,
+   "ext": -3.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 3.01,
@@ -153009,7 +152737,7 @@
    "miss": [
     {
      "g": "trend50",
-     "by": -1.4,
+     "by": -0.3,
      "note": null
     },
     {
@@ -153017,9 +152745,9 @@
      "by": null
     }
    ],
-   "last": 84.87,
-   "pvh": -3.9,
-   "ext": -1.4,
+   "last": 85.91,
+   "pvh": -2.8,
+   "ext": -0.3,
    "sec": "Consumer non-durables",
    "ind": "Food: major diversified",
    "mc": 255.68,
@@ -154009,37 +153737,16 @@
   },
   "OCI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -1.6
-    },
-    {
-     "g": "trend50",
-     "by": -3.1,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -12.3
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 5.0,
-   "pvh": -12.3,
-   "ext": -3.1,
+   "last": 7.91,
+   "pvh": 0.0,
+   "ext": 45.2,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.25,
@@ -154139,7 +153846,7 @@
    "miss": [
     {
      "g": "trend50",
-     "by": -6.5,
+     "by": -6.9,
      "note": null
     },
     {
@@ -154148,7 +153855,7 @@
     },
     {
      "g": "near_high",
-     "by": -21.7
+     "by": -22.1
     },
     {
      "g": "stage2",
@@ -154159,9 +153866,9 @@
      "by": null
     }
    ],
-   "last": 4.65,
-   "pvh": -21.7,
-   "ext": -6.5,
+   "last": 4.63,
+   "pvh": -22.1,
+   "ext": -6.9,
    "sec": "Process industries",
    "ind": "Textiles",
    "mc": 2.05,
@@ -154919,33 +154626,25 @@
   },
   "PCT.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -6.4
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -19.0
+     "by": -9.8
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 5.88,
-   "pvh": -19.0,
-   "ext": 3.9,
+   "last": 6.54,
+   "pvh": -9.8,
+   "ext": 14.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 9.65,
@@ -155255,11 +154954,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -16.1
+     "by": -15.5
     },
     {
      "g": "trend50",
-     "by": -6.1,
+     "by": -5.5,
      "note": null
     },
     {
@@ -155268,16 +154967,16 @@
     },
     {
      "g": "near_high",
-     "by": -54.8
+     "by": -54.5
     },
     {
      "g": "stage2",
      "by": null
     }
    ],
-   "last": 587.8,
-   "pvh": -54.8,
-   "ext": -6.1,
+   "last": 591.8,
+   "pvh": -54.5,
+   "ext": -5.5,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 23.13,
@@ -155289,11 +154988,11 @@
   },
   "PHI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
-     "by": -8.7
+     "by": -0.8
     },
     {
      "g": "trend50",
@@ -155301,12 +155000,8 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -21.3
+     "by": -14.3
     },
     {
      "g": "stage2",
@@ -155317,9 +155012,9 @@
      "by": null
     }
    ],
-   "last": 9.55,
-   "pvh": -21.3,
-   "ext": 1.7,
+   "last": 10.41,
+   "pvh": -14.3,
+   "ext": 9.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.2,
@@ -155383,9 +155078,9 @@
      "by": null
     }
    ],
-   "last": 4.19,
+   "last": 5.4,
    "pvh": 0.0,
-   "ext": 4.8,
+   "ext": 31.1,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 2.09,
@@ -155682,21 +155377,17 @@
    "nm": "Pandox AB Class B"
   },
   "PNL.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 5.57,
-   "pvh": -1.2,
-   "ext": 0.3,
+   "last": 5.61,
+   "pvh": -0.5,
+   "ext": 0.9,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 2.32,
@@ -155850,19 +155541,10 @@
   },
   "PPET.L": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 4,
    "miss": [
     {
-     "g": "trend50",
-     "by": -0.3,
-     "note": null
-    },
-    {
      "g": "industry",
-     "by": null
-    },
-    {
-     "g": "stage2",
      "by": null
     },
     {
@@ -155870,9 +155552,9 @@
      "by": null
     }
    ],
-   "last": 6.04,
-   "pvh": -4.1,
-   "ext": -0.3,
+   "last": 8.6,
+   "pvh": 0.0,
+   "ext": 36.1,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 1.19,
@@ -156112,28 +155794,16 @@
   },
   "PSH.L": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -20.5
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 39.8,
-   "pvh": -20.5,
-   "ext": 2.4,
+   "last": 61.13,
+   "pvh": 0.0,
+   "ext": 49.1,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 9.35,
@@ -156805,33 +156475,16 @@
   },
   "RCP.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": -0.0,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -8.2
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 24.15,
-   "pvh": -8.2,
-   "ext": -0.0,
+   "last": 31.23,
+   "pvh": 0.0,
+   "ext": 25.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 4.36,
@@ -157150,21 +156803,8 @@
   },
   "RICA.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 4,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -1.9
-    },
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "stage2",
      "by": null
@@ -157174,9 +156814,9 @@
      "by": null
     }
    ],
-   "last": 2.92,
-   "pvh": -6.5,
-   "ext": 0.3,
+   "last": 3.03,
+   "pvh": -3.1,
+   "ext": 3.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.2,
@@ -157496,16 +157136,12 @@
   },
   "ROLA.AS": {
    "st": "dropped",
-   "gp": 2,
+   "gp": 3,
    "miss": [
     {
      "g": "trend50",
-     "by": -0.0,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
+     "by": 0,
+     "note": "10w not rising"
     },
     {
      "g": "stage2",
@@ -157516,9 +157152,9 @@
      "by": null
     }
    ],
-   "last": 70.96,
-   "pvh": -6.4,
-   "ext": -0.0,
+   "last": 72.04,
+   "pvh": -5.0,
+   "ext": 1.7,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 4.66,
@@ -158059,21 +157695,17 @@
    "nm": "Saga plc"
   },
   "SAIN.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 5.6,
-   "pvh": -1.7,
-   "ext": 0.6,
+   "last": 5.78,
+   "pvh": 0.0,
+   "ext": 3.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.13,
@@ -158715,24 +158347,12 @@
   },
   "SDP.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -5.0
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -14.6
     },
     {
      "g": "stage2",
@@ -158743,9 +158363,9 @@
      "by": null
     }
    ],
-   "last": 7.5,
-   "pvh": -14.6,
-   "ext": 2.2,
+   "last": 8.1,
+   "pvh": -7.7,
+   "ext": 9.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.43,
@@ -158938,37 +158558,21 @@
   },
   "SEQI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 4,
    "miss": [
     {
-     "g": "trend200",
-     "by": -4.3
-    },
-    {
      "g": "trend50",
-     "by": -2.1,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -9.5
-    },
-    {
-     "g": "stage2",
-     "by": null
+     "by": 0,
+     "note": "10w not rising"
     },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 0.79,
-   "pvh": -9.5,
-   "ext": -2.1,
+   "last": 0.88,
+   "pvh": 0.0,
+   "ext": 9.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.72,
@@ -159618,12 +159222,12 @@
     },
     {
      "g": "near_high",
-     "by": -17.0
+     "by": -16.8
     }
    ],
-   "last": 192.3,
-   "pvh": -17.0,
-   "ext": 2.3,
+   "last": 192.65,
+   "pvh": -16.8,
+   "ext": 2.5,
    "sec": "Process industries",
    "ind": "Chemicals: major diversified",
    "mc": 37.19,
@@ -160087,26 +159691,16 @@
    "nm": "Emerald Horizon AG"
   },
   "SMT.L": {
-   "st": "dropped",
-   "gp": 4,
-   "miss": [
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    }
-   ],
-   "last": 16.0,
-   "pvh": -2.2,
-   "ext": 6.3,
+   "st": "passer",
+   "gp": 6,
+   "miss": [],
+   "last": 17.36,
+   "pvh": 0.0,
+   "ext": 14.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 21.59,
-   "brk": false,
+   "brk": true,
    "mk": "EU",
    "at": "stock",
    "ccy": "GBP",
@@ -160223,11 +159817,11 @@
   },
   "SOI.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
-     "by": -2.8
+     "by": -0.0
     },
     {
      "g": "trend50",
@@ -160235,12 +159829,8 @@
      "note": "10w not rising"
     },
     {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -11.0
+     "by": -8.4
     },
     {
      "g": "stage2",
@@ -160251,9 +159841,9 @@
      "by": null
     }
    ],
-   "last": 4.15,
-   "pvh": -11.0,
-   "ext": 0.6,
+   "last": 4.27,
+   "pvh": -8.4,
+   "ext": 3.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.37,
@@ -160527,42 +160117,12 @@
    "nm": "Springer Nature AG & Co. KGaA"
   },
   "SPI.L": {
-   "st": "dropped",
+   "st": "no_data",
    "gp": 0,
-   "miss": [
-    {
-     "g": "trend200",
-     "by": -98.8
-    },
-    {
-     "g": "trend50",
-     "by": -98.9,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -99.0
-    },
-    {
-     "g": "stage2",
-     "by": null
-    },
-    {
-     "g": "tradability",
-     "by": null
-    }
-   ],
-   "last": 0.03,
-   "pvh": -99.0,
-   "ext": -98.9,
+   "miss": [],
    "sec": "Health services",
    "ind": "Hospital/Nursing management",
    "mc": 1.29,
-   "brk": false,
    "mk": "EU",
    "at": "stock",
    "ccy": "GBP",
@@ -162036,24 +161596,12 @@
   },
   "TEM.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 3,
    "miss": [
-    {
-     "g": "trend200",
-     "by": -3.0
-    },
     {
      "g": "trend50",
      "by": 0,
      "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -13.5
     },
     {
      "g": "stage2",
@@ -162064,9 +161612,9 @@
      "by": null
     }
    ],
-   "last": 2.98,
-   "pvh": -13.5,
-   "ext": 1.2,
+   "last": 3.18,
+   "pvh": -7.7,
+   "ext": 7.3,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 4.1,
@@ -162209,24 +161757,16 @@
   },
   "TFG.AS": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -11.0
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 16.55,
-   "pvh": -11.0,
-   "ext": 3.6,
+   "last": 42.91,
+   "pvh": 0.0,
+   "ext": 130.6,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.12,
@@ -162275,16 +161815,16 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -1.8
+     "by": -6.0
     },
     {
      "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
+     "by": -3.9,
+     "note": null
     },
     {
-     "g": "industry",
-     "by": null
+     "g": "near_high",
+     "by": -11.4
     },
     {
      "g": "stage2",
@@ -162295,9 +161835,9 @@
      "by": null
     }
    ],
-   "last": 1.06,
-   "pvh": -7.4,
-   "ext": 0.0,
+   "last": 1.01,
+   "pvh": -11.4,
+   "ext": -3.9,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.34,
@@ -162735,10 +162275,15 @@
   },
   "TMPL.L": {
    "st": "dropped",
-   "gp": 4,
+   "gp": 3,
    "miss": [
     {
-     "g": "industry",
+     "g": "trend50",
+     "by": -3.8,
+     "note": null
+    },
+    {
+     "g": "stage2",
      "by": null
     },
     {
@@ -162746,9 +162291,9 @@
      "by": null
     }
    ],
-   "last": 4.34,
-   "pvh": -3.0,
-   "ext": 0.1,
+   "last": 4.16,
+   "pvh": -7.1,
+   "ext": -3.8,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.75,
@@ -163046,24 +162591,20 @@
   },
   "TRIG.L": {
    "st": "dropped",
-   "gp": 3,
+   "gp": 4,
    "miss": [
     {
      "g": "industry",
      "by": null
     },
     {
-     "g": "near_high",
-     "by": -9.5
-    },
-    {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 0.81,
-   "pvh": -9.5,
-   "ext": 1.5,
+   "last": 0.99,
+   "pvh": 0.0,
+   "ext": 21.3,
    "sec": "Finance",
    "ind": "Investment managers",
    "mc": 2.45,
@@ -163160,19 +162701,11 @@
   },
   "TRY.L": {
    "st": "dropped",
-   "gp": 1,
+   "gp": 3,
    "miss": [
     {
-     "g": "trend200",
-     "by": -3.9
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
      "g": "near_high",
-     "by": -19.9
+     "by": -12.5
     },
     {
      "g": "stage2",
@@ -163183,9 +162716,9 @@
      "by": null
     }
    ],
-   "last": 2.9,
-   "pvh": -19.9,
-   "ext": 0.9,
+   "last": 3.16,
+   "pvh": -12.5,
+   "ext": 9.1,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.33,
@@ -163645,30 +163178,17 @@
    "nm": "UIE PLC"
   },
   "UKW.L": {
-   "st": "dropped",
-   "gp": 2,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": -0.3,
-     "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
-    {
-     "g": "near_high",
-     "by": -10.0
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 1.18,
-   "pvh": -10.0,
-   "ext": -0.3,
+   "last": 1.31,
+   "pvh": 0.0,
+   "ext": 9.9,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 3.24,
@@ -163938,26 +163458,17 @@
    "nm": "Unibail-Rodamco-Westfield SE Stapled Secs Cons of 1 Sh Unibail Rodamco + 1 Sh WFD Unib Rod"
   },
   "USA.L": {
-   "st": "dropped",
-   "gp": 3,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "trend50",
-     "by": 0,
-     "note": "10w not rising"
-    },
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 3.9,
+   "last": 4.42,
    "pvh": 0.0,
-   "ext": 9.2,
+   "ext": 22.0,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.24,
@@ -164389,7 +163900,7 @@
   },
   "VEID.L": {
    "st": "dropped",
-   "gp": 0,
+   "gp": 1,
    "miss": [
     {
      "g": "trend200",
@@ -164399,10 +163910,6 @@
      "g": "trend50",
      "by": -0.0,
      "note": null
-    },
-    {
-     "g": "industry",
-     "by": null
     },
     {
      "g": "near_high",
@@ -165254,16 +164761,16 @@
    "miss": [
     {
      "g": "near_high",
-     "by": -26.5
+     "by": -27.3
     },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 12.0,
-   "pvh": -26.5,
-   "ext": 9.0,
+   "last": 11.88,
+   "pvh": -27.3,
+   "ext": 8.1,
    "sec": "Commercial services",
    "ind": "Miscellaneous commercial services",
    "mc": 11.33,
@@ -166050,21 +165557,17 @@
    "nm": "Wuestenrot & Wuerttembergische AG"
   },
   "WWH.L": {
-   "st": "dropped",
-   "gp": 4,
+   "st": "near_miss",
+   "gp": 5,
    "miss": [
-    {
-     "g": "industry",
-     "by": null
-    },
     {
      "g": "tradability",
      "by": null
     }
    ],
-   "last": 4.04,
-   "pvh": -2.5,
-   "ext": 2.0,
+   "last": 4.38,
+   "pvh": 0.0,
+   "ext": 9.5,
    "sec": "Miscellaneous",
    "ind": "Investment trusts",
    "mc": 1.93,
@@ -166491,11 +165994,11 @@
    "miss": [
     {
      "g": "trend200",
-     "by": -3.4
+     "by": -2.1
     },
     {
      "g": "trend50",
-     "by": -5.6,
+     "by": -4.3,
      "note": null
     },
     {
@@ -166504,7 +166007,7 @@
     },
     {
      "g": "near_high",
-     "by": -9.6
+     "by": -8.3
     },
     {
      "g": "stage2",
@@ -166515,9 +166018,9 @@
      "by": null
     }
    ],
-   "last": 10350.0,
-   "pvh": -9.6,
-   "ext": -5.6,
+   "last": 10500.0,
+   "pvh": -8.3,
+   "ext": -4.3,
    "sec": "Finance",
    "ind": "Regional banks",
    "mc": 3.66,

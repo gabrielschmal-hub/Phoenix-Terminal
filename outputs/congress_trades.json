@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-22 11:13 UTC",
+ "asof": "2026-12-23 05:39 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
- "note": "",
+ "note": "45-day disclosure lag; amounts are ranges as filed. Display and backtests scope to large caps; collection keeps every ticker a filing yields.",
  "exec_export": "2026-12-18T16:03:23.055Z",
- "ticker_count": 2090,
- "trade_count": 19733,
+ "ticker_count": 2093,
+ "trade_count": 19798,
  "tickers": {
   "ACN": [
    {
@@ -7945,6 +7945,18 @@
   ],
   "BABA": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "in_universe": true,
     "date": "2026-07-24",
     "member": "Gilbert Cisneros",
@@ -9439,6 +9451,18 @@
     "owner": "JT",
     "reported": "2026-12-15",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
    },
    {
     "in_universe": true,
@@ -19014,6 +19038,18 @@
    },
    {
     "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$15,001 - $50,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-05",
     "member": "David J. Taylor",
     "chamber": "House",
@@ -22540,6 +22576,18 @@
     "owner": "",
     "reported": "2026-12-15",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-19",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
    },
    {
     "in_universe": true,
@@ -29658,6 +29706,18 @@
   "GOOG": [
    {
     "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-16",
     "member": "Michael Rulli",
     "chamber": "House",
@@ -30616,6 +30676,30 @@
     "asset_type": "Stock",
     "owner": "",
     "reported": "2026-12-01",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$100,001 - $250,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
     "source": "House Clerk PTR"
    },
    {
@@ -34894,6 +34978,18 @@
     "source": "House Clerk PTR"
    },
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "in_universe": true,
     "date": "2026-11-04",
     "member": "Michael Rulli",
@@ -36475,6 +36571,18 @@
     "owner": "SP",
     "reported": "2026-11-21",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
    },
    {
     "in_universe": true,
@@ -43289,6 +43397,18 @@
   ],
   "GNRC": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -48839,6 +48959,18 @@
     "owner": "",
     "reported": "2026-12-01",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
    },
    {
     "in_universe": true,
@@ -58232,6 +58364,18 @@
   ],
   "ABBV": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
     "in_universe": true,
     "date": "2026-09-14",
     "member": "Pete Sessions",
@@ -60424,6 +60568,18 @@
   "KO": [
    {
     "in_universe": true,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-23",
     "member": "Debbie Dingell",
     "chamber": "House",
@@ -60432,6 +60588,18 @@
     "asset_type": "Stock",
     "owner": "",
     "reported": "2026-12-02",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
     "source": "House Clerk PTR"
    },
    {
@@ -72180,6 +72348,18 @@
     "source": "House Clerk PTR"
    },
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-06",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "in_universe": true,
     "date": "2026-10-14",
     "member": "Harriet Hageman",
@@ -73996,6 +74176,18 @@
     "owner": "",
     "reported": "2026-12-15",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-27",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
    },
    {
     "in_universe": true,
@@ -76301,6 +76493,18 @@
    }
   ],
   "HCA": [
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -86908,6 +87112,18 @@
    },
    {
     "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-09-24",
     "member": "Maria Elvira Salazar",
     "chamber": "House",
@@ -91210,6 +91426,18 @@
    }
   ],
   "BRK.B": [
+   {
+    "in_universe": false,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": false,
     "date": "2026-10-15",
@@ -101970,6 +102198,18 @@
    },
    {
     "in_universe": false,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": false,
     "date": "2026-11-19",
     "member": "Jonathan Jackson",
     "chamber": "House",
@@ -104385,6 +104625,18 @@
    }
   ],
   "CRM": [
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-09-24",
@@ -118703,6 +118955,30 @@
    },
    {
     "in_universe": true,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-10-26",
     "member": "Josh Gottheimer",
     "chamber": "House",
@@ -122378,6 +122654,18 @@
    }
   ],
   "DVN": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-27",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
    {
     "in_universe": true,
     "date": "2026-09-23",
@@ -151522,6 +151810,18 @@
   ],
   "SYY": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-06",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -163293,6 +163593,18 @@
     "ptr": "8025fb1f-7af2-4781-8bfc-4e6baa319996"
    },
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-27",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
     "in_universe": true,
     "date": "2026-11-20",
     "member": "Gilbert Cisneros",
@@ -164220,6 +164532,18 @@
     "owner": "",
     "reported": "2026-12-15",
     "source": "House Clerk PTR"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
    },
    {
     "in_universe": true,
@@ -176963,6 +177287,30 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-06",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-08-27",
     "reported": "2026-09-11",
     "side": "sell",
@@ -185502,6 +185850,18 @@
     "source": "House Clerk PTR"
    },
    {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -187823,6 +188183,18 @@
   ],
   "COF": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -188294,6 +188666,18 @@
    }
   ],
   "CTAS": [
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -190961,6 +191345,18 @@
   ],
   "MSI": [
    {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-19",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -193463,6 +193859,42 @@
    }
   ],
   "TRV": [
+   {
+    "in_universe": true,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -196363,6 +196795,18 @@
    }
   ],
   "MNST": [
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-07-17",
@@ -213097,6 +213541,42 @@
   ],
   "CASY": [
    {
+    "in_universe": true,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
     "member": "Donald J. Trump",
     "title": "President of the United States",
     "chamber": "Executive",
@@ -213841,6 +214321,18 @@
    }
   ],
   "ECL": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-05",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -227017,6 +227509,30 @@
   "SPCX": [
    {
     "in_universe": true,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
     "date": "2026-11-17",
     "member": "William R. Timmons",
     "chamber": "House",
@@ -238375,6 +238891,18 @@
    }
   ],
   "LUMN": [
+   {
+    "in_universe": true,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
    {
     "member": "Donald J. Trump",
     "title": "President of the United States",
@@ -258281,6 +258809,30 @@
   "HONA": [
    {
     "in_universe": false,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": false,
+    "date": "2026-11-06",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": false,
     "date": "2026-09-29",
     "member": "Carol Devine Miller",
     "chamber": "House",
@@ -258582,6 +259134,18 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-09-09",
     "reported": "2026-10-21",
     "side": "sell",
@@ -258646,6 +259210,18 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-06-25",
     "reported": "2026-07-13",
     "side": "sell",
@@ -258669,6 +259245,18 @@
    }
   ],
   "RNWGX": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -258698,6 +259286,18 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-05-27",
     "reported": "2026-06-16",
     "side": "sell",
@@ -258721,6 +259321,18 @@
    }
   ],
   "EFA": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -258773,6 +259385,18 @@
    }
   ],
   "GEM": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -258891,6 +259515,30 @@
    }
   ],
   "SPYM": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-27",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -263490,6 +264138,18 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-09-09",
     "reported": "2026-10-21",
     "side": "buy",
@@ -263525,6 +264185,18 @@
    }
   ],
   "CMBS": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -263729,6 +264401,18 @@
    }
   ],
   "GIGB": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
    {
     "member": "John Boozman",
     "chamber": "Senate",
@@ -265490,6 +266174,18 @@
    {
     "member": "John Boozman",
     "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "faa857d3-c22a-44c7-ad42-79020a0f256c"
+   },
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
     "date": "2026-10-21",
     "reported": "2026-11-17",
     "side": "buy",
@@ -265678,6 +266374,30 @@
   "ANT": [
    {
     "in_universe": false,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": false,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": false,
     "date": "2026-11-19",
     "member": "John James",
     "chamber": "House",
@@ -265702,17 +266422,83 @@
     "reported": "2026-12-18",
     "source": "House Clerk PTR"
    }
+  ],
+  "SEIC": [
+   {
+    "in_universe": true,
+    "date": "2026-11-27",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-25",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-11-20",
+    "member": "Jared Moskowitz",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "DC",
+    "reported": "2026-12-21",
+    "source": "House Clerk PTR"
+   }
+  ],
+  "DALCX": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   }
+  ],
+  "MDY": [
+   {
+    "member": "John Boozman",
+    "chamber": "Senate",
+    "date": "2026-11-10",
+    "reported": "2026-12-22",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "owner": "Joint",
+    "asset_type": "Stock",
+    "source": "Senate eFD",
+    "ptr": "9285785f-5c74-4160-b9cb-6a3d8d364f9f"
+   }
   ]
  },
  "status": {
-  "written": "2026-12-22",
+  "written": "2026-12-23",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
-    "rows": 10317,
-    "last_30d": 60,
+    "rows": 10349,
+    "last_30d": 73,
     "newest_tx": "2026-12-11",
-    "newest_filed": "2026-12-18"
+    "newest_filed": "2026-12-21"
    },
    "OGE 278-T via Open Cabinet": {
     "rows": 8376,
@@ -265721,10 +266507,10 @@
     "newest_filed": "2026-11-01"
    },
    "Senate eFD": {
-    "rows": 1040,
-    "last_30d": 1,
+    "rows": 1073,
+    "last_30d": 5,
     "newest_tx": "2026-12-01",
-    "newest_filed": "2026-12-15"
+    "newest_filed": "2026-12-22"
    }
   },
   "quiet": [

@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-22 11:39 UTC",
- "date": "2026-12-22",
+ "asof": "2026-12-23 06:08 UTC",
+ "date": "2026-12-23",
  "summary": {
   "pass": 33,
   "warn": 3,
@@ -11,84 +11,84 @@
    "id": "file.ic_screen",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_screen.json as of 2026-12-22",
+   "detail": "outputs/ic_screen.json as of 2026-12-23",
    "where": "step ic_screen"
   },
   {
    "id": "file.ic_universe",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_universe.json as of 2026-12-22",
+   "detail": "outputs/ic_universe.json as of 2026-12-23",
    "where": "step mme_chains"
   },
   {
    "id": "file.ic_hist",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_hist.json as of 2026-12-22",
+   "detail": "outputs/ic_hist.json as of 2026-12-23",
    "where": "step ic_screen (_ic_hist)"
   },
   {
    "id": "file.dossier",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/dossier.json as of 2026-12-22",
+   "detail": "outputs/dossier.json as of 2026-12-23",
    "where": "step dossier"
   },
   {
    "id": "file.calendar",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/calendar.json as of 2026-12-22",
+   "detail": "outputs/calendar.json as of 2026-12-23",
    "where": "step calendar"
   },
   {
    "id": "file.mme_map",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/mme_map.json as of 2026-12-22",
+   "detail": "outputs/mme_map.json as of 2026-12-23",
    "where": "step mme_map"
   },
   {
    "id": "file.ic_screen_b",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_screen_b.json as of 2026-12-22",
+   "detail": "outputs/ic_screen_b.json as of 2026-12-23",
    "where": "step ic_screen_b"
   },
   {
    "id": "file.iv_em",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/iv_em.json as of 2026-12-22",
+   "detail": "outputs/iv_em.json as of 2026-12-23",
    "where": "step iv_em"
   },
   {
    "id": "file.macro",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/macro.json as of 2026-12-22",
+   "detail": "outputs/macro.json as of 2026-12-23",
    "where": "step macro"
   },
   {
    "id": "file.gex",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/gex.json as of 2026-12-22",
+   "detail": "outputs/gex.json as of 2026-12-23",
    "where": "step gex"
   },
   {
    "id": "file.dayscore",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/dayscore.json as of 2026-12-22",
+   "detail": "outputs/dayscore.json as of 2026-12-23",
    "where": "step dayscore"
   },
   {
    "id": "mme_map.chains",
    "area": "data",
    "status": "pass",
-   "detail": "dealer map computed on the 2026-12-22 option chains (0 days old)",
+   "detail": "dealer map computed on the 2026-12-23 option chains (0 days old)",
    "where": "steps mme_chains \u2192 mme_map (a run that never committed leaves the map on old chains)"
   },
   {
@@ -116,14 +116,14 @@
    "id": "screen.rules",
    "area": "options",
    "status": "pass",
-   "detail": "27 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
+   "detail": "25 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
    "where": "run_ic_screen (outputs/ic_screen.json)"
   },
   {
    "id": "screen.proposed",
    "area": "options",
    "status": "pass",
-   "detail": "3 proposed of 27 winners",
+   "detail": "4 proposed of 25 winners",
    "where": "run_ic_screen"
   },
   {
@@ -144,7 +144,7 @@
    "id": "forward.marked",
    "area": "forward test",
    "status": "pass",
-   "detail": "137 of 137 open trades marked for 2026-12-22 (0 opened today)",
+   "detail": "137 of 137 open trades marked for 2026-12-23 (0 opened today)",
    "where": "run_ic_record step 3a"
   },
   {
@@ -165,35 +165,35 @@
    "id": "decisions.logged",
    "area": "learning",
    "status": "pass",
-   "detail": "132 options decisions logged for 2026-12-22",
+   "detail": "159 options decisions logged for 2026-12-23",
    "where": "run_ic_record (decisions table)"
   },
   {
    "id": "forward.recap",
    "area": "forward test",
    "status": "pass",
-   "detail": "recap of 227 trades, 161 closed at their planned exit",
+   "detail": "recap of 227 trades, 162 closed at their planned exit",
    "where": "run_ic_recap"
   },
   {
    "id": "news",
    "area": "data",
    "status": "pass",
-   "detail": "211 Finnhub calls, 175/210 names with news, 0 failed",
+   "detail": "211 Finnhub calls, 182/210 names with news, 0 failed",
    "where": "run_news (Finnhub)"
   },
   {
    "id": "auto_brief",
    "area": "brief",
    "status": "pass",
-   "detail": "auto brief for 2026-12-22",
+   "detail": "auto brief for 2026-12-23",
    "where": "run_auto_brief"
   },
   {
    "id": "portfolios.inputs",
    "area": "portfolios",
    "status": "pass",
-   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 3",
+   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 4",
    "where": "run_portfolios (stocks.json trade/invest books, ic_screen proposed, Supabase portfolios)"
   },
   {
@@ -207,7 +207,7 @@
    "id": "portfolios.fx",
    "area": "portfolios",
    "status": "pass",
-   "detail": "EURUSD 1.0681 from yahoo",
+   "detail": "EURUSD 1.0707 from yahoo",
    "where": "_fx_usd_rates (Yahoo)"
   },
   {
@@ -256,7 +256,7 @@
    "id": "heartbeats",
    "area": "pipeline",
    "status": "warn",
-   "detail": "35 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 165 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 257 rows lacked 22 sessions of history \u00b7 log 2026- | fast: 104/95 ok \u00b7 failed: CSPX.L: HTTP 403 | mme_chains: 159/159 names \u00b7 96572 contracts \u00b7 failed 0 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 88} \u00b7 from Yahoo 105 \u00b7 stal | iv_em: 160 requested (160 tier A) \u00b7 0 straddle \u00b7 0 iv-proxy \u00b7 0 no chain \u00b7 160 failures \u00b7 995 on file \u00b7 137s | senate_efd: 13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH B",
+   "detail": "31 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 185 were missing context",
    "where": "heartbeats table"
   }
  ]

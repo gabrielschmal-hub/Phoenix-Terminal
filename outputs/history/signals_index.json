@@ -1,7 +1,7 @@
 {
  "schema": "phoenix.signals.index/1",
- "asof": "2026-12-22 11:10 UTC",
- "days": 96,
+ "asof": "2026-12-23 05:34 UTC",
+ "days": 97,
  "first": "2026-08-10",
  "last": null,
  "log": [
@@ -666,6 +666,13 @@
   {
    "date": "2026-12-22",
    "file": "signals_2026-12-22.json",
+   "trade": 368,
+   "invest": 71,
+   "regime": "NO_CLEAR"
+  },
+  {
+   "date": "2026-12-23",
+   "file": "signals_2026-12-23.json",
    "trade": 368,
    "invest": 71,
    "regime": "NO_CLEAR"

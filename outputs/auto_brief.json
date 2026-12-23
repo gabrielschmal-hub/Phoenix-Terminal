@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-22 11:36 UTC",
- "date": "2026-12-22",
+ "asof": "2026-12-23 06:02 UTC",
+ "date": "2026-12-23",
  "parser": "phoenix-auto",
  "headline": "S&P 500 +0.56%: energy strongest at +1.51%",
  "standfirst": "The market dial reads 55/100 (caution): SPX dealer gamma negative: dealers amplify moves; SPX vs 200-day below its 200-day: a downtrend; SPX vs 50-day below its 50-day. No position needs action today.",
@@ -9,13 +9,13 @@
   "items": [
    {
     "tag": "1",
-    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.64</b>.",
+    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.35</b>.",
     "tone": "",
     "when": ""
    },
    {
     "tag": "2",
-    "html": "<b>Biggest moves Phoenix follows:</b> <b>ALAB</b> -6.70%; <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79% \u2014 1 initiation.",
+    "html": "<b>Biggest moves Phoenix follows:</b> <b>ALAB</b> -6.70%; <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79%.",
     "tone": "",
     "when": ""
    },
@@ -27,7 +27,7 @@
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (21 stories), Tech & AI (14 stories), Oil & energy (5 stories), China & trade (5 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (31 stories), Tech & AI (19 stories), Oil & energy (8 stories), China & trade (5 stories).",
     "tone": "",
     "when": ""
    }
@@ -94,29 +94,29 @@
  },
  "macro": {
   "kicker": "The macro",
-  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.64."
+  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.35."
  },
  "screener": {
   "kicker": "The screener",
   "items": [
    {
     "tag": "OPT",
-    "ticker": "KRE",
-    "html": "<b>KRE</b> Mar19 \u221263C +69C \u00b7 1.53 \u2014 EV 5.9%, 4.1% at the conservative vol",
+    "ticker": "WMT",
+    "html": "<b>WMT</b> IC Feb19 120/130 \u00b110 \u00b7 44% \u2014 EV 15.4%, 0.3% at the conservative vol",
+    "tone": "",
+    "when": ""
+   },
+   {
+    "tag": "OPT",
+    "ticker": "KO",
+    "html": "<b>KO</b> Jan29 \u221294C +100C \u00b7 1.66 \u2014 EV 5.8%, 3.0% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
     "ticker": "NFLX",
-    "html": "<b>NFLX</b> Jan22 \u221262P +53P \u00b7 2.37 \u2014 EV 5.7%, 4.9% at the conservative vol",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "OPT",
-    "ticker": "BA",
-    "html": "<b>BA</b> Jan29 \u2212165C +180C \u00b7 4.13 \u2014 EV 1.9%, 1.9% at the conservative vol; news: 1 upgrade (Army); 1 initiation",
+    "html": "<b>NFLX</b> Jan22 \u221260P +55P \u00b7 1.30 \u2014 EV 3.5%, 2.5% at the conservative vol",
     "tone": "",
     "when": ""
    },
@@ -150,7 +150,7 @@
    {
     "tag": "GOOG",
     "ticker": "GOOG",
-    "html": "+2.61% on the day; chart bearish",
+    "html": "+2.61% on the day; chart bearish; M&A: $3 billion reported",
     "tone": "",
     "when": ""
    }
@@ -158,20 +158,26 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (21), Tech & AI (14), Oil & energy (5), China & trade (5), Inflation (4), Earnings season (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (31), Tech & AI (19), Oil & energy (8), China & trade (5), Inflation (5), Jobs & growth (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
    {
+    "tag": "NEW",
+    "html": "New on the options list: AAPL, KO, WMT",
+    "tone": "",
+    "when": ""
+   },
+   {
     "tag": "OFF",
-    "html": "Off the options list: BAC",
+    "html": "Off the options list: BA, KRE",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TEST",
-    "html": "Options forward test: this week <b>+$4,255</b>, this month <b>\u2212$7,495</b>; 161 closed at plan.",
+    "html": "Options forward test: this week <b>+$5,505</b>, this month <b>\u2212$6,244</b>; 162 closed at plan.",
     "tone": "",
     "when": ""
    }
@@ -181,18 +187,19 @@
   "kicker": "What would change this",
   "note": "The dial moving into stress (risk-on \u2265 70, caution 45\u201369, stress < 45). Inputs: macro regime, SPX dealer gamma, VIX level and curve, SPX against its 50- and 200-day."
  },
- "ondeck": "Wed 23 Dec PCE inflation; Wed 23 Dec GDP Q3 (third); Thu 24 Dec Early close 13:00 ET \u00b7 Christmas Eve; Fri 25 Dec Market closed \u00b7 Christmas",
+ "ondeck": "Wed 23 Dec PCE inflation; Wed 23 Dec GDP Q3 (third); Thu 24 Dec Early close 13:00 ET \u00b7 Christmas Eve; Fri 25 Dec Market closed \u00b7 Christmas; Wed 30 Dec FOMC minutes",
  "sources": {
   "prices": "Yahoo daily bars (Phoenix)",
-  "news": "Finnhub (free tier), 175 names with news, condensed by rules",
+  "news": "Finnhub (free tier), 182 names with news, condensed by rules",
   "data": "dossier, market dial, ledger, locked book, options screen, forward-test recap"
  },
  "_state": {
   "dial": 55,
   "proposed": [
-   "BA",
-   "KRE",
-   "NFLX"
+   "AAPL",
+   "KO",
+   "NFLX",
+   "WMT"
   ]
  }
 }

@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22 11:36 UTC",
+ "asof": "2026-12-23 06:03 UTC",
  "count": 44,
  "tickers": {
   "AAPL": {
@@ -149,7 +149,7 @@
      "rev_yoy": 11.7
     }
    ],
-   "pe": 38.1,
+   "pe": 38.0,
    "ratings": {
     "strong_buy": 6,
     "buy": 20,
@@ -170,12 +170,12 @@
     "div_yield": 0.33,
     "recommendation": "buy",
     "target_mean": 350.33212,
-    "forward_pe": 32.347675
+    "forward_pe": 32.30322
    },
    "quote": {
-    "last": 342.01,
-    "prev": 337.76,
-    "mcap_B": 4970.15
+    "last": 341.54,
+    "prev": 342.01,
+    "mcap_B": 4963.32
    }
   },
   "ALAB": {
@@ -289,7 +289,7 @@
      "rev_yoy": 93.9
     }
    ],
-   "pe": 88.7,
+   "pe": 82.4,
    "ratings": {
     "strong_buy": 7,
     "buy": 14,
@@ -310,12 +310,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 326.30112,
-    "forward_pe": 30.956495
+    "forward_pe": 28.69581
    },
    "quote": {
-    "last": 224.49,
-    "prev": 240.62,
-    "mcap_B": 39.24
+    "last": 208.36,
+    "prev": 224.49,
+    "mcap_B": 36.42
    }
   },
   "AMD": {
@@ -465,7 +465,7 @@
      "rev_yoy": 44.7
     }
    ],
-   "pe": 107.9,
+   "pe": 101.6,
    "ratings": {
     "strong_buy": 5,
     "buy": 42,
@@ -485,13 +485,13 @@
     "employees": 31000,
     "div_yield": 0.0,
     "recommendation": "strong_buy",
-    "target_mean": 643.1306,
-    "forward_pe": 28.679752
+    "target_mean": 643.3347,
+    "forward_pe": 27.015562
    },
    "quote": {
-    "last": 504.94,
-    "prev": 512.84,
-    "mcap_B": 835.71
+    "last": 475.64,
+    "prev": 504.94,
+    "mcap_B": 787.22
    }
   },
   "AMZN": {
@@ -641,7 +641,7 @@
      "rev_yoy": 12.1
     }
    ],
-   "pe": 21.8,
+   "pe": 22.1,
    "ratings": {
     "strong_buy": 14,
     "buy": 46,
@@ -662,12 +662,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 327.2036,
-    "forward_pe": 24.66484
+    "forward_pe": 24.95849
    },
    "quote": {
-    "last": 269.62,
-    "prev": 264.38,
-    "mcap_B": 2915.44
+    "last": 272.83,
+    "prev": 269.62,
+    "mcap_B": 2950.15
    }
   },
   "ARM": {
@@ -781,7 +781,7 @@
      "rev_yoy": 20.1
     }
    ],
-   "pe": 226.7,
+   "pe": 215.1,
    "ratings": {
     "strong_buy": 8,
     "buy": 22,
@@ -802,12 +802,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 264.905,
-    "forward_pe": 63.73029
+    "forward_pe": 60.47591
    },
    "quote": {
-    "last": 197.2,
-    "prev": 195.25,
-    "mcap_B": 211.0
+    "last": 187.13,
+    "prev": 197.2,
+    "mcap_B": 200.23
    }
   },
   "AVGO": {
@@ -957,7 +957,7 @@
      "rev_yoy": 96.7
     }
    ],
-   "pe": 42.9,
+   "pe": 41.8,
    "ratings": {
     "strong_buy": 8,
     "buy": 40,
@@ -978,12 +978,12 @@
     "div_yield": 0.74,
     "recommendation": "strong_buy",
     "target_mean": 502.06512,
-    "forward_pe": 12.976593
+    "forward_pe": 12.624417
    },
    "quote": {
-    "last": 399.79,
-    "prev": 390.33,
-    "mcap_B": 1912.59
+    "last": 388.94,
+    "prev": 399.79,
+    "mcap_B": 1860.68
    }
   },
   "BAC": {
@@ -1133,7 +1133,7 @@
      "rev_yoy": 6.7
     }
    ],
-   "pe": 11.1,
+   "pe": 11.0,
    "ratings": {
     "strong_buy": 5,
     "buy": 16,
@@ -1154,12 +1154,12 @@
     "div_yield": 2.78,
     "recommendation": "buy",
     "target_mean": 61.19565,
-    "forward_pe": 9.089676
+    "forward_pe": 9.017966
    },
    "quote": {
-    "last": 46.9,
-    "prev": 46.56,
-    "mcap_B": 323.62
+    "last": 46.53,
+    "prev": 46.9,
+    "mcap_B": 321.07
    }
   },
   "BETA": {
@@ -1330,12 +1330,12 @@
     "div_yield": 0.0,
     "recommendation": "none",
     "target_mean": 31.33333,
-    "forward_pe": -7.1017694
+    "forward_pe": -6.9557524
    },
    "quote": {
-    "last": 16.05,
-    "prev": 15.71,
-    "mcap_B": 3.77
+    "last": 15.72,
+    "prev": 16.05,
+    "mcap_B": 3.69
    }
   },
   "CRWD": {
@@ -1449,7 +1449,7 @@
      "rev_yoy": 25.6
     }
    ],
-   "pe": 2134.3,
+   "pe": 2112.2,
    "ratings": {
     "strong_buy": 8,
     "buy": 33,
@@ -1470,12 +1470,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 257.894,
-    "forward_pe": 154.31703
+    "forward_pe": 152.71434
    },
    "quote": {
-    "last": 256.12,
-    "prev": 255.14,
-    "mcap_B": 263.96
+    "last": 253.46,
+    "prev": 256.12,
+    "mcap_B": 261.22
    }
   },
   "CVS": {
@@ -1646,12 +1646,12 @@
     "div_yield": 3.4,
     "recommendation": "strong_buy",
     "target_mean": 109.19077,
-    "forward_pe": 9.0681925
+    "forward_pe": 9.075069
    },
    "quote": {
-    "last": 79.11,
-    "prev": 79.01,
-    "mcap_B": 101.22
+    "last": 79.17,
+    "prev": 79.11,
+    "mcap_B": 101.3
    }
   },
   "DELL": {
@@ -1765,7 +1765,7 @@
      "rev_yoy": 87.5
     }
    ],
-   "pe": 14.8,
+   "pe": 14.5,
    "ratings": {
     "strong_buy": 5,
     "buy": 15,
@@ -1786,12 +1786,12 @@
     "div_yield": 0.72,
     "recommendation": "buy",
     "target_mean": 474.65384,
-    "forward_pe": 10.182631
+    "forward_pe": 9.983376
    },
    "quote": {
-    "last": 355.68,
-    "prev": 354.25,
-    "mcap_B": 221.78
+    "last": 348.72,
+    "prev": 355.68,
+    "mcap_B": 217.44
    }
   },
   "EPD": {
@@ -1941,7 +1941,7 @@
      "rev_yoy": 49.3
     }
    ],
-   "pe": 12.1,
+   "pe": 12.2,
    "ratings": {
     "strong_buy": 3,
     "buy": 7,
@@ -1962,12 +1962,12 @@
     "div_yield": 6.18,
     "recommendation": "buy",
     "target_mean": 41.66667,
-    "forward_pe": 11.703395
+    "forward_pe": 11.772796
    },
    "quote": {
-    "last": 37.1,
-    "prev": 36.99,
-    "mcap_B": 80.01
+    "last": 37.32,
+    "prev": 37.1,
+    "mcap_B": 80.48
    }
   },
   "FTNT": {
@@ -2117,7 +2117,7 @@
      "rev_yoy": 20.5
     }
    ],
-   "pe": 63.8,
+   "pe": 64.3,
    "ratings": {
     "strong_buy": 3,
     "buy": 6,
@@ -2138,12 +2138,12 @@
     "div_yield": 0.0,
     "recommendation": "hold",
     "target_mean": 154.52081,
-    "forward_pe": 50.01512
+    "forward_pe": 50.42523
    },
    "quote": {
-    "last": 195.13,
-    "prev": 189.82,
-    "mcap_B": 143.36
+    "last": 196.73,
+    "prev": 195.13,
+    "mcap_B": 144.54
    }
   },
   "GE": {
@@ -2293,7 +2293,7 @@
      "rev_yoy": 15.9
     }
    ],
-   "pe": 39.0,
+   "pe": 39.9,
    "ratings": {
     "strong_buy": 3,
     "buy": 17,
@@ -2314,12 +2314,12 @@
     "div_yield": 0.57,
     "recommendation": "strong_buy",
     "target_mean": 377.36365,
-    "forward_pe": 37.445248
+    "forward_pe": 37.31026
    },
    "quote": {
-    "last": 349.22,
-    "prev": 339.44,
-    "mcap_B": 360.87
+    "last": 347.91,
+    "prev": 349.22,
+    "mcap_B": 359.51
    }
   },
   "GOOG": {
@@ -2490,12 +2490,12 @@
     "div_yield": 0.32,
     "recommendation": "strong_buy",
     "target_mean": 389.2,
-    "forward_pe": 18.564928
+    "forward_pe": 18.574669
    },
    "quote": {
-    "last": 285.87,
-    "prev": 278.61,
-    "mcap_B": 3514.49
+    "last": 286.02,
+    "prev": 285.87,
+    "mcap_B": 3516.33
    }
   },
   "HOOD": {
@@ -2627,7 +2627,7 @@
      "rev_yoy": 32.3
     }
    ],
-   "pe": 34.6,
+   "pe": 34.5,
    "ratings": {
     "strong_buy": 6,
     "buy": 20,
@@ -2648,12 +2648,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 115.90844,
-    "forward_pe": 23.202753
+    "forward_pe": 23.283134
    },
    "quote": {
-    "last": 75.05,
-    "prev": 73.14,
-    "mcap_B": 67.58
+    "last": 75.31,
+    "prev": 75.05,
+    "mcap_B": 67.82
    }
   },
   "IBIT": {
@@ -2672,8 +2672,8 @@
     "forward_pe": null
    },
    "quote": {
-    "last": 25.27,
-    "prev": 25.82,
+    "last": 26.59,
+    "prev": 25.27,
     "mcap_B": null
    }
   },
@@ -2842,15 +2842,15 @@
     "exchange": "NYQ",
     "summary": "International Business Machines Corporation, together with its subsidiaries, provides integrated solutions and services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates through Software, Consulting, Infrastructure, and Financing segments. The Software segment offers hybrid cloud and AI platforms that allow clients to realize their digital and AI transformations across the applications, data, and environments in which they operate. The Consulting segment delivers strategy and technology services and intelligent operations, providing business transformation, technology implementation, managed services, application modernization, and AI-powered solutions. The Infrastructure segment provides on-premises and cloud-based server, and storage solutions, as well as life-cycle services for hybrid cloud infrastructure deployment. The Financing segment offers client and commercial financing, and facilitates IBM clients' acquisition of hardware, software, and services. It operates a data streaming platform. The company has partnerships with various companies, including hyperscalers, service providers, global system integrators, and software and hardware vendors that include Adobe, Amazon Web Services, Microsoft, Oracle, Salesforce, Samsung Electronics and SAP, and others. It also has a collaboration with Arm Holdings plc to develop new dual-architecture hardware for AI and data intensive workloads; partnership with three.ws to advance ai-powered 3d agent technology; and collaboration with Lightwell to help strengthen open source software supply chain. Additionally, it offers operational resilience, logistics, and future-ready technology to the UK Ministry of Defence through Team ORION. The company was formerly known as Computing-Tabulating-Recording Co. and changed its name to International Business Machines Corporation in 1924. International Business Machines Corporation was incorporated in 1911 and is headquartered in Armonk, New York.",
     "employees": 264300,
-    "div_yield": 2.5,
+    "div_yield": 2.4,
     "recommendation": "buy",
     "target_mean": 276.35376,
-    "forward_pe": 21.22664
+    "forward_pe": 21.175356
    },
    "quote": {
-    "last": 281.44,
-    "prev": 276.58,
-    "mcap_B": 265.99
+    "last": 280.76,
+    "prev": 281.44,
+    "mcap_B": 265.35
    }
   },
   "INFQ": {
@@ -3003,12 +3003,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 17.875,
-    "forward_pe": -33.035122
+    "forward_pe": -29.937094
    },
    "quote": {
-    "last": 10.45,
-    "prev": 10.44,
-    "mcap_B": 2.36
+    "last": 9.47,
+    "prev": 10.45,
+    "mcap_B": 2.14
    }
   },
   "INTC": {
@@ -3179,12 +3179,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 86.80952,
-    "forward_pe": 32.9987
+    "forward_pe": 31.699934
    },
    "quote": {
-    "last": 59.2,
-    "prev": 58.8,
-    "mcap_B": 314.65
+    "last": 56.87,
+    "prev": 59.2,
+    "mcap_B": 302.26
    }
   },
   "IONQ": {
@@ -3334,7 +3334,7 @@
      "rev_yoy": 334.6
     }
    ],
-   "pe": 20.9,
+   "pe": 21.0,
    "ratings": {
     "strong_buy": 1,
     "buy": 12,
@@ -3355,12 +3355,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 53.45667,
-    "forward_pe": -25.146626
+    "forward_pe": -22.696512
    },
    "quote": {
-    "last": 36.23,
-    "prev": 36.72,
-    "mcap_B": 16.77
+    "last": 32.7,
+    "prev": 36.23,
+    "mcap_B": 15.14
    }
   },
   "LRCX": {
@@ -3474,7 +3474,7 @@
      "rev_yoy": 23.8
     }
    ],
-   "pe": 28.5,
+   "pe": 26.8,
    "ratings": {
     "strong_buy": 5,
     "buy": 25,
@@ -3494,13 +3494,13 @@
     "employees": 24300,
     "div_yield": 0.66,
     "recommendation": "strong_buy",
-    "target_mean": 330.06668,
-    "forward_pe": 15.601049
+    "target_mean": 327.23334,
+    "forward_pe": 14.699089
    },
    "quote": {
-    "last": 191.13,
-    "prev": 197.18,
-    "mcap_B": 238.75
+    "last": 180.08,
+    "prev": 191.13,
+    "mcap_B": 224.95
    }
   },
   "MDA": {
@@ -3650,7 +3650,7 @@
      "rev_yoy": 21.5
     }
    ],
-   "pe": 60.0,
+   "pe": 58.2,
    "ratings": {
     "strong_buy": 8,
     "buy": 7,
@@ -3670,13 +3670,13 @@
     "employees": 4000,
     "div_yield": 0.0,
     "recommendation": "buy",
-    "target_mean": 41.706306,
-    "forward_pe": 25.725838
+    "target_mean": 41.692947,
+    "forward_pe": 24.959959
    },
    "quote": {
-    "last": 33.59,
-    "prev": 32.13,
-    "mcap_B": 5.45
+    "last": 32.59,
+    "prev": 33.59,
+    "mcap_B": 5.29
    }
   },
   "META": {
@@ -3826,7 +3826,7 @@
      "rev_yoy": 26.1
     }
    ],
-   "pe": 24.6,
+   "pe": 25.0,
    "ratings": {
     "strong_buy": 11,
     "buy": 46,
@@ -3846,13 +3846,13 @@
     "employees": 66775,
     "div_yield": 0.3,
     "recommendation": "strong_buy",
-    "target_mean": 841.3071,
-    "forward_pe": 20.318645
+    "target_mean": 840.88336,
+    "forward_pe": 20.587221
    },
    "quote": {
-    "last": 722.49,
-    "prev": 712.46,
-    "mcap_B": 1846.86
+    "last": 732.04,
+    "prev": 722.49,
+    "mcap_B": 1871.27
    }
   },
   "MNST": {
@@ -4002,7 +4002,7 @@
      "rev_yoy": 16.7
     }
    ],
-   "pe": 39.6,
+   "pe": 40.5,
    "ratings": {
     "strong_buy": 3,
     "buy": 14,
@@ -4023,12 +4023,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 50.4,
-    "forward_pe": 33.532665
+    "forward_pe": 34.263813
    },
    "quote": {
-    "last": 43.57,
-    "prev": 44.3,
-    "mcap_B": 85.29
+    "last": 44.52,
+    "prev": 43.57,
+    "mcap_B": 87.15
    }
   },
   "MRVL": {
@@ -4142,7 +4142,7 @@
      "rev_yoy": 27.6
     }
    ],
-   "pe": 109.3,
+   "pe": 101.0,
    "ratings": {
     "strong_buy": 7,
     "buy": 30,
@@ -4163,12 +4163,12 @@
     "div_yield": 0.14,
     "recommendation": "strong_buy",
     "target_mean": 254.8569,
-    "forward_pe": 20.211847
+    "forward_pe": 18.66678
    },
    "quote": {
-    "last": 174.9,
-    "prev": 175.2,
-    "mcap_B": 157.29
+    "last": 161.53,
+    "prev": 174.9,
+    "mcap_B": 145.26
    }
   },
   "MSFT": {
@@ -4318,7 +4318,7 @@
      "rev_yoy": 18.8
     }
    ],
-   "pe": 23.9,
+   "pe": 24.0,
    "ratings": {
     "strong_buy": 14,
     "buy": 41,
@@ -4339,12 +4339,12 @@
     "div_yield": 0.89,
     "recommendation": "strong_buy",
     "target_mean": 634.13947,
-    "forward_pe": 18.935265
+    "forward_pe": 18.941456
    },
    "quote": {
-    "last": 458.76,
-    "prev": 452.15,
-    "mcap_B": 3406.84
+    "last": 458.91,
+    "prev": 458.76,
+    "mcap_B": 3407.95
    }
   },
   "MU": {
@@ -4458,7 +4458,7 @@
      "rev_yoy": 345.7
     }
    ],
-   "pe": 7.2,
+   "pe": 7.0,
    "ratings": {
     "strong_buy": 9,
     "buy": 33,
@@ -4479,12 +4479,12 @@
     "div_yield": 0.07,
     "recommendation": "strong_buy",
     "target_mean": 1298.6888,
-    "forward_pe": 3.877599
+    "forward_pe": 3.7615962
    },
    "quote": {
-    "last": 800.0,
-    "prev": 806.37,
-    "mcap_B": 904.52
+    "last": 773.915,
+    "prev": 800.0,
+    "mcap_B": 875.03
    }
   },
   "NVDA": {
@@ -4655,12 +4655,12 @@
     "div_yield": 0.73,
     "recommendation": "buy",
     "target_mean": 231.21103,
-    "forward_pe": 8.508985
+    "forward_pe": 8.117344
    },
    "quote": {
-    "last": 141.44,
-    "prev": 141.22,
-    "mcap_B": 3394.56
+    "last": 134.93,
+    "prev": 141.44,
+    "mcap_B": 3238.32
    }
   },
   "OKTA": {
@@ -4810,7 +4810,7 @@
      "rev_yoy": 12.4
     }
    ],
-   "pe": 121.9,
+   "pe": 122.8,
    "ratings": {
     "strong_buy": 9,
     "buy": 25,
@@ -4831,12 +4831,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 227.5669,
-    "forward_pe": 50.33763
+    "forward_pe": 50.723755
    },
    "quote": {
-    "last": 224.23,
-    "prev": 223.88,
-    "mcap_B": 39.23
+    "last": 225.95,
+    "prev": 224.23,
+    "mcap_B": 39.53
    }
   },
   "ORCL": {
@@ -5007,12 +5007,12 @@
     "div_yield": 1.67,
     "recommendation": "strong_buy",
     "target_mean": 204.25269,
-    "forward_pe": 11.131333
+    "forward_pe": 10.862664
    },
    "quote": {
-    "last": 120.98,
-    "prev": 120.46,
-    "mcap_B": 379.81
+    "last": 118.06,
+    "prev": 120.98,
+    "mcap_B": 370.64
    }
   },
   "PLTR": {
@@ -5162,13 +5162,13 @@
      "rev_yoy": 95.9
     }
    ],
-   "pe": 139.0,
+   "pe": 138.1,
    "ratings": {
     "strong_buy": 4,
-    "buy": 23,
-    "hold": 8,
+    "buy": 24,
+    "hold": 7,
     "sell": 1,
-    "strong_sell": 1
+    "strong_sell": 2
    },
    "earnings": {
     "next_date": "2027-02-01"
@@ -5182,13 +5182,13 @@
     "employees": 4634,
     "div_yield": 0.0,
     "recommendation": "buy",
-    "target_mean": 224.05844,
-    "forward_pe": 81.354866
+    "target_mean": 224.84454,
+    "forward_pe": 80.84797
    },
    "quote": {
-    "last": 207.04,
-    "prev": 204.26,
-    "mcap_B": 498.86
+    "last": 205.75,
+    "prev": 207.04,
+    "mcap_B": 495.75
    }
   },
   "QCOM": {
@@ -5320,7 +5320,7 @@
      "rev_yoy": -4.0
     }
    ],
-   "pe": 13.0,
+   "pe": 12.7,
    "ratings": {
     "strong_buy": 2,
     "buy": 8,
@@ -5340,13 +5340,13 @@
     "employees": 57000,
     "div_yield": 2.19,
     "recommendation": "hold",
-    "target_mean": 185.42857,
-    "forward_pe": 13.600394
+    "target_mean": 188.86208,
+    "forward_pe": 13.323692
    },
    "quote": {
-    "last": 165.15,
-    "prev": 168.85,
-    "mcap_B": 176.71
+    "last": 161.79,
+    "prev": 165.15,
+    "mcap_B": 173.12
    }
   },
   "RCAT": {
@@ -5499,12 +5499,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 7.39286,
-    "forward_pe": -3.0487804
+    "forward_pe": -2.8902438
    },
    "quote": {
-    "last": 2.5,
-    "prev": 2.51,
-    "mcap_B": 0.38
+    "last": 2.37,
+    "prev": 2.5,
+    "mcap_B": 0.36
    }
   },
   "SLS": {
@@ -5657,12 +5657,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 37.5,
-    "forward_pe": -43.959187
+    "forward_pe": -41.34694
    },
    "quote": {
-    "last": 10.77,
-    "prev": 10.81,
-    "mcap_B": 2.34
+    "last": 10.13,
+    "prev": 10.77,
+    "mcap_B": 2.2
    }
   },
   "SNDK": {
@@ -5776,7 +5776,7 @@
      "rev_yoy": 251.0
     }
    ],
-   "pe": 6.1,
+   "pe": 5.8,
    "ratings": {
     "strong_buy": 4,
     "buy": 17,
@@ -5797,12 +5797,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 220.44792,
-    "forward_pe": 2.6006973
+    "forward_pe": 2.4446836
    },
    "quote": {
-    "last": 91.85,
-    "prev": 92.32,
-    "mcap_B": 104.55
+    "last": 86.34,
+    "prev": 91.85,
+    "mcap_B": 98.28
    }
   },
   "SNOW": {
@@ -5973,12 +5973,12 @@
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 431.23935,
-    "forward_pe": 94.18945
+    "forward_pe": 93.450325
    },
    "quote": {
-    "last": 296.92,
-    "prev": 294.88,
-    "mcap_B": 105.76
+    "last": 294.59,
+    "prev": 296.92,
+    "mcap_B": 104.93
    }
   },
   "SOFI": {
@@ -6092,7 +6092,7 @@
      "rev_yoy": 42.5
     }
    ],
-   "pe": 23.7,
+   "pe": 23.6,
    "ratings": {
     "strong_buy": 5,
     "buy": 6,
@@ -6113,12 +6113,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 20.37727,
-    "forward_pe": 14.550884
+    "forward_pe": 14.461751
    },
    "quote": {
-    "last": 13.06,
-    "prev": 13.13,
-    "mcap_B": 16.95
+    "last": 12.98,
+    "prev": 13.06,
+    "mcap_B": 16.85
    }
   },
   "SPCX": {
@@ -6160,7 +6160,7 @@
      "rev_yoy": null
     }
    ],
-   "pe": 659.9,
+   "pe": 653.7,
    "ratings": {
     "strong_buy": 8,
     "buy": 26,
@@ -6181,12 +6181,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 251.358,
-    "forward_pe": 45.5952
+    "forward_pe": 45.1686
    },
    "quote": {
-    "last": 151.77,
-    "prev": 154.0,
-    "mcap_B": 2061.2
+    "last": 150.35,
+    "prev": 151.77,
+    "mcap_B": 2041.91
    }
   },
   "SVM": {
@@ -6336,7 +6336,7 @@
      "rev_yoy": -13.1
     }
    ],
-   "pe": 36.7,
+   "pe": 36.2,
    "ratings": {
     "strong_buy": 1,
     "buy": 4,
@@ -6357,12 +6357,12 @@
     "div_yield": 0.36,
     "recommendation": "strong_buy",
     "target_mean": 13.42333,
-    "forward_pe": 5.0216136
+    "forward_pe": 4.949568
    },
    "quote": {
-    "last": 6.97,
-    "prev": 6.94,
-    "mcap_B": 1.54
+    "last": 6.87,
+    "prev": 6.97,
+    "mcap_B": 1.52
    }
   },
   "TENB": {
@@ -6512,7 +6512,7 @@
      "rev_yoy": 9.7
     }
    ],
-   "pe": 428.0,
+   "pe": 420.2,
    "ratings": {
     "strong_buy": 3,
     "buy": 5,
@@ -6533,12 +6533,12 @@
     "div_yield": 0.0,
     "recommendation": "hold",
     "target_mean": 50.5,
-    "forward_pe": 22.529873
+    "forward_pe": 22.116852
    },
    "quote": {
-    "last": 55.64,
-    "prev": 57.18,
-    "mcap_B": 5.81
+    "last": 54.62,
+    "prev": 55.64,
+    "mcap_B": 5.71
    }
   },
   "TSLA": {
@@ -6688,7 +6688,7 @@
      "rev_yoy": -0.2
     }
    ],
-   "pe": 412.1,
+   "pe": 412.8,
    "ratings": {
     "strong_buy": 6,
     "buy": 15,
@@ -6708,13 +6708,13 @@
     "employees": 134785,
     "div_yield": 0.0,
     "recommendation": "buy",
-    "target_mean": 406.90814,
-    "forward_pe": 181.75151
+    "target_mean": 407.37326,
+    "forward_pe": 182.03932
    },
    "quote": {
-    "last": 391.54,
-    "prev": 393.33,
-    "mcap_B": 1547.66
+    "last": 392.16,
+    "prev": 391.54,
+    "mcap_B": 1550.11
    }
   },
   "TSM": {
@@ -6885,12 +6885,12 @@
     "div_yield": 1.13,
     "recommendation": "strong_buy",
     "target_mean": 592.09296,
-    "forward_pe": 15.284832
+    "forward_pe": 14.817373
    },
    "quote": {
-    "last": 358.04,
-    "prev": 355.06,
-    "mcap_B": 1856.96
+    "last": 347.09,
+    "prev": 358.04,
+    "mcap_B": 1800.17
    }
   },
   "TXG": {
@@ -7061,12 +7061,12 @@
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 65.53333,
-    "forward_pe": 843.3137
+    "forward_pe": 796.9309
    },
    "quote": {
-    "last": 73.09,
-    "prev": 71.33,
-    "mcap_B": 9.61
+    "last": 69.07,
+    "prev": 73.09,
+    "mcap_B": 9.09
    }
   }
  }

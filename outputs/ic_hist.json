@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-22 11:31 UTC",
- "date": "2026-12-22",
+ "asof": "2026-12-23 05:56 UTC",
+ "date": "2026-12-23",
  "names": {
   "AAPL": {
    "hv30s": 0.2177,
@@ -3825,7 +3825,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.41,
+     "yearly_position": 0.4,
      "context": [],
      "stop": 117.89
     }
@@ -5098,12 +5098,12 @@
     "resistance": 76.17,
     "swings_high": [
      [
-      "2026-08-27",
-      77.93
+      "2026-08-13",
+      77.83
      ],
      [
-      "2026-09-22",
-      77.16
+      "2026-08-27",
+      77.93
      ],
      [
       "2026-10-12",
@@ -9597,15 +9597,15 @@
    }
   },
   "SHEL": {
-   "hv30s": 0.2235,
-   "hv60s": 0.2353,
-   "hv_cons": 0.2353,
-   "hv30": 0.2743,
-   "close": 95.28,
-   "last_bar": "2026-12-21",
+   "hv30s": 0.2831,
+   "hv60s": 0.2647,
+   "hv_cons": 0.2831,
+   "hv30": 0.2831,
+   "close": 97.51,
+   "last_bar": "2026-12-22",
    "chart": {
-    "support": 93.59,
-    "resistance": 96.86,
+    "support": 95.53,
+    "resistance": 98.37,
     "swings_high": [
      [
       "2026-10-16",
@@ -9634,10 +9634,6 @@
     ],
     "swings_low": [
      [
-      "2026-08-27",
-      89.34
-     ],
-     [
       "2026-09-22",
       91.74
      ],
@@ -9656,15 +9652,43 @@
      [
       "2026-11-23",
       92.72
+     ],
+     [
+      "2026-12-16",
+      89.16
      ]
     ],
     "bias": "bearish",
-    "why": "downtrend: lower highs (100.13 \u2192 100.01) and lower lows (95.53 \u2192 92.72)"
+    "why": "downtrend: lower highs (100.13 \u2192 100.01) and lower lows (92.72 \u2192 89.16)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "chart",
+     "name": "double_bottom",
+     "label": "double bottom",
+     "start": "2026-11-23",
+     "end": "2026-12-16",
+     "direction": "up",
+     "confirm_line": 100.13,
+     "confirmed": false,
+     "height": 10.97,
+     "target": 107.26,
+     "target_rule": "height x 65% (target-met rate)",
+     "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
+     "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
+     "odds_up": null,
+     "yearly_position": 0.74,
+     "context": [],
+     "stop": 88.71,
+     "stop_pct": 11.4,
+     "stop_rule": "pass if the stop is more than ~10% below the entry"
+    }
+   ],
    "pattern_view": {
     "agree": [],
-    "conflict": []
+    "conflict": [
+     "double bottom"
+    ]
    }
   },
   "SHOP": {
@@ -11513,7 +11537,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.47,
+     "yearly_position": 0.48,
      "context": [],
      "stop": 341.88,
      "stop_pct": 20.6,
