@@ -37,6 +37,12 @@ Deno.serve(async (req) => {
   if (!msgs?.length) return json({ ok: true, sent: 0, note: "nothing pending" });
 
   const { data: subs } = await SB.from("push_subs").select("*").eq("active", true);
+  // 23 Dec 2026: every message has a topic (set by the database) and each person picks the topics they want
+  const { data: defs } = await SB.rpc("px_push_defaults");
+  const { data: prefRows } = await SB.from("push_prefs").select("email,prefs");
+  const prefs = Object.fromEntries((prefRows ?? []).map((r) => [r.email, r.prefs || {}]));
+  const wants = (email: string | null, topic: string | null) =>
+    !topic || topic === "always" || (prefs[email || ""]?.[topic] ?? (defs ?? {})[topic] ?? true) === true;
   const out = [];
   for (const m of msgs) {
     // claim the row so a double-fire cannot send twice
@@ -44,8 +50,9 @@ Deno.serve(async (req) => {
       .eq("id", m.id).eq("status", "pending").select("id");
     if (!claimed?.length) continue;
     // a test (or anything else aimed) goes only to its device, or that person's devices; the rest go to everyone
-    const targets = (subs ?? []).filter((s) =>
+    const reach = (subs ?? []).filter((s) =>
       m.target_endpoint ? s.endpoint === m.target_endpoint : (m.target_email ? s.email === m.target_email : true));
+    const targets = m.target_endpoint ? reach : reach.filter((s) => wants(s.email, m.topic));
     const payload = JSON.stringify({ title: m.title, body: m.body, url: m.url, tag: m.tag || ("px-" + m.id) });
     let sent = 0, failed = 0;
     const notes: string[] = [];
@@ -63,7 +70,7 @@ Deno.serve(async (req) => {
       }
     }
     await SB.from("push_outbox").update({
-      status: sent ? "sent" : (targets.length ? "failed" : "no devices"),
+      status: sent ? "sent" : (targets.length ? "failed" : reach.length ? "not wanted" : "no devices"),
       sent, failed, note: notes.join("; ").slice(0, 500) || null, sent_at: new Date().toISOString(),
     }).eq("id", m.id);
     out.push({ id: m.id, sent, failed });

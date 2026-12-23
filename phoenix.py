@@ -889,6 +889,75 @@ def note_official_close(ticker, date_s, close):
             _OFFICIAL_CLOSE[ticker.upper()] = (date_s, float(close))
 
 
+# THE LAST SESSION WHEN YAHOO IS LATE (23 Dec 2026). Some mornings Yahoo's daily history has no bar yet for the session
+# that closed a few hours earlier (16 and 23 Dec: every chart, the screener, the S&P line and the sector moves were a
+# session behind, and the run still called itself fresh). Yahoo's hourly bars do have that session, so the missing day is
+# built from them: first open, highest high, lowest low, last trade, summed volume. The next run replaces it with Yahoo's
+# own daily bar.
+def session_bars_from_hourly(syms, day=None, chunk=200):
+    """{symbol: (day, open, high, low, close, volume)} for one US session (default: the last closed one). Never raises."""
+    import math
+    day = day or _closed_cutoff()
+    out, syms = {}, [x for x in dict.fromkeys(syms) if x]
+    if not syms or day == "9999-12-31":
+        return out
+    try:
+        import yfinance as yf
+    except Exception:
+        return out
+    for i in range(0, len(syms), chunk):
+        part = syms[i:i + chunk]
+        try:
+            df = yf.download(part, period="5d", interval="60m", group_by="ticker", auto_adjust=False, prepost=False,
+                             threads=True, progress=False)
+            if df is None or len(df) == 0:
+                continue
+            idx = df.index.tz_convert("America/New_York") if getattr(df.index, "tz", None) is not None else df.index
+            today = df[[d.strftime("%Y-%m-%d") == day for d in idx]]
+            if len(today) == 0:
+                continue
+        except Exception as e:
+            print(f"[session] hourly pull failed: {type(e).__name__}: {str(e)[:120]}")
+            continue
+        for t in part:
+            try:
+                sub = today[t] if getattr(today.columns, "nlevels", 1) > 1 else today
+                sub = sub[["Open", "High", "Low", "Close", "Volume"]].dropna(subset=["Close"])
+                if len(sub) == 0:
+                    continue
+                o, h, lo, c = float(sub["Open"].iloc[0]), float(sub["High"].max()), float(sub["Low"].min()), float(sub["Close"].iloc[-1])
+                if any(math.isnan(x) or x <= 0 for x in (o, h, lo, c)):
+                    continue
+                v = float(sub["Volume"].sum())
+                out[t] = (day, round(o, 4), round(max(h, o, c), 4), round(min(lo, o, c), 4), round(c, 4), 0.0 if math.isnan(v) else v)
+            except Exception:
+                continue
+    return out
+
+
+def fill_last_session(bars):
+    """bars: {ticker: [(date, o, h, l, c, v), ...]}. Adds the last closed US session to every US series that lacks it.
+    Returns (how many were behind, how many were filled)."""
+    day = _closed_cutoff()
+    # a US listing has no exchange suffix; a series more than 10 days old is a stock that stopped trading, not a late one
+    import datetime as _dt
+    try:
+        floor = (_dt.date.fromisoformat(day) - _dt.timedelta(days=10)).isoformat()
+    except ValueError:
+        return 0, 0
+    late = [t for t, b in bars.items() if b and "." not in t and floor <= b[-1][0] < day]
+    if not late:
+        return 0, 0
+    got, n = session_bars_from_hourly(late, day), 0
+    for t, b in got.items():
+        prev = bars[t][-1][4]
+        if prev and abs(b[4] / prev - 1) > 0.6:        # a split or a bad print: leave it to Yahoo's own daily bar
+            continue
+        bars[t].append(b); note_official_close(t, b[0], b[4]); n += 1
+    print(f"[session] Yahoo's daily bars miss {day} for {len(late)} of {len(bars)} names: {n} rebuilt from hourly bars")
+    return len(late), n
+
+
 # ============================================================
 # GROUP STRENGTH — is the signal's sector and industry actually leading?
 # The industry gate asks whether a group ranks well inside our own universe. It
@@ -6007,6 +6076,15 @@ def run_macro_series_daily():
         except Exception as e:
             print(f"[macroday] {sym}: {e}")
 
+    try:
+        cut = _closed_cutoff(); late = [k for k in cols if k != "btc" and cols[k] and max(cols[k]) < cut]
+        for k, b in ((k, v) for k in late for v in [session_bars_from_hourly([SYMS[k]], cut).get(SYMS[k])] if v):
+            cols[k][b[0]] = b[4]
+        if late:
+            print(f"[macroday] {cut} missing from Yahoo's daily bars for {', '.join(late)}: rebuilt from hourly where it could")
+    except Exception as e:
+        print(f"[macroday] hourly fill skipped: {e}")
+
     if "spx" not in cols or len(cols["spx"]) < 30:
         print("[macroday] no usable SPX history - keeping previous series")
         return None
@@ -6351,6 +6429,15 @@ def _yf_fill_last(sym, bars, tries=3, pause=4.0, scale=1.0):
         except Exception as e:
             print(f"[yf] {sym} retry {attempt + 1} failed: {e}")
         time.sleep(pause)
+    try:                                         # 23 Dec 2026: the hourly bars have the session the daily series lacks
+        cut = _closed_cutoff(); b = session_bars_from_hourly([sym], cut).get(sym) if cut not in have else None
+        if b and bars and bars[-1]["date"] < cut:
+            bars.append({"date": b[0], "o": round(b[1] * scale, 2), "h": round(b[2] * scale, 2), "l": round(b[3] * scale, 2),
+                         "c": round(b[4] * scale, 2), "v": int(b[5]) or None})
+            print(f"[yf] {sym}: {cut} rebuilt from hourly bars, close {bars[-1]['c']}")
+            return bars
+    except Exception as e:
+        print(f"[yf] {sym}: hourly fill failed: {e}")
     if bars:
         print(f"[yf] {sym}: newest bar still {bars[-1]['date']} after {tries} "
               f"retries \u2014 Yahoo is throttling; downstream will use it as-is")
@@ -6399,10 +6486,10 @@ def run_spx_daily(period="1y"):
             if cv is None or gd(d) > _spx_cutoff:
                 continue
             bars.append({"date": gd(d), "o": ov, "h": hv, "l": lv, "c": cv, "v": vv})
+        bars = _yf_fill_last("^GSPC", bars)      # before the write: the GEX spot reads this file (23 Dec 2026)
         write_json_guarded("spx_daily", {"symbol": "SPX", "bars": bars,
                                          "asof": bars[-1]["date"] if bars else None},
                            _validate_spx)
-        bars = _yf_fill_last("^GSPC", bars)
         # 20 Dec 2026: the Terminal's SPX chart reads outputs/charts/SPX.json, which nothing wrote (the chart
         # files come from the stock pull, and ^GSPC is not a stock), so the SPX page had no daily chart.
         # Write it from these same bars; the Terminal adds today's bar from the 5-minute lane on top.
@@ -7143,6 +7230,11 @@ def fetch_daily_bars_yfinance(tickers, period="1y"):
         if not got_this_pass:
             break
 
+    try:
+        fill_last_session(out)               # 23 Dec 2026: when Yahoo's daily bars are a session late
+    except Exception as e:
+        print(f"[session] fill skipped: {type(e).__name__}: {e}")
+
     got = len(out)
     failed = total - got
     cov = got / total if total else 0
@@ -7849,6 +7941,7 @@ def run_sectors():
     import pandas as pd
 
     out, failed = {}, []
+    late_bars, cut = None, _closed_cutoff()
     for etf, label in SECTOR_ETFS.items():
         try:
             h = yf.Ticker(etf).history(period="14mo", interval="1d",
@@ -7857,6 +7950,11 @@ def run_sectors():
                 failed.append(etf)
                 continue
             c = h["Close"].dropna()
+            if str(c.index[-1])[:10] < cut:              # Yahoo's daily bars are a session late (23 Dec 2026)
+                if late_bars is None:
+                    late_bars = session_bars_from_hourly(list(SECTOR_ETFS), cut)
+                if etf in late_bars:
+                    c.loc[pd.Timestamp(cut, tz=c.index.tz)] = late_bars[etf][4]
             last = float(c.iloc[-1])
             sma50 = float(c.tail(50).mean())
             sma50_prev = float(c.tail(60).head(50).mean())
@@ -8279,7 +8377,12 @@ def run_stocks(auto_pull=True):
     result["meta"]["latest_bar"] = max(
         (d for bars in daily.values() for (d, _c, _v) in bars), default=None
     ) if daily else None
-    result["meta"]["data_is_fresh"] = bool(daily)
+    # 23 Dec 2026: fresh means the last closed session is in, not that a pull came back
+    _cut = _closed_cutoff()
+    _share = round(100 * sum(1 for b in daily.values() if b and b[-1][0] >= _cut) / len(daily), 1) if daily else 0
+    result["meta"]["last_session"] = _cut
+    result["meta"]["last_session_pct"] = _share
+    result["meta"]["data_is_fresh"] = bool(daily) and _share >= 80
     # --- SCORING v2: two-book engine (parallel with v1; PHOENIX_REVIEW Part 3) ---
     # v1's "stocks" list above is untouched — the dashboard keeps working.
     # v2 adds trade_ranked / invest_ranked / v2_meta to the same file, plus
@@ -9816,6 +9919,11 @@ def run_vix_term():
             h = yf.Ticker(sym).history(period="5d")["Close"].dropna()
             if len(h):
                 vals[label] = round(float(h.iloc[-1]), 2)
+                cut = _closed_cutoff()
+                if str(h.index[-1])[:10] < cut:
+                    b = session_bars_from_hourly([sym], cut).get(sym)
+                    if b:
+                        vals[label] = round(b[4], 2)
         except Exception:
             continue
     if "30D" not in vals or len(vals) < 3:
@@ -13381,6 +13489,17 @@ def run_health():
         age = (today - datetime.strptime(a, "%Y-%m-%d").date()).days if a[:4].isdigit() else None
         st = "pass" if age is not None and age <= 1 else ("warn" if age is not None and age <= 3 else "fail")
         add(f"file.{n}", "files", st if (crit or st == "pass") else "warn", f"outputs/{n}.json as of {a or 'unknown'}" + (f" ({age} days old)" if age else ""), f"step {step}")
+    # 23 Dec 2026: is the last closed session in the prices, or did Yahoo leave the run a day behind?
+    try:
+        cut_, sm_ = _closed_cutoff(), (rd("stocks") or {}).get("meta") or {}
+        pct_ = sm_.get("last_session_pct")
+        sb_ = ((rd("spx_daily") or {}).get("bars") or [{}])[-1].get("date")
+        if pct_ is not None:
+            add("bars.last_session", "data", "pass" if pct_ >= 90 else ("warn" if pct_ >= 60 else "fail"),
+                f"{pct_}% of US names have the {sm_.get('last_session')} close", "step stocks (fetch_daily_bars_yfinance, fill_last_session)")
+        add("spx.last_session", "data", "pass" if sb_ and sb_ >= cut_ else "fail", f"S&P daily prices end {sb_}, last session {cut_}", "step spx_daily (_yf_fill_last)")
+    except Exception as e:
+        add("bars.last_session", "data", "warn", f"could not be checked: {e}", "step stocks")
     # the dealer map is rebuilt in every wire upload from the chain file on disk, so its "asof" can be fresh while its
     # chains are days old (3 Nov 2026): check the chain date it was computed on, not when it was written
     mmj = rd("mme_map") or {}

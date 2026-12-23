@@ -385,6 +385,7 @@ ul.cal{margin:4px 0 0 16px;padding:0;font-size:13.5px}ul.cal li{margin:3px 0}
 h1,h2,h3,.etfh h2{font-family:var(--serif)}
 .num,.ordg b,.qf b{font-family:var(--mono)}
 .wl .nodata,#wl .nodata{color:var(--inkFade)}#wl button.phx .num{opacity:.85}
+.stpd{display:inline-block;padding:2px 8px;border-radius:999px;background:rgba(214,59,50,.12);color:var(--red);font:600 12px var(--sans)}.stprow td{opacity:.72}.stprow td:last-child{opacity:1}
 .gbadge{display:flex;flex-direction:column;justify-content:center;padding:3px 10px;border-radius:8px;border:1px solid;font:12px var(--sans);line-height:1.25;align-self:center;cursor:help}
 .gbadge b{font:700 12.5px var(--sans);letter-spacing:.02em;text-transform:uppercase}.gbadge span{font:11.5px var(--mono);opacity:.9}
 .gbadge.pos{color:var(--green);border-color:color-mix(in srgb,var(--green) 55%,transparent);background:color-mix(in srgb,var(--green) 10%,transparent)}
@@ -2113,9 +2114,10 @@ function swipeTo(d){ const t=wlNeighbour(d); if(!t||t===S.sym) return; loadSymbo
 
 /* v21 Mission Control "Today": what needs you, from data already on screen */
 function todayHtml(){ const it=[];
-  try{ for(const t of (S.px.trades||[]).filter(t=>t.status==="open")){ const L=S.wl[t.ticker]&&S.wl[t.ticker].last, st=+t.stop; if(L&&st&&L>st){ const g=(L/st-1)*100; if(g<3) it.push({c:g<1?"red":"amber",h:`<b>${esc(t.ticker)}</b> is ${f2(g,1)}% above its stop (${f2(st)})`,r:"stock-"+t.ticker.toLowerCase()}); } } }catch(e){}
+  try{ for(const t of (S.px.trades||[]).filter(liveT)){ const L=S.wl[t.ticker]&&S.wl[t.ticker].last, st=+t.stop; if(L&&st&&L>st){ const g=(L/st-1)*100; if(g<3) it.push({c:g<1?"red":"amber",h:`<b>${esc(t.ticker)}</b> is ${f2(g,1)}% above its stop (${f2(st)})`,r:"stock-"+t.ticker.toLowerCase()}); } } }catch(e){}
   try{ for(const t of (S.myOpts&&S.myOpts.rows)||[]){ const dte=Math.round((Date.parse(t.expiry+"T21:00:00Z")-Date.now())/864e5); if(dte>=0&&dte<=10) it.push({c:dte<=3?"red":"amber",h:`<b>${esc(t.ticker)}</b> ${esc((STRN[optGeom(t.legs,t.structure,t.credit).st]||"option trade").toLowerCase())} expires in ${dte} day${dte===1?"":"s"}`,r:"options"}); } }catch(e){}
-  try{ const td=nyToday(), al=(S.px.alerts||[]).filter(a=>String(a.d||"")===td); if(al.length) it.push({c:"amber",h:`${al.length} live alert${al.length>1?"s":""} today: ${[...new Set(al.map(a=>a.ticker))].slice(0,4).map(esc).join(", ")}`,r:"inbox"}); }catch(e){}
+  try{ const td=nyToday(), al=(S.px.alerts||[]).filter(a=>String(a.d||"")===td), nm=k=>[...new Set(al.filter(a=>(a.kind==="stop")===k).map(a=>a.ticker))].slice(0,4).map(esc).join(", "), st=nm(true), fl=nm(false);
+    if(st) it.push({c:"red",h:`<b>${st}</b> stopped today`,r:"inbox"}); if(fl) it.push({c:"amber",h:`<b>${fl}</b> reached the buy limit today`,r:"inbox"}); }catch(e){}
   try{ const td=new Date().toLocaleDateString("en-CA"), tm=new Date(Date.now()+864e5).toLocaleDateString("en-CA"); for(const e of ((S.brief&&S.brief.cal)||[]).filter(e=>(e.date===td||e.date===tm)&&ECON_KINDS.test(e.type||""))){ const w=relWhen(e); if(w.at&&w.at<Date.now()) continue; it.push({c:e.importance==="high"?"amber":"grey",h:`<b>${esc(e.label||e.type)}</b> ${e.date===td?"today":"tomorrow"}${w.tl?" at "+esc(w.tl):""}`,r:"mission"}); } }catch(e){}
   try{ const n=reconcile().length; if(n) it.push({c:"grey",h:`${n} bookkeeping note${n>1?"s":""} on open trades`,r:"tests"}); }catch(e){}
   return `<div class="today"><div class="kick">Today</div>${it.length?`<ul>${it.map(x=>`<li ${x.r==="inbox"?'data-inbox="1"':`data-route="${esc(x.r)}"`}><i class="td ${x.c}"></i><span>${x.h}</span><span class="chev2" aria-hidden="true">&#8250;</span></li>`).join("")}</ul>`:`<p class="mut" style="margin:4px 0 0;font-size:14px">Nothing else needs you today.</p>`}</div>`; }
@@ -2734,6 +2736,10 @@ document.addEventListener("fullscreenchange",()=>{ $("fsBtn").innerHTML=document
 const SB_SERVER = "Supabase", SB_PROJECT = "xxvtefgkkyrzglkgsspb";   // the terminal's own project (Phoenix: tinribrtctphlmfytgqo)
 async function sb(name, tk){ return PXCore.get(name, tk); }
 const num = v => v==null||v==="" ? null : +v;
+/* 23 Dec 2026 · a trade whose stop was touched today says "Stopped", not open, until the 06:00 review books the exact result */
+function stopHit(t,al){ if(t.status!=="open"||t.arm==="X"||t.stop==null) return null; const d=nySession().d, a=(al||[]).find(a=>a.ticker===t.ticker&&a.kind==="stop"&&+a.px<=+t.stop&&(String(a.d)===d||parseTs(a.at)>parseTs(t.updated_at))); if(!a) return null;
+  const px=Math.min(+t.stop,+a.px), s0=+(t.entry&&t.entry.stop0!=null?t.entry.stop0:t.stop), R1=+t.fill-s0; return {at:a.at,px,usd:t.fill!=null?(px-t.fill)*t.qty:null,r:R1>0?(px-t.fill)/R1:null}; }
+function liveT(t){ return t.status==="open"&&!t.stopped; }
 async function loadPhoenix(){
   if(!S.mcp){ renderPhoenix(); return; }
   S.px.loading=true; renderPhoenix();
@@ -2744,7 +2750,7 @@ async function loadPhoenix(){
     const m0=ml[0]||{}; S.mme.date=m0.d||""; S.mme.asof=m0.asof||""; S.mme.src=m0.src||""; S.mme.rows={}; for(const x of (m0.rows||[])) if(x&&x.ticker) S.mme.rows[x.ticker]=x; try{ renderPxView(); }catch(x){}
     S.book=book||[]; S.comm=comm||[];
     S.px.trades = trades.map(t=>({...t, fill:num(t.fill), stop:num(t.stop), qty:num(t.qty), pnl:num(t.pnl), r:num(t.r)}));
-    S.px.funnel = funnel[0]||null; S.px.alerts = alerts; S.px.tape = tape; S.px.err = null; S.px.at = new Date();
+    S.px.funnel = funnel[0]||null; S.px.alerts = alerts; for(const t of S.px.trades) t.stopped=stopHit(t,alerts); S.px.tape = tape; S.px.err = null; S.px.at = new Date();
   }catch(e){ S.px.err = e; }
   S.px.loading=false; try{ paintBell(); if(S.tab==="markets") renderMarkets(); renderOrderPanel(); renderPxView(); }catch(x){} phxSb(); updateChart(); renderAna(); if(S.tab==="mme") renderMme(); if(S.tab==="portfolio") renderPortfolio(); loadSymPx(S.sym); bookPrices(); PXCore.runCrossChecks();
 }
@@ -2756,7 +2762,7 @@ function reconcile(){
     for(const row of S.px.tape.filter(x=>x.ticker===t.ticker&&String(x.d)>=String(t.d_open))){
       const s=stopOn(String(row.d)); if(+row.lo<s) out.push(`${t.ticker} (${t.arm}/${t.acct}): the 5-minute tape traded ${f2(+row.lo)} on ${row.d}, under the ${f2(s)} stop in force that day. Phoenix books stop touches at the next morning review (R13), so this exit is still to be booked.`);
     }
-    for(const a of S.px.alerts.filter(a=>a.ticker===t.ticker&&a.kind==="stop"&&String(a.d)>=String(t.d_open))) out.push(`${t.ticker} (${t.arm}/${t.acct}): live stop alert at ${f2(+a.px)} (${fmtWhen(a.at)}); the trade shows open until the next morning review books it.`);
+    for(const a of S.px.alerts.filter(a=>a.ticker===t.ticker&&a.kind==="stop"&&String(a.d)>=String(t.d_open))) out.push(`${t.ticker} (${t.arm}/${t.acct}): stopped, the price went through the stop at ${f2(+a.px)} (${fmtWhen(a.at)}). The exact result is booked at the next 06:00 review.`);
   }
   return [...new Set(out)];
 }
@@ -2771,7 +2777,7 @@ function events(){
     if(t.status==="cancelled") ev.push({at:t.d_close||t.d_open, tk:t.ticker, tag, kind:"Cancelled", text:t.exit_reason||""});
     else if(t.status!=="open"&&t.d_close) ev.push({at:t.d_close, tk:t.ticker, tag, kind:"Closed", text:`${t.exit_reason||""} · P&L ${t.pnl==null?"--":f2(t.pnl)} · ${t.r==null?"--":f2(t.r)}R`});
   }
-  for(const a of S.px.alerts) ev.push({at:a.at, tk:a.ticker, tag:"live", kind:"Alert", text:`${a.kind} at ${f2(+a.px)}`});
+  for(const a of S.px.alerts) ev.push({at:a.at, tk:a.ticker, tag:"live", kind:a.kind==="stop"?"Stopped":"Alert", text:a.kind==="stop"?`went through its stop at ${f2(+a.px)}`:`${a.kind} at ${f2(+a.px)}`});
   return ev.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
 }
 function renderPhoenix(){
@@ -2785,16 +2791,16 @@ function renderPhoenix(){
   const _w=reconcile(); const warns=_w.length?`<details class="tnotes"${_w.length<=2?" open":""}><summary><span class="tdot"></span><b>${_w.length} note${_w.length>1?"s":""} on open trades</b><span class="mut">Phoenix's bookkeeping, nothing to do</span></summary><ul>${_w.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`:"";
   const s5note=isS5?"":`<div class="info"><b>S5 v1.0 has no trades yet.</b> It is coded in trading/mme_ft.py as arm S5 (dry run from 25 Nov, live 30 Nov) and takes arm B's candidates, which need SPX GREEN. SPX has been RED, so nothing has qualified. The trades below are the MME v1.5.0 arms, whose stops sit 1 EM under the wall by design.</div>`;
   // summary
-  const groups={}; for(const t of px.trades){ const k=t.arm+"/"+t.acct; const g=groups[k]||(groups[k]={open:0,closed:0,cancelled:0,pnl:0,sumR:0,wins:0}); if(t.status==="open") g.open++; else if(t.status==="cancelled") g.cancelled++; else { g.closed++; g.pnl+=t.pnl||0; g.sumR+=t.r||0; if((t.pnl||0)>0) g.wins++; } }
-  const sum=`<div style="overflow-x:auto"><table class="gtable"><thead><tr><th style="text-align:left">Arm / account</th><th>Open</th><th>Closed</th><th>Cancelled</th><th>Win rate</th><th>Realised $</th><th>Sum R</th></tr></thead><tbody>${Object.entries(groups).sort().map(([k,g])=>`<tr><td>${esc(k)}</td><td style="text-align:right">${g.open}</td><td style="text-align:right">${g.closed}</td><td style="text-align:right">${g.cancelled}</td><td style="text-align:right">${g.closed?f0(g.wins/g.closed*100)+"%":"--"}</td><td style="text-align:right" class="${cls(g.pnl)}">${f2(g.pnl)}</td><td style="text-align:right">${f2(g.sumR)}</td></tr>`).join("")}</tbody></table></div>`;
+  const groups={}; for(const t of px.trades){ const k=t.arm+"/"+t.acct; const g=groups[k]||(groups[k]={open:0,stopped:0,closed:0,cancelled:0,pnl:0,sumR:0,wins:0}); if(t.stopped) g.stopped++; else if(t.status==="open") g.open++; else if(t.status==="cancelled") g.cancelled++; else { g.closed++; g.pnl+=t.pnl||0; g.sumR+=t.r||0; if((t.pnl||0)>0) g.wins++; } }
+  const sum=`<div style="overflow-x:auto"><table class="gtable"><thead><tr><th style="text-align:left">Arm / account</th><th>Open</th><th>Closed</th><th>Cancelled</th><th>Win rate</th><th>Realised $</th><th>Sum R</th></tr></thead><tbody>${Object.entries(groups).sort().map(([k,g])=>`<tr><td>${esc(k)}</td><td style="text-align:right">${g.open}${g.stopped?` <span class="dn">+ ${g.stopped} stopped</span>`:""}</td><td style="text-align:right">${g.closed}</td><td style="text-align:right">${g.cancelled}</td><td style="text-align:right">${g.closed?f0(g.wins/g.closed*100)+"%":"--"}</td><td style="text-align:right" class="${cls(g.pnl)}">${f2(g.pnl)}</td><td style="text-align:right">${f2(g.sumR)}</td></tr>`).join("")}</tbody></table></div>`;
   // open cards
-  const open=list.filter(t=>t.status==="open").map(t=>{ const last=S.wl[t.ticker]?.last ?? +((px.tape.filter(x=>x.ticker===t.ticker).slice(-1)[0]||{}).last), s0=+(t.entry?.stop0??t.stop), R1=t.fill-s0, upl=last&&t.fill!=null?(last-t.fill)*t.qty:null, rr=last&&R1>0?(last-t.fill)/R1:null;
-    return `<div class="tcard"><h4><span class="tk" data-go="${esc(t.ticker)}">${esc(t.ticker)}</span><span class="mut" style="font-size:12px">${esc(t.arm)}/${esc(t.acct)} · opened ${esc(t.d_open)}</span></h4>
-    <div class="kv"><span>Filled</span><b class="num">${f2(t.qty,1)} @ ${f2(t.fill)}</b></div><div class="kv"><span>Stop now / at entry</span><b class="num">${f2(t.stop)} / ${f2(s0)}</b></div><div class="kv"><span>2R reference</span><b class="num">${t.fill!=null?f2(t.fill+2*R1):"--"}</b></div><div class="kv"><span>Last</span><b class="num">${f2(last)}</b></div><div class="kv"><span>Unrealised</span><b class="num ${cls(upl)}">${upl==null?"--":f2(upl)} · ${rr==null?"--":f2(rr)}R</b></div>
+  const open=list.filter(t=>t.status==="open").map(t=>{ const last=t.stopped?t.stopped.px:S.wl[t.ticker]?.last ?? +((px.tape.filter(x=>x.ticker===t.ticker).slice(-1)[0]||{}).last), s0=+(t.entry?.stop0??t.stop), R1=t.fill-s0, upl=last&&t.fill!=null?(last-t.fill)*t.qty:null, rr=last&&R1>0?(last-t.fill)/R1:null;
+    return `<div class="tcard"><h4><span class="tk" data-go="${esc(t.ticker)}">${esc(t.ticker)}</span><span class="mut" style="font-size:12px">${esc(t.arm)}/${esc(t.acct)} · opened ${esc(t.d_open)}</span>${t.stopped?`<span class="stpd">Stopped</span>`:""}</h4>
+    <div class="kv"><span>Filled</span><b class="num">${f2(t.qty,1)} @ ${f2(t.fill)}</b></div><div class="kv"><span>Stop now / at entry</span><b class="num">${f2(t.stop)} / ${f2(s0)}</b></div><div class="kv"><span>2R reference</span><b class="num">${t.fill!=null?f2(t.fill+2*R1):"--"}</b></div><div class="kv"><span>${t.stopped?"Stopped at about":"Last"}</span><b class="num">${f2(last)}</b></div><div class="kv"><span>${t.stopped?"Result, about":"Unrealised"}</span><b class="num ${cls(upl)}">${upl==null?"--":f2(upl)} · ${rr==null?"--":f2(rr)}R</b></div>
     <p class="mut" style="font-size:12.5px;margin:8px 0 0">${esc(t.entry?.why||"")}</p></div>`; }).join("") || `<div class="empty">No open trades${armF!=="all"?" in arm "+esc(armF):""}.</div>`;
   // events
   const ev=events().filter(e=>armF==="all"||e.tag.startsWith(armF+"/")||e.tag==="live").slice(0,120);
-  const evT=`<div class="chain" style="max-height:420px"><table class="gtable ev"><thead><tr><th style="text-align:left">When</th><th style="text-align:left">Ticker</th><th style="text-align:left">Arm</th><th style="text-align:left">Event</th><th style="text-align:left">Detail</th></tr></thead><tbody>${ev.map(e=>`<tr><td class="num">${esc(fmtWhen(e.at))}</td><td><span class="tk" data-go="${esc(e.tk)}">${esc(e.tk)}</span></td><td>${esc(e.tag)}</td><td><b class="${e.kind==="Fill"?"up":e.kind==="Exit"||e.kind==="Alert"?"dn":""}">${esc(e.kind)}</b></td><td>${esc(e.text)}</td></tr>`).join("")}</tbody></table></div>`;
+  const evT=`<div class="chain" style="max-height:420px"><table class="gtable ev"><thead><tr><th style="text-align:left">When</th><th style="text-align:left">Ticker</th><th style="text-align:left">Arm</th><th style="text-align:left">Event</th><th style="text-align:left">Detail</th></tr></thead><tbody>${ev.map(e=>`<tr><td class="num">${esc(fmtWhen(e.at))}</td><td><span class="tk" data-go="${esc(e.tk)}">${esc(e.tk)}</span></td><td>${esc(e.tag)}</td><td><b class="${e.kind==="Fill"?"up":e.kind==="Exit"||e.kind==="Alert"||e.kind==="Stopped"?"dn":""}">${esc(e.kind)}</b></td><td>${esc(e.text)}</td></tr>`).join("")}</tbody></table></div>`;
   // funnel
   const fd=px.funnel, rows=(fd?.data?.funnel||[]).filter(r=>px.allNames||WATCH.includes(r.ticker)).sort((a,b)=>(b.dist_em||-99)-(a.dist_em||-99));
   const spx=fd?.data?.spx||{};
@@ -2820,7 +2826,7 @@ function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), 
   try{ if(S.smart[sym]&&!S.smart[sym].err){ const cut=new Date(Date.now()-90*864e5).toISOString().slice(0,10), ev=smartEvents(sym).filter(e=>e.date>=cut), ib=ev.filter(e=>e.kind==="ins"&&e.side==="buy").length, is=ev.filter(e=>e.kind==="ins"&&e.side==="sell").length, pb=ev.filter(e=>e.kind==="pol").length;
     out.push(`<div class="card"><p class="lbl">Insiders and Congress · 90 days</p>${kv("Insider buys",ib,ib?"up":"")}${kv("Insider sells",is,is?"dn":"")}${kv("Congress trades",pb)}</div>`); } }catch(e){}
   try{ const T=(S.px.trades||[]).filter(t=>t.ticker===sym), op=T.filter(t=>t.status==="open"), cl=T.filter(t=>t.status==="closed"&&t.r!=null), oo=(S.optOne[sym]&&S.optOne[sym].trades)||[];
-    if(op.length||cl.length||oo.length){ let h2=op.map(t=>kv(`Open · ${esc(t.arm||"")}${t.acct?"/"+esc(t.acct):""}`,`${t.fill!=null?"in "+f2(t.fill):""}${t.stop?` · stop ${f2(t.stop)}`:""}`)).join("");
+    if(op.length||cl.length||oo.length){ let h2=op.map(t=>kv(`${t.stopped?"Stopped today":"Open"} · ${esc(t.arm||"")}${t.acct?"/"+esc(t.acct):""}`,`${t.fill!=null?"in "+f2(t.fill):""}${t.stop?` · stop ${f2(t.stop)}`:""}`)).join("");
       if(cl.length){ const sR=cl.reduce((a,t)=>a+(+t.r||0),0); h2+=kv(`Closed · ${cl.length}`,`${sR>=0?"+":""}${f2(sR,2)}R`,cls(sR)); }
       h2+=oo.map(t=>{ const g=optGeom(t.legs,t.structure,t.credit); return kv(`${t.role==="mine"?"My":"Test"} ${esc(STRN[g.st]||g.st)}`,`<span class="mut">exp ${esc(dShort(t.expiry))}</span>${t.pnl!=null?` · <span class="${cls(+t.pnl)}">${+t.pnl>=0?"+":"−"}$${f2(Math.abs(+t.pnl))}</span>`:""}`); }).join("");
       out.push(`<div class="card"><p class="lbl">Your trades in ${esc(sym)}</p>${h2}</div>`); } }catch(e){}
@@ -2845,7 +2851,8 @@ const f1pct = v => isFinite(v) ? f2(v*100,1)+"%" : "--";
 const okTk = tk => /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk||"");
 function setSb(kind,txt){ $("sbDot").className="dot "+kind; $("sbTxt").textContent=txt; }
 S.rc={}; S.scr1={}; S.mme={rows:{},date:"",asof:"",src:"",prof:{},notes:{},sel:null,q:""}; S.fin={}; S.book=[]; S.comm=[]; S.pfAcct="gabriel"; S.ibHtml={pos:"",ord:""};
-const mmeRow=tk=>liveRow(S.mme.rows[tk],tk), lvRow=tk=>liveRow(lvOf(tk),tk);   /* mmeRow: the 26 MME names; lvRow: dealer levels of any name */
+function mmeRow(tk){ return liveRow(S.mme.rows[tk],tk); }
+function lvRow(tk){ return liveRow(lvOf(tk),tk); }   /* mmeRow: the 26 MME names; lvRow: dealer levels of any name */
 function liveRow(r,tk){ if(!r) return null; const L=S.wl[tk]?.last; if(!L||!r.flip||!r.em||Math.abs(L/(+r.spot||L)-1)>0.25) return r;
   const dist=(L-r.flip)/r.em, x={...r,spot:L,dist_flip_em:Math.round(dist*10)/10,live:true}; x.regime=dist<0?"red":(dist<1?"amber":"green");
   let st=""; for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=0.25) st="AT WALL";
@@ -4140,15 +4147,22 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{ if(pr
 matchMedia("(max-width:700px)").addEventListener("change",placeTop);
 function logNote(m){ try{ const k="pxt_notes", a=JSON.parse(localStorage.getItem(k)||"[]"); a.unshift({at:new Date().toISOString(),m:String(m)}); localStorage.setItem(k,JSON.stringify(a.slice(0,30))); }catch(e){} }
 
-/* ---- price alerts: saved with your lists in the terminal's own database, checked against the prices on screen ---- */
+/* ---- price alerts: saved with your lists in the terminal's own database. On the website the database checks them every
+   minute (px_price_alerts) and notifies your devices, open or closed; this page only fetches what was reached. Inside
+   claude.ai there is no such server, so there they are checked against the prices on screen. ---- */
+function ALSRV(){ return !!(window.PXS&&PXS.rpc); }
 function alerts(){ return S.wls.alerts||(S.wls.alerts=[]); }
 function alertSyms(){ return [...new Set(alerts().filter(a=>a.on).map(a=>a.sym))]; }
 function alertPx(sym){ if(sym===S.sym&&S.spot) return +S.spot; const w=S.wl[sym]; return w&&w.last!=null&&isFinite(+w.last)?+w.last:null; }
-function alertAdd(sym,px){ px=+px; if(!sym||!(px>0)) return false; const now=alertPx(sym), dir=now!=null&&px<now?"below":"above";
+function alertAdd(sym,px){ px=+px; if(!sym||!(px>0)) return false; const now=alertPx(sym); if(now==null){ toastMsg(`No live price for ${sym}, so an alert can't work`); return false; } if(alerts().filter(a=>a.on).length>=50){ toastMsg("50 alerts is the most you can have waiting. Remove one first"); return false; } const dir=now!=null&&px<now?"below":"above";
   alerts().push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),sym,px:Math.round(px*100)/100,dir,on:true,made:new Date().toISOString(),from:now});
   wlSave(); loadPhxQuotes(); toastMsg(`Alert set: ${sym} ${dir} ${f2(px)}`); return true; }
 function alertDel(id){ S.wls.alerts=alerts().filter(a=>a.id!==id); wlSave(); }
-function checkAlerts(){ let hit=false; for(const a of alerts()){ if(!a.on) continue; const p=alertPx(a.sym); if(p==null) continue;
+async function pullHits(){ if(!ALSRV()||document.hidden||!alerts().some(a=>a.on)) return; let H=null; try{ H=await PXS.rpc("px_alert_hits",{}); }catch(e){ return; } let hit=false;
+  for(const h of H||[]){ const a=alerts().find(a=>a.id===h.id&&a.on); if(!a) continue; a.on=false; a.hit={at:h.at,px:+h.px}; hit=true; toastMsg(`${a.sym} is ${a.dir} ${f2(a.px)}: now ${f2(+h.px)}`); }
+  if(hit){ wlSave(); if(anaOpen) renderAna(); if(S._setOpen) openSettings(S._setOpen,true); } }
+setInterval(pullHits,30000); document.addEventListener("visibilitychange",()=>{ if(!document.hidden) pullHits(); });
+function checkAlerts(){ if(ALSRV()) return; let hit=false; for(const a of alerts()){ if(!a.on) continue; const p=alertPx(a.sym); if(p==null) continue;
     if((a.dir==="above"&&p>=a.px)||(a.dir==="below"&&p<=a.px)){ a.on=false; a.hit={at:new Date().toISOString(),px:p}; hit=true;
       const m=`${a.sym} is ${a.dir==="above"?"above":"below"} ${f2(a.px)}: now ${f2(p)}`; toastMsg(m);
       try{ if(document.hidden&&window.Notification&&Notification.permission==="granted") new Notification("Phoenix price alert",{body:m,tag:"pxa-"+a.id}); }catch(e){} } }
@@ -4158,7 +4172,7 @@ function alertCard(sym,L){ const mine=alerts().filter(a=>a.sym===sym), dflt=L?Ma
   const rows=mine.map(a=>`<div class="alrow"><div class="ald"><b class="num">${a.dir==="above"?"Above":"Below"} ${f2(a.px)}</b><small>${a.on?(L?`${f2(Math.abs(a.px/L-1)*100,1)}% away`:"Waiting"):`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`}</small></div><button class="alx" data-aldel="${esc(a.id)}" aria-label="Remove alert at ${f2(a.px)}">&times;</button></div>`).join("");
   return `<div class="card"><p class="lbl">Price alerts</p>${rows||`<p class="mut" style="margin:0;font-size:13px">None for ${esc(sym)} yet.</p>`}
     <form class="aladd" data-alform="${esc(sym)}"><input type="number" inputmode="decimal" step="0.01" min="0" value="${dflt}" aria-label="Alert price for ${esc(sym)}"><button type="submit">Add alert</button></form>
-    <p class="alhint">Above or below is set from today's price. You'll get a message here while Terminal is open.</p></div>`; }
+    <p class="alhint">${ALSRV()?S._push==="on"?"Checked every minute. You'll get a notification on this device, even with Terminal closed.":"Checked every minute. Turn on notifications in Settings to get it with Terminal closed.":"You'll get a message here while Terminal is open."}</p></div>`; }
 document.addEventListener("submit",e=>{ const f=e.target.closest("[data-alform]"); if(!f) return; e.preventDefault(); const v=f.querySelector("input").value; if(alertAdd(f.dataset.alform,v)&&anaOpen) renderAna(); });
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-aldel]"); if(!b) return; alertDel(b.dataset.aldel); if(anaOpen) renderAna(); if(S._setOpen) openSettings(S._setOpen,true); });
 
@@ -4189,7 +4203,8 @@ addEventListener("online",paintProblems); addEventListener("offline",paintProble
 
 /* ---- Settings ---- */
 /* 23 Dec 2026 · Settings is one short list; the rest sits one tap deeper. Pages: home, view, alerts, priv, conn. Old names still work. */
-const SET_PAGES={view:"Display and accessibility",alerts:"Price alerts",priv:"Privacy and data",conn:"Connections"}, SET_ALIAS={acct:"home",look:"home",note:"home",a11y:"view"};
+const PUSH_T=[["trades","Trades and stops","Orders, fills and stops of the tests"],["prices","My price alerts","When a price you set is reached"],["data","Data problems","When prices or options data are missing"],["summary","Daily summary","The tests at the close, and mornings with no trade"],["hourly","Hourly updates","Open test trades, every hour"]];
+const SET_PAGES={view:"Display and accessibility",push:"What to send",alerts:"Price alerts",priv:"Privacy and data",conn:"Connections"}, SET_ALIAS={acct:"home",look:"home",note:"home",a11y:"view"};
 function segH(k,cur,opts){ return `<div class="seg2" role="radiogroup">${opts.map(([v,l])=>`<button type="button" role="radio" aria-checked="${String(cur)===String(v)}" class="${String(cur)===String(v)?"on":""}" data-setp="${k}" data-v="${v}">${l}</button>`).join("")}</div>`; }
 function swH(k,on,label){ return `<button type="button" class="tgl" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-setsw="${k}"></button>`; }
 function rowH(title,sub,ctl,id){ return `<div class="setrow"${id?` id="${id}"`:""}><div class="sl"><b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${ctl||""}</div>`; }
@@ -4200,7 +4215,7 @@ function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), 
   const grp=(b,note)=>`<section class="setsec"><div class="setgrp">${b}</div>${note?`<p class="setnote">${note}</p>`:""}</section>`;
   const body={
     home:()=>grp(web?rowH(email?esc(email):"Signed in","",`<button class="sbtn dng" data-pxs="out">Sign out</button>`):rowH("Signed in with claude.ai"))
-      +grp((web?rowH("Notifications on this device",`<span id="setPushT">${esc(S._pushT||"Test trades, stops and the morning review")}</span>`,`<button type="button" class="tgl" id="setPush" role="switch" aria-checked="${S._push==="on"}" aria-label="Notifications on this device"></button>`):"")+linkH("alerts","Price alerts",wait?wait+" waiting":"None"))
+      +grp((web?rowH("Notifications on this device",`<span id="setPushT">${esc(S._pushT||"Sent even when Terminal is closed")}</span>`,`<button type="button" class="tgl" id="setPush" role="switch" aria-checked="${S._push==="on"}" aria-label="Notifications on this device"></button>`)+linkH("push","What to send",S._pprefs?PUSH_T.filter(x=>S._pprefs[x[0]]).length+" of "+PUSH_T.length:""):"")+linkH("alerts","Price alerts",wait?wait+" waiting":"None"))
       +grp(rowH("Theme","",segH("theme",P.theme,[["auto","Automatic"],["light","Light"],["dark","Dark"]]))+rowH("Text size","",segH("text",P.text,[["s","Small"],["m","Standard"],["l","Large"],["xl","Larger"]]))+linkH("view","Display and accessibility"))
       +grp(linkH("conn","Connections",sbk==="bad"?"Phoenix not reached":S.live?"Phoenix and IBKR":"Phoenix",sbk)+linkH("priv","Privacy and data"))
       +`<p class="setnote" style="margin-top:14px;text-align:center">Read-only: this terminal can't place, change or cancel orders.</p>`,
@@ -4208,7 +4223,8 @@ function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), 
       +grp(rowH("Pop-up messages","They're kept in the Inbox either way",swH("toasts",P.toasts!==false,"Pop-up messages"))+rowH("Problem notes","A note at the top when data is late or missing",swH("banners",P.banners!==false,"Problem notes")))
       +(matchMedia("(hover:hover)").matches?grp(rowH("Keyboard shortcuts","",`<button class="sbtn" data-setgo="keys">Show</button>`)):""),
     alerts:()=>grp(al.length?al.map(a=>rowH(`${esc(a.sym)} ${a.dir} <span class="num">${f2(a.px)}</span>`, a.on?"Waiting":`Reached ${esc(fmtWhen(a.hit&&a.hit.at))} at ${f2(a.hit&&a.hit.px)}`,`<button class="alx sbtn dng" data-aldel="${esc(a.id)}" aria-label="Remove ${esc(a.sym)} alert">Remove</button>`)).join(""):rowH("No alerts yet","Open a stock and tap Details to add one"),
-      "Price alerts are checked only while Terminal is open. They don't reach your phone when it's closed."),
+      web?"Checked every minute while US stocks trade, also with Terminal closed. They reach every device that has notifications on.":"Checked only while Terminal is open."),
+    push:()=>grp(PUSH_T.map(([k,t,d])=>rowH(t,d,`<button type="button" class="tgl" role="switch" aria-checked="${!!(S._pprefs||{})[k]}" aria-label="${esc(t)}" data-ptopic="${k}"${S._pprefs?"":" disabled"}></button>`)).join(""),"For all your devices. Everything is also in the Inbox."),
     priv:()=>grp(rowH("Privacy notice","What's kept, where, and who can see it",`<button class="sbtn" data-setgo="privacy">Read</button>`)+rowH("Download my data","Lists, notes, alerts and settings",`<button class="sbtn" data-setgo="export">Download</button>`)+rowH("Reset this device","Your lists stay in your account",`<button class="sbtn dng" data-setgo="clear">Reset</button>`,"setClear")),
     conn:()=>grp(rowH(`<span class="sdl"><i class="setdot" data-k="${sbk}"></i>Phoenix</span>`,esc($("sbTxt").textContent))+rowH(`<span class="sdl"><i class="setdot" data-k="${ibk}"></i>Interactive Brokers</span>`,esc($("ibTxt").textContent))+rowH("Data checks",esc($("chkSum").textContent),`<button class="sbtn" data-setgo="checks">Open</button>`),
       S.live?"":"Prices come from Phoenix: every minute for the biggest US names, every 5 to 15 for the rest. Option chains are 15 minutes behind.")
@@ -4216,12 +4232,17 @@ function openSettings(sec,keep){ const P=prefs(), md=$("modal"), sh=$("sheet"), 
   sh.classList.add("set");
   sh.innerHTML=`<div class="sethd">${pg==="home"?"":`<button class="setbtn" data-setnav="home" type="button">&#8249; Settings</button>`}<h3 id="mTitle"${pg==="home"?"":' class="sub"'}>${pg==="home"?"Settings":SET_PAGES[pg]}</h3><button id="mClose" type="button">Done</button></div><div class="setbody setsec" style="margin-top:0">${body}</div>`;
   if(!md.classList.contains("show")) md.classList.add("show");
-  if(keepTop!=null) sh.querySelector(".setbody").scrollTop=keepTop; if(pg==="home") paintPush(); }
+  if(keepTop!=null) sh.querySelector(".setbody").scrollTop=keepTop; if(pg==="home") paintPush(); if(web&&!S._pprefs&&(pg==="home"||pg==="push")) loadPprefs(); }
+/* what each person wants to be notified about: kept with the account, applied by the server before anything is sent */
+async function loadPprefs(){ if(S._pbusy||!ALSRV()) return; S._pbusy=true; try{ const p=await PXS.rpc("px_push_prefs",{}); if(p&&typeof p==="object") S._pprefs=p; }catch(e){} S._pbusy=false; if(S._pprefs&&(S._setOpen==="home"||S._setOpen==="push")) openSettings(S._setOpen,true); }
+document.addEventListener("click",async e=>{ const b=e.target.closest("[data-ptopic]"); if(!b||b.disabled||!S._pprefs) return; const k=b.dataset.ptopic, on=b.getAttribute("aria-checked")!=="true"; b.setAttribute("aria-checked",on); S._pprefs[k]=on;
+  try{ const p=await PXS.rpc("px_push_prefs",{p:{[k]:on}}); if(p) S._pprefs=p; }catch(x){ S._pprefs[k]=!on; b.setAttribute("aria-checked",!on); toastMsg("That wasn't saved. Try again in a moment"); } });
 /* the notifications switch shows this device's real state, and turns it off as well as on */
 async function paintPush(){ if(!window.PXS||!PXS.pushState) return; const st=await PXS.pushState().catch(()=>"off"); S._push=st; const b=$("setPush"), t=$("setPushT"); if(!b) return; b.setAttribute("aria-checked",st==="on");
-  if(!S._pushT&&t) t.textContent=st==="no"?"On iPhone or iPad, add Terminal to the Home Screen first":st==="denied"?"Blocked in this device's settings":"Test trades, stops and the morning review"; }
+  if(!S._pushT&&t) t.textContent=st==="no"?"On iPhone or iPad, add Terminal to the Home Screen first":st==="denied"?"Blocked in this device's settings":"Sent even when Terminal is closed"; }
 document.addEventListener("click",async e=>{ const b=e.target.closest("#setPush"); if(!b||b.disabled) return; const on=b.getAttribute("aria-checked")!=="true"; b.disabled=true; b.setAttribute("aria-checked",on);
   try{ S._pushT=on?await PXS.pushOn():await PXS.pushOff(); S._push=on?"on":"off"; }catch(x){ S._pushT=x.message||String(x); } if($("setPushT")) $("setPushT").textContent=S._pushT; await paintPush(); b.disabled=false; setTimeout(()=>{ S._pushT=null; },6000); });
+setTimeout(()=>{ paintPush(); pullHits(); },5000);
 function privacySheet(){ const sh=$("sheet"); sh.classList.add("set");
   sh.innerHTML=`<div class="sethd"><button class="setbtn" data-setnav="priv" type="button">&#8249; Settings</button><h3 id="mTitle" style="text-align:center">Privacy notice</h3><button id="mClose" type="button">Done</button></div><div class="setbody priv">
   <p class="setnote" style="margin:10px 0 0">Draft for Gabriel and Aldemar to approve before members are invited.</p>
@@ -4312,7 +4333,7 @@ function scCard(o){ const pr=Math.min(1,(o.closed||0)/EVID), early=(o.closed||0)
 function scoreHtml(){ const out=[], T=(S.px&&S.px.trades)||[];
   for(const [arm,name,kick] of [["C","MME · S5","Stocks · daily rules"],["X","MME-X · 23/5","Stocks · extended hours"]]){ const tr=T.filter(t=>t.arm===arm&&+t.acct===10000&&t.status!=="cancelled"); const cl=tr.filter(t=>t.status==="closed").sort((a,b)=>String(a.d_close||"").localeCompare(String(b.d_close||"")));
     const rs=cl.map(t=>t.r).filter(v=>v!=null&&isFinite(v)), ar=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null; let c=0; const curve=cl.map(t=>c+=(t.pnl||0)); const first=tr.map(t=>t.d_open).sort()[0];
-    out.push({kick,name,sub:first?`Day ${scDays(first)} · since ${dShort(first)} · $10k account`:"No trades yet",closed:cl.length,open:tr.filter(t=>t.status==="open").length,wr:cl.length?cl.filter(t=>(t.pnl||0)>0).length/cl.length:null,edge:ar,edgeLab:"Average R",edgeTxt:ar==null?"--":(ar>=0?"+":"−")+f2(Math.abs(ar),2)+"R",pnl:cl.length?cl.reduce((a,t)=>a+(t.pnl||0),0):null,curve:[0,...curve],curveLab:"Closed trades, cumulative"}); }
+    out.push({kick,name,sub:first?`Day ${scDays(first)} · since ${dShort(first)} · $10k account`:"No trades yet",closed:cl.length,open:tr.filter(liveT).length,wr:cl.length?cl.filter(t=>(t.pnl||0)>0).length/cl.length:null,edge:ar,edgeLab:"Average R",edgeTxt:ar==null?"--":(ar>=0?"+":"−")+f2(Math.abs(ar),2)+"R",pnl:cl.length?cl.reduce((a,t)=>a+(t.pnl||0),0):null,curve:[0,...curve],curveLab:"Closed trades, cumulative"}); }
   const R=(S.ict&&!S.ict.loading&&S.ict.recap)||null;
   if(R){ const p=(R.edge&&R.edge.role&&R.edge.role.proposed)||{}, cp=(R.compare&&R.compare.coach)||{}, op=(S.ict.trades||[]).filter(t=>t.status==="open"), dl=(R.daily||[]).map(d=>+d.cum);
     out.push({kick:"Options · condors and spreads",name:"Phoenix picks",sub:`${(R.daily||[])[0]?"Since "+dShort(R.daily[0].date)+" · ":""}one contract each`,closed:p.n,open:op.filter(t=>t.role==="proposed").length,wr:p.win_rate,edge:p.ror,edgeLab:"Return on risk",edgeTxt:p.ror==null?"--":(p.ror>=0?"+":"−")+f2(Math.abs(p.ror)*100,1)+"%",pnl:p.pnl,curve:dl.length>1?dl:null,curveLab:"Whole options test, all arms, marked daily"});
@@ -4476,15 +4497,15 @@ function mkFredMerge(){ const F=S.fred&&S.fred.series, ins=S.mk&&S.mk.macro_dail
 S.opq=S.opq||{};
 function openPosHtml(){ const T=((S.px&&S.px.trades)||[]).filter(t=>t.status==="open"&&+t.acct===10000&&t.fill!=null), B=(S.book||[]).filter(b=>b.status==="open"&&b.body);
   const rows=[...B.map(b=>({tk:b.ticker,sys:b.body.managed?"Yours · bank":"Yours",cls:"you",entry:+(b.body.entry||b.body.fill||0),stop:+(b.body.current_stop||b.body.initial_stop||0)||null,qty:+(b.body.qty||0),d:b.body.entry_date||b.body.date||null,ccy:b.body.ccy||"USD"})),
-    ...T.map(t=>({tk:t.ticker,sys:t.arm==="X"?"MME-X":"MME · S5",cls:t.arm==="X"?"mx":"s5",entry:+t.fill,stop:t.stop!=null?+t.stop:null,qty:+t.qty||0,d:t.d_open}))];
+    ...T.map(t=>({tk:t.ticker,sys:t.arm==="X"?"MME-X":"MME · S5",cls:t.arm==="X"?"mx":"s5",entry:+t.fill,stop:t.stop!=null?+t.stop:null,qty:+t.qty||0,d:t.d_open,stopped:t.stopped}))];
   if(!rows.length) return ""; const need=[...new Set(rows.map(r=>r.tk))].filter(t=>S.opq[t]===undefined&&okTk(t)); if(need.length&&S.mcp){ need.forEach(t=>S.opq[t]=null); PXCore.get("quotes",need).then(q=>{ for(const r of q||[]) S.opq[r.ticker]=r; if(S.tab==="markets") renderMarkets(); }).catch(()=>{}); }
   const px=t=>{ const q=S.opq[t]; if(q&&+q.last>0) return {p:+q.last,at:parseTs(q.quote_ts)}; const w=S.wl[t]; return w&&w.last!=null?{p:+w.last,at:null}:null; };
-  const body=rows.map(r=>{ const q=px(r.tk), p=q&&q.p, pl=p&&r.entry?(p/r.entry-1)*100:null, usd=p&&r.qty?(p-r.entry)*r.qty:null, ds=p&&r.stop?(p/r.stop-1)*100:null;
-    return `<tr><td><span class="tk" data-go="${esc(r.tk)}">${esc(r.tk)}</span></td><td><span class="opsys ${r.cls}">${esc(r.sys)}</span></td><td class="num">${r.d?esc(dShort(String(r.d).slice(0,10))):"--"}</td><td style="text-align:right">${f2(r.entry)}</td><td style="text-align:right">${p?f2(p):"--"}</td><td style="text-align:right" class="${cls(pl)}">${pl==null?"--":(pl>=0?"+":"")+f2(pl,1)+"%"}</td><td style="text-align:right" class="${cls(usd)}">${usd==null?"--":usdS(usd)}</td><td style="text-align:right">${r.stop?f2(r.stop):"--"}</td><td style="text-align:right" class="${ds!=null&&ds<2?"dn":""}">${ds==null?"--":f2(ds,1)+"%"}</td></tr>`; }).join("");
-  const by=k=>rows.filter(r=>r.sys.startsWith(k)).length;
-  return `<div class="panel oppos"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Open positions</b><span class="mut" style="font-size:12px">${[["Yours",by("Yours")],["MME · S5",by("MME · S5")],["MME-X",by("MME-X")]].filter(x=>x[1]).map(x=>x[1]+" "+x[0]).join(" · ")} · prices from Phoenix's 5-minute run</span><span style="flex:1"></span><button class="mini" data-gotab="tests" data-tsub="mme">MME test</button></div>
+  const body=rows.map(r=>{ const q=r.stopped?{p:r.stopped.px}:px(r.tk), p=q&&q.p, pl=p&&r.entry?(p/r.entry-1)*100:null, usd=p&&r.qty?(p-r.entry)*r.qty:null, ds=p&&r.stop?(p/r.stop-1)*100:null;
+    return `<tr${r.stopped?' class="stprow"':""}><td><span class="tk" data-go="${esc(r.tk)}">${esc(r.tk)}</span></td><td><span class="opsys ${r.cls}">${esc(r.sys)}</span></td><td class="num">${r.d?esc(dShort(String(r.d).slice(0,10))):"--"}</td><td style="text-align:right">${f2(r.entry)}</td><td style="text-align:right">${p?f2(p):"--"}</td><td style="text-align:right" class="${cls(pl)}">${pl==null?"--":(pl>=0?"+":"")+f2(pl,1)+"%"}</td><td style="text-align:right" class="${cls(usd)}">${usd==null?"--":usdS(usd)}</td><td style="text-align:right">${r.stop?f2(r.stop):"--"}</td><td style="text-align:right" class="${!r.stopped&&ds!=null&&ds<2?"dn":""}">${r.stopped?`<span class="stpd">Stopped</span>`:ds==null?"--":f2(ds,1)+"%"}</td></tr>`; }).join("");
+  const by=k=>rows.filter(r=>r.sys.startsWith(k)&&!r.stopped).length, nst=rows.filter(r=>r.stopped).length;
+  return `<div class="panel oppos"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Open positions</b><span class="mut" style="font-size:12px">${[["Yours",by("Yours")],["MME · S5",by("MME · S5")],["MME-X",by("MME-X")],["stopped",nst]].filter(x=>x[1]).map(x=>x[1]+" "+x[0]).join(" · ")}</span><span style="flex:1"></span><button class="mini" data-gotab="tests" data-tsub="mme">MME test</button></div>
     <div class="chain" style="max-height:none"><table class="gtable optable"><thead><tr><th style="text-align:left">Ticker</th><th style="text-align:left">From</th><th style="text-align:left">Opened</th><th>Entry</th><th>Last</th><th>P&amp;L</th><th>$</th><th>Stop</th><th>To stop</th></tr></thead><tbody>${body}</tbody></table></div>
-    <p class="mut" style="font-size:12px;margin:6px 0 0">MME rows are the $10k test account. Tap a ticker for its stock page.</p></div>`; }
+    <p class="mut" style="font-size:12px;margin:6px 0 0">MME rows are the $10k test account.${nst?" A stopped trade shows its result at the stop; the exact one is booked at the 06:00 review.":""} Tap a ticker for its stock page.</p></div>`; }
 /* --- sector ETFs as a proper card, right under the economy */
 function etfCardHtml(){ const E=Object.entries((S.mk&&S.mk.spdr)||{}); if(!E.length) return ""; const s=E.sort((a,b)=>(+b[1].m1||0)-(+a[1].m1||0));
   const pc_=v=>v==null||!isFinite(+v)?"--":(+v>=0?"+":"")+f2(+v,1)+"%";
@@ -4528,7 +4549,7 @@ renderMarkets=(function(orig){ return function(){ if(S.fred===undefined&&S.mcp&&
 /* ================= v42 · one "Open trades" card (stocks | options), faster heat map view ================= */
 S.posv=S.posv||(()=>{ try{ return localStorage.getItem("pxt_posv")||"stk"; }catch(e){ return "stk"; } })();
 function openTradesHtml(){ const stk=openPosHtml(), opt=optTrackHtml(true); if(!stk&&!opt) return "";
-  const nS=((S.px&&S.px.trades)||[]).filter(t=>t.status==="open"&&+t.acct===10000).length+((S.book||[]).filter(b=>b.status==="open").length), R=trkRows(), nO=Array.isArray(R)?R.length:null, nA=Array.isArray(R)?R.filter(t=>t.st!=="ok").length:0;
+  const nS=((S.px&&S.px.trades)||[]).filter(t=>liveT(t)&&+t.acct===10000).length+((S.book||[]).filter(b=>b.status==="open").length), R=trkRows(), nO=Array.isArray(R)?R.length:null, nA=Array.isArray(R)?R.filter(t=>t.st!=="ok").length:0;
   let v=S.posv; if(v==="opt"&&!opt) v="stk"; if(v==="stk"&&!stk) v="opt";
   return `<div class="s12"><div class="panel posc"><div class="tools" style="margin-bottom:4px"><b style="font:700 18px var(--serif)">Open trades</b><span style="flex:1"></span><div class="pills" role="tablist"><button type="button" role="tab" data-posv="stk" class="${v==="stk"?"on":""}" aria-selected="${v==="stk"}">Stocks${nS?` · ${nS}`:""}</button><button type="button" role="tab" data-posv="opt" class="${v==="opt"?"on":""}" aria-selected="${v==="opt"}">Options${nO!=null?` · ${nO}`:""}${nA?` <span class="posdot" title="${nA} need a look"></span>`:""}</button></div></div>
     <div class="posb">${v==="stk"?(stk||`<p class="mut" style="margin:6px 0">No open stock trades.</p>`):(opt||`<p class="mut" style="margin:6px 0">No open option trades.</p>`)}</div></div></div>`; }
