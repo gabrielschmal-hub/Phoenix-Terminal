@@ -41,6 +41,7 @@ async def main():
         async def signin(g, who):
             await g.wait_for_selector("#au-email"); await g.fill("#au-email", who[1]); await g.fill("#au-pw", "long enough"); await g.click('[data-act="auth"][data-v="signin"]'); await g.wait_for_function("S.mode==='cloud'")
         # Bea signs in with a plan that has 1,000.00 in it
+        for u in (A, B): pg.rpc("pw_accept", {"p_version": "2099-01-01"}, u)
         pid = pg.rpc("pw_create_plan", {"p_name": "Bea home", "p_currency": "EUR"}, A)[1]; pg.rpc("pw_save", {"p_plan": pid, "p_doc": "meta", "p_body": META(), "p_rev": 0}, A)
         pg.rpc("pw_save", {"p_plan": pid, "p_doc": "tx-2026-12", "p_body": {"list": [{"id": "s1", "date": "2026-12-01", "amount": 100000, "payee": "Salary", "cat": "rta", "account": "a1"}]}, "p_rev": 0}, A)
         ca, a = await person(A); await signin(a, A); await a.wait_for_selector("#bdBtn:not([hidden])")

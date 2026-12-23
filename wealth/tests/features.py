@@ -167,7 +167,7 @@ async def main():
         check("90 days warns, says when, and where the money could come from", r == [True, True, True, "r9Open"], str(r))
         await pg.screenshot(path=str(OUT / "radar-warning.png"), full_page=True)
         await pg.evaluate("S.meta.scheduled = []; invalidate(); render()")
-        await pg.locator(".r9-svg").first.focus(); await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight"); check("the 90-day line can be read with the arrow keys", "24 Dec" in (await pg.locator(".r9-read").first.inner_text()))
+        await pg.locator(".r9-svg").first.focus(); await pg.keyboard.press("ArrowRight"); await pg.keyboard.press("ArrowRight"); check("the 90-day line can be read with the arrow keys", (await pg.evaluate("dateLabel(addDays(today(),2))")) in (await pg.locator(".r9-read").first.inner_text()))
         # payday plan never assigns more than there is, and approving matches what was shown
         r = await pg.evaluate("""(() => { putTx({ id: 'pay', ts: 1, date: today(), account: accts()[0].id, amount: 285000, payee: 'Acme', cat: 'rta' }); render(); const t = todoList()[0]; V26.ppOpen(); PP.m = addMonths(curMonth(), 1); ppPaint(); const P = ppPlan(PP.m), used = P.out.reduce((s, b) => s + b.give, 0), r0 = budgetFor(curMonth()).rta;
           document.querySelector('[data-act="ppGo"]').click(); return [t.a, used <= P.total, r0 - budgetFor(curMonth()).rta === used, P.out.map(b => b.k).join(), todoList().some(x => x.t.includes('landed'))] })()""")

@@ -73,7 +73,7 @@ select pg_temp.t('admin sees two requests', 'select jsonb_array_length(public.pw
 select pg_temp.t('admin list has no plan data', 'select (public.pw_admin_people()::text ~ ''plan|body|Bea home'')::text', 'false');
 select pg_temp.t('admin cannot open bea''s plan', format('select count(*) from public.pw_load(%L)', :'p'), 'ERR no access%');
 select pg_temp.t('admin lets dan in', 'select public.pw_admin_set(''dan@x.it'',''approve'')::text', '');
-select pg_temp.t('sign-up after approval works', 'insert into auth.users(email) values(''dan@x.it'') returning ''x''', 'x');
+select pg_temp.t('sign-up after approval works', 'insert into auth.users(email, raw_user_meta_data) select ''dan@x.it'', jsonb_build_object(''invite'', code) from wealth_admin.invites where email = ''dan@x.it'' returning ''x''', 'x');
 select pg_temp.t('admin declines', 'select public.pw_admin_set(''new@x.it'',''decline'')::text', '');
 select pg_temp.t('admin cannot block himself', 'select public.pw_admin_set(''gabrielschmal@gmail.com'',''remove'')', 'ERR You can%');
 select pg_temp.t('admin blocks bea', 'select public.pw_admin_set(''bea@x.it'',''remove'')::text', '');

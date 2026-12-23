@@ -5,12 +5,12 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://jbhhgxgkypjotyaqehzu.supabase.co; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://jbhhgxgkypjotyaqehzu.supabase.co https://api.pwnedpasswords.com; manifest-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" },
         { "key": "Referrer-Policy", "value": "no-referrer" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
     }
   ],
-  "crons": [ { "path": "/api/ping", "schedule": "17 6 * * *" } ]
+  "crons": [ { "path": "/api/ping", "schedule": "17 6 * * *" }, { "path": "/api/backup", "schedule": "10 2 * * *" } ]
 }

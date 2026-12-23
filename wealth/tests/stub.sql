@@ -1,6 +1,9 @@
 create role anon; create role authenticated; create role service_role;
 create schema auth; create schema extensions; create schema net; create schema vault; create schema cron; create schema wealth_admin; create schema wealth_backup;
-create table auth.users(id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz);
+create table auth.users(id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz, encrypted_password text, raw_user_meta_data jsonb, created_at timestamptz default now(), confirmed_at timestamptz generated always as (created_at) stored);
+create table auth.identities(provider_id text, user_id uuid references auth.users(id) on delete cascade, identity_data jsonb, provider text, email text generated always as (lower(identity_data->>'email')) stored, id uuid primary key default gen_random_uuid());
+create type auth.factor_status as enum('unverified','verified'); create table auth.mfa_factors(id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, status auth.factor_status not null, secret text, created_at timestamptz not null default now());
+create table auth.sessions(id uuid primary key default gen_random_uuid(), user_id uuid not null references auth.users(id) on delete cascade, created_at timestamptz default now(), refreshed_at timestamp);
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;
 create function auth.uid() returns uuid language sql stable as $$ select nullif(auth.jwt()->>'sub','')::uuid $$;
 grant usage on schema auth to public; grant execute on all functions in schema auth to public;

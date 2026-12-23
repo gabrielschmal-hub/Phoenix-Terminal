@@ -654,7 +654,13 @@ async function freshToken(){
    list and the person's role on the plan themselves (see sql/001_wealth.sql). */
 const PLAN_KEY = "phoenix.wealth.plan";
 async function amAllowed(){
-  try { return (await rpc("pw_am_i_allowed", {})) === true; }
+  try {
+    let g = null; try { g = await rpc("pw_gate", {}); } catch (e){ if (e.status !== 404) throw e; }
+    if (g === "code"){ S.needCode = true; S.mode = "auth"; render(); throw Object.assign(new Error("code needed"), { status: 401 }); }
+    if (g === "out"){ S.prevUid = session?.uid; S.authEmail = session?.email; storeSession(null); S.mode = "auth"; S.authMsg = "This device was signed out. Sign in again."; render(); throw Object.assign(new Error("signed out"), { status: 401 }); }
+    S.needCode = false; if (g === "ok") return true; if (g === "no") return false;
+    return (await rpc("pw_am_i_allowed", {})) === true;
+  }
   catch (e) { if (e.status === 401) throw e; return true; }   // the database still enforces it on every read and write
 }
 async function supaLoad(){
@@ -678,7 +684,7 @@ async function supaSync(){
   const pid = S.plan.plan_id; let r;
   try { r = await rpc("pw_sync", { p_plan: pid, p_have: REV }); } catch (e){ if (e.status === 404) return supaLoad(); throw e; }
   if (!S.plan || S.plan.plan_id !== pid) return;                              // switched plan meanwhile
-  if (!r || !r.docs) return supaLoad();                                       // no longer in this plan
+  if (!r || !r.docs){ S.allowChecked = false; return supaLoad(); }            // no longer in this plan, or signed out from another device
   const docs = r.docs.map(d => ({ id: d.doc_id, data: d.body, rev: d.rev })), was = J([S.plans, S.members]);
   S.plans = r.plans || S.plans; S.plan = S.plans.find(p => p.plan_id === pid) || S.plan; S.members = S.plan.members > 1 ? r.members || [] : [];
   const other = J([S.plans, S.members]) !== was;
@@ -814,6 +820,7 @@ async function flush(){
         S.authMsg = "You were signed out. Sign in again with your password — your unsaved changes are kept on this screen and will be saved straight after.";
         render(); return;
       }
+      if (e && e.code === "42501" && !(await amAllowed().catch(() => false))){ dirty.add(id); return; }
       if (e && e.code === "42501"){ toast("You can view this plan but not change it"); dirty.delete(id); }
       else if (e && (e.code === "quota_exceeded" || e.code === "23514")) { toast("That month holds too much data to save. Export and split it."); dirty.delete(id); }
       else if (e && (e.code === "invalid_argument" || e.code === "revoked")) { toast("Changes can't be saved with your current access."); dirty.clear(); }
@@ -2234,7 +2241,7 @@ V26.stReport = () => { const { kind, back } = ST; markLetterRead(ST.L.id); stEnd
 V26.stDo = (id, v) => { const [a, i, vv] = v.split("|"); V26.stClose(); const b = document.createElement("button"); b.dataset.act = a; if (i) b.dataset.id = i; if (vv) b.dataset.v = vv; b.hidden = true; document.body.appendChild(b); b.click(); b.remove(); };
 V26.pushQuiet = () => { const p = letterPrefs(); p.quiet = !p.quiet; setLetterPrefs(p); pushSyncPrefs(); openSettings(); };
 /* a tapped notice opens the story (#story-weekly) or the access requests (#people) */
-function openFromHash(){ const h = location.hash.slice(1), k = (h.match(/^story-(weekly|monthly|quarterly)$/) || [])[1]; if (!k && h !== "people") return; history.replaceState(null, "", location.pathname + location.search + "#overview"); S.view = "overview"; if (k && accts().length) openStory(k); else if (h === "people" && S.me?.admin) V26.adOpen(); }
+function openFromHash(){ const h = location.hash.slice(1), k = (h.match(/^story-(weekly|monthly|quarterly)$/) || [])[1]; if (!k && h !== "people" && h !== "service") return; history.replaceState(null, "", location.pathname + location.search + "#overview"); S.view = "overview"; if (k && accts().length) openStory(k); else if (h === "people" && S.me?.admin) V26.adOpen(); else if (h === "service" && S.me?.admin) V26.svOpen(); }
 V26.stOpen = (id, v) => openStory(v, Number(id) || 0);
 document.addEventListener("keydown", e => { if (!ST) return; if (e.key === "ArrowRight") V26.stNext(); else if (e.key === "ArrowLeft") V26.stPrev(); else if (e.key === "Escape") V26.stClose(); else return; e.preventDefault(); });
 let stX = null; document.addEventListener("touchstart", e => { stX = ST ? e.touches[0].clientX : null; }, { passive: true });
@@ -2250,19 +2257,19 @@ V26.meOpen = () => openSheet(`<h2>Your account</h2>
     <label class="f">Your name<input id="me-n" value="${esc(S.userName || "")}" autocomplete="name" maxlength="40"></label>
     <p class="muted small" style="margin-top:-4px">People you share a plan with see this name. You sign in as <b>${esc(session?.email || "sample@example.com")}</b>.</p>
     <div class="actions" style="justify-content:flex-start"><button class="btn primary" data-act="meName">Save name</button></div>
-    <h3 style="margin-top:20px">Password</h3><label class="f">New password<input id="me-p" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters"></label>
-    <div class="actions" style="justify-content:flex-start"><button class="btn" data-act="mePw">Change password</button></div>
-    <h3 style="margin-top:20px">Your data</h3><div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="export">Download everything (JSON)</button><button class="btn" data-act="exportCsv">Transactions (CSV)</button><button class="btn" data-act="pvOpen">Who can see what</button></div>
+    <h3 style="margin-top:20px">Password</h3><label class="f">New password<input id="me-p" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters"></label>
+    <div class="actions" style="justify-content:flex-start"><button class="btn" data-act="mePw">Change password</button></div>${acMe()}
+    <h3 style="margin-top:20px">Your data</h3><div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="export">Download everything (JSON)</button><button class="btn" data-act="exportCsv">Transactions (CSV)</button><button class="btn" data-act="pvOpen">Who can see what</button></div>${acLinks()}
     <details class="me-d"><summary>Delete my account</summary><p class="muted small">Deletes your sign-in and every plan only you are in. In plans you share, you leave and the plan stays with the others. If you own a shared plan, hand it over first. Trips you made pass to someone else with an account, or are deleted if nobody else has one; your name stays on what you paid. Backups are erased after 30 days.</p>
       <label class="f">Type your e-mail to confirm<input id="me-x" type="email" autocomplete="off"></label><button class="btn danger" data-act="meDelete">Delete my account</button></details>
     <div class="actions"><button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button><button class="btn" data-act="cancel">Close</button></div>`);
 V26.meName = async () => { const n = $("#me-n").value.trim(); if (!n){ toast("Type your name"); return; } if (!canRpc()) return demoOnly(); try { await rpc("pw_set_name", { p_name: n }); S.userName = n; await loadMembers(); render(); toast("Name saved"); } catch (e){ toast(rpcMsg(e)); } };
-V26.mePw = async () => { const p = $("#me-p").value; if (p.length < 8){ toast("Use at least 8 characters"); return; } if (!canRpc()) return demoOnly(); try { await supaAuth("user", { password: p }, "PUT", await freshToken()); $("#me-p").value = ""; toast("Password changed"); } catch (e){ toast(rpcMsg(e)); } };
+V26.mePw = async () => { const p = $("#me-p").value; if (!canRpc()) return demoOnly(); const bad = await pwProblem(p, session?.email); if (bad){ toast(bad); return; } try { await supaAuth("user", { password: p }, "PUT", await freshToken()); $("#me-p").value = ""; toast("Password changed"); } catch (e){ toast(rpcMsg(e)); } };
 V26.meDelete = async () => { if (!canRpc()) return demoOnly(); if ($("#me-x").value.trim().toLowerCase() !== (session?.email || "").toLowerCase()){ toast("That isn't the e-mail you signed in with"); return; }
   try { if (dirty.size) await flush(); await rpc("pw_delete_account", {}); dirty.clear(); storeSession(null); try { ["phoenix.wealth.push", "phoenix.wealth.lock", PLAN_KEY].forEach(k => localStorage.removeItem(k)); } catch(_) {} S.authNote = "Your account is deleted."; await signOut(); } catch (e){ toast(rpcMsg(e)); } };
 V26.authUp = (id, v) => { S.authEmail = ($("#au-email")?.value || "").trim(); S.authUp = !!v; S.authMsg = S.authNote = ""; render(); if (!/^#(join|signin)/.test(location.hash)) history.replaceState(null, "", location.pathname + "#signin"); };
 V26.authHome = () => { S.authMsg = S.authNote = ""; S.noLanding = false; S.authUp = undefined; if (location.hash) location.hash = ""; render(); };
-V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix Wealth.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>Gabriel runs the service.</b> His app shows him your name, e-mail and when you last signed in, never your money. As the person who looks after the database he could technically reach the stored data, as with any service; he doesn't, and there is no screen for it.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix Wealth never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, the database provider. Pages are served by Vercel.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul><div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
+V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix Wealth.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>Gabriel runs the service.</b> His app shows him your name, e-mail and when you last signed in, never your money. As the person who looks after the database he could technically reach the stored data, as with any service; he doesn't, and there is no screen for it.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix Wealth never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, in Frankfurt. Pages come from Vercel, which also stores locked backups it can't open.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul>${acLinks()}<div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
 
 const ROLE_L = { owner: "Owner", editor: "Can edit", viewer: "Can view" };
 V26.plOpen = async () => {
@@ -2291,17 +2298,17 @@ V26.plDelete = async () => { const n = prompt(`This deletes “${S.plan.name}”
 const agoTxt = d => { if (!d) return "never signed in"; const n = daysBetween(d.slice(0, 10), today()); return n <= 0 ? "active today" : n === 1 ? "active yesterday" : n < 60 ? `active ${n} days ago` : `last active ${dateLabel(d.slice(0, 10))}`; };
 V26.adOpen = async () => {
   let D; try { D = await rpc("pw_admin_people", {}); } catch (e){ toast(rpcMsg(e)); return; }
-  S.adminWaiting = D.requests.length;
+  S.adminWaiting = D.requests.length; S.adPeople = D.people;
   openSheet(`<h2>Who can use Phoenix Wealth</h2><p class="muted" style="margin-top:-6px">Only people you let in can create an account. You see who they are, never their money.</p>
     ${D.requests.length ? `<h3>Asking to join</h3>${D.requests.map(q => `<div class="td"><p><b>${esc(q.name || q.email)}</b><br><span class="muted small">${esc(q.email)}, ${esc(dateLabel(q.at.slice(0, 10)))}${q.via ? `, added to a plan by ${esc(q.via)}` : ""}</span>${q.note ? `<br>“${esc(q.note)}”` : ""}</p><div class="row" style="gap:8px"><button class="btn sm primary" data-act="adSet" data-v="approve" data-id="${esc(q.email)}">Let them in</button><button class="btn sm" data-act="adSet" data-v="decline" data-id="${esc(q.email)}">Decline</button></div></div>`).join("")}` : ""}
     <h3 style="margin-top:16px">Let someone in</h3><div class="row" style="gap:8px;flex-wrap:wrap"><input id="ad-e" class="fld" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px"><button class="btn primary" data-act="adInvite">Let them in</button></div>
-    <h3 style="margin-top:20px">People</h3><div class="list">${D.people.map(p => `<div class="li"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span><span class="s">${esc(p.email)}, ${p.joined ? agoTxt(p.seen) : "hasn't signed up yet"}</span></span>${p.admin ? `<span class="muted small">Admin</span>` : p.joined ? `<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Block</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}">Send link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Undo</button>`}</div>`).join("")}</div>
+    <h3 style="margin-top:20px">People</h3><div class="list">${D.people.map(p => `<div class="li"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span><span class="s">${esc(p.email)}, ${p.joined ? agoTxt(p.seen) : "hasn't signed up yet"}</span></span>${p.admin ? `<span class="muted small">Admin</span>` : p.joined ? `${p.codes ? `<button class="btn sm ghost" data-act="adCodes" data-id="${esc(p.email)}">Reset codes</button>` : ""}<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Block</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}" data-v="${esc(p.code || "")}">Send link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Undo</button>`}</div>`).join("")}</div>
     <div class="actions"><button class="btn" data-act="cancel">Close</button></div>`, null, { wide: true });
 };
 V26.adSet = async (id, v) => { if (v === "remove" && !confirm(`Stop ${id} from opening Phoenix Wealth? Their data stays, and letting them in again restores access.`)) return;
-  try { await rpc("pw_admin_set", { p_email: id, p_action: v }); toast(v === "approve" ? `${id} can join now` : "Done"); await V26.adOpen(); render(); if (v === "approve") V26.adLink(id); } catch (e){ toast(rpcMsg(e)); } };
+  try { await rpc("pw_admin_set", { p_email: id, p_action: v }); toast(v === "approve" ? `${id} can join now` : "Done"); await V26.adOpen(); render(); if (v === "approve") V26.adLink(id, (S.adPeople || []).find(p => p.email === id)?.code); } catch (e){ toast(rpcMsg(e)); } };
 V26.adInvite = () => { const e = $("#ad-e").value.trim().toLowerCase(); if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ toast("Enter their e-mail address"); return; } V26.adSet(e, "approve"); };
-V26.adLink = async id => { const url = location.origin + location.pathname + "#join", text = `You're in. Create your Phoenix Wealth account with ${id} here: ${url}`;
+V26.adLink = async (id, code) => { const url = location.origin + location.pathname + "#join" + (code ? "=" + code : ""), text = `You're in. Create your Phoenix Wealth account with ${id} here. The link is just for you and works once: ${url}`;
   if (navigator.share && innerWidth < 900) try { await navigator.share({ text }); return; } catch (e){ if (e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); toast("Message copied. Paste it to them."); } catch(_) { openSheet(`<h2>Send them this</h2><p style="user-select:text">${esc(text)}</p><div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`); } };
 
@@ -2446,10 +2453,10 @@ async function bootSupabase(){
     try { const u = await supaAuth("user", null, "GET", h.get("access_token")); session.email = u.email; session.uid = u.id; storeSession(session); } catch(_) {}
     history.replaceState(null, "", location.pathname + "#overview"); S.view = "overview";
   } else if (h.get("error_description")) { S.authMsg = h.get("error_description").replace(/\+/g, " "); history.replaceState(null, "", location.pathname); }
-  loadSession();
+  loadSession(); acHash(); const inv = (location.hash.match(/^#join=([0-9a-f]{20})$/) || [])[1]; if (inv) S.invite = inv;
   if (!session){ if (window.Trips && Trips.guest()) return; S.mode = "auth"; render(); return; }
   S.userName = (session.email || "").split("@")[0];
-  try { await supaLoad(); S.mode = "cloud"; render(); if (recovery) openNewPasswordSheet(); }
+  try { await supaLoad(); S.mode = "cloud"; render(); if (recovery) openNewPasswordSheet(); else acAsk(); }
   catch (e){ if (e.status === 401 || !session){ S.mode = "auth"; } else S.mode = S.meta ? "cloud" : "unreachable"; render(); }
 }
 setInterval(() => { if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size && !document.querySelector(".sheet,.ctxmenu") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) supaSync().catch(() => {}); }, 60000);
@@ -2461,7 +2468,7 @@ document.addEventListener("visibilitychange", () => {
 
 /* ---- sign-in (Supabase e-mail + password, or an e-mail link) ---- */
 async function doAuth(kind){
-  const email = ($("#au-email")?.value || "").trim(), pw = $("#au-pw")?.value || "";
+  const email = ($("#au-email")?.value || "").trim(), pw = $("#au-pw")?.value || "", agreed = !!$("#au-ok")?.checked;
   if (!email || !/@/.test(email)){ S.authMsg = "Enter your e-mail address."; render(); return; }
   S.authBusy = true; S.authMsg = ""; render();
   const back = location.origin + location.pathname;
@@ -2474,18 +2481,21 @@ async function doAuth(kind){
       else if (S.prevUid && S.prevUid !== session.uid){ resetSync(); dirty.clear(); S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate(); }
       S.prevUid = null; S.authMsg = "";
       try { await supaLoad(); } catch(e){ S.authBusy = false; S.mode = "auth"; render(); return; }
-      S.mode = "cloud"; render(); if (!dirty.size) toast("Signed in · everything is saved"); return;
+      S.mode = "cloud"; render(); acAsk(); if (!dirty.size) toast("Signed in · everything is saved"); return;
     }
     if (kind === "signup"){
-      if (pw.length < 8) throw new Error("Choose a password of at least 8 characters.");
-      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw });
-      if (j.access_token){ acceptSession(j); S.authBusy = false; S.mode = "cloud"; S.userName = email.split("@")[0]; await supaLoad(); render(); return; }
+      S.authOk = agreed; if (!agreed) throw new Error("Tick the box to agree to the terms first.");
+      const bad = await pwProblem(pw, email); if (bad) throw new Error(bad);
+      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: S.invite || "" } });
+      S.termsOk = true;
+      if (j.access_token){ acceptSession(j); S.invite = ""; if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "cloud"; S.userName = email.split("@")[0]; await supaLoad(); render(); acAsk(); return; }
       S.authNote = `Check ${email} and confirm your address, then sign in here.`;
     }
     if (kind === "link"){ await supaAuth("otp?redirect_to=" + encodeURIComponent(back), { email, create_user: true }); S.authNote = `We sent a sign-in link to ${email}. Open it on this device.`; }
     if (kind === "reset"){ await supaAuth("recover?redirect_to=" + encodeURIComponent(back), { email }); S.authNote = `If ${email} has an account, a reset link is on its way.`; }
   } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "That e-mail and password don't match."
     : /rate limit/i.test(e.message) ? "Too many sign-in e-mails were sent in the last hour. Please wait a little and try again — if you already have an account, sign in with your password instead."
+    : /invite_code/i.test(e.message) || kind === "signup" && /database error/i.test(e.message) ? "This needs the link Gabriel sent you, and the e-mail he let in. Open the link again, or ask him for a new one."
     : /database error saving new user|signups_closed/i.test(e.message) ? "Phoenix Wealth is invite-only while we test it. If you already have an account, sign in with your password."
     : /not authorized/i.test(e.message) ? "E-mails can't be sent to this address yet. Use your password, or ask Gabriel."
     : /not confirmed/i.test(e.message) ? "Confirm your e-mail first: open the link we sent you, then sign in here."
@@ -2499,13 +2509,13 @@ async function signOut(){
     try { if (session) await fetch(SUPA.url + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + session.access_token } }); } catch(_) {}
     storeSession(null);
   }
-  resetSync(); S.allowChecked = false; S.me = null; S.adminWaiting = 0; S.members = []; S.plan = null; S.plans = []; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; dirty.clear(); invalidate(); closeSheet(); S.mode = "auth"; render();
+  resetSync(); S.allowChecked = false; S.needCode = false; S.me = null; S.adminWaiting = 0; S.members = []; S.plan = null; S.plans = []; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; dirty.clear(); invalidate(); closeSheet(); S.mode = "auth"; render();
 }
 function openNewPasswordSheet(){
-  openSheet(`<h2>Set a new password</h2><label class="f">New password<input id="np" type="password" autocomplete="new-password" minlength="8"></label>
+  openSheet(`<h2>Set a new password</h2><label class="f">New password<input id="np" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters"></label>
     <div class="actions"><button class="btn" data-act="cancel">Later</button><button class="btn primary" id="np-ok">Save password</button></div>`, el => {
     el.querySelector("#np-ok").onclick = async () => {
-      const pw = $("#np").value; if (pw.length < 8){ toast("Use at least 8 characters"); return; }
+      const pw = $("#np").value, bad = await pwProblem(pw, session?.email); if (bad){ toast(bad); return; }
       try { await supaAuth("user", { password: pw }, "PUT", await freshToken()); closeSheet(); toast("Password updated"); } catch(e){ toast(e.message); }
     };
   });
@@ -2773,7 +2783,7 @@ document.addEventListener("gesturestart", e => e.preventDefault(), { passive: fa
 /* The public page shows to people who aren't signed in. The Home Screen app, an invitation link (#join),
    a sign-in link (#signin) and any sign-in message go straight to the form. */
 const LANDING = true;       // the product page (landing.js) greets signed-out visitors; false sends them straight to the sign-in form
-function wantLanding(){ return LANDING && BACKEND === "supabase" && !isStandalone() && !S.authMsg && !S.authNote && !S.authBusy && !S.prevUid && !S.noLanding && !/^#(join|signin)/.test(location.hash); }
+function wantLanding(){ return LANDING && BACKEND === "supabase" && !isStandalone() && !S.authMsg && !S.authNote && !S.authBusy && !S.prevUid && !S.needCode && !S.noLanding && !/^#(join|signin)/.test(location.hash); }
 function loadLanding(){
   if (window.PhoenixLanding) return PhoenixLanding.mount();
   if (loadLanding.busy) return; loadLanding.busy = 1; const x = document.createElement("script"); x.src = "landing.js";
@@ -2789,23 +2799,25 @@ function auBg(gone){
   if (!b){ b = document.createElement("div"); b.id = "aubg"; b.setAttribute("aria-hidden", "true"); b.innerHTML = DUNE; document.body.prepend(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add("in"))); }
   if (S.mode === "auth") b.classList.toggle("up", authIsUp());
 }
-function authIsUp(){ return S.authUp ?? /^#join/.test(location.hash); }
+function authIsUp(){ return S.needCode && session ? false : S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
-  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), home = LANDING && !isStandalone();
+  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), home = LANDING && !isStandalone(), code = S.needCode && !!session;
   return `<section class="welcome au">
     <div class="au-t"><${home ? `button type="button" data-act="authHome" aria-label="Phoenix Wealth, back to the product page"` : "div"} class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix Wealth</${home ? "button" : "div"}>
-    <h1>${up ? "Create your account" : "Welcome back"}</h1>
-    <p>${up ? "Use the e-mail Gabriel let in, and choose a password." : "Your plan opens only for you and the people in it."}</p></div>
-    <div class="panel">
+    <h1>${code ? "One more step" : up ? "Create your account" : "Welcome back"}</h1>
+    <p>${code ? "Your password is right. Now the code from your phone." : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link from Gabriel." : "Your plan opens only for you and the people in it."}</p></div>
+    ${code ? acCodeView() : up && !S.invite ? `<div class="panel"><p>Open the link he sent you, on this device. No link yet? Ask to join and he'll send you one.</p>
+      ${home ? `<div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="authHome" data-v="ask">Ask to join</button></div>` : ""}<p class="au-sw">Already have an account? <button class="lnk" data-act="authUp" data-v="">Sign in</button></p></div>` : `<div class="panel">
       ${S.authNote ? `<div class="banner gold" role="status">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" role="alert" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
       <label class="f">E-mail<input id="au-email" type="email" autocomplete="email" inputmode="email" value="${esc(S.authEmail || "")}" placeholder="you@example.com"></label>
-      <label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 8 characters" : ""}"></label>
+      <label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 10 characters" : ""}"></label>
+      ${up ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>I'm 18 or older and I agree to the <button type="button" class="lnk" data-act="acLegal" data-v="terms">terms of use</button>. The <button type="button" class="lnk" data-act="acLegal" data-v="privacy">privacy notice</button> says what is kept about me.</span></label>` : ""}
       <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : up ? "Create account" : "Sign in"}</button></div>
       ${up ? "" : `<div class="authlinks"><button data-act="auth" data-v="link" ${busy}>E-mail me a sign-in link</button><button data-act="auth" data-v="reset" ${busy}>Forgot password</button></div>`}
       <p class="au-sw">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : "Create your account"}</button></p>
       ${!home ? "" : `<p class="au-ab"><button class="lnk" data-act="authHome">About Phoenix Wealth</button></p>`}
-    </div>
+    </div>`}
   </section>`;
 }
 /* ---- welcome / setup ---- */
@@ -3248,7 +3260,7 @@ function openSettings(){
       <button class="pw-plan pw-new" data-act="newPlan"><b>New plan</b><span>A separate budget, e.g. for a household</span></button></div>
     <div class="pv-row"><span><b>People in “${esc(S.plan.name)}”</b><span class="muted small"> · ${S.plan.members > 1 ? `shared with ${S.plan.members - 1}` : "only you"}</span></span><button class="btn sm" data-act="plOpen">${S.plan.role === "owner" ? "Share or manage" : "See"}</button></div>
     <div class="pv-row"><span><b>Your account</b><span class="muted small"> · name, password, delete</span></span><button class="btn sm" data-act="meOpen">Open</button></div>
-    ${S.me?.admin ? `<div class="pv-row"><span><b>Who can use Phoenix Wealth</b><span class="muted small"> · ${S.adminWaiting ? `${S.adminWaiting} waiting` : "let people in"}</span></span><button class="btn sm${S.adminWaiting ? " primary" : ""}" data-act="adOpen">Open</button></div>` : ""}` : "";
+    ${S.me?.admin ? `<div class="pv-row"><span><b>Service</b><span class="muted small"> · how full it is, backups</span></span><button class="btn sm" data-act="svOpen">Open</button></div><div class="pv-row"><span><b>Who can use Phoenix Wealth</b><span class="muted small"> · ${S.adminWaiting ? `${S.adminWaiting} waiting` : "let people in"}</span></span><button class="btn sm${S.adminWaiting ? " primary" : ""}" data-act="adOpen">Open</button></div>` : ""}` : "";
   const where = BACKEND === "supabase" ? `Signed in as <b>${esc(session?.email || "")}</b>. You're in <b>${esc(S.plan?.name || "")}</b>; only its members can open it.`
     : S.mode === "cloud" ? `${S.userName ? `Signed in as <b>${esc(S.userName)}</b>. ` : ""}Your budget is saved in your private Phoenix Wealth space. Other people who open it can't read it, and you can't read theirs.` : "Preview mode: changes aren't saved.";
   openSheet(`<h2>Settings</h2>
@@ -4074,5 +4086,6 @@ window.addEventListener("beforeunload", e => { if (dirty.size || inflight.size){
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();   // trips.js loads first
 </script>
 <script src="trips.js"></script>
+<script src="account.js"></script>
 </body>
 </html>

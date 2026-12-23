@@ -1,5 +1,5 @@
-// Sends letter notices to devices that asked for them, and tells the admin when someone asks to join.
-// Called by the database only (pg_cron and pw_request_access), checked by a shared key.
+// Sends letter notices to devices that asked for them, and tells the admin when someone asks to join or a backup is missing.
+// Called by the database only (pg_cron, pw_request_access and the backup watch), checked by a shared key.
 // A notice names a category and a percentage, never an amount; people who chose "discreet" get neither.
 // Notices are encrypted to the device. Keys live in Supabase Vault and only the service role can read them.
 import webpush from "npm:web-push@3.6.7";
@@ -13,6 +13,11 @@ const rpc = async (fn: string, args: unknown) => {
   const t = await r.text(); return t ? JSON.parse(t) : null;
 };
 const LETTERS = ["weekly", "monthly", "quarterly"];
+// notices for the person who runs the service, and where they open
+const OWNER: Record<string, Notice & { view: string }> = {
+  access: { title: "Someone is asking to join Phoenix Wealth", body: "Open to let them in or decline.", view: "people" },
+  backup: { title: "Last night's backup didn't finish", body: "Open to see what happened.", view: "service" },
+};
 type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean };
 
 Deno.serve(async (req) => {
@@ -20,13 +25,13 @@ Deno.serve(async (req) => {
     const cfg = await rpc("pw_push_config", {});
     if (!cfg || !cfg.cron_key || req.headers.get("x-cron-key") !== cfg.cron_key) return new Response("forbidden", { status: 403 });
     const { kind, dry } = await req.json().catch(() => ({}));
-    if (!LETTERS.includes(kind) && kind !== "access") return new Response(JSON.stringify({ error: "unknown kind" }), { status: 400 });
+    if (!LETTERS.includes(kind) && !OWNER[kind]) return new Response(JSON.stringify({ error: "unknown kind" }), { status: 400 });
     webpush.setVapidDetails("mailto:gabrielschmal@gmail.com", cfg.vapid_public, cfg.vapid_private);
     const targets: Target[] = await rpc("pw_push_targets", { p_kind: kind }) || [];
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }), from = new Date(Date.now() - 500 * 864e5).toISOString().slice(0, 7);
     const written = new Map<string, Notice>();
     const noticeFor = async (t: Target): Promise<Notice> => {
-      if (kind === "access") return { title: "Someone is asking to join Phoenix Wealth", body: "Open to let them in or decline." };
+      if (OWNER[kind]) return { title: OWNER[kind].title, body: OWNER[kind].body };
       if (t.quiet) return quiet(kind);
       if (!written.has(t.user_id)) { let n = quiet(kind); try { n = headline(kind, await rpc("pw_push_digest", { p_user: t.user_id, p_from: from }) || {}, today); } catch (_) { /* fall back to the plain notice */ } written.set(t.user_id, n); }
       return written.get(t.user_id)!;
@@ -35,7 +40,7 @@ Deno.serve(async (req) => {
     for (const t of targets) {
       const n = await noticeFor(t); if (dry) continue;
       try {
-        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...n, kind, view: kind === "access" ? "people" : "story-" + kind }), { TTL: 60 * 60 * 24 });
+        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...n, kind, view: OWNER[kind] ? OWNER[kind].view : "story-" + kind }), { TTL: 60 * 60 * 24 });
         sent.push(t.endpoint);
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode;
