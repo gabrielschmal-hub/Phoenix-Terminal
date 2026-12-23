@@ -49,8 +49,7 @@ begin
   if lower(coalesce(new.email, '')) is distinct from lower(coalesce(old.email, '')) then raise exception 'EMAIL_LOCKED: ask Gabriel to change your e-mail address'; end if;
   return new;
 end $$;
-drop trigger if exists wealth_guard_email on auth.users;
-create trigger wealth_guard_email before update of email on auth.users for each row execute function wealth_admin.guard_email();
+create or replace trigger wealth_guard_email before update of email on auth.users for each row execute function wealth_admin.guard_email();
 revoke all on function wealth_admin.new_code(), wealth_admin.guard_signup(), wealth_admin.guard_email() from public, anon, authenticated;
 
 -- ---------- space per person ----------
@@ -76,8 +75,8 @@ begin
   if wealth._used(o) > wealth._space(o) then raise exception 'The person who made this trip has no space left. Ask them to make some.'; end if;
   return null;
 end $$;
-drop trigger if exists docs_room on wealth.docs; create trigger docs_room after insert or update of body on wealth.docs for each row execute function wealth._docs_room();
-drop trigger if exists trip_room on wealth.trip_items; create trigger trip_room after insert or update on wealth.trip_items for each row execute function wealth._trip_room();
+create or replace trigger docs_room after insert or update of body on wealth.docs for each row execute function wealth._docs_room();
+create or replace trigger trip_room after insert or update on wealth.trip_items for each row execute function wealth._trip_room();
 revoke all on function wealth._used(uuid), wealth._space(uuid), wealth._docs_room(), wealth._trip_room() from public, anon, authenticated;
 
 -- ---------- messages: how people reach whoever runs the service, without an address on the page ----------

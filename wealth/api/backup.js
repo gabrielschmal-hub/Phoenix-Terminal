@@ -18,7 +18,7 @@ module.exports = async (req, res) => {
       const f = await read(get, b.pathname); if (!f) return res.status(404).json({ error: "no copy yet" });
       res.setHeader("Content-Type", "application/octet-stream"); return res.status(200).send(f);
     }
-    const key = process.env.PW_BACKUP_KEY; if (!key) return res.status(503).json({ error: "not set up" });
+    const key = process.env.PW_BACKUP_KEY; if (!key || !(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)) return res.status(503).json({ error: "no storage" });
     // Anyone may knock: the database makes at most one good copy every 20 hours, and the answer says nothing about it.
     const r = await fn({}, key), type = r.headers.get("content-type") || "";
     if (!type.includes("octet-stream")){ const j = await r.json().catch(() => ({})); return res.status(j.skip ? 200 : 502).json({ ok: !!j.skip }); }

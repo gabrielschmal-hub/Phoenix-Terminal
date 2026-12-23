@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.10 · 23 Dec 2026 · Protection, legal basics, backups (waiting for approval)
+## v2.10 · 23 Dec 2026 · Protection, legal basics, backups (live 23 Dec, backup storage still to be made)
 - **Terms and privacy** (`web/account.js`, addresses `#privacy`, `#terms`): version `LEGAL_V`. Agreed at sign-up (box, 18+), stored by `pw_accept`; anyone who hasn't agreed to the current version is asked once, except the admin. Change the text → change `LEGAL_V`.
 - **Invitations**: letting someone in makes a one-time code; the link is `#join=<code>`. Without it an invited e-mail can't be claimed (`guard_signup`). An account can't change its e-mail (`guard_email`).
 - **Two-step login**: authenticator codes through Supabase Auth. The database enforces it: `wealth._gate()` answers ok / no / out / code and `_allowed()` needs ok, so every function is covered. `out` = that session was ended elsewhere, effective at once. Lost codes: admin → Who can use → Reset codes. Gabriel's own: delete his row in `auth.mfa_factors` from the Supabase dashboard.
@@ -138,5 +138,5 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Messages** (`pw_message`, "Send a message"): how people reach whoever runs the service, also without an account. They show on the Service page; answered ones go after 90 days.
 - **Housekeeping** (hourly job): safety records 1 year, declined requests 90 days.
 - **Measured** with 500 pretend people (pgbench on a throwaway database, script not kept), budgets the size of a real one: 0.32 MB each after 30 days of daily use; about 1,000 mixed calls a second here, the live database is about 2.3 times slower on the same sum. Only database time, not the network. Opening the app moves about 0.23 MB, so the 5 GB monthly traffic runs out first (roughly 350 people opening it twice a day, Terminal's use not counted).
-- **To publish, in this order**: `007_protection.sql`; secret `pw_backup_key` in Vault; functions `wealth-backup` (no JWT check, shared key) and `wealth-letters-push`; private Blob store connected to the project; `PW_BACKUP_KEY` in Vercel; push and deploy. Then Gabriel sets up his key.
-- Tests: `tests/protection.sql` (94), `tests/backup.mjs` (19, whole chain incl. rebuilding a database), `tests/account.py` (90).
+- **To publish, in this order**: `007_protection.sql`; secret `pw_backup_key` in Vault; functions `wealth-backup` (no JWT check, shared key) and `wealth-letters-push`; private Blob store connected to the project (Gabriel makes it in the Vercel dashboard: the connection used here isn't allowed to), then redeploy; `PW_BACKUP_KEY` in Vercel; push and deploy. Then Gabriel sets up his key.
+- Tests: `tests/protection.sql` (94), `tests/backup.mjs` (20, whole chain incl. rebuilding a database), `tests/account.py` (90).

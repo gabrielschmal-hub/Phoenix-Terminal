@@ -36,7 +36,7 @@ mkdirSync("node_modules/@vercel/blob", { recursive: true }); writeFileSync("node
 const api = createRequire(import.meta.url)("../api/backup.js"), call = async (query = {}, headers = {}) => { const r = { h: {}, code: 0, setHeader(k, v){ this.h[k] = v; }, status(c){ this.code = c; return this; }, json(o){ this.body = o; return this; }, send(b){ this.body = b; return this; } }; await api({ query, headers }, r); return r; };
 const fresh = () => sql("delete from wealth_admin.backup_runs");
 try {
-  let r = await call(); ok("without the shared key nothing happens", r.code === 503); process.env.PW_BACKUP_KEY = "wrong"; r = await call(); ok("wrong shared key refused", r.code === 502 && !store.size); process.env.PW_BACKUP_KEY = "bk";
+  let r = await call(); ok("without the shared key nothing happens", r.code === 503); process.env.PW_BACKUP_KEY = "wrong"; r = await call(); ok("without storage nothing is taken", r.code === 503 && r.body.error === "no storage"); process.env.BLOB_READ_WRITE_TOKEN = "t"; r = await call(); ok("wrong shared key refused", r.code === 502 && !store.size); process.env.PW_BACKUP_KEY = "bk";
   store.set("wealth/2026-01-01.pwbackup", { pathname: "wealth/2026-01-01.pwbackup", url: "u/wealth/2026-01-01.pwbackup", uploadedAt: new Date(Date.now() - 31 * 864e5), b: Buffer.from("x") });
   store.set("wealth/2026-12-01.pwbackup", { pathname: "wealth/2026-12-01.pwbackup", url: "u/wealth/2026-12-01.pwbackup", uploadedAt: new Date(Date.now() - 20 * 864e5), b: Buffer.from("x") });
   r = await call(); ok("nightly copy made and stored", r.code === 200 && r.body.ok, JSON.stringify(r.body)); ok("31-day-old copy removed, 20-day-old kept", store.size === 2 && store.has("wealth/2026-12-01.pwbackup"), [...store.keys()].join());
