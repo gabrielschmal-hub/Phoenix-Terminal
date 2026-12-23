@@ -56,8 +56,17 @@ function parse(meta: any, ts: number[] | undefined): Q | null {
            qd: t ? new Date((t + off) * 1000).toISOString().slice(0, 10) : null, ts: t ? new Date(t * 1000).toISOString() : null };
 }
 
-async function spark(syms: string[]): Promise<Record<string, Q>> {
-  const r = await fetch("https://query1.finance.yahoo.com/v7/finance/spark?range=1d&interval=1d&symbols=" + syms.map(encodeURIComponent).join(","), { headers: UA });
+// Yahoo lets an answer be reused for 5 minutes (max-age=300), per address. On 23 Dec 2026, the first day at 1 minute, only 185 of
+// 388 runs brought new prices, no more than at 2 minutes. So the top tier asks differently in each of 6 minutes: two hosts and
+// three ways to cut the list into groups of 20. Same number of requests; no address comes back within 6 minutes.
+function plan(syms: string[], minute: number, tier: string): { host: string; groups: string[][] } {
+  const v = tier === "top" ? minute % 6 : 0, off = Math.floor(v / 2) * 7, s = [...syms.slice(off), ...syms.slice(0, off)], groups: string[][] = [];
+  for (let k = 0; k < s.length; k += SPARK_N) groups.push(s.slice(k, k + SPARK_N));
+  return { host: v % 2 ? "query2" : "query1", groups };
+}
+
+async function spark(syms: string[], host = "query1"): Promise<Record<string, Q>> {
+  const r = await fetch("https://" + host + ".finance.yahoo.com/v7/finance/spark?range=1d&interval=1d&symbols=" + syms.map(encodeURIComponent).join(","), { headers: UA });
   if (!r.ok) throw new Error("spark HTTP " + r.status);
   const j = await r.json(), out: Record<string, Q> = {};
   for (const it of j?.spark?.result ?? []) {
@@ -118,9 +127,9 @@ Deno.serve(async (req) => {
 
   // 1) spark in groups of 20; 2) whatever spark missed, one chart call each
   const got: Record<string, Q> = {}, until = t0 + BUDGET_MS;
-  const groups: string[][] = []; for (let k = 0; k < syms.length; k += SPARK_N) groups.push(syms.slice(k, k + SPARK_N));
+  const { host, groups } = plan(syms, Math.floor(t0 / 60000), tier);
   let sparkErr = "", failed = 0, refused = false;
-  await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g)); } catch (e) { sparkErr = (e as Error).message; failed++; if (REFUSED.test(sparkErr)) refused = true; throw e; } }, until);
+  await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g, host)); } catch (e) { sparkErr = (e as Error).message; failed++; if (REFUSED.test(sparkErr)) refused = true; throw e; } }, until);
   const blocked = refused || failed >= Math.max(2, groups.length * 0.2);
   const miss = blocked ? [] : syms.filter((s) => !got[s]).slice(0, MAX_CHART);
   await pool(miss, POOL + 2, async (s) => { const q = await chart(s); if (q) got[s] = q; }, until);
