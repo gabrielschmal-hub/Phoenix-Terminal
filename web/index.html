@@ -2858,11 +2858,16 @@ function liveRow(r,tk){ if(!r) return null; const L=S.wl[tk]?.last; if(!L||!r.fl
   let st=""; for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=0.25) st="AT WALL";
   if(!st) for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=1) st="NEARING WALL";
   if(Math.abs(dist)<=0.15) st="ON FLIP"; else if(!st&&Math.abs(dist)<1) st="NEAR FLIP"; x.status=st; return x; }
+function finLastQ(f){ const q=((f&&f.quarters)||[]).filter(x=>x&&x.revenue_B!=null); return q.length?String(q[q.length-1].q):""; }
+function finPick(a,b){ if(!a||!finLastQ(a)) return b&&finLastQ(b)?{...(a||{}),...b}:(b||a||null); if(!b||!finLastQ(b)) return a; const n=finLastQ(b)>finLastQ(a)?b:a, o=n===a?b:a, out={...o}; for(const k in n) if(n[k]!=null) out[k]=n[k]; out.quarters=n.quarters; out.source=n.source||null; return out; }
+/* market value and P/E move with the price: worked out from the share count when the filing gives it */
+function finVal(f,px){ f=f||{}; const m=f.shares_B&&px>0?f.shares_B*px:f.mcap_B!=null?+f.mcap_B:null; return {mcap:m, pe:f.shares_B&&px>0?(f.ttm_ni_B>0?m/f.ttm_ni_B:null):f.pe}; }
 async function loadSymPx(sym){
   if(!S.mcp||!okTk(sym)) return;
   const jobs=[];
-  if(!S.fin[sym]) jobs.push(sb("fin",sym).catch(()=>new Promise(z=>setTimeout(z,2500)).then(()=>sb("fin",sym))).then(r=>{ S.fin[sym]=(r[0]&&r[0].f)||null;
-    if(!S.fin[sym]&&OWN()) return sb("fin_sec",sym).then(x=>{ S.fin[sym]=(x[0]&&x[0].f)||null; }).catch(()=>{}); }).catch(()=>{ S.fin[sym]=null; }));   /* v47: SEC fallback for names outside fin_bundle */
+  /* 23 Dec 2026: Phoenix's bundle (43 names) and the SEC table (the whole US market) are both read and the one with the newer
+     quarter is shown: the bundle's quarters ended in April or June while the SEC already had September and October */
+  if(!S.fin[sym]) jobs.push(Promise.all(["fin","fin_sec"].map(v=>sb(v,sym).catch(()=>new Promise(z=>setTimeout(z,2500)).then(()=>sb(v,sym))).then(r=>(r[0]&&r[0].f)||null).catch(()=>null))).then(([a,b])=>{ S.fin[sym]=finPick(a,b); }));
   if(S.mme.rows[sym]&&!S.mme.prof[sym]) jobs.push(sb("mme_one",sym).then(r=>{ S.mme.prof[sym]=(r[0]&&r[0].profile)||[]; S.mme.notes[sym]=(r[0]&&r[0].note)||null; }).catch(()=>{ S.mme.prof[sym]=[]; }));
   await Promise.all(jobs);
   if(sym===S.sym) renderFin(); if(S.tab==="mme") renderMme();
@@ -2909,11 +2914,12 @@ function renderFin(){
   const growth=_finMetric("Revenue",rows,"revenue_B",{sub:"Quarterly, not annualised"})+_finMetric("Revenue growth YoY",rows,"rev_yoy",{pct:true,sub:"Against the same quarter last year"})+_finMetric("Net income",rows,"net_income_B",{sub:"The bottom line in cash terms"})+_finMetric("EBITDA",rows,"ebitda_B",{sub:"Before interest, tax, depreciation"});
   const cash=_finMetric("Operating cash flow",rows,"ocf_B",{sub:"Cash the operations actually threw off"})+_finMetric("Free cash flow",rows,"fcf_B",{sub:"After the capital spending"})+_finMetric("FCF margin",rows,"fcf_margin",{pct:true,sub:"Free cash as a share of revenue"});
   const stab=_finMetric("Debt / equity",rows,"debt_equity",{raw:true,lowerIsBetter:true,goodBelow:1,sub:"Below 1 is comfortable"})+_finMetric("Current ratio",rows,"current_ratio",{raw:true,sub:"Short-term assets against short-term bills"})+_finMetric("EBITDA margin",rows,"ebitda_margin",{pct:true,sub:"Operating cash generation before the accounting"});
-  el.innerHTML=`<div class="fhead"><span>${esc(e.name||tk)}</span><span>Market cap <b>${e.mcap_B!=null?"$"+f0(+e.mcap_B)+"B":"—"}</b></span><span>P/E <b>${e.pe!=null?f2(+e.pe,1):"—"}</b></span><span>${esc(e.industry||e.sector||"")}</span></div>`+
+  const fv=finVal(e,S.live?S.spot:(S.wl[tk]||{}).last), late=last.q&&(Date.now()-Date.parse(last.q))/864e5>135;
+  el.innerHTML=`<div class="fhead"><span>${esc(e.name||tk)}</span><span>Market cap <b>${fv.mcap!=null?"$"+f0(+fv.mcap)+"B":"—"}</b></span><span>P/E <b>${fv.pe!=null?f2(+fv.pe,1):"—"}</b></span><span>${esc(e.industry||e.sector||"")}</span></div>`+
     `<div class="fgrid2">${card("Quality","Can it turn revenue into profit?",quality)}${card("Growth","Is the top line moving, and which way?",growth)}${card("Cash flow","Profit is an opinion; cash is a fact.",cash)}${card("Stability","Could a bad year break it?",stab)}</div>`+
     (profile?`<div class="fband"><div class="fb-k">${profile.k} · read differently</div><h3>${profile.h}</h3><p>${profile.p}</p></div>`:"")+
-    `<p class="mut" style="font-size:12px;margin:10px 0 0">${rows.length} quarters through ${esc(last.q||"—")} · tap a quarter chip or bar for the exact figure and the change on the quarter.</p>`;
-  $("finNote").textContent=(e.name?e.name+" · ":"")+"through "+(last.q||"");
+    `<p class="mut" style="font-size:12px;margin:10px 0 0">${rows.length} quarters through ${esc(last.q?dShort(last.q)+" "+last.q.slice(0,4):"—")}, from ${/^SEC/.test(e.source||"")?"the company's SEC filings":/^Yahoo/.test(e.source||"")?"Yahoo Finance"+(e.currency?` (reported in ${esc(e.currency)}, shown in dollars at the latest rate)`:""):"Phoenix's files"}.${late?" <b>A newer quarter should be out; it isn't available from our sources yet.</b>":""} Tap a quarter chip or bar for the exact figure and the change on the quarter.</p>`;
+  $("finNote").textContent=(e.name?e.name+" · ":"")+"through "+(last.q?dShort(last.q)+" "+last.q.slice(0,4):"")+(late?" (late)":"");
   for(const mid of Object.keys(FMP)) if(document.querySelector(`[data-fmid="${mid}"]`)) _finShow(mid,FMP[mid].last); else delete FMP[mid];
 }
 
@@ -4432,8 +4438,8 @@ function quoteExtra(tk){ const v=volFor(tk)||{}, m=lvOf(tk)||{}, fin=(S.fin&&S.f
   if(m.flip!=null) cell("Gamma flip",f2(+m.flip),m.net_gex_B!=null?`net GEX ${+m.net_gex_B>=0?"+":"−"}$${f2(Math.abs(+m.net_gex_B),2)}B`:"");
   if(hb&&hb.length>60){ const yr=hb.slice(-252), lo=Math.min(...yr.map(b=>b.l??b.c)), hi=Math.max(...yr.map(b=>b.h??b.c)), last=px??yr[yr.length-1].c; cell("52-week range",`${f2(lo,lo>100?0:2)} – ${f2(hi,hi>100?0:2)}`,`${f2((last/hi-1)*100,1)}% from the high`);
     const tr=hb.slice(-15).filter(b=>b.h!=null&&b.l!=null); if(tr.length>5){ const atr=tr.reduce((a,b)=>a+b.h-b.l,0)/tr.length; cell("Average range",f2(atr),last?`${f2(atr/last*100,1)}% a day, 14 days`:"14 days"); } }
-  const mc=fin.mcap_B!=null?+fin.mcap_B:null; if(mc!=null) cell("Market cap",mc>=1000?"$"+f2(mc/1000,2)+"T":"$"+f2(mc,mc>=100?0:1)+"B",fin.industry?esc(fin.industry):"");
-  if(fin.pe!=null) cell("P/E",f2(+fin.pe,1),"trailing");
+  const fv=finVal(fin,px), mc=fv.mcap; if(mc!=null) cell("Market cap",mc>=1000?"$"+f2(mc/1000,2)+"T":"$"+f2(mc,mc>=100?0:1)+"B",fin.industry?esc(fin.industry):"");
+  if(fv.pe!=null) cell("P/E",f2(+fv.pe,1),"trailing");
   return out.length?`<div class="qx">${out.join("")}</div>`:""; }
 renderQuote=(function(orig){ return function(){ orig(); try{ const q=$("quote"); if(!q||q.querySelector(".qx")) return; const h=quoteExtra(S.sym); if(!h) return; const tr=q.querySelector(".qtrade"); if(tr) tr.insertAdjacentHTML("afterend",h); else q.insertAdjacentHTML("beforeend",h); }catch(e){} }; })(renderQuote);
 

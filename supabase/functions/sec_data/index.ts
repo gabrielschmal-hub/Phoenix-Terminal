@@ -11,6 +11,11 @@
 //   mode "fin"    for the next tickers due (never done, or checked > 7 days ago), reads SEC XBRL company facts and
 //                 builds the same quarterly table as fin_bundle.json (revenue, margins, cash flow, ROE, leverage...).
 //                 12 companies a call, every minute (17 Dec: 46 in one call hit the worker resource limit).
+//                 23 Dec 2026: a new 10-Q, 10-K, 20-F, 40-F or 6-K seen by "index" makes that company due at once.
+//   mode "yfin"   the companies the SEC file cannot keep current: foreign filers without US quarterly reports (TSMC, HSBC)
+//                 and the few whose SEC facts file itself lags (Citi, Duke). Reads the same quarterly lines from Yahoo, in
+//                 dollars at today's rate, and only replaces a row when Yahoo's newest quarter is later. 8 a call, every
+//                 5 minutes; stops at the first refusal.
 //
 // SEC asks for a User-Agent with a contact and at most 10 requests a second; this paces at ~6 a second.
 // Every run stamps a heartbeat (lanes sec_cik, sec_index, sec_f4, sec_fin).
@@ -20,7 +25,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const UA = { "User-Agent": Deno.env.get("SEC_IDENTITY") || "Phoenix Research gabriel@example.com", "Accept-Encoding": "gzip, deflate" };
 const BUDGET = 105_000, GAP = 170;            // ms of work per call; ms between SEC requests (~6/s)
-const LOOKBACK_DAYS = 180, FIN_PER_CALL = 12;
+const LOOKBACK_DAYS = 180, FIN_PER_CALL = 12, YF_PER_CALL = 8;
+const LATE_DAYS = 135;                          // newest quarter older than this = a report is missing
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let last = 0;
@@ -67,7 +73,7 @@ async function modeIndex(t0: number) {
   if (!cikMap.size) throw new Error("sec_cik is empty: run mode cik first");
   const { data: st } = await SB.from("sec_state").select("v").eq("k", "index_cursor").maybeSingle();
   let d = st?.v ? new Date(st.v + "T12:00:00Z") : new Date(Date.now() - LOOKBACK_DAYS * 864e5);
-  const today = new Date(); let days = 0, queued = 0, missing = 0;
+  const today = new Date(); let days = 0, queued = 0, missing = 0, newReports = 0;
   while (d <= today && Date.now() - t0 < BUDGET) {
     const wd = d.getUTCDay();
     if (wd !== 0 && wd !== 6) {
@@ -78,8 +84,13 @@ async function modeIndex(t0: number) {
         if (ymd(d) >= ymd(new Date(Date.now() - 864e5))) break;   // today's or yesterday's index not out yet: try again later
       } else if (!r.ok) { throw new Error(`index ${ds} HTTP ${r.status}`); }
       else {
-        const txt = await r.text(), rows: any[] = [], seen = new Set<string>();
+        const txt = await r.text(), rows: any[] = [], seen = new Set<string>(), reports = new Set<string>();
         for (const line of txt.split("\n")) {
+          if (/^(10-[QK]|20-F|40-F|6-K)(\/A)?\s/.test(line)) {
+            const c = line.match(/\s(\d+)\s+(?:\d{8}|\d{4}-\d{2}-\d{2})\s+edgar\/\S+\s*$/), tk = c && cikMap.get(Number(c[1]));
+            if (tk) reports.add(tk);
+            continue;
+          }
           if (!/^4(\/A)?\s/.test(line)) continue;
           const m = line.match(/^(4(?:\/A)?)\s+.+?\s+(\d+)\s+(\d{8}|\d{4}-\d{2}-\d{2})\s+(edgar\/\S+)\s*$/);
           if (!m) continue;
@@ -93,13 +104,19 @@ async function modeIndex(t0: number) {
           if (error) throw error;
         }
         queued += rows.length;
+        const rep = [...reports];
+        for (let k = 0; k < rep.length; k += 200) {
+          const { error } = await SB.from("sec_fin").update({ checked_at: "2000-01-01T00:00:00Z", y_checked_at: null }).in("ticker", rep.slice(k, k + 200));
+          if (error) throw error;
+        }
+        newReports += rep.length;
       }
       days++;
     }
     await SB.from("sec_state").upsert({ k: "index_cursor", v: ymd(d), updated_at: new Date().toISOString() });
     d = new Date(d.getTime() + 864e5);
   }
-  return `${days} index days read (${missing} not published), ${queued} Form 4s queued, cursor ${ymd(new Date(d.getTime() - 864e5))}`;
+  return `${days} index days read (${missing} not published), ${queued} Form 4s queued, ${newReports} new company reports, cursor ${ymd(new Date(d.getTime() - 864e5))}`;
 }
 
 // ---------------------------------------------------------------- f4 (port of phoenix.py _form4_parse)
@@ -162,8 +179,9 @@ async function modeF4(t0: number) {
 
 // ---------------------------------------------------------------- fin (SEC XBRL company facts -> fin_bundle shape)
 type Fact = { start?: string; end: string; val: number; filed: string; form: string };
-const DUR = { rev: ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "RevenuesNetOfInterestExpense"],
+const DUR = { rev: ["Revenues", "RegulatedAndUnregulatedOperatingRevenue", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "RevenuesNetOfInterestExpense"],
   gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"],
+  nii: ["InterestIncomeExpenseNet"], nonii: ["NoninterestIncome"],          // banks: revenue = the two together
   ni: ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
   ocf: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
   capex: ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
@@ -214,6 +232,7 @@ function buildFin(cf: any, price: number | null) {
   const D: Record<string, Map<string, number>> = {}, I: Record<string, Map<string, number>> = {};
   for (const [k, n] of Object.entries(DUR)) D[k] = quarterly(factsOf(g, n));
   for (const [k, n] of Object.entries(INST)) I[k] = instant(factsOf(g, n));
+  for (const [q, v] of D.nii) if (!D.rev.has(q) && D.nonii.has(q)) D.rev.set(q, v + D.nonii.get(q)!);
   const ends = [...D.rev.keys()].sort().slice(-12);
   const quarters = ends.map((q) => {
     const rev = D.rev.get(q) ?? null, gpv = near(D.gp, q) ?? (rev != null && near(D.cogs, q) != null ? rev - near(D.cogs, q)! : null);
@@ -229,16 +248,80 @@ function buildFin(cf: any, price: number | null) {
       ebitda_B: r3(ebitda != null ? ebitda / 1e9 : null), ebitda_margin: pct(ebitda, rev),
       roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null, current_ratio: ca && cl ? r2(ca / cl) : null };
   }).slice(-8);
-  const sh = factsOf(cf?.facts?.dei ?? {}, ["EntityCommonStockSharesOutstanding"], "shares").sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
+  // foreign filers (20-F, 40-F) count ordinary shares, not the ADRs the price is for: no market value from those
+  const sh = factsOf(cf?.facts?.dei ?? {}, ["EntityCommonStockSharesOutstanding"], "shares").filter((x) => /^10-/.test(x.form)).sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
   const mcap = sh && price ? sh * price : null, ttm = quarters.slice(-4).reduce((s, x) => s + (x.net_income_B ?? NaN), 0);
   return { name: cf?.entityName ?? null, mcap_B: mcap ? r2(mcap / 1e9) : null, pe: mcap && quarters.length >= 4 && ttm > 0 ? r1(mcap / 1e9 / ttm) : null,
+    shares_B: sh ? r3(sh / 1e9) : null, ttm_ni_B: quarters.length >= 4 && isFinite(ttm) ? r3(ttm) : null,
     sector: null, industry: null, source: "SEC XBRL company facts", quarters };
+}
+
+// ---------------------------------------------------------------- yfin (Yahoo quarterly lines -> the same shape)
+const YF: Record<string, string> = { rev: "TotalRevenue", gp: "GrossProfit", op: "OperatingIncome", ni: "NetIncomeCommonStockholders", ocf: "OperatingCashFlow",
+  capex: "CapitalExpenditure", ebitda: "EBITDA", eq: "StockholdersEquity", debt: "TotalDebt", ca: "CurrentAssets", cl: "CurrentLiabilities" };
+function buildYahoo(j: any, name: string | null, fx: number) {
+  const M: Record<string, Map<string, number>> = {};
+  for (const k of Object.keys(YF)) M[k] = new Map();
+  for (const x of j?.timeseries?.result ?? []) {
+    const ty = x?.meta?.type?.[0] ?? "", k = Object.keys(YF).find((z) => ty === "quarterly" + YF[z]); if (!k) continue;
+    for (const v of x[ty] ?? []) if (v?.asOfDate && typeof v?.reportedValue?.raw === "number" && (v.periodType ?? "3M") === "3M") M[k].set(v.asOfDate, v.reportedValue.raw);
+  }
+  const ends = [...M.rev.keys()].sort(), B = (x: number | null | undefined) => x == null ? null : r3(x * fx / 1e9);
+  const quarters = ends.map((q) => {
+    const g = (k: string) => M[k].get(q) ?? null, rev = g("rev"), ocf = g("ocf"), cap = g("capex"), fcf = ocf != null ? ocf + (cap ?? 0) : null, eq = g("eq"), debt = g("debt"), ni = g("ni");   // Yahoo's capital spending is negative
+    const prev = ends.filter((e) => e < q && days(e, q) <= 100).pop(), yago = ends.find((e) => Math.abs(days(e, q) - 365) <= 20);
+    return { q, revenue_B: B(rev), rev_qoq: prev && M.rev.get(prev) ? r1((rev! / M.rev.get(prev)! - 1) * 100) : null, rev_yoy: yago && M.rev.get(yago) ? r1((rev! / M.rev.get(yago)! - 1) * 100) : null,
+      gross_margin: pct(g("gp"), rev), op_margin: pct(g("op"), rev), net_margin: pct(ni, rev), net_income_B: B(ni), ocf_B: B(ocf), fcf_B: B(fcf), fcf_margin: pct(fcf, rev),
+      ebitda_B: B(g("ebitda")), ebitda_margin: pct(g("ebitda"), rev), roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null,
+      current_ratio: g("ca") && g("cl") ? r2(g("ca")! / g("cl")!) : null };
+  }).slice(-8);
+  return { name, mcap_B: null, pe: null, sector: null, industry: null, source: "Yahoo Finance", quarters };
+}
+const YUA = { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36" };
+async function yget(u: string) { const r = await fetch(u, { headers: YUA }); if (!r.ok) { await r.body?.cancel(); throw new Error("Yahoo HTTP " + r.status); } return await r.json(); }
+const fxOf = new Map<string, number>([["USD", 1]]);
+async function fxUsd(cur: string) {
+  if (!fxOf.has(cur)) {
+    const m = (await yget(`https://query1.finance.yahoo.com/v7/finance/spark?range=1d&interval=1d&symbols=${encodeURIComponent(cur + "USD=X")}`))?.spark?.result?.[0]?.response?.[0]?.meta?.regularMarketPrice;
+    if (!(m > 0)) throw new Error("no rate for " + cur); fxOf.set(cur, m);
+  }
+  return fxOf.get(cur)!;
+}
+async function modeYfin(t0: number) {
+  const late = ymd(new Date(Date.now() - LATE_DAYS * 864e5)), week = new Date(Date.now() - 7 * 864e5).toISOString();
+  const top = new Set((await allRows<{ ticker: string }>((a, b) => SB.from("universe_meta").select("ticker").eq("tier", "top").order("ticker").range(a, b))).map((x) => x.ticker));
+  const due = (await allRows<{ ticker: string; last_q: string | null; y_checked_at: string | null }>((a, b) => SB.from("sec_fin").select("ticker,last_q,y_checked_at")
+    .or(`last_q.is.null,last_q.lt.${late}`).or(`y_checked_at.is.null,y_checked_at.lt."${week}"`).order("ticker").range(a, b)))
+    .sort((a, b) => Number(top.has(b.ticker)) - Number(top.has(a.ticker)) || a.ticker.localeCompare(b.ticker));
+  let done = 0, better = 0, fail = 0, stop = "";
+  for (const x of due.slice(0, YF_PER_CALL)) {
+    if (Date.now() - t0 > BUDGET) break;
+    try {
+      const now = new Date(), p2 = Math.floor(now.getTime() / 1000), types = Object.values(YF).map((v) => "quarterly" + v).join(",");
+      const j = await yget(`https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(x.ticker)}?symbol=${encodeURIComponent(x.ticker)}&type=${types}&period1=${p2 - 3 * 366 * 86400}&period2=${p2}`);
+      const cur = (j?.timeseries?.result ?? []).flatMap((r: any) => r?.quarterlyTotalRevenue ?? []).find((v: any) => v?.currencyCode)?.currencyCode ?? "USD";
+      const { data: nm } = await SB.from("sec_cik").select("name").eq("ticker", x.ticker).maybeSingle();
+      const f: any = buildYahoo(j, nm?.name ?? null, await fxUsd(cur)), lq = f.quarters.at(-1)?.q ?? null;
+      if (cur !== "USD") f.currency = cur;
+      const upd: any = { y_checked_at: now.toISOString() };
+      if (lq && (!x.last_q || days(x.last_q, lq) > 20)) { Object.assign(upd, { f, nq: f.quarters.length, last_q: lq, updated_at: now.toISOString() }); better++; }
+      const { error } = await SB.from("sec_fin").update(upd).eq("ticker", x.ticker); if (error) throw error;
+      done++;
+    } catch (e) {
+      const m = String((e as Error).message || e); fail++;
+      if (/HTTP (401|403|429|999)/.test(m)) { stop = m; break; }
+      await SB.from("sec_fin").update({ y_checked_at: new Date().toISOString() }).eq("ticker", x.ticker);
+    }
+    await sleep(900);
+  }
+  if (stop && !done) throw new Error(`${stop}: Yahoo refused, tried again at the next run`);
+  return `${done} read, ${better} brought up to date, ${fail} failed, ${Math.max(0, due.length - done)} still to check${stop ? " · stopped: " + stop : ""}`;
 }
 async function modeFin(t0: number) {
   const ck = await allRows<{ ticker: string; cik: number }>((a, b) => SB.from("sec_cik").select("ticker,cik").range(a, b));
   const top = new Set((await allRows<{ ticker: string }>((a, b) => SB.from("universe_meta").select("ticker").eq("tier", "top").range(a, b))).map((x) => x.ticker));
   const fin = new Map((await allRows<{ ticker: string; checked_at: string }>((a, b) => SB.from("sec_fin").select("ticker,checked_at").range(a, b))).map((x) => [x.ticker, x.checked_at]));
-  const weekAgo = Date.now() - 7 * 864e5, FIX_AT = Date.parse("2026-12-17T11:50:00Z");   // rows built before the label-merge fix are redone
+  const weekAgo = Date.now() - 7 * 864e5, FIX_AT = Date.parse("2026-12-23T10:30:00Z");   // rows built before the last reader fix (utilities, banks) are redone
   const due = ck.filter((x) => !fin.get(x.ticker) || Date.parse(fin.get(x.ticker)!) < weekAgo || Date.parse(fin.get(x.ticker)!) < FIX_AT)
     .sort((a, b) => (Number(!!fin.get(a.ticker)) - Number(!!fin.get(b.ticker))) || (Number(top.has(b.ticker)) - Number(top.has(a.ticker))) || a.ticker.localeCompare(b.ticker));
   let done = 0, withQ = 0, fail = 0;
@@ -247,12 +330,14 @@ async function modeFin(t0: number) {
     try {
       const r = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(x.cik).padStart(10, "0")}.json`);
       const now = new Date().toISOString();
-      if (r.status === 404) { await r.body?.cancel(); await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, f: null, nq: 0, checked_at: now }); done++; continue; }
+      if (r.status === 404) { await r.body?.cancel(); await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, checked_at: now }); done++; continue; }
       if (!r.ok) throw new Error("HTTP " + r.status);
       const cf = await r.json();
       const { data: p } = await SB.from("prices_universe").select("last").eq("ticker", x.ticker).maybeSingle();
       const f = buildFin(cf, p?.last ? Number(p.last) : null), nq = f.quarters.filter((q) => q.revenue_B != null).length;
-      const { error } = await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, f: nq ? f : null, nq, last_q: f.quarters.at(-1)?.q ?? null, checked_at: now, updated_at: now });
+      const lq = f.quarters.at(-1)?.q ?? null, { data: old } = await SB.from("sec_fin").select("last_q,src:f->>source").eq("ticker", x.ticker).maybeSingle();
+      const keep = old?.src === "Yahoo Finance" && (!lq || (old.last_q && days(lq, old.last_q) > 20));   // Yahoo's row has a later quarter
+      const { error } = await SB.from("sec_fin").upsert(keep ? { ticker: x.ticker, cik: x.cik, checked_at: now } : { ticker: x.ticker, cik: x.cik, f: nq ? f : null, nq, last_q: lq, checked_at: now, updated_at: now });
       if (error) throw error;
       done++; if (nq) withQ++;
     } catch (e) { fail++; if (fail > 5) break; }
@@ -264,8 +349,8 @@ Deno.serve(async (req) => {
   const t0 = Date.now(); let body: any = {};
   try { body = await req.json(); } catch { /* empty */ }
   const mode = String(body?.mode || "");
-  const run = ({ cik: modeCik, index: modeIndex, f4: modeF4, fin: modeFin } as Record<string, (t: number) => Promise<string>>)[mode];
-  if (!run) return json({ error: "mode must be cik, index, f4 or fin" }, 400);
+  const run = ({ cik: modeCik, index: modeIndex, f4: modeF4, fin: modeFin, yfin: modeYfin } as Record<string, (t: number) => Promise<string>>)[mode];
+  if (!run) return json({ error: "mode must be cik, index, f4, fin or yfin" }, 400);
   const lane = "sec_" + mode;
   try { const note = await run(t0); await beat(lane, true, note + ` · ${((Date.now() - t0) / 1000).toFixed(0)}s`); return json({ ok: true, mode, note }); }
   catch (e) { const msg = String((e as Error)?.message ?? e); await beat(lane, false, msg); return json({ ok: false, mode, error: msg }, 500); }
