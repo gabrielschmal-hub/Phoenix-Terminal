@@ -2025,13 +2025,27 @@ function renderWl(){
 /* Gamma regime: live price against the gamma flip. Above the flip dealers are long gamma (they sell rallies and buy dips:
    moves tend to be damped); below it they are short gamma (they chase moves: moves tend to run). Recomputed on every price update. */
 S.gstate={};
-function gammaState(sym){ const px=sym===S.sym?S.spot:(S.wl[sym]||{}).last; if(!(px>0)) return null;
-  const src=gexSrcFor(sym), d=S.gex&&S.gex.data[sym+":"+src], m=S.mme.rows[sym];
-  const flip=d&&d.flip!=null?+d.flip:(m&&m.flip!=null?+m.flip:null); if(!(flip>0)) return null;
-  const from=d&&d.flip!=null?(src==="phx"?"Phoenix, all expiries":String(d.label||"").replace(/^IBKR · /,"IBKR, ")):"Phoenix MME map";
-  return {pos:px>=flip, flip, px, dist:(px/flip-1)*100, from}; }
+/* v51 · one source for dealer levels, on every stock and ETF, all by Phoenix's MME method (every expiry to 180 days, flip
+   re-priced across the range): the 26 MME names, the ~130 others on the same morning map, and for any other name the same
+   calculation made once a day on request (chain function). Levels older than the last full session are not shown at all. */
+S.lv={rows:{},asof:"",calc:{}};
+const NYSE_SHUT=new Set(["2026-11-26","2026-12-25","2027-01-01","2027-01-18","2027-02-15","2027-03-26","2027-05-31","2027-06-18","2027-07-05","2027-09-06","2027-11-25","2027-12-24"]);
+function lvFresh(asof){ const t=parseTs(asof); if(!t) return false; let n=0;   /* sessions that closed since: at most one (the day the map was made for) */
+  for(let x=t;x<=Date.now()+864e5&&n<2;x+=864e5){ const d=new Date(x).toLocaleDateString("en-CA",{timeZone:"America/New_York"}), wd=new Date(d+"T12:00:00Z").getUTCDay(); if(!wd||wd===6||NYSE_SHUT.has(d)) continue; const c=Date.parse(d+"T21:00:00Z"); if(c>t&&c<=Date.now()) n++; }
+  return n<2; }
+function lvMap(sym){ const m=S.mme.rows[sym]; if(m) return lvFresh(S.mme.asof)?m:null; const x=S.lv.rows[sym]; if(x) return lvFresh(S.lv.asof)&&!x.thin&&!(x.contracts<20)?x:null; const i=S.gidx&&S.gidx.rows&&S.gidx.rows[sym]; return i&&lvFresh(S.gidx.asof)?i:null; }
+function lvOf(sym){ const m=lvMap(sym); if(m) return m; const c=S.lv.calc[sym]; return c&&c.ok&&lvFresh(c.at)?c:null; }
+function lvFrom(sym){ const m=lvMap(sym); if(m) return "Phoenix, this morning"+(m.chain_src==="yahoo"?", Yahoo options":""); const c=S.lv.calc[sym]; return c?"worked out "+new Date(parseTs(c.at)).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})+(/^Yahoo/.test(c.source||"")?", Yahoo options":""):""; }
+function lvWhy(sym){ const c=S.lv.calc[sym]; return c&&!c.ok&&!c.loading?c.why||"no option data today":""; }
+function loadLv(sym){ if(!OWN()||!S.lv.at||lvMap(sym)&&(S.mme.prof[sym]===undefined||S.mme.prof[sym].length)) return; const c=S.lv.calc[sym]; if(c&&(c.loading||Date.now()-c.got<30*60e3)) return;
+  S.lv.calc[sym]={loading:true,got:Date.now()};
+  window.PXS.fn("chain",{symbol:sym,levels:true}).then(j=>{ const l=(j&&j.levels)||{}; const ds=l.flip&&l.em?(+j.spot-l.flip)/l.em:null; S.lv.calc[sym]={ticker:sym,...l,ok:!!l.ok,dist_flip_em:ds,regime:ds==null?null:ds<0?"red":ds<1?"amber":"green",spot:+j.spot,asof:j.asof,source:j.source,at:j.at,got:Date.now()}; })
+    .catch(e=>{ const t=errText(e); S.lv.calc[sym]={ok:false,why:/no response|HTTP 40[34]|no chain|empty chain|no price/i.test(t)?"no listed options":t,got:Date.now()}; })
+    .finally(()=>{ if(S.sym!==sym) return; for(const k of Object.keys(S.gex.data)) if(k.startsWith(sym+":")&&/:(phx|calc)$/.test(k)) delete S.gex.data[k]; updateChart(); renderQuote(); try{ if(S.tab==="chart") renderAna(); renderPxView(); }catch(e){} }); }
+function gammaState(sym){ const px=sym===S.sym?S.spot:(S.wl[sym]||{}).last, m=lvOf(sym); if(!(px>0)||!m||!(+m.flip>0)) return null; const flip=+m.flip;
+  return {pos:px>=flip, flip, px, dist:(px/flip-1)*100, from:lvFrom(sym)}; }
 function gammaBadge(sym){ const g=gammaState(sym); if(!g) return "";
-  const prev=S.gstate[sym]; S.gstate[sym]=g.pos; if(prev!=null&&prev!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"positive":"negative"} gamma at ${f2(g.px)}`);
+  const prev=S.gstate[sym]; S.gstate[sym]={pos:g.pos,flip:g.flip}; if(prev&&prev.flip===g.flip&&prev.pos!==g.pos&&sym===S.sym) toastMsg(`${sym} crossed its gamma flip (${f2(g.flip)}): now ${g.pos?"positive":"negative"} gamma at ${f2(g.px)}`);
   return `<div class="gbadge ${g.pos?"pos":"neg"}" title="Price ${f2(g.px)} against the gamma flip ${f2(g.flip)} (${esc(g.from)}). ${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."} Updates with every price."><b>${g.pos?"▲ Positive gamma":"▼ Negative gamma"}</b><span>${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip ${f2(g.flip)}</span></div>`; }
 function renderQuote(){
   setTimeout(()=>{ try{ updateGex(); }catch(e){} },0);   /* the GEX panel's spot line and regime follow every price */
@@ -2574,7 +2588,7 @@ async function gexCboe(sym,src){ const c=await cboeInfo(sym), today=nySession().
     const g=gamma!=null&&isFinite(gamma)&&gamma>0?gamma:bs(t,spot,K,T,iv>0?iv:0.3).gamma, v=g*(+oi||0)*100*spot*spot*0.01/1e6, o=byK[K]=byK[K]||{K,c:0,p:0}; if(t==="C") o.c+=v; else o.p-=v; }
   const out=Object.values(byK).filter(r=>r.c||r.p).sort((a,b)=>a.K-b.K), total=out.reduce((a,r)=>a+r.c+r.p,0);
   const exL=ex.length===1?ymdLabel(ex[0]):`${ex.length} expiries to ${ymdLabel(ex[ex.length-1])}`;
-  return {rows:out,total,spot,flip:gexFlip(out),label:"CBOE 15-min delayed · "+exL,at:Date.now()}; }
+  return {rows:out,total,spot,label:"CBOE 15-min delayed · "+exL,at:Date.now()}; }
 /* Mission Control tiles from the 5-minute lane: SPX and TLT direct, the rest moved by their ETF's % change */
 const MK_PX={SPX:["SPX",1],NDX:["QQQ",0],RUT:["IWM",0],DOW:["DIA",0],GOLD:["GLD",0],OIL:["USO",0],DXY:["UUP",0],TLT:["TLT",1]};
 async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.macro_daily.instruments||{}, today=nySession().d;
@@ -2615,10 +2629,8 @@ function s5Calc(sym){
    Sources: Phoenix's daily MME profile (all expiries, the 26 MME names, no IBKR calls),
    or live from IBKR for a DTE window. Open interest is IBKR's figure from the last close. */
 S.gex={src:(()=>{ try{ return localStorage.getItem("pxt_gexsrc")||"auto"; }catch(e){ return "auto"; } })(), mode:(()=>{ try{ return localStorage.getItem("pxt_gexmode2")||"gross"; }catch(e){ return "gross"; } })(), data:{}, exps:{}};
-const GEX_LABEL={phx:"Phoenix · all expiries",d0:"0DTE / nearest",d7:"≤ 7 days",d30:"≤ 30 days",m1:"next monthly"};
-function gexSrcFor(sym){ const s=S.gex.src; if(s!=="auto") return s; if(!Object.keys(S.mme.rows||{}).length) return "off"; /* wait for the MME map before choosing */ return S.mme.rows[sym]?"phx":((S.live||OWN())?"d0":"off"); }
-function gexFlip(rows){ const r=[...rows].sort((a,b)=>a.K-b.K); let cum=0, prev=null;
-  for(const x of r){ const c0=cum; cum+=x.c+x.p; if(prev&&Math.sign(c0)!==Math.sign(cum)&&c0!==0) return +(prev.K+(x.K-prev.K)*Math.abs(c0)/(Math.abs(c0)+Math.abs(x.c+x.p))).toFixed(2); prev=x; } return null; }
+const GEX_LABEL={phx:"Phoenix · all expiries",calc:"All expiries",d0:"0DTE / nearest",d7:"≤ 7 days",d30:"≤ 30 days",m1:"next monthly"};
+function gexSrcFor(sym){ const s=S.gex.src; if(s!=="auto") return s; if(!Object.keys(S.mme.rows||{}).length) return "off"; /* wait for the MME map before choosing */ if(lvMap(sym)&&(!OWN()||S.mme.prof[sym]===undefined||S.mme.prof[sym].length)) return "phx"; return OWN()?"calc":S.live?"d0":"off"; }
 async function gexLive(sym,src){
   const cid=S.conid; if(!cid) throw new Error("no contract");
   if(!S.gex.exps[sym]){ const p=await ib("get_option_parameters",{underlying_contract_id:cid},{prio:"low",sym}); S.gex.exps[sym]=(p&&p.expirations||[]).filter(e=>!e.trading_class||e.trading_class===sym); }
@@ -2642,22 +2654,24 @@ async function gexLive(sym,src){
     n++; }
   const rows=Object.values(byK).filter(r=>r.c||r.p).sort((a,b)=>a.K-b.K), total=rows.reduce((a,r)=>a+r.c+r.p,0);
   const exL=ex.length===1?ymdLabel(ex[0].date):`${n} expiries to ${ymdLabel(ex[ex.length-1].date)}`;
-  return {rows,total,spot,flip:gexFlip(rows),label:"IBKR · "+exL,at:Date.now()}; }
-function gexPhx(sym){ const prof=S.mme.prof[sym]; if(!prof||!prof.length) return null; const r0=S.mme.rows[sym]||{};
+  return {rows,total,spot,label:"IBKR · "+exL,at:Date.now()}; }
+function gexPhx(sym,src){ const c=S.lv.calc[sym]||{}, prof=src==="calc"?c.profile:S.mme.prof[sym]; if(!prof||!prof.length) return null; const r0=(src==="calc"?c:lvOf(sym))||{};
   const rows=prof.map(p=>({K:+p.strike,c:(+p.call_gex_B||0)*1000,p:-Math.abs((+p.put_gex_B||0)*1000)})).filter(r=>isFinite(r.K)).sort((a,b)=>a.K-b.K);
-  return {rows,total:rows.reduce((a,r)=>a+r.c+r.p,0),spot:S.spot||+r0.spot,flip:r0.flip!=null?+r0.flip:gexFlip(rows),label:"Phoenix · all exp · "+(r0.asof||S.mme.date||"daily").toString().slice(0,10),at:Date.now()}; }
+  return {rows,total:rows.reduce((a,r)=>a+r.c+r.p,0),spot:S.spot||+r0.spot,label:"All expiries · "+(src==="calc"?dShort(String(c.at||"").slice(0,10)):dShort(String(r0.asof||S.mme.date||"").slice(0,10))),at:Date.now()}; }
 function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.gex.data[key];
+  loadLv(sym);
   if(src==="off"||!indState.gexbars) return updateGex();
   if(d&&(d.loading||Date.now()-d.at<(src==="phx"?3600e3:10*60e3))) return updateGex();
   if(src==="phx"){ if(S.mme.prof[sym]===undefined){ S.gex.data[key]={loading:true,at:Date.now()}; PXCore.get("mme_one",sym).then(r=>{ S.mme.prof[sym]=(r[0]&&r[0].profile)||[]; }).catch(()=>{ S.mme.prof[sym]=[]; }).finally(()=>{ delete S.gex.data[key]; if(S.sym===sym) loadGex(); }); return updateGex(); }
-    S.gex.data[key]=gexPhx(sym)||{rows:[],at:Date.now(),label:"no Phoenix profile"}; return updateGex(); }
+    S.gex.data[key]=gexPhx(sym)||{rows:[],at:Date.now(),label:"no Phoenix profile"}; return OWN()&&!S.gex.data[key].rows.length&&gexSrcFor(sym)==="calc"?loadGex():updateGex(); }
+  if(src==="calc"){ const c=S.lv.calc[sym]; S.gex.data[key]=!c||c.loading?{loading:true,at:0}:gexPhx(sym,"calc")||{rows:[],at:Date.now(),label:"No levels: "+(c.why||"no option data today")}; return updateGex(); }
   if(!S.live&&!OWN()) return updateGex(); if(S.live&&!S.conid) return updateGex();
   S.gex.data[key]={loading:true,at:Date.now()}; updateGex();
   (S.live?gexLive(sym,src):gexCboe(sym,src)).then(g=>{ S.gex.data[key]=g; }).catch(e=>{ S.gex.data[key]=e&&e.code==="stale"?undefined:{rows:[],at:Date.now(),err:errText(e)}; if(!S.gex.data[key]) delete S.gex.data[key]; }).finally(()=>{ if(S.sym===sym) updateGex(); }); }
 function updateGex(){ if(!chart||!chart.setGex) return; const sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src];
   const sel=$("gexSel"); if(sel&&sel.value!==S.gex.src) sel.value=S.gex.src; const mb=$("gexMode"); if(mb) mb.textContent=S.gex.mode==="gross"?"Puts | Calls":"Net";
   if(sel) sel.title=src==="off"?"GEX off":d&&d.loading?"Loading GEX…":d&&d.err?"GEX: "+d.err:d?d.label:"";
-  const gs=gammaState(sym); chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot,flip:gs?gs.flip:d.flip,regime:gs?(gs.pos?"pos":"neg"):null}:null);
+  const gs=gammaState(sym); chart.setGex(src!=="off"&&indState.gexbars&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||d.spot,flip:gs?gs.flip:null,regime:gs?(gs.pos?"pos":"neg"):null}:null);
   if(S.tab==="chart"||S.tab==="mme"||S.tab==="options") { const q=$("quote"); if(q&&!q.querySelector(".gbadge")&&gs) renderQuote(); } }
 document.addEventListener("change",e=>{ if(e.target.id!=="gexSel") return; S.gex.src=e.target.value; try{ localStorage.setItem("pxt_gexsrc",S.gex.src); }catch(x){} if(S.gex.src!=="off"&&!indState.gexbars){ indState.gexbars=true; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} chart.setInd&&chart.setInd("gexbars",true); } loadGex(); });
 document.addEventListener("click",e=>{ if(e.target.id!=="gexMode") return; S.gex.mode=S.gex.mode==="gross"?"net":"gross"; try{ localStorage.setItem("pxt_gexmode2",S.gex.mode); }catch(x){} updateGex(); });
@@ -2670,7 +2684,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#sumBtn")){ const c=
   if(e.target.closest("#thToggle")){ const off=document.querySelector('#themeSeg button:not(.on)'); if(off) off.click(); } });
 function updateChart(){
   loadGex();
-  const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?S.mme.rows[sym]:null;
+  const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?lvOf(sym):null;
   if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"Support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"Resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#0A66E4",w:1.6,dash:[8,5],label:"Flip "+f2(+g.flip)});
     if(indState.gexwalls) for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); if(indState.gexwalls) for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
     if(indState.gexwalls&&g.em&&g.spot){ lv.push({p:+g.spot+ +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"+1 EM"}); lv.push({p:+g.spot- +g.em,c:"rgba(74,163,223,.7)",w:1,dash:[1,3],label:"−1 EM"}); } }
@@ -2725,7 +2739,8 @@ async function loadPhoenix(){
   S.px.loading=true; renderPhoenix();
   try{
     const trades = await sb("trades");
-    const [funnel, alerts, tape, ml, book, comm] = await Promise.all([sb("funnel"), sb("alerts").catch(()=>[]), sb("tape").catch(()=>[]), sb("mme_list").catch(()=>[]), sb("book").catch(()=>[]), sb("comm").catch(()=>[])]);
+    const [funnel, alerts, tape, ml, book, comm, lv] = await Promise.all([sb("funnel"), sb("alerts").catch(()=>[]), sb("tape").catch(()=>[]), sb("mme_list").catch(()=>[]), sb("book").catch(()=>[]), sb("comm").catch(()=>[]), sb("levels").catch(()=>[])]);
+    { const o=(lv&&lv[0])||{}, rows={}; for(const x of (o.rows||[])) if(x&&x.ticker) rows[x.ticker]=x; S.lv.rows=rows; S.lv.asof=o.asof||""; S.lv.at=Date.now(); }
     const m0=ml[0]||{}; S.mme.date=m0.d||""; S.mme.asof=m0.asof||""; S.mme.src=m0.src||""; S.mme.rows={}; for(const x of (m0.rows||[])) if(x&&x.ticker) S.mme.rows[x.ticker]=x; try{ renderPxView(); }catch(x){}
     S.book=book||[]; S.comm=comm||[];
     S.px.trades = trades.map(t=>({...t, fill:num(t.fill), stop:num(t.stop), qty:num(t.qty), pnl:num(t.pnl), r:num(t.r)}));
@@ -2795,11 +2810,11 @@ function anaOverview(){ const sym=S.sym, L=S.spot||(S.wl[sym]&&S.wl[sym].last), 
   const kv=(k,v,c)=>`<div class="kv"><span>${k}</span><b class="num ${c||""}">${v}</b></div>`;
   let h=kv("Last",f2(L))+kv("ATR(14)",`${f2(at)}${L&&at?` <span class="mut">· ${f2(at/L*100,1)}%</span>`:""}`);
   try{ const x=nextEarn(sym); if(x) h+=kv("Next earnings",`${esc(x.dl)}${x.hl?` <span class="mut">· ${x.h==="bmo"?"before open":"after close"}</span>`:""} <span class="mut">· ${x.days===0?"today":x.days===1?"tomorrow":"in "+x.days+" days"}</span>`,x.days<=7?"amber":""); }catch(e){}
-  try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); }catch(e){}
+  try{ const g=gammaState(sym); if(g) h+=kv("Gamma",`${g.pos?"Positive":"Negative"} <span class="mut">· ${f2(Math.abs(g.dist),1)}% ${g.dist>=0?"above":"below"} flip</span>`,g.pos?"up":"dn"); else if(lvWhy(sym)) h+=kv("Gamma",`<span class="mut">No levels: ${esc(lvWhy(sym))}</span>`); }catch(e){}
   out.push(`<div class="card note"><p class="lbl">Your note <span class="mut nsv" data-notesv="${esc(sym)}"></span></p><textarea data-note="${esc(sym)}" rows="2" maxlength="600" placeholder="Why you're watching ${esc(sym)}, levels you care about…">${esc(noteFor(sym))}</textarea></div>`);
   out.push(`<div class="card"><p class="lbl">At a glance</p>${h}</div>`); out.push(alertCard(sym,L));
-  try{ const m=mmeRow(sym); if(m&&L){ const d=(x)=>x==null||!isFinite(+x)?"--":`${f2(+x)} <span class="mut">· ${((+x/L-1)*100>=0?"+":"")+f2((+x/L-1)*100,1)}%${m.em?` · ${f2((+x-L)/m.em,1)} EM`:""}</span>`;
-    out.push(`<div class="card"><p class="lbl">Dealer levels</p>${m.resist!=null?kv("Resistance",d(m.resist),"dn"):""}${kv("Price",f2(L))}${m.support!=null?kv("Support",d(m.support),"up"):""}${m.flip!=null?kv("Flip",d(m.flip)):""}${m.em?kv("Expected move",f2(+m.em)):""}</div>`); } }catch(e){}
+  try{ const m=lvRow(sym); if(m&&L){ const d=(x)=>x==null||!isFinite(+x)?"--":`${f2(+x)} <span class="mut">· ${((+x/L-1)*100>=0?"+":"")+f2((+x/L-1)*100,1)}%${m.em?` · ${f2((+x-L)/m.em,1)} EM`:""}</span>`;
+    out.push(`<div class="card"><p class="lbl">Dealer levels <span class="mut" style="font-weight:400">${esc(lvFrom(sym))}</span></p>${m.resist!=null?kv("Resistance",d(m.resist),"dn"):""}${kv("Price",f2(L))}${m.support!=null?kv("Support",d(m.support),"up"):""}${m.flip!=null?kv("Flip",d(m.flip)):""}${m.em?kv("Expected move",f2(+m.em)):""}</div>`); } }catch(e){}
   try{ const sc=S.scr&&S.scr.rows?S.scr.rows.find(x=>x.t===sym):(S.scr1&&S.scr1[sym]); if(sc){ const bar=(v)=>v==null?"--":`<span class="sbar"><i style="width:${Math.max(0,Math.min(100,+v))}%"></i></span>${esc(v)}`;
     out.push(`<div class="card"><p class="lbl">Phoenix screener${sc.lab?" · "+esc(human(sc.lab)):""}</p>${kv("Trade score",bar(sc.ts))}${kv("Invest score",bar(sc.is))}${kv("Entry gates",`${esc(sc.g??"--")}/5${sc.miss?` <span class="mut">· ${esc(sc.miss)}</span>`:""}`)}${sc.bo?kv("Breakout","Yes","up"):""}</div>`); } }catch(e){}
   try{ if(S.smart[sym]&&!S.smart[sym].err){ const cut=new Date(Date.now()-90*864e5).toISOString().slice(0,10), ev=smartEvents(sym).filter(e=>e.date>=cut), ib=ev.filter(e=>e.kind==="ins"&&e.side==="buy").length, is=ev.filter(e=>e.kind==="ins"&&e.side==="sell").length, pb=ev.filter(e=>e.kind==="pol").length;
@@ -2830,7 +2845,8 @@ const f1pct = v => isFinite(v) ? f2(v*100,1)+"%" : "--";
 const okTk = tk => /^[A-Z]{1,5}(\.[A-Z])?$/.test(tk||"");
 function setSb(kind,txt){ $("sbDot").className="dot "+kind; $("sbTxt").textContent=txt; }
 S.rc={}; S.scr1={}; S.mme={rows:{},date:"",asof:"",src:"",prof:{},notes:{},sel:null,q:""}; S.fin={}; S.book=[]; S.comm=[]; S.pfAcct="gabriel"; S.ibHtml={pos:"",ord:""};
-function mmeRow(tk){ const r=S.mme.rows[tk]; if(!r) return null; const L=S.wl[tk]?.last; if(!L||!r.flip||!r.em||Math.abs(L/(+r.spot||L)-1)>0.25) return r;
+const mmeRow=tk=>liveRow(S.mme.rows[tk],tk), lvRow=tk=>liveRow(lvOf(tk),tk);   /* mmeRow: the 26 MME names; lvRow: dealer levels of any name */
+function liveRow(r,tk){ if(!r) return null; const L=S.wl[tk]?.last; if(!L||!r.flip||!r.em||Math.abs(L/(+r.spot||L)-1)>0.25) return r;
   const dist=(L-r.flip)/r.em, x={...r,spot:L,dist_flip_em:Math.round(dist*10)/10,live:true}; x.regime=dist<0?"red":(dist<1?"amber":"green");
   let st=""; for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=0.25) st="AT WALL";
   if(!st) for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=1) st="NEARING WALL";
@@ -3349,9 +3365,9 @@ function mindHtml(s, raw){
   const pp=S.pfe&&S.pfe.pp, promo=S.pfe&&S.pfe.promo; if(!S.pfe||S.pfe.loading) return '<div class="empty skel">Reading the market dial…</div>'; if(S.pfe.err) return `<div class="warn">${esc(S.pfe.err)}</div>`;
   const D=(pp&&pp.dial)||{}, cx=D.context||{};
   const parts=(D.parts||[]).map(p=>`<div class="kv"><span>${esc(p.k)} <span class="mut">· ${esc(p.why||"")}</span></span><b class="num ${p.pts<0?"dn":p.pts>0?"up":""}">${p.pts>0?"+":""}${esc(p.pts)}</b></div>`).join("");
-  const pos=s.open.map(r=>{ const m=mmeRow(r.ticker), ev=promo&&(promo.evaluations||[]).find(e=>e.ticker===r.ticker), ch=ev&&ev.checks||{};
+  const pos=s.open.map(r=>{ const m=lvRow(r.ticker), ev=promo&&(promo.evaluations||[]).find(e=>e.ticker===r.ticker), ch=ev&&ev.checks||{};
     return `<div class="tcard" style="margin-top:8px"><h4><span class="tk" data-go="${esc(r.ticker)}">${esc(r.ticker)}</span><span class="mut" style="font-size:12px">${r.managed?"managed · ":""}${esc(indOf(r.ticker, raw.find(t=>t.ticker===r.ticker))||"")}</span></h4>
-      ${m?`<p class="mut" style="font-size:12px;margin:2px 0">Dealers: ${m.regime==="red"?"below the flip (negative gamma, moves amplified)":"above the flip (positive gamma, moves damped)"} · support ${f2(+m.support)} · resistance ${f2(+m.resist)} · flip ${f2(+m.flip)} · EM ±${f2(+m.em)}${m.status?" · <b>"+esc(m.status)+"</b>":""}</p>`:`<p class="mut" style="font-size:12px;margin:2px 0">Not on the MME map, so no dealer levels.</p>`}
+      ${m?`<p class="mut" style="font-size:12px;margin:2px 0">Dealers: ${m.regime==="red"?"below the flip (negative gamma, moves amplified)":"above the flip (positive gamma, moves damped)"} · support ${f2(+m.support)} · resistance ${f2(+m.resist)} · flip ${f2(+m.flip)} · EM ±${f2(+m.em)}${m.status?" · <b>"+esc(m.status)+"</b>":""}</p>`:`<p class="mut" style="font-size:12px;margin:2px 0">No dealer levels for this one today.</p>`}
       ${ev?`<p style="font-size:12px;margin:4px 0">Promotion to the long-term book: ${Object.entries(ch).map(([k,v])=>`<span class="chip${v?" green":""}">${esc(k.replace(/_/g," "))}</span>`).join(" ")}<br><span class="mut">${esc(ev.notes||"")}</span></p>`:""}</div>`; }).join("");
   return `<div class="dialrow"><div class="dial ${esc(D.state||"")}"><b>${esc(D.score??"--")}</b><span>/100 · ${esc(D.state||"")}</span></div><div style="flex:1;min-width:220px">${parts}</div></div>
     <p class="mut" style="font-size:12px;margin:6px 0">Regime: ${esc(human(cx.regime))} (held ${esc(cx.regime_held_weeks??"?")} weeks) · day score ${esc(cx.dayscore??"")}, ${esc(String(cx.dayscore_verdict||"").toLowerCase())} · SPX ${f2(+cx.spx_close)} · gamma flip ${f2(+cx.gex_flip)} (${pct1(cx.gex_dist_to_flip_pct)}) · net gamma ${f2(+cx.gex_net_B,1)}B</p>${pos||'<p class="mut">No open positions to read.</p>'}`;
@@ -3646,7 +3662,7 @@ function netLiq(){ let out=null; const seen=new Set(); (function walk(o){ if(out
 function orderSizing(o){ const R=window.PXBooks.RULES, r1=o.limit!=null&&o.stop!=null?Math.abs(o.limit-o.stop):null, acct=netLiq(), base=acct||2000, risk=base*R.riskCons;
   let q=r1?Math.max(0,Math.floor((risk-COMMISSION_RT)/r1)):null; const cap=o.limit?Math.floor(base*R.maxPosPct/o.limit):null, capped=q!=null&&cap!=null&&q>cap; if(capped) q=cap;
   return {r1,acct,base,risk,qty:q,capped}; }
-function orderView(o){ const z=orderSizing(o), qty=o.qtyUser??(o.src==="pf"&&o.qty?o.qty:z.qty), tg=o.target||o.r2, last=S.live&&S.sym===o.ticker?S.spot:(S.wl[o.ticker]&&S.wl[o.ticker].last), m=S.mme.rows[o.ticker];
+function orderView(o){ const z=orderSizing(o), qty=o.qtyUser??(o.src==="pf"&&o.qty?o.qty:z.qty), tg=o.target||o.r2, last=S.live&&S.sym===o.ticker?S.spot:(S.wl[o.ticker]&&S.wl[o.ticker].last), m=lvOf(o.ticker);
   const riskUsd=z.r1!=null&&qty?z.r1*qty+COMMISSION_RT:null, rr=tg&&z.r1?Math.abs(tg-o.limit)/z.r1:null, dist=last&&o.limit?last/o.limit-1:null, distEm=last&&o.limit&&m&&m.em?(last-o.limit)/m.em:null;
   const ref=o.src==="mme"?"PHX-MME-"+o.id:"PHX-"+String(o.src).toUpperCase()+"-"+o.ticker, tif=o.src==="mme"?"DAY":"DAY";
   const valid=o.src==="mme"?`Valid until the next hourly MME check${o.band?`, and only while the price stays at or below the band top ${f2(o.band)}`:""}.`:"A day order: it lapses at the close if not filled.";
@@ -3773,7 +3789,7 @@ function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!
     if(m.regime==="red"){ v=`Below its gamma flip${m.dist_flip_em!=null?` (${f2(m.dist_flip_em,1)} EM)`:""}: dealers amplify moves, so MME stands aside.`; tone="red"; }
     else if(ds!=null&&Math.abs(ds)<=0.25){ v=`At its support wall ${f2(+m.support)}: inside the MME entry zone.`; tone="green"; }
     else { v=`Above its flip${ds!=null?`, ${f2(ds,1)} EM over support ${f2(+m.support)}`:""}: MME waits for a pullback to the wall.`; tone="amber"; } }
-  else v=`Not on the MME map, so there are no dealer levels for ${esc(sym)}.`;
+  else { const g=lvRow(sym), c=S.lv.calc[sym]; if(g&&g.flip) v=`${L<+g.flip?"Below":"Above"} its gamma flip ${f2(+g.flip)}: dealers ${L<+g.flip?"amplify":"damp"} moves. Not one of the 26 MME names, so no entry rule applies.`; else v=c&&c.loading?`Working out dealer levels for ${esc(sym)}…`:lvWhy(sym)?`No dealer levels for ${esc(sym)}: ${esc(lvWhy(sym))}.`:`${esc(sym)} is not one of the 26 MME names, so no entry rule applies.`; }
   const f=S.px.funnel, spx=f&&((f.data&&f.data.spx)||f.spx), sig=[], chips=[];
   const add=(k,t,c,a)=>sig.push(`<div class="sig ${c||""}"${a?" "+a:""}><span class="k"><i></i>${k}</span><span class="t">${t}</span></div>`);
   if(spx&&spx.colour){ const c=spx.colour==="GREEN"?"green":spx.colour==="RED"?"red":"amber"; add("Market",`S&amp;P light ${c}${c!=="green"?": MME opens nothing new":""}`,c); }
@@ -4384,7 +4400,7 @@ document.addEventListener("click",e=>{ const x=e.target.closest("[data-hsx]"); i
 /* --- key numbers on the stock page: volatility, Phoenix's dealer levels, range and size */
 S.vol=S.vol||{};
 function volFor(tk){ if(!S.mcp||S.vol[tk]!==undefined) return S.vol[tk]; S.vol[tk]=null; PXCore.get("vol",tk).then(r=>{ S.vol[tk]=(r&&r[0])||false; if(S.sym===tk) renderQuote(); }).catch(()=>{ S.vol[tk]=false; }); return null; }
-function quoteExtra(tk){ const v=volFor(tk)||{}, m=(S.mme&&S.mme.rows&&S.mme.rows[tk])||{}, fin=(S.fin&&S.fin[tk])||{}, hb=(S.hist[tk]&&S.hist[tk].bars)||null; if(!hb&&OWN()&&!S.hist[tk]) histFor(tk).then(()=>{ if(S.sym===tk) renderQuote(); });
+function quoteExtra(tk){ const v=volFor(tk)||{}, m=lvOf(tk)||{}, fin=(S.fin&&S.fin[tk])||{}, hb=(S.hist[tk]&&S.hist[tk].bars)||null; if(!hb&&OWN()&&!S.hist[tk]) histFor(tk).then(()=>{ if(S.sym===tk) renderQuote(); });
   const px=S.live?S.spot:((S.wl[tk]||{}).last??m.spot??null), out=[], cell=(l,val,sub,c="")=>out.push(`<div><span>${l}</span><b class="${c}">${val}</b>${sub?`<small>${sub}</small>`:""}</div>`);
   const iv=v.iv30!=null?+v.iv30*100:null, hv=v.hv30!=null?+v.hv30:null;
   if(iv!=null){ const lo=v.iv_lo!=null?+v.iv_lo*100:null, hi=v.iv_hi!=null?+v.iv_hi*100:null, rk=lo!=null&&hi>lo?Math.round((iv-lo)/(hi-lo)*100):null; cell("IV 30-day",f2(iv,0)+"%",rk!=null?`rank ${rk} of 100 since ${esc(dShort(v.since))}`:""); }
@@ -4404,11 +4420,11 @@ renderQuote=(function(orig){ return function(){ orig(); try{ const q=$("quote");
 const PHONE_GEX="(max-width:700px)";
 chart.setGex=(function(orig){ return function(g){ S._gexLast=g; orig.call(chart,matchMedia(PHONE_GEX).matches?null:g); }; })(chart.setGex);
 updateGex=(function(orig){ return function(){ orig(); try{ const ph=matchMedia(PHONE_GEX).matches, sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src], gs=gammaState(sym);
-  gexCard(ph&&src!=="off"&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.live&&S.spot?S.spot:(d.spot||(S.wl[sym]||{}).last||S.spot),flip:gs?gs.flip:d.flip,regime:gs?(gs.pos?"pos":"neg"):null}:null); }catch(e){} }; })(updateGex);
+  gexCard(ph&&src!=="off"&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.live&&S.spot?S.spot:(d.spot||(S.wl[sym]||{}).last||S.spot),flip:gs?gs.flip:null,regime:gs?(gs.pos?"pos":"neg"):null}:null); }catch(e){} }; })(updateGex);
 function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closest(".panel"); if(!host) return;
   if(!g||!g.rows||!g.rows.length){ if(el) el.remove(); return; }
   if(!el){ host.insertAdjacentHTML("afterend",`<div class="panel" id="gexPh"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Dealer gamma</b><span class="mut" id="gexPhNote" style="font-size:12px"></span><span style="flex:1"></span><span id="gexPhReg"></span></div><svg id="gexPhSvg"></svg><div class="mut" id="gexPhLeg" style="font-size:12px;margin-top:6px"></div></div>`); el=$("gexPh"); }
-  const net=g.mode!=="gross", spot=+g.spot||S.spot||0, m=(S.mme&&S.mme.rows&&S.mme.rows[S.sym])||{}, em=+m.em||spot*0.02;
+  const net=g.mode!=="gross", spot=+g.spot||S.spot||0, m=lvOf(S.sym)||{}, em=+m.em||spot*0.02;
   const lo=spot-Math.max(em*4,spot*0.06), hi=spot+Math.max(em*4,spot*0.06);
   let rows=g.rows.filter(r=>r.K>=lo&&r.K<=hi).sort((a,b)=>b.K-a.K); if(rows.length>34){ const f=Math.ceil(rows.length/34), by={}; for(const r of rows){ const k=Math.floor(rows.indexOf(r)/f); const o=by[k]=by[k]||{K:0,c:0,p:0,n:0}; o.K+=r.K; o.c+=r.c; o.p+=r.p; o.n++; } rows=Object.values(by).map(o=>({K:o.K/o.n,c:o.c,p:o.p})); }
   if(!rows.length){ el.remove(); return; }
@@ -4420,7 +4436,7 @@ function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closes
   const yK=k=>{ for(let i=0;i<rows.length-1;i++){ if(k<=rows[i].K&&k>=rows[i+1].K) return y(i)+(rows[i].K-k)/((rows[i].K-rows[i+1].K)||1)*rh; } return k>rows[0].K?y(0):y(rows.length-1); };
   const big=[...rows].sort((a,b)=>(net?Math.abs(b.c+b.p)-Math.abs(a.c+a.p):Math.max(b.c,-b.p)-Math.max(a.c,-a.p))).slice(0,3).map(r=>r.K);
   let o=`<line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="var(--line)"/>`;
-  rows.forEach((r,i)=>{ const yy=y(i), strong=big.includes(r.K); o+=`<text x="${lab-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${strong?"var(--ink)":"var(--inkFade)"}" font-weight="${strong?600:400}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(r.K,r.K>=100?0:1)}</text>`;
+  rows.forEach((r,i)=>{ const yy=y(i), strong=big.includes(r.K); o+=`<text x="${lab-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${strong?"var(--ink)":"var(--inkFade)"}" font-weight="${strong?600:400}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(r.K,r.K%1?1:0)}</text>`;
     if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; o+=`<rect x="${v>=0?cx:cx-len}" y="${yy-5}" width="${len}" height="10" rx="2" fill="${v>=0?"var(--green)":"var(--red)"}" opacity=".85"/>`; }
     else { const lc=r.c/mx*half, lp=-r.p/mx*half; o+=`<rect x="${cx}" y="${yy-5}" width="${Math.max(0,lc)}" height="10" rx="2" fill="var(--green)" opacity=".85"/><rect x="${cx-Math.max(0,lp)}" y="${yy-5}" width="${Math.max(0,lp)}" height="10" rx="2" fill="var(--red)" opacity=".85"/>`; } });
   const mark=(k,col,t,dash)=>{ if(k==null||!(k>=rows[rows.length-1].K&&k<=rows[0].K)) return; const yy=yK(k); o+=`<line x1="${lab}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1.4"${dash?` stroke-dasharray="${dash}"`:""}/><text x="${W-4}" y="${yy-4}" text-anchor="end" font-size="11" font-weight="600" fill="${col}" font-family="var(--sans)">${t} ${f2(k)}</text>`; };
@@ -4642,8 +4658,6 @@ renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab");
   host.querySelectorAll(".gxp").forEach(x=>x.remove()); const a=[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",h); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",h); } }; })(renderMarkets);
 /* The same levels on the SPX / SPY / QQQ stock pages: Phoenix's all-expiry map instead of a 0DTE chain, so both views agree. */
 gexSrcFor=(function(orig){ return function(sym){ if(S.gex.src==="auto"&&IDXG.includes(sym)){ loadGexIdx(); if(S.gidx&&S.gidx.rows&&S.gidx.rows[sym]) return "phx"; } return orig(sym); }; })(gexSrcFor);
-gexPhx=(function(orig){ return function(sym){ const ix=IDXG.includes(sym)&&S.gidx&&S.gidx.rows&&S.gidx.rows[sym]; if(!ix||S.mme.rows[sym]) return orig(sym);
-  S.mme.rows[sym]=ix; try{ return orig(sym); } finally{ delete S.mme.rows[sym]; } }; })(gexPhx);
 gammaState=(function(orig){ return function(sym){ const g=orig(sym); if(g||!IDXG.includes(sym)) return g; const x=idxGamma(sym); if(!x) return null;
   const px=sym===S.sym&&S.spot>0?S.spot:x.px; return {pos:px>=x.flip,flip:x.flip,px,dist:(px/x.flip-1)*100,from:"Phoenix, all expiries"}; }; })(gammaState);
 

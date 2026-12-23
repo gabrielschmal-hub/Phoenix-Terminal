@@ -11459,6 +11459,14 @@ def run_mme_map():
                 # Only the index ETFs keep their gamma profile — the rest would add a megabyte nobody draws.
                 if tk not in IC.get("extra", []):
                     r.pop("profile", None)
+                # 23 Dec 2026: the same floors as the per-ticker GEX files. A name with a handful of contracts (PGNY: 25)
+                # has no dealer levels worth drawing; Terminal shows none when this is set.
+                try:
+                    cr = ch["names"][tk]["rows"]
+                    if len(cr) < 20 or len({x[2] for x in cr}) < 10 or sum(x[3] for x in cr) < 20000 or sum(x[3] for x in cr if x[1] == "P") < 500:
+                        r["thin"] = True
+                except Exception:
+                    pass
                 etf_rows[tk] = r
             else:
                 rows[tk] = r
@@ -11922,15 +11930,55 @@ def _iv_from_price(S, K, T, px, cp):
     return round((lo + hi) / 2, 4)
 
 
+# YAHOO VOLS OUTSIDE US HOURS (23 Dec 2026). With the market closed Yahoo sends bid/ask 0 and an implied vol that is a
+# placeholder: 0.03125, 0.0625, 0.125, 0.25 or 0.5, not only ~0. On 23 Dec that gave ALAB an expected move of $1.77
+# instead of ~$10 and moved the flip of every name read from Yahoo. So an expiry with no live quotes gets its vols
+# rebuilt from the last trades: the out-of-the-money side only (both sides within 2% of the price), trades of the last
+# session first, points more than 25% off their neighbours dropped, straight lines between strikes.
+# Checked on NVDA, AAPL, CSCO and HOOD against CBOE's own vols: same walls on all four, flips within 1%.
+def _last_trade_smile(cs, spot, T):
+    """cs: [(strike, cp, last price, traded in the last session)] of one expiry -> [(strike, iv)] sorted by strike."""
+    import statistics
+    def pts(only_fresh):
+        by = {}
+        for K, cp, last, fresh in cs:
+            if (only_fresh and not fresh) or not last or last < 0.03:
+                continue
+            otm = K >= spot if cp == "C" else K <= spot
+            if not otm and abs(K / spot - 1) > 0.02:
+                continue
+            v = _iv_from_price(spot, K, T, last, cp)
+            if 0.03 < v < 4:
+                by.setdefault(K, []).append(v)
+        p, out = sorted((k, sum(v) / len(v)) for k, v in by.items()), []
+        for i, (k, v) in enumerate(p):
+            w = [x[1] for x in p[max(0, i - 3):i + 4]]
+            if len(w) < 4 or abs(v / statistics.median(w) - 1) <= 0.25:
+                out.append((k, v))
+        return out
+    a = pts(True)
+    return a if len(a) >= 4 else pts(False)
+
+
+def _smile_at(sm, K):
+    if not sm:
+        return 0.0
+    if K <= sm[0][0]:
+        return sm[0][1]
+    if K >= sm[-1][0]:
+        return sm[-1][1]
+    for (a, x), (b, y) in zip(sm, sm[1:]):
+        if a <= K <= b:
+            return x + (y - x) * (K - a) / (b - a)
+    return 0.0
+
+
 def _yahoo_chain_fetch(tk, today, max_dte=180, band=0.35, max_expiries=10):
     import time, math
-    from datetime import datetime
+    from datetime import datetime, timezone
     import yfinance as yf
     t = yf.Ticker(tk.replace(".", "-"))
-    hist = t.history(period="5d")
-    if hist is None or hist.empty:
-        return None, []
-    spot = float(hist["Close"].dropna().iloc[-1])
+    spot, q_ts = None, None       # the regular-session price and its time, from the option answer itself (below)
     rows, n_exp, lost = [], 0, 0
     for e in (t.options or []):
         dte = (datetime.strptime(e, "%Y-%m-%d").date() - today).days
@@ -11954,17 +12002,41 @@ def _yahoo_chain_fetch(tk, today, max_dte=180, band=0.35, max_expiries=10):
                 raise RuntimeError("Yahoo refused part of the chain")
             continue
         time.sleep(0.3)
+        if spot is None:
+            # 23 Dec 2026: the daily history had no bar yet for the session that had just closed, so 102 names were
+            # measured from the close before it (ALAB 224.49 instead of 208.36). The option answer carries the
+            # regular-session price with its own time; a price older than the last closed session is refused.
+            u = getattr(oc, "underlying", None) or {}
+            px, ts = _yf_num(u.get("regularMarketPrice")), _yf_num(u.get("regularMarketTime"))
+            if px <= 0 or ts <= 0:
+                raise RuntimeError("Yahoo gave no price time")
+            q_ts = datetime.fromtimestamp(ts, timezone.utc)
+            if q_ts.date().isoformat() < _closed_cutoff() and _closed_cutoff() != "9999-12-31":
+                raise RuntimeError(f"Yahoo price is of {q_ts.date()}")
+            spot = px
+        T = max((datetime.strptime(e, "%Y-%m-%d").replace(hour=21, tzinfo=timezone.utc) - q_ts).total_seconds() / 86400, 0.5) / 365.0
+        got = []
         for df, cp in ((oc.calls, "C"), (oc.puts, "P")):
             for _, x in df.iterrows():
-                K = _yf_num(x.get("strike")); oi = int(_yf_num(x.get("openInterest"))); iv = _yf_num(x.get("impliedVolatility"))
-                if K <= 0 or oi <= 0 or abs(K / spot - 1) > band:
+                K = _yf_num(x.get("strike"))
+                if K <= 0 or abs(K / spot - 1) > band:
                     continue
-                if iv < 0.02 and _yf_num(x.get("lastPrice")) > 0:
-                    # 22 Dec 2026: outside US hours Yahoo gives bid/ask 0 and an IV of ~0 (the morning run is pre-market);
-                    # solve the vol back from the last trade instead
-                    iv = _iv_from_price(spot, K, max(dte, 1) / 365.0, _yf_num(x.get("lastPrice")), cp)
-                g = compute_greeks(spot, K, dte / 365.0, 0.0, 0.0, iv)[0] if iv > 0 else 0.0
-                rows.append([e, cp, K, oi, round(iv, 4), round(g, 6), round(_yf_num(x.get("bid")), 2), round(_yf_num(x.get("ask")), 2)])
+                lt = x.get("lastTradeDate")
+                try:
+                    fresh = lt.date() >= q_ts.date()
+                except Exception:
+                    fresh = False
+                got.append((K, cp, int(_yf_num(x.get("openInterest"))), _yf_num(x.get("impliedVolatility")), _yf_num(x.get("bid")),
+                            _yf_num(x.get("ask")), _yf_num(x.get("lastPrice")), fresh))
+        live = sum(1 for g in got if g[4] > 0 and g[5] > 0) >= 0.5 * max(1, len(got))
+        smile = _last_trade_smile([(g[0], g[1], g[6], g[7]) for g in got], spot, T)
+        for K, cp, oi, iv, bid, ask, last, fresh in got:
+            if oi <= 0:
+                continue
+            if not (live and bid > 0 and ask > 0 and iv >= 0.02):
+                iv = _smile_at(smile, K)
+            g = compute_greeks(spot, K, T, 0.0, 0.0, iv)[0] if iv > 0 else 0.0
+            rows.append([e, cp, K, oi, round(iv, 4), round(g, 6), round(bid, 2), round(ask, 2)])
     return spot, rows
 
 

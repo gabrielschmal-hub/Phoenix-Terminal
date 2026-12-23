@@ -43,7 +43,8 @@ const T = {
     return {polAsof:o.pol_asof,q:o.q,fAsof:o.f_asof,pol,funds,mul}; },
   mmeList(m){ const rows=[]; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&MME26.includes(x.ticker)){ const {profile,...r}=x; rows.push(r); } return {d:m&&m.date, asof:m&&m.asof, src:m&&m.source, rows}; },
   idxList(m){ const rows=[]; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&IDX3.includes(x.ticker)){ const {profile,...r}=x; rows.push(r); } return {d:m&&m.date, asof:m&&m.asof, rows}; },
-  mmeOne(m,tk){ let profile=null; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&x.ticker===tk) profile=x.profile||null; return {profile, note:(m&&m.notes&&m.notes[tk])||null}; },
+  lvList(m){ const all=[...Object.values((m&&m.groups)||{}).flat(),...Object.values((m&&m.etf_rows)||{})], rows=[]; for(const x of all) if(x&&!MME26.includes(x.ticker)&&!IDX3.includes(x.ticker)){ const o={}; for(const k of LV_F) o[k]=x[k]==null?null:x[k]; rows.push(o); } return {d:m&&m.date, asof:m&&m.asof, rows}; },
+  mmeOne(m,tk){ let profile=((m&&m.etf_rows&&m.etf_rows[tk])||{}).profile||null; for(const g of Object.values((m&&m.groups)||{})) for(const x of (g||[])) if(x&&x.ticker===tk) profile=x.profile||null; return {profile, note:(m&&m.notes&&m.notes[tk])||null}; },
   smart(ins,pol,inst,tk){ const trades=[]; for(const m of Object.values((pol&&pol.members)||{})) for(const t of (m.trades||[])) if(t.ticker===tk) trades.push(t);
     return {insiders:(ins&&ins.tickers&&ins.tickers[tk]&&ins.tickers[tk].rows)||[], politicians:trades, funds:(inst&&inst.tickers&&inst.tickers[tk])||[], asof:{ins:ins&&ins.asof, pol:pol&&pol.asof, inst:inst&&inst.asof}}; },
   trimBars(md,n){ const out={}; for(const [k,v] of Object.entries((md&&md.instruments)||{})) out[k]={asof:v.asof, bars:(v.bars||[]).slice(-n)}; return {asof:md&&md.asof, order:md&&md.order, instruments:out}; },
@@ -58,9 +59,10 @@ const T = {
 };
 
 /* ---------- views: one contract, two ways to fetch ---------- */
+const LV_F = ["ticker","spot","support","flip","resist","em","net_gex_B","regime","status","asof","chain_src","support_tiered","resist_tiered","flip_side","contracts","thin"];
 const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -74,7 +76,10 @@ const VIEWS = {
               phx:async A=>[T.mmeList(await A.json("mme_map"))] },
   gex_idx:  { maxAgeH:80, one:true, ageOf:r=>r[0]&&r[0].at, req:["rows"], sql:()=>`with m as (select ${snap("mme_map.json")} p) select p->>'date' d, p->>'asof' asof, ${snapAt("mme_map.json")} at, (select jsonb_agg(x - 'profile') from jsonb_each(p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker' = any(${arr(IDX3)})) rows from m`,
               phx:async A=>[T.idxList(await A.json("mme_map"))] },
-  mme_one:  { tk:true, sql:tk=>`with m as (select ${snap("mme_map.json")} p) select (select x->'profile' from m, jsonb_each(m.p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker'='${tk}' limit 1) profile, (select p->'notes'->'${tk}' from m) note`,
+  /* dealer levels of every other stock and ETF on the morning map: same method as the 26, not only the MME names (23 Dec 2026) */
+  levels:   { maxAgeH:80, one:true, ageOf:r=>r[0]&&r[0].at, req:["rows"], sql:()=>`with m as (select ${snap("mme_map.json")} p), x as (select x from m, jsonb_each(p->'groups') g, jsonb_array_elements(g.value) x union all select e.value from m, jsonb_each(p->'etf_rows') e) select p->>'date' d, p->>'asof' asof, ${snapAt("mme_map.json")} at, (select jsonb_agg(jsonb_build_object(${LV_F.map(k=>`'${k}',x->'${k}'`).join(",")})) from x where x->>'ticker' <> all(${arr([...MME26,...IDX3])})) rows from m`,
+              phx:async A=>[T.lvList(await A.json("mme_map"))] },
+  mme_one:  { tk:true, sql:tk=>`with m as (select ${snap("mme_map.json")} p) select coalesce((select x->'profile' from m, jsonb_each(m.p->'groups') g, jsonb_array_elements(g.value) x where x->>'ticker'='${tk}' limit 1),(select p->'etf_rows'->'${tk}'->'profile' from m)) profile, (select p->'notes'->'${tk}' from m) note`,
               phx:async(A,tk)=>[T.mmeOne(await A.json("mme_map"),tk)] },
   vol:      { tk:true, sql:tk=>`select d, spot, iv30, hv30, (select min(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_lo, (select max(iv30) from ic_vol_history where ticker='${tk}' and d > current_date - 365) iv_hi, (select min(d) from ic_vol_history where ticker='${tk}' and d > current_date - 365) since from ic_vol_history where ticker='${tk}' and iv30 is not null order by d desc limit 1`,
               phx:async(A,tk)=>{ const r=await A.rows(`/rest/v1/ic_vol_history?select=d,spot,iv30,hv30&ticker=eq.${tk}&order=d.desc&limit=260`); const v=r.filter(x=>x.iv30!=null); if(!v.length) return []; const iv=v.map(x=>+x.iv30); return [{...v[0],iv_lo:Math.min(...iv),iv_hi:Math.max(...iv),since:v[v.length-1].d}]; } },
