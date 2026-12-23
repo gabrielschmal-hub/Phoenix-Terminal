@@ -1,5 +1,5 @@
 -- Phoenix Wealth · database script 007 · re-runnable
--- Two-step login, sign out everywhere, one-time invitations, who accepted the terms, encrypted backups, service status.
+-- Two-step login, sign out everywhere, one-time invitations, who accepted the terms, space per person, messages, encrypted backups, service status.
 -- As before: no table is readable from the browser. Every function checks who is asking.
 
 -- ---------- tables ----------
@@ -8,6 +8,10 @@ alter table wealth_admin.invites add column if not exists code text;
 create table if not exists wealth_admin.backup_key (id int primary key default 1 check (id = 1), pub jsonb not null, print text not null, made_at timestamptz not null default now());
 create table if not exists wealth_admin.backup_runs (id uuid primary key default gen_random_uuid(), at timestamptz not null default now(), print text, bytes bigint, sha256 text, counts jsonb, checked boolean not null default false, stored_at timestamptz, note text);
 create index if not exists backup_runs_at on wealth_admin.backup_runs (at desc);
+alter table wealth_admin.settings add column if not exists mb_each int not null default 5 check (mb_each between 1 and 500);
+alter table wealth_admin.invites add column if not exists mb int check (mb between 1 and 500);          -- more (or less) space for one person
+create table if not exists wealth_admin.messages (id uuid primary key default gen_random_uuid(), at timestamptz not null default now(), user_id uuid, email text not null, body text not null check (length(body) between 1 and 2000), done_at timestamptz);
+alter table wealth_admin.messages enable row level security; revoke all on wealth_admin.messages from public, anon, authenticated;
 alter table wealth.accepts enable row level security; alter table wealth_admin.backup_key enable row level security; alter table wealth_admin.backup_runs enable row level security;
 revoke all on wealth.accepts, wealth_admin.backup_key, wealth_admin.backup_runs from public, anon, authenticated;
 
@@ -49,6 +53,51 @@ drop trigger if exists wealth_guard_email on auth.users;
 create trigger wealth_guard_email before update of email on auth.users for each row execute function wealth_admin.guard_email();
 revoke all on function wealth_admin.new_code(), wealth_admin.guard_signup(), wealth_admin.guard_email() from public, anon, authenticated;
 
+-- ---------- space per person ----------
+-- What someone takes up: the budgets they own and the trips they made, as really stored. Past versions kept for 30 days aren't counted.
+create or replace function wealth._used(p_user uuid) returns bigint language sql stable security definer set search_path = '' as $$
+  select coalesce((select sum(pg_column_size(d.body) + 80) from wealth.docs d join wealth.plan_members m on m.plan_id = d.plan_id and m.role = 'owner' and m.user_id = p_user), 0)
+    + coalesce((select sum(pg_column_size(i)) from wealth.trip_items i join wealth.trips t on t.id = i.trip_id and t.owner = p_user and t.deleted_at is null where i.deleted_at is null), 0) $$;
+create or replace function wealth._space(p_user uuid) returns bigint language sql stable security definer set search_path = '' as $$
+  select coalesce((select i.mb from wealth_admin.invites i join auth.users u on lower(u.email) = i.email where u.id = p_user), (select s.mb_each from wealth_admin.settings s where s.id = 1), 5)::bigint * 1048576 $$;
+-- Over the limit nothing may grow. Making something smaller or removing it always works.
+create or replace function wealth._docs_room() returns trigger language plpgsql security definer set search_path = '' as $$
+declare o uuid := (select m.user_id from wealth.plan_members m where m.plan_id = new.plan_id and m.role = 'owner' limit 1); n int;
+begin
+  select pg_column_size(d.body) into n from wealth.docs d where d.plan_id = new.plan_id and d.doc_id = new.doc_id;
+  if tg_op = 'UPDATE' and n <= pg_column_size(old.body) then return null; end if;
+  if wealth._used(o) > wealth._space(o) then raise exception 'STORAGE_FULL'; end if;
+  return null;
+end $$;
+create or replace function wealth._trip_room() returns trigger language plpgsql security definer set search_path = '' as $$
+declare o uuid := (select t.owner from wealth.trips t where t.id = new.trip_id);
+begin
+  if new.deleted_at is not null or tg_op = 'UPDATE' and pg_column_size(new) <= pg_column_size(old) + 16 then return null; end if;
+  if wealth._used(o) > wealth._space(o) then raise exception 'The person who made this trip has no space left. Ask them to make some.'; end if;
+  return null;
+end $$;
+drop trigger if exists docs_room on wealth.docs; create trigger docs_room after insert or update of body on wealth.docs for each row execute function wealth._docs_room();
+drop trigger if exists trip_room on wealth.trip_items; create trigger trip_room after insert or update on wealth.trip_items for each row execute function wealth._trip_room();
+revoke all on function wealth._used(uuid), wealth._space(uuid), wealth._docs_room(), wealth._trip_room() from public, anon, authenticated;
+
+-- ---------- messages: how people reach whoever runs the service, without an address on the page ----------
+create or replace function wealth_admin.tell(p_kind text) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  perform net.http_post(url := 'https://jbhhgxgkypjotyaqehzu.supabase.co/functions/v1/wealth-letters-push', body := jsonb_build_object('kind', p_kind),
+    headers := jsonb_build_object('Content-Type', 'application/json', 'x-cron-key', (select decrypted_secret from vault.decrypted_secrets where name = 'pw_cron_key')));
+exception when others then null;   -- a notice that fails must never lose the message
+end $$;
+revoke all on function wealth_admin.tell(text) from public, anon, authenticated;
+create or replace function public.pw_message(p_text text, p_email text default null) returns void language plpgsql security definer set search_path = '' as $$
+declare e text := case when auth.uid() is not null then wealth._email() else lower(trim(coalesce(p_email, ''))) end;
+begin
+  if not wealth._ok_email(e) then raise exception 'Enter a valid e-mail address, so you can get an answer'; end if;
+  if length(trim(coalesce(p_text, ''))) not between 1 and 2000 then raise exception 'Write a message of up to 2,000 letters'; end if;
+  if (select count(*) from wealth_admin.messages m where m.at > now() - interval '1 hour') >= 20 or (select count(*) from wealth_admin.messages m where m.email = e and m.at > now() - interval '1 day') >= 5 then raise exception 'Too many messages right now. Try again later.'; end if;
+  insert into wealth_admin.messages (user_id, email, body) values (auth.uid(), e, trim(p_text));
+  if (select count(*) from wealth_admin.messages m where m.at > now() - interval '10 minutes') = 1 then perform wealth_admin.tell('message'); end if;
+end $$;
+
 -- ---------- me: also what I accepted and whether two-step login is on ----------
 create or replace function public.pw_me() returns jsonb language plpgsql stable security definer set search_path = '' as $$
 begin
@@ -56,6 +105,8 @@ begin
   return jsonb_build_object('name', (select p.name from wealth.profiles p where p.user_id = auth.uid()), 'admin', wealth._admin(),
     'accepted', (select max(a.version) from wealth.accepts a where a.user_id = auth.uid()),
     'codes', (select count(*) from auth.mfa_factors f where f.user_id = auth.uid() and f.status = 'verified'),
+    'used', wealth._used(auth.uid()), 'space', wealth._space(auth.uid()),
+    'messages', case when wealth._admin() then (select count(*) from wealth_admin.messages m where m.done_at is null) else 0 end,
     'waiting', case when wealth._admin() then (select count(*) from wealth_admin.access_requests r where r.declined_at is null) else 0 end);
 end $$;
 create or replace function public.pw_accept(p_version text) returns void language plpgsql security definer set search_path = '' as $$
@@ -73,6 +124,7 @@ begin
     'people', (select coalesce(jsonb_agg(jsonb_build_object('email', i.email, 'joined', u.id is not null, 'code', case when u.id is null then i.code end, 'name', (select p.name from wealth.profiles p where p.user_id = u.id),
         'seen', greatest(u.last_sign_in_at, (select max(s.refreshed_at) at time zone 'utc' from auth.sessions s where s.user_id = u.id)),
         'codes', (select count(*) from auth.mfa_factors f where f.user_id = u.id and f.status = 'verified'),
+        'used', case when u.id is not null then wealth._used(u.id) end, 'space', coalesce(i.mb, (select s.mb_each from wealth_admin.settings s where s.id = 1)),
         'admin', exists (select 1 from wealth_admin.admins a where a.user_id = u.id)) order by i.added_at), '[]') from wealth_admin.invites i left join auth.users u on lower(u.email) = i.email));
 end $$;
 create or replace function public.pw_admin_set(p_email text, p_action text) returns void language plpgsql security definer set search_path = '' as $$
@@ -89,8 +141,21 @@ begin
     if t is null then raise exception 'No account with that e-mail'; end if;
     if t = auth.uid() then raise exception 'Turn off your own two-step login in Your account'; end if;
     delete from auth.mfa_factors f where f.user_id = t; delete from auth.sessions s where s.user_id = t;
+  elsif p_action ~ '^mb:[0-9]{1,3}$' then                                  -- space for this person; mb:0 goes back to everyone's amount
+    update wealth_admin.invites i set mb = nullif(substr(p_action, 4)::int, 0) where i.email = e;
   else raise exception 'unknown action'; end if;
   insert into wealth.audit (user_id, plan_id, action, detail) values (auth.uid(), null, 'admin', p_action || ' ' || e);
+end $$;
+create or replace function public.pw_admin_space(p_mb int) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not wealth._admin() then raise exception 'admins only' using errcode = '42501'; end if;
+  if p_mb is null or p_mb not between 1 and 500 then raise exception 'Choose between 1 and 500 MB'; end if;
+  update wealth_admin.settings s set mb_each = p_mb where s.id = 1;
+end $$;
+create or replace function public.pw_admin_done(p_id uuid) returns void language plpgsql security definer set search_path = '' as $$
+begin
+  if not wealth._admin() then raise exception 'admins only' using errcode = '42501'; end if;
+  update wealth_admin.messages m set done_at = now() where m.id = p_id;
 end $$;
 -- How full the free plan is and how the backups are doing. Counts only, nothing about anyone's money.
 create or replace function public.pw_admin_status() returns jsonb language plpgsql stable security definer set search_path = '' as $$
@@ -101,6 +166,8 @@ begin
     'others', (select count(*) from auth.users u where not exists (select 1 from wealth_admin.invites i where i.email = lower(u.email))),
     'active', (select count(distinct s.user_id) from auth.sessions s where coalesce(s.refreshed_at at time zone 'utc', s.created_at) > now() - interval '30 days'),
     'plans', (select count(*) from wealth.plans), 'trips', (select count(*) from wealth.trips where deleted_at is null),
+    'mb_each', (select s.mb_each from wealth_admin.settings s where s.id = 1),
+    'messages', (select coalesce(jsonb_agg(jsonb_build_object('id', m.id, 'at', m.at, 'email', m.email, 'body', m.body) order by m.at), '[]') from wealth_admin.messages m where m.done_at is null),
     'key', (select jsonb_build_object('print', k.print, 'at', k.made_at) from wealth_admin.backup_key k),
     'runs', (select coalesce(jsonb_agg(to_jsonb(r) - 'sha256' order by r.at desc), '[]') from (select * from wealth_admin.backup_runs b order by b.at desc limit 5) r),
     'good', (select max(b.stored_at) from wealth_admin.backup_runs b where b.checked), 'kept', (select count(*) from wealth_admin.backup_runs b where b.stored_at > now() - interval '30 days'));
@@ -116,7 +183,7 @@ begin
   insert into wealth.audit (user_id, action, detail) values (auth.uid(), 'backup_key', p_print);
 end $$;
 create or replace function wealth_backup.tables() returns text[] language sql immutable set search_path = '' as $$
-  select array['auth.users','auth.identities','auth.mfa_factors','wealth_admin.settings','wealth_admin.invites','wealth_admin.admins','wealth_admin.access_requests','wealth_admin.backup_key',
+  select array['auth.users','auth.identities','auth.mfa_factors','wealth_admin.settings','wealth_admin.invites','wealth_admin.admins','wealth_admin.access_requests','wealth_admin.messages','wealth_admin.backup_key',
     'wealth.plans','wealth.plan_members','wealth.plan_invites','wealth.docs','wealth.profiles','wealth.accepts','wealth.push_subs','wealth.audit','wealth.trips','wealth.trip_people','wealth.trip_keys','wealth.trip_items','wealth.trip_log'] $$;
 create or replace function wealth_backup.print(p_rows jsonb) returns text language sql immutable set search_path = '' as $$ select md5(coalesce(string_agg(md5(r::text), '' order by md5(r::text)), '')) from jsonb_array_elements(p_rows) r $$;
 create or replace function public.pw_backup_dump() returns jsonb language plpgsql volatile security definer set search_path = '' as $$
@@ -171,7 +238,7 @@ revoke all on function wealth_backup.tables(), wealth_backup.print(jsonb), wealt
 create or replace function public.pw_push_targets(p_kind text) returns table (endpoint text, p256dh text, auth text, user_id uuid, quiet boolean) language sql stable security definer set search_path = '' as $$
   select s.endpoint, s.p256dh, s.auth, s.user_id, s.quiet from wealth.push_subs s join auth.users u on u.id = s.user_id
   where exists (select 1 from wealth_admin.invites i where i.email = lower(u.email))
-    and ((p_kind = 'weekly' and s.weekly) or (p_kind = 'monthly' and s.monthly) or (p_kind = 'quarterly' and s.quarterly) or (p_kind in ('access', 'backup') and exists (select 1 from wealth_admin.admins a where a.user_id = s.user_id))) $$;
+    and ((p_kind = 'weekly' and s.weekly) or (p_kind = 'monthly' and s.monthly) or (p_kind = 'quarterly' and s.quarterly) or (p_kind in ('access', 'backup', 'message') and exists (select 1 from wealth_admin.admins a where a.user_id = s.user_id))) $$;
 
 -- ---------- deleting an account also removes what was accepted and the notes about that person ----------
 create or replace function public.pw_delete_account() returns void language plpgsql security definer set search_path = '' as $$
@@ -189,7 +256,7 @@ begin
   delete from wealth.trips t where t.owner = me;
   update wealth.trip_people p set user_id = null where p.user_id = me;
   delete from wealth.push_subs s where s.user_id = me; delete from wealth.profiles p where p.user_id = me; delete from wealth.accepts a where a.user_id = me;
-  delete from wealth_admin.invites i where i.email = e; delete from wealth_admin.access_requests r where r.email = e;
+  delete from wealth_admin.invites i where i.email = e; delete from wealth_admin.access_requests r where r.email = e; delete from wealth_admin.messages m where m.email = e or m.user_id = me;
   delete from wealth.audit a where a.user_id = me or position(e in a.detail) > 0;
   insert into wealth.audit (action, detail) values ('delete_account', '');
   delete from auth.users u where u.id = me;
@@ -197,10 +264,11 @@ end $$;
 
 -- ---------- grants ----------
 do $$ declare f text; begin
-  foreach f in array array['pw_gate()','pw_me()','pw_accept(text)','pw_admin_people()','pw_admin_set(text,text)','pw_admin_status()','pw_backup_key_set(jsonb,text)','pw_delete_account()'] loop
+  foreach f in array array['pw_gate()','pw_me()','pw_accept(text)','pw_admin_people()','pw_admin_set(text,text)','pw_admin_status()','pw_admin_space(int)','pw_admin_done(uuid)','pw_backup_key_set(jsonb,text)','pw_delete_account()'] loop
     execute 'revoke all on function public.' || f || ' from public, anon'; execute 'grant execute on function public.' || f || ' to authenticated'; end loop;
   foreach f in array array['pw_push_config()','pw_push_targets(text)','pw_backup_dump()','pw_backup_drill(jsonb)','pw_backup_log(uuid,jsonb)'] loop
     execute 'revoke all on function public.' || f || ' from public, anon, authenticated'; execute 'grant execute on function public.' || f || ' to service_role'; end loop;
+  revoke all on function public.pw_message(text,text) from public; grant execute on function public.pw_message(text,text) to anon, authenticated;
 end $$;
 
 -- ---------- housekeeping, with the hourly copy ----------
@@ -216,6 +284,7 @@ begin
   delete from wealth.trips t where t.deleted_at < now() - interval '30 days';
   delete from wealth.audit a where a.at < now() - interval '1 year';
   delete from wealth_admin.access_requests r where r.declined_at < now() - interval '90 days' or r.at < now() - interval '1 year';
+  delete from wealth_admin.messages m where m.done_at < now() - interval '90 days' or m.at < now() - interval '1 year';
   delete from wealth_admin.backup_runs b where b.at < now() - interval '90 days';
   return n;
 end $$;

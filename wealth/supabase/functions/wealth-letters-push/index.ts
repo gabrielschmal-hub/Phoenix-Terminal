@@ -16,6 +16,7 @@ const LETTERS = ["weekly", "monthly", "quarterly"];
 // notices for the person who runs the service, and where they open
 const OWNER: Record<string, Notice & { view: string }> = {
   access: { title: "Someone is asking to join Phoenix Wealth", body: "Open to let them in or decline.", view: "people" },
+  message: { title: "New message about Phoenix Wealth", body: "Open to read it.", view: "service" },
   backup: { title: "Last night's backup didn't finish", body: "Open to see what happened.", view: "service" },
 };
 type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean };

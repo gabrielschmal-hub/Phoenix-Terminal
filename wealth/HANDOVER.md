@@ -3,6 +3,13 @@
 Budgeting app (zero-based, YNAB-style) for Gabriel, Aldemar, close friends and family.
 Goal: replace YNAB by 1 Feb 2027. Free tier only.
 
+## Remember: a Phoenix account, later a company (Gabriel, 23 Dec 2026)
+Gabriel wants his name out of the privacy notice. Later he creates an account for Phoenix, and eventually a company. Remind him; reminder set for 9 January 2027.
+- **Until then** the notice names nobody. The law (GDPR article 13) asks for the name and contact of whoever is responsible, so this is only for friends and family he invites himself. **Before inviting anyone else, before charging, or before opening to the public, a name must be back in**: his, or the company's.
+- **When the Phoenix account exists** (one e-mail address of its own, with two-step login): put it in `WHO` and `MAIL` at the top of `web/account.js` and change `LEGAL_V`; change the sender address in `supabase/functions/wealth-letters-push/index.ts`; add it as an admin (`wealth_admin.admins`; `sql/004_people.sql` names his private address); move GitHub, Vercel, Supabase and the web domain to it.
+- **When the company exists**: its name, address and VAT number in the notice and terms, data contracts with Supabase and Vercel in its name, paid Vercel plan, lawyer's review, and everyone agrees to the new version once.
+- His first name is still on the product page, the sign-in help and the invitations ("Gabriel lets people in himself"). Search for `Gabriel` in `web/`.
+
 ## Where things are
 - Code: `web/` (single-file app `index.html`, PWA manifest, icons, `vercel.json`).
   Lives for now in the Phoenix-Terminal repo under `wealth/`; moves to its own repo later.
@@ -127,7 +134,9 @@ Goal: replace YNAB by 1 Feb 2027. Free tier only.
 - **Backups**: Vercel cron 02:10 UTC → `/api/backup` → function `wealth-backup` (dump → lock with the admin's public key → open again → `pw_backup_drill` puts it back into empty tables and compares every row) → private Vercel Blob store, read back, 30 days kept. `wealth_backup.watch()` at 07:30 UTC sends a notice if last night's copy is missing. The opening key is made on Gabriel's device (Settings → Service) and exists nowhere else.
   - To restore: empty project, run sql/001…007, `node --experimental-strip-types tools/open_backup.mjs copy.pwbackup key.txt out`, run `out.sql` as postgres, delete both out files.
   - Good to about 100 people in one go (2.5 s here, about 6 s live, limit 8 s). Split by plan before that.
+- **Space per person**: 5 MB each (`wealth_admin.settings.mb_each`, changed on the Service page; one person's own amount in `wealth_admin.invites.mb`). Counts the budgets someone owns and the trips they made, as stored; the 30-day versions aren't counted. Enforced by triggers `docs_room` and `trip_room`: over the limit nothing may grow, making things smaller always works. In the app: Your account → Your space, a to-do from 80%, and changes stay on the screen until there's room. Members see only their own numbers; the whole database and the number of people are for the admin.
+- **Messages** (`pw_message`, "Send a message"): how people reach whoever runs the service, also without an account. They show on the Service page; answered ones go after 90 days.
 - **Housekeeping** (hourly job): safety records 1 year, declined requests 90 days.
 - **Measured** with 500 pretend people (pgbench on a throwaway database, script not kept), budgets the size of a real one: 0.32 MB each after 30 days of daily use; about 1,000 mixed calls a second here, the live database is about 2.3 times slower on the same sum. Only database time, not the network. Opening the app moves about 0.23 MB, so the 5 GB monthly traffic runs out first (roughly 350 people opening it twice a day, Terminal's use not counted).
 - **To publish, in this order**: `007_protection.sql`; secret `pw_backup_key` in Vault; functions `wealth-backup` (no JWT check, shared key) and `wealth-letters-push`; private Blob store connected to the project; `PW_BACKUP_KEY` in Vercel; push and deploy. Then Gabriel sets up his key.
-- Tests: `tests/protection.sql` (63), `tests/backup.mjs` (19, whole chain incl. rebuilding a database), `tests/account.py` (68).
+- Tests: `tests/protection.sql` (94), `tests/backup.mjs` (19, whole chain incl. rebuilding a database), `tests/account.py` (90).

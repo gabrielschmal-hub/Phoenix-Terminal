@@ -283,6 +283,8 @@ Limits:
 
 ## 7. Open items and known issues
 
+- **Phoenix account, later a company** (Gabriel, 23 Dec 2026): he will create an account for Phoenix and eventually a company. GitHub, Vercel, Supabase and any public contact address move to it then. Steps are in `wealth/HANDOVER.md`, section "Remember". Reminder set for 9 January 2027.
+
 1. **Verify CBOE from Supabase:** Options tab on META on the website should say "CBOE delayed quotes (15 min)".
 2. **Email sign-in codes:** templates can't be edited on Supabase's built-in email. To get a 6-digit code (needed for the iPhone home-screen app), set custom SMTP (Gmail app password) in the terminal project, then add `{{ .Token }}` to the Magic Link and Confirm signup templates. Built-in email allows only a few messages per hour.
    - Auth URL config: Site URL `https://phoenix-terminal.vercel.app`, redirect `https://phoenix-terminal.vercel.app/**`.
