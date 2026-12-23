@@ -259,12 +259,17 @@ function buildFin(cf: any, price: number | null) {
 // ---------------------------------------------------------------- yfin (Yahoo quarterly lines -> the same shape)
 const YF: Record<string, string> = { rev: "TotalRevenue", gp: "GrossProfit", op: "OperatingIncome", ni: "NetIncomeCommonStockholders", ocf: "OperatingCashFlow",
   capex: "CapitalExpenditure", ebitda: "EBITDA", eq: "StockholdersEquity", debt: "TotalDebt", ca: "CurrentAssets", cl: "CurrentLiabilities" };
+// the number comes as raw: 1.2e10, raw: "1.2e10" or raw: {source: "1.2e10", parsedValue: 1.2e10}
+function yNum(rv: any): number | null {
+  const a = rv?.raw ?? rv, b = a && typeof a === "object" ? a.parsedValue ?? a.source ?? a.raw : a, n = b == null || b === "" ? NaN : Number(b);
+  return isFinite(n) ? n : null;
+}
 function buildYahoo(j: any, name: string | null, fx: number) {
   const M: Record<string, Map<string, number>> = {};
   for (const k of Object.keys(YF)) M[k] = new Map();
   for (const x of j?.timeseries?.result ?? []) {
     const ty = x?.meta?.type?.[0] ?? "", k = Object.keys(YF).find((z) => ty === "quarterly" + YF[z]); if (!k) continue;
-    for (const v of x[ty] ?? []) if (v?.asOfDate && typeof v?.reportedValue?.raw === "number" && (v.periodType ?? "3M") === "3M") M[k].set(v.asOfDate, v.reportedValue.raw);
+    for (const v of x[ty] ?? []) { const n = yNum(v?.reportedValue); if (v?.asOfDate && n != null && !/^(12M|TTM|6M)$/.test(v.periodType ?? "")) M[k].set(v.asOfDate, n); }
   }
   const ends = [...M.rev.keys()].sort(), B = (x: number | null | undefined) => x == null ? null : r3(x * fx / 1e9);
   const quarters = ends.map((q) => {
@@ -320,7 +325,7 @@ async function modeYfin(t0: number) {
       const { data: nm } = await SB.from("sec_cik").select("name").eq("ticker", x.ticker).maybeSingle();
       const f: any = buildYahoo(j, nm?.name ?? null, await fxUsd(cur)), lq = f.quarters.at(-1)?.q ?? null;
       if (cur !== "USD") f.currency = cur;
-      if (!lq && !empty) empty = x.ticker + " " + JSON.stringify(j).slice(0, 400);
+      if (!lq && !empty) empty = x.ticker + " " + (j?.timeseries?.result ?? []).map((z: any) => z?.meta?.type?.[0] + ":" + (z?.[z?.meta?.type?.[0]]?.length ?? "-")).join(",").slice(0, 300) + " " + JSON.stringify((j?.timeseries?.result ?? []).find((z: any) => z?.quarterlyTotalRevenue)?.quarterlyTotalRevenue ?? null).slice(0, 400);
       const upd: any = { y_checked_at: now.toISOString() };
       if (lq && (!x.last_q || days(x.last_q, lq) > 20)) { Object.assign(upd, { f, nq: f.quarters.length, last_q: lq, updated_at: now.toISOString() }); better++; }
       const { error } = await SB.from("sec_fin").update(upd).eq("ticker", x.ticker); if (error) throw error;
