@@ -271,9 +271,10 @@ function buildYahoo(j: any, name: string | null, fx: number) {
     const ty = x?.meta?.type?.[0] ?? "", k = Object.keys(YF).find((z) => ty === "quarterly" + YF[z]); if (!k) continue;
     for (const v of x[ty] ?? []) { const n = yNum(v?.reportedValue); if (v?.asOfDate && n != null && !/^(12M|TTM|6M)$/.test(v.periodType ?? "")) M[k].set(v.asOfDate, n); }
   }
-  // Yahoo often leaves TotalRevenue and EBITDA empty (23 Dec 2026): then operating revenue, or gross profit plus its cost
-  for (const [q, v] of M.oprev) if (!M.rev.has(q)) M.rev.set(q, v);
+  // Yahoo often leaves TotalRevenue and EBITDA empty (23 Dec 2026). Gross profit plus its cost is the total by definition;
+  // operating revenue comes last: it can be before sales taxes (Ambev: a third too high)
   for (const [q, v] of M.gp) if (!M.rev.has(q) && M.cor.has(q)) M.rev.set(q, v + Math.abs(M.cor.get(q)!));
+  for (const [q, v] of M.oprev) if (!M.rev.has(q)) M.rev.set(q, v);
   for (const [q, v] of M.nebitda) if (!M.ebitda.has(q)) M.ebitda.set(q, v);
   const ends = [...M.rev.keys()].sort(), B = (x: number | null | undefined) => x == null ? null : r3(x * fx / 1e9);
   const quarters = ends.map((q) => {
