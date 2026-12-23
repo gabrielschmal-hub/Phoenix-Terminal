@@ -15,7 +15,7 @@ class Pg:   # one psql session, as PostgREST would call it: role, claims, functi
     def rpc(s, fn, args, who):
         role = "authenticated" if who else "anon"; claims = json.dumps({"sub": who[0], "email": who[1]}) if who else ""
         lit = lambda v: "null" if v is None else "$z$" + (json.dumps(v) if isinstance(v, (dict,)) else str(v)) + "$z$"
-        def arg(k, v): return f"{k} => array[{','.join(lit(x) for x in v)}]::text[]" if isinstance(v, list) else f"{k} => {lit(v)}"
+        def arg(k, v): return f"{k} => array[{','.join(lit(x) for x in v)}]::{'uuid' if k == 'p_ids' else 'text'}[]" if isinstance(v, list) else f"{k} => {lit(v)}"
         o = s.q(f"begin; set local role {role}; select set_config('request.jwt.claims', $z${claims}$z$, true) as _; \\echo ---\nselect coalesce((select jsonb_agg(x) from public.{fn}({', '.join(arg(k, v) for k, v in args.items())}) x)::text, 'null');\ncommit;").split("---\n", 1)[-1]
         if "ERROR:" in o:
             l = [x for x in o.split("\n") if "ERROR:" in x][0].split("ERROR:")[1].strip(); code, msg = l.split(":", 1); return (403 if who else 401) if code == "42501" else 400, {"code": code, "message": msg.strip()}

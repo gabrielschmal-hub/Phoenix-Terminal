@@ -122,6 +122,7 @@ function mount(){
   const paint = () => { raf = 0; const vh = innerHeight, phone = innerWidth <= 860;
     const T = el.offsetTop, end = T + hero.offsetHeight, bg = document.getElementById("aubg");        // the form's height comes first
     nav.classList.toggle("in", scrollY > T - 130); nav.classList.toggle("on", scrollY > end - vh + 30 || rm && scrollY > T + 40); if (bg) bg.classList.toggle("off", scrollY > end + 40);
+    const ground = scrollY + vh > el.querySelector(".lp-ask").getBoundingClientRect().top + scrollY + vh * .4 ? "#F5F5F7" : "#FFFFFF"; barTint(nav.classList.contains("on") ? "#FFFFFF" : SKY, scrollY + vh > end + 8 ? ground : SAND);
     const cue = document.querySelector(".au-cue"); if (cue) cue.style.opacity = cl(1 - scrollY / 140).toFixed(2);
     if (rm) return;
     ht.style.setProperty("--a", cl((scrollY - T + vh * .42) / (vh * .3)).toFixed(3));       // the headline comes in once it's over the sky
@@ -148,6 +149,6 @@ function mount(){
       say2(`Sent. Once Gabriel lets you in, he sends you a personal link to create your account with ${m}.`); $$(form, "label").forEach(x => x.hidden = true); b.hidden = true; }
     catch (err){ say2(err.message && err.message.length < 90 && !/fetch/i.test(err.message) ? err.message : "It didn't go through. Check your connection and try again.", 1); } b.disabled = false; });
 }
-function unmount(){ if (!el) return; off.forEach(f => f()); off = []; el.remove(); el = null; document.documentElement.classList.remove("lp-on"); const bg = document.getElementById("aubg"); if (bg){ bg.classList.remove("off"); bg.style.removeProperty("--p"); } scrollTo(0, 0); }
+function unmount(){ if (!el) return; off.forEach(f => f()); off = []; el.remove(); el = null; document.documentElement.classList.remove("lp-on"); const bg = document.getElementById("aubg"); if (bg){ bg.classList.remove("off"); bg.style.removeProperty("--p"); barTint(SKY, SAND); } scrollTo(0, 0); }
 window.PhoenixLanding = { mount, unmount, to: k => jump && el && jump(k) };
 })();

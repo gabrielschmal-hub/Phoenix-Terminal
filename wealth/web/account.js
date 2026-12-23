@@ -25,6 +25,7 @@ const DOC = {
 <h3>What is kept, and why</h3><ul>
 <li><b>Your account:</b> name, e-mail, an unreadable form of your password, when you signed in, and from which device and internet address. It's needed to let you in and keep others out.</li>
 <li><b>Your budget:</b> accounts, amounts, purchases, categories, goals and notes that you type or import. It's needed to give you the app. Leave out things you don't want stored, such as health details in a note.</li>
+<li><b>Purchases from Apple Pay, if you turn that on:</b> the shop, the amount, the card's name and the time, sent by your iPhone. They leave the waiting list when you add them to your budget, or after 60 days.</li>
 <li><b>Trips:</b> the names of the people in a trip and what each one paid. If a friend added your name to a trip, that is how we have it.</li>
 <li><b>Requests to join and messages:</b> the name, e-mail and text you send.</li>
 <li><b>Safety records:</b> who was given access to a budget and when. They're kept for a year.</li>

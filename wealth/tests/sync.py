@@ -34,7 +34,7 @@ async def main():
             c = await b.new_context(viewport={"width": 390, "height": 844}, locale="en-GB", timezone_id="Europe/Rome", service_workers="block"); g = await c.new_page(); g.errs = []; g.on("pageerror", lambda e: g.errs.append(str(e)))
             await g.route(lambda u: "localhost" not in u and "supabase.co" not in u, lambda r: r.abort()); await g.route("**/*.supabase.co/**", srv.handle)
             await g.goto("http://localhost:8765/index.html#signin", wait_until="commit"); await g.wait_for_selector("#au-email"); await g.fill("#au-email", "g@x.it"); await g.fill("#au-pw", "long enough"); await g.click('[data-act="auth"][data-v="signin"]')
-            await g.wait_for_function("S.mode==='cloud'&&S.meta"); await g.wait_for_timeout(300); srv.calls.clear(); srv.bytes = 0; return c, g
+            await g.wait_for_function("S.mode==='cloud'&&S.meta"); await g.wait_for_timeout(800); srv.calls.clear(); srv.bytes = 0; return c, g
         payees = "allTx().map(t=>t.payee).sort().join()"
         s = Srv(); c, g = await signed(s)
         await g.evaluate("window.__r=0; const _r=render; render=function(){window.__r++; return _r()}; supaSync()"); await g.wait_for_timeout(200)
