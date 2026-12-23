@@ -258,7 +258,7 @@ function buildFin(cf: any, price: number | null) {
 
 // ---------------------------------------------------------------- yfin (Yahoo quarterly lines -> the same shape)
 const YF: Record<string, string> = { rev: "TotalRevenue", gp: "GrossProfit", op: "OperatingIncome", ni: "NetIncomeCommonStockholders", ocf: "OperatingCashFlow",
-  capex: "CapitalExpenditure", ebitda: "EBITDA", eq: "StockholdersEquity", debt: "TotalDebt", ca: "CurrentAssets", cl: "CurrentLiabilities" };
+  capex: "CapitalExpenditure", ebitda: "EBITDA", eq: "StockholdersEquity", debt: "TotalDebt", ca: "CurrentAssets", cl: "CurrentLiabilities", oprev: "OperatingRevenue", cor: "CostOfRevenue", nebitda: "NormalizedEBITDA" };
 // the number comes as raw: 1.2e10, raw: "1.2e10" or raw: {source: "1.2e10", parsedValue: 1.2e10}
 function yNum(rv: any): number | null {
   const a = rv?.raw ?? rv, b = a && typeof a === "object" ? a.parsedValue ?? a.source ?? a.raw : a, n = b == null || b === "" ? NaN : Number(b);
@@ -271,6 +271,10 @@ function buildYahoo(j: any, name: string | null, fx: number) {
     const ty = x?.meta?.type?.[0] ?? "", k = Object.keys(YF).find((z) => ty === "quarterly" + YF[z]); if (!k) continue;
     for (const v of x[ty] ?? []) { const n = yNum(v?.reportedValue); if (v?.asOfDate && n != null && !/^(12M|TTM|6M)$/.test(v.periodType ?? "")) M[k].set(v.asOfDate, n); }
   }
+  // Yahoo often leaves TotalRevenue and EBITDA empty (23 Dec 2026): then operating revenue, or gross profit plus its cost
+  for (const [q, v] of M.oprev) if (!M.rev.has(q)) M.rev.set(q, v);
+  for (const [q, v] of M.gp) if (!M.rev.has(q) && M.cor.has(q)) M.rev.set(q, v + Math.abs(M.cor.get(q)!));
+  for (const [q, v] of M.nebitda) if (!M.ebitda.has(q)) M.ebitda.set(q, v);
   const ends = [...M.rev.keys()].sort(), B = (x: number | null | undefined) => x == null ? null : r3(x * fx / 1e9);
   const quarters = ends.map((q) => {
     const g = (k: string) => M[k].get(q) ?? null, rev = g("rev"), ocf = g("ocf"), cap = g("capex"), fcf = ocf != null ? ocf + (cap ?? 0) : null, eq = g("eq"), debt = g("debt"), ni = g("ni");   // Yahoo's capital spending is negative
@@ -294,7 +298,7 @@ async function crumb() {
   if (!c.ok || !t || t.length > 40) throw new Error("Yahoo HTTP " + (c.ok ? "no crumb" : c.status));
   return ck = { cookie, crumb: t, at: Date.now() };
 }
-const hasRows = (j: any) => (j?.timeseries?.result ?? []).some((x: any) => (x?.quarterlyTotalRevenue ?? []).some((v: any) => v?.reportedValue));
+const hasRows = (j: any) => (j?.timeseries?.result ?? []).some((x: any) => Object.keys(x ?? {}).some((k) => k.startsWith("quarterly") && (x[k] ?? []).some((v: any) => v?.reportedValue)));
 async function yseries(u: string) {
   const j = await yget(u); if (hasRows(j)) return j;
   const k = await crumb(), r = await fetch(u + "&crumb=" + encodeURIComponent(k.crumb), { headers: { ...YUA, Cookie: k.cookie } });
@@ -321,11 +325,11 @@ async function modeYfin(t0: number) {
     try {
       const now = new Date(), p2 = Math.floor(now.getTime() / 1000), types = Object.values(YF).map((v) => "quarterly" + v).join(",");
       const j = await yseries(`https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/${encodeURIComponent(x.ticker)}?symbol=${encodeURIComponent(x.ticker)}&type=${types}&period1=${p2 - 3 * 366 * 86400}&period2=${p2}`);
-      const cur = (j?.timeseries?.result ?? []).flatMap((r: any) => r?.quarterlyTotalRevenue ?? []).find((v: any) => v?.currencyCode)?.currencyCode ?? "USD";
+      const cur = (j?.timeseries?.result ?? []).flatMap((r: any) => Object.keys(r ?? {}).filter((k) => k.startsWith("quarterly")).flatMap((k) => r[k] ?? [])).find((v: any) => v?.currencyCode)?.currencyCode ?? "USD";
       const { data: nm } = await SB.from("sec_cik").select("name").eq("ticker", x.ticker).maybeSingle();
       const f: any = buildYahoo(j, nm?.name ?? null, await fxUsd(cur)), lq = f.quarters.at(-1)?.q ?? null;
       if (cur !== "USD") f.currency = cur;
-      if (!lq && !empty) empty = x.ticker + " " + (j?.timeseries?.result ?? []).map((z: any) => z?.meta?.type?.[0] + ":" + (z?.[z?.meta?.type?.[0]]?.length ?? "-")).join(",").slice(0, 300) + " " + JSON.stringify((j?.timeseries?.result ?? []).find((z: any) => z?.quarterlyTotalRevenue)?.quarterlyTotalRevenue ?? null).slice(0, 400);
+      if (!lq && !empty) empty = x.ticker + " " + (j?.timeseries?.result ?? []).map((z: any) => z?.meta?.type?.[0] + ":" + (z?.[z?.meta?.type?.[0]]?.length ?? "-")).join(",").replaceAll("quarterly", "").slice(0, 300);
       const upd: any = { y_checked_at: now.toISOString() };
       if (lq && (!x.last_q || days(x.last_q, lq) > 20)) { Object.assign(upd, { f, nq: f.quarters.length, last_q: lq, updated_at: now.toISOString() }); better++; }
       const { error } = await SB.from("sec_fin").update(upd).eq("ticker", x.ticker); if (error) throw error;
