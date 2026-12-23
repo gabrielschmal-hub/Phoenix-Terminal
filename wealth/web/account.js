@@ -70,8 +70,9 @@ window.pwProblem = async (pw, email) => {
   if (pw.length < 10) return "Use at least 10 characters. Three or four random words work well.";
   const low = pw.toLowerCase(), who = (email || "").toLowerCase().split("@")[0]; if (who.length > 3 && low.includes(who) || /^(.)\1+$/.test(pw) || /phoenix ?wealth/.test(low)) return "That's too easy to guess. Choose something else.";
   try {   // only the first five characters of the scrambled password are sent; if the list can't be reached, carry on
-    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(pw)))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase(), c = new AbortController(), t = setTimeout(() => c.abort(), 3500);
-    const r = await fetch("https://api.pwnedpasswords.com/range/" + h.slice(0, 5), { headers: { "Add-Padding": "true" }, signal: c.signal, referrerPolicy: "no-referrer" }), x = r.ok ? await r.text() : ""; clearTimeout(t);
+    const h = [...new Uint8Array(await crypto.subtle.digest("SHA-1", new TextEncoder().encode(pw)))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase(), c = new AbortController(), t = setTimeout(() => c.abort(), 4000);
+    const ask = headers => fetch("https://api.pwnedpasswords.com/range/" + h.slice(0, 5), { headers, signal: c.signal, referrerPolicy: "no-referrer" });
+    const r = await ask({ "Add-Padding": "true" }).catch(e => { if (c.signal.aborted) throw e; return ask({}); }), x = r.ok ? await r.text() : ""; clearTimeout(t);   // the padding header hides the size of the answer; if a browser may not send it, ask without
     if (x.split("\n").some(l => { const [s, n] = l.trim().split(":"); return s === h.slice(5) && Number(n) > 0; })) return "This password has been in a data leak somewhere. Choose another one.";
   } catch (_) {}
   return "";

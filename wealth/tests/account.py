@@ -6,7 +6,7 @@ OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/account"); OUT.mk
 HERE = pathlib.Path(__file__).resolve().parent; CODE = "0123456789abcdef0123"; LEAKED = "correcthorsebattery"
 def check(n, ok, x=""): (P if ok else F).append(n); None if ok else print("  FAIL", n, x)
 class Srv:
-    def __init__(s, **k): s.__dict__.update(dict(admin=False, accepted=None, factors=[], aal={}, out=set(), calls=[], docs={}, n=0, key=None, runs=[], file=None, hibp=True, invite=CODE, status={}, used=130000, space=5242880, msgs=[], full=False, each=5), **k)
+    def __init__(s, **k): s.__dict__.update(dict(admin=False, accepted=None, factors=[], aal={}, out=set(), calls=[], docs={}, n=0, key=None, runs=[], file=None, hibp=True, invite=CODE, status={}, used=130000, space=5242880, msgs=[], full=False, each=5, nopad=False), **k)
     def tok(s, aal): s.n += 1; t = f"t{s.n}"; s.aal[t] = aal; return {"access_token": t, "refresh_token": "r" + t, "expires_in": 3600, "user": {"id": "u1", "email": "g@x.it"}}
     async def handle(s, r):
         q = r.request; u = q.url; path = u.split("?")[0]; fn = path.split("/")[-1]; b = json.loads(q.post_data or "{}") if q.method != "GET" else {}; t = (q.headers.get("authorization") or "")[7:]; aal = s.aal.get(t, 1); s.calls.append((q.method, fn if "/rest/" in u else path.split("/auth/v1/")[-1], b, u))
@@ -55,6 +55,7 @@ async def main():
             c = await b.new_context(viewport={"width": w, "height": 844}, locale="en-GB", timezone_id="Europe/Rome", service_workers="block", color_scheme="dark" if dark else "light", permissions=["clipboard-read", "clipboard-write"], accept_downloads=True); pg = await c.new_page(); pg.errs = []; pg.pwn = []
             pg.on("pageerror", lambda e: pg.errs.append(str(e))); pg.on("dialog", lambda d: asyncio.ensure_future(d.accept())); await c.route("**/*.supabase.co/**", srv.handle)
             async def pwn(r):
+                if srv.nopad and r.request.headers.get("add-padding"): return await r.abort()
                 pg.pwn.append(r.request.url); h = hashlib.sha1(LEAKED.encode()).hexdigest().upper()
                 await (r.fulfill(body=f"0018A45C4D1DEF81644B54AB7F969B88D65:1\r\n{h[5:]}:42\r\n") if srv.hibp else r.abort())
             await c.route("https://api.pwnedpasswords.com/**", pwn)
@@ -82,6 +83,7 @@ async def main():
         check("own name refused", "easy to guess" in await up("EvaRossi2026")); check("nothing was created so far", not [c for c in s.calls if c[1] == "signup"])
         s.invite = "used"; check("a used link says so", "link Gabriel sent you" in await up("three quiet lamps")); s.invite = CODE
         await up("three quiet lamps"); c = [c for c in s.calls if c[1] == "signup"][-1]; check("account made with the invitation", c[2]["data"]["invite"] == CODE); check("acceptance recorded without asking again", s.accepted == "2026-12-23" and not await pg.query_selector("#ac-y")); check("the code leaves the address bar", "join" not in pg.url); check("no errors signing up", not pg.errs, pg.errs)
+        s2 = Srv(nopad=True); pg = await open_(s2, "#join=" + CODE); await pg.fill("#au-email", "eva@x.it"); await pg.check("#au-ok"); await pg.fill("#au-pw", LEAKED); await pg.click('[data-v=signup]'); await pg.wait_for_timeout(900); check("leaked password caught without the padding header too", not [c for c in s2.calls if c[1] == "signup"] and "data leak" in await txt(pg, "[role=alert]"))
         s2 = Srv(hibp=False); pg = await open_(s2, "#join=" + CODE); await pg.fill("#au-email", "eva@x.it"); await pg.check("#au-ok"); await pg.fill("#au-pw", LEAKED); await pg.click('[data-v=signup]'); await pg.wait_for_timeout(900); check("if the leak list is down, people still get in", [c for c in s2.calls if c[1] == "signup"])
         # --- asked once
         s = Srv(); pg = await open_(s, signed=1); check("older account is asked to agree", await pg.query_selector("#ac-y") is not None); await pg.screenshot(path=OUT / "ask.png"); await pg.click("[data-act=acYes]"); check("not without the tick", s.accepted is None); await pg.check("#ac-y"); await pg.click("[data-act=acYes]"); await pg.wait_for_timeout(300); check("agreed", s.accepted == "2026-12-23"); await pg.reload(); await pg.wait_for_timeout(1000); check("never asked again", not await pg.query_selector("#ac-y"))
