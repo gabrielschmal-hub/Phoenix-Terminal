@@ -1,45 +1,45 @@
 {
  "trade_book": {
   "lane": "trade_book",
-  "ts": "2026-12-23T05:20:43.475589+00:00",
+  "ts": "2026-12-23T17:01:43.433231+00:00",
   "ok": true,
   "note": "50 rows \u00b7 aldemar closed:20 \u00b7 gabriel closed:29 \u00b7 gabriel open:1"
  },
  "house_ptr": {
   "lane": "house_ptr",
-  "ts": "2026-12-23T05:38:55.711832+00:00",
+  "ts": "2026-12-23T17:21:16.567473+00:00",
   "ok": true,
-  "note": "1 PDFs \u00b7 37 rows \u00b7 20 tickers \u00b7 28 failures {'pdftotext empty': 28}"
+  "note": "3 PDFs \u00b7 2900 rows \u00b7 550 tickers \u00b7 28 failures {'pdftotext empty': 28}"
  },
  "senate_efd": {
   "lane": "senate_efd",
-  "ts": "2026-12-23T05:38:59.950683+00:00",
-  "ok": true,
-  "note": "16 PTRs parsed \u00b7 47 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 155} \u00b7 no-ticker sample: Other: MH Built to Last LLC Company: MH Built t x22; Stock: GS Managed Structured Note Strategy S&am x15; Municipal Security: PENNSYLVANIA ST GO Rate/Coupon: 5% Matur x9; Stock: GS Managed Structured Note Strategy MSCI x8 \u00b7 merged 33"
+  "ts": "2026-12-23T17:21:22.604310+00:00",
+  "ok": false,
+  "note": "13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH Built to Last LLC Company: MH Built t x22; Stock: GS Managed Structured Note Strategy S&am x15; Municipal Security: PENNSYLVANIA ST GO Rate/Coupon: 5% Matur x9; Stock: GS Managed Structured Note Strategy MSCI x8"
  },
  "executive": {
   "lane": "executive",
-  "ts": "2026-12-23T05:39:01.411061+00:00",
+  "ts": "2026-12-23T17:21:24.476909+00:00",
   "ok": true,
   "note": "8427 rows \u00b7 merged 0 \u00b7 export 2026-12-18"
  },
  "insider": {
   "lane": "insider",
-  "ts": "2026-12-23T05:39:38.283941+00:00",
+  "ts": "2026-12-23T17:22:17.589466+00:00",
   "ok": true,
-  "note": "134 tickers \u00b7 50 new Form 4s \u00b7 164 rows \u00b7 58 new P/S \u00b7 6 no CIK \u00b7 0 failures"
+  "note": "137 tickers \u00b7 15 new Form 4s \u00b7 42 rows \u00b7 27 new P/S \u00b7 3 no CIK \u00b7 0 failures"
  },
  "iv_em": {
   "lane": "iv_em",
-  "ts": "2026-12-23T05:43:53.427376+00:00",
+  "ts": "2026-12-23T17:26:23.766246+00:00",
   "ok": true,
-  "note": "160 requested (160 tier A) \u00b7 137 straddle \u00b7 0 iv-proxy \u00b7 23 no chain \u00b7 0 failures \u00b7 995 on file \u00b7 98s"
+  "note": "160 requested (160 tier A) \u00b7 147 straddle \u00b7 0 iv-proxy \u00b7 13 no chain \u00b7 0 failures \u00b7 997 on file \u00b7 89s"
  },
  "group_strength": {
   "lane": "group_strength",
-  "ts": "2026-12-23T05:38:47.853644+00:00",
+  "ts": "2026-12-23T17:20:56.394387+00:00",
   "ok": true,
-  "note": "23/121 industries ok \u00b7 0/20 sectors ok"
+  "note": "7/120 industries ok \u00b7 0/20 sectors ok"
  },
  "signal_log": {
   "lane": "signal_log",
@@ -49,103 +49,103 @@
  },
  "context_backfill": {
   "lane": "context_backfill",
-  "ts": "2026-12-23T06:08:37.567732+00:00",
+  "ts": "2026-12-23T17:46:00.357949+00:00",
   "ok": false,
   "note": "0 rows over 0 days \u00b7 185 were missing context"
  },
  "gex_stocks": {
   "lane": "gex_stocks",
-  "ts": "2026-12-23T05:28:50.035506+00:00",
+  "ts": "2026-12-23T17:09:16.333685+00:00",
   "ok": true,
-  "note": "31 written \u00b7 0 thin \u00b7 119 failed of 150 \u00b7 first names GOOG,AAPL,ALAB,AMD,AMZN,ARM,AVGO,CRWD,HOOD,IBIT,IBM,INTC \u00b7 files present 11/12 \u00b7 first failure: ALAB: stale file (quoted 2026-11-23, needs 2026-12-22)"
+  "note": "33 written \u00b7 0 thin \u00b7 117 failed of 150 \u00b7 first names GOOG,AAPL,ALAB,AMD,AMZN,ARM,AVGO,CRWD,HOOD,IBIT,IBM,INTC \u00b7 files present 11/12 \u00b7 first failure: ALAB: stale file (quoted 2026-11-23, needs 2026-12-22)"
  },
  "group_backfill": {
   "lane": "group_backfill",
-  "ts": "2026-12-23T06:08:37.118752+00:00",
-  "ok": true,
-  "note": "624 rows over 61 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026-08-16 -> 2026-12-23 (87 sessions)"
+  "ts": "2026-12-23T17:45:59.832342+00:00",
+  "ok": false,
+  "note": "0 rows over 0 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026-08-16 -> 2026-12-23 (87 sessions)"
  },
  "mme_map": {
   "lane": "mme_map",
-  "ts": "2026-12-23T05:56:10.406325+00:00",
+  "ts": "2026-12-23T17:38:20.258632+00:00",
   "ok": true,
-  "note": "77/76 \u00b7 0 from upload \u00b7 66 standouts \u00b7 missing 0"
+  "note": "77/76 \u00b7 0 from upload \u00b7 59 standouts \u00b7 missing 0"
  },
  "mme_chains": {
   "lane": "mme_chains",
-  "ts": "2026-12-23T05:56:05.250154+00:00",
+  "ts": "2026-12-23T17:38:16.347105+00:00",
   "ok": true,
-  "note": "159/159 names \u00b7 94159 contracts \u00b7 failed 0 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 88} \u00b7 from Yahoo 105 \u00b7 stale re-fetched 0 \u00b7 still stale 170"
+  "note": "157/158 names \u00b7 96211 contracts \u00b7 failed 1 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 94} \u00b7 from Yahoo 99 \u00b7 stale re-fetched 0 \u00b7 still stale 162"
  },
  "ic_screen": {
   "lane": "ic_screen",
-  "ts": "2026-12-23T05:56:28.954396+00:00",
+  "ts": "2026-12-23T17:38:31.773859+00:00",
   "ok": true,
-  "note": "159 names \u00b7 25 winners \u00b7 4 proposed \u00b7 134 skipped"
+  "note": "157 names \u00b7 61 winners \u00b7 8 proposed \u00b7 96 skipped"
  },
  "ic_record": {
   "lane": "ic_record",
-  "ts": "2026-12-23T05:57:48.046706+00:00",
+  "ts": "2026-12-23T17:38:49.079007+00:00",
   "ok": true,
-  "note": "marked 137 \u00b7 closed 0 \u00b7 archived, vol 159, decisions 159, condor_v1: 0 passed the gates, opened 0 \u00b7 blocked: shock not calming yet 69, no 40/50 EMA cross in the last 60 sessions 23, no monthly expiry 35-60 days out 15, IV history too short for a rank 9, no opens (test closed to new trades after 2026-11-30; open trades run to their exit)"
+  "note": "marked 0 \u00b7 archived, vol 157, no opens (workflow_dispatch run without scheduled=true \u2014 the forward test opens in the morning run only)"
  },
  "dossier": {
   "lane": "dossier",
-  "ts": "2026-12-23T06:02:20.825512+00:00",
+  "ts": "2026-12-23T17:43:06.638536+00:00",
   "ok": true,
-  "note": "159 names \u00b7 archived 159 \u00b7 missing chart 1, dealer 2, earnings 2"
+  "note": "157 names \u00b7 archived 157 \u00b7 missing dealer 2, chart 1, earnings 2"
  },
  "portfolios": {
   "lane": "portfolios",
-  "ts": "2026-12-23T06:02:22.681646+00:00",
+  "ts": "2026-12-23T17:43:08.112903+00:00",
   "ok": true,
-  "note": "regime NO_CLEAR \u00b7 tactical 15 \u00b7 options 4 \u00b7 core 4"
+  "note": "regime NO_CLEAR \u00b7 tactical 15 \u00b7 options 8 \u00b7 core 4"
  },
  "health": {
   "lane": "health",
-  "ts": "2026-12-23T06:08:39.503740+00:00",
-  "ok": true,
-  "note": "33 pass \u00b7 3 warn \u00b7 0 fail"
+  "ts": "2026-12-23T17:46:02.720855+00:00",
+  "ok": false,
+  "note": "34 pass \u00b7 3 warn \u00b7 1 fail"
  },
  "pf_track": {
   "lane": "pf_track",
-  "ts": "2026-12-23T06:02:24.294261+00:00",
+  "ts": "2026-12-23T17:43:09.886976+00:00",
   "ok": true,
   "note": "no active book \u00b7 0 option trades"
  },
  "news": {
   "lane": "news",
-  "ts": "2026-12-23T06:02:13.998258+00:00",
+  "ts": "2026-12-23T17:43:00.022745+00:00",
   "ok": true,
-  "note": "211 calls \u00b7 182/210 names with news \u00b7 0 failed"
+  "note": "202 calls \u00b7 176/201 names with news \u00b7 0 failed"
  },
  "ic_recap": {
   "lane": "ic_recap",
-  "ts": "2026-12-23T06:02:18.035461+00:00",
+  "ts": "2026-12-23T17:43:02.976555+00:00",
   "ok": true,
   "note": "227 trades \u00b7 week +5505$ \u00b7 month -6244$"
  },
  "auto_brief": {
   "lane": "auto_brief",
-  "ts": "2026-12-23T06:02:24.832825+00:00",
+  "ts": "2026-12-23T17:43:10.147173+00:00",
   "ok": true,
   "note": "S&P 500 +0.56%: energy strongest at +1.51%"
  },
  "run_full": {
   "lane": "run_full",
-  "ts": "2026-12-23T06:08:39.685357+00:00",
+  "ts": "2026-12-23T17:46:02.974921+00:00",
   "ok": true,
-  "note": "finished in 48.0 min; every step ok"
+  "note": "finished in 44.4 min; every step ok"
  },
  "ic_screen_b": {
   "lane": "ic_screen_b",
-  "ts": "2026-12-23T05:56:38.648182+00:00",
+  "ts": "2026-12-23T17:38:41.394848+00:00",
   "ok": true,
-  "note": "159 names \u00b7 28 winners \u00b7 5 proposed \u00b7 131 skipped"
+  "note": "157 names \u00b7 64 winners \u00b7 9 proposed \u00b7 93 skipped"
  },
  "earnings_calendar": {
   "lane": "earnings_calendar",
-  "ts": "2026-12-23T05:40:39.865779+00:00",
+  "ts": "2026-12-23T17:23:24.914176+00:00",
   "ok": true,
   "note": "18 calls, 4976 upcoming in the market, 0 dates changed, 0 past dates replaced, 104 tracked names still without an upcoming date"
  },
@@ -163,8 +163,8 @@
  },
  "gex_yahoo": {
   "lane": "gex_yahoo",
-  "ts": "2026-12-23T05:56:07.850022+00:00",
+  "ts": "2026-12-23T17:38:17.379397+00:00",
   "ok": true,
-  "note": "72 names from Yahoo chains \u00b7 33 too thin"
+  "note": "3 names from Yahoo chains \u00b7 27 too thin"
  }
 }

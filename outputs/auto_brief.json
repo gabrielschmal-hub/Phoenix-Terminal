@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23 06:02 UTC",
+ "asof": "2026-12-23 17:43 UTC",
  "date": "2026-12-23",
  "parser": "phoenix-auto",
  "headline": "S&P 500 +0.56%: energy strongest at +1.51%",
@@ -9,13 +9,13 @@
   "items": [
    {
     "tag": "1",
-    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>17.35</b>.",
+    "html": "<b>S&P 500 +0.56%.</b> Nasdaq 100 <b>+0.19%</b>, Russell 2000 <b>+0.29%</b>, Dow <b>+0.41%</b>. Strongest group energy <b>+1.51%</b>, weakest staples <b>-1.12%</b>. VIX <b>16.31</b>.",
     "tone": "",
     "when": ""
    },
    {
     "tag": "2",
-    "html": "<b>Biggest moves Phoenix follows:</b> <b>ALAB</b> -6.70%; <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%; <b>SHOP</b> +4.79%.",
+    "html": "<b>Biggest moves Phoenix follows:</b> <b>GM</b> +7.44%; <b>ALAB</b> -6.70%; <b>CDNA</b> +5.44%; <b>FOX</b> +4.87%.",
     "tone": "",
     "when": ""
    },
@@ -27,7 +27,7 @@
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (31 stories), Tech & AI (19 stories), Oil & energy (8 stories), China & trade (5 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (36 stories), Tech & AI (18 stories), Oil & energy (7 stories), Inflation (7 stories).",
     "tone": "",
     "when": ""
    }
@@ -94,7 +94,7 @@
  },
  "macro": {
   "kicker": "The macro",
-  "note": "Regime NO_CLEAR; SPX -1.1% vs its 50-day and -0.5% vs its 200-day; SPX dealer gamma negative; VIX 17.35."
+  "note": "Regime NO_CLEAR; SPX -1.4% vs its 50-day and -0.9% vs its 200-day; SPX dealer gamma negative; VIX 16.31."
  },
  "screener": {
   "kicker": "The screener",
@@ -102,7 +102,14 @@
    {
     "tag": "OPT",
     "ticker": "WMT",
-    "html": "<b>WMT</b> IC Feb19 120/130 \u00b110 \u00b7 44% \u2014 EV 15.4%, 0.3% at the conservative vol",
+    "html": "<b>WMT</b> IC Feb19 115/130 \u00b110 \u00b7 34% \u2014 EV 18.9%, 6.0% at the conservative vol",
+    "tone": "",
+    "when": ""
+   },
+   {
+    "tag": "OPT",
+    "ticker": "KRE",
+    "html": "<b>KRE</b> Mar19 \u221263C +69C \u00b7 1.53 \u2014 EV 8.0%, 6.2% at the conservative vol",
     "tone": "",
     "when": ""
    },
@@ -114,30 +121,23 @@
     "when": ""
    },
    {
-    "tag": "OPT",
-    "ticker": "NFLX",
-    "html": "<b>NFLX</b> Jan22 \u221260P +55P \u00b7 1.30 \u2014 EV 3.5%, 2.5% at the conservative vol",
-    "tone": "",
-    "when": ""
-   },
-   {
     "tag": "TAC",
     "ticker": "BIP",
-    "html": "<b>BIP</b> rank 71.0 \u2014 industry leading (rank 1/121, +10.6% vs SPX over a month); stop raised to 44.55, just under the put wall 45.0 (was 44.08)",
+    "html": "<b>BIP</b> rank 72.0 \u2014 industry leading (rank 1/120, +7.1% vs SPX over a month); stop raised to 49.5, just under the put wall 50.0 (was 44.92)",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
     "ticker": "FOX",
-    "html": "<b>FOX</b> rank 71.0 \u2014 industry leading (rank 3/121, +1.8% vs SPX over a month); no dealer levels (no option chain on file)",
+    "html": "<b>FOX</b> rank 62.0 \u2014 industry not leading (rank 4/120); no dealer levels (no option chain on file)",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
-    "ticker": "PGNY",
-    "html": "<b>PGNY</b> rank 69.0 \u2014 industry leading (rank 14/121, +0.8% vs SPX over a month)",
+    "ticker": "AHR",
+    "html": "<b>AHR</b> rank 60.0 \u2014 industry not leading (rank 35/120); no dealer levels (no option chain on file)",
     "tone": "",
     "when": ""
    }
@@ -150,7 +150,7 @@
    {
     "tag": "GOOG",
     "ticker": "GOOG",
-    "html": "+2.61% on the day; chart bearish; M&A: $3 billion reported",
+    "html": "+2.61% on the day; chart bearish; a legal or regulatory matter in the news",
     "tone": "",
     "when": ""
    }
@@ -158,20 +158,20 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (31), Tech & AI (19), Oil & energy (8), China & trade (5), Inflation (5), Jobs & growth (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (36), Tech & AI (18), Oil & energy (7), Inflation (7), China & trade (5), Jobs & growth (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
    {
     "tag": "NEW",
-    "html": "New on the options list: AAPL, KO, WMT",
+    "html": "New on the options list: BAC, KRE, UNH, VZ, WFC",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OFF",
-    "html": "Off the options list: BA, KRE",
+    "html": "Off the options list: AAPL",
     "tone": "",
     "when": ""
    },
@@ -190,15 +190,19 @@
  "ondeck": "Wed 23 Dec PCE inflation; Wed 23 Dec GDP Q3 (third); Thu 24 Dec Early close 13:00 ET \u00b7 Christmas Eve; Fri 25 Dec Market closed \u00b7 Christmas; Wed 30 Dec FOMC minutes",
  "sources": {
   "prices": "Yahoo daily bars (Phoenix)",
-  "news": "Finnhub (free tier), 182 names with news, condensed by rules",
+  "news": "Finnhub (free tier), 176 names with news, condensed by rules",
   "data": "dossier, market dial, ledger, locked book, options screen, forward-test recap"
  },
  "_state": {
   "dial": 55,
   "proposed": [
-   "AAPL",
+   "BAC",
    "KO",
+   "KRE",
    "NFLX",
+   "UNH",
+   "VZ",
+   "WFC",
    "WMT"
   ]
  }

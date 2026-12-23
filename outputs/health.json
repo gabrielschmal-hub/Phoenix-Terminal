@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-23 06:08 UTC",
+ "asof": "2026-12-23 17:46 UTC",
  "date": "2026-12-23",
  "summary": {
-  "pass": 33,
+  "pass": 34,
   "warn": 3,
-  "fail": 0
+  "fail": 1
  },
  "checks": [
   {
@@ -85,6 +85,20 @@
    "where": "step dayscore"
   },
   {
+   "id": "bars.last_session",
+   "area": "data",
+   "status": "pass",
+   "detail": "99.6% of US names have the 2026-12-22 close",
+   "where": "step stocks (fetch_daily_bars_yfinance, fill_last_session)"
+  },
+  {
+   "id": "spx.last_session",
+   "area": "data",
+   "status": "pass",
+   "detail": "S&P daily prices end 2026-12-22, last session 2026-12-22",
+   "where": "step spx_daily (_yf_fill_last)"
+  },
+  {
    "id": "mme_map.chains",
    "area": "data",
    "status": "pass",
@@ -95,14 +109,14 @@
    "id": "chains.coverage",
    "area": "data",
    "status": "pass",
-   "detail": "159 of 107 names have an option chain on file",
+   "detail": "157 of 107 names have an option chain on file",
    "where": "step mme_chains (CBOE)"
   },
   {
    "id": "bars.coverage",
    "area": "data",
    "status": "pass",
-   "detail": "158 of 159 names have Yahoo bars (chart read, patterns, realised vol)",
+   "detail": "156 of 157 names have Yahoo bars (chart read, patterns, realised vol)",
    "where": "step ic_screen (_ic_hist, Yahoo)"
   },
   {
@@ -116,14 +130,14 @@
    "id": "screen.rules",
    "area": "options",
    "status": "pass",
-   "detail": "25 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
+   "detail": "61 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
    "where": "run_ic_screen (outputs/ic_screen.json)"
   },
   {
    "id": "screen.proposed",
    "area": "options",
    "status": "pass",
-   "detail": "4 proposed of 25 winners",
+   "detail": "8 proposed of 61 winners",
    "where": "run_ic_screen"
   },
   {
@@ -137,7 +151,7 @@
    "id": "dossier.sections",
    "area": "dossier",
    "status": "warn",
-   "detail": "missing: chart 1, dealer 2, earnings 2",
+   "detail": "missing: dealer 2, chart 1, earnings 2",
    "where": "run_dossier (names in outputs/dossier.json 'missing_names')"
   },
   {
@@ -179,7 +193,7 @@
    "id": "news",
    "area": "data",
    "status": "pass",
-   "detail": "211 Finnhub calls, 182/210 names with news, 0 failed",
+   "detail": "202 Finnhub calls, 176/201 names with news, 0 failed",
    "where": "run_news (Finnhub)"
   },
   {
@@ -193,7 +207,7 @@
    "id": "portfolios.inputs",
    "area": "portfolios",
    "status": "pass",
-   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 4",
+   "detail": "core 4 (the builder's Long Term template (no saved portfolio found)), satellite 5, tactical 15, options 8",
    "where": "run_portfolios (stocks.json trade/invest books, ic_screen proposed, Supabase portfolios)"
   },
   {
@@ -213,8 +227,8 @@
   {
    "id": "portfolios.tactical_stops",
    "area": "portfolios",
-   "status": "pass",
-   "detail": "every tactical stop sits below its entry",
+   "status": "fail",
+   "detail": "bad stops: BIP",
    "where": "run_portfolios tactical"
   },
   {
@@ -256,7 +270,7 @@
    "id": "heartbeats",
    "area": "pipeline",
    "status": "warn",
-   "detail": "31 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 185 were missing context",
+   "detail": "43 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 185 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026- | screener: 46/49 ok \u00b7 0 crossed \u00b7 failed: AVNS,SILA,WSR | senate_efd: 13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH B",
    "where": "heartbeats table"
   }
  ]
