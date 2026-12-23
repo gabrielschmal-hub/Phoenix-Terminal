@@ -39,41 +39,40 @@ function etClock() {
   return { dow, min, stamp: `${g("weekday")} ${g("hour")}:${g("minute")} ET` };
 }
 
-type Q = { last: number; prev: number | null; qd: string | null; ts: string | null; cur: string | null };
+type Q = { last: number; prev: number | null; idle: boolean; qd: string | null; ts: string | null; cur: string | null };
 
-// One Yahoo result (spark or chart shape) -> last price, previous session's close, quote date.
-function parse(meta: any, ts: number[], cl: (number | null)[]): Q | null {
+// One Yahoo one-day result (spark or chart shape) -> last price, previous session's close, quote date.
+// 23 Dec 2026: the previous close is Yahoo's own one (chartPreviousClose, which for a one-day window is the close of the
+// session before). Until then it was the last older bar in a five-day window: on 23 Dec Yahoo had no bar at all for the
+// 22nd, so every stock's day move was measured from the 21st (NVDA -1.9% on a +2.8% day).
+// "idle" = no trade in the window (before the open, a day off, a stock nobody traded): Yahoo then gives the last price
+// itself as the previous close, which would read as 0%, so the previous close already stored is kept.
+function parse(meta: any, ts: number[] | undefined): Q | null {
   const px = meta?.regularMarketPrice;
   if (typeof px !== "number" || !(px > 0)) return null;
-  const off = Number(meta?.gmtoffset) || 0;
-  const day = (t: number) => new Date((t + off) * 1000).toISOString().slice(0, 10);
-  const qd = meta?.regularMarketTime ? day(meta.regularMarketTime) : null;
-  let prev: number | null = null;
-  for (let k = (ts?.length ?? 0) - 1; k >= 0; k--) {
-    if (qd && day(ts[k]) < qd && typeof cl[k] === "number") { prev = cl[k] as number; break; }
-  }
-  if (prev == null) prev = meta?.previousClose ?? null;     // not chartPreviousClose: that is the close before the window
-  return { last: px, prev: typeof prev === "number" && prev > 0 ? prev : null, qd, cur: meta?.currency ?? null,
-           ts: meta?.regularMarketTime ? new Date(meta.regularMarketTime * 1000).toISOString() : null };
+  const off = Number(meta?.gmtoffset) || 0, t = meta?.regularMarketTime;
+  const prev = meta?.previousClose ?? meta?.chartPreviousClose ?? null, idle = !ts?.length;
+  return { last: px, prev: !idle && typeof prev === "number" && prev > 0 ? prev : null, idle, cur: meta?.currency ?? null,
+           qd: t ? new Date((t + off) * 1000).toISOString().slice(0, 10) : null, ts: t ? new Date(t * 1000).toISOString() : null };
 }
 
 async function spark(syms: string[]): Promise<Record<string, Q>> {
-  const r = await fetch("https://query1.finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols=" + syms.map(encodeURIComponent).join(","), { headers: UA });
+  const r = await fetch("https://query1.finance.yahoo.com/v7/finance/spark?range=1d&interval=1d&symbols=" + syms.map(encodeURIComponent).join(","), { headers: UA });
   if (!r.ok) throw new Error("spark HTTP " + r.status);
   const j = await r.json(), out: Record<string, Q> = {};
   for (const it of j?.spark?.result ?? []) {
     const x = it?.response?.[0]; if (!x) continue;
-    const q = parse(x.meta, x.timestamp ?? [], x?.indicators?.quote?.[0]?.close ?? []);
+    const q = parse(x.meta, x.timestamp);
     if (q) out[it.symbol] = q;
   }
   return out;
 }
 
 async function chart(sym: string): Promise<Q | null> {
-  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=5d", { headers: UA });
+  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=1d", { headers: UA });
   if (!r.ok) throw new Error("chart HTTP " + r.status);
   const x = (await r.json())?.chart?.result?.[0];
-  return x ? parse(x.meta, x.timestamp ?? [], x?.indicators?.quote?.[0]?.close ?? []) : null;
+  return x ? parse(x.meta, x.timestamp) : null;
 }
 
 async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>, until: number) {
@@ -133,14 +132,15 @@ Deno.serve(async (req) => {
     // Pence vs pounds: Yahoo's own currency field decides (GBp/GBX = pence). Some London lines quote in GBP or USD,
     // so the universe file's currency is only the fallback.
     const cur = q.cur || ccy[t], pence = cur === "GBp" || cur === "GBX", k = pence ? 0.01 : 1;
-    return { ticker: t, last: +(q.last * k).toFixed(4), prev_close: q.prev ? +(q.prev * k).toFixed(4) : null,
+    return { ticker: t, last: +(q.last * k).toFixed(4), ...(q.idle ? {} : { prev_close: q.prev ? +(q.prev * k).toFixed(4) : null }),
              currency: pence ? "GBP" : cur, source: "yahoo_" + tier, quote_date: q.qd, quote_ts: q.ts, updated_at: now };
   });
   let written = 0, werr = "";
-  for (let k = 0; k < rows.length; k += 500) {
-    const { error: e } = await SB.from("prices_universe").upsert(rows.slice(k, k + 500), { onConflict: "ticker" });
-    if (e) werr = e.message; else written += Math.min(500, rows.length - k);
-  }
+  for (const part of [rows.filter((r) => "prev_close" in r), rows.filter((r) => !("prev_close" in r))])   // one write per set of columns
+    for (let k = 0; k < part.length; k += 500) {
+      const { error: e } = await SB.from("prices_universe").upsert(part.slice(k, k + 500), { onConflict: "ticker" });
+      if (e) werr = e.message; else written += Math.min(500, part.length - k);
+    }
   const cov = syms.length ? written / syms.length : 0;
   const note = `${tier}${of > 1 ? ` ${slice + 1}/${of}` : ""}: ${written}/${syms.length} (${(cov * 100).toFixed(0)}%) in ${((Date.now() - t0) / 1000).toFixed(0)}s · ${c.stamp}${sparkErr ? " · spark: " + sparkErr : ""}${werr ? " · write: " + werr : ""}`;
   await beat(cov >= 0.8 && !werr, note + (blocked ? " · Yahoo refusing: slowed to 5 min" : ""));

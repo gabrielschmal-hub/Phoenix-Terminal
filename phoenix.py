@@ -13882,7 +13882,9 @@ def _tactical_flags(c, dial, gs, mmrows, uni):
         if cw and em and spot and 0 <= (cw - spot) <= DEALER["wall_em"] * em:
             rank -= DEALER["wall_penalty"]; notes.append(f"call wall {cw} within one expected move above: capped upside")
         pw = mr.get("support")
-        if pw and spot and stop < pw < spot:
+        # the wall comes from the option chain's price, the entry from the last close: when a run happens during the session they
+        # can be far apart, and a wall above the entry would put the stop above it too (BIP, 23 Dec 2026: entry 48.58, stop 49.5)
+        if pw and spot and stop < pw < min(spot, c["entry"] or spot):
             new_stop = round(pw * (1 - DEALER["putwall_stop_buffer"]), 2)
             if new_stop > stop:
                 notes.append(f"stop raised to {new_stop}, just under the put wall {pw} (was {stop})"); stop = new_stop

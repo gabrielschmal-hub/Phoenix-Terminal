@@ -92,3 +92,12 @@ def test_index_gets_the_hourly_close(monkeypatch):
     monkeypatch.setattr(P, "_closed_cutoff", lambda: "2026-12-22")
     out = P._yf_fill_last("^GSPC", [{"date": "2026-12-21", "o": 1, "h": 1, "l": 1, "c": 1, "v": 1}])
     assert [b["date"] for b in out] == ["2026-12-21", "2026-12-22"] and out[-1]["c"] == 63.5
+
+
+def test_stop_stays_below_the_entry():
+    """A run during the session: the option chain's price is far above the last close, so the wall can sit above the entry."""
+    def stop(entry, stop, wall, spot):
+        row = {"t": "X", "entry": entry, "stop": stop, "score": 60}
+        return P._tactical_flags(row, {"state": "ok"}, {}, {"X": {"support": wall, "spot": spot, "em": 1}}, {})["stop"]
+    assert stop(48.58, 44.92, 50.0, 50.6) == 44.92            # BIP, 23 Dec 2026: was raised to 49.5, above the entry
+    assert stop(47.83, 44.08, 45.0, 47.83) == 44.55           # the wall is below the entry: raised as before

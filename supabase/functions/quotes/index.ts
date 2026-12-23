@@ -143,33 +143,25 @@ Deno.serve(async (req: Request) => {
     try {
       const r = await fetch(
         "https://query1.finance.yahoo.com/v8/finance/chart/" +
-          encodeURIComponent(w.ysym) + "?interval=1d&range=5d",
+          encodeURIComponent(w.ysym) + "?interval=1d&range=1d",
         { headers: { "User-Agent":
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" } });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const j = await r.json();
       const meta = j?.chart?.result?.[0]?.meta;
       const px = meta?.regularMarketPrice;
-      // Previous close = the last daily close from a session BEFORE today's. Until 17 Nov 2026 this read
-      // chartPreviousClose with range=2d, which is the close before the 2-day window: two sessions back, so
-      // SPX showed -3.18% on a -1.16% day.
-      const res = j?.chart?.result?.[0];
-      const ts: number[] = res?.timestamp ?? [];
-      const cl: (number | null)[] = res?.indicators?.quote?.[0]?.close ?? [];
-      const off = Number(meta?.gmtoffset) || 0;
-      const dayOf = (t: number) => new Date((t + off) * 1000).toISOString().slice(0, 10);
-      const today = meta?.regularMarketTime ? dayOf(meta.regularMarketTime) : null;
-      let pc: number | null = null;
-      for (let k = ts.length - 1; k >= 0; k--) {
-        if (today && dayOf(ts[k]) < today && typeof cl[k] === "number") { pc = cl[k] as number; break; }
-      }
-      if (pc == null) pc = meta?.previousClose ?? meta?.chartPreviousClose ?? null;
+      // Previous close = Yahoo's own one for a ONE-day window: the close of the session before. Not with range=2d (that is two
+      // sessions back: SPX showed -3.18% on a -1.16% day, 17 Nov 2026) and not from the daily bars, which can miss a session
+      // (23 Dec 2026: no bar for the 22nd, so SPX showed +0.01% on a +0.47% day).
+      // Nothing traded in the window (before the open, a day off): Yahoo repeats the last price there, so the stored one is kept.
+      const idle = !j?.chart?.result?.[0]?.timestamp?.length;
+      const pc: number | null = meta?.previousClose ?? meta?.chartPreviousClose ?? null;
       if (typeof px !== "number") throw new Error("no price in chart meta");
       const sc = Number(w.px_scale) || 1;
       rows.push({
         ticker: w.ticker,
         last: px * sc,
-        prev_close: pc == null ? null : pc * sc,
+        ...(idle ? {} : { prev_close: pc == null ? null : pc * sc }),
         source: "yahoo",
         quote_ts: meta?.regularMarketTime
           ? new Date(meta.regularMarketTime * 1000).toISOString() : null,
@@ -213,7 +205,9 @@ Deno.serve(async (req: Request) => {
   }
 
   if (rows.length) {
-    const { error: uerr } = await SB.from("prices_live").upsert(rows);
+    let uerr: { message: string } | null = null;      // one write per set of columns: rows without prev_close keep the stored one
+    for (const part of [rows.filter((r) => "prev_close" in r), rows.filter((r) => !("prev_close" in r))])
+      if (part.length) uerr = (await SB.from("prices_live").upsert(part)).error ?? uerr;
     if (uerr) {
       await beat(false, `upsert: ${uerr.message}`);
       return out({ error: uerr.message, fetched: rows.length }, 500);
