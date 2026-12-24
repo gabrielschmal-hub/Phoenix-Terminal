@@ -1,7 +1,7 @@
 /* Phoenix Wealth: terms and privacy, two-step login, passwords, and the service page for the person who runs it (ac-).
    Loaded after the main script in index.html and uses its functions. The database checks every rule again (sql/007_protection.sql). */
 (() => {
-const LEGAL = window.LEGAL_V = "2026-12-23";
+const LEGAL = window.LEGAL_V = "2026-12-24";
 /* When the Phoenix account and later the company exist, their name and address go here; the notice must then say who is responsible (GDPR article 13). */
 const WHO = "", MAIL = "";
 const css = document.createElement("style"); css.textContent = `
@@ -26,7 +26,7 @@ const DOC = {
 <li><b>Your account:</b> name, e-mail, an unreadable form of your password, when you signed in, and from which device and internet address. It's needed to let you in and keep others out.</li>
 <li><b>Your budget:</b> accounts, amounts, purchases, categories, goals and notes that you type or import. It's needed to give you the app. Leave out things you don't want stored, such as health details in a note.</li>
 <li><b>Purchases from Apple Pay, if you turn that on:</b> the shop, the amount, the card's name and the time, sent by your iPhone. They leave the waiting list when you add them to your budget, or after 60 days.</li>
-<li><b>Trips:</b> the names of the people in a trip and what each one paid. If a friend added your name to a trip, that is how we have it.</li>
+<li><b>Trips:</b> the names of the people in a trip and what each one paid. If a friend added your name to a trip, that is how we have it. If you add your own photo to a trip, a smaller copy of it is kept with the trip. It's made on your device and leaves out where and when the photo was taken.</li>
 <li><b>Requests to join and messages:</b> the name, e-mail and text you send.</li>
 <li><b>Safety records:</b> who was given access to a budget and when. They're kept for a year.</li>
 <li><b>Notifications,</b> only if you turn them on: an address your phone or browser gives out for that purpose.</li></ul>
@@ -39,13 +39,13 @@ const DOC = {
 <li>Apple, Google or Mozilla carry notifications, which are encrypted on the way.</li>
 <li>When you choose a password, five characters of its scrambled form are checked against the public list of leaked passwords at haveibeenpwned.com. The password itself never leaves your device.</li>
 <li>The person who runs Phoenix Wealth sees your name, e-mail, when you were last active and how much space you use. They look after the database and could technically reach what's in it. The app gives them no screen for your money, and they only look if you ask them to fix something.</li></ul>
-<h3>How long</h3><p>As long as you have an account. When you delete it, your data goes at once and disappears from backups within 30 days. Removed trips and expenses also go after 30 days. Declined requests and answered messages are deleted after 90 days. If you haven't signed in for two years, you'll hear from us before the account is deleted.</p>
+<h3>How long</h3><p>As long as you have an account. When you delete it, your data goes at once and disappears from backups within 30 days. Removed trips and expenses also go after 30 days. A trip's photo goes at once when you change it, or with your account. Declined requests and answered messages are deleted after 90 days. If you haven't signed in for two years, you'll hear from us before the account is deleted.</p>
 <h3>Your rights</h3><p>You can see, correct, download, move, limit or delete your data, and object to its use. Most of this is in Your account; for the rest, ${mail}. You'll get an answer within a month. If you're not happy with it, you can complain to the Italian data protection authority, the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>, or to the one where you live.</p>
 <p class="muted small">Version of 23 December 2026. If something important changes, the app will tell you before it applies.</p>`],
   terms: ["Terms of use", `<p>Phoenix Wealth is a free budgeting app, run privately for friends and family. By using it, you agree to this.</p>
 <h3>Your account</h3><p>You must be at least 18. Your account is yours alone: don't share your password. If you think someone got in, change it and sign out your other devices.</p>
 <h3>Not financial advice</h3><p>The app does sums with the numbers you give it. Forecasts, goals and suggestions are estimates. They aren't financial, tax or legal advice, and the decisions are yours. The app can't move your money.</p>
-<h3>Sharing</h3><p>Whoever you add to a budget sees all of it. Whoever has a trip's link sees that trip. Only add other people's details if they'd be fine with it.</p>
+<h3>Sharing</h3><p>Whoever you add to a budget sees all of it. Whoever has a trip's link sees that trip and its photo. Only add other people's details, or photos of them, if they'd be fine with it.</p>
 <h3>What to expect</h3><p>It's a private project, offered as it is. It can have mistakes, be offline, change or stop. If it's going to stop, you'll get at least 30 days to download your data, unless something outside our control makes that impossible. Keep your own copy of anything important: you can download everything in Your account.</p>
 <h3>Fair use</h3><p>Don't try to get into other people's data, overload the app or use it for something illegal. An account that does can be closed. Each account has a set amount of space, shown in Your account. You can leave whenever you like.</p>
 <h3>Responsibility</h3><p>Since the app is free, we aren't responsible for losses from relying on its numbers or from it being unavailable, as far as the law allows. Nothing here limits responsibility for intent or gross negligence, or the rights the law gives you as a consumer.</p>
@@ -122,7 +122,7 @@ const mbs = n => { const m = n / 1048576; return m >= 10 ? String(Math.round(m))
 const barCol = p => `var(${p >= 100 ? "--red" : p >= 80 ? "--brand" : "--accent"})`;
 window.acSpace = () => { const demo = !canRpc(), u = demo ? 130000 : S.me?.used, m = demo ? 5242880 : S.me?.space; if (u == null || !m) return ""; const p = u / m * 100;
   return `<h3 style="margin-top:20px">Your space</h3><div class="ac-m"><div class="row between"><span>${mbs(u)} MB used</span><b>${mbs(m)} MB</b></div><div class="bar" role="img" aria-label="${Math.round(p)}% used"><i style="width:${Math.min(100, Math.max(1.5, p)).toFixed(1)}%;background:${barCol(p)}"></i></div>
-  <p class="muted small" style="margin:8px 0 0">${p >= 100 ? "It's full, so new things can't be saved. Delete old budgets or trips, or " + mail + " to ask for more." : p >= 80 ? "Nearly full. Delete old budgets or trips, or " + mail + " to ask for more." : "Counts the budgets you own and the trips you made. Three years of purchases take about 0.1 MB."}</p></div>`; };
+  <p class="muted small" style="margin:8px 0 0">${p >= 100 ? "It's full, so new things can't be saved. Delete old budgets or trips, or " + mail + " to ask for more." : p >= 80 ? "Nearly full. Delete old budgets or trips, or " + mail + " to ask for more." : "Counts the budgets you own and the trips you made. Three years of purchases take about 0.1 MB, a trip photo about 0.2 MB."}</p></div>`; };
 window.acFull = () => { if (S.fullTold && Date.now() - S.fullTold < 6e5) return; S.fullTold = Date.now(); const own = !S.plan || S.plan.role === "owner";
   openSheet(`<h2>${own ? "Your space is full" : "This budget's space is full"}</h2><p>Your last changes are on this screen but aren't saved. ${own ? "Delete an old budget or trip, or remove purchases you don't need, and they'll save by themselves." : "The person who owns this budget needs to make room, then they'll save by themselves."}</p><div class="actions">${own ? `<button class="btn" data-act="acWrite">Ask for more</button><button class="btn primary" data-act="meOpen">See my space</button>` : `<button class="btn primary" data-act="cancel">OK</button>`}</div>`); };
 

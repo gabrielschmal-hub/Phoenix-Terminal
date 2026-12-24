@@ -7,7 +7,7 @@ const UI = /*FRAGMENTS*/;
 const $$ = (r, s) => [...r.querySelectorAll(s)], cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
 const MARKD = document.querySelector(".pxbrand svg path").getAttribute("d");
 const FAQ = [
-  ["What does it cost?", "Nothing for now. It's for friends and family while it's being built."],
+  ["What does it cost?", "Nothing for now, while it's being built."],
   ["Does it connect to my bank?", "No. You add purchases as you go, or import a file from your bank (CSV, Excel, OFX or QIF). There is no bank login to hand over."],
   ["Can I bring my budget from YNAB?", "Yes. Export your plan there and choose the file here. Accounts, categories, transactions and assigned amounts come with it."],
   ["Who can see my money?", "You, and the people you add to a plan. Gabriel, who runs it, sees who has an account and has no screen that shows anyone's money. As with any service, the person who looks after the database could technically reach what's stored in it."],
@@ -93,7 +93,7 @@ const html = mv => `<style>${CSS}</style>
 <nav class="lp-nav" aria-label="Phoenix Wealth"><div class="lp-in"><span class="lp-logo">${LOGO}<span>Phoenix<b> Wealth</b></span></span><button class="lp-l lp-x" type="button" data-to="lp-what">What it does</button><button class="lp-l lp-x" type="button" data-to="lp-faq">Questions</button><button class="lp-l" type="button" data-lp="in">Sign in</button>${INV() ? "" : `<button class="lp-b" type="button" data-lp="ask">Ask to join</button>`}</div></nav>
 <main class="${mv ? "lp-mv" : ""}">
 <section class="lp-hero"><div class="lp-pin"><div class="lp-in">
-  <div class="lp-ht"><h2 class="lp-h1">Know you're fine until payday.</h2><p>Phoenix Wealth is a budget for you and the people you live with. Free for friends and family.</p><div class="lp-c"><button class="lp-b" type="button" data-lp="${INV() ? "in" : "ask"}">${INV() ? "Create your account" : "Ask to join"}</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button></div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
+  <div class="lp-ht"><h2 class="lp-h1">Know you're fine until payday.</h2><p>Phoenix Wealth is a budget for you and the people you live with.</p><div class="lp-c"><button class="lp-b" type="button" data-lp="${INV() ? "in" : "ask"}">${INV() ? "Create your account" : "Ask to join"}</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button></div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
   <div class="lp-ph"><div><img src="landing/app.webp" width="1170" height="2532" alt="The Phoenix Wealth overview on a phone. It says: You're fine until payday."></div></div></div></div></section>
 <section class="lp-say" id="lp-what"><div class="lp-in"><p>${SAY.split(" ").map(w => `<i>${w}</i>`).join(" ")}</p></div></section>
 <section class="lp-pay"><div class="lp-in"><h2 class="lp-h">A plan for your pay, the day it lands.</h2><p class="lp-t">Bills are covered first, then everyday spending, then goals. Change what you like and approve it.</p></div>

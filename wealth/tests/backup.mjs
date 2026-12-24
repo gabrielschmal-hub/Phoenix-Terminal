@@ -11,7 +11,7 @@ sql(`select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000
  insert into auth.identities(provider_id,user_id,identity_data,provider) values('b','00000000-0000-0000-0000-00000000000b','{"email":"bea@x.it"}','email');
  do $x$ declare p uuid := public.pw_create_plan('Bea "home" 🍕 $pw$'); t uuid; begin
   for m in 1..12 loop perform public.pw_save(p, 'tx-2026-'||lpad(m::text,2,'0'), jsonb_build_object('list', (select jsonb_agg(jsonb_build_object('id', 't'||g, 'amount', -g*37, 'payee', 'Café n° '||g, 'memo', E'line\\nbreak \\\\ "q" $q$')) from generate_series(1,200) g)), 0); end loop;
-  t := public.pw_trip_new('Rome','EUR','',array['Zed']); perform public.pw_accept('2026-12-23'); end $x$;`);
+  t := public.pw_trip_new('Rome','EUR','',array['Zed']); perform public.pw_trip_photo_set(t, '/9j/'||repeat('AbC/',60000)||'AP/Z', '/9j/'||repeat('AbC/',100)||'AP/Z'); perform public.pw_accept('2026-12-24'); end $x$;`);
 // the key, as the app makes it
 const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]), j = await crypto.subtle.exportKey("jwk", kp.privateKey);
 const keyText = "Phoenix Wealth backup key\nPWK1-" + b64(new Uint8Array([...unb64(j.d), ...unb64(j.x), ...unb64(j.y)])) + "\n";
