@@ -126,16 +126,16 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.15 · 24 Dec 2026 · The app is called Phoenix, and it's in beta (tested, NOT live yet: waiting for Gabriel's yes)
+## v2.15 · 24 Dec 2026 · The app is called Phoenix, and it's in beta (live 24 Dec)
 - **Name**: "Phoenix Wealth" became "Phoenix" in the app, the website, the legal texts, notifications, the Home Screen name and the films on the website. `sql/011_name.sql` rewrites the sentences inside the database functions (migration `wealth_011_name`). Unchanged on purpose: the address, the folder, schema and storage names (`wealth`, `phoenix.wealth.*`), the backup format.
-- **To publish**: scripts 010 and 011, the edge functions `wealth-letters-push` and `wealth-backup` (texts only), then the app. An icon already on a Home Screen keeps its old name until it is added again.
+- Published: scripts 010 and 011, the edge function `wealth-letters-push` (version 4), then the app. `wealth-backup` was left as it was: its only change is a sentence that never runs on the server. An icon already on a Home Screen keeps its old name until it is added again.
 - **First screen**: signing in and the desert, nothing else. "Create your account" shows only with a personal link or from a trip. "Sign in" is the only button in the menu bar.
 - **Beta**: a small tag beside the logo, the line under "Sign in", pricing, about, questions, the join form, terms, privacy notice and the app's footer. "Ask to join" is now "Join the beta": the form at the end of the home page, linked from the end of each page.
 - The privacy notice and terms no longer say "for friends and family". **Before strangers are let in, the notice needs a responsible name or company** (reminder set for 9 January).
 - The voiced films for social media still say "Phoenix Wealth"; record the lines again with the new name on the paid ElevenLabs plan.
 - "Phoenix" is a common name in finance (Phoenix Group in the UK was renamed Standard Life in March 2026): check the trademark before starting a company.
 
-## v2.14 · 24 Dec 2026 · The website around the app (tested, NOT live yet: waiting for Gabriel's yes)
+## v2.14 · 24 Dec 2026 · The website around the app (live 24 Dec)
 - **Pages**: `/what-you-get` (one month, seven moons), `/trips` (Rome film, four steps, a split calculator that works on the page), `/pricing` (a printed receipt, total 0.00), `/your-data` (who can see what), `/about`. Words in `site/build.py` (run it to write `web/*.html`), look in `web/site.css`, behaviour in `web/site.js`.
 - **Home page** (`landing.js`, source `tests/landing_build`): menu from the first screen, three films in a row, links to the pages. Hash links: `#ask`, `#questions`, `#films`, `#write`, `#privacy`, `#terms`, `#signin`.
 - **Films** (`web/film.js`, `web/film/`): 720x1280, start without sound while in view, one at a time, pause and sound buttons, nothing for people who asked for less motion or data. **The sound is music only**: the voice was made on ElevenLabs' free plan, which has no commercial licence. After the lines are recorded again on a paid plan, replace the three .mp4 files (cached for a day).
@@ -143,7 +143,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - Promises made on these pages, keep them true: free while being built and a warning before it ever costs something, no adverts, data not sold, no trackers or cookies, stored in Frankfurt, deleted from backups within 30 days, people let in one at a time, a phone widget is next.
 - Test: `tests/site.py` (73). Reminder for later: Phoenix account and company, responsible name in the privacy notice.
 
-## v2.13 · 24 Dec 2026 · Your own photo on a trip (tested, NOT live yet: waiting for Gabriel's yes)
+## v2.13 · 24 Dec 2026 · Your own photo on a trip (live 24 Dec)
 - **What**: the person who made a trip can use their own photo instead of ours: in "New trip or group", under Edit, and with "Change photo" on the photo itself. Drag, pinch or slide to choose what shows (always 2:1). It shows on the trip, in the list and on the invitation.
 - **On the device** (`web/trips.js`, "the trip's photo"): the photo is drawn again at 1280x640 (about 0.1 to 0.2 MB) plus a 240x120 copy, and `tpBare` cuts out every note a phone adds (Exif with the place, XMP, colour profile). iPhones add an Exif block even to a drawn picture, so don't remove `tpBare`: the database refuses anything that still has one.
 - **Database** (`sql/010_trip_photos.sql`, migration name `wealth_010_trip_photos`): `wealth.trip_photos`, one per trip, no table access from the browser. `pw_trip_photo_set` (owner only, 40 a day, counts toward their space), `pw_trip_photo` (people in the trip, or with the trip's private link). `pw_trips`, `pw_trip_peek`, `pw_trip_get` now also give `cover` (which photo) and `small`. Picking one of ours erases it; it goes with the trip (30 days, so undo works) and with the account of whoever added it, even if the trip stays with the others. In the nightly copy.

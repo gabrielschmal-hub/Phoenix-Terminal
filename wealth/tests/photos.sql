@@ -2,7 +2,6 @@
 create function pg_temp.be(u text, e text) returns void language sql as $$ select set_config('request.jwt.claims', case when u = '' then '' else jsonb_build_object('sub', u, 'email', e)::text end, false) $$;
 create function pg_temp.t(label text, q text, want text) returns text language plpgsql as $$ declare r text; begin begin execute q into r; r := coalesce(r, 'null'); exception when others then r := 'ERR ' || sqlerrm; end;
   return case when r like want then 'pass  ' else 'FAIL  ' end || label || case when r like want then '' else '  got: ' || left(r, 200) end; end $$;
-\set A '''00000000-0000-0000-0000-00000000000a'',''gabrielschmal@gmail.com'''
 \set B '''00000000-0000-0000-0000-00000000000b'',''bea@x.it'''
 \set C '''00000000-0000-0000-0000-00000000000c'',''carl@x.it'''
 \set N ''''',''''' 
