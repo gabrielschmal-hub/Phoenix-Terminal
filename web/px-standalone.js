@@ -206,7 +206,10 @@
   let swReg = null;
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js", { scope: "/" }).then(r => { swReg = r; }).catch(() => {}); });
-    navigator.serviceWorker.addEventListener("message", e => { if (e.data && e.data.px === "open" && e.data.url) location.href = e.data.url; });
+    navigator.serviceWorker.addEventListener("message", e => { if (!(e.data && e.data.px === "open" && e.data.url)) return;
+      // the app is already open: go to the page without loading everything again
+      try { const u = new URL(e.data.url, location.origin), p = u.searchParams.get("pane"); window.PX_TAPPED = Date.now();
+        location.hash = p === "mmetest" ? "#tests" : p === "options" ? "#options" : u.hash || "#mission"; } catch (x) { location.href = e.data.url; } });
   }
   async function pushOn() {
     if (!("Notification" in window) || !swReg) throw new Error("This browser can't receive notifications here. On iPhone or iPad, add the terminal to the Home Screen and open it from the icon.");

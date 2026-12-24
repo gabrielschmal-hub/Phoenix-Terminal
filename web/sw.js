@@ -17,7 +17,10 @@ self.addEventListener("push", function(e){
 
 self.addEventListener("notificationclick", function(e){
   e.notification.close();
-  var url = new URL((e.notification.data && e.notification.data.url) || "/#mission", self.location.origin).href;
+  // n = the moment of the tap: the page follows the link only within 2 minutes of it, so a later open starts on Mission Control
+  var u = new URL((e.notification.data && e.notification.data.url) || "/#mission", self.location.origin);
+  u.searchParams.set("n", String(Date.now()));
+  var url = u.href;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(function(list){
     for (var i = 0; i < list.length; i++) {
       var c = list[i];

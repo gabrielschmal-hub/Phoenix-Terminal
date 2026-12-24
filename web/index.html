@@ -3735,11 +3735,21 @@ const HASH_TABS={mission:"markets",screener:"screener",stocks:"chart",options:"o
 function wantHash(){ if(S.tab==="chart") return S.order&&S.order.ticker===S.sym&&S.order.src==="mme"?"order-"+S.order.id:"stock-"+String(S.sym).toLowerCase(); if(S.tab==="portfolio"&&String(S.pfAcct).startsWith("pf:")) return "pf-"+S.pfAcct.slice(3); return TAB_HASH[S.tab]||""; }
 function syncHash(){ if(!S.hashReady) return; const h=wantHash(); if(!h) return; try{ if(location.hash!=="#"+h) history.replaceState(null,"","#"+h); }catch(e){} }
 /* 22 Dec 2026: the address keeps the last page (#stock-meta), so a reopened tab, a restored app or a saved link opened on a stock.
-   A fresh open now goes to Mission Control. Kept: a reload within 30 seconds, and notification links (?n=1, orders, tests). */
+   A fresh open now goes to Mission Control. Kept: a reload within 30 seconds, and a notification tapped in the last 2 minutes.
+   24 Dec 2026: links to Tests and orders used to be kept too, and a tapped notification left "?pane=mmetest" in the address, so the
+   phone kept opening on Tests. The service worker now stamps the tap (?n=time) and the address is cleaned as soon as it is read. */
 const FRESH_OPEN=(()=>{ let t=0; try{ t=+sessionStorage.getItem("px_last")||0; }catch(e){} const mark=()=>{ if(!document.hidden) try{ sessionStorage.setItem("px_last",Date.now()); }catch(e){} }; mark(); setInterval(mark,5000); addEventListener("pagehide",()=>{ try{ sessionStorage.setItem("px_last",Date.now()); }catch(e){} }); return Date.now()-t>30000; })();
 /* notifications from Phoenix's engine still carry the old app's "?pane=mmetest#mission": open the MME test instead */
 /* 20 Dec 2026: with no page in the address the Terminal opens on Mission Control, not the chart */
-const INIT_HASH=/[?&]pane=options/.test(location.search)&&!location.hash?"#options":/[?&]pane=mmetest/.test(location.search)&&(!location.hash||location.hash==="#mission")?"#tests":(location.hash&&location.hash!=="#"&&!(FRESH_OPEN&&!/[?&]n=1/.test(location.search)&&!/^#(order-|tests)/.test(location.hash))?location.hash:"#mission");
+const INIT_HASH=(()=>{ const q=new URLSearchParams(location.search), pane=q.get("pane"), n=+q.get("n")||0, tapped=n>1e12&&Math.abs(Date.now()-n)<120000, h=location.hash&&location.hash!=="#"?location.hash:"";
+  if(q.has("pane")||q.has("n")){ q.delete("pane"); q.delete("n"); try{ history.replaceState(null,"",location.pathname+(String(q)?"?"+q:"")+location.hash); }catch(e){} }
+  if(tapped) return pane==="mmetest"&&(!h||h==="#mission")?"#tests":pane==="options"&&!h?"#options":h||"#mission";
+  return FRESH_OPEN?"#mission":h||"#mission"; })();
+/* The installed app often comes back without loading again: after 30 minutes away it also returns to Mission Control, unless a
+   notification was tapped, a window is open or something is being typed. A browser tab keeps its page. */
+(function(){ let away=0; const app=()=>navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  document.addEventListener("visibilitychange",()=>{ if(document.hidden){ away=Date.now(); return; } const gone=away?Date.now()-away:0; away=0; if(gone<30*60e3||!app()) return;
+    setTimeout(()=>{ const f=document.activeElement; if(Date.now()-(window.PX_TAPPED||0)<5000||$("modal").classList.contains("show")||(f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))) return; if(S.tab!=="markets") location.hash="mission"; scrollTo(0,0); },700); }); })();
 function route(hh){ const h=decodeURIComponent((typeof hh==="string"?hh:(location.hash||"")).replace(/^#/,"")).toLowerCase(); S.hashReady=true; if(!h){ syncHash(); return false; } let m;
   if((m=h.match(/^order-(\d{1,9})$/))){ openOrderById(+m[1]); return true; }
   if((m=h.match(/^stock-([a-z0-9.]{1,9})$/))&&okTk(m[1].toUpperCase())){ S.tab="chart"; S.asset="stock"; loadSymbol(m[1].toUpperCase()); return true; }
@@ -4362,31 +4372,38 @@ renderTests=(function(orig){ return function(){ const host=$("tsTab"); if(!host)
   host.innerHTML=head+scoreHtml(); pxAnimIn(host); }; })(renderTests);
 S.tsSub="score";
 
-/* --- "since you last looked": a snapshot of the key numbers is kept on this device; the next visit shows what moved */
-function seenNow(){ const ds=S.mk&&S.mk.dayscore||{}, mc=S.mk&&S.mk.macro||{}, vx=S.mk&&S.mk.vix||{}, ins=(S.mk&&S.mk.macro_daily&&S.mk.macro_daily.instruments)||{}, spx=(ins.SPX&&ins.SPX.bars||[]).slice(-1)[0];
-  const T=(S.px&&S.px.trades)||[], R=trkRows();
-  return {at:Date.now(), ds:ds.score!=null?+ds.score:null, reg:mc.regime||null, vix:vx.spot!=null?+vx.spot:null, spx:spx?+spx.c:null, brief:(S.brief&&S.brief.auto&&S.brief.auto.date)||null,
-    open:T.filter(t=>t.status==="open"&&+t.acct===10000).map(t=>t.id), closed:T.filter(t=>t.status==="closed"&&+t.acct===10000).map(t=>t.id),
-    trk:Array.isArray(R)?R.filter(t=>t.st!=="ok").map(t=>t.id+":"+t.st):null, inbox:((S.inbox&&S.inbox.rows)||[]).map(m=>m.id)}; }
-function seenLoad(){ if(S.seen0) return; try{ S.seen0=JSON.parse(localStorage.getItem("pxt_seen")||"null"); }catch(e){ S.seen0=null; } if(!S.seen0&&S.mk&&S.mk.dayscore){ seenSave(); try{ S.seen0=JSON.parse(localStorage.getItem("pxt_seen")||"null"); }catch(e){} } }
-function seenSave(){ if(!S.mk||S.mk.err||!S.mk.dayscore) return; try{ localStorage.setItem("pxt_seen",JSON.stringify(seenNow())); }catch(e){} }
-function sinceHtml(){ seenLoad(); const p=S.seen0; if(!p) return ""; const n=seenNow(), it=[], fmt=(a,b,d)=>`${f2(a,d)} → ${f2(b,d)}`;
+/* --- "since your last visit": a snapshot of the key numbers is kept on this device while Mission Control is on screen (pxt_last).
+   Coming back after 3 hours or more, that snapshot becomes the starting point (pxt_seen). Until 24 Dec 2026 the starting point moved only
+   when "Got it" was tapped, so the card could say "since Friday" for a week, and the S&P 500 stopped at the last close. */
+const SEEN_GAP=3*3600e3;
+function seenRead(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+function seenWrite(k,v){ try{ v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k); }catch(e){} }
+function seenNow(){ const lv=((S.mkLive&&S.mkLive.SPX&&S.mkLive.SPX.bars)||[]).slice(-1)[0]; const ds=S.mk&&S.mk.dayscore||{}, mc=S.mk&&S.mk.macro||{}, vx=S.mk&&S.mk.vix||{}, ins=(S.mk&&S.mk.macro_daily&&S.mk.macro_daily.instruments)||{}, spx=(ins.SPX&&ins.SPX.bars||[]).slice(-1)[0];
+  const T=S.px&&Array.isArray(S.px.trades)&&S.px.trades.length?S.px.trades:null, R=trkRows();
+  return {at:Date.now(), ds:ds.score!=null?+ds.score:null, reg:mc.regime||null, vix:vx.spot!=null?+vx.spot:null, spx:lv&&+lv.c>0?+lv.c:spx?+spx.c:null, brief:(S.brief&&S.brief.auto&&S.brief.auto.date)||null,
+    open:T&&T.filter(t=>t.status==="open"&&+t.acct===10000).map(t=>t.id), closed:T&&T.filter(t=>t.status==="closed"&&+t.acct===10000).map(t=>t.id),
+    trk:Array.isArray(R)?R.filter(t=>t.st!=="ok").map(t=>t.id+":"+t.st):null, inbox:S.inbox&&S.inbox.rows&&S.inbox.rows.length?S.inbox.rows.map(m=>m.id):null}; }
+function seenTick(){ if(document.hidden||!S.mk||S.mk.err||!S.mk.dayscore) return; const L=seenRead("pxt_last"), n=seenNow();
+  if(!L) seenWrite("pxt_seen",null); else if(n.at-L.at>=SEEN_GAP) seenWrite("pxt_seen",L);
+  if(L) for(const k in n) if(n[k]==null) n[k]=L[k];   /* not loaded yet: keep what the last look saw */
+  seenWrite("pxt_last",n); S.seen0=seenRead("pxt_seen"); }
+function sinceHtml(){ seenTick(); const p=S.seen0; if(!p) return ""; const n=seenNow(), it=[], fmt=(a,b,d)=>`${f2(a,d)} → ${f2(b,d)}`;
   if(p.ds!=null&&n.ds!=null&&Math.abs(n.ds-p.ds)>=1) it.push(`Day score <b>${fmt(p.ds,n.ds,0)}</b>`);
   if(p.reg&&n.reg&&p.reg!==n.reg) it.push(`Regime now <b>${esc(human(n.reg).toLowerCase())}</b>`);
-  if(p.spx&&n.spx&&Math.abs(n.spx/p.spx-1)>=.003){ const c=(n.spx/p.spx-1)*100; it.push(`S&amp;P 500 <b class="${c>=0?"up":"dn"}">${c>=0?"+":"−"}${f2(Math.abs(c),1)}%</b>`); }
+  if(p.spx&&n.spx&&Math.abs(n.spx/p.spx-1)>=.003){ const c=(n.spx/p.spx-1)*100, k=v=>Math.round(v).toLocaleString("en-US"); it.push(`S&amp;P 500 <b>${k(p.spx)} → ${k(n.spx)}</b> <b class="${c>=0?"up":"dn"}">${c>=0?"+":"−"}${f2(Math.abs(c),1)}%</b>`); }
   if(p.vix!=null&&n.vix!=null&&Math.abs(n.vix-p.vix)>=.5) it.push(`VIX <b>${fmt(p.vix,n.vix,1)}</b>`);
   if(n.brief&&p.brief!==n.brief) it.push(`<a href="#mission" data-sincebrief>New morning brief</a>`);
-  const op=n.open.filter(i=>!p.open.includes(i)).length, cl=n.closed.filter(i=>!p.closed.includes(i)).length;
+  const nu=(a,b)=>a&&b?a.filter(i=>!b.includes(i)).length:0, op=nu(n.open,p.open), cl=nu(n.closed,p.closed);
   if(op) it.push(`${op} MME trade${op>1?"s":""} opened`); if(cl) it.push(`${cl} MME trade${cl>1?"s":""} closed`);
   if(n.trk&&p.trk){ const nw=n.trk.filter(x=>!p.trk.includes(x)).length; if(nw) it.push(`<a data-gotab="tests" data-tsub="opt">${nw} option trade${nw>1?"s":""} need${nw>1?"":"s"} a look</a>`); }
-  const ib=n.inbox.filter(i=>!(p.inbox||[]).includes(i)).length; if(ib&&p.inbox&&p.inbox.length) it.push(`<a data-sinceinbox>${ib} new message${ib>1?"s":""}</a>`);
+  const ib=nu(n.inbox,p.inbox); if(ib&&p.inbox.length) it.push(`<a data-sinceinbox>${ib} new message${ib>1?"s":""}</a>`);
   if(!it.length) return "";
-  const when=new Date(p.at).toLocaleString("en-GB",{weekday:"long",hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
-  return `<div class="panel s12 since"><span class="sinceK">Since ${esc(when)}</span>${it.map(x=>`<span class="sinceI">${x}</span>`).join("")}<button class="sinceOk" data-sincex>Got it</button></div>`; }
-document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ seenSave(); S.seen0=null; const el=document.querySelector(".since"); if(el){ el.classList.add("gone"); setTimeout(()=>el.remove(),250); } }
+  const dy=t=>new Date(t).toLocaleDateString("en-CA",{timeZone:"Europe/Rome"}), old=Date.now()-p.at>6*864e5, when=(dy(p.at)===dy(Date.now())?"today ":dy(p.at)===dy(Date.now()-864e5)?"yesterday ":new Date(p.at).toLocaleDateString("en-GB",{weekday:old?undefined:"long",day:old?"numeric":undefined,month:old?"long":undefined,timeZone:"Europe/Rome"})+" ")+new Date(p.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Rome"});
+  return `<div class="panel s12 since"><span class="sinceK">Since your last visit, ${esc(when)}</span>${it.map(x=>`<span class="sinceI">${x}</span>`).join("")}<button class="sinceOk" data-sincex>Got it</button></div>`; }
+document.addEventListener("click",e=>{ if(e.target.closest("[data-sincex]")){ seenWrite("pxt_seen",null); S.seen0=null; const el=document.querySelector(".since"); if(el){ el.classList.add("gone"); setTimeout(()=>el.remove(),250); } }
   if(e.target.closest("[data-sinceinbox]")) openInbox(); });
 renderMarkets=(function(orig){ return function(){ orig(); const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; loadInbox();
-  const hd=host.querySelector(".mc-head"); if(hd&&!host.querySelector(".since")) hd.insertAdjacentHTML("afterend",sinceHtml());
+  const hd=host.querySelector(".mc-head"); seenTick(); if(hd&&!host.querySelector(".since")) hd.insertAdjacentHTML("afterend",sinceHtml());
   /* v42: the option trades now live inside the combined "Open trades" card (see v42) */
   const day=new Date().toLocaleDateString("en-CA"); let done=""; try{ done=sessionStorage.getItem("pxt_mcanim")||""; }catch(e){}
   if(done!==day&&S.mk.dayscore){ try{ sessionStorage.setItem("pxt_mcanim",day); }catch(e){} pxAnimIn(host); } }; })(renderMarkets);
