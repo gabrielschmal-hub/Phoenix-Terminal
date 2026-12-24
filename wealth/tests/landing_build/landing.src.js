@@ -1,7 +1,7 @@
-/* Phoenix: the product page, under the sign-in form. The form is the first screen (index.html), over a photograph
-   that stays in place; the hero here is see-through and continues on the same photograph.
+/* Phoenix: the product page. On a first visit it opens the site (class lp-new); for people who have an account it comes under the sign-in
+   form (index.html). Both lie over a photograph that stays in place; the hero here is see-through and continues on the same photograph.
    Real photographs (landing/CREDITS.md) and real pieces of the app, captured from the sample household.
-   Loaded by index.html only when nobody is signed in. API: PhoenixLanding.mount() / unmount() / to("hero" | "ask" | "in"). */
+   Loaded by index.html only when nobody is signed in. API: PhoenixLanding.mount(first visit?) / unmount() / to("hero" | "ask" | "in"). */
 (() => {
 const UI = /*FRAGMENTS*/;
 const $$ = (r, s) => [...r.querySelectorAll(s)], cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
@@ -44,6 +44,9 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 #lp .lp-h1{font-size:clamp(44px,6.1vw,84px);line-height:1.01;letter-spacing:-.04em} #lp .lp-ht p{font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:25em;margin-top:22px} #lp .lp-note{position:absolute;left:24px;right:24px;top:calc(100svh - 20px);transform:translateY(-100%);font-size:13px;line-height:1.35;color:#fff;opacity:calc(1 - var(--p,0)*4)} #lp .lp-day .lp-sm{font-size:14px;color:#6E6E73;margin-top:16px} #lp .lp-c{display:flex;gap:6px 24px;flex-wrap:wrap;margin-top:26px;align-items:center}
 #lp .lp-ph{position:absolute;right:6%;top:23svh;width:clamp(290px,25vw,350px);padding:9px;border-radius:52px;background:#1D1D1F;transform:translate(calc(var(--c,0)*var(--p,0)),calc(var(--p,0)*var(--up,-15svh)))} #lp .lp-ph div{border-radius:43px;overflow:hidden;background:#F5F4F0;padding-top:16px} #lp .lp-ph img{width:100%;height:auto}
 
+/* a first visit: the page opens here, with the app already in view */
+#lp:not(.lp-new) .lp-jn,#lp.lp-new .lp-ol{display:none} #lp.lp-new .lp-ht{animation:lp-in .5s ease both} #lp.lp-new .lp-ph{animation:lp-in .7s ease .1s both} @keyframes lp-in{from{opacity:0}} #lp.lp-new .lp-nav:not(.on) .lp-si{background:rgba(255,255,255,.62);color:#1D1D1F} #lp.lp-new .lp-nav:not(.on) .lp-si:hover{background:rgba(255,255,255,.85)}
+
 #lp .lp-say{padding:24vh 0} #lp .lp-say p{font-size:clamp(30px,4.5vw,54px);line-height:1.16;font-weight:600;letter-spacing:-.028em;max-width:19em;text-wrap:pretty} #lp .lp-say i{font-style:normal;opacity:var(--o,1)}
 
 #lp .lp-fm{padding:0 0 20vh} #lp .lp-fm .lp-in{max-width:1240px} #lp .lp-fr{max-width:1240px;margin:56px auto 0;padding:0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px} #lp .lp-fr h3{font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.015em;margin-top:20px} #lp .lp-fr p{color:#6E6E73;font-size:17px;margin-top:4px;text-wrap:pretty} #lp .lp-fr .lp-l{font-size:16px;line-height:44px;display:inline-block}
@@ -78,6 +81,7 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 #lp .lp-nav .lp-in{gap:10px;padding:0 18px;height:54px} #lp .lp-logo{font-size:17px} #lp .lp-logo svg{width:25px} #lp .lp-nav .lp-b{padding:0 14px}
 #lp .lp-note{text-align:center} #lp .lp-ht{left:24px;right:24px;top:max(92px,12svh)} #lp .lp-h1{font-size:clamp(36px,11.3vw,56px)} #lp .lp-ht p{font-size:18px;margin-top:16px} #lp .lp-c{margin-top:18px}
 #lp .lp-ph{right:auto;left:50%;top:100svh;width:min(76vw,300px,37svh);transform:translate(-50%,calc(var(--p,0)*var(--up,-88svh)))}
+#lp.lp-new .lp-note{display:none} #lp.lp-new .lp-c{gap:4px 16px} #lp.lp-new .lp-ht .lp-b{font-size:16.5px;padding:0 21px} #lp.lp-new .lp-ht .lp-l{font-size:16px}
 #lp .lp-say{padding:19vh 0} #lp .lp-day{padding:17vh 0 14vh} #lp .lp-day .lp-ui{margin:40px -8px 0} #lp .lp-day .r9{grid-template-columns:minmax(0,1fr);padding:24px 20px;border-radius:24px} #lp .lp-day .r9-soon{margin-top:12px} #lp .lp-day .r9-soon li{padding:11px 0}
 #lp .lp-gp picture{clip-path:inset(calc(var(--i,0)*8svh) calc(var(--i,0)*24px) round calc(var(--i,0)*24px))} #lp .lp-sheet{width:calc(100vw - 24px);max-width:440px;padding:22px 20px;border-radius:22px}
 #lp .lp-sea{grid-template-columns:1fr;min-height:0;position:relative} #lp .lp-sea .lp-im{height:78svh;order:2;margin-top:40px} #lp .lp-sea .lp-tx{padding:0 24px} #lp .lp-sea .lp-ui{position:absolute;left:24px;right:24px;margin:0;max-width:none;bottom:24px;z-index:1}
@@ -89,7 +93,7 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 @media (max-width:500px){ #lp .lp-h1{text-wrap:wrap} }
 @media (max-width:360px){ #lp .lp-sheet>div{zoom:.84} }
 @media (max-height:640px) and (min-width:861px){ #lp .lp-ht{top:84px} #lp .lp-h1{font-size:52px} }
-@media (prefers-reduced-motion:reduce){ #lp *{transition:none!important} #lp main>.lp-hero{height:auto} #lp .lp-grow{height:auto} #lp .lp-pin,#lp .lp-gp{position:relative} }
+@media (prefers-reduced-motion:reduce){ #lp *{transition:none!important;animation:none!important} #lp main>.lp-hero{height:auto} #lp .lp-grow{height:auto} #lp .lp-pin,#lp .lp-gp{position:relative} }
 `;
 const INV = () => !!(S.invite || window.Trips && Trips.pending());      // already invited: the form at the top is theirs
 const PAGES = [["what-you-get", "What you get"], ["trips", "Trips"], ["pricing", "Pricing"], ["your-data", "Your data"], ["about", "About"]];
@@ -101,7 +105,7 @@ const html = mv => `<style>${CSS}</style>
 <div class="lp-menu" id="lp-menu" hidden>${PAGES.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<button class="lp-b" type="button" data-lp="in">Sign in</button></div>
 <main class="${mv ? "lp-mv" : ""}">
 <section class="lp-hero"><div class="lp-pin"><div class="lp-in">
-  <div class="lp-ht"><h2 class="lp-h1">Know you're fine until payday.</h2><p>Phoenix is a budget for you and the people you live with.</p><div class="lp-c">${INV() ? `<button class="lp-b" type="button" data-lp="in">Create your account</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button>` : `<button class="lp-b" type="button" data-lp="try">Try it with sample data</button>`}</div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
+  <div class="lp-ht"><h2 class="lp-h1">Know you're fine until payday.</h2><p>Phoenix is a budgeting app for you and the people you live with.<span class="lp-jn"> It's free while it's in beta.</span></p><div class="lp-c">${INV() ? `<button class="lp-b" type="button" data-lp="in">Create your account</button><button class="lp-l" type="button" data-lp="try">Try it with sample data</button>` : `<button class="lp-b lp-jn" type="button" data-lp="ask">Join the beta</button><button class="lp-l lp-jn" type="button" data-lp="try">Try it with sample data</button><button class="lp-b lp-ol" type="button" data-lp="try">Try it with sample data</button>`}</div></div><p class="lp-sm lp-note">The screens on this page use sample data from an invented household.</p>
   <div class="lp-ph"><div><img src="landing/app.webp" width="1170" height="2532" alt="The Phoenix overview on a phone. It says: You're fine until payday."></div></div></div></div></section>
 <section class="lp-say" id="lp-what"><div class="lp-in"><p>${SAY.split(" ").map(w => `<i>${w}</i>`).join(" ")}</p></div></section>
 <section class="lp-fm" id="lp-films"><div class="lp-in"><h2 class="lp-h">A month, a weekend, a bike.</h2><p class="lp-t">Three ordinary stories, half a minute each.</p></div><div class="lp-fr" data-films>${FILM.map(([k, t, p, h, l]) => `<article><div data-film="${k}"></div><h3>${t}</h3><p>${p}</p><a class="lp-l" href="${h}">${l}</a></article>`).join("")}</div></section>
@@ -120,11 +124,11 @@ const html = mv => `<style>${CSS}</style>
 </main>
 <footer><div class="lp-in"><span>Phoenix, made in Milan</span>${PAGES.map(([h, t]) => `<a class="lp-l" href="${h}">${t}</a>`).join("")}<button class="lp-l" type="button" data-lp="in">Sign in</button><button class="lp-l" type="button" data-lp="privacy">Who can see what</button><button class="lp-l" type="button" data-act="acLegal" data-v="privacy">Privacy notice</button><button class="lp-l" type="button" data-act="acLegal" data-v="terms">Terms of use</button><details><summary>Photographs</summary>Dune walkers, market and rooftops: Budgie Backgrounds, public domain (CC0). Sea: Nattu Adnan, Unsplash. Dolomites: Benjamin Voros, Unsplash. Footprints: David Emrich, Unsplash. Two walkers: Evening Breeze by Asahachi Kono, public domain (CC0).</details></div></footer>`;
 
-let el = null, off = [], jump = null;
-function mount(){
-  if (el) return; const rm = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
+let el = null, off = [], jump = null, place = null;
+function mount(first){
+  if (el){ if (el.classList.contains("lp-new") !== !!first){ el.classList.toggle("lp-new", !!first); place(); } return; } const rm = matchMedia("(prefers-reduced-motion: reduce)").matches, root = document.documentElement;
   root.classList.add("lp-on");
-  el = document.createElement("div"); el.id = "lp"; el.innerHTML = html(!rm); document.body.appendChild(el);
+  el = document.createElement("div"); el.id = "lp"; el.className = first ? "lp-new" : ""; el.innerHTML = html(!rm); document.body.appendChild(el);
   const on = (t, k, f, o) => { t.addEventListener(k, f, o); off.push(() => t.removeEventListener(k, f, o)); }, q = s => el.querySelector(s);
   const nav = q(".lp-nav"), hero = q(".lp-hero"), pin = q(".lp-pin"), ph = q(".lp-ph"), ht = q(".lp-ht"), say = q(".lp-say p"), words = $$(say, "i"), grow = q(".lp-grow"), gp = q(".lp-gp"), sheet = q(".lp-sheet"), day = q(".lp-day .lp-ui"), ims = $$(el, ".lp-im"), nt = q(".lp-nt");
   let raf = 0;
@@ -143,10 +147,12 @@ function mount(){
     for (const m of ims){ r = m.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) m.style.setProperty("--v", ((vh - r.top) / (vh + r.height)).toFixed(3)); }
   };
   const ask = () => { if (!raf) raf = requestAnimationFrame(paint); };
-  on(window, "scroll", ask, { passive: true }); on(window, "resize", ask); on(q(".lp-ph img"), "load", ask); paint(); off.push(() => cancelAnimationFrame(raf));
+  place = () => { ph.style.top = innerWidth <= 860 && el.classList.contains("lp-new") ? Math.round(Math.max(ht.offsetTop + ht.offsetHeight + 30, innerHeight * .54)) + "px" : ""; paint(); };       // on a phone the app looks in from below the words
+  on(window, "scroll", ask, { passive: true }); on(window, "resize", place); on(q(".lp-ph img"), "load", ask); place(); off.push(() => cancelAnimationFrame(raf));
   if (!rm){ const io = new IntersectionObserver(es => { if (es[0].isIntersecting){ nt.classList.add("go"); io.disconnect(); } }, { rootMargin: "0px 0px -18% 0px" }); io.observe(nt.parentNode.lastElementChild); off.push(() => io.disconnect()); }
   const go = n => n.scrollIntoView({ behavior: rm || Math.abs(n.getBoundingClientRect().top) > innerHeight * 3 ? "instant" : "smooth" });
-  jump = k => { if (k === "in"){ root.scrollIntoView({ behavior: scrollY > innerHeight * 3 || rm ? "instant" : "smooth" }); if (matchMedia("(pointer:fine)").matches) document.getElementById("au-email")?.focus({ preventScroll: true }); }
+  jump = k => { if (k === "in" && el.classList.contains("lp-new")){ location.hash = "signin"; if (matchMedia("(pointer:fine)").matches) setTimeout(() => document.getElementById("au-email")?.focus({ preventScroll: true }), 120); }
+    else if (k === "in"){ root.scrollIntoView({ behavior: scrollY > innerHeight * 3 || rm ? "instant" : "smooth" }); if (matchMedia("(pointer:fine)").matches) document.getElementById("au-email")?.focus({ preventScroll: true }); }
     else if (k === "ask"){ go(q(".lp-ask .lp-tx")); q("form input").focus({ preventScroll: true }); } else go(hero); };
   const menu = q(".lp-menu"), mn = q(".lp-mn"), open = v => { menu.hidden = !v; mn.setAttribute("aria-expanded", v); mn.setAttribute("aria-label", v ? "Close the menu" : "Menu"); root.classList.toggle("lp-mo", v); for (const x of [q("main"), q("footer"), document.getElementById("app")]) if (x) x.inert = v; if (v) menu.querySelector("a").focus({ preventScroll: true }); };
   on(mn, "click", () => open(menu.hidden)); on(window, "keydown", e => { if (e.key === "Escape" && !menu.hidden){ open(false); mn.focus(); } }); on(window, "resize", () => { if (innerWidth > 1020 && !menu.hidden) open(false); }); off.push(() => { root.classList.remove("lp-mo"); const a = document.getElementById("app"); if (a) a.inert = false; });

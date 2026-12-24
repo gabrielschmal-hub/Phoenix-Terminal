@@ -126,6 +126,12 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.16 · 24 Dec 2026 · A first visit starts with what Phoenix is (not published yet)
+- **First visit** (`authIntro()` in `web/index.html`): someone who has never signed in on this device gets the product page from the top, no form: the headline, what Phoenix is, "Join the beta", "Try it with sample data", the app looking in from below, and "Sign in" at the top right. `landing.js` gets the class `lp-new` (`PhoenixLanding.mount(true)`).
+- **Straight to the form**: `#signin` (the website's Sign in links), a personal link, a trip, a message about signing in, the Home Screen app, and anyone who has signed in on this device before (`phoenix.wealth.plan` is on it). Same page as before, with the product page under the form.
+- Sign in sets `#signin`, so the browser's back button returns to the introduction. If `landing.js` can't load, the form appears.
+- The demo's "Sign in" link goes to `./#signin`. Tests: `tests/landing.py`.
+
 ## v2.15.2 · 24 Dec 2026 · Apple Pay steps for iOS 27 (not published yet)
 - iOS 27 has no Automation tab: a trigger is the first block of a normal shortcut, "Run Immediately" became "Confirm Before Run" (off), the variable is called Transaction and the card is "Card or Pass". The steps by hand in `web/pay.js` say that now; iOS 26 and older are under "iOS 26 or older?". Written from other apps' guides (Qalta, Fwrd), not tried on a real iPhone.
 - Tests: `tests/pay.py`.

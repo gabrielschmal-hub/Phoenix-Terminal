@@ -193,7 +193,7 @@ function tpRender(app){
   document.documentElement.classList.toggle("tp-guest", g); if (window.PhoenixLanding) PhoenixLanding.unmount(); auBg(g);
   $("#gsUp").hidden = !(g && TP.t && BACKEND !== "demo"); renderNav(!g); renderSaveState(); const fab = $("#fab"), can = S.view === "trip" && TP.t && !TP.t.closed; fab.hidden = !can; if (can){ fab.dataset.act = "tpNew"; fab.textContent = "+ Expense"; }
   app.classList.toggle("mo-enter", fresh); if (fresh) setTimeout(() => app.classList.remove("mo-enter"), 1200);
-  app.innerHTML = (S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "") + (S.view === "budgets" ? bdView() : tpView());
+  app.innerHTML = (S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./#signin" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "") + (S.view === "budgets" ? bdView() : tpView());
   tpCoverIn(TP.link ? TP.peek : TP.t); window.scrollTo(0, fresh ? 0 : y);
 }
 

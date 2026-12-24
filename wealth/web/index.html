@@ -2777,7 +2777,7 @@ function render(){
   if (S.mode === "unreachable" && !ready){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>Check your connection. Phoenix tries again each time you come back to this page.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
   if (!ready){ renderNav(false); app.innerHTML = welcomeView(); return; }
   renderNav(true);
-  const banner = EMBED ? "" : S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "";
+  const banner = EMBED ? "" : S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./#signin" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "";
   const v = { overview: overviewView, budget: budgetView, accounts: accountsView, reports: reportsView }[S.view] || overviewView;
   const y = window.scrollY;
   renderSaveState();
@@ -2803,14 +2803,17 @@ function countUpOnce(){
 }
 /* iOS ignores user-scalable=no in Safari; block pinch-zoom gestures directly. */
 document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
-/* Signed out, in the browser and in the Home Screen app, it's one page: the sign-in form over the dune, and the product page
-   (landing.js) underneath as you scroll. It loads after the form and never redraws it, so nothing typed is lost. */
+/* Signed out it's one page over the dune (landing.js). Someone who has never signed in on this device meets Phoenix first and finds "Sign in" at the
+   top. Everyone else gets the form, with the product page underneath as they scroll: it loads after the form and never redraws it, so nothing typed is lost. */
 const LANDING = true;       // false leaves only the sign-in form
 function wantLanding(){ return LANDING && BACKEND === "supabase" && !S.needCode && !S.noLanding; }
+const authKnown = () => { if (S.prevUid) return true; try { return !!localStorage.getItem(PLAN_KEY); } catch (_) { return false; } };
+/* First visit: no form yet. A personal link, a trip, a message about signing in, the Home Screen app and #signin all go straight to the form. */
+function authIntro(){ return S.mode === "auth" && wantLanding() && !authKnown() && !isStandalone() && S.authUp === undefined && !S.invite && !S.authMsg && !S.authNote && !S.authBusy && !(window.Trips && Trips.pending()) && !/^#(signin|join)\b/.test(location.hash); }
 function loadLanding(){
-  if (window.PhoenixLanding) return PhoenixLanding.mount();
+  if (window.PhoenixLanding) return PhoenixLanding.mount(authIntro());
   if (loadLanding.busy) return; loadLanding.busy = 1; const x = document.createElement("script"); x.src = "landing.js";
-  const end = () => { loadLanding.busy = 0; if (!window.PhoenixLanding){ S.noLanding = true; document.querySelectorAll(".au-cue,.au-ask").forEach(e => e.remove()); } else if (S.mode === "auth" && wantLanding()) PhoenixLanding.mount(); };
+  const end = () => { loadLanding.busy = 0; if (!window.PhoenixLanding){ const first = authIntro(); S.noLanding = true; if (first) render(); else document.querySelectorAll(".au-cue,.au-ask").forEach(e => e.remove()); } else if (S.mode === "auth" && wantLanding()) PhoenixLanding.mount(authIntro()); };
   x.onload = x.onerror = end; document.head.appendChild(x);
 }
 /* The signed-out page is always light, like its photographs; your own theme comes back when you're in. */
@@ -2838,8 +2841,9 @@ function auBg(gone){
 }
 function authIsUp(){ return S.needCode && session ? false : S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
+  if (authIntro()) return "";          // landing.js opens the page
   const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T;
-  let known = !!S.prevUid; try { known = known || !!localStorage.getItem(PLAN_KEY); } catch (_) {}
+  const known = authKnown();
   const h = code ? "One more step" : up ? "Create your account" : known || T ? "Welcome back" : "Sign in";
   const sub = code ? "Your password is right. Now the code from your phone." : T ? (up ? `“${esc(T.title)}” moves into it, and you get a budget of your own that only you see.` : `“${esc(T.title)}” moves into your account when you sign in.`) : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link." : known ? "Your plan opens only for you and the people in it." : `Phoenix is in beta. ${more ? "New here? Scroll down to see what it does." : "It's a budget for you and the people you live with."}`;
   return `<section class="welcome au">
