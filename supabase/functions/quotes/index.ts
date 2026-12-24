@@ -69,6 +69,19 @@ async function beat(ok: boolean, note: string) {
   });
 }
 
+// The close of the session before "qd", from Yahoo's daily bars, and whether that bar is really the session just before. Yahoo can
+// miss a day in the bars (23 Dec 2026: none for the 22nd) or in its own "previous close" (24 Dec: S&P 500, Dow, Russell and VIX still
+// had the 21st's), so the bars decide and the previous close only fills in when the day before has no bar. After a holiday that
+// means one extra request with the same answer.
+function barBefore(ts: number[], cl: (number | null)[], off: number, qd: string): { c: number | null; sure: boolean } {
+  const d = new Date(qd + "T12:00:00Z"); do d.setUTCDate(d.getUTCDate() - 1); while (d.getUTCDay() % 6 === 0);
+  for (let k = (ts?.length ?? 0) - 1; k >= 0; k--) {
+    const day = new Date((ts[k] + off) * 1000).toISOString().slice(0, 10), c = cl?.[k];
+    if (day < qd && typeof c === "number" && c > 0) return { c, sure: day >= d.toISOString().slice(0, 10) };
+  }
+  return { c: null, sure: false };
+}
+
 Deno.serve(async (req: Request) => {
   const out = (body: unknown, status = 200) =>
     new Response(JSON.stringify(body), {
@@ -139,29 +152,32 @@ Deno.serve(async (req: Request) => {
   // ---- Yahoo branch: REAL index levels (SPX, BTC, DXY, VIX...) ----
   // Same source the daily engine trusts; unofficial endpoint, so every
   // failure lands in `failed` and shows as staleness — never silent.
+  const yChart = async (sym: string, range: string) => {
+    const r = await fetch(
+      "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=" + range,
+      { headers: { "User-Agent":
+          "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" } });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return (await r.json())?.chart?.result?.[0];
+  };
   for (const w of yahooSyms) {
     try {
-      const r = await fetch(
-        "https://query1.finance.yahoo.com/v8/finance/chart/" +
-          encodeURIComponent(w.ysym) + "?interval=1d&range=1d",
-        { headers: { "User-Agent":
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36" } });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json();
-      const meta = j?.chart?.result?.[0]?.meta;
-      const px = meta?.regularMarketPrice;
-      // Previous close = Yahoo's own one for a ONE-day window: the close of the session before. Not with range=2d (that is two
-      // sessions back: SPX showed -3.18% on a -1.16% day, 17 Nov 2026) and not from the daily bars, which can miss a session
-      // (23 Dec 2026: no bar for the 22nd, so SPX showed +0.01% on a +0.47% day).
-      // Nothing traded in the window (before the open, a day off): Yahoo repeats the last price there, so the stored one is kept.
-      const idle = !j?.chart?.result?.[0]?.timestamp?.length;
-      const pc: number | null = meta?.previousClose ?? meta?.chartPreviousClose ?? null;
+      const x = await yChart(w.ysym, "5d"), meta = x?.meta, px = meta?.regularMarketPrice;
+      // Previous close = the last daily close before today's session (not chartPreviousClose of a longer window: 17 Nov 2026)
+      const off = Number(meta?.gmtoffset) || 0;
+      const today = meta?.regularMarketTime ? new Date((meta.regularMarketTime + off) * 1000).toISOString().slice(0, 10) : null;
+      const bar = today ? barBefore(x?.timestamp ?? [], x?.indicators?.quote?.[0]?.close ?? [], off, today) : { c: null, sure: false };
+      let pc: number | null = bar.c;
+      if (!bar.sure) try {
+        const one = await yChart(w.ysym, "1d"), v = one?.meta?.previousClose ?? one?.meta?.chartPreviousClose;
+        if (one?.timestamp?.length && typeof v === "number" && v > 0) pc = v;
+      } catch { /* keep the bar's */ }
       if (typeof px !== "number") throw new Error("no price in chart meta");
       const sc = Number(w.px_scale) || 1;
       rows.push({
         ticker: w.ticker,
         last: px * sc,
-        ...(idle ? {} : { prev_close: pc == null ? null : pc * sc }),
+        ...(pc == null ? {} : { prev_close: pc * sc }),
         source: "yahoo",
         quote_ts: meta?.regularMarketTime
           ? new Date(meta.regularMarketTime * 1000).toISOString() : null,

@@ -78,6 +78,33 @@ async function spark(syms: string[], host = "query1"): Promise<Record<string, Q>
   return out;
 }
 
+// The close of the session before "qd", from Yahoo's daily bars, and whether that bar is really the session just before. Yahoo can
+// miss a day in the bars (23 Dec 2026: none for the 22nd) or in its own "previous close" (24 Dec: S&P 500, Dow, Russell and VIX still
+// had the 21st's), so the bars decide and the previous close only fills in when the day before has no bar. After a holiday that
+// means one extra request with the same answer.
+function barBefore(ts: number[], cl: (number | null)[], off: number, qd: string): { c: number | null; sure: boolean } {
+  const d = new Date(qd + "T12:00:00Z"); do d.setUTCDate(d.getUTCDate() - 1); while (d.getUTCDay() % 6 === 0);
+  for (let k = (ts?.length ?? 0) - 1; k >= 0; k--) {
+    const day = new Date((ts[k] + off) * 1000).toISOString().slice(0, 10), c = cl?.[k];
+    if (day < qd && typeof c === "number" && c > 0) return { c, sure: day >= d.toISOString().slice(0, 10) };
+  }
+  return { c: null, sure: false };
+}
+
+// The indexes: last price with the previous close from the daily bars (see barBefore)
+async function sparkIdx(syms: string[], host: string): Promise<Record<string, Q>> {
+  const r = await fetch("https://" + host + ".finance.yahoo.com/v7/finance/spark?range=5d&interval=1d&symbols=" + syms.map(encodeURIComponent).join(","), { headers: UA });
+  if (!r.ok) throw new Error("spark HTTP " + r.status);
+  const out: Record<string, Q> = {}, ask: string[] = [];
+  for (const it of (await r.json())?.spark?.result ?? []) {
+    const x = it?.response?.[0], q = x && parse(x.meta, x.timestamp); if (!q || !q.qd) continue;
+    const b = barBefore(x.timestamp ?? [], x?.indicators?.quote?.[0]?.close ?? [], Number(x.meta?.gmtoffset) || 0, q.qd);
+    out[it.symbol] = { ...q, prev: b.c }; if (!b.sure) ask.push(it.symbol);
+  }
+  if (ask.length) try { const o = await spark(ask, host); for (const y of ask) if (o[y]?.prev) out[y].prev = o[y].prev; } catch { /* keep the bar's */ }
+  return out;
+}
+
 async function chart(sym: string): Promise<Q | null> {
   const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=1d", { headers: UA });
   if (!r.ok) throw new Error("chart HTTP " + r.status);
@@ -154,7 +181,7 @@ Deno.serve(async (req) => {
   // 24 Dec 2026: the S&P 500, the Dow and Bitcoin on Mission Control, every minute with the top tier. They had only the 5-minute
   // lane (quotes), which still covers them outside US hours. An older answer never replaces a newer price.
   if (tier === "top" && !blocked) try {
-    const p = plan(Object.keys(IDX), Math.floor(t0 / 60000), tier), q = await spark(p.groups[0], p.host);
+    const p = plan(Object.keys(IDX), Math.floor(t0 / 60000), tier), q = await sparkIdx(p.groups[0], p.host);
     const { data: old } = await SB.from("prices_live").select("ticker,quote_ts").in("ticker", Object.values(IDX));
     const at = Object.fromEntries((old ?? []).map((r: any) => [r.ticker, Date.parse(r.quote_ts) || 0]));
     const idx = Object.entries(q).filter(([y, x]) => IDX[y] && !x.idle && x.prev && x.ts && Date.parse(x.ts) > (at[IDX[y]] ?? 0))
