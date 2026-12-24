@@ -1,4 +1,4 @@
-/* Phoenix Wealth: purchases that arrive from Apple Pay (py-) and checking an account against the bank (bk-).
+/* Phoenix: purchases that arrive from Apple Pay (py-) and checking an account against the bank (bk-).
    Loaded after the main script in index.html and uses its functions. Database: sql/009_pay.sql.
    An automation on the person's iPhone posts shop, amount and card to pw_pay. They wait in a list until the person adds them.
    A purchase becomes transaction "ap-" + its id, so adding it on two devices still gives one transaction. */
@@ -8,7 +8,7 @@ const pyKeep = k => { try { k ? localStorage.setItem(PY_KEY, JSON.stringify({ k,
 const pyKept = () => { try { const o = JSON.parse(localStorage.getItem(PY_KEY)); if (o && o.u === session?.uid && Date.now() - o.t < 36e5) return o.k; if (o) localStorage.removeItem(PY_KEY); } catch (_) {} return null; };
 /* The ready-made shortcut, shared from an iPhone as an iCloud link. It asks for the key when it's added (import question on its Text action), and on iOS 27
    it brings its automation along, switched off. Nobody but the person can switch it on. Empty: everyone gets the steps to build it by hand. */
-let PAY_LINK = ""; const PAY_NAME = "Phoenix Wealth";
+let PAY_LINK = ""; const PAY_NAME = "Phoenix";
 const pyHere = () => BACKEND === "demo" || !PY.plan || PY.plan === S.plan?.plan_id || !S.plans.some(p => p.plan_id === PY.plan);
 const pyCard = c => (c || "").toLowerCase().replace(/\s+/g, " ").trim();
 const pyWhen = at => { const d = new Date(at), day = isoDay(d); return { day, txt: `${day === today() ? "today" : day === addDays(today(), -1) ? "yesterday" : dShort(day)} at ${d.toLocaleTimeString(locale(), { hour: "2-digit", minute: "2-digit" })}` }; };
@@ -160,7 +160,7 @@ V26.bkGo = () => {
     out.innerHTML = `<div class="banner gold"><span><b>${r.k === "same" ? "It matches." : "It matches, once these are booked."}</b> ${r.k === "same" ? "Everything in this account is in your budget." : `Your bank hasn't taken ${r.pend.length === 1 ? "this one" : `these ${r.pend.length}`} into account yet.`}</span></div>${r.pend ? `<div class="list">${r.pend.map(t => bkRow(t, a.id)).join("")}</div>` : ""}`;
     act.innerHTML = `<button class="btn primary" data-act="bkEnd">Done</button>`; return;
   }
-  out.innerHTML = `<div class="banner"><span><b>${bkOwe(a) ? `You owe ${M} ${r.d < 0 ? "more" : "less"} than Phoenix Wealth says.` : `Your bank has ${M} ${r.d < 0 ? "less" : "more"}.`}</b> Phoenix Wealth says ${money(bkOwe(a) ? Math.abs(r.ours) : r.ours)}.</span></div>
+  out.innerHTML = `<div class="banner"><span><b>${bkOwe(a) ? `You owe ${M} ${r.d < 0 ? "more" : "less"} than Phoenix says.` : `Your bank has ${M} ${r.d < 0 ? "less" : "more"}.`}</b> Phoenix says ${money(bkOwe(a) ? Math.abs(r.ours) : r.ours)}.</span></div>
     ${r.wait ? `<p>${r.wait} ${r.wait === 1 ? "purchase" : "purchases"} from Apple Pay still ${r.wait === 1 ? "waits" : "wait"} on the overview. Add ${r.wait === 1 ? "it" : "them"} first, then compare again.</p>` : ""}
     ${r.twice.length ? `<h3>It could be this</h3><div class="list">${r.twice.map(t => bkRow(t, a.id, "In twice, or not at the bank")).join("")}</div>` : r.sign.length ? `<h3>It could be this</h3><div class="list">${r.sign.map(t => bkRow(t, a.id, "Money in instead of out, or the other way round")).join("")}</div>` : r.wait ? "" : `<p>${r.d < 0 ? "A purchase is probably missing. Look at your bank's list for one of this amount, or a few that add up to it." : "Money may have come in that isn't here yet, or a purchase is in here twice."}</p>`}
     ${ed ? `<details class="bk-fix"><summary>Can't find it? Correct the difference</summary><p class="muted small">${r.d < 0 ? "Takes" : "Adds"} ${M} ${r.d < 0 ? "off" : "to"} this account in one line called “Balance correction”.</p>${a.onBudget ? `<label class="f">Category<select id="bk-cat">${catOptions("rta", true).replace("Ready to assign (income)", "Ready to assign")}</select></label>` : ""}<button class="btn" data-act="bkFix">Add the correction</button></details>` : ""}`;

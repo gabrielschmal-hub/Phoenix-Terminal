@@ -7,7 +7,7 @@ const bar = () => nav.classList.toggle("on", scrollY > (hero && nav.classList.co
 const open = on => { menu.hidden = !on; mn.setAttribute("aria-expanded", on); mn.setAttribute("aria-label", on ? "Close the menu" : "Menu"); root.classList.toggle("mo", on); document.querySelectorAll("main,footer").forEach(e => { e.inert = on; }); if (on) menu.querySelector("a").focus({ preventScroll: true }); };
 mn.onclick = () => open(menu.hidden); addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden){ open(false); mn.focus(); } }); matchMedia("(min-width:1021px)").addEventListener("change", () => open(false)); addEventListener("pageshow", () => open(false));
 /* somebody who is signed in on this device goes back to the app instead of being asked to join */
-try { if (localStorage.getItem("phoenix.wealth.auth")) $$("[data-join]").forEach(a => { a.textContent = "Open the app"; a.href = a.dataset.home; }); } catch (_) {}
+try { if (localStorage.getItem("phoenix.wealth.auth")) { $$("[data-sign]").forEach(a => { a.textContent = "Open Phoenix"; a.href = document.querySelector(".logo").getAttribute("href"); }); $$("[data-join]").forEach(a => a.remove()); } } catch (_) {}
 if (window.PhoenixFilm) PhoenixFilm.init(document);
 /* trips: the phone beside the steps follows them */
 const steps = $$(".how li"), shots = $$(".how .st img");

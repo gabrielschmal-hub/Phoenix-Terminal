@@ -1,6 +1,6 @@
 // Opens a locked copy and writes what's needed to put it back.
 //   node --experimental-strip-types tools/open_backup.mjs copy.pwbackup key.txt out        → out.json (everything) and out.sql (puts it back)
-// out.sql is for an EMPTY Phoenix Wealth database: run every sql/ script in order first, then out.sql as the postgres user. Delete both files afterwards.
+// out.sql is for an EMPTY Phoenix database: run every sql/ script in order first, then out.sql as the postgres user. Delete both files afterwards.
 import { readFileSync, writeFileSync } from "node:fs";
 import { open } from "../supabase/functions/wealth-backup/seal.ts";
 const [file, key, out] = process.argv.slice(2);

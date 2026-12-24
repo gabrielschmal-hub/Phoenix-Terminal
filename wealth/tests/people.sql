@@ -88,3 +88,5 @@ select pg_temp.t('carl deletes his account', 'select public.pw_delete_account():
 select pg_temp.t('his plan and documents are gone', format('select (select count(*) from wealth.docs)||''/''||(select count(*) from wealth.plans)||''/''||(select count(*) from auth.users where email=''carl@x.it'')'), '0/0/0');
 select pg_temp.t('one notice, not five', 'select (count(*)<=2)::text from net.q', 'true');
 select pg_temp.t('sync is closed to signed-out visitors', 'select has_function_privilege(''anon'',''public.pw_sync(uuid,jsonb)'',''execute'')::text||has_function_privilege(''authenticated'',''public.pw_sync(uuid,jsonb)'',''execute'')::text', 'falsetrue');
+-- the name (script 011)
+select pg_temp.t('no sentence in the database says the old name', 'select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in (''public'',''wealth'',''wealth_admin'',''wealth_backup'') and p.prosrc like ''%Phoenix Wealth%''', '0');

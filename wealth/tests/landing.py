@@ -28,7 +28,7 @@ async def main():
             check(f"{w}: photos load, nothing sideways or cut off, no errors", not bad and not over and not pg.er and await pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), (bad, over, pg.er)); await pg.context.close()
         pg = await open_(color_scheme="dark"); await pg.wait_for_selector("#lp")
         check("light page on a dark phone", await pg.evaluate("document.documentElement.dataset.theme") == "light")
-        await pg.evaluate("scrollTo({top:0,behavior:'instant'})"); await pg.click('.lp-c [data-lp=ask]'); await pg.wait_for_timeout(400); r = await pg.evaluate("document.querySelector('.lp-ask .lp-tx').getBoundingClientRect().top"); check("Ask to join goes to the form", -5 < r < 300, r)
+        await pg.evaluate("scrollTo({top:0,behavior:'instant'})"); await pg.evaluate("location.hash='ask'"); await pg.wait_for_timeout(900); r = await pg.evaluate("document.querySelector('.lp-ask .lp-tx').getBoundingClientRect().top"); check("a link to #ask goes to the form", -5 < r < 300, r)
         await pg.click('#lp form button'); check("asks for a name", "name" in await pg.inner_text(".lp-m"))
         await pg.fill('#lp [name=n]', "Dan"); await pg.fill('#lp [name=e]', "dan@x"); await pg.click('#lp form button'); check("asks for a full e-mail", "complete" in await pg.inner_text(".lp-m") and not pg.sent)
         await pg.fill('#lp [name=e]', "dan@x.it"); await pg.fill('#lp [name=w]', "Friend"); await pg.click('#lp form button'); await pg.wait_for_function("document.querySelector('.lp-m').textContent.startsWith('Sent.')")

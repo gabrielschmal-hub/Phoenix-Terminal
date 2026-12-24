@@ -14,7 +14,7 @@ sql(`select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-000
   t := public.pw_trip_new('Rome','EUR','',array['Zed']); perform public.pw_trip_photo_set(t, '/9j/'||repeat('AbC/',60000)||'AP/Z', '/9j/'||repeat('AbC/',100)||'AP/Z'); perform public.pw_accept('2026-12-24'); end $x$;`);
 // the key, as the app makes it
 const kp = await crypto.subtle.generateKey({ name: "ECDH", namedCurve: "P-256" }, true, ["deriveBits"]), j = await crypto.subtle.exportKey("jwk", kp.privateKey);
-const keyText = "Phoenix Wealth backup key\nPWK1-" + b64(new Uint8Array([...unb64(j.d), ...unb64(j.x), ...unb64(j.y)])) + "\n";
+const keyText = "Phoenix backup key\nPWK1-" + b64(new Uint8Array([...unb64(j.d), ...unb64(j.x), ...unb64(j.y)])) + "\n";
 sql(`select set_config('request.jwt.claims','{"sub":"00000000-0000-0000-0000-00000000000a","email":"gabrielschmal@gmail.com"}',false); select public.pw_backup_key_set(${lit({ kty: "EC", crv: "P-256", x: j.x, y: j.y })}::jsonb,'AB12CD34')`);
 // pretend outside world: rest calls go to psql, function calls go to the real handler, the store is a Map
 let handler; globalThis.Deno = { env: { get: k => k === "SUPABASE_URL" ? "https://jbhhgxgkypjotyaqehzu.supabase.co" : "srk" }, serve: h => { handler = h; } };

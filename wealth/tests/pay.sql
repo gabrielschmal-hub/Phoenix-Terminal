@@ -15,7 +15,7 @@ select pg_temp.be('','');
 select pg_temp.t('the key is long', format('select length(%L)', :'k'), '32');
 select pg_temp.t('and never stored', format('select count(*) from wealth.pay_keys where key_hash like %L or key_hash = %L', '%' || :'k' || '%', :'k'), '0');
 set role anon;
-select pg_temp.t('a purchase arrives from the phone', format('select public.pw_pay(%L, ''€12.50'', ''Esselunga  Milano'', ''Visa'')', :'k'), 'Esselunga Milano €12.50 is in Phoenix Wealth');
+select pg_temp.t('a purchase arrives from the phone', format('select public.pw_pay(%L, ''€12.50'', ''Esselunga  Milano'', ''Visa'')', :'k'), 'Esselunga Milano €12.50 is in Phoenix');
 select pg_temp.t('the same one twice in a minute counts once', format('select public.pw_pay(%L, ''€12.50'', ''Esselunga Milano'', ''Visa'')', :'k'), 'Already in%');
 select pg_temp.t('without an amount it still arrives', format('select public.pw_pay(%L, '''', ''Bar Luce'')', :'k'), 'Bar Luce is in%');
 select pg_temp.t('empty is refused, and says why', format('select public.pw_pay(%L, '''', '' '')', :'k'), 'ERR Nothing arrived%');

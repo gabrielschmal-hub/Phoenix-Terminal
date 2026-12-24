@@ -1,10 +1,10 @@
-// Phoenix Wealth service worker: shows letter notices and opens the app when tapped.
+// Phoenix service worker: shows letter notices and opens the app when tapped.
 // It caches nothing, so the app is always the latest version.
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) {}
-  e.waitUntil(self.registration.showNotification(d.title || "Phoenix Wealth", {
+  e.waitUntil(self.registration.showNotification(d.title || "Phoenix", {
     body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: "letter-" + (d.kind || "x"), data: { view: d.view || "overview" }
   }));
 });

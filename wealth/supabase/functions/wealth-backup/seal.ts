@@ -25,7 +25,7 @@ export async function seal(text: string, pub: JsonWebKey, about: Record<string, 
   return { file: out, back };
 }
 export function parts(file: Uint8Array){
-  if (td.decode(file.slice(0, 4)) !== "PWB1") throw new Error("This isn't a Phoenix Wealth backup.");
+  if (td.decode(file.slice(0, 4)) !== "PWB1") throw new Error("This isn't a Phoenix backup.");
   const n = new DataView(file.buffer, file.byteOffset).getUint32(4), head = file.slice(8, 8 + n);
   return { head, about: JSON.parse(td.decode(head)), body: file.slice(8 + n) };
 }

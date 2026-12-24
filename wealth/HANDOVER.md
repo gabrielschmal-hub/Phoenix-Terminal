@@ -1,4 +1,4 @@
-# Phoenix Wealth v2 — handover
+# Phoenix (was Phoenix Wealth) v2 — handover
 
 Budgeting app (zero-based, YNAB-style) for Gabriel, Aldemar, close friends and family.
 Goal: replace YNAB by 1 Feb 2027. Free tier only.
@@ -125,6 +125,15 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - Checked: Gabriel's real plan, 42 months, every figure identical before and after the engine change.
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
+
+## v2.15 · 24 Dec 2026 · The app is called Phoenix, and it's in beta (tested, NOT live yet: waiting for Gabriel's yes)
+- **Name**: "Phoenix Wealth" became "Phoenix" in the app, the website, the legal texts, notifications, the Home Screen name and the films on the website. `sql/011_name.sql` rewrites the sentences inside the database functions (migration `wealth_011_name`). Unchanged on purpose: the address, the folder, schema and storage names (`wealth`, `phoenix.wealth.*`), the backup format.
+- **To publish**: scripts 010 and 011, the edge functions `wealth-letters-push` and `wealth-backup` (texts only), then the app. An icon already on a Home Screen keeps its old name until it is added again.
+- **First screen**: signing in and the desert, nothing else. "Create your account" shows only with a personal link or from a trip. "Sign in" is the only button in the menu bar.
+- **Beta**: a small tag beside the logo, the line under "Sign in", pricing, about, questions, the join form, terms, privacy notice and the app's footer. "Ask to join" is now "Join the beta": the form at the end of the home page, linked from the end of each page.
+- The privacy notice and terms no longer say "for friends and family". **Before strangers are let in, the notice needs a responsible name or company** (reminder set for 9 January).
+- The voiced films for social media still say "Phoenix Wealth"; record the lines again with the new name on the paid ElevenLabs plan.
+- "Phoenix" is a common name in finance (Phoenix Group in the UK was renamed Standard Life in March 2026): check the trademark before starting a company.
 
 ## v2.14 · 24 Dec 2026 · The website around the app (tested, NOT live yet: waiting for Gabriel's yes)
 - **Pages**: `/what-you-get` (one month, seven moons), `/trips` (Rome film, four steps, a split calculator that works on the page), `/pricing` (a printed receipt, total 0.00), `/your-data` (who can see what), `/about`. Words in `site/build.py` (run it to write `web/*.html`), look in `web/site.css`, behaviour in `web/site.js`.
