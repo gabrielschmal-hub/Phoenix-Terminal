@@ -3830,7 +3830,7 @@ function registerChecksV8(){
 }
 /* ================= v9: regular session vs pre/after-market, compact ticket, phone ================= */
 function nySession(){ const now=new Date(), d=now.toLocaleDateString("en-CA",{timeZone:"America/New_York"}), hm=now.toLocaleTimeString("en-GB",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:false}).split(":").map(Number), t=hm[0]*60+hm[1], wd=new Date(d+"T12:00:00Z").getUTCDay();
-  const ev=((S.brief&&S.brief.cal)||[]).find(e=>e.date===d&&/closed|early close/i.test((e.type||"")+" "+(e.label||""))), early=ev&&/early/i.test((e.type||"")+" "+(e.label||"")), shut=ev&&!early, end=early?13*60:16*60;
+  const ev=((S.brief&&S.brief.cal)||[]).find(e=>e.date===d&&/closed|early close/i.test((e.type||"")+" "+(e.label||""))), early=!!ev&&/early/i.test((ev.type||"")+" "+(ev.label||"")), shut=!!ev&&!early, end=early?13*60:16*60;
   const k=(wd===0||wd===6||shut)?"closed":t<240?"closed":t<570?"pre":t<end?"reg":t<1200?"post":"closed"; return {k,d,t,end,early}; }
 const SESS_L={pre:"Pre-market",post:"After hours",reg:"Regular session",closed:"Market closed"};
 function regRef(bars){ if(!bars||bars.length<2) return null; const L=bars[bars.length-1], P=bars[bars.length-2]; return {close:L.c,prev:P.c,date:new Date(L.t).toLocaleDateString("en-CA",{timeZone:"America/New_York"})}; }
