@@ -126,6 +126,12 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.15.1 · 24 Dec 2026 · Lock screen sharp (live 24 Dec)
+- **Blur**: since iOS 26 a Home Screen app that draws behind the clock (`apple-mobile-web-app-status-bar-style: black-translucent`) gets a system blur from the top edge down to about 97 points. The page can't turn it off (WebKit bug 317153). The lock screen's logo and title now sit below it.
+- **Decided by Gabriel (24 Dec): leave the clock and the top of the screen as they are**, the photo running up behind the clock. So the setting stays, and inside the app the blur still touches the logo and top buttons. Taking the setting out would end that, but turns the strip behind the clock into one flat colour and needs the icon to be added again.
+- **Photo**: `landing/hike-p.webp` 1500x2460 (was 1100x1804), `landing/hike.webp` 2560x1707, about 120 KB each. The lock screen also says Beta.
+- Tests: `tests/features.py`.
+
 ## v2.15 · 24 Dec 2026 · The app is called Phoenix, and it's in beta (live 24 Dec)
 - **Name**: "Phoenix Wealth" became "Phoenix" in the app, the website, the legal texts, notifications, the Home Screen name and the films on the website. `sql/011_name.sql` rewrites the sentences inside the database functions (migration `wealth_011_name`). Unchanged on purpose: the address, the folder, schema and storage names (`wealth`, `phoenix.wealth.*`), the backup format.
 - Published: scripts 010 and 011, the edge function `wealth-letters-push` (version 4), then the app. `wealth-backup` was left as it was: its only change is a sentence that never runs on the server. An icon already on a Home Screen keeps its old name until it is added again.

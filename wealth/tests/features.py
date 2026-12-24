@@ -227,6 +227,12 @@ async def main():
         ok = await pg.evaluate("lockEnable()"); check("Face ID lock turns on", ok is True)
         await pg.reload(); await pg.wait_for_timeout(500)
         check("app opens locked", await pg.locator("#lk").count() == 1)
+        check("the lock screen says Phoenix and Beta", (await pg.locator("#lk .mark").inner_text()).split() == ["Phoenix", "Beta"])
+        check("its photo is big enough for a phone", await pg.evaluate("(async () => { const i = document.querySelector('#lk img'); await i.decode(); return i.naturalWidth >= 1290 && i.naturalHeight >= 2300; })()"))
+        await cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 59}}); await pg.wait_for_timeout(100)      # iOS blurs the Home Screen app down to about 97 points
+        check("logo and title sit below the iPhone's blur", await pg.evaluate("document.querySelector('#lk .mark').getBoundingClientRect().top >= 105 && document.querySelector('#lk h2').getBoundingClientRect().top > document.querySelector('#lk .mark').getBoundingClientRect().bottom + 20"))
+        await cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 0}})
+        check("the photo still runs up behind the clock", await pg.locator('meta[name="apple-mobile-web-app-status-bar-style"][content="black-translucent"]').count() == 1)
         await pg.screenshot(path=str(OUT / "locked.png"))
         await pg.click('[data-act="unlock"]'); await pg.wait_for_timeout(500)
         check("the app answers taps while the lock screen fades", await pg.evaluate("!document.elementFromPoint(195, 400).closest('#lk') && getComputedStyle(document.querySelector('#app')).visibility === 'visible'")); await pg.wait_for_timeout(1000)
