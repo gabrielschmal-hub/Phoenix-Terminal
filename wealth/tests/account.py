@@ -73,7 +73,7 @@ async def main():
         pg = await open_(s, "#privacy"); check("privacy has its own address", "Privacy notice" in await txt(pg, ".sheet"))
         await pg.click(".sheet [data-act=acWrite]"); await pg.fill("#aw-t", "Please delete me"); await pg.click("[data-act=acWriteGo]"); check("a visitor's message needs an e-mail", not s.msgs); await pg.fill("#aw-e", "zed@x.it"); await pg.screenshot(path=OUT / "write.png"); await pg.click("[data-act=acWriteGo]"); await pg.wait_for_timeout(400); check("a visitor can write", s.msgs and s.msgs[0]["email"] == "zed@x.it" and not await pg.query_selector(".sheet")); check("no errors writing", not pg.errs, pg.errs)
         # --- invitation and sign-up
-        pg = await open_(s, "#join"); t = await txt(pg); check("sign-up without a link explains what to do", "Open the link he sent you" in t and not await pg.query_selector("#au-pw"))
+        pg = await open_(s, "#join"); t = await txt(pg); check("sign-up without a link explains what to do", "Open the link you were sent" in t and not await pg.query_selector("#au-pw"))
         await pg.click('[data-act=authHome][data-v=ask]'); await pg.wait_for_timeout(700); check("and leads to asking", await pg.query_selector("#lp") is not None)
         pg = await open_(s, "#join=" + CODE); await pg.fill("#au-email", "evarossi@x.it"); await pg.screenshot(path=OUT / "join.png")
         async def up(pw): await pg.fill("#au-pw", pw); await pg.click('[data-v=signup]'); await pg.wait_for_timeout(700); return await txt(pg, "[role=alert]") if await pg.query_selector("[role=alert]") else ""

@@ -10,7 +10,8 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
       ]
-    }
+    },
+    { "source": "/film/(.*)", "headers": [ { "key": "Cache-Control", "value": "public, max-age=86400" } ] }
   ],
   "crons": [ { "path": "/api/ping", "schedule": "17 6 * * *" }, { "path": "/api/backup", "schedule": "10 2 * * *" } ]
 }

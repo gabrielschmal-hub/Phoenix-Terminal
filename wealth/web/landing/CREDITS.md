@@ -10,3 +10,9 @@
 | dunes | Footprints, David Emrich | unsplash.com/photos/A9mr3TPoj0k | Unsplash licence |
 | walk | Evening Breeze, Asahachi Kono | WordPress Twenty Twenty-Five, rawpixel 14262995 | CC0 |
 | app | The app with the sample household | own | own |
+| moon, moons | An eclipse in seven stages, Jake Hills | unsplash.com/photos/0hgiQQEi4ic (via Pop!_OS wallpapers) | Unsplash |
+| night, night-p | Dunes at night, Jared Evans | unsplash.com/photos/Wwg1TzCuV9E (via Pop!_OS wallpapers) | Unsplash |
+| canyon, canyon-p | Slot canyon, Ashim D'Silva | Unsplash (via elementary wallpapers) | Unsplash |
+| milan, milan-p | Piazza Gae Aulenti, Milan | Budgie Backgrounds, `piazza-gae-aulenti.jpg` | CC0 |
+| rome, rome-p | Colosseum | Budgie Backgrounds, `roman-colosseum.jpg` | CC0 |
+| ui-*, trip-* | The app with the sample household; neutral shop names. The pier in trip-*: Budgie/elementary wallpapers | own | own |

@@ -126,6 +126,14 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.14 · 24 Dec 2026 · The website around the app (tested, NOT live yet: waiting for Gabriel's yes)
+- **Pages**: `/what-you-get` (one month, seven moons), `/trips` (Rome film, four steps, a split calculator that works on the page), `/pricing` (a printed receipt, total 0.00), `/your-data` (who can see what), `/about`. Words in `site/build.py` (run it to write `web/*.html`), look in `web/site.css`, behaviour in `web/site.js`.
+- **Home page** (`landing.js`, source `tests/landing_build`): menu from the first screen, three films in a row, links to the pages. Hash links: `#ask`, `#questions`, `#films`, `#write`, `#privacy`, `#terms`, `#signin`.
+- **Films** (`web/film.js`, `web/film/`): 720x1280, start without sound while in view, one at a time, pause and sound buttons, nothing for people who asked for less motion or data. **The sound is music only**: the voice was made on ElevenLabs' free plan, which has no commercial licence. After the lines are recorded again on a paid plan, replace the three .mp4 files (cached for a day).
+- **No name on the website**: the product page and the pages say "we" (asked 24 Dec: open it up, not only friends). Texts for people already invited still say Gabriel.
+- Promises made on these pages, keep them true: free while being built and a warning before it ever costs something, no adverts, data not sold, no trackers or cookies, stored in Frankfurt, deleted from backups within 30 days, people let in one at a time, a phone widget is next.
+- Test: `tests/site.py` (73). Reminder for later: Phoenix account and company, responsible name in the privacy notice.
+
 ## v2.13 · 24 Dec 2026 · Your own photo on a trip (tested, NOT live yet: waiting for Gabriel's yes)
 - **What**: the person who made a trip can use their own photo instead of ours: in "New trip or group", under Edit, and with "Change photo" on the photo itself. Drag, pinch or slide to choose what shows (always 2:1). It shows on the trip, in the list and on the invitation.
 - **On the device** (`web/trips.js`, "the trip's photo"): the photo is drawn again at 1280x640 (about 0.1 to 0.2 MB) plus a 240x120 copy, and `tpBare` cuts out every note a phone adds (Exif with the place, XMP, colour profile). iPhones add an Exif block even to a drawn picture, so don't remove `tpBare`: the database refuses anything that still has one.
