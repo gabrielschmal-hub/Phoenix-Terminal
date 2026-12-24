@@ -1,109 +1,109 @@
 {
  "schema": "phoenix-fact-pack/1",
- "date": "2026-12-23",
- "asof": "2026-12-23 17:46 UTC",
+ "date": "2026-12-24",
+ "asof": "2026-12-24 06:17 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 1,
   "spx": {
-   "last": 7315.88,
-   "chg_1d_pct": -0.45,
-   "vs_50d_pct": -1.4,
-   "vs_200d_pct": -0.94
+   "last": 7378.44,
+   "chg_1d_pct": 0.82,
+   "vs_50d_pct": -0.45,
+   "vs_200d_pct": -0.13
   },
-  "vix": 16.31,
+  "vix": 15.68,
   "dxy": null,
   "us10y": null,
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -19.17,
+   "net_B": -0.56,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": 0.62,
+   "dist_to_flip_pct": -0.38,
    "call_wall": null,
    "put_wall": null,
-   "spot": 7315.88
+   "spot": 7378.44
   }
  },
  "macro": {
   "spx": {
-   "last": 7333.71,
-   "d1_pct": -0.21,
-   "w1_pct": 6.39,
-   "m1_pct": 6.13
+   "last": 7378.44,
+   "d1_pct": 0.82,
+   "w1_pct": 5.8,
+   "m1_pct": 1.95
   },
   "ndx": {
-   "last": 24830.98,
-   "d1_pct": -0.74,
-   "w1_pct": 7.46,
-   "m1_pct": 9.79
+   "last": 25028.96,
+   "d1_pct": 1.14,
+   "w1_pct": 6.74,
+   "m1_pct": 3.9
   },
   "dow": {
-   "last": 49890.36,
-   "d1_pct": 0.18,
-   "w1_pct": 4.56,
-   "m1_pct": 3.62
+   "last": 50106.46,
+   "d1_pct": 0.65,
+   "w1_pct": 4.57,
+   "m1_pct": 1.03
   },
   "rut": {
-   "last": 2674.49,
-   "d1_pct": -0.79,
-   "w1_pct": 3.44,
-   "m1_pct": 3.59
+   "last": 2688.78,
+   "d1_pct": 0.44,
+   "w1_pct": 3.15,
+   "m1_pct": 0.72
   },
   "gold": {
-   "last": 3603.3,
-   "d1_pct": -0.9,
-   "w1_pct": -3.61,
-   "m1_pct": 2.5
+   "last": 3618.6,
+   "d1_pct": 0.31,
+   "w1_pct": -0.56,
+   "m1_pct": -0.9
   },
   "wti": {
-   "last": 81.39,
-   "d1_pct": -0.67,
-   "w1_pct": 6.98,
-   "m1_pct": -3.08
+   "last": 81.29,
+   "d1_pct": -3.62,
+   "w1_pct": 3.77,
+   "m1_pct": 1.4
   },
   "btc": {
-   "last": 46699.0,
-   "d1_pct": 3.81,
-   "w1_pct": 5.57,
-   "m1_pct": -20.58
+   "last": 47984.0,
+   "d1_pct": 6.67,
+   "w1_pct": 8.48,
+   "m1_pct": -18.39
   },
   "dxy": {
-   "last": 106.41,
-   "d1_pct": 0.23,
-   "w1_pct": 0.65,
-   "m1_pct": 2.5
+   "last": 106.37,
+   "d1_pct": 0.25,
+   "w1_pct": -0.23,
+   "m1_pct": 1.97
   },
   "vix": {
-   "last": 16.37,
-   "d1_pct": -3.71,
-   "w1_pct": -35.55,
-   "m1_pct": -54.39
+   "last": 15.68,
+   "d1_pct": -9.63,
+   "w1_pct": -34.03,
+   "m1_pct": -41.1
   },
   "usdjpy": {
-   "last": 161.89,
-   "d1_pct": 0.13,
-   "w1_pct": 0.08,
-   "m1_pct": 1.37
+   "last": 161.61,
+   "d1_pct": -0.05,
+   "w1_pct": -0.11,
+   "m1_pct": 1.69
   },
   "tnx": {
-   "last": 5.04,
-   "d1_bp": 3,
-   "w1_bp": 20,
-   "m1_bp": 13
+   "last": 5.03,
+   "d1_bp": 2,
+   "w1_bp": 13,
+   "m1_bp": 11
   },
   "us02": {
-   "last": 4.86,
+   "last": 4.85,
    "d1_bp": 0,
-   "w1_bp": 19,
-   "m1_bp": 23
+   "w1_bp": 14,
+   "m1_bp": 22
   },
   "real10": {
-   "last": 2.87,
+   "last": 2.86,
    "d1_bp": 0,
-   "w1_bp": 10,
-   "m1_bp": 10
+   "w1_bp": 5,
+   "m1_bp": 7
   },
   "hy": {
    "last": 3.58,
@@ -116,7 +116,7 @@
    "prev_print": 3.72
   },
   "curve_2s10s_bp": 18,
-  "curve_2s10s_chg_1m_bp": -10,
+  "curve_2s10s_chg_1m_bp": -11,
   "absent": [],
   "rows": 251
  },
@@ -140,117 +140,117 @@
   }
  },
  "screener": {
-  "n_candidates": 344,
+  "n_candidates": 396,
   "top": [
+   {
+    "ticker": "BIP",
+    "industry": "Alternative power generation",
+    "trade_score": 69,
+    "atr14_pct": 2.57,
+    "mcap_B": 16.75,
+    "breakout": true,
+    "days_on_list": 31,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 104,
+    "dollar_vol_M": 160.5,
+    "stop_pct_2_5atr": 6.42
+   },
    {
     "ticker": "SHOP",
     "industry": "Miscellaneous commercial services",
     "trade_score": 68,
-    "atr14_pct": 5.1,
+    "atr14_pct": 5.07,
     "mcap_B": 140.12,
     "breakout": true,
-    "days_on_list": 69,
+    "days_on_list": 70,
     "profitability": "marginal",
     "pos_vs_high": 0.0,
     "surge": 113,
-    "dollar_vol_M": 2672.1,
-    "stop_pct_2_5atr": 12.75
-   },
-   {
-    "ticker": "BIP",
-    "industry": "Alternative power generation",
-    "trade_score": 67,
-    "atr14_pct": 2.51,
-    "mcap_B": 16.75,
-    "breakout": true,
-    "days_on_list": 30,
-    "profitability": "marginal",
-    "pos_vs_high": 0.0,
-    "surge": 104,
-    "dollar_vol_M": 164.9,
-    "stop_pct_2_5atr": 6.27
+    "dollar_vol_M": 2802.6,
+    "stop_pct_2_5atr": 12.68
    },
    {
     "ticker": "FOX",
     "industry": "Broadcasting",
     "trade_score": 67,
-    "atr14_pct": 2.62,
+    "atr14_pct": 2.58,
     "mcap_B": 19.76,
     "breakout": false,
-    "days_on_list": 100,
+    "days_on_list": 101,
     "profitability": "profitable",
-    "pos_vs_high": -0.6,
+    "pos_vs_high": -1.1,
     "surge": 52,
-    "dollar_vol_M": 77.7,
-    "stop_pct_2_5atr": 6.55
+    "dollar_vol_M": 76.6,
+    "stop_pct_2_5atr": 6.45
    },
    {
     "ticker": "AHR",
     "industry": "Real estate investment trusts",
-    "trade_score": 65,
-    "atr14_pct": 2.16,
+    "trade_score": 66,
+    "atr14_pct": 2.05,
     "mcap_B": 9.84,
     "breakout": false,
-    "days_on_list": 136,
+    "days_on_list": 137,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 32,
-    "dollar_vol_M": 214.9,
-    "stop_pct_2_5atr": 5.4
+    "dollar_vol_M": 218.9,
+    "stop_pct_2_5atr": 5.12
    },
    {
     "ticker": "ARDT",
     "industry": "Hospital/Nursing management",
-    "trade_score": 65,
-    "atr14_pct": 3.54,
+    "trade_score": 66,
+    "atr14_pct": 3.39,
     "mcap_B": 1.29,
     "breakout": false,
-    "days_on_list": 24,
+    "days_on_list": 25,
     "profitability": "unknown",
-    "pos_vs_high": -0.4,
+    "pos_vs_high": 0.0,
     "surge": 28,
-    "dollar_vol_M": 16.4,
-    "stop_pct_2_5atr": 8.85
+    "dollar_vol_M": 16.1,
+    "stop_pct_2_5atr": 8.47
    },
    {
     "ticker": "SILA",
     "industry": "Real estate investment trusts",
-    "trade_score": 65,
+    "trade_score": 66,
     "mcap_B": 1.68,
     "breakout": false,
-    "days_on_list": 136,
+    "days_on_list": 137,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 15,
     "dollar_vol_M": 26.2
    },
    {
-    "ticker": "CDNA",
-    "industry": "Medical specialties",
-    "trade_score": 63,
-    "atr14_pct": 5.46,
-    "mcap_B": 1.29,
+    "ticker": "DIS",
+    "industry": "Movies/Entertainment",
+    "trade_score": 65,
+    "atr14_pct": 1.95,
+    "mcap_B": 177.91,
     "breakout": false,
-    "days_on_list": 127,
-    "profitability": "profitable",
-    "pos_vs_high": -2.2,
-    "surge": 51,
-    "dollar_vol_M": 149.2,
-    "stop_pct_2_5atr": 13.65
-   },
-   {
-    "ticker": "PGNY",
-    "industry": "Miscellaneous commercial services",
-    "trade_score": 63,
-    "atr14_pct": 2.79,
-    "mcap_B": 2.06,
-    "breakout": false,
-    "days_on_list": 136,
+    "days_on_list": 52,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
-    "surge": 19,
-    "dollar_vol_M": 42.7,
-    "stop_pct_2_5atr": 6.97
+    "surge": 55,
+    "dollar_vol_M": 1730.7,
+    "stop_pct_2_5atr": 4.88
+   },
+   {
+    "ticker": "RELY",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 65,
+    "atr14_pct": 4.34,
+    "mcap_B": 4.35,
+    "breakout": false,
+    "days_on_list": 132,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 29,
+    "dollar_vol_M": 96.7,
+    "stop_pct_2_5atr": 10.85
    }
   ],
   "leaning": [],
@@ -449,12 +449,12 @@
   ],
   "note": null,
   "congress_status": {
-   "written": "2026-12-23",
+   "written": "2026-12-24",
    "dropped_impossible_dates": 0,
    "sources": {
     "House Clerk PTR": {
      "rows": 13163,
-     "last_30d": 143,
+     "last_30d": 137,
      "newest_tx": "2026-12-17",
      "newest_filed": "2026-12-22"
     },
@@ -498,23 +498,16 @@
   "over_cap": false
  },
  "news": {
-  "date": "2026-12-22",
-  "asof": "2026-12-23 17:02 UTC",
-  "headline": "Chip curbs end the four-day rally \u2014 and oil jumps 3% as tankers burn near Hormuz",
-  "standfirst": "The Nasdaq fell 1.08% and the S&P 0.42% as Congress sent Trump a chip export bill and Nvidia fell 4.60%. February WTI rose 3.27% to $84.34. The book is flat; Q4 -2.39, all realised.",
+  "date": "2026-12-23",
+  "asof": "2026-12-24 05:21 UTC",
+  "headline": "The Dow tops 50,000 despite hot inflation \u2014 as oil drops 3.6% on Trump's Iran comments",
+  "standfirst": "The Dow closed above 50,000 for the first time, the S&P rose 0.82% and the Nasdaq 1.14%, even as core PCE hit 3.4%. February WTI fell 3.62% to $81.29. The book is flat; Q4 -2.39, all realised.",
   "themes": [
    {
     "kicker": "What's next",
-    "right": "PCE, then the holiday",
-    "title": "Inflation data on Wednesday",
+    "right": "a half day, then Christmas",
+    "title": "One short session left this week",
     "items": [
-     {
-      "tone": "c-cb",
-      "tag": "PCE",
-      "html": "<b>Core PCE and final GDP</b>",
-      "when": "Wed \u00b7 2026-12-23",
-      "kind": "calendar"
-     },
      {
       "tone": "c-cb",
       "tag": "EARLY",
@@ -528,40 +521,47 @@
       "html": "<b>US markets closed for Christmas</b>",
       "when": "Fri \u00b7 2026-12-25",
       "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "Q4",
+      "html": "<b>Last trading day of Q4</b>",
+      "when": "Thu \u00b7 2026-12-31",
+      "kind": "calendar"
      }
     ],
-    "note": "<b>Core PCE and the final GDP reading come at 8:30 a.m. ET on Wednesday</b>, along with the weekly EIA oil report. Markets close at 1 p.m. on Thursday and stay shut on Friday."
+    "note": "<b>Markets close at 1 p.m. ET on Thursday</b> and stay shut on Friday. The next brief, covering Thursday, arrives on Saturday with the week's review. Q4 ends with the session on Thursday 31 December."
    }
   ],
-  "ondeck": "<b>Core PCE and the final GDP reading come at 8:30 a.m. ET on Wednesday</b>, along with the weekly EIA oil report. Markets close at 1 p.m. on Thursday and stay shut on Friday.",
+  "ondeck": "<b>Markets close at 1 p.m. ET on Thursday</b> and stay shut on Friday. The next brief, covering Thursday, arrives on Saturday with the week's review. Q4 ends with the session on Thursday 31 December.",
   "note": null
  },
  "provenance": {
   "macro": {
-   "asof": "2026-12-23 17:01 UTC",
+   "asof": "2026-12-24 05:20 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2026-12-23 17:02 UTC",
+   "asof": "2026-12-24 05:21 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2026-12-23 17:15 UTC",
+   "asof": "2026-12-24 05:41 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2026-12-23 17:23 UTC",
+   "asof": "2026-12-24 05:50 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2026-12-23 17:21 UTC",
+   "asof": "2026-12-24 05:48 UTC",
    "status": {
-    "written": "2026-12-23",
+    "written": "2026-12-24",
     "dropped_impossible_dates": 0,
     "sources": {
      "House Clerk PTR": {
       "rows": 13163,
-      "last_30d": 143,
+      "last_30d": 137,
       "newest_tx": "2026-12-17",
       "newest_filed": "2026-12-22"
      },
@@ -584,19 +584,19 @@
    }
   },
   "wire": {
-   "asof": "2026-12-23 17:02 UTC"
+   "asof": "2026-12-24 05:21 UTC"
   }
  },
  "missing": [],
  "changed": {
   "first_pack": false,
-  "prev_date": "2026-12-22",
+  "prev_date": "2026-12-23",
   "changes": [
    {
     "kind": "screener",
     "what": "new in the top setups",
     "was": null,
-    "now": "AHR, SILA",
+    "now": "DIS, RELY",
     "why": "names the engine ranked highest that were not there yesterday"
    }
   ]

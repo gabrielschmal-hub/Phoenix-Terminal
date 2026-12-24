@@ -1,4050 +1,1332 @@
 {
- "asof": "2026-12-23 17:45 UTC",
+ "asof": "2026-12-24 06:17 UTC",
  "latest": {
-  "run": "2026-12-23 17:45 UTC",
-  "count": 2841,
+  "run": "2026-12-24 06:17 UTC",
+  "count": 62,
   "by_source": {
-   "House Clerk PTR": 2814,
-   "SEC Form 4": 27
+   "SEC Form 4": 62
   },
   "top_members": [
    [
-    "Lucia Kay Ms McBath",
-    2769
+    "Kurtz George (Director, PRESIDENT AND CEO)",
+    16
    ],
    [
-    "Kevin Hern",
-    44
+    "McKinnon Todd (Director, Chief Executive Officer)",
+    8
    ],
    [
-    "Clarke Teresa Hillary (Director)",
-    15
+    "Desale Pravin (SVP, R&amp;D)",
+    8
    ],
    [
-    "Dowling Ruth T (EVP, Chief Admin Ofr, GC &amp; Sec)",
+    "Feanny Tracy Ann (SVP, General Counsel)",
+    8
+   ],
+   [
+    "Pursley James (President)",
     4
    ],
    [
-    "Byron Donalds",
-    1
+    "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+    4
    ],
    [
-    "Yuan Lipen (VP)",
-    1
+    "QUERY KENNETH REX (Executive Vice President)",
+    3
    ],
    [
-    "Hsu Kuo-Chin (VP)",
-    1
-   ],
-   [
-    "Font Juan (SVP, Pres. &amp; CEO, CoreSite)",
-    1
+    "Warden Robert G (Director)",
+    2
    ]
   ],
   "rows": [
    {
     "source": "SEC Form 4",
-    "member": "Yuan Lipen (VP)",
-    "ticker": "TSM",
-    "side": "buy",
+    "member": "Newstead Jennifer (SVP, GC and Government Affairs)",
+    "ticker": "AAPL",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "$855,699",
+    "shares": 2480.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kleinerman Christian (EVP, Product Management)",
+    "ticker": "SNOW",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "$768,923",
+    "shares": 2621.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Raghunathan Vivek (SVP, Engineering)",
+    "ticker": "SNOW",
+    "side": "sell",
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "$2,009,504",
+    "shares": 6700.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Hunter Mark William (CHIEF ACCOUNTING OFFICER)",
+    "ticker": "BETA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "$16,635",
+    "shares": 1065.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
     "date": "2026-12-22",
     "reported": "2026-12-23",
     "amount": "",
+    "shares": 1792.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 2130.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 526.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 823.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 683.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 1298.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 2637.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McKinnon Todd (Director, Chief Executive Officer)",
+    "ticker": "OKTA",
+    "side": "sell",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 449.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Pursley James (President)",
+    "ticker": "HNGE",
+    "side": "sell",
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 2088.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Pursley James (President)",
+    "ticker": "HNGE",
+    "side": "sell",
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 7286.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Pursley James (President)",
+    "ticker": "HNGE",
+    "side": "sell",
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 15526.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Pursley James (President)",
+    "ticker": "HNGE",
+    "side": "sell",
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "$13,351",
+    "shares": 100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Foster Mark E. (EVP, GC &amp; Secretary)",
+    "ticker": "AHR",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-23",
+    "amount": "$64,940",
     "shares": 1000.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Hsu Kuo-Chin (VP)",
-    "ticker": "TSM",
-    "side": "buy",
+    "member": "Weiler Kathy Johnson (Director)",
+    "ticker": "AXGN",
+    "side": "sell",
     "date": "2026-12-21",
     "reported": "2026-12-23",
-    "amount": "$107,700",
-    "shares": 300.0
+    "amount": "",
+    "shares": 21826.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Byron Donalds",
-    "ticker": "DXCM",
-    "side": "buy",
-    "date": "2026-11-10",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "DXCM",
-    "side": "sell",
-    "date": "2024-09-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "DXCM",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ASML",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "sell",
-    "date": "2025-02-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "sell",
-    "date": "2025-12-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "buy",
-    "date": "2025-08-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "buy",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "sell",
-    "date": "2025-01-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "sell",
-    "date": "2024-09-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ASML",
-    "side": "buy",
-    "date": "2024-12-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "BOKF",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "BOKF",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CDNS",
-    "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "buy",
-    "date": "2025-04-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "sell",
-    "date": "2026-05-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "sell",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CDNS",
-    "side": "sell",
-    "date": "2026-09-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CVX",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CVX",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CVX",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CVX",
-    "side": "buy",
-    "date": "2020-10-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CVX",
-    "side": "sell",
-    "date": "2020-01-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CVX",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CVX",
-    "side": "buy",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "KO",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "KO",
-    "side": "sell",
-    "date": "2025-07-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "KO",
-    "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "KO",
-    "side": "buy",
-    "date": "2020-06-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "KO",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2025-06-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2026-05-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2026-09-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "COST",
-    "side": "sell",
-    "date": "2026-10-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CSX",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CSX",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CSX",
-    "side": "sell",
-    "date": "2025-12-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CSX",
-    "side": "buy",
-    "date": "2025-06-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CMI",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "CMI",
-    "side": "sell",
-    "date": "2026-12-14",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CMI",
-    "side": "buy",
-    "date": "2025-12-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CMI",
-    "side": "buy",
-    "date": "2025-08-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CMI",
-    "side": "sell",
-    "date": "2026-07-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CMI",
-    "side": "sell",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "CMI",
-    "side": "buy",
-    "date": "2026-04-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ETN",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ETN",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "sell",
-    "date": "2024-05-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "sell",
-    "date": "2024-09-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "buy",
-    "date": "2023-03-10",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "buy",
-    "date": "2025-04-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ETN",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2025-04-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-02-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2025-12-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2025-03-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2025-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2020-10-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2020-09-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2025-08-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2023-03-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2023-09-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2020-01-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2020-05-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2024-11-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2024-09-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2024-06-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2024-05-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "buy",
-    "date": "2024-02-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-07-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-04-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
-    "side": "sell",
-    "date": "2026-03-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
+    "source": "SEC Form 4",
+    "member": "Saha Anurag (CHIEF ACCOUNTING OFFICER)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-10-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "$1,554,357",
+    "shares": 6062.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "XOM",
+    "source": "SEC Form 4",
+    "member": "Sentonas Michael (PRESIDENT)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "$12,528,193",
+    "shares": 48860.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "HD",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 1317.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "buy",
-    "date": "2020-05-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "sell",
-    "date": "2020-06-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "buy",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "HD",
-    "side": "buy",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-12-11",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2026-01-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2026-02-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2022-10-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2022-02-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2022-03-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2022-09-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2022-04-28",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2022-07-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2024-08-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-05-27",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2026-04-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "buy",
-    "date": "2026-08-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-07-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "INTC",
-    "side": "sell",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-12-14",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2024-10-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2024-06-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-04-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2025-01-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2020-05-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2020-06-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-07-03",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-07-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2025-02-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-10-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-12-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-12-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-04-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2025-04-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-01-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-02-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2026-09-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2026-03-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2026-04-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2026-04-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "sell",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "JPM",
-    "side": "buy",
-    "date": "2026-10-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "LOW",
-    "side": "sell",
-    "date": "2026-12-14",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "LOW",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2024-07-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2024-04-29",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2020-05-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "LOW",
-    "side": "buy",
-    "date": "2026-10-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "OGE",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "OGE",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "OKE",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "OKE",
-    "side": "buy",
-    "date": "2026-09-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "OKE",
-    "side": "sell",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ORLY",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ORLY",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ORLY",
-    "side": "buy",
-    "date": "2023-05-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ORLY",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "PSX",
-    "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "PWR",
-    "side": "sell",
-    "date": "2026-12-14",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "sell",
-    "date": "2025-02-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2025-12-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "sell",
-    "date": "2025-08-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "sell",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "buy",
-    "date": "2025-04-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 3067.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
-    "side": "buy",
-    "date": "2023-03-27",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 4249.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 4956.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-03-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 1140.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "PWR",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-05-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 50543.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ROK",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-12-14",
-    "reported": "2026-12-22",
-    "amount": "$100,001 - $250,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 6210.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ROK",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$100,001 - $250,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 2640.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "ROK",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$100,001 - $250,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ROK",
-    "side": "buy",
-    "date": "2023-06-29",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ROK",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ROK",
-    "side": "buy",
-    "date": "2023-06-15",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 518.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "STX",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 100.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "STX",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-05-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-04-28",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-04-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-03-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-10-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "STX",
-    "side": "buy",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "TXN",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "TXN",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-12-11",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "TJX",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-11-27",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
+    "source": "SEC Form 4",
+    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2025-06-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 0.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
+    "source": "SEC Form 4",
+    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2025-05-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
-    "side": "buy",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
-    "side": "buy",
-    "date": "2023-09-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 13049.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
+    "source": "SEC Form 4",
+    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2024-09-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 5114.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "TJX",
+    "source": "SEC Form 4",
+    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-05-27",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "",
+    "shares": 14879.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "V",
+    "source": "SEC Form 4",
+    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+    "ticker": "CRWD",
     "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "date": "2026-12-21",
+    "reported": "2026-12-23",
+    "amount": "$180,831",
+    "shares": 700.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "V",
+    "source": "SEC Form 4",
+    "member": "QUERY KENNETH REX (Executive Vice President)",
+    "ticker": "NUE",
     "side": "sell",
-    "date": "2026-11-30",
+    "date": "2026-12-21",
     "reported": "2026-12-22",
     "amount": "",
-    "asset_type": "Stock"
+    "shares": 4483.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2025-12-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2024-12-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2024-11-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
+    "source": "SEC Form 4",
+    "member": "QUERY KENNETH REX (Executive Vice President)",
+    "ticker": "NUE",
     "side": "sell",
-    "date": "2020-04-16",
+    "date": "2026-12-21",
     "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "amount": "",
+    "shares": 2292.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "V",
+    "source": "SEC Form 4",
+    "member": "QUERY KENNETH REX (Executive Vice President)",
+    "ticker": "NUE",
     "side": "sell",
-    "date": "2026-05-14",
+    "date": "2026-12-21",
     "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "amount": "",
+    "shares": 725.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "WMT",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "WMT",
+    "source": "SEC Form 4",
+    "member": "Warden Robert G (Director)",
+    "ticker": "AER",
     "side": "sell",
     "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 8141.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WMT",
-    "side": "buy",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "WELL",
+    "source": "SEC Form 4",
+    "member": "Warden Robert G (Director)",
+    "ticker": "AER",
     "side": "sell",
     "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 4459.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "WELL",
-    "side": "sell",
-    "date": "2026-11-30",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "buy",
-    "date": "2025-12-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "buy",
-    "date": "2026-01-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "sell",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "buy",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "buy",
-    "date": "2026-01-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "sell",
-    "date": "2026-06-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "WELL",
-    "side": "buy",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Kevin Hern",
-    "ticker": "WMB",
+    "source": "SEC Form 4",
+    "member": "LAWRENCE JAMES A (Director)",
+    "ticker": "AER",
     "side": "sell",
     "date": "2026-12-17",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 10400.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "buy",
-    "date": "2023-05-03",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "sell",
-    "date": "2023-06-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "buy",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "sell",
-    "date": "2025-07-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "buy",
-    "date": "2025-01-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "buy",
-    "date": "2025-02-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "MMM",
-    "side": "buy",
-    "date": "2026-10-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AOS",
-    "side": "buy",
-    "date": "2026-08-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABT",
-    "side": "sell",
-    "date": "2026-05-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABT",
-    "side": "buy",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABT",
-    "side": "buy",
-    "date": "2023-01-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABT",
-    "side": "buy",
-    "date": "2026-07-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABT",
-    "side": "buy",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "buy",
-    "date": "2023-08-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "buy",
-    "date": "2023-12-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "buy",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "sell",
-    "date": "2025-06-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "buy",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABBV",
-    "side": "buy",
-    "date": "2026-09-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ANF",
-    "side": "sell",
-    "date": "2025-06-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ANF",
-    "side": "sell",
-    "date": "2026-09-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ANF",
-    "side": "buy",
-    "date": "2026-08-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2026-02-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2025-11-03",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2025-10-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "sell",
-    "date": "2024-07-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "sell",
-    "date": "2024-07-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "sell",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2026-07-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ACN",
-    "side": "buy",
-    "date": "2026-11-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ATVI",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ATVI",
-    "side": "sell",
-    "date": "2023-10-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ATVI",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AYI",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AYI",
-    "side": "sell",
-    "date": "2025-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AYI",
-    "side": "buy",
-    "date": "2026-04-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "sell",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "sell",
-    "date": "2026-01-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "buy",
-    "date": "2024-02-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "buy",
-    "date": "2024-01-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "sell",
-    "date": "2024-04-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "sell",
-    "date": "2023-03-10",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ADBE",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "sell",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-02-27",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-03-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "sell",
-    "date": "2026-05-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-06-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-08-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-07-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-11-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-10-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2025-10-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMD",
-    "side": "buy",
-    "date": "2026-01-26",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMG",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AMG",
-    "side": "sell",
-    "date": "2024-07-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AFRM",
-    "side": "buy",
-    "date": "2025-07-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AFRM",
-    "side": "sell",
-    "date": "2026-02-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AFRM",
-    "side": "buy",
-    "date": "2026-02-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AFRM",
-    "side": "buy",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AFL",
-    "side": "buy",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "A",
-    "side": "buy",
-    "date": "2023-10-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "A",
-    "side": "sell",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AGNC",
-    "side": "sell",
-    "date": "2025-07-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "AGNC",
-    "side": "buy",
-    "date": "2025-05-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "sell",
-    "date": "2024-12-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "sell",
-    "date": "2024-07-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "sell",
-    "date": "2024-06-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "sell",
-    "date": "2024-11-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ABNB",
-    "side": "buy",
-    "date": "2026-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "sell",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "sell",
-    "date": "2025-05-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "sell",
-    "date": "2025-06-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "sell",
-    "date": "2024-11-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "EADSY",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALB",
-    "side": "buy",
-    "date": "2023-03-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALB",
-    "side": "sell",
-    "date": "2023-05-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALB",
-    "side": "buy",
-    "date": "2026-08-20",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "BABAF",
-    "side": "sell",
-    "date": "2024-04-29",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALSN",
-    "side": "buy",
-    "date": "2025-08-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALSN",
-    "side": "buy",
-    "date": "2025-10-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALSN",
-    "side": "sell",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALNY",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALNY",
-    "side": "buy",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALNY",
-    "side": "sell",
-    "date": "2026-08-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALNY",
-    "side": "buy",
-    "date": "2026-09-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "ALNY",
-    "side": "sell",
-    "date": "2026-11-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-09-06",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-08-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-07-03",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-07-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-04-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2024-11-13",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2024-05-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2024-06-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2024-07-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2023-05-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2023-06-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-09-08",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$15,001 - $50,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-09-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2023-08-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2023-08-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2022-04-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-10-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-11-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-11-19",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-02-21",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-03-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "sell",
-    "date": "2025-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-08-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-01-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-01-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2025-01-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2020-08-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2025-06-04",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 700.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2025-04-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 600.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2025-04-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 2098.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-09-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 3472.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 1782.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-06-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 4733.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2026-05-27",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-09-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOGL",
-    "side": "buy",
-    "date": "2026-06-02",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2022-08-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2020-03-05",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 3376.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Desale Pravin (SVP, R&amp;D)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2020-04-16",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2022-03-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2023-09-11",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2025-07-25",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2025-07-03",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 209.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2025-07-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2023-02-01",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 400.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2023-01-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2023-02-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-06-23",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 200.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-05-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-05-12",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-04-17",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-04-28",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 1600.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-04-14",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-04-24",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-06-09",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
-   },
-   {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
-    "side": "buy",
-    "date": "2026-06-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 1934.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-07-31",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 1200.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-07-07",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 3200.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-07-22",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 1800.0
    },
    {
-    "source": "House Clerk PTR",
-    "member": "Lucia Kay Ms McBath",
-    "ticker": "GOOG",
+    "source": "SEC Form 4",
+    "member": "Feanny Tracy Ann (SVP, General Counsel)",
+    "ticker": "LSCC",
     "side": "sell",
-    "date": "2026-06-30",
-    "reported": "2026-12-22",
-    "amount": "$1,001 - $15,000",
-    "asset_type": "Stock"
+    "date": "2026-12-18",
+    "reported": "2026-12-21",
+    "amount": "",
+    "shares": 200.0
    }
   ]
  },
  "history": [
+  {
+   "run": "2026-12-24 06:17 UTC",
+   "count": 62,
+   "by_source": {
+    "SEC Form 4": 62
+   },
+   "top_members": [
+    [
+     "Kurtz George (Director, PRESIDENT AND CEO)",
+     16
+    ],
+    [
+     "McKinnon Todd (Director, Chief Executive Officer)",
+     8
+    ],
+    [
+     "Desale Pravin (SVP, R&amp;D)",
+     8
+    ],
+    [
+     "Feanny Tracy Ann (SVP, General Counsel)",
+     8
+    ],
+    [
+     "Pursley James (President)",
+     4
+    ],
+    [
+     "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+     4
+    ],
+    [
+     "QUERY KENNETH REX (Executive Vice President)",
+     3
+    ],
+    [
+     "Warden Robert G (Director)",
+     2
+    ]
+   ],
+   "rows": [
+    {
+     "source": "SEC Form 4",
+     "member": "Newstead Jennifer (SVP, GC and Government Affairs)",
+     "ticker": "AAPL",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "$855,699",
+     "shares": 2480.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kleinerman Christian (EVP, Product Management)",
+     "ticker": "SNOW",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "$768,923",
+     "shares": 2621.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Raghunathan Vivek (SVP, Engineering)",
+     "ticker": "SNOW",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "$2,009,504",
+     "shares": 6700.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Hunter Mark William (CHIEF ACCOUNTING OFFICER)",
+     "ticker": "BETA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "$16,635",
+     "shares": 1065.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 1792.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 2130.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 526.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 823.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 683.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 1298.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 2637.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McKinnon Todd (Director, Chief Executive Officer)",
+     "ticker": "OKTA",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 449.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Pursley James (President)",
+     "ticker": "HNGE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 2088.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Pursley James (President)",
+     "ticker": "HNGE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 7286.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Pursley James (President)",
+     "ticker": "HNGE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 15526.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Pursley James (President)",
+     "ticker": "HNGE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "$13,351",
+     "shares": 100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Foster Mark E. (EVP, GC &amp; Secretary)",
+     "ticker": "AHR",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-23",
+     "amount": "$64,940",
+     "shares": 1000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Weiler Kathy Johnson (Director)",
+     "ticker": "AXGN",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 21826.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Saha Anurag (CHIEF ACCOUNTING OFFICER)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "$1,554,357",
+     "shares": 6062.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Sentonas Michael (PRESIDENT)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "$12,528,193",
+     "shares": 48860.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 1317.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 3067.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 4249.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 4956.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 1140.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 50543.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 6210.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 2640.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 518.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 13049.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 5114.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 14879.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
+     "ticker": "CRWD",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-23",
+     "amount": "$180,831",
+     "shares": 700.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "QUERY KENNETH REX (Executive Vice President)",
+     "ticker": "NUE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-22",
+     "amount": "",
+     "shares": 4483.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "QUERY KENNETH REX (Executive Vice President)",
+     "ticker": "NUE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-22",
+     "amount": "",
+     "shares": 2292.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "QUERY KENNETH REX (Executive Vice President)",
+     "ticker": "NUE",
+     "side": "sell",
+     "date": "2026-12-21",
+     "reported": "2026-12-22",
+     "amount": "",
+     "shares": 725.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Warden Robert G (Director)",
+     "ticker": "AER",
+     "side": "sell",
+     "date": "2026-12-17",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 8141.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Warden Robert G (Director)",
+     "ticker": "AER",
+     "side": "sell",
+     "date": "2026-12-17",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 4459.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "LAWRENCE JAMES A (Director)",
+     "ticker": "AER",
+     "side": "sell",
+     "date": "2026-12-17",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 10400.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 700.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 600.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 2098.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 3472.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 1782.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 4733.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 3376.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Desale Pravin (SVP, R&amp;D)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 209.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 400.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 1600.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 1934.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 1200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 3200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 1800.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Feanny Tracy Ann (SVP, General Counsel)",
+     "ticker": "LSCC",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-21",
+     "amount": "",
+     "shares": 200.0
+    }
+   ]
+  },
   {
    "run": "2026-12-23 17:45 UTC",
    "count": 2841,
@@ -26573,1120 +23855,6 @@
      "reported": "2026-06-26",
      "amount": "$114,040",
      "shares": 2851.0
-    }
-   ]
-  },
-  {
-   "run": "2026-12-08 05:38 UTC",
-   "count": 107,
-   "by_source": {
-    "House Clerk PTR": 3,
-    "SEC Form 4": 104
-   },
-   "top_members": [
-    [
-     "Hoge Stephen (President)",
-     13
-    ],
-    [
-     "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     11
-    ],
-    [
-     "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     10
-    ],
-    [
-     "Cohen Ariel M. (Director, Chairperson and CEO)",
-     8
-    ],
-    [
-     "Janmohamed Arif (Director)",
-     8
-    ],
-    [
-     "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     8
-    ],
-    [
-     "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     5
-    ],
-    [
-     "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     5
-    ]
-   ],
-   "rows": [
-    {
-     "source": "SEC Form 4",
-     "member": "Keeney Adam (Head of Corporate Development)",
-     "ticker": "BIIB",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$446,600",
-     "shares": 1450.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "LEVIN DANIEL J (Director)",
-     "ticker": "BOX",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 62500.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SHANE STEVEN R (Director)",
-     "ticker": "SAIC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$609,960",
-     "shares": 3588.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SHANE STEVEN R (Director)",
-     "ticker": "SAIC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$2,040",
-     "shares": 12.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SCHROCK IMAN AJ (President)",
-     "ticker": "GCT",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$216,244",
-     "shares": 3000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     "ticker": "PAYC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 4701.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     "ticker": "PAYC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 12835.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     "ticker": "PAYC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 22540.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     "ticker": "PAYC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 8932.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Richison Chad R. (Director, CEO and Chairman, 10% owner)",
-     "ticker": "PAYC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 992.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Sindicich Michael Eric (President)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 258223.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Sindicich Michael Eric (President)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 11319.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 31760.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "FRANKEL ADAM B (General Counsel)",
-     "ticker": "CHYM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$288,000",
-     "shares": 8000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Anevski Peter (Director, CHIEF EXECUTIVE OFFICER)",
-     "ticker": "PGNY",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 5139.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Swartz Allison (EVP, GC)",
-     "ticker": "PGNY",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-07",
-     "amount": "$33,315",
-     "shares": 917.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Swartz Allison (EVP, GC)",
-     "ticker": "PGNY",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$16,937",
-     "shares": 458.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 4202.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 3760.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 21438.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 7367.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 3792.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Doraiswamy Vinayak (Chief Scientific Officer)",
-     "ticker": "ATRC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "$396,000",
-     "shares": 6000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Metanes Abdallah (VP of the Intra-Asia BU)",
-     "ticker": "ZIM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Lloyd Doggett",
-     "ticker": "PG",
-     "side": "buy",
-     "date": "2026-11-16",
-     "reported": "2026-12-04",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Mike Kelly",
-     "ticker": "MCD",
-     "side": "sell",
-     "date": "2026-11-12",
-     "reported": "2026-12-04",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Greg Steube",
-     "ticker": "PNFP",
-     "side": "sell",
-     "date": "2026-10-29",
-     "reported": "2026-12-04",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 108675.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 165765.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 99592.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 53870.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 21259.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 60722.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 77035.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 117114.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 127843.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 29361.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 49367.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 3575.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Hoge Stephen (President)",
-     "ticker": "MRNA",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 3253.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Creamer Victoria L (EVP &amp; Chief People Officer)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Girshick Birgit (Director, Chief Executive Officer)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "King Ryan A (Director, Co-Founder)",
-     "ticker": "CHYM",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 357579.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "KASBAR MICHAEL J (Director, Executive Chairman)",
-     "ticker": "WKC",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 10000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Elimelech Arik (EVP HR &amp; Organization)",
-     "ticker": "ZIM",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-12-01",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 474139.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-12-01",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 33991.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 229742.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 69955.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Akradi Bahram (Director, FOUNDER &amp; CEO)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 303.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-01",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 19505.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-01",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 272.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 28361.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 323.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 10946.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Murray Jason Hulse (Director, Co-Founder, CEO &amp; Chairman, 10% owner)",
-     "ticker": "PACS",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-03",
-     "amount": "",
-     "shares": 20034.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kuhn Thomas R. (Director)",
-     "ticker": "ATEX",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-02",
-     "amount": "$425,000",
-     "shares": 5000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Caldwell Jonathan L. (Chief People Officer)",
-     "ticker": "VVV",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-02",
-     "amount": "",
-     "shares": 6792.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Creamer Victoria L (EVP &amp; Chief People Officer)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-11-27",
-     "reported": "2026-12-01",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Creamer Victoria L (EVP &amp; Chief People Officer)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-11-27",
-     "reported": "2026-12-01",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Andrews Nancy C (Director)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-11-27",
-     "reported": "2026-12-01",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Singh Ritadhwaja Jebens (EVP &amp; CHIEF DIGITAL OFFICER)",
-     "ticker": "LTH",
-     "side": "sell",
-     "date": "2026-11-27",
-     "reported": "2026-12-01",
-     "amount": "$11,056,032",
-     "shares": 230334.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Arnold Colleen (President - Aqua)",
-     "ticker": "WTRG",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-01",
-     "amount": "$150,800",
-     "shares": 3250.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Ball Titus B. (Principal Accounting Officer)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-11-25",
-     "reported": "2026-11-30",
-     "amount": "$200,654",
-     "shares": 484.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Caldwell Jonathan L. (Chief People Officer)",
-     "ticker": "VVV",
-     "side": "sell",
-     "date": "2026-11-25",
-     "reported": "2026-11-30",
-     "amount": "$100,443",
-     "shares": 2653.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Caldwell Jonathan L. (Chief People Officer)",
-     "ticker": "VVV",
-     "side": "sell",
-     "date": "2026-11-27",
-     "reported": "2026-11-30",
-     "amount": "$23,071",
-     "shares": 594.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Girshick Birgit (Director, Chief Executive Officer)",
-     "ticker": "CRL",
-     "side": "sell",
-     "date": "2026-11-23",
-     "reported": "2026-11-25",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-11-02",
-     "reported": "2026-11-03",
-     "amount": "",
-     "shares": 8033.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Sindicich Michael Eric (President)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-09-21",
-     "reported": "2026-09-23",
-     "amount": "$190,978",
-     "shares": 8977.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Twig Ilan Ezra (Director, Chief Technology Officer)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-09-21",
-     "reported": "2026-09-23",
-     "amount": "$766,719",
-     "shares": 36040.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-09-21",
-     "reported": "2026-09-23",
-     "amount": "$1,077,469",
-     "shares": 50647.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-08-27",
-     "reported": "2026-08-31",
-     "amount": "",
-     "shares": 168378.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-08-27",
-     "reported": "2026-08-31",
-     "amount": "",
-     "shares": 75000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-08-27",
-     "reported": "2026-08-31",
-     "amount": "",
-     "shares": 75000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-08-27",
-     "reported": "2026-08-31",
-     "amount": "",
-     "shares": 75000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Arnold Colleen (President - Aqua)",
-     "ticker": "WTRG",
-     "side": "sell",
-     "date": "2026-08-07",
-     "reported": "2026-08-11",
-     "amount": "$112,915",
-     "shares": 2855.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd.; Lightspeed Management Company, L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-07-08",
-     "reported": "2026-07-09",
-     "amount": "",
-     "shares": 8983.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-07-08",
-     "reported": "2026-07-09",
-     "amount": "",
-     "shares": 8983.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd.; Lightspeed Management Company, L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-07-01",
-     "reported": "2026-07-02",
-     "amount": "",
-     "shares": 10569.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-07-01",
-     "reported": "2026-07-02",
-     "amount": "",
-     "shares": 10569.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Sindicich Michael Eric (President)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-22",
-     "reported": "2026-06-23",
-     "amount": "",
-     "shares": 2176.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Twig Ilan Ezra (Director, Chief Technology Officer)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-22",
-     "reported": "2026-06-23",
-     "amount": "",
-     "shares": 24726.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Cohen Ariel M. (Director, Chairperson and CEO)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-22",
-     "reported": "2026-06-23",
-     "amount": "",
-     "shares": 41530.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-16",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 398546.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 47984.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 29339.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-16",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 398546.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 47984.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 29339.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-16",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 398546.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 47984.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-17",
-     "reported": "2026-06-18",
-     "amount": "",
-     "shares": 29339.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 197748.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 822069.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 83.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 573572.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Janmohamed Arif (Director)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 430659.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 197748.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 822069.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 83.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 573572.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners Select II, L.P.; Lightspeed General Partner Select II, L.P.; Lightspeed Ultimate General Partner Select II, Ltd.; LIGHTSPEED VENTURE PARTNERS SELECT III, L.P.; Lightspeed General Partner Select III, L.P.; Lightspeed Ultimate General Partner Select III, Ltd. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 430659.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 197748.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 822069.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-12",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 83.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 573572.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lightspeed Venture Partners X, L.P.; Lightspeed Affiliates X, L.P.; Lightspeed General Partner X, L.P.; Lightspeed Ultimate General Partner X, Ltd.; Lightspeed Opportunity Fund, L.P.; Lightspeed General Partner Opportunity Fund, L.P.; Lightspeed Ultimate General Partner Opportunity Fund, Ltd.; Lightspeed Strategic Partners I L.P.; Lightspeed Strategic Partners General Partner I L.P.; Lightspeed Strategic Partners Ultimate General Partner I L.L.C. (10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "NAVN",
-     "side": "sell",
-     "date": "2026-06-15",
-     "reported": "2026-06-15",
-     "amount": "",
-     "shares": 430659.0
     }
    ]
   }

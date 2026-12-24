@@ -1,0 +1,604 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2026-12-24",
+ "asof": "2026-12-24 06:17 UTC",
+ "market": {
+  "regime": "NO_CLEAR",
+  "regime_held_weeks": 1,
+  "spx": {
+   "last": 7378.44,
+   "chg_1d_pct": 0.82,
+   "vs_50d_pct": -0.45,
+   "vs_200d_pct": -0.13
+  },
+  "vix": 15.68,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -0.56,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": -0.38,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7378.44
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7378.44,
+   "d1_pct": 0.82,
+   "w1_pct": 5.8,
+   "m1_pct": 1.95
+  },
+  "ndx": {
+   "last": 25028.96,
+   "d1_pct": 1.14,
+   "w1_pct": 6.74,
+   "m1_pct": 3.9
+  },
+  "dow": {
+   "last": 50106.46,
+   "d1_pct": 0.65,
+   "w1_pct": 4.57,
+   "m1_pct": 1.03
+  },
+  "rut": {
+   "last": 2688.78,
+   "d1_pct": 0.44,
+   "w1_pct": 3.15,
+   "m1_pct": 0.72
+  },
+  "gold": {
+   "last": 3618.6,
+   "d1_pct": 0.31,
+   "w1_pct": -0.56,
+   "m1_pct": -0.9
+  },
+  "wti": {
+   "last": 81.29,
+   "d1_pct": -3.62,
+   "w1_pct": 3.77,
+   "m1_pct": 1.4
+  },
+  "btc": {
+   "last": 47984.0,
+   "d1_pct": 6.67,
+   "w1_pct": 8.48,
+   "m1_pct": -18.39
+  },
+  "dxy": {
+   "last": 106.37,
+   "d1_pct": 0.25,
+   "w1_pct": -0.23,
+   "m1_pct": 1.97
+  },
+  "vix": {
+   "last": 15.68,
+   "d1_pct": -9.63,
+   "w1_pct": -34.03,
+   "m1_pct": -41.1
+  },
+  "usdjpy": {
+   "last": 161.61,
+   "d1_pct": -0.05,
+   "w1_pct": -0.11,
+   "m1_pct": 1.69
+  },
+  "tnx": {
+   "last": 5.03,
+   "d1_bp": 2,
+   "w1_bp": 13,
+   "m1_bp": 11
+  },
+  "us02": {
+   "last": 4.85,
+   "d1_bp": 0,
+   "w1_bp": 14,
+   "m1_bp": 22
+  },
+  "real10": {
+   "last": 2.86,
+   "d1_bp": 0,
+   "w1_bp": 5,
+   "m1_bp": 7
+  },
+  "hy": {
+   "last": 3.58,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.73,
+   "prev_print": 3.72
+  },
+  "curve_2s10s_bp": 18,
+  "curve_2s10s_chg_1m_bp": -11,
+  "absent": [],
+  "rows": 251
+ },
+ "regime_gates": {
+  "regime": "NO_CLEAR",
+  "held_weeks": 1,
+  "since": "2026-12-21",
+  "drivers": [],
+  "watch": [],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": 0.009999999999999787
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 396,
+  "top": [
+   {
+    "ticker": "BIP",
+    "industry": "Alternative power generation",
+    "trade_score": 69,
+    "atr14_pct": 2.57,
+    "mcap_B": 16.75,
+    "breakout": true,
+    "days_on_list": 31,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 104,
+    "dollar_vol_M": 160.5,
+    "stop_pct_2_5atr": 6.42
+   },
+   {
+    "ticker": "SHOP",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 68,
+    "atr14_pct": 5.07,
+    "mcap_B": 140.12,
+    "breakout": true,
+    "days_on_list": 70,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 113,
+    "dollar_vol_M": 2802.6,
+    "stop_pct_2_5atr": 12.68
+   },
+   {
+    "ticker": "FOX",
+    "industry": "Broadcasting",
+    "trade_score": 67,
+    "atr14_pct": 2.58,
+    "mcap_B": 19.76,
+    "breakout": false,
+    "days_on_list": 101,
+    "profitability": "profitable",
+    "pos_vs_high": -1.1,
+    "surge": 52,
+    "dollar_vol_M": 76.6,
+    "stop_pct_2_5atr": 6.45
+   },
+   {
+    "ticker": "AHR",
+    "industry": "Real estate investment trusts",
+    "trade_score": 66,
+    "atr14_pct": 2.05,
+    "mcap_B": 9.84,
+    "breakout": false,
+    "days_on_list": 137,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 32,
+    "dollar_vol_M": 218.9,
+    "stop_pct_2_5atr": 5.12
+   },
+   {
+    "ticker": "ARDT",
+    "industry": "Hospital/Nursing management",
+    "trade_score": 66,
+    "atr14_pct": 3.39,
+    "mcap_B": 1.29,
+    "breakout": false,
+    "days_on_list": 25,
+    "profitability": "unknown",
+    "pos_vs_high": 0.0,
+    "surge": 28,
+    "dollar_vol_M": 16.1,
+    "stop_pct_2_5atr": 8.47
+   },
+   {
+    "ticker": "SILA",
+    "industry": "Real estate investment trusts",
+    "trade_score": 66,
+    "mcap_B": 1.68,
+    "breakout": false,
+    "days_on_list": 137,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 15,
+    "dollar_vol_M": 26.2
+   },
+   {
+    "ticker": "DIS",
+    "industry": "Movies/Entertainment",
+    "trade_score": 65,
+    "atr14_pct": 1.95,
+    "mcap_B": 177.91,
+    "breakout": false,
+    "days_on_list": 52,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 55,
+    "dollar_vol_M": 1730.7,
+    "stop_pct_2_5atr": 4.88
+   },
+   {
+    "ticker": "RELY",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 65,
+    "atr14_pct": 4.34,
+    "mcap_B": 4.35,
+    "breakout": false,
+    "days_on_list": 132,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 29,
+    "dollar_vol_M": 96.7,
+    "stop_pct_2_5atr": 10.85
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-09-30",
+  "accumulating": [
+   {
+    "sector": "Commercial services",
+    "net_moves": 5,
+    "net_usd": -4080987555
+   },
+   {
+    "sector": "Finance",
+    "net_moves": 4,
+    "net_usd": -1140154873
+   },
+   {
+    "sector": "Distribution services",
+    "net_moves": 4,
+    "net_usd": 932233281
+   },
+   {
+    "sector": "Energy minerals",
+    "net_moves": 2,
+    "net_usd": 4789029091
+   }
+  ],
+  "distributing": [
+   {
+    "sector": "Technology services",
+    "net_moves": -21,
+    "net_usd": 9328120761
+   },
+   {
+    "sector": "Health technology",
+    "net_moves": -16,
+    "net_usd": -2628932476
+   },
+   {
+    "sector": "Electronic technology",
+    "net_moves": -15,
+    "net_usd": 4544526952
+   },
+   {
+    "sector": "Industrial services",
+    "net_moves": -12,
+    "net_usd": -235035027
+   },
+   {
+    "sector": "Process industries",
+    "net_moves": -11,
+    "net_usd": -667802874
+   }
+  ],
+  "notable": [
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 14792625484,
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 10917930511,
+    "sector": "Finance"
+   },
+   {
+    "ticker": "MCO",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 6484531807,
+    "sector": "Commercial services"
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5378997000,
+    "sector": "Transportation"
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 5019719296,
+    "sector": "Health services"
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4447740626,
+    "sector": "Energy minerals"
+   },
+   {
+    "ticker": "TSM",
+    "manager": "Coatue (Laffont)",
+    "action": "ADD",
+    "value_usd": 4305233363,
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "GOOGL",
+    "manager": "TCI Fund (Hohn)",
+    "action": "ADD",
+    "value_usd": 4242816725,
+    "sector": "Technology services"
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "ACN",
+    "member": "Lucia Kay Ms McBath",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-22",
+    "sector": "Technology services"
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2026-12-24",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 13163,
+     "last_30d": 137,
+     "newest_tx": "2026-12-17",
+     "newest_filed": "2026-12-22"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 8376,
+     "last_30d": 0,
+     "newest_tx": "2026-09-24",
+     "newest_filed": "2026-11-01"
+    },
+    "Senate eFD": {
+     "rows": 1073,
+     "last_30d": 5,
+     "newest_tx": "2026-12-01",
+     "newest_filed": "2026-12-22"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 1.01,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": false
+ },
+ "news": {
+  "date": "2026-12-23",
+  "asof": "2026-12-24 05:21 UTC",
+  "headline": "The Dow tops 50,000 despite hot inflation \u2014 as oil drops 3.6% on Trump's Iran comments",
+  "standfirst": "The Dow closed above 50,000 for the first time, the S&P rose 0.82% and the Nasdaq 1.14%, even as core PCE hit 3.4%. February WTI fell 3.62% to $81.29. The book is flat; Q4 -2.39, all realised.",
+  "themes": [
+   {
+    "kicker": "What's next",
+    "right": "a half day, then Christmas",
+    "title": "One short session left this week",
+    "items": [
+     {
+      "tone": "c-cb",
+      "tag": "EARLY",
+      "html": "<b>US markets close at 1 p.m.</b>",
+      "when": "Thu \u00b7 2026-12-24",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "NYSE",
+      "html": "<b>US markets closed for Christmas</b>",
+      "when": "Fri \u00b7 2026-12-25",
+      "kind": "calendar"
+     },
+     {
+      "tone": "c-cb",
+      "tag": "Q4",
+      "html": "<b>Last trading day of Q4</b>",
+      "when": "Thu \u00b7 2026-12-31",
+      "kind": "calendar"
+     }
+    ],
+    "note": "<b>Markets close at 1 p.m. ET on Thursday</b> and stay shut on Friday. The next brief, covering Thursday, arrives on Saturday with the week's review. Q4 ends with the session on Thursday 31 December."
+   }
+  ],
+  "ondeck": "<b>Markets close at 1 p.m. ET on Thursday</b> and stay shut on Friday. The next brief, covering Thursday, arrives on Saturday with the week's review. Q4 ends with the session on Thursday 31 December.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2026-12-24 05:20 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2026-12-24 05:21 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2026-12-24 05:41 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2026-12-24 05:50 UTC",
+   "quarter": "2026-09-30"
+  },
+  "congress_trades": {
+   "asof": "2026-12-24 05:48 UTC",
+   "status": {
+    "written": "2026-12-24",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 13163,
+      "last_30d": 137,
+      "newest_tx": "2026-12-17",
+      "newest_filed": "2026-12-22"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 8376,
+      "last_30d": 0,
+      "newest_tx": "2026-09-24",
+      "newest_filed": "2026-11-01"
+     },
+     "Senate eFD": {
+      "rows": 1073,
+      "last_30d": 5,
+      "newest_tx": "2026-12-01",
+      "newest_filed": "2026-12-22"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2026-12-24 05:21 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2026-12-23",
+  "changes": [
+   {
+    "kind": "screener",
+    "what": "new in the top setups",
+    "was": null,
+    "now": "DIS, RELY",
+    "why": "names the engine ranked highest that were not there yesterday"
+   }
+  ]
+ }
+}

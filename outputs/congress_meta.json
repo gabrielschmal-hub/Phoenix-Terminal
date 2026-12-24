@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23 17:21 UTC",
+ "asof": "2026-12-24 05:48 UTC",
  "source": "unitedstates/congress-legislators (public domain)",
  "status": {
   "people": "ok",
@@ -297,7 +297,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.wicker.senate.gov"
   },
-  "susancollins": {
+  "susanmcollins": {
    "name": "Susan M. Collins",
    "party": "Republican",
    "state": "ME",
@@ -325,7 +325,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.collins.senate.gov"
   },
-  "susanmcollins": {
+  "susancollins": {
    "name": "Susan M. Collins",
    "party": "Republican",
    "state": "ME",
@@ -550,7 +550,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.reed.senate.gov"
   },
-  "jameserisch": {
+  "jamesrisch": {
    "name": "James E. Risch",
    "party": "Republican",
    "state": "ID",
@@ -578,7 +578,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.risch.senate.gov"
   },
-  "jamesrisch": {
+  "jameserisch": {
    "name": "James E. Risch",
    "party": "Republican",
    "state": "ID",
@@ -686,7 +686,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.warner.senate.gov"
   },
-  "kirstengillibrand": {
+  "kirstenegillibrand": {
    "name": "Kirsten E. Gillibrand",
    "party": "Democrat",
    "state": "NY",
@@ -710,7 +710,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.gillibrand.senate.gov"
   },
-  "kirstenegillibrand": {
+  "kirstengillibrand": {
    "name": "Kirsten E. Gillibrand",
    "party": "Democrat",
    "state": "NY",
@@ -855,7 +855,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.baldwin.senate.gov"
   },
-  "michaelfbennet": {
+  "michaelbennet": {
    "name": "Michael F. Bennet",
    "party": "Democrat",
    "state": "CO",
@@ -876,7 +876,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.bennet.senate.gov"
   },
-  "michaelbennet": {
+  "michaelfbennet": {
    "name": "Michael F. Bennet",
    "party": "Democrat",
    "state": "CO",
@@ -1294,7 +1294,7 @@
    "term_end": "2027-01-03",
    "url": "https://cleaver.house.gov"
   },
-  "jameseclyburn": {
+  "jamesclyburn": {
    "name": "James E. Clyburn",
    "party": "Democrat",
    "state": "SC",
@@ -1326,7 +1326,7 @@
    "term_end": "2027-01-03",
    "url": "https://clyburn.house.gov"
   },
-  "jamesclyburn": {
+  "jameseclyburn": {
    "name": "James E. Clyburn",
    "party": "Democrat",
    "state": "SC",
@@ -1459,7 +1459,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.crapo.senate.gov"
   },
-  "ericcrawford": {
+  "rickcrawford": {
    "name": "Eric A. \"Rick\" Crawford",
    "party": "Republican",
    "state": "AR",
@@ -1495,7 +1495,7 @@
    "term_end": "2027-01-03",
    "url": "https://crawford.house.gov"
   },
-  "rickcrawford": {
+  "ericcrawford": {
    "name": "Eric A. \"Rick\" Crawford",
    "party": "Republican",
    "state": "AR",
@@ -1529,7 +1529,7 @@
    "term_end": "2027-01-03",
    "url": "https://cuellar.house.gov"
   },
-  "dannydavis": {
+  "dannykdavis": {
    "name": "Danny K. Davis",
    "party": "Democrat",
    "state": "IL",
@@ -1544,7 +1544,7 @@
    "term_end": "2027-01-03",
    "url": "https://davis.house.gov"
   },
-  "dannykdavis": {
+  "dannydavis": {
    "name": "Danny K. Davis",
    "party": "Democrat",
    "state": "IL",
@@ -1575,7 +1575,7 @@
    "term_end": "2027-01-03",
    "url": "https://degette.house.gov"
   },
-  "rosaldelauro": {
+  "rosadelauro": {
    "name": "Rosa L. DeLauro",
    "party": "Democrat",
    "state": "CT",
@@ -1589,7 +1589,7 @@
    "term_end": "2027-01-03",
    "url": "https://delauro.house.gov"
   },
-  "rosadelauro": {
+  "rosaldelauro": {
    "name": "Rosa L. DeLauro",
    "party": "Democrat",
    "state": "CT",
@@ -1654,6 +1654,24 @@
    "term_end": "2027-01-03",
    "url": "https://doggett.house.gov"
   },
+  "chuckfleischmann": {
+   "name": "Charles J. \"Chuck\" Fleischmann",
+   "party": "Republican",
+   "state": "TN",
+   "chamber": "House",
+   "district": 3,
+   "bioguide": "F000459",
+   "committees": [
+    "House Committee on Appropriations",
+    "House Committee on Appropriations / Defense",
+    "House Committee on Appropriations / Energy and Water Development and Related Agencies",
+    "House Committee on Appropriations / Labor, Health and Human Services, Education, and Related Agencies",
+    "House Committee on Science, Space, and Technology",
+    "House Committee on Science, Space, and Technology / Energy"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://fleischmann.house.gov"
+  },
   "charlesjchuckfleischmann": {
    "name": "Charles J. \"Chuck\" Fleischmann",
    "party": "Republican",
@@ -1673,24 +1691,6 @@
    "url": "https://fleischmann.house.gov"
   },
   "charlesfleischmann": {
-   "name": "Charles J. \"Chuck\" Fleischmann",
-   "party": "Republican",
-   "state": "TN",
-   "chamber": "House",
-   "district": 3,
-   "bioguide": "F000459",
-   "committees": [
-    "House Committee on Appropriations",
-    "House Committee on Appropriations / Defense",
-    "House Committee on Appropriations / Energy and Water Development and Related Agencies",
-    "House Committee on Appropriations / Labor, Health and Human Services, Education, and Related Agencies",
-    "House Committee on Science, Space, and Technology",
-    "House Committee on Science, Space, and Technology / Energy"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://fleischmann.house.gov"
-  },
-  "chuckfleischmann": {
    "name": "Charles J. \"Chuck\" Fleischmann",
    "party": "Republican",
    "state": "TN",
@@ -1781,7 +1781,7 @@
    "term_end": "2027-01-03",
    "url": "https://gosar.house.gov"
   },
-  "chuckgrassley": {
+  "charlesgrassley": {
    "name": "Chuck Grassley",
    "party": "Republican",
    "state": "IA",
@@ -1805,7 +1805,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.grassley.senate.gov"
   },
-  "charlesgrassley": {
+  "chuckgrassley": {
    "name": "Chuck Grassley",
    "party": "Republican",
    "state": "IA",
@@ -1969,20 +1969,6 @@
    "term_end": "2027-01-03",
    "url": "https://himes.house.gov"
   },
-  "jimhimes": {
-   "name": "James A. Himes",
-   "party": "Democrat",
-   "state": "CT",
-   "chamber": "House",
-   "district": 4,
-   "bioguide": "H001047",
-   "committees": [
-    "House Committee on Financial Services",
-    "House Permanent Select Committee on Intelligence"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://himes.house.gov"
-  },
   "jameshimes": {
    "name": "James A. Himes",
    "party": "Democrat",
@@ -1997,7 +1983,21 @@
    "term_end": "2027-01-03",
    "url": "https://himes.house.gov"
   },
-  "maziekhirono": {
+  "jimhimes": {
+   "name": "James A. Himes",
+   "party": "Democrat",
+   "state": "CT",
+   "chamber": "House",
+   "district": 4,
+   "bioguide": "H001047",
+   "committees": [
+    "House Committee on Financial Services",
+    "House Permanent Select Committee on Intelligence"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://himes.house.gov"
+  },
+  "maziehirono": {
    "name": "Mazie K. Hirono",
    "party": "Democrat",
    "state": "HI",
@@ -2024,7 +2024,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.hirono.senate.gov"
   },
-  "maziehirono": {
+  "maziekhirono": {
    "name": "Mazie K. Hirono",
    "party": "Democrat",
    "state": "HI",
@@ -2128,7 +2128,7 @@
    "term_end": "2027-01-03",
    "url": "https://huizenga.house.gov"
   },
-  "henryjohnson": {
+  "hankjohnson": {
    "name": "Henry C. \"Hank\" Johnson, Jr.",
    "party": "Democrat",
    "state": "GA",
@@ -2148,7 +2148,7 @@
    "term_end": "2027-01-03",
    "url": "https://hankjohnson.house.gov"
   },
-  "hankjohnson": {
+  "henryjohnson": {
    "name": "Henry C. \"Hank\" Johnson, Jr.",
    "party": "Democrat",
    "state": "GA",
@@ -2240,7 +2240,7 @@
    "term_end": "2027-01-03",
    "url": "https://kaptur.house.gov"
   },
-  "williamrkeating": {
+  "williamkeating": {
    "name": "William R. Keating",
    "party": "Democrat",
    "state": "MA",
@@ -2258,7 +2258,7 @@
    "term_end": "2027-01-03",
    "url": "https://keating.house.gov"
   },
-  "williamkeating": {
+  "williamrkeating": {
    "name": "William R. Keating",
    "party": "Democrat",
    "state": "MA",
@@ -2325,21 +2325,6 @@
    "term_end": "2027-01-03",
    "url": "https://larsen.house.gov"
   },
-  "johnlarson": {
-   "name": "John B. Larson",
-   "party": "Democrat",
-   "state": "CT",
-   "chamber": "House",
-   "district": 1,
-   "bioguide": "L000557",
-   "committees": [
-    "House Committee on Ways and Means",
-    "House Committee on Ways and Means / Social Security",
-    "House Committee on Ways and Means / Trade"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://larson.house.gov"
-  },
   "johnblarson": {
    "name": "John B. Larson",
    "party": "Democrat",
@@ -2355,7 +2340,22 @@
    "term_end": "2027-01-03",
    "url": "https://larson.house.gov"
   },
-  "robertlatta": {
+  "johnlarson": {
+   "name": "John B. Larson",
+   "party": "Democrat",
+   "state": "CT",
+   "chamber": "House",
+   "district": 1,
+   "bioguide": "L000557",
+   "committees": [
+    "House Committee on Ways and Means",
+    "House Committee on Ways and Means / Social Security",
+    "House Committee on Ways and Means / Trade"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://larson.house.gov"
+  },
+  "robertelatta": {
    "name": "Robert E. Latta",
    "party": "Republican",
    "state": "OH",
@@ -2371,7 +2371,7 @@
    "term_end": "2027-01-03",
    "url": "https://latta.house.gov"
   },
-  "robertelatta": {
+  "robertlatta": {
    "name": "Robert E. Latta",
    "party": "Republican",
    "state": "OH",
@@ -2431,7 +2431,7 @@
    "term_end": "2027-01-03",
    "url": "https://lofgren.house.gov"
   },
-  "franklucas": {
+  "frankdlucas": {
    "name": "Frank D. Lucas",
    "party": "Republican",
    "state": "OK",
@@ -2450,7 +2450,7 @@
    "term_end": "2027-01-03",
    "url": "https://lucas.house.gov"
   },
-  "frankdlucas": {
+  "franklucas": {
    "name": "Frank D. Lucas",
    "party": "Republican",
    "state": "OK",
@@ -2523,25 +2523,6 @@
    "term_end": "2027-01-03",
    "url": "https://www.lujan.senate.gov"
   },
-  "stephenlynch": {
-   "name": "Stephen F. Lynch",
-   "party": "Democrat",
-   "state": "MA",
-   "chamber": "House",
-   "district": 8,
-   "bioguide": "L000562",
-   "committees": [
-    "House Committee on Financial Services",
-    "House Committee on Financial Services / Capital Markets",
-    "House Committee on Financial Services / Digital Assets, Financial Technology, and Artificial Intelligence",
-    "House Committee on Financial Services / Financial Institutions",
-    "House Committee on Oversight and Government Reform",
-    "House Committee on Oversight and Government Reform / Delivering on Government Efficiency",
-    "House Committee on Oversight and Government Reform / Military and Foreign Affairs"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://lynch.house.gov"
-  },
   "stephenflynch": {
    "name": "Stephen F. Lynch",
    "party": "Democrat",
@@ -2561,7 +2542,26 @@
    "term_end": "2027-01-03",
    "url": "https://lynch.house.gov"
   },
-  "edwardjmarkey": {
+  "stephenlynch": {
+   "name": "Stephen F. Lynch",
+   "party": "Democrat",
+   "state": "MA",
+   "chamber": "House",
+   "district": 8,
+   "bioguide": "L000562",
+   "committees": [
+    "House Committee on Financial Services",
+    "House Committee on Financial Services / Capital Markets",
+    "House Committee on Financial Services / Digital Assets, Financial Technology, and Artificial Intelligence",
+    "House Committee on Financial Services / Financial Institutions",
+    "House Committee on Oversight and Government Reform",
+    "House Committee on Oversight and Government Reform / Delivering on Government Efficiency",
+    "House Committee on Oversight and Government Reform / Military and Foreign Affairs"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://lynch.house.gov"
+  },
+  "edwardmarkey": {
    "name": "Edward J. Markey",
    "party": "Democrat",
    "state": "MA",
@@ -2585,7 +2585,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.markey.senate.gov"
   },
-  "edwardmarkey": {
+  "edwardjmarkey": {
    "name": "Edward J. Markey",
    "party": "Democrat",
    "state": "MA",
@@ -2633,21 +2633,6 @@
    "term_end": "2027-01-03",
    "url": "https://www.markey.senate.gov"
   },
-  "dorisomatsui": {
-   "name": "Doris O. Matsui",
-   "party": "Democrat",
-   "state": "CA",
-   "chamber": "House",
-   "district": 7,
-   "bioguide": "M001163",
-   "committees": [
-    "House Committee on Energy and Commerce",
-    "House Committee on Energy and Commerce / Communications and Technology",
-    "House Committee on Energy and Commerce / Energy"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://matsui.house.gov"
-  },
   "dorismatsui": {
    "name": "Doris O. Matsui",
    "party": "Democrat",
@@ -2663,7 +2648,22 @@
    "term_end": "2027-01-03",
    "url": "https://matsui.house.gov"
   },
-  "michaelmccaul": {
+  "dorisomatsui": {
+   "name": "Doris O. Matsui",
+   "party": "Democrat",
+   "state": "CA",
+   "chamber": "House",
+   "district": 7,
+   "bioguide": "M001163",
+   "committees": [
+    "House Committee on Energy and Commerce",
+    "House Committee on Energy and Commerce / Communications and Technology",
+    "House Committee on Energy and Commerce / Energy"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://matsui.house.gov"
+  },
+  "michaeltmccaul": {
    "name": "Michael T. McCaul",
    "party": "Republican",
    "state": "TX",
@@ -2679,7 +2679,7 @@
    "term_end": "2027-01-03",
    "url": "https://mccaul.house.gov"
   },
-  "michaeltmccaul": {
+  "michaelmccaul": {
    "name": "Michael T. McCaul",
    "party": "Republican",
    "state": "TX",
@@ -2729,7 +2729,7 @@
    "term_end": "2027-01-03",
    "url": "https://mccollum.house.gov"
   },
-  "jamespmcgovern": {
+  "jamesmcgovern": {
    "name": "James P. McGovern",
    "party": "Democrat",
    "state": "MA",
@@ -2745,7 +2745,7 @@
    "term_end": "2027-01-03",
    "url": "https://mcgovern.house.gov"
   },
-  "jamesmcgovern": {
+  "jamespmcgovern": {
    "name": "James P. McGovern",
    "party": "Democrat",
    "state": "MA",
@@ -2982,7 +2982,7 @@
    "term_end": "2027-01-03",
    "url": "https://neal.house.gov"
   },
-  "eleanornorton": {
+  "eleanorholmesnorton": {
    "name": "Eleanor Holmes Norton",
    "party": "Democrat",
    "state": "DC",
@@ -3001,7 +3001,7 @@
    "term_end": "2027-01-03",
    "url": "https://norton.house.gov"
   },
-  "eleanorholmesnorton": {
+  "eleanornorton": {
    "name": "Eleanor Holmes Norton",
    "party": "Democrat",
    "state": "DC",
@@ -3082,7 +3082,7 @@
    "term_end": "2027-01-03",
    "url": "https://pelosi.house.gov"
   },
-  "garycpeters": {
+  "garypeters": {
    "name": "Gary C. Peters",
    "party": "Democrat",
    "state": "MI",
@@ -3113,7 +3113,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.peters.senate.gov"
   },
-  "garypeters": {
+  "garycpeters": {
    "name": "Gary C. Peters",
    "party": "Democrat",
    "state": "MI",
@@ -3251,21 +3251,6 @@
    "term_end": "2027-01-03",
    "url": "https://schakowsky.house.gov"
   },
-  "janiceschakowsky": {
-   "name": "Janice D. Schakowsky",
-   "party": "Democrat",
-   "state": "IL",
-   "chamber": "House",
-   "district": 9,
-   "bioguide": "S001145",
-   "committees": [
-    "House Committee on Energy and Commerce",
-    "House Committee on Energy and Commerce / Commerce, Manufacturing, and Trade",
-    "House Committee on Energy and Commerce / Environment"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://schakowsky.house.gov"
-  },
   "janschakowsky": {
    "name": "Janice D. Schakowsky",
    "party": "Democrat",
@@ -3281,30 +3266,20 @@
    "term_end": "2027-01-03",
    "url": "https://schakowsky.house.gov"
   },
-  "adamschiff": {
-   "name": "Adam B. Schiff",
+  "janiceschakowsky": {
+   "name": "Janice D. Schakowsky",
    "party": "Democrat",
-   "state": "CA",
-   "chamber": "Senate",
-   "district": null,
-   "bioguide": "S001150",
+   "state": "IL",
+   "chamber": "House",
+   "district": 9,
+   "bioguide": "S001145",
    "committees": [
-    "Senate Committee on Agriculture, Nutrition, and Forestry",
-    "Senate Committee on Agriculture, Nutrition, and Forestry / Commodities, Derivatives, Risk Management, and Trade",
-    "Senate Committee on Agriculture, Nutrition, and Forestry / Conservation, Forestry, Natural Resources, and Biotechnology",
-    "Senate Committee on Environment and Public Works",
-    "Senate Committee on Environment and Public Works / Clean Air, Climate, and Nuclear Innovation and Safety",
-    "Senate Committee on Environment and Public Works / Fisheries, Water, and Wildlife",
-    "Senate Committee on Environment and Public Works / Transportation and Infrastructure",
-    "Senate Committee on Small Business and Entrepreneurship",
-    "Senate Committee on the Judiciary",
-    "Senate Committee on the Judiciary / Antitrust, Competition Policy, and Consumer Rights",
-    "Senate Committee on the Judiciary / Intellectual Property",
-    "Senate Committee on the Judiciary / Privacy, Technology, and the Law",
-    "Senate Committee on the Judiciary / the Constitution"
+    "House Committee on Energy and Commerce",
+    "House Committee on Energy and Commerce / Commerce, Manufacturing, and Trade",
+    "House Committee on Energy and Commerce / Environment"
    ],
-   "term_end": "2031-01-03",
-   "url": "https://www.schiff.senate.gov"
+   "term_end": "2027-01-03",
+   "url": "https://schakowsky.house.gov"
   },
   "adambschiff": {
    "name": "Adam B. Schiff",
@@ -3331,19 +3306,30 @@
    "term_end": "2031-01-03",
    "url": "https://www.schiff.senate.gov"
   },
-  "chuckschumer": {
-   "name": "Charles E. Schumer",
+  "adamschiff": {
+   "name": "Adam B. Schiff",
    "party": "Democrat",
-   "state": "NY",
+   "state": "CA",
    "chamber": "Senate",
    "district": null,
-   "bioguide": "S000148",
+   "bioguide": "S001150",
    "committees": [
-    "Senate Committee on Rules and Administration",
-    "Senate Select Committee on Intelligence"
+    "Senate Committee on Agriculture, Nutrition, and Forestry",
+    "Senate Committee on Agriculture, Nutrition, and Forestry / Commodities, Derivatives, Risk Management, and Trade",
+    "Senate Committee on Agriculture, Nutrition, and Forestry / Conservation, Forestry, Natural Resources, and Biotechnology",
+    "Senate Committee on Environment and Public Works",
+    "Senate Committee on Environment and Public Works / Clean Air, Climate, and Nuclear Innovation and Safety",
+    "Senate Committee on Environment and Public Works / Fisheries, Water, and Wildlife",
+    "Senate Committee on Environment and Public Works / Transportation and Infrastructure",
+    "Senate Committee on Small Business and Entrepreneurship",
+    "Senate Committee on the Judiciary",
+    "Senate Committee on the Judiciary / Antitrust, Competition Policy, and Consumer Rights",
+    "Senate Committee on the Judiciary / Intellectual Property",
+    "Senate Committee on the Judiciary / Privacy, Technology, and the Law",
+    "Senate Committee on the Judiciary / the Constitution"
    ],
-   "term_end": "2029-01-03",
-   "url": "https://www.schumer.senate.gov"
+   "term_end": "2031-01-03",
+   "url": "https://www.schiff.senate.gov"
   },
   "charlesschumer": {
    "name": "Charles E. Schumer",
@@ -3360,6 +3346,20 @@
    "url": "https://www.schumer.senate.gov"
   },
   "charleseschumer": {
+   "name": "Charles E. Schumer",
+   "party": "Democrat",
+   "state": "NY",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide": "S000148",
+   "committees": [
+    "Senate Committee on Rules and Administration",
+    "Senate Select Committee on Intelligence"
+   ],
+   "term_end": "2029-01-03",
+   "url": "https://www.schumer.senate.gov"
+  },
+  "chuckschumer": {
    "name": "Charles E. Schumer",
    "party": "Democrat",
    "state": "NY",
@@ -3483,7 +3483,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.scott.senate.gov"
   },
-  "terrisewell": {
+  "terriasewell": {
    "name": "Terri A. Sewell",
    "party": "Democrat",
    "state": "AL",
@@ -3502,7 +3502,7 @@
    "term_end": "2027-01-03",
    "url": "https://sewell.house.gov"
   },
-  "terriasewell": {
+  "terrisewell": {
    "name": "Terri A. Sewell",
    "party": "Democrat",
    "state": "AL",
@@ -3540,6 +3540,22 @@
    "term_end": "2027-01-03",
    "url": "https://sherman.house.gov"
   },
+  "michaelksimpson": {
+   "name": "Michael K. Simpson",
+   "party": "Republican",
+   "state": "ID",
+   "chamber": "House",
+   "district": 2,
+   "bioguide": "S001148",
+   "committees": [
+    "House Committee on Appropriations",
+    "House Committee on Appropriations / Energy and Water Development and Related Agencies",
+    "House Committee on Appropriations / Interior, Environment, and Related Agencies",
+    "House Committee on Appropriations / Labor, Health and Human Services, Education, and Related Agencies"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://simpson.house.gov"
+  },
   "mikesimpson": {
    "name": "Michael K. Simpson",
    "party": "Republican",
@@ -3557,22 +3573,6 @@
    "url": "https://simpson.house.gov"
   },
   "michaelsimpson": {
-   "name": "Michael K. Simpson",
-   "party": "Republican",
-   "state": "ID",
-   "chamber": "House",
-   "district": 2,
-   "bioguide": "S001148",
-   "committees": [
-    "House Committee on Appropriations",
-    "House Committee on Appropriations / Energy and Water Development and Related Agencies",
-    "House Committee on Appropriations / Interior, Environment, and Related Agencies",
-    "House Committee on Appropriations / Labor, Health and Human Services, Education, and Related Agencies"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://simpson.house.gov"
-  },
-  "michaelksimpson": {
    "name": "Michael K. Simpson",
    "party": "Republican",
    "state": "ID",
@@ -3617,7 +3617,7 @@
    "term_end": "2027-01-03",
    "url": "https://adriansmith.house.gov"
   },
-  "christophersmith": {
+  "christopherhsmith": {
    "name": "Christopher H. Smith",
    "party": "Republican",
    "state": "NJ",
@@ -3647,7 +3647,7 @@
    "term_end": "2027-01-03",
    "url": "https://chrissmith.house.gov"
   },
-  "christopherhsmith": {
+  "christophersmith": {
    "name": "Christopher H. Smith",
    "party": "Republican",
    "state": "NJ",
@@ -3661,21 +3661,6 @@
    ],
    "term_end": "2027-01-03",
    "url": "https://chrissmith.house.gov"
-  },
-  "lindasnchez": {
-   "name": "Linda T. S\u00e1nchez",
-   "party": "Democrat",
-   "state": "CA",
-   "chamber": "House",
-   "district": 38,
-   "bioguide": "S001156",
-   "committees": [
-    "House Committee on Ways and Means",
-    "House Committee on Ways and Means / Health",
-    "House Committee on Ways and Means / Trade"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://lindasanchez.house.gov"
   },
   "lindatsnchez": {
    "name": "Linda T. S\u00e1nchez",
@@ -3692,7 +3677,22 @@
    "term_end": "2027-01-03",
    "url": "https://lindasanchez.house.gov"
   },
-  "benniethompson": {
+  "lindasnchez": {
+   "name": "Linda T. S\u00e1nchez",
+   "party": "Democrat",
+   "state": "CA",
+   "chamber": "House",
+   "district": 38,
+   "bioguide": "S001156",
+   "committees": [
+    "House Committee on Ways and Means",
+    "House Committee on Ways and Means / Health",
+    "House Committee on Ways and Means / Trade"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://lindasanchez.house.gov"
+  },
+  "benniegthompson": {
    "name": "Bennie G. Thompson",
    "party": "Democrat",
    "state": "MS",
@@ -3705,7 +3705,7 @@
    "term_end": "2027-01-03",
    "url": "https://benniethompson.house.gov"
   },
-  "benniegthompson": {
+  "benniethompson": {
    "name": "Bennie G. Thompson",
    "party": "Democrat",
    "state": "MS",
@@ -3853,7 +3853,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.vanhollen.senate.gov"
   },
-  "nydiamvelzquez": {
+  "nydiavelzquez": {
    "name": "Nydia M. Vel\u00e1zquez",
    "party": "Democrat",
    "state": "NY",
@@ -3869,7 +3869,7 @@
    "term_end": "2027-01-03",
    "url": "https://velazquez.house.gov"
   },
-  "nydiavelzquez": {
+  "nydiamvelzquez": {
    "name": "Nydia M. Vel\u00e1zquez",
    "party": "Democrat",
    "state": "NY",
@@ -4000,7 +4000,7 @@
    "term_end": "2027-01-03",
    "url": "https://joewilson.house.gov"
   },
-  "fredericaswilson": {
+  "fredericawilson": {
    "name": "Frederica S. Wilson",
    "party": "Democrat",
    "state": "FL",
@@ -4019,7 +4019,7 @@
    "term_end": "2027-01-03",
    "url": "https://wilson.house.gov"
   },
-  "fredericawilson": {
+  "fredericaswilson": {
    "name": "Frederica S. Wilson",
    "party": "Democrat",
    "state": "FL",
@@ -4441,7 +4441,7 @@
    "term_end": "2027-01-03",
    "url": "https://vargas.house.gov"
   },
-  "scotthpeters": {
+  "scottpeters": {
    "name": "Scott H. Peters",
    "party": "Democrat",
    "state": "CA",
@@ -4458,7 +4458,7 @@
    "term_end": "2027-01-03",
    "url": "https://scottpeters.house.gov"
   },
-  "scottpeters": {
+  "scotthpeters": {
    "name": "Scott H. Peters",
    "party": "Democrat",
    "state": "CA",
@@ -4579,7 +4579,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.warren.senate.gov"
   },
-  "angusskingjr": {
+  "angusking": {
    "name": "Angus S. King, Jr.",
    "party": "Independent",
    "state": "ME",
@@ -4601,7 +4601,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.king.senate.gov"
   },
-  "angusking": {
+  "angusskingjr": {
    "name": "Angus S. King, Jr.",
    "party": "Independent",
    "state": "ME",
@@ -4986,7 +4986,7 @@
    "term_end": "2027-01-03",
    "url": "https://veasey.house.gov"
   },
-  "timkaine": {
+  "timothykaine": {
    "name": "Tim Kaine",
    "party": "Democrat",
    "state": "VA",
@@ -5010,7 +5010,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.kaine.senate.gov"
   },
-  "timothykaine": {
+  "timkaine": {
    "name": "Tim Kaine",
    "party": "Democrat",
    "state": "VA",
@@ -5190,7 +5190,7 @@
    "term_end": "2027-01-03",
    "url": "https://norcross.house.gov"
   },
-  "almasadams": {
+  "almaadams": {
    "name": "Alma S. Adams",
    "party": "Democrat",
    "state": "NC",
@@ -5208,7 +5208,7 @@
    "term_end": "2027-01-03",
    "url": "https://adams.house.gov"
   },
-  "almaadams": {
+  "almasadams": {
    "name": "Alma S. Adams",
    "party": "Democrat",
    "state": "NC",
@@ -5388,7 +5388,7 @@
    "term_end": "2027-01-03",
    "url": "https://lieu.house.gov"
   },
-  "normajtorres": {
+  "normatorres": {
    "name": "Norma J. Torres",
    "party": "Democrat",
    "state": "CA",
@@ -5405,7 +5405,7 @@
    "term_end": "2027-01-03",
    "url": "https://torres.house.gov"
   },
-  "normatorres": {
+  "normajtorres": {
    "name": "Norma J. Torres",
    "party": "Democrat",
    "state": "CA",
@@ -5439,7 +5439,7 @@
    "term_end": "2027-01-03",
    "url": "https://buddycarter.house.gov"
   },
-  "earllbuddycarter": {
+  "buddycarter": {
    "name": "Earl L. \"Buddy\" Carter",
    "party": "Republican",
    "state": "GA",
@@ -5456,7 +5456,7 @@
    "term_end": "2027-01-03",
    "url": "https://buddycarter.house.gov"
   },
-  "buddycarter": {
+  "earllbuddycarter": {
    "name": "Earl L. \"Buddy\" Carter",
    "party": "Republican",
    "state": "GA",
@@ -5565,7 +5565,7 @@
    "term_end": "2027-01-03",
    "url": "https://moulton.house.gov"
   },
-  "johnmoolenaar": {
+  "johnrmoolenaar": {
    "name": "John R. Moolenaar",
    "party": "Republican",
    "state": "MI",
@@ -5582,7 +5582,7 @@
    "term_end": "2027-01-03",
    "url": "https://moolenaar.house.gov"
   },
-  "johnrmoolenaar": {
+  "johnmoolenaar": {
    "name": "John R. Moolenaar",
    "party": "Republican",
    "state": "MI",
@@ -5670,7 +5670,7 @@
    "term_end": "2027-01-03",
    "url": "https://watsoncoleman.house.gov"
   },
-  "elisestefanik": {
+  "elisemstefanik": {
    "name": "Elise M. Stefanik",
    "party": "Republican",
    "state": "NY",
@@ -5691,7 +5691,7 @@
    "term_end": "2027-01-03",
    "url": "https://stefanik.house.gov"
   },
-  "elisemstefanik": {
+  "elisestefanik": {
    "name": "Elise M. Stefanik",
    "party": "Republican",
    "state": "NY",
@@ -5760,7 +5760,7 @@
    "term_end": "2027-01-03",
    "url": "https://babin.house.gov"
   },
-  "donaldsbeyerjr": {
+  "donaldbeyer": {
    "name": "Donald S. Beyer, Jr.",
    "party": "Democrat",
    "state": "VA",
@@ -5776,7 +5776,7 @@
    "term_end": "2027-01-03",
    "url": "https://beyer.house.gov"
   },
-  "donaldbeyer": {
+  "donaldsbeyerjr": {
    "name": "Donald S. Beyer, Jr.",
    "party": "Democrat",
    "state": "VA",
@@ -5871,7 +5871,7 @@
    "term_end": "2027-01-03",
    "url": "https://grothman.house.gov"
   },
-  "aumuaamatacolemanradewagen": {
+  "aumuaamataradewagen": {
    "name": "Aumua Amata Coleman Radewagen",
    "party": "Republican",
    "state": "AS",
@@ -5892,7 +5892,7 @@
    "term_end": "2027-01-03",
    "url": "https://radewagen.house.gov"
   },
-  "aumuaamataradewagen": {
+  "aumuaamatacolemanradewagen": {
    "name": "Aumua Amata Coleman Radewagen",
    "party": "Republican",
    "state": "AS",
@@ -6139,7 +6139,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.kennedy.senate.gov"
   },
-  "margarethassan": {
+  "maggiehassan": {
    "name": "Margaret Wood Hassan",
    "party": "Democrat",
    "state": "NH",
@@ -6187,7 +6187,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.hassan.senate.gov"
   },
-  "maggiehassan": {
+  "margarethassan": {
    "name": "Margaret Wood Hassan",
    "party": "Democrat",
    "state": "NH",
@@ -6253,7 +6253,7 @@
    "term_end": "2027-01-03",
    "url": "https://schneider.house.gov"
   },
-  "bradschneider": {
+  "bradleyschneider": {
    "name": "Bradley Scott Schneider",
    "party": "Democrat",
    "state": "IL",
@@ -6270,7 +6270,7 @@
    "term_end": "2027-01-03",
    "url": "https://schneider.house.gov"
   },
-  "bradleyschneider": {
+  "bradschneider": {
    "name": "Bradley Scott Schneider",
    "party": "Democrat",
    "state": "IL",
@@ -6339,26 +6339,6 @@
    "term_end": "2027-01-03",
    "url": "https://panetta.house.gov"
   },
-  "saludocarbajal": {
-   "name": "Salud O. Carbajal",
-   "party": "Democrat",
-   "state": "CA",
-   "chamber": "House",
-   "district": 24,
-   "bioguide": "C001112",
-   "committees": [
-    "House Committee on Agriculture",
-    "House Committee on Armed Services",
-    "House Committee on Armed Services / Strategic Forces",
-    "House Committee on Armed Services / Tactical Air and Land Forces",
-    "House Committee on Transportation and Infrastructure",
-    "House Committee on Transportation and Infrastructure / Aviation",
-    "House Committee on Transportation and Infrastructure / Coast Guard and Maritime Transportation",
-    "House Committee on Transportation and Infrastructure / Highways and Transit"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://carbajal.house.gov"
-  },
   "saludcarbajal": {
    "name": "Salud O. Carbajal",
    "party": "Democrat",
@@ -6379,21 +6359,25 @@
    "term_end": "2027-01-03",
    "url": "https://carbajal.house.gov"
   },
-  "nanettediazbarragn": {
-   "name": "Nanette Diaz Barrag\u00e1n",
+  "saludocarbajal": {
+   "name": "Salud O. Carbajal",
    "party": "Democrat",
    "state": "CA",
    "chamber": "House",
-   "district": 44,
-   "bioguide": "B001300",
+   "district": 24,
+   "bioguide": "C001112",
    "committees": [
-    "House Committee on Energy and Commerce",
-    "House Committee on Energy and Commerce / Communications and Technology",
-    "House Committee on Energy and Commerce / Environment",
-    "House Committee on Energy and Commerce / Health"
+    "House Committee on Agriculture",
+    "House Committee on Armed Services",
+    "House Committee on Armed Services / Strategic Forces",
+    "House Committee on Armed Services / Tactical Air and Land Forces",
+    "House Committee on Transportation and Infrastructure",
+    "House Committee on Transportation and Infrastructure / Aviation",
+    "House Committee on Transportation and Infrastructure / Coast Guard and Maritime Transportation",
+    "House Committee on Transportation and Infrastructure / Highways and Transit"
    ],
    "term_end": "2027-01-03",
-   "url": "https://barragan.house.gov"
+   "url": "https://carbajal.house.gov"
   },
   "nanettebarragn": {
    "name": "Nanette Diaz Barrag\u00e1n",
@@ -6411,7 +6395,23 @@
    "term_end": "2027-01-03",
    "url": "https://barragan.house.gov"
   },
-  "jcorrea": {
+  "nanettediazbarragn": {
+   "name": "Nanette Diaz Barrag\u00e1n",
+   "party": "Democrat",
+   "state": "CA",
+   "chamber": "House",
+   "district": 44,
+   "bioguide": "B001300",
+   "committees": [
+    "House Committee on Energy and Commerce",
+    "House Committee on Energy and Commerce / Communications and Technology",
+    "House Committee on Energy and Commerce / Environment",
+    "House Committee on Energy and Commerce / Health"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://barragan.house.gov"
+  },
+  "jluiscorrea": {
    "name": "J. Luis Correa",
    "party": "Democrat",
    "state": "CA",
@@ -6429,7 +6429,7 @@
    "term_end": "2027-01-03",
    "url": "https://correa.house.gov"
   },
-  "jluiscorrea": {
+  "jcorrea": {
    "name": "J. Luis Correa",
    "party": "Democrat",
    "state": "CA",
@@ -6475,23 +6475,6 @@
    "term_end": "2031-01-03",
    "url": "https://www.bluntrochester.senate.gov"
   },
-  "nealpdunn": {
-   "name": "Neal P. Dunn",
-   "party": "Republican",
-   "state": "FL",
-   "chamber": "House",
-   "district": 2,
-   "bioguide": "D000628",
-   "committees": [
-    "House Committee on Energy and Commerce",
-    "House Committee on Energy and Commerce / Commerce, Manufacturing, and Trade",
-    "House Committee on Energy and Commerce / Communications and Technology",
-    "House Committee on Energy and Commerce / Health",
-    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://dunn.house.gov"
-  },
   "nealdunn": {
    "name": "Neal P. Dunn",
    "party": "Republican",
@@ -6509,7 +6492,24 @@
    "term_end": "2027-01-03",
    "url": "https://dunn.house.gov"
   },
-  "johnrutherford": {
+  "nealpdunn": {
+   "name": "Neal P. Dunn",
+   "party": "Republican",
+   "state": "FL",
+   "chamber": "House",
+   "district": 2,
+   "bioguide": "D000628",
+   "committees": [
+    "House Committee on Energy and Commerce",
+    "House Committee on Energy and Commerce / Commerce, Manufacturing, and Trade",
+    "House Committee on Energy and Commerce / Communications and Technology",
+    "House Committee on Energy and Commerce / Health",
+    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://dunn.house.gov"
+  },
+  "johnhrutherford": {
    "name": "John H. Rutherford",
    "party": "Republican",
    "state": "FL",
@@ -6525,7 +6525,7 @@
    "term_end": "2027-01-03",
    "url": "https://rutherford.house.gov"
   },
-  "johnhrutherford": {
+  "johnrutherford": {
    "name": "John H. Rutherford",
    "party": "Republican",
    "state": "FL",
@@ -6906,7 +6906,7 @@
    "term_end": "2027-01-03",
    "url": "https://gonzalez.house.gov"
   },
-  "jodeyarrington": {
+  "jodeycarrington": {
    "name": "Jodey C. Arrington",
    "party": "Republican",
    "state": "TX",
@@ -6923,7 +6923,7 @@
    "term_end": "2027-01-03",
    "url": "https://arrington.house.gov"
   },
-  "jodeycarrington": {
+  "jodeyarrington": {
    "name": "Jodey C. Arrington",
    "party": "Republican",
    "state": "TX",
@@ -6994,7 +6994,7 @@
    "term_end": "2027-01-03",
    "url": "https://norman.house.gov"
   },
-  "johnrcurtis": {
+  "johncurtis": {
    "name": "John R. Curtis",
    "party": "Republican",
    "state": "UT",
@@ -7019,7 +7019,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.curtis.senate.gov"
   },
-  "johncurtis": {
+  "johnrcurtis": {
    "name": "John R. Curtis",
    "party": "Republican",
    "state": "UT",
@@ -7185,7 +7185,7 @@
    "term_end": "2027-01-03",
    "url": "https://morelle.house.gov"
   },
-  "marygayscanlon": {
+  "maryscanlon": {
    "name": "Mary Gay Scanlon",
    "party": "Democrat",
    "state": "PA",
@@ -7202,7 +7202,7 @@
    "term_end": "2027-01-03",
    "url": "https://scanlon.house.gov"
   },
-  "maryscanlon": {
+  "marygayscanlon": {
    "name": "Mary Gay Scanlon",
    "party": "Democrat",
    "state": "PA",
@@ -7428,7 +7428,7 @@
    "term_end": "2027-01-03",
    "url": "https://fulcher.house.gov"
   },
-  "jessgchuygarca": {
+  "jessgarca": {
    "name": "Jes\u00fas G. \"Chuy\" Garc\u00eda",
    "party": "Democrat",
    "state": "IL",
@@ -7447,7 +7447,7 @@
    "term_end": "2027-01-03",
    "url": "https://chuygarcia.house.gov"
   },
-  "jessgarca": {
+  "jessgchuygarca": {
    "name": "Jes\u00fas G. \"Chuy\" Garc\u00eda",
    "party": "Democrat",
    "state": "IL",
@@ -7636,7 +7636,7 @@
    "term_end": "2031-01-03",
    "url": "https://www.slotkin.senate.gov"
   },
-  "haleymstevens": {
+  "haleystevens": {
    "name": "Haley M. Stevens",
    "party": "Democrat",
    "state": "MI",
@@ -7654,7 +7654,7 @@
    "term_end": "2027-01-03",
    "url": "https://stevens.house.gov"
   },
-  "haleystevens": {
+  "haleymstevens": {
    "name": "Haley M. Stevens",
    "party": "Democrat",
    "state": "MI",
@@ -8021,7 +8021,7 @@
    "term_end": "2027-01-03",
    "url": "https://burchett.house.gov"
   },
-  "johnrose": {
+  "johnwrose": {
    "name": "John W. Rose",
    "party": "Republican",
    "state": "TN",
@@ -8041,7 +8041,7 @@
    "term_end": "2027-01-03",
    "url": "https://johnrose.house.gov"
   },
-  "johnwrose": {
+  "johnrose": {
    "name": "John W. Rose",
    "party": "Republican",
    "state": "TN",
@@ -8237,7 +8237,7 @@
    "term_end": "2027-01-03",
    "url": "https://steil.house.gov"
   },
-  "carolmiller": {
+  "caroldmiller": {
    "name": "Carol D. Miller",
    "party": "Republican",
    "state": "WV",
@@ -8252,7 +8252,7 @@
    "term_end": "2027-01-03",
    "url": "https://miller.house.gov"
   },
-  "caroldmiller": {
+  "carolmiller": {
    "name": "Carol D. Miller",
    "party": "Republican",
    "state": "WV",
@@ -8292,30 +8292,6 @@
    "term_end": "2031-01-03",
    "url": "https://www.rickscott.senate.gov"
   },
-  "joshuahawley": {
-   "name": "Josh Hawley",
-   "party": "Republican",
-   "state": "MO",
-   "chamber": "Senate",
-   "district": null,
-   "bioguide": "H001089",
-   "committees": [
-    "Senate Committee on Health, Education, Labor, and Pensions",
-    "Senate Committee on Health, Education, Labor, and Pensions / Employment and Workplace Safety",
-    "Senate Committee on Health, Education, Labor, and Pensions / Primary Health and Retirement Security",
-    "Senate Committee on Homeland Security and Governmental Affairs",
-    "Senate Committee on Homeland Security and Governmental Affairs / Disaster Management, District of Columbia, and Census",
-    "Senate Committee on Homeland Security and Governmental Affairs / Permanent Subcommittee on Investigations",
-    "Senate Committee on Small Business and Entrepreneurship",
-    "Senate Committee on the Judiciary",
-    "Senate Committee on the Judiciary / Antitrust, Competition Policy, and Consumer Rights",
-    "Senate Committee on the Judiciary / Crime and Counterterrorism",
-    "Senate Committee on the Judiciary / Privacy, Technology, and the Law",
-    "Senate Committee on the Judiciary / the Constitution"
-   ],
-   "term_end": "2031-01-03",
-   "url": "https://www.hawley.senate.gov"
-  },
   "joshhawley": {
    "name": "Josh Hawley",
    "party": "Republican",
@@ -8340,7 +8316,31 @@
    "term_end": "2031-01-03",
    "url": "https://www.hawley.senate.gov"
   },
-  "jaredfgolden": {
+  "joshuahawley": {
+   "name": "Josh Hawley",
+   "party": "Republican",
+   "state": "MO",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide": "H001089",
+   "committees": [
+    "Senate Committee on Health, Education, Labor, and Pensions",
+    "Senate Committee on Health, Education, Labor, and Pensions / Employment and Workplace Safety",
+    "Senate Committee on Health, Education, Labor, and Pensions / Primary Health and Retirement Security",
+    "Senate Committee on Homeland Security and Governmental Affairs",
+    "Senate Committee on Homeland Security and Governmental Affairs / Disaster Management, District of Columbia, and Census",
+    "Senate Committee on Homeland Security and Governmental Affairs / Permanent Subcommittee on Investigations",
+    "Senate Committee on Small Business and Entrepreneurship",
+    "Senate Committee on the Judiciary",
+    "Senate Committee on the Judiciary / Antitrust, Competition Policy, and Consumer Rights",
+    "Senate Committee on the Judiciary / Crime and Counterterrorism",
+    "Senate Committee on the Judiciary / Privacy, Technology, and the Law",
+    "Senate Committee on the Judiciary / the Constitution"
+   ],
+   "term_end": "2031-01-03",
+   "url": "https://www.hawley.senate.gov"
+  },
+  "jaredgolden": {
    "name": "Jared F. Golden",
    "party": "Democrat",
    "state": "ME",
@@ -8359,7 +8359,7 @@
    "term_end": "2027-01-03",
    "url": "https://golden.house.gov"
   },
-  "jaredgolden": {
+  "jaredfgolden": {
    "name": "Jared F. Golden",
    "party": "Democrat",
    "state": "ME",
@@ -8582,7 +8582,7 @@
    "term_end": "2027-01-03",
    "url": "https://sessions.house.gov"
   },
-  "davidgvaladao": {
+  "davidvaladao": {
    "name": "David G. Valadao",
    "party": "Republican",
    "state": "CA",
@@ -8602,7 +8602,7 @@
    "term_end": "2027-01-03",
    "url": "https://valadao.house.gov"
   },
-  "davidvaladao": {
+  "davidgvaladao": {
    "name": "David G. Valadao",
    "party": "Republican",
    "state": "CA",
@@ -8802,7 +8802,7 @@
    "term_end": "2027-01-03",
    "url": "https://sarajacobs.house.gov"
   },
-  "katherinecammack": {
+  "katcammack": {
    "name": "Kat Cammack",
    "party": "Republican",
    "state": "FL",
@@ -8820,7 +8820,7 @@
    "term_end": "2027-01-03",
    "url": "https://cammack.house.gov"
   },
-  "katcammack": {
+  "katherinecammack": {
    "name": "Kat Cammack",
    "party": "Republican",
    "state": "FL",
@@ -8892,25 +8892,6 @@
    "term_end": "2027-01-03",
    "url": "https://donalds.house.gov"
   },
-  "carlosagimenez": {
-   "name": "Carlos A. Gimenez",
-   "party": "Republican",
-   "state": "FL",
-   "chamber": "House",
-   "district": 28,
-   "bioguide": "G000593",
-   "committees": [
-    "House Committee on Armed Services",
-    "House Committee on Armed Services / Readiness",
-    "House Committee on Armed Services / Tactical Air and Land Forces",
-    "House Committee on Homeland Security",
-    "House Committee on Homeland Security / Cybersecurity and Infrastructure Protection",
-    "House Committee on Homeland Security / Transportation and Maritime Security",
-    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://gimenez.house.gov"
-  },
   "carlosgimenez": {
    "name": "Carlos A. Gimenez",
    "party": "Republican",
@@ -8930,7 +8911,26 @@
    "term_end": "2027-01-03",
    "url": "https://gimenez.house.gov"
   },
-  "mariasalazar": {
+  "carlosagimenez": {
+   "name": "Carlos A. Gimenez",
+   "party": "Republican",
+   "state": "FL",
+   "chamber": "House",
+   "district": 28,
+   "bioguide": "G000593",
+   "committees": [
+    "House Committee on Armed Services",
+    "House Committee on Armed Services / Readiness",
+    "House Committee on Armed Services / Tactical Air and Land Forces",
+    "House Committee on Homeland Security",
+    "House Committee on Homeland Security / Cybersecurity and Infrastructure Protection",
+    "House Committee on Homeland Security / Transportation and Maritime Security",
+    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://gimenez.house.gov"
+  },
+  "mariaelvirasalazar": {
    "name": "Maria Elvira Salazar",
    "party": "Republican",
    "state": "FL",
@@ -8949,7 +8949,7 @@
    "term_end": "2027-01-03",
    "url": "https://salazar.house.gov"
   },
-  "mariaelvirasalazar": {
+  "mariasalazar": {
    "name": "Maria Elvira Salazar",
    "party": "Republican",
    "state": "FL",
@@ -8983,7 +8983,7 @@
    "term_end": "2027-01-03",
    "url": "https://nikemawilliams.house.gov"
   },
-  "andrewclyde": {
+  "andrewsclyde": {
    "name": "Andrew S. Clyde",
    "party": "Republican",
    "state": "GA",
@@ -8999,7 +8999,7 @@
    "term_end": "2027-01-03",
    "url": "https://clyde.house.gov"
   },
-  "andrewsclyde": {
+  "andrewclyde": {
    "name": "Andrew S. Clyde",
    "party": "Republican",
    "state": "GA",
@@ -9248,7 +9248,7 @@
    "term_end": "2027-01-03",
    "url": "https://fischbach.house.gov"
   },
-  "deborahross": {
+  "deborahkross": {
    "name": "Deborah K. Ross",
    "party": "Democrat",
    "state": "NC",
@@ -9267,7 +9267,7 @@
    "term_end": "2027-01-03",
    "url": "https://ross.house.gov"
   },
-  "deborahkross": {
+  "deborahross": {
    "name": "Deborah K. Ross",
    "party": "Democrat",
    "state": "NC",
@@ -9303,7 +9303,7 @@
    "term_end": "2027-01-03",
    "url": "https://fernandez.house.gov"
   },
-  "andrewrgarbarino": {
+  "andrewgarbarino": {
    "name": "Andrew R. Garbarino",
    "party": "Republican",
    "state": "NY",
@@ -9321,7 +9321,7 @@
    "term_end": "2027-01-03",
    "url": "https://garbarino.house.gov"
   },
-  "andrewgarbarino": {
+  "andrewrgarbarino": {
    "name": "Andrew R. Garbarino",
    "party": "Republican",
    "state": "NY",
@@ -9609,23 +9609,6 @@
    "term_end": "2027-01-03",
    "url": "https://vanduyne.house.gov"
   },
-  "blakemoore": {
-   "name": "Blake D. Moore",
-   "party": "Republican",
-   "state": "UT",
-   "chamber": "House",
-   "district": 1,
-   "bioguide": "M001213",
-   "committees": [
-    "House Committee on Ways and Means",
-    "House Committee on Ways and Means / Health",
-    "House Committee on Ways and Means / Social Security",
-    "House Committee on Ways and Means / Trade",
-    "House Committee on the Budget"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://blakemoore.house.gov"
-  },
   "blakedmoore": {
    "name": "Blake D. Moore",
    "party": "Republican",
@@ -9643,7 +9626,24 @@
    "term_end": "2027-01-03",
    "url": "https://blakemoore.house.gov"
   },
-  "clarenceowens": {
+  "blakemoore": {
+   "name": "Blake D. Moore",
+   "party": "Republican",
+   "state": "UT",
+   "chamber": "House",
+   "district": 1,
+   "bioguide": "M001213",
+   "committees": [
+    "House Committee on Ways and Means",
+    "House Committee on Ways and Means / Health",
+    "House Committee on Ways and Means / Social Security",
+    "House Committee on Ways and Means / Trade",
+    "House Committee on the Budget"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://blakemoore.house.gov"
+  },
+  "burgessowens": {
    "name": "Burgess Owens",
    "party": "Republican",
    "state": "UT",
@@ -9663,7 +9663,7 @@
    "term_end": "2027-01-03",
    "url": "https://owens.house.gov"
   },
-  "burgessowens": {
+  "clarenceowens": {
    "name": "Burgess Owens",
    "party": "Republican",
    "state": "UT",
@@ -9719,7 +9719,7 @@
    "term_end": "2027-01-03",
    "url": "https://fitzgerald.house.gov"
   },
-  "alejandropadilla": {
+  "alexpadilla": {
    "name": "Alex Padilla",
    "party": "Democrat",
    "state": "CA",
@@ -9748,7 +9748,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.padilla.senate.gov"
   },
-  "alexpadilla": {
+  "alejandropadilla": {
    "name": "Alex Padilla",
    "party": "Democrat",
    "state": "CA",
@@ -9797,7 +9797,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.ossoff.senate.gov"
   },
-  "raphaelgwarnock": {
+  "raphaelwarnock": {
    "name": "Raphael G. Warnock",
    "party": "Democrat",
    "state": "GA",
@@ -9822,7 +9822,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.warnock.senate.gov"
   },
-  "raphaelwarnock": {
+  "raphaelgwarnock": {
    "name": "Raphael G. Warnock",
    "party": "Democrat",
    "state": "GA",
@@ -9884,7 +9884,7 @@
    "term_end": "2027-01-03",
    "url": "https://letlow.house.gov"
   },
-  "troyacarter": {
+  "troycarter": {
    "name": "Troy A. Carter",
    "party": "Democrat",
    "state": "LA",
@@ -9903,7 +9903,7 @@
    "term_end": "2027-01-03",
    "url": "https://troycarter.house.gov"
   },
-  "troycarter": {
+  "troyacarter": {
    "name": "Troy A. Carter",
    "party": "Democrat",
    "state": "LA",
@@ -9975,7 +9975,7 @@
    "term_end": "2027-01-03",
    "url": "https://ellzey.house.gov"
   },
-  "shontelbrown": {
+  "shontelmbrown": {
    "name": "Shontel M. Brown",
    "party": "Democrat",
    "state": "OH",
@@ -9993,7 +9993,7 @@
    "term_end": "2027-01-03",
    "url": "https://shontelbrown.house.gov"
   },
-  "shontelmbrown": {
+  "shontelbrown": {
    "name": "Shontel M. Brown",
    "party": "Democrat",
    "state": "OH",
@@ -10087,7 +10087,7 @@
    "term_end": "2027-01-03",
    "url": "https://patryan.house.gov"
   },
-  "rudyyakymiii": {
+  "rudyyakym": {
    "name": "Rudy Yakym III",
    "party": "Republican",
    "state": "IN",
@@ -10103,7 +10103,7 @@
    "term_end": "2027-01-03",
    "url": "https://yakym.house.gov"
   },
-  "rudyyakym": {
+  "rudyyakymiii": {
    "name": "Rudy Yakym III",
    "party": "Republican",
    "state": "IN",
@@ -10157,7 +10157,7 @@
    "term_end": "2027-01-03",
    "url": "https://zinke.house.gov"
   },
-  "katiebritt": {
+  "katieboydbritt": {
    "name": "Katie Boyd Britt",
    "party": "Republican",
    "state": "AL",
@@ -10187,7 +10187,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.britt.senate.gov"
   },
-  "katieboydbritt": {
+  "katiebritt": {
    "name": "Katie Boyd Britt",
    "party": "Republican",
    "state": "AL",
@@ -10267,7 +10267,7 @@
    "term_end": "2029-01-03",
    "url": "https://www.fetterman.senate.gov"
   },
-  "dalewstrong": {
+  "dalestrong": {
    "name": "Dale W. Strong",
    "party": "Republican",
    "state": "AL",
@@ -10286,7 +10286,7 @@
    "term_end": "2027-01-03",
    "url": "https://strong.house.gov"
   },
-  "dalestrong": {
+  "dalewstrong": {
    "name": "Dale W. Strong",
    "party": "Republican",
    "state": "AL",
@@ -10538,7 +10538,7 @@
    "term_end": "2027-01-03",
    "url": "https://luna.house.gov"
   },
-  "laurellee": {
+  "laurelmlee": {
    "name": "Laurel M. Lee",
    "party": "Republican",
    "state": "FL",
@@ -10559,7 +10559,7 @@
    "term_end": "2027-01-03",
    "url": "https://laurellee.house.gov"
   },
-  "laurelmlee": {
+  "laurellee": {
    "name": "Laurel M. Lee",
    "party": "Republican",
    "state": "FL",
@@ -10599,7 +10599,7 @@
    "term_end": "2027-01-03",
    "url": "https://moskowitz.house.gov"
   },
-  "richardmccormick": {
+  "richmccormick": {
    "name": "Richard McCormick",
    "party": "Republican",
    "state": "GA",
@@ -10619,7 +10619,7 @@
    "term_end": "2027-01-03",
    "url": "https://mccormick.house.gov"
   },
-  "richmccormick": {
+  "richardmccormick": {
    "name": "Richard McCormick",
    "party": "Republican",
    "state": "GA",
@@ -10659,27 +10659,6 @@
    "term_end": "2027-01-03",
    "url": "https://collins.house.gov"
   },
-  "jamesjimmoylan": {
-   "name": "James C. Moylan",
-   "party": "Republican",
-   "state": "GU",
-   "chamber": "House",
-   "district": 0,
-   "bioguide": "M001219",
-   "committees": [
-    "House Committee on Armed Services",
-    "House Committee on Armed Services / Readiness",
-    "House Committee on Armed Services / Seapower and Projection Forces",
-    "House Committee on Education and Workforce",
-    "House Committee on Education and Workforce / Early Childhood, Elementary, and Secondary Education",
-    "House Committee on Education and Workforce / Higher Education and Workforce Development",
-    "House Committee on Foreign Affairs",
-    "House Committee on Foreign Affairs / East Asia and Pacific",
-    "House Committee on Foreign Affairs / South and Central Asia"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://moylan.house.gov"
-  },
   "jamescmoylan": {
    "name": "James C. Moylan",
    "party": "Republican",
@@ -10701,24 +10680,26 @@
    "term_end": "2027-01-03",
    "url": "https://moylan.house.gov"
   },
-  "jilltokuda": {
-   "name": "Jill N. Tokuda",
-   "party": "Democrat",
-   "state": "HI",
+  "jamesjimmoylan": {
+   "name": "James C. Moylan",
+   "party": "Republican",
+   "state": "GU",
    "chamber": "House",
-   "district": 2,
-   "bioguide": "T000487",
+   "district": 0,
+   "bioguide": "M001219",
    "committees": [
-    "House Committee on Agriculture",
-    "House Committee on Agriculture / Conservation, Research, and Biotechnology",
-    "House Committee on Agriculture / Nutrition and Foreign Agriculture",
     "House Committee on Armed Services",
-    "House Committee on Armed Services / Military Personnel",
     "House Committee on Armed Services / Readiness",
-    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
+    "House Committee on Armed Services / Seapower and Projection Forces",
+    "House Committee on Education and Workforce",
+    "House Committee on Education and Workforce / Early Childhood, Elementary, and Secondary Education",
+    "House Committee on Education and Workforce / Higher Education and Workforce Development",
+    "House Committee on Foreign Affairs",
+    "House Committee on Foreign Affairs / East Asia and Pacific",
+    "House Committee on Foreign Affairs / South and Central Asia"
    ],
    "term_end": "2027-01-03",
-   "url": "https://tokuda.house.gov"
+   "url": "https://moylan.house.gov"
   },
   "jillntokuda": {
    "name": "Jill N. Tokuda",
@@ -10739,25 +10720,24 @@
    "term_end": "2027-01-03",
    "url": "https://tokuda.house.gov"
   },
-  "zacharynunn": {
-   "name": "Zachary Nunn",
-   "party": "Republican",
-   "state": "IA",
+  "jilltokuda": {
+   "name": "Jill N. Tokuda",
+   "party": "Democrat",
+   "state": "HI",
    "chamber": "House",
-   "district": 3,
-   "bioguide": "N000193",
+   "district": 2,
+   "bioguide": "T000487",
    "committees": [
     "House Committee on Agriculture",
-    "House Committee on Agriculture / Commodity Markets, Digital Assets, and Rural Development",
-    "House Committee on Agriculture / General Farm Commodities, Risk Management, and Credit",
-    "House Committee on Financial Services",
-    "House Committee on Financial Services / Capital Markets",
-    "House Committee on Financial Services / Digital Assets, Financial Technology, and Artificial Intelligence",
-    "House Committee on Financial Services / National Security, Illicit Finance, and International Financial Institutions",
+    "House Committee on Agriculture / Conservation, Research, and Biotechnology",
+    "House Committee on Agriculture / Nutrition and Foreign Agriculture",
+    "House Committee on Armed Services",
+    "House Committee on Armed Services / Military Personnel",
+    "House Committee on Armed Services / Readiness",
     "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
    ],
    "term_end": "2027-01-03",
-   "url": "https://nunn.house.gov"
+   "url": "https://tokuda.house.gov"
   },
   "zacharyzachnunn": {
    "name": "Zachary Nunn",
@@ -10779,7 +10759,27 @@
    "term_end": "2027-01-03",
    "url": "https://nunn.house.gov"
   },
-  "jonathanljackson": {
+  "zacharynunn": {
+   "name": "Zachary Nunn",
+   "party": "Republican",
+   "state": "IA",
+   "chamber": "House",
+   "district": 3,
+   "bioguide": "N000193",
+   "committees": [
+    "House Committee on Agriculture",
+    "House Committee on Agriculture / Commodity Markets, Digital Assets, and Rural Development",
+    "House Committee on Agriculture / General Farm Commodities, Risk Management, and Credit",
+    "House Committee on Financial Services",
+    "House Committee on Financial Services / Capital Markets",
+    "House Committee on Financial Services / Digital Assets, Financial Technology, and Artificial Intelligence",
+    "House Committee on Financial Services / National Security, Illicit Finance, and International Financial Institutions",
+    "House Select Committee on the Strategic Competition Between the United States and the Chinese Communist Party"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://nunn.house.gov"
+  },
+  "jonathanjackson": {
    "name": "Jonathan L. Jackson",
    "party": "Democrat",
    "state": "IL",
@@ -10798,7 +10798,7 @@
    "term_end": "2027-01-03",
    "url": "https://jonathanjackson.house.gov"
   },
-  "jonathanjackson": {
+  "jonathanljackson": {
    "name": "Jonathan L. Jackson",
    "party": "Democrat",
    "state": "IL",
@@ -11575,24 +11575,6 @@
    "term_end": "2027-01-03",
    "url": "https://salinas.house.gov"
   },
-  "summerllee": {
-   "name": "Summer L. Lee",
-   "party": "Democrat",
-   "state": "PA",
-   "chamber": "House",
-   "district": 12,
-   "bioguide": "L000602",
-   "committees": [
-    "House Committee on Education and Workforce",
-    "House Committee on Education and Workforce / Early Childhood, Elementary, and Secondary Education",
-    "House Committee on Education and Workforce / Health, Employment, Labor, and Pensions",
-    "House Committee on the Judiciary",
-    "House Committee on the Judiciary / Immigration Integrity, Security, and Enforcement",
-    "House Committee on the Judiciary / The Constitution and Limited Government"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://summerlee.house.gov"
-  },
   "summerlee": {
    "name": "Summer L. Lee",
    "party": "Democrat",
@@ -11611,7 +11593,25 @@
    "term_end": "2027-01-03",
    "url": "https://summerlee.house.gov"
   },
-  "chrisdeluzio": {
+  "summerllee": {
+   "name": "Summer L. Lee",
+   "party": "Democrat",
+   "state": "PA",
+   "chamber": "House",
+   "district": 12,
+   "bioguide": "L000602",
+   "committees": [
+    "House Committee on Education and Workforce",
+    "House Committee on Education and Workforce / Early Childhood, Elementary, and Secondary Education",
+    "House Committee on Education and Workforce / Health, Employment, Labor, and Pensions",
+    "House Committee on the Judiciary",
+    "House Committee on the Judiciary / Immigration Integrity, Security, and Enforcement",
+    "House Committee on the Judiciary / The Constitution and Limited Government"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://summerlee.house.gov"
+  },
+  "christopherrdeluzio": {
    "name": "Christopher R. Deluzio",
    "party": "Democrat",
    "state": "PA",
@@ -11629,7 +11629,7 @@
    "term_end": "2027-01-03",
    "url": "https://deluzio.house.gov"
   },
-  "christopherrdeluzio": {
+  "chrisdeluzio": {
    "name": "Christopher R. Deluzio",
    "party": "Democrat",
    "state": "PA",
@@ -11763,7 +11763,7 @@
    "term_end": "2027-01-03",
    "url": "https://luttrell.house.gov"
   },
-  "monicadelacruz": {
+  "mnicadelacruz": {
    "name": "Monica De La Cruz",
    "party": "Republican",
    "state": "TX",
@@ -11781,7 +11781,7 @@
    "term_end": "2027-01-03",
    "url": "https://delacruz.house.gov"
   },
-  "mnicadelacruz": {
+  "monicadelacruz": {
    "name": "Monica De La Cruz",
    "party": "Republican",
    "state": "TX",
@@ -11817,7 +11817,7 @@
    "term_end": "2027-01-03",
    "url": "https://crockett.house.gov"
   },
-  "gregcasar": {
+  "gregoriocasar": {
    "name": "Greg Casar",
    "party": "Democrat",
    "state": "TX",
@@ -11836,7 +11836,7 @@
    "term_end": "2027-01-03",
    "url": "https://casar.house.gov"
   },
-  "gregoriocasar": {
+  "gregcasar": {
    "name": "Greg Casar",
    "party": "Democrat",
    "state": "TX",
@@ -12032,7 +12032,7 @@
    "term_end": "2027-01-03",
    "url": "https://www.ricketts.senate.gov"
   },
-  "jenniferlmcclellan": {
+  "jennifermcclellan": {
    "name": "Jennifer L. McClellan",
    "party": "Democrat",
    "state": "VA",
@@ -12047,7 +12047,7 @@
    "term_end": "2027-01-03",
    "url": "https://mcclellan.house.gov"
   },
-  "jennifermcclellan": {
+  "jenniferlmcclellan": {
    "name": "Jennifer L. McClellan",
    "party": "Democrat",
    "state": "VA",
@@ -12131,7 +12131,7 @@
    "term_end": "2027-01-03",
    "url": "https://suozzi.house.gov"
   },
-  "timothykennedy": {
+  "timothymkennedy": {
    "name": "Timothy M. Kennedy",
    "party": "Democrat",
    "state": "NY",
@@ -12149,7 +12149,7 @@
    "term_end": "2027-01-03",
    "url": "https://kennedy.house.gov"
   },
-  "timothymkennedy": {
+  "timothykennedy": {
    "name": "Timothy M. Kennedy",
    "party": "Democrat",
    "state": "NY",
@@ -12285,7 +12285,7 @@
    "term_end": "2027-01-03",
    "url": "https://fields.house.gov"
   },
-  "marlinstutzman": {
+  "marlinastutzman": {
    "name": "Marlin A. Stutzman",
    "party": "Republican",
    "state": "IN",
@@ -12301,7 +12301,7 @@
    "term_end": "2027-01-03",
    "url": "https://stutzman.house.gov"
   },
-  "marlinastutzman": {
+  "marlinstutzman": {
    "name": "Marlin A. Stutzman",
    "party": "Republican",
    "state": "IN",
@@ -12353,7 +12353,7 @@
    "term_end": "2027-01-03",
    "url": "https://cisneros.house.gov"
   },
-  "angeladalsobrooks": {
+  "angelaalsobrooks": {
    "name": "Angela D. Alsobrooks",
    "party": "Democrat",
    "state": "MD",
@@ -12376,7 +12376,7 @@
    "term_end": "2031-01-03",
    "url": "https://alsobrooks.senate.gov"
   },
-  "angelaalsobrooks": {
+  "angeladalsobrooks": {
    "name": "Angela D. Alsobrooks",
    "party": "Democrat",
    "state": "MD",
@@ -12446,31 +12446,6 @@
    "term_end": "2031-01-03",
    "url": "https://www.moreno.senate.gov"
   },
-  "davemccormick": {
-   "name": "David McCormick",
-   "party": "Republican",
-   "state": "PA",
-   "chamber": "Senate",
-   "district": null,
-   "bioguide": "M001243",
-   "committees": [
-    "Joint Economic Committee",
-    "Senate Committee on Banking, Housing, and Urban Affairs",
-    "Senate Committee on Banking, Housing, and Urban Affairs / Digital Assets",
-    "Senate Committee on Banking, Housing, and Urban Affairs / Housing, Transportation, and Community Development",
-    "Senate Committee on Banking, Housing, and Urban Affairs / National Security and International Trade and Finance",
-    "Senate Committee on Energy and Natural Resources",
-    "Senate Committee on Energy and Natural Resources / Energy",
-    "Senate Committee on Energy and Natural Resources / Water and Power",
-    "Senate Committee on Foreign Relations",
-    "Senate Committee on Foreign Relations / East Asia, the Pacific, and International Cybersecurity Policy",
-    "Senate Committee on Foreign Relations / Multilateral International Development, Multilateral Institutions, and International Economic, Energy, and Environmental Policy",
-    "Senate Committee on Foreign Relations / Near East, South Asia, Central Asia, and Counterterrorism",
-    "Senate Special Committee on Aging"
-   ],
-   "term_end": "2031-01-03",
-   "url": "https://mccormick.senate.gov"
-  },
   "davidmccormick": {
    "name": "David McCormick",
    "party": "Republican",
@@ -12496,7 +12471,32 @@
    "term_end": "2031-01-03",
    "url": "https://mccormick.senate.gov"
   },
-  "nicholasbegich": {
+  "davemccormick": {
+   "name": "David McCormick",
+   "party": "Republican",
+   "state": "PA",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide": "M001243",
+   "committees": [
+    "Joint Economic Committee",
+    "Senate Committee on Banking, Housing, and Urban Affairs",
+    "Senate Committee on Banking, Housing, and Urban Affairs / Digital Assets",
+    "Senate Committee on Banking, Housing, and Urban Affairs / Housing, Transportation, and Community Development",
+    "Senate Committee on Banking, Housing, and Urban Affairs / National Security and International Trade and Finance",
+    "Senate Committee on Energy and Natural Resources",
+    "Senate Committee on Energy and Natural Resources / Energy",
+    "Senate Committee on Energy and Natural Resources / Water and Power",
+    "Senate Committee on Foreign Relations",
+    "Senate Committee on Foreign Relations / East Asia, the Pacific, and International Cybersecurity Policy",
+    "Senate Committee on Foreign Relations / Multilateral International Development, Multilateral Institutions, and International Economic, Energy, and Environmental Policy",
+    "Senate Committee on Foreign Relations / Near East, South Asia, Central Asia, and Counterterrorism",
+    "Senate Special Committee on Aging"
+   ],
+   "term_end": "2031-01-03",
+   "url": "https://mccormick.senate.gov"
+  },
+  "nicholasjbegichiii": {
    "name": "Nicholas J. Begich III",
    "party": "Republican",
    "state": "AK",
@@ -12519,7 +12519,7 @@
    "term_end": "2027-01-03",
    "url": "https://begich.house.gov"
   },
-  "nicholasjbegichiii": {
+  "nicholasbegich": {
    "name": "Nicholas J. Begich III",
    "party": "Republican",
    "state": "AK",
@@ -12655,7 +12655,7 @@
    "term_end": "2027-01-03",
    "url": "https://gray.house.gov"
   },
-  "samtliccardo": {
+  "samliccardo": {
    "name": "Sam T. Liccardo",
    "party": "Democrat",
    "state": "CA",
@@ -12671,7 +12671,7 @@
    "term_end": "2027-01-03",
    "url": "https://liccardo.house.gov"
   },
-  "samliccardo": {
+  "samtliccardo": {
    "name": "Sam T. Liccardo",
    "party": "Democrat",
    "state": "CA",
@@ -12928,7 +12928,7 @@
    "term_end": "2027-01-03",
    "url": "https://shreve.house.gov"
   },
-  "markmessmer": {
+  "markbmessmer": {
    "name": "Mark B. Messmer",
    "party": "Republican",
    "state": "IN",
@@ -12950,7 +12950,7 @@
    "term_end": "2027-01-03",
    "url": "https://messmer.house.gov"
   },
-  "markbmessmer": {
+  "markmessmer": {
    "name": "Mark B. Messmer",
    "party": "Republican",
    "state": "IN",
@@ -12995,7 +12995,7 @@
    "term_end": "2027-01-03",
    "url": "https://schmidt.house.gov"
   },
-  "johnnyolszewskijr": {
+  "johnnyolszewski": {
    "name": "Johnny Olszewski, Jr.",
    "party": "Democrat",
    "state": "MD",
@@ -13013,7 +13013,7 @@
    "term_end": "2027-01-03",
    "url": "https://olszewski.house.gov"
   },
-  "johnnyolszewski": {
+  "johnnyolszewskijr": {
    "name": "Johnny Olszewski, Jr.",
    "party": "Democrat",
    "state": "MD",
@@ -13141,7 +13141,7 @@
    "term_end": "2027-01-03",
    "url": "https://bell.house.gov"
   },
-  "robertfonderjr": {
+  "robertonder": {
    "name": "Robert F. Onder, Jr.",
    "party": "Republican",
    "state": "MO",
@@ -13164,7 +13164,7 @@
    "term_end": "2027-01-03",
    "url": "https://onder.house.gov"
   },
-  "robertonder": {
+  "robertfonderjr": {
    "name": "Robert F. Onder, Jr.",
    "party": "Republican",
    "state": "MO",
@@ -13387,7 +13387,7 @@
    "term_end": "2027-01-03",
    "url": "https://goodlander.house.gov"
   },
-  "herbertcconawayjr": {
+  "herbertconaway": {
    "name": "Herbert C. Conaway, Jr.",
    "party": "Democrat",
    "state": "NJ",
@@ -13405,7 +13405,7 @@
    "term_end": "2027-01-03",
    "url": "https://conaway.house.gov"
   },
-  "herbertconaway": {
+  "herbertcconawayjr": {
    "name": "Herbert C. Conaway, Jr.",
    "party": "Democrat",
    "state": "NJ",
@@ -13531,7 +13531,7 @@
    "term_end": "2027-01-03",
    "url": "https://mannion.house.gov"
   },
-  "davidtaylor": {
+  "davidjtaylor": {
    "name": "David J. Taylor",
    "party": "Republican",
    "state": "OH",
@@ -13550,7 +13550,7 @@
    "term_end": "2027-01-03",
    "url": "https://taylor.house.gov"
   },
-  "davidjtaylor": {
+  "davidtaylor": {
    "name": "David J. Taylor",
    "party": "Republican",
    "state": "OH",
@@ -13587,7 +13587,7 @@
    "term_end": "2027-01-03",
    "url": "https://dexter.house.gov"
   },
-  "janellesbynum": {
+  "janellebynum": {
    "name": "Janelle S. Bynum",
    "party": "Democrat",
    "state": "OR",
@@ -13602,7 +13602,7 @@
    "term_end": "2027-01-03",
    "url": "https://bynum.house.gov"
   },
-  "janellebynum": {
+  "janellesbynum": {
    "name": "Janelle S. Bynum",
    "party": "Democrat",
    "state": "OR",
@@ -13639,28 +13639,6 @@
    "term_end": "2027-01-03",
    "url": "https://mackenzie.house.gov"
   },
-  "robertpbresnahanjr": {
-   "name": "Robert P. Bresnahan, Jr.",
-   "party": "Republican",
-   "state": "PA",
-   "chamber": "House",
-   "district": 8,
-   "bioguide": "B001327",
-   "committees": [
-    "House Committee on Agriculture",
-    "House Committee on Agriculture / Commodity Markets, Digital Assets, and Rural Development",
-    "House Committee on Agriculture / Conservation, Research, and Biotechnology",
-    "House Committee on Small Business",
-    "House Committee on Small Business / Economic Growth, Tax, and Capital Access",
-    "House Committee on Small Business / Innovation, Entrepreneurship, and Workforce Development",
-    "House Committee on Transportation and Infrastructure",
-    "House Committee on Transportation and Infrastructure / Aviation",
-    "House Committee on Transportation and Infrastructure / Economic Development, Public Buildings, and Emergency Management",
-    "House Committee on Transportation and Infrastructure / Highways and Transit"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://bresnahan.house.gov"
-  },
   "robertbresnahan": {
    "name": "Robert P. Bresnahan, Jr.",
    "party": "Republican",
@@ -13683,7 +13661,29 @@
    "term_end": "2027-01-03",
    "url": "https://bresnahan.house.gov"
   },
-  "pablojoshernndez": {
+  "robertpbresnahanjr": {
+   "name": "Robert P. Bresnahan, Jr.",
+   "party": "Republican",
+   "state": "PA",
+   "chamber": "House",
+   "district": 8,
+   "bioguide": "B001327",
+   "committees": [
+    "House Committee on Agriculture",
+    "House Committee on Agriculture / Commodity Markets, Digital Assets, and Rural Development",
+    "House Committee on Agriculture / Conservation, Research, and Biotechnology",
+    "House Committee on Small Business",
+    "House Committee on Small Business / Economic Growth, Tax, and Capital Access",
+    "House Committee on Small Business / Innovation, Entrepreneurship, and Workforce Development",
+    "House Committee on Transportation and Infrastructure",
+    "House Committee on Transportation and Infrastructure / Aviation",
+    "House Committee on Transportation and Infrastructure / Economic Development, Public Buildings, and Emergency Management",
+    "House Committee on Transportation and Infrastructure / Highways and Transit"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://bresnahan.house.gov"
+  },
+  "pablojoshernndezrivera": {
    "name": "Pablo Jos\u00e9 Hern\u00e1ndez",
    "party": "Democrat",
    "state": "PR",
@@ -13701,7 +13701,7 @@
    "term_end": "2027-01-03",
    "url": "https://hernandez.house.gov"
   },
-  "pablojoshernndezrivera": {
+  "pablojoshernndez": {
    "name": "Pablo Jos\u00e9 Hern\u00e1ndez",
    "party": "Democrat",
    "state": "PR",
@@ -13740,7 +13740,7 @@
    "term_end": "2027-01-03",
    "url": "https://sheribiggs.house.gov"
   },
-  "craigagoldman": {
+  "craiggoldman": {
    "name": "Craig A. Goldman",
    "party": "Republican",
    "state": "TX",
@@ -13756,7 +13756,7 @@
    "term_end": "2027-01-03",
    "url": "https://craiggoldman.house.gov"
   },
-  "craiggoldman": {
+  "craigagoldman": {
    "name": "Craig A. Goldman",
    "party": "Republican",
    "state": "TX",
@@ -13836,7 +13836,7 @@
    "term_end": "2027-01-03",
    "url": "https://mikekennedy.house.gov"
   },
-  "johnjmcguireiii": {
+  "johnmcguire": {
    "name": "John J. McGuire III",
    "party": "Republican",
    "state": "VA",
@@ -13855,7 +13855,7 @@
    "term_end": "2027-01-03",
    "url": "https://mcguire.house.gov"
   },
-  "johnmcguire": {
+  "johnjmcguireiii": {
    "name": "John J. McGuire III",
    "party": "Republican",
    "state": "VA",
@@ -13969,7 +13969,7 @@
    "term_end": "2027-01-03",
    "url": "https://randall.house.gov"
   },
-  "rileymoore": {
+  "rileymmoore": {
    "name": "Riley M. Moore",
    "party": "Republican",
    "state": "WV",
@@ -13985,7 +13985,7 @@
    "term_end": "2027-01-03",
    "url": "https://rileymoore.house.gov"
   },
-  "rileymmoore": {
+  "rileymoore": {
    "name": "Riley M. Moore",
    "party": "Republican",
    "state": "WV",
@@ -14299,35 +14299,6 @@
    "term_end": "2027-01-03",
    "url": "https://gallagher.house.gov/"
   },
-  "darlinegrahamnordone": {
-   "name": "Darline Graham",
-   "party": "Republican",
-   "state": "SC",
-   "chamber": "Senate",
-   "district": null,
-   "bioguide": "G000608",
-   "committees": [
-    "Senate Committee on Appropriations",
-    "Senate Committee on Appropriations / Commerce, Justice, Science, and Related Agencies",
-    "Senate Committee on Appropriations / Departments of Labor, Health and Human Services, and Education, and Related Agencies",
-    "Senate Committee on Appropriations / Energy and Water Development",
-    "Senate Committee on Appropriations / Financial Services and General Government",
-    "Senate Committee on Appropriations / Military Construction, Veterans Affairs, and Related Agencies",
-    "Senate Committee on Appropriations / Transportation, Housing and Urban Development, and Related Agencies",
-    "Senate Committee on Environment and Public Works",
-    "Senate Committee on Environment and Public Works / Chemical Safety, Waste Management, Environmental Justice, and Regulatory Oversight",
-    "Senate Committee on Environment and Public Works / Clean Air, Climate, and Nuclear Innovation and Safety",
-    "Senate Committee on Environment and Public Works / Transportation and Infrastructure",
-    "Senate Committee on the Budget",
-    "Senate Committee on the Judiciary",
-    "Senate Committee on the Judiciary / Border Security and Immigration",
-    "Senate Committee on the Judiciary / Crime and Counterterrorism",
-    "Senate Committee on the Judiciary / Federal Courts, Oversight, Agency Action, and Federal Rights",
-    "Senate Committee on the Judiciary / Privacy, Technology, and the Law"
-   ],
-   "term_end": "2027-01-03",
-   "url": "https://www.dgraham.senate.gov"
-  },
   "darlinegraham": {
    "name": "Darline Graham",
    "party": "Republican",
@@ -14357,7 +14328,36 @@
    "term_end": "2027-01-03",
    "url": "https://www.dgraham.senate.gov"
   },
-  "evertonblair": {
+  "darlinegrahamnordone": {
+   "name": "Darline Graham",
+   "party": "Republican",
+   "state": "SC",
+   "chamber": "Senate",
+   "district": null,
+   "bioguide": "G000608",
+   "committees": [
+    "Senate Committee on Appropriations",
+    "Senate Committee on Appropriations / Commerce, Justice, Science, and Related Agencies",
+    "Senate Committee on Appropriations / Departments of Labor, Health and Human Services, and Education, and Related Agencies",
+    "Senate Committee on Appropriations / Energy and Water Development",
+    "Senate Committee on Appropriations / Financial Services and General Government",
+    "Senate Committee on Appropriations / Military Construction, Veterans Affairs, and Related Agencies",
+    "Senate Committee on Appropriations / Transportation, Housing and Urban Development, and Related Agencies",
+    "Senate Committee on Environment and Public Works",
+    "Senate Committee on Environment and Public Works / Chemical Safety, Waste Management, Environmental Justice, and Regulatory Oversight",
+    "Senate Committee on Environment and Public Works / Clean Air, Climate, and Nuclear Innovation and Safety",
+    "Senate Committee on Environment and Public Works / Transportation and Infrastructure",
+    "Senate Committee on the Budget",
+    "Senate Committee on the Judiciary",
+    "Senate Committee on the Judiciary / Border Security and Immigration",
+    "Senate Committee on the Judiciary / Crime and Counterterrorism",
+    "Senate Committee on the Judiciary / Federal Courts, Oversight, Agency Action, and Federal Rights",
+    "Senate Committee on the Judiciary / Privacy, Technology, and the Law"
+   ],
+   "term_end": "2027-01-03",
+   "url": "https://www.dgraham.senate.gov"
+  },
+  "evertonblairjr": {
    "name": "Everton Blair Jr.",
    "party": "Democrat",
    "state": "GA",
@@ -14370,7 +14370,7 @@
    "term_end": "2027-01-03",
    "url": "https://blair.house.gov/"
   },
-  "evertonblairjr": {
+  "evertonblair": {
    "name": "Everton Blair Jr.",
    "party": "Democrat",
    "state": "GA",
