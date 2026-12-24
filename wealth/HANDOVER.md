@@ -126,6 +126,10 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.15.2 · 24 Dec 2026 · Apple Pay steps for iOS 27 (not published yet)
+- iOS 27 has no Automation tab: a trigger is the first block of a normal shortcut, "Run Immediately" became "Confirm Before Run" (off), the variable is called Transaction and the card is "Card or Pass". The steps by hand in `web/pay.js` say that now; iOS 26 and older are under "iOS 26 or older?". Written from other apps' guides (Qalta, Fwrd), not tried on a real iPhone.
+- Tests: `tests/pay.py`.
+
 ## v2.15.1 · 24 Dec 2026 · Lock screen sharp (live 24 Dec)
 - **Blur**: since iOS 26 a Home Screen app that draws behind the clock (`apple-mobile-web-app-status-bar-style: black-translucent`) gets a system blur from the top edge down to about 97 points. The page can't turn it off (WebKit bug 317153). The lock screen's logo and title now sit below it.
 - **Decided by Gabriel (24 Dec): leave the clock and the top of the screen as they are**, the photo running up behind the clock. So the setting stays, and inside the app the blur still touches the logo and top buttons. Taking the setting out would end that, but turns the strip behind the clock into one flat colour and needs the icon to be added again.

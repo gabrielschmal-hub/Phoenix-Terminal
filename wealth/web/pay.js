@@ -99,14 +99,16 @@ function pySheet(){
   const other = PY.on && !pyHere() ? S.plans.find(p => p.plan_id === PY.plan) : null, steps = PY.key;
   const cp = (l, v) => `<button class="btn sm" data-act="pyCopy" data-v="${v}">${l}</button>`;
   const hand = `<p class="muted" style="margin-top:-4px">Do this once, in the Shortcuts app on your iPhone. Come back here to copy each piece.</p>
-    <ol class="py-s"><li>Open Shortcuts, tap <b>Automation</b>, then <b>+</b>. Choose <b>Transaction</b>. On newer iPhones it's called <b>Wallet</b>.</li>
-      <li>Tick your cards. Choose <b>Run Immediately</b> and leave <b>Notify When Run</b> off. Tap <b>Next</b>.</li>
-      <li>Tap <b>New Blank Automation</b>, or <b>Create New Shortcut</b>. Add the action <b>Get Contents of URL</b>.</li>
-      <li>Paste this address into it.<span class="py-c">${cp("Copy address", "url")}</span></li>
-      <li>Open the action with its small arrow. Set Method to <b>POST</b> and Request Body to <b>JSON</b>.</li>
-      <li>Add four <b>Text</b> fields. Type the name on the left and fill in the right.
-        <dl><div><dt>key</dt><dd>paste your key ${cp("Copy key", "key")}</dd></div><div><dt>amount</dt><dd><span>Shortcut Input, tap it, choose <b>Amount</b></span></dd></div><div><dt>shop</dt><dd><span>Shortcut Input, tap it, choose <b>Merchant</b></span></dd></div><div><dt>card</dt><dd><span>Shortcut Input, tap it, choose <b>Card</b></span></dd></div></dl></li>
-      <li>Tap <b>Done</b>. Then pay for something with your iPhone.</li></ol>`, easy = !!PAY_LINK && !PY.hand;
+    <ol class="py-s"><li>Open Shortcuts and tap <b>+</b> for a new shortcut. If it asks you to describe it, tap <b>Edit</b>.</li>
+      <li>Tap <b>Automation</b> above the list of actions. Under Apps, choose <b>Wallet</b>, “When I tap a Wallet Card or Pass”. It works for any card; tap <b>Any Card</b> to choose some.</li>
+      <li>Search for <b>Get Contents of URL</b> and tap it. Paste this address into it.<span class="py-c">${cp("Copy address", "url")}</span></li>
+      <li>Open that action with its small arrow. Set Method to <b>POST</b> and Request Body to <b>JSON</b>.</li>
+      <li>Add four <b>Text</b> fields. Type the name on the left. For the last three, tap the right side, <b>Select Variable</b>, <b>Transaction</b>. Then tap the blue word and pick the part.
+        <dl><div><dt>key</dt><dd>paste your key ${cp("Copy key", "key")}</dd></div><div><dt>amount</dt><dd><span>Transaction, <b>Amount</b></span></dd></div><div><dt>shop</dt><dd><span>Transaction, <b>Merchant</b></span></dd></div><div><dt>card</dt><dd><span>Transaction, <b>Card or Pass</b></span></dd></div></dl></li>
+      <li>Tap the arrow beside Wallet at the top. <b>Automation</b> on, <b>Confirm Before Run</b> off.</li>
+      <li>Tap <b>ⓘ</b>, then <b>Privacy</b>, and turn on <b>Allow Running When Locked</b>.</li>
+      <li>Go back to save it, then pay for something in a shop with your iPhone. The play button can't test it, because there's no payment. If the iPhone asks for permission, tap <b>Always Allow</b>.</li></ol>
+    <details class="bk-fix py-o"><summary>iOS 26 or older?</summary><p>Do this in place of steps 1 and 2:</p><ol class="py-s"><li>In Shortcuts, tap <b>Automation</b> at the bottom, then <b>+</b>. Choose <b>Wallet</b> or <b>Transaction</b>.</li><li>Tick your cards, choose <b>Run Immediately</b>, tap <b>Next</b>.</li><li>Tap <b>Create New Shortcut</b> or <b>New Blank Automation</b>.</li></ol><p>Go on with steps 3 to 5, then tap <b>Done</b>. The blue word may say <b>Shortcut Input</b> instead of Transaction.</p></details>`, easy = !!PAY_LINK && !PY.hand;
   openSheet(`<h2>Purchases from Apple Pay</h2>${steps ? `${easy ? `<ol class="py-s py-e"><li><b>Add the shortcut</b><p>Your key is copied for you. Paste it when Shortcuts asks for it.</p><a class="btn primary" href="${esc(PAY_LINK)}" target="_blank" rel="noopener" data-act="pyGet">Add the shortcut</a></li>
       <li><b>Switch it on</b><p>Open the shortcut and turn its automation on. Apple leaves this one to you.</p><a class="btn" href="shortcuts://open-shortcut?name=${encodeURIComponent(PAY_NAME)}">Open it in Shortcuts</a></li>
       <li><b>Pay for something</b><p>With Apple Pay, in a shop.</p></li></ol>
