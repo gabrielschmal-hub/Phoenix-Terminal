@@ -4,3 +4,6 @@ bridge/bridge.env
 __pycache__/
 node_modules/
 .vercel
+# bank statements and anything made from them never go in the repository
+outputs/trades_seed.json
+*endiconto*

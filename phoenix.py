@@ -10346,7 +10346,7 @@ def _held_and_planned_tickers():
     """Best effort: tickers the engine knows we care about (portfolio seed)."""
     import json, os
     out = []
-    for p in ("outputs/trades.json", "outputs/trades_seed.json", "outputs/portfolio.json"):
+    for p in ("outputs/trades.json", "outputs/portfolio.json"):
         if not os.path.exists(p):
             continue
         try:
