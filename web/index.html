@@ -2593,14 +2593,17 @@ async function gexCboe(sym,src){ const c=await cboeInfo(sym), today=nySession().
   const out=Object.values(byK).filter(r=>r.c||r.p).sort((a,b)=>a.K-b.K), total=out.reduce((a,r)=>a+r.c+r.p,0);
   const exL=ex.length===1?ymdLabel(ex[0]):`${ex.length} expiries to ${ymdLabel(ex[ex.length-1])}`;
   return {rows:out,total,spot,label:"CBOE 15-min delayed · "+exL,at:Date.now()}; }
-/* Mission Control tiles from the 5-minute lane: SPX and TLT direct, the rest moved by their ETF's % change */
-const MK_PX={SPX:["SPX",1],NDX:["QQQ",0],RUT:["IWM",0],DOW:["DIA",0],GOLD:["GLD",0],OIL:["USO",0],DXY:["UUP",0],TLT:["TLT",1]};
-async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.macro_daily.instruments||{}, today=nySession().d;
+/* Mission Control tiles: SPX, Dow, Bitcoin and TLT from their own price, the rest moved by their ETF's % change. All every minute in US hours (24 Dec 2026) */
+const MK_PX={SPX:["SPX",1],NDX:["QQQ",0],RUT:["IWM",0],DOW:["DOW",1],BTC:["BTC",1],GOLD:["GLD",0],OIL:["USO",0],DXY:["UUP",0],TLT:["TLT",1]};
+async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.macro_daily.instruments||{}, nyD=nySession().d, dayIn=(t,z)=>new Date(t).toLocaleDateString("en-CA",{timeZone:z});
   let rows=[]; try{ rows=await PXCore.get("quotes",[...new Set(Object.values(MK_PX).map(x=>x[0]))],{fresh:true}); }catch(e){ return; }
   const Q={}; for(const r of rows) Q[r.ticker]=r;
   for(const [k,[etf,direct]] of Object.entries(MK_PX)){ const q=Q[etf], b=(ins[k]&&ins[k].bars)||[]; if(!q||!(+q.last>0)||b.length<2) continue;
-    const qd=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); if(qd>today||qd<=b[b.length-1].date&&qd!==today) continue;   /* the quote's own session: today, or the last session when Phoenix's file stops before it */
-    const prev=b.filter(x=>x.date<qd); if(!prev.length) continue; const base=+prev[prev.length-1].c;
+    const z=k==="BTC"?"UTC":"America/New_York", today=k==="BTC"?dayIn(Date.now(),z):nyD, qd=dayIn(parseTs(q.quote_ts)||0,z);   /* Bitcoin's day runs midnight to midnight UTC */
+    if(qd>today||qd<=b[b.length-1].date&&qd!==today) continue;   /* the quote's own session: today, or the last session when Phoenix's file stops before it */
+    const prev=b.filter(x=>x.date<qd); if(!prev.length) continue;
+    if(k==="BTC"&&+q.prev_close>0){ const y=dayIn(Date.parse(qd+"T12:00:00Z")-864e5,"UTC"); if(prev[prev.length-1].date<y) prev.push({date:y,c:+q.prev_close}); }   /* Yahoo's file can miss a day */
+    const base=+prev[prev.length-1].c;
     const p=direct?+q.last:(q.chg_pct!=null?base*(1+(+q.chg_pct)/100):null); if(!(p>0)) continue;
     S.mkLive[k]={bars:[...prev,{date:qd,c:p}],live:qd===today?{p,ts:parseTs(q.quote_ts)}:null,src:direct?"every "+evL(q.every):"est. from "+etf}; }
   if(S.tab==="markets") renderMarkets(); }
@@ -4670,7 +4673,7 @@ function spxGexHtml(){ loadGexIdx(); const g=idxGamma("SPX");
   const walls=g.support!=null||g.resist!=null?`${g.support!=null?f2(+g.support,0):"—"} / ${g.resist!=null?f2(+g.resist,0):"—"}`:"—";
   const tone=g.band==="green"?"up":g.band==="red"?"dn":"";
   const ch=spxChg(g), chS=ch==null?"":`<span class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${f2(Math.abs(ch),2)}%</span> · `;
-  const cells=`<div class="gpx" title="SPX every 5 minutes during US hours; the close otherwise."><i>SPX now</i><b>${f2(g.px,2)}</b><small>${chS}${esc(when)}</small></div>
+  const cells=`<div class="gpx" title="SPX every minute during US hours; the close otherwise."><i>SPX now</i><b>${f2(g.px,2)}</b><small>${chS}${esc(when)}</small></div>
     <div class="${g.pos?"gpos":"gneg"}" title="${g.pos?"Above the flip dealers are long gamma: they sell rallies and buy dips, so moves tend to be damped.":"Below the flip dealers are short gamma: they buy rallies and sell dips, so moves tend to run."}"><i>Gamma</i><b>${g.pos?"▲ Positive":"▼ Negative"}</b><small>${g.pos?"dealers damp moves":"dealers amplify moves"}</small></div>
     <div title="SPX ${f2(g.px,2)} (${esc(when)}) against the flip ${f2(g.flip,2)}. EM ±${g.em?f2(g.em,2):"—"} (${esc("Phoenix MME rule")})."><i>To the flip</i><b class="${g.dist>=0?"up":"dn"}">${sg(g.dist)}%</b><small>${g.emd!=null?`<span class="${tone}">${sg(g.emd)} EM</span> · `:""}flip ${f2(g.flip,0)}</small></div>
     <div title="Net dealer gamma across all expiries, in dollars per 1% move in SPX, computed at the ${esc(closeD)} close. It is not moved with the live price."><i>Net GEX</i><b class="${g.net==null?"":g.net>=0?"up":"dn"}">${g.net==null?"—":(g.net>=0?"+":"−")+"$"+f2(Math.abs(g.net),1)+"B"}</b><small>per 1% move · at the close</small></div>

@@ -27,6 +27,7 @@ const BUDGET_MS = 115_000;       // stop fetching here and write what we have (w
 const SPARK_N = 20;              // symbols per spark request
 const POOL = 6;                  // requests in flight
 const MAX_CHART = 150;           // one-by-one retries per run, so a bad spark run cannot turn into a thousand calls
+const IDX: Record<string, string> = { "^GSPC": "SPX", "^DJI": "DOW", "BTC-USD": "BTC" };
 const REFUSED = /HTTP (401|403|429|999)\b/;
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
@@ -60,7 +61,7 @@ function parse(meta: any, ts: number[] | undefined): Q | null {
 // 388 runs brought new prices, no more than at 2 minutes. So the top tier asks differently in each of 6 minutes: two hosts and
 // three ways to cut the list into groups of 20. Same number of requests; no address comes back within 6 minutes.
 function plan(syms: string[], minute: number, tier: string): { host: string; groups: string[][] } {
-  const v = tier === "top" ? minute % 6 : 0, off = Math.floor(v / 2) * 7, s = [...syms.slice(off), ...syms.slice(0, off)], groups: string[][] = [];
+  const v = tier === "top" ? minute % 6 : 0, off = Math.floor(v / 2) * 7 % (syms.length || 1), s = [...syms.slice(off), ...syms.slice(0, off)], groups: string[][] = [];
   for (let k = 0; k < s.length; k += SPARK_N) groups.push(s.slice(k, k + SPARK_N));
   return { host: v % 2 ? "query2" : "query1", groups };
 }
@@ -150,6 +151,16 @@ Deno.serve(async (req) => {
       const { error: e } = await SB.from("prices_universe").upsert(part.slice(k, k + 500), { onConflict: "ticker" });
       if (e) werr = e.message; else written += Math.min(500, part.length - k);
     }
+  // 24 Dec 2026: the S&P 500, the Dow and Bitcoin on Mission Control, every minute with the top tier. They had only the 5-minute
+  // lane (quotes), which still covers them outside US hours. An older answer never replaces a newer price.
+  if (tier === "top" && !blocked) try {
+    const p = plan(Object.keys(IDX), Math.floor(t0 / 60000), tier), q = await spark(p.groups[0], p.host);
+    const { data: old } = await SB.from("prices_live").select("ticker,quote_ts").in("ticker", Object.values(IDX));
+    const at = Object.fromEntries((old ?? []).map((r: any) => [r.ticker, Date.parse(r.quote_ts) || 0]));
+    const idx = Object.entries(q).filter(([y, x]) => IDX[y] && !x.idle && x.prev && x.ts && Date.parse(x.ts) > (at[IDX[y]] ?? 0))
+      .map(([y, x]) => ({ ticker: IDX[y], last: x.last, prev_close: x.prev, source: "yahoo", quote_ts: x.ts, updated_at: new Date().toISOString() }));
+    if (idx.length) { const { error: e } = await SB.from("prices_live").upsert(idx); if (e) werr = werr || "indexes: " + e.message; }
+  } catch (e) { sparkErr = sparkErr || "indexes: " + (e as Error).message; }
   const cov = syms.length ? written / syms.length : 0;
   const note = `${tier}${of > 1 ? ` ${slice + 1}/${of}` : ""}: ${written}/${syms.length} (${(cov * 100).toFixed(0)}%) in ${((Date.now() - t0) / 1000).toFixed(0)}s · ${c.stamp}${sparkErr ? " · spark: " + sparkErr : ""}${werr ? " · write: " + werr : ""}`;
   await beat(cov >= 0.8 && !werr, note + (blocked ? " · Yahoo refusing: slowed to 5 min" : ""));

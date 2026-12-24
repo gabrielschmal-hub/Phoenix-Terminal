@@ -173,6 +173,16 @@ Deno.serve(async (req: Request) => {
     await new Promise((res) => setTimeout(res, 250));
   }
 
+  // 24 Dec 2026: the indexes are written now, not after the ~80 s of stock quotes: by then the every-minute lane
+  // (universe_px) has newer ones, which this run would overwrite.
+  const save = async (list: Record<string, unknown>[]) => {      // one write per set of columns: rows without prev_close keep the stored one
+    let e: { message: string } | null = null;
+    for (const part of [list.filter((r) => "prev_close" in r), list.filter((r) => !("prev_close" in r))])
+      if (part.length) e = (await SB.from("prices_live").upsert(part)).error ?? e;
+    return e;
+  };
+  const nIdx = rows.length, ierr = await save(rows);
+
   // pacing: 70 tickers vs Finnhub's 60 calls/min. Batches of 8 every 9s
   // ≈ 53/min sustained — under the limit with margin. ~80s wall for the
   // full list, inside the Edge Function window.
@@ -205,9 +215,7 @@ Deno.serve(async (req: Request) => {
   }
 
   if (rows.length) {
-    let uerr: { message: string } | null = null;      // one write per set of columns: rows without prev_close keep the stored one
-    for (const part of [rows.filter((r) => "prev_close" in r), rows.filter((r) => !("prev_close" in r))])
-      if (part.length) uerr = (await SB.from("prices_live").upsert(part)).error ?? uerr;
+    const uerr = (await save(rows.slice(nIdx))) ?? ierr;
     if (uerr) {
       await beat(false, `upsert: ${uerr.message}`);
       return out({ error: uerr.message, fetched: rows.length }, 500);
