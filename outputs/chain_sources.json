@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23 17:38 UTC",
+ "asof": "2026-12-24 05:03 UTC",
  "date": "2026-12-23",
  "note": "Option-chain source per name: cboe = CBOE delayed file; yahoo = Yahoo chain, used when CBOE's file is older than the previous weekday (CBOE stopped rebuilding many files in Nov-Dec 2026). History keeps 60 days of spot, flip, walls and net GEX with the day-on-day change; switches lists every change of source with the flip either side.",
  "today": {
