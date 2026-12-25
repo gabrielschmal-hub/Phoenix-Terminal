@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.19 · 25 Dec 2026 · Phoenix without a connection  (built and tested, NOT live: waiting for Gabriel's yes)
+## v2.19 · 25 Dec 2026 · Phoenix without a connection  (live 25 Dec)
 - **What it does**: opens without a signal with the last figures, keeps what's added, sends it when the connection is back. One line under the bar says how old the figures are and what is waiting; the button at the top says Waiting. Needs one visit with a connection after the update. Trips, sharing, the Apple Pay list and signing in still need a connection and say so.
 - **`web/sw.js`** keeps the app's own files (page, four scripts, icons, the dune). The server is always asked first; the kept files are used after 3 seconds of silence or an error. A new version is shown only once page and scripts have all arrived. Website pages, films, photos and figures are never kept there.
 - **Before every publish: `python3 tests/stamp.py`**. It puts a fingerprint of `trips.js, account.js, pay.js, offline.js` into their addresses in `index.html`. Forgetting it would leave devices on the old script; `tests/offline.py basics` fails if it was forgotten.
