@@ -126,6 +126,11 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.18 · 25 Dec 2026 · A shorter home page, Settings in groups  (live 25 Dec)
+- **Home page** (`tests/landing_build/landing.src.js`, built with `build.py` into `web/landing.js`): about 9 phone screens instead of 17. Order: what it is, what it does, three films, payday plan, next 90 days, "Have a look around" (`DOORS`: four tiles to the other pages), questions, Join the beta. Goals, sharing, the Monday message, "how long without pay" and the feature list left it: `what-you-get.html` and `your-data.html` cover them. `tests/landing.py` fails if the page grows past 9.6 screens.
+- **Settings** (`openSettings`, `stList`, `ST_PG`, classes `pf-`): one list that shows how things stand, and one small page per group. Everything is saved the moment it changes (`setApply`, `data-set`); there is no Save button. `S.setPg` is the open page. "Running Phoenix" only shows for the admin. Note: `.st` belongs to the full-screen letter, so don't use `st-` for new styles.
+- What you get: two leftover YNAB phrases replaced, "Shared costs" added.
+
 ## v2.17 · 25 Dec 2026 · A shorter Overview, our own words, link previews  (live 25 Dec)
 - **Overview** (`overviewView`): the headline, two figures (in your accounts, left to plan), Apple Pay purchases if any wait, what to do now, the letter, the next 90 days. The rest is one line each under "Everything else". Computers keep four figures (`.ov-w`), phones get the last two as lines (`.ov-n`). About two phone screens instead of more than four.
 - **Two new pages** opened from there: `#goals` and `#latest` (last 40 transactions, and what others added). `SUBS` keeps Overview lit in the menu.
