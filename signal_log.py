@@ -89,6 +89,9 @@ def load_universe(path="universe.csv"):
     if not os.path.exists(path):
         return {}
     u = pd.read_csv(path)
+    if os.path.exists("universe_overrides.csv"):          # names the export missed (phoenix.py reads the same file)
+        o = pd.read_csv("universe_overrides.csv")
+        u = pd.concat([u, o[~o["ticker"].isin(u["ticker"])]], ignore_index=True) if "ticker" in u.columns else u
     tcol = next((c for c in u.columns if c.lower() in ("ticker", "symbol")), u.columns[0])
     out = {}
     for _, r in u.iterrows():

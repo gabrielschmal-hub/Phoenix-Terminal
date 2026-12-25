@@ -4350,6 +4350,9 @@ def _rl_universe():
     for p in ("universe.csv", os.path.join("data", "universe.csv")):
         if os.path.exists(p):
             out = {}
+            if os.path.exists("universe_overrides.csv"):          # names the export missed; the export wins below
+                with open("universe_overrides.csv", newline="", encoding="utf-8") as f:
+                    out = {r["ticker"]: (r["sector"], r["industry"]) for r in csv.DictReader(f)}
             with open(p, newline="", encoding="utf-8-sig", errors="replace") as f:
                 for r in csv.DictReader(f):
                     tk = (r.get("ticker") or "").strip().upper()
@@ -6548,6 +6551,23 @@ def retired_tickers():
     return _RETIRED
 
 
+_OVERRIDE_CAPS = None
+
+
+def override_caps():
+    """Market caps ($) for the names in universe_overrides.csv: shares from their SEC filings x price (sec_fin, refreshed in the
+    database). The file itself only holds an estimate, taken from each company's place in the SEC's size-ordered list."""
+    global _OVERRIDE_CAPS
+    if _OVERRIDE_CAPS is None:
+        try:
+            rows = _sb_get("sec_fin", {"select": "ticker,mc:f->mcap_B", "f->mcap_B": "not.is.null"}, limit=20000) or []
+            _OVERRIDE_CAPS = {r["ticker"]: float(r["mc"]) * 1e9 for r in rows if r.get("mc")}
+        except Exception as e:
+            print(f"[universe] SEC market caps not read, the overrides keep their estimates: {e}")
+            _OVERRIDE_CAPS = {}
+    return _OVERRIDE_CAPS
+
+
 def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("stock",)):
     """Load ticker -> {sector, industry, market_cap, name, ...} from a committed CSV.
     PROVENANCE (B4, closed 2026-07-20): sector/industry labels are exported
@@ -6637,8 +6657,11 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
     # SNOW is the one that matters - it is Gabriel's two largest winners, so
     # the screener could never have surfaced the best trades in the book.
     # Overrides restore sector/industry/market_cap ONLY. They do not create
-    # weekly bars, so the five gates still cannot run on a name until
-    # stock_weekly.csv carries it; run_universe_gaps() reports that separately.
+    # weekly bars, so the five gates run on a name only once the daily pull has
+    # brought a year of prices for it (run_stocks merges those into the weekly
+    # history); run_universe_gaps() reports the ones without.
+    # 25 Dec 2026: the file was gone, and the newest export had dropped 100 mid
+    # and large names again (PANW, SCHW, INTU, LULU ...). Back, with a test.
     import os as _os
     ov = "universe_overrides.csv"
     if _os.path.exists(ov):
@@ -6653,7 +6676,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                         continue          # the export wins; overrides only fill gaps
                     uni[tk] = {"sector": (row.get("sector") or "").strip(),
                                "industry": (row.get("industry") or "").strip(),
-                               "market_cap": float(row.get("market_cap") or 0),
+                               "market_cap": override_caps().get(tk) or float(row.get("market_cap") or 0),
                                "name": (row.get("name") or "").strip(),
                                "cap_primary": True, "primary_ticker": "", "market": "US",
                                "asset_type": "stock", "currency": "USD", "exchange": "",

@@ -1875,7 +1875,7 @@ function sampleChain(){
 }
 
 /* ---------------- loading ---------------- */
-const TK_ALIAS={GOOGL:"GOOG"};   /* Google is always GOOG (22 Dec 2026) */
+const TK_ALIAS={GOOGL:"GOOG",BK:"BNY"};   /* Google is always GOOG (22 Dec 2026); Bank of New York Mellon trades as BNY, filings still say BK */
 async function loadSymbol(sym){ sym=TK_ALIAS[sym]||sym;
   S.sym=sym; S.legs=[]; S.chain=[]; S.daily=[]; S.q={}; S.loading=true; S.chainNote="";
   S.spot = S.wl[sym]?.last || SAMPLE[sym] || S.spot;
@@ -2065,7 +2065,7 @@ function renderQuote(){
   { const pv=S._tick; if(pv&&pv.sym===S.sym&&pv.v!=null&&lastQ!=null&&lastQ!==pv.v&&!RM()){ const el=$("quote").querySelector(".qf b"); if(el) el.classList.add(lastQ>pv.v?"tickUp":"tickDn"); } S._tick={sym:S.sym,v:lastQ}; }
   const st=q["top-status"]?.status; const b=$("srcBadge");
   const SW={REALTIME:["Live","Real-time prices from IBKR"],FROZEN:["Frozen","Market closed: IBKR shows the last frozen quotes"],DELAYED:["Delayed","IBKR prices delayed 15 minutes"],FROZEN_DELAYED:["Frozen, delayed","Market closed: last delayed quotes from IBKR"]};
-  if(!S.live){ b.className="badge b-warn"; const us=!/\.[A-Z]{1,2}$/.test(S.sym)||/\.[ABC]$/.test(S.sym); b.textContent=pw.phx?(us&&nySession().k!=="reg"?"Market closed":"Every "+evL(pw.every)):"No live price"; b.title=pw.phx?`${S.sym} is updated every ${evL(pw.every)} while ${us?"US markets are":"its market is"} open. IBKR not connected.`:"No price source connected"; }
+  if(!S.live){ b.className="badge b-warn"; const us=!/\.[A-Z]{1,2}$/.test(S.sym)||/\.[ABC]$/.test(S.sym); b.textContent=pw.eod?"Daily price":pw.phx?(us&&nySession().k!=="reg"?"Market closed":"Every "+evL(pw.every)):"No live price"; b.title=pw.eod?`${S.sym} is not in the live price list yet: this is Yahoo's daily price of ${dShort(pw.at)}.`:pw.phx?`${S.sym} is updated every ${evL(pw.every)} while ${us?"US markets are":"its market is"} open. IBKR not connected.`:"No price source connected"; }
   else if(st==="REALTIME"){ b.className="badge b-live"; b.textContent="Live"; b.title=SW.REALTIME[1]; }
   else if(st){ b.className="badge b-warn"; const w=SW[st]||[st.replace(/_/g," ").toLowerCase().replace(/^./,c=>c.toUpperCase()),"IBKR status "+st]; b.textContent=w[0]; b.title=w[1]; }
   else { b.className="badge b-warn"; b.textContent="IBKR"; b.title="Connected to IBKR"; }
@@ -2537,16 +2537,23 @@ function sampleBars(tf){
    quotes through the terminal's own "chain" function. IBKR, when connected, always comes first. */
 function OWN(){ return !S.live&&!!(window.PXS&&window.PXS.fn&&window.PX_STANDALONE); }
 function own(){ return S.own||(S.own={files:{},q:{},cx:{}}); }
-async function ownFile(sym){ if(own().files[sym]!==undefined) return own().files[sym];
-  try{ const r=await fetch("/charts/"+encodeURIComponent(sym)+".json",{cache:"no-cache"}); own().files[sym]=r.ok?await r.json():null; }catch(e){ own().files[sym]=null; }
+/* 25 Dec 2026: every caller of the same stock waits for the same request. The sidebar, the chart and Smart money ask within a second of each
+   other; the second one used to get an empty answer while Yahoo was still replying ("No price history on file for PANW"). A miss is asked again after a minute. */
+function ownFile(sym){ const o=own(), P=o.wait||(o.wait={}), M=o.miss||(o.miss={}), hit=o.files[sym];
+  if(hit||(hit===null&&Date.now()-M[sym]<60e3)) return Promise.resolve(hit);
+  return P[sym]||(P[sym]=ownFileLoad(sym).then(f=>{ o.files[sym]=f; if(!f) M[sym]=Date.now(); delete P[sym]; return f; })); }
+async function ownFileLoad(sym){ let f=null;
+  try{ const r=await fetch("/charts/"+encodeURIComponent(sym)+".json",{cache:"no-cache"}); f=r.ok?await r.json():null; }catch(e){}
   /* v48: the engine refreshes chart files in rotation (AXP's stopped at 9 Nov), so a missing file, or one whose last bar is
-     older than the previous weekday, is replaced by a year of Yahoo bars from the terminal's tk_extra function. */
-  const f=own().files[sym], d=f&&f.chart&&f.chart.daily&&f.chart.daily.d, last=d&&d.length?d[d.length-1]:"";
-  if(OWN()&&window.PXS&&window.PXS.fn&&(!last||last<prevWeekdayNY())){ try{ const y=await window.PXS.fn("tk_extra",{symbol:sym,kind:"bars"}); const yd=y&&y.chart&&y.chart.daily&&y.chart.daily.d;
-    if(yd&&yd.length>25&&(!last||yd[yd.length-1]>last)) own().files[sym]={...y,asof:(y.asof||"")+" (Yahoo; engine file "+(last?"ends "+last:"missing")+")"}; }catch(e){} }
-  return own().files[sym]; }
+     older than the previous weekday, is replaced by a year of Yahoo bars from the terminal's tk_extra function (plain BTC is a fund there). */
+  const d=f&&f.chart&&f.chart.daily&&f.chart.daily.d, last=d&&d.length?d[d.length-1]:"";
+  if(OWN()&&window.PXS&&window.PXS.fn&&(!last||last<prevWeekdayNY())){ try{ const y=await window.PXS.fn("tk_extra",{symbol:sym==="BTC"?"BTC-USD":sym,kind:"bars"}); const yd=y&&y.chart&&y.chart.daily&&y.chart.daily.d;
+    if(yd&&yd.length>(last?25:1)&&(!last||yd[yd.length-1]>last)) f={...y,asof:(y.asof||"")+" (Yahoo; engine file "+(last?"ends "+last:"missing")+")"}; }catch(e){} }
+  return f; }
 function prevWeekdayNY(){ const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})); for(let i=1;i<6;i++){ const t=new Date(n-i*864e5), w=t.getDay(); if(w&&w<6) return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); } return ""; }
-async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=r&&r[0]; if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts,every:q.every}; } } return q; }catch(e){ return null; } }
+function barQuote(sym,f){ const d=f&&f.chart&&f.chart.daily, n=d&&d.c?d.c.length:0; if(n<2||!(+d.c[n-1]>0)) return null;
+  return {ticker:sym,last:+d.c[n-1],prev_close:+d.c[n-2],chg_pct:+d.c[n-2]>0?(d.c[n-1]/d.c[n-2]-1)*100:null,quote_ts:d.d[n-1]+"T21:00:00Z",eod:true}; }
+async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=(r&&r[0])||barQuote(sym,await ownFile(sym)); if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts,every:q.every,eod:!!q.eod}; } } return q; }catch(e){ return null; } }
 function ownSeries(f,key){ const c=f&&f.chart&&f.chart[key]; if(!c||!c.d) return []; return c.d.map((d,i)=>({t:Date.parse(d+"T21:00:00Z"),o:+c.o[i],h:+c.h[i],l:+c.l[i],c:+c.c[i],v:+(c.v&&c.v[i])||0})).filter(b=>isFinite(b.t)&&isFinite(b.c)); }
 function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars; const qd=String(q.quote_ts||"").slice(0,10), last=bars[bars.length-1], ld=new Date(last.t).toISOString().slice(0,10), p=+q.last;
   if(weekly){ const sameWk=Date.parse(qd)-last.t<7*864e5; if(sameWk){ bars[bars.length-1]={...last,c:p,h:Math.max(last.h,p),l:Math.min(last.l,p)}; return bars; } }
@@ -2555,12 +2562,12 @@ function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars
 async function loadChartOwn(sym,tf){
   chart.setMsg("Loading "+sym+" "+tf+"…"); let bars=[], src="";
   const q=await ownQuote(sym);
-  if(tf==="1D"||tf==="1W"){ const f=await ownFile(sym); bars=ownToday(ownSeries(f,tf==="1W"?"weekly":"daily"),q,tf==="1W"); src="Engine chart file"+(f&&f.asof?" · "+f.asof:""); if(tf==="1D") S.daily=bars; }
+  if(tf==="1D"||tf==="1W"){ const f=await ownFile(sym); bars=ownToday(ownSeries(f,tf==="1W"?"weekly":"daily"),q,tf==="1W"); src="Engine chart file"+(f&&f.asof?" · "+f.asof:""); if(tf==="1D"&&sym===S.sym){ S.daily=bars; if(bars.length&&S.smart[sym]&&$("smBody")&&!$("smSvg")) renderSmart(); } }
   else { const step=tf==="5m"?5:tf==="15m"?15:60; let ticks=[]; try{ ticks=await PXCore.get("intra",sym,{fresh:true}); }catch(e){}
     const by=new Map(); for(const x of ticks){ const t=+x.t, p=+x.last; if(!isFinite(t)||!(p>0)) continue; const k=Math.floor(t/(step*6e4))*step*6e4, b=by.get(k); if(!b) by.set(k,{t:k,o:p,h:p,l:p,c:p,v:0}); else { b.h=Math.max(b.h,p); b.l=Math.min(b.l,p); b.c=p; } }
     bars=[...by.values()].sort((a,b)=>a.t-b.t); src="5-minute price lane"; }
   if(sym!==S.sym||tf!==S.tf) return;
-  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(tf==="1D"||tf==="1W"?"No price history on file for "+sym+".":"No intraday prices for "+sym+": only the test and watch-list names have 5m, 15m and 1h charts. Try 1D."); return; }
+  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(tf==="1D"||tf==="1W"?(S.big&&S.big.gone&&S.big.gone[sym]?sym+" no longer trades"+" (last price "+dShort(S.big.gone[sym])+").":"No price history for "+sym+"."):"No intraday prices for "+sym+": only the test and watch-list names have 5m, 15m and 1h charts. Try 1D."); return; }
   chart.setData(sym,tf,bars); updateChart(); }
 /* CBOE chain through the terminal's own function */
 function ymd3(d){ return ymd3_(d); }
@@ -3008,18 +3015,20 @@ function smartEvents(tk){
   return ev.filter(e=>/^\d{4}-\d{2}-\d{2}/.test(e.date||"")).sort((a,b)=>a.date.localeCompare(b.date));
 }
 let roSm=null;
-/* 22 Dec 2026: history is asked for once per name (S.smHist); a stock without any used to redraw itself forever and freeze the page */
+/* 22 Dec 2026: a stock without prices used to redraw itself forever and freeze the page. 25 Dec 2026: the chart stayed empty on any stock whose
+   filings arrived before its prices, because nothing drew it again. Now it redraws exactly once, when histFor has answered. */
 function renderSmart(){
   const el=$("smBody"), tk=S.sym; if(!el) return;
   if(!S.mcp){ el.innerHTML=`<div class="empty">Smart money appears when Supabase is connected.</div>`; return; }
   const d=S.smart[tk]; if(d===undefined||d===null){ el.innerHTML=`<div class="empty skel">Reading filings for ${esc(tk)}…</div>`; loadSmart(tk); return; }
   if(d.err){ el.innerHTML=`<div class="warn">Couldn't read the filings (${esc(/load failed|network|fetch/i.test(d.err)?"the connection dropped":d.err)}). <button class="mini" data-retry="smart">Try again</button></div>`; return; }
-  let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); if(!bars.length&&OWN()&&!(S.hist[tk]&&S.hist[tk].loading)&&!(S.smHist=S.smHist||{})[tk]&&(S.smHist[tk]=1)) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
+  let bars=(S.daily&&S.daily.length?S.daily:(S.hist[tk]&&S.hist[tk].bars)||[]).map(b=>({...b,h:b.h??b.c,l:b.l??b.c})); const wait=!bars.length&&(OWN()?!(S.hist[tk]&&!S.hist[tk].loading):!!S.loading);   /* wait: prices are still on their way. histFor always answers, with or without prices, and then this redraws once */
+  if(wait&&OWN()) histFor(tk).then(()=>{ if(S.sym===tk) renderSmart(); }); const ev=smartEvents(tk), first=bars[0]?.t, evIn=ev.filter(e=>!first||Date.parse(e.date)>=first);
   const funds=Array.isArray(d.funds)?d.funds:[], lq=funds.map(f=>f.quarter).sort().slice(-1)[0], fq=funds.filter(f=>f.quarter===lq), cnt=a=>fq.filter(f=>f.action===a).length;
   const top=fq.slice().sort((a,b)=>(+b.value_usd||0)-(+a.value_usd||0)).slice(0,6);
   $("smNote").textContent=`${ev.length} filings · Form 4 ${esc(d.asof?.ins?String(d.asof.ins).slice(0,10):"")} · Congress ${esc(d.asof?.pol?String(d.asof.pol).slice(0,10):"")}`;
-  el.innerHTML=`<div class="smtools"><label><input type="checkbox" data-smf="ins" ${S.smF.ins?"checked":""}>Insiders (Form 4)</label><label><input type="checkbox" data-smf="pol" ${S.smF.pol?"checked":""}>Politicians</label><label><input type="checkbox" data-smf="other" ${S.smF.other?"checked":""}>Awards, exercises, tax sales</label><span class="mut">● buy &nbsp;● sell · bigger dot = bigger amount · tap a dot</span></div>
-    <div class="smfig"><svg id="smSvg"></svg></div><div class="smlab" id="smLab">${evIn.length?"Tap a dot for who, when and how much.":"No insider or politician trades for "+esc(tk)+" in the chart window."}</div>
+  el.innerHTML=`<div class="smtools"><label><input type="checkbox" data-smf="ins" ${S.smF.ins?"checked":""}>Insiders (Form 4)</label><label><input type="checkbox" data-smf="pol" ${S.smF.pol?"checked":""}>Politicians</label><label><input type="checkbox" data-smf="other" ${S.smF.other?"checked":""}>Awards, exercises, tax sales</label><span class="mut"><b class="up">●</b> buy &nbsp;<b class="dn">●</b> sell · round = insider, diamond = politician · bigger = more money</span></div>
+    <div class="smfig">${bars.length?`<svg id="smSvg"></svg>`:`<div class="empty${wait?" skel":""}">${wait?"Loading prices for "+esc(tk)+"…":"No prices for "+esc(tk)+", so there is no chart to put the trades on. They are listed below."}</div>`}</div><div class="smlab" id="smLab">${!bars.length?"":evIn.length?"Tap a dot for who, when and how much.":"No insider or politician trades for "+esc(tk)+" in the chart window."}</div>
     ${lq?`<div class="kick">Funds · 13F · quarter ended ${esc(lq)} (filed up to 45 days later)</div><div class="fgrid"><div><span>New positions</span><b class="up">${cnt("NEW")}</b></div><div><span>Added</span><b class="up">${cnt("ADD")}</b></div><div><span>Trimmed</span><b class="dn">${cnt("TRIM")+cnt("REDUCE")}</b></div><div><span>Sold out</span><b class="dn">${cnt("EXIT")+cnt("SOLD")}</b></div></div>
     <div class="chain" style="max-height:none;margin-top:8px"><table class="gtable"><thead><tr><th style="text-align:left">Fund</th><th style="text-align:left">Action</th><th>Shares</th><th>Value</th><th>Change</th></tr></thead><tbody>${top.map(f=>`<tr><td>${esc(f.manager)}</td><td><b class="${/NEW|ADD/.test(f.action)?"up":/EXIT|SOLD|TRIM|REDUCE/.test(f.action)?"dn":""}">${esc(f.action)}</b></td><td style="text-align:right">${f0(+f.shares)}</td><td style="text-align:right">${usdK(+f.value_usd)}</td><td style="text-align:right">${f.pct_change!=null?(f.pct_change>0?"+":"")+f2(+f.pct_change,1)+"%":"—"}</td></tr>`).join("")}</tbody></table></div>`:`<p class="mut" style="font-size:12.5px">No tracked fund holds ${esc(tk)} in Phoenix's 13F roster.</p>`}
     ${ev.length?`<details class="sub" style="margin-top:8px"><summary>All filings · ${ev.length}</summary><div class="chain" style="max-height:360px"><table class="gtable ev"><thead><tr><th style="text-align:left">Date</th><th style="text-align:left">Who</th><th style="text-align:left">Side</th><th>Amount</th><th style="text-align:left">Detail</th></tr></thead><tbody>${ev.slice().reverse().map(e=>`<tr><td class="num">${esc(e.date)}</td><td>${esc(e.who)}</td><td><b class="${e.side==="buy"?"up":e.side==="sell"?"dn":""}">${esc(e.side)}</b></td><td style="text-align:right">${usdK(e.val)}</td><td>${esc(e.role||"")}</td></tr>`).join("")}</tbody></table></div></details>`:""}`;
@@ -3028,7 +3037,7 @@ function renderSmart(){
     const lo=Math.min(...bars.map(b=>b.l)), hi=Math.max(...bars.map(b=>b.h)), t0=bars[0].t, t1=bars[bars.length-1].t;
     const X=t=>pad.l+(t-t0)/((t1-t0)||1)*(W-pad.l-pad.r), Y=p=>pad.t+(hi-p)/((hi-lo)||1)*(H-pad.t-pad.b), C=css2();
     let o=""; for(let i=0;i<=4;i++){ const p=lo+(hi-lo)*i/4; o+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${Y(p)}" y2="${Y(p)}" stroke="var(--line)"/><text x="${W-pad.r+6}" y="${Y(p)+4}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(p,p>100?0:2)}</text>`; }
-    for(let i=0;i<6;i++){ const t=t0+(t1-t0)*i/5; o+=`<text x="${X(t)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${new Date(t).toLocaleDateString("en-GB",{month:"short",year:"2-digit"})}</text>`; }
+    for(let i=0;i<6;i++){ const t=t0+(t1-t0)*i/5; o+=`<text x="${X(t)}" y="${H-6}" text-anchor="${i?i<5?"middle":"end":"start"}" font-size="11" fill="var(--inkFade)" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${new Date(t).toLocaleDateString("en-GB",{month:"short",year:"2-digit"})}</text>`; }
     o+=`<path d="${bars.map((b,i)=>(i?"L":"M")+X(b.t).toFixed(1)+","+Y(b.c).toFixed(1)).join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
     const mx=Math.max(1,...evIn.map(e=>e.val||0)), closeAt=t=>{ let b=bars[0]; for(const x of bars){ if(x.t<=t) b=x; else break; } return b.c; };
     evIn.forEach((e,i)=>{ const t=Date.parse(e.date+"T20:00:00Z"), px=closeAt(t), r=4+Math.sqrt((e.val||0)/mx)*9, col=e.side==="buy"?"var(--green)":e.side==="sell"?"var(--red)":"var(--inkFade)";
@@ -3497,8 +3506,8 @@ function allPfs(){
 const pfById=id=>allPfs().find(p=>p.id===id);
 
 /* ---------- prices: IBKR daily bars in claude.ai, Phoenix series as fallback ---------- */
-async function histFor(t){
-  if(S.hist[t]) return S.hist[t]; S.hist[t]={loading:true,bars:[]};
+function histFor(t){ const h=S.hist[t]; if(h) return h.p||Promise.resolve(h); const w=S.hist[t]={loading:true,bars:[]}; return w.p=histLoad(t); }   /* a second caller waits for the first one's answer */
+async function histLoad(t){
   let bars=[], src="";
   if(S.live&&S.mcp&&!S.mcp.phoenixOnly){ try{ const id=await resolveConid(t); if(id){ bars=toBars(await ib("get_price_history",{contract_id:id,security_type:"STK",step:"ONE_DAY",period:"ONE_YEAR",outside_rth:false},{prio:"low"})); src="IBKR"; } }catch(e){} }
   if(bars.length<25&&OWN()){ const f=await ownFile(t), b=ownSeries(f,"daily"); if(b.length>25){ bars=b; src="engine chart file"; } }
@@ -4449,7 +4458,7 @@ document.addEventListener("click",e=>{ const x=e.target.closest("[data-hsx]"); i
 /* --- key numbers on the stock page: volatility, Phoenix's dealer levels, range and size */
 S.vol=S.vol||{};
 function volFor(tk){ if(!S.mcp||S.vol[tk]!==undefined) return S.vol[tk]; S.vol[tk]=null; PXCore.get("vol",tk).then(r=>{ S.vol[tk]=(r&&r[0])||false; if(S.sym===tk) renderQuote(); }).catch(()=>{ S.vol[tk]=false; }); return null; }
-function quoteExtra(tk){ const v=volFor(tk)||{}, m=lvOf(tk)||{}, fin=(S.fin&&S.fin[tk])||{}, hb=(S.hist[tk]&&S.hist[tk].bars)||null; if(!hb&&OWN()&&!S.hist[tk]) histFor(tk).then(()=>{ if(S.sym===tk) renderQuote(); });
+function quoteExtra(tk){ const v=volFor(tk)||{}, m=lvOf(tk)||{}, fin=(S.fin&&S.fin[tk])||{}, hb=(S.hist[tk]&&S.hist[tk].bars)||null; if(!(hb&&hb.length)&&OWN()&&(!S.hist[tk]||S.hist[tk].loading)) histFor(tk).then(()=>{ if(S.sym===tk) renderQuote(); });
   const px=S.live?S.spot:((S.wl[tk]||{}).last??m.spot??null), out=[], cell=(l,val,sub,c="")=>out.push(`<div><span>${l}</span><b class="${c}">${val}</b>${sub?`<small>${sub}</small>`:""}</div>`);
   const iv=v.iv30!=null?+v.iv30*100:null, hv=v.hv30!=null?+v.hv30:null;
   if(iv!=null){ const lo=v.iv_lo!=null?+v.iv_lo*100:null, hi=v.iv_hi!=null?+v.iv_hi*100:null, rk=lo!=null&&hi>lo?Math.round((iv-lo)/(hi-lo)*100):null; cell("IV 30-day",f2(iv,0)+"%",rk!=null?`rank ${rk} of 100 since ${esc(dShort(v.since))}`:""); }
@@ -4776,18 +4785,19 @@ function bmPolLine(p){ const w=[...p.who]; return `${w[0]||""}${w.length>1?" + "
 function bmRow(o,kind){ const p=kind==="pol"||kind==="pres"?o.p:o.f, v=Math.abs(p.net);
   const pl=kind==="pol"||kind==="pres", sub=pl?`${esc(bmPolLine(p))} · filed ${esc(bmD(p.last))}`:kind==="both"?`Politicians ${bmUsd(Math.abs(o.p.net))}+ · funds ${bmUsd(Math.abs(o.f.net))}`:`${p.nb} bought · ${p.ns} sold`;
   return `<button class="bmr" data-route="stock-${esc(o.tk.toLowerCase())}">${logoHtml(o.tk)}<span class="n"><b>${esc(o.tk)}</b><small>${sub}</small></span>${kind==="both"?"":`<span class="a ${p.net>=0?"up":"dn"}">${bmUsd(v)}${pl?"+":""}</span>`}</button>`; }
-function bmPick(kind,side){ const m=Object.values(bmAgg(S.bmDays,kind==="both"||kind==="fund"?null:kind)); if(kind==="both") return m.filter(o=>o.p.side===side&&o.f.side===side).sort((a,b)=>Math.abs(b.p.net)-Math.abs(a.p.net));
+const bmGone=t=>!!(S.big&&S.big.gone&&t in S.big.gone);
+function bmPick(kind,side,gone){ const m=Object.values(bmAgg(S.bmDays,kind==="both"||kind==="fund"?null:kind)).filter(o=>bmGone(o.tk)===!!gone);   /* gone: the names that no longer trade, only to count them */ if(kind==="both") return m.filter(o=>o.p.side===side&&o.f.side===side).sort((a,b)=>Math.abs(b.p.net)-Math.abs(a.p.net));
   const k=kind==="fund"?"f":"p"; return m.filter(o=>o[k].side===side).sort((a,b)=>Math.abs(b[k].net)-Math.abs(a[k].net)); }
 function bigHtml(){ const B=S.big; if(!B||B.loading) return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b></div><div class="empty skel">Reading politicians' and funds' filings…</div></div>`;
   if(B.err) return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b></div><div class="warn">Couldn't read the filings. <button class="mini" data-bm="retry">Try again</button></div></div>`;
   const k=S.bmTab, col=(side,t)=>{ const L=bmPick(k,side); return `<div><h4 class="${side==="buy"?"up":"dn"}">${t}${L.length?" · "+L.length:""}</h4>${L.slice(0,5).map(o=>bmRow(o,k)).join("")||`<p class="mut" style="font-size:13px;margin:8px 0">Nothing above $50k.</p>`}</div>`; };
   const note=k==="pol"||k==="pres"?`${k==="pol"?"Members of Congress":"The President's disclosures"}, trades of $50k or more filed in the last ${S.bmDays} days. They report a range, so amounts are the low end. Filings can come up to 45 days after the trade.`
     :k==="fund"?`Net moves of the ${new Set(B.funds.map(f=>f.who)).size} big funds Phoenix tracks, quarter ended ${esc(bmD(B.q))}. Filed up to 45 days after the quarter, so this shows what they did then, not today.`
-    :`Stocks where politicians (last ${S.bmDays} days) and tracked funds (quarter ended ${esc(bmD(B.q))}) lean the same way.`;
+    :`Stocks where politicians (last ${S.bmDays} days) and tracked funds (quarter ended ${esc(bmD(B.q))}) lean the same way.`, off=bmPick(k,"buy",1).length+bmPick(k,"sell",1).length;
   return `<div class="panel s12 bigm"><div class="chd"><b>Big money</b><span class="mut">trades of $50k or more</span></div>
     <div class="bmf"><div class="pills">${[["pol","Congress"],["pres","President"],["fund","Funds"],["both","Both agree"]].map(([v,l])=>`<button data-bmtab="${v}" class="${k===v?"on":""}">${l}</button>`).join("")}</div></div>
     <div class="two">${col("buy","Buying")}${col("sell","Selling")}</div>
-    <p class="gxnote" style="font-size:12px;color:var(--inkLight);margin:8px 2px 0">${note} <button class="mini" data-bm="all">See all</button></p></div>`; }
+    <p class="gxnote" style="font-size:12px;color:var(--inkLight);margin:8px 2px 0">${note}${off?` ${off===1?"One stock that no longer trades is":off+" stocks that no longer trade are"} left out.`:""} <button class="mini" data-bm="all">See all</button></p></div>`; }
 function paintBig(){ const host=$("mkTab"); if(!host||!S.mk||S.mk.err) return; if(!S.big) loadBig(); host.querySelectorAll(".bigm").forEach(x=>x.remove());
   const a=host.querySelector(".gxp")||[...host.querySelectorAll(".panel")].find(p=>p.querySelector(".stat3")); if(a) a.insertAdjacentHTML("afterend",bigHtml()); else { const m=host.querySelector(".mc"); if(m) m.insertAdjacentHTML("beforeend",bigHtml()); } }
 renderMarkets=(function(orig){ return function(){ orig(); paintBig(); }; })(renderMarkets);
@@ -4796,7 +4806,7 @@ function bigSheet(){ const B=S.big||{}, cut=new Date(Date.now()-S.bmDays*864e5).
   if(S.bmWho==="all"||S.bmWho==="fund") for(const x of B.funds||[]) if(S.bmSide==="all"||x.side===S.bmSide) rows.push({tk:x.tk,who:x.who,sub:`${({NEW:"new position",ADD:"added",TRIM:"trimmed",EXIT:"sold out"})[x.act]||x.act} · quarter ended ${bmD(B.q)}`,side:x.side,v:x.usd,t:bmUsd(x.usd),d:B.q});
   rows.sort((a,b)=>S.bmWho==="pol"||S.bmWho==="pres"?b.d.localeCompare(a.d)||b.v-a.v:b.v-a.v); const pill=(key,opts)=>`<div class="pills">${opts.map(([v,l])=>`<button data-bmset="${key}:${v}" class="${String(S[key])===String(v)?"on":""}">${l}</button>`).join("")}</div>`;
   $("sheet").innerHTML=`<h3 id="mTitle">Big money · $50k or more</h3><div class="bmf">${pill("bmWho",[["all","Everyone"],["pol","Congress"],["pres","President"],["fund","Funds"]])}${pill("bmSide",[["all","Both"],["buy","Buys"],["sell","Sells"]])}${S.bmWho!=="fund"?pill("bmDays",[[30,"30 days"],[90,"90 days"],[365,"1 year"]]):""}</div>
-    <div class="chain" style="max-height:min(58vh,calc(100dvh - 460px));min-height:200px">${rows.slice(0,200).map(r=>`<button class="bmr" data-route="stock-${esc(r.tk.toLowerCase())}">${logoHtml(r.tk)}<span class="n"><b>${esc(r.tk)}</b><small>${esc(r.who)} · ${esc(r.sub)}</small></span><span class="a ${r.side==="buy"?"up":"dn"}">${r.side==="buy"?"Bought":"Sold"}<small>${esc(r.t)}</small></span></button>`).join("")||`<div class="empty">Nothing matches.</div>`}</div>
+    <div class="chain" style="max-height:min(58vh,calc(100dvh - 460px));min-height:200px">${rows.slice(0,200).map(r=>`<button class="bmr" data-route="stock-${esc(r.tk.toLowerCase())}">${logoHtml(r.tk)}<span class="n"><b>${esc(r.tk)}</b><small>${esc(r.who)} · ${esc(r.sub)}${bmGone(r.tk)?S.big.gone[r.tk]?" · no longer trades":" · no price available":""}</small></span><span class="a ${r.side==="buy"?"up":"dn"}">${r.side==="buy"?"Bought":"Sold"}<small>${esc(r.t)}</small></span></button>`).join("")||`<div class="empty">Nothing matches.</div>`}</div>
     <p class="mut" style="font-size:12px;margin:8px 0 0">${rows.length>200?`The 200 ${S.bmWho==="pol"||S.bmWho==="pres"?"newest":"largest"} of ${rows.length}.`:`${rows.length} trades.`} The day range applies to politicians; funds report once a quarter.</p>
     <div class="row" style="justify-content:flex-end;margin-top:12px"><button id="mClose">Close</button></div>`; $("modal").classList.add("show"); }
 /* the answer for one stock, above its Smart money chart */
