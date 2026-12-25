@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-24 05:48 UTC",
+ "asof": "2026-12-25 05:38 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
  "note": "",
  "exec_export": "2026-12-18T16:03:23.055Z",
  "ticker_count": 2154,
- "trade_count": 22612,
+ "trade_count": 22613,
  "tickers": {
   "ACN": [
    {
@@ -25371,6 +25371,18 @@
     "asset_type": "Stock",
     "owner": "SP",
     "reported": "2026-12-18",
+    "source": "House Clerk PTR"
+   },
+   {
+    "in_universe": true,
+    "date": "2026-12-11",
+    "member": "Dwight Evans",
+    "chamber": "House",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-23",
     "source": "House Clerk PTR"
    },
    {
@@ -300381,14 +300393,14 @@
   ]
  },
  "status": {
-  "written": "2026-12-24",
+  "written": "2026-12-25",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
-    "rows": 13163,
-    "last_30d": 137,
+    "rows": 13164,
+    "last_30d": 131,
     "newest_tx": "2026-12-17",
-    "newest_filed": "2026-12-22"
+    "newest_filed": "2026-12-23"
    },
    "OGE 278-T via Open Cabinet": {
     "rows": 8376,

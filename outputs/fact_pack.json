@@ -1,112 +1,112 @@
 {
  "schema": "phoenix-fact-pack/1",
- "date": "2026-12-24",
- "asof": "2026-12-24 06:17 UTC",
+ "date": "2026-12-25",
+ "asof": "2026-12-25 06:11 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 1,
   "spx": {
-   "last": 7378.44,
-   "chg_1d_pct": 0.82,
-   "vs_50d_pct": -0.45,
-   "vs_200d_pct": -0.13
+   "last": 7430.93,
+   "chg_1d_pct": 0.71,
+   "vs_50d_pct": 0.34,
+   "vs_200d_pct": 0.54
   },
-  "vix": 15.68,
+  "vix": 14.82,
   "dxy": null,
   "us10y": null,
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -0.56,
-   "regime": "negative",
+   "net_B": 27.43,
+   "regime": "positive",
    "flip": null,
-   "dist_to_flip_pct": -0.38,
+   "dist_to_flip_pct": -1.1,
    "call_wall": null,
    "put_wall": null,
-   "spot": 7378.44
+   "spot": 7430.93
   }
  },
  "macro": {
   "spx": {
-   "last": 7378.44,
-   "d1_pct": 0.82,
-   "w1_pct": 5.8,
-   "m1_pct": 1.95
+   "last": 7430.93,
+   "d1_pct": 0.71,
+   "w1_pct": 3.26,
+   "m1_pct": 3.19
   },
   "ndx": {
-   "last": 25028.96,
-   "d1_pct": 1.14,
-   "w1_pct": 6.74,
-   "m1_pct": 3.9
+   "last": 25187.15,
+   "d1_pct": 0.63,
+   "w1_pct": 3.14,
+   "m1_pct": 6.12
   },
   "dow": {
-   "last": 50106.46,
-   "d1_pct": 0.65,
-   "w1_pct": 4.57,
-   "m1_pct": 1.03
+   "last": 50539.15,
+   "d1_pct": 0.86,
+   "w1_pct": 3.2,
+   "m1_pct": 1.04
   },
   "rut": {
-   "last": 2688.78,
-   "d1_pct": 0.44,
-   "w1_pct": 3.15,
-   "m1_pct": 0.72
+   "last": 2701.4,
+   "d1_pct": 0.47,
+   "w1_pct": 1.26,
+   "m1_pct": 0.61
   },
   "gold": {
-   "last": 3618.6,
-   "d1_pct": 0.31,
-   "w1_pct": -0.56,
-   "m1_pct": -0.9
+   "last": 3646.7,
+   "d1_pct": 0.78,
+   "w1_pct": -2.35,
+   "m1_pct": 2.38
   },
   "wti": {
-   "last": 81.29,
-   "d1_pct": -3.62,
-   "w1_pct": 3.77,
-   "m1_pct": 1.4
+   "last": 80.93,
+   "d1_pct": -0.44,
+   "w1_pct": -0.71,
+   "m1_pct": -1.37
   },
   "btc": {
-   "last": 47984.0,
-   "d1_pct": 6.67,
-   "w1_pct": 8.48,
-   "m1_pct": -18.39
+   "last": 46999.0,
+   "d1_pct": -2.05,
+   "w1_pct": 6.84,
+   "m1_pct": -23.22
   },
   "dxy": {
-   "last": 106.37,
-   "d1_pct": 0.25,
-   "w1_pct": -0.23,
-   "m1_pct": 1.97
+   "last": 106.06,
+   "d1_pct": -0.29,
+   "w1_pct": 0.01,
+   "m1_pct": 2.17
   },
   "vix": {
-   "last": 15.68,
-   "d1_pct": -9.63,
-   "w1_pct": -34.03,
-   "m1_pct": -41.1
+   "last": 14.82,
+   "d1_pct": -5.48,
+   "w1_pct": -27.28,
+   "m1_pct": -43.78
   },
   "usdjpy": {
-   "last": 161.61,
-   "d1_pct": -0.05,
-   "w1_pct": -0.11,
-   "m1_pct": 1.69
+   "last": 161.81,
+   "d1_pct": 0.12,
+   "w1_pct": -0.21,
+   "m1_pct": 1.76
   },
   "tnx": {
    "last": 5.03,
-   "d1_bp": 2,
-   "w1_bp": 13,
-   "m1_bp": 11
+   "d1_bp": 0,
+   "w1_bp": 6,
+   "m1_bp": 12
   },
   "us02": {
    "last": 4.85,
    "d1_bp": 0,
-   "w1_bp": 14,
+   "w1_bp": 4,
    "m1_bp": 22
   },
   "real10": {
    "last": 2.86,
    "d1_bp": 0,
-   "w1_bp": 5,
+   "w1_bp": 0,
    "m1_bp": 7
   },
   "hy": {
-   "last": 3.58,
+   "last": 3.55,
    "d1_bp": 0,
    "w1_bp": 0,
    "m1_bp": 0
@@ -116,7 +116,7 @@
    "prev_print": 3.72
   },
   "curve_2s10s_bp": 18,
-  "curve_2s10s_chg_1m_bp": -11,
+  "curve_2s10s_chg_1m_bp": -10,
   "absent": [],
   "rows": 251
  },
@@ -140,117 +140,117 @@
   }
  },
  "screener": {
-  "n_candidates": 396,
+  "n_candidates": 438,
   "top": [
    {
     "ticker": "BIP",
     "industry": "Alternative power generation",
-    "trade_score": 69,
-    "atr14_pct": 2.57,
+    "trade_score": 68,
+    "atr14_pct": 2.55,
     "mcap_B": 16.75,
     "breakout": true,
-    "days_on_list": 31,
+    "days_on_list": 32,
     "profitability": "marginal",
     "pos_vs_high": 0.0,
     "surge": 104,
-    "dollar_vol_M": 160.5,
-    "stop_pct_2_5atr": 6.42
-   },
-   {
-    "ticker": "SHOP",
-    "industry": "Miscellaneous commercial services",
-    "trade_score": 68,
-    "atr14_pct": 5.07,
-    "mcap_B": 140.12,
-    "breakout": true,
-    "days_on_list": 70,
-    "profitability": "marginal",
-    "pos_vs_high": 0.0,
-    "surge": 113,
-    "dollar_vol_M": 2802.6,
-    "stop_pct_2_5atr": 12.68
+    "dollar_vol_M": 150.2,
+    "stop_pct_2_5atr": 6.38
    },
    {
     "ticker": "FOX",
     "industry": "Broadcasting",
     "trade_score": 67,
-    "atr14_pct": 2.58,
+    "atr14_pct": 2.44,
     "mcap_B": 19.76,
     "breakout": false,
-    "days_on_list": 101,
+    "days_on_list": 102,
     "profitability": "profitable",
-    "pos_vs_high": -1.1,
+    "pos_vs_high": 0.0,
     "surge": 52,
-    "dollar_vol_M": 76.6,
-    "stop_pct_2_5atr": 6.45
+    "dollar_vol_M": 77.6,
+    "stop_pct_2_5atr": 6.1
+   },
+   {
+    "ticker": "SHOP",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 67,
+    "atr14_pct": 5.06,
+    "mcap_B": 140.12,
+    "breakout": true,
+    "days_on_list": 71,
+    "profitability": "marginal",
+    "pos_vs_high": 0.0,
+    "surge": 113,
+    "dollar_vol_M": 2819.4,
+    "stop_pct_2_5atr": 12.65
    },
    {
     "ticker": "AHR",
     "industry": "Real estate investment trusts",
     "trade_score": 66,
-    "atr14_pct": 2.05,
+    "atr14_pct": 1.97,
     "mcap_B": 9.84,
     "breakout": false,
-    "days_on_list": 137,
+    "days_on_list": 138,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 32,
-    "dollar_vol_M": 218.9,
-    "stop_pct_2_5atr": 5.12
+    "dollar_vol_M": 216.1,
+    "stop_pct_2_5atr": 4.92
    },
    {
     "ticker": "ARDT",
     "industry": "Hospital/Nursing management",
     "trade_score": 66,
-    "atr14_pct": 3.39,
+    "atr14_pct": 3.32,
     "mcap_B": 1.29,
     "breakout": false,
-    "days_on_list": 25,
+    "days_on_list": 26,
     "profitability": "unknown",
     "pos_vs_high": 0.0,
     "surge": 28,
-    "dollar_vol_M": 16.1,
-    "stop_pct_2_5atr": 8.47
+    "dollar_vol_M": 16.0,
+    "stop_pct_2_5atr": 8.3
+   },
+   {
+    "ticker": "DIS",
+    "industry": "Movies/Entertainment",
+    "trade_score": 65,
+    "atr14_pct": 1.91,
+    "mcap_B": 177.91,
+    "breakout": false,
+    "days_on_list": 53,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 55,
+    "dollar_vol_M": 1652.9,
+    "stop_pct_2_5atr": 4.77
    },
    {
     "ticker": "SILA",
     "industry": "Real estate investment trusts",
-    "trade_score": 66,
+    "trade_score": 65,
     "mcap_B": 1.68,
     "breakout": false,
-    "days_on_list": 137,
+    "days_on_list": 138,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 15,
     "dollar_vol_M": 26.2
    },
    {
-    "ticker": "DIS",
-    "industry": "Movies/Entertainment",
-    "trade_score": 65,
-    "atr14_pct": 1.95,
-    "mcap_B": 177.91,
-    "breakout": false,
-    "days_on_list": 52,
-    "profitability": "profitable",
-    "pos_vs_high": 0.0,
-    "surge": 55,
-    "dollar_vol_M": 1730.7,
-    "stop_pct_2_5atr": 4.88
-   },
-   {
     "ticker": "RELY",
     "industry": "Miscellaneous commercial services",
-    "trade_score": 65,
-    "atr14_pct": 4.34,
+    "trade_score": 64,
+    "atr14_pct": 4.37,
     "mcap_B": 4.35,
     "breakout": false,
-    "days_on_list": 132,
+    "days_on_list": 133,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 29,
-    "dollar_vol_M": 96.7,
-    "stop_pct_2_5atr": 10.85
+    "dollar_vol_M": 97.4,
+    "stop_pct_2_5atr": 10.93
    }
   ],
   "leaning": [],
@@ -367,6 +367,14 @@
   ],
   "congress_recent": [
    {
+    "ticker": "NVDA",
+    "member": "Dwight Evans",
+    "side": "sell",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-23",
+    "sector": "Electronic technology"
+   },
+   {
     "ticker": "ACN",
     "member": "Lucia Kay Ms McBath",
     "side": "buy",
@@ -434,14 +442,6 @@
     "ticker": "ACN",
     "member": "Lucia Kay Ms McBath",
     "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
-   },
-   {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
-    "side": "buy",
     "amount": "$1,001 - $15,000",
     "filed": "2026-12-22",
     "sector": "Technology services"
@@ -449,14 +449,14 @@
   ],
   "note": null,
   "congress_status": {
-   "written": "2026-12-24",
+   "written": "2026-12-25",
    "dropped_impossible_dates": 0,
    "sources": {
     "House Clerk PTR": {
-     "rows": 13163,
-     "last_30d": 137,
+     "rows": 13164,
+     "last_30d": 131,
      "newest_tx": "2026-12-17",
-     "newest_filed": "2026-12-22"
+     "newest_filed": "2026-12-23"
     },
     "OGE 278-T via Open Cabinet": {
      "rows": 8376,
@@ -499,7 +499,7 @@
  },
  "news": {
   "date": "2026-12-23",
-  "asof": "2026-12-24 05:21 UTC",
+  "asof": "2026-12-25 05:20 UTC",
   "headline": "The Dow tops 50,000 despite hot inflation \u2014 as oil drops 3.6% on Trump's Iran comments",
   "standfirst": "The Dow closed above 50,000 for the first time, the S&P rose 0.82% and the Nasdaq 1.14%, even as core PCE hit 3.4%. February WTI fell 3.62% to $81.29. The book is flat; Q4 -2.39, all realised.",
   "themes": [
@@ -538,32 +538,32 @@
  },
  "provenance": {
   "macro": {
-   "asof": "2026-12-24 05:20 UTC",
+   "asof": "2026-12-25 05:20 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2026-12-24 05:21 UTC",
+   "asof": "2026-12-25 05:20 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2026-12-24 05:41 UTC",
+   "asof": "2026-12-25 05:33 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2026-12-24 05:50 UTC",
+   "asof": "2026-12-25 05:39 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2026-12-24 05:48 UTC",
+   "asof": "2026-12-25 05:38 UTC",
    "status": {
-    "written": "2026-12-24",
+    "written": "2026-12-25",
     "dropped_impossible_dates": 0,
     "sources": {
      "House Clerk PTR": {
-      "rows": 13163,
-      "last_30d": 137,
+      "rows": 13164,
+      "last_30d": 131,
       "newest_tx": "2026-12-17",
-      "newest_filed": "2026-12-22"
+      "newest_filed": "2026-12-23"
      },
      "OGE 278-T via Open Cabinet": {
       "rows": 8376,
@@ -584,20 +584,20 @@
    }
   },
   "wire": {
-   "asof": "2026-12-24 05:21 UTC"
+   "asof": "2026-12-25 05:20 UTC"
   }
  },
  "missing": [],
  "changed": {
   "first_pack": false,
-  "prev_date": "2026-12-23",
+  "prev_date": "2026-12-24",
   "changes": [
    {
-    "kind": "screener",
-    "what": "new in the top setups",
-    "was": null,
-    "now": "DIS, RELY",
-    "why": "names the engine ranked highest that were not there yesterday"
+    "kind": "gex",
+    "what": "index gamma",
+    "was": "negative",
+    "now": "positive",
+    "why": "dealers switch between dampening and amplifying moves"
    }
   ]
  }

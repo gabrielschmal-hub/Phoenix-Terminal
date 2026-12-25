@@ -1,12 +1,10 @@
 {
- "asof": "2026-12-24 05:21 UTC",
- "date": "2026-12-24",
- "score": 58.0,
- "verdict": "TRADE CAREFULLY",
+ "asof": "2026-12-25 05:20 UTC",
+ "date": "2026-12-25",
+ "score": 78.0,
+ "verdict": "CLEAR",
  "capped": null,
- "flags": [
-  "negative gamma"
- ],
+ "flags": [],
  "components": [
   {
    "name": "Regime",
@@ -16,15 +14,15 @@
   },
   {
    "name": "Gamma",
-   "pts": 3.0,
+   "pts": 23.0,
    "max": 30,
-   "why": "NEGATIVE gamma -0.6B \u2014 moves extend"
+   "why": "positive gamma +27.4B, 0.7% above the flip, corridor 7400-7450 (0.7%)"
   },
   {
    "name": "Volatility",
    "pts": 20.0,
    "max": 20,
-   "why": "VIX 15.7, contango 12.8->21.5"
+   "why": "VIX 14.8, contango 11.7->21.1"
   },
   {
    "name": "Book",

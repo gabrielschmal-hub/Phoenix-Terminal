@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-24 06:13 UTC",
- "date": "2026-12-24",
+ "asof": "2026-12-25 06:00 UTC",
+ "date": "2026-12-25",
  "rules": {
   "accounts_eur": [
    5000,
@@ -55,8 +55,8 @@
   "drift_band": 0.05
  },
  "dial": {
-  "score": 55,
-  "state": "caution",
+  "score": 100,
+  "state": "risk-on",
   "parts": [
    {
     "k": "macro regime",
@@ -66,15 +66,15 @@
    },
    {
     "k": "SPX dealer gamma",
-    "value": "negative",
-    "pts": -20,
-    "why": "negative: dealers amplify moves"
+    "value": "positive",
+    "pts": 0,
+    "why": "positive: dealers dampen moves"
    },
    {
     "k": "VIX",
-    "value": 15.68,
+    "value": 14.82,
     "pts": 0,
-    "why": "15.68 \u2014 calm"
+    "why": "14.82 \u2014 calm"
    },
    {
     "k": "VIX curve",
@@ -84,30 +84,30 @@
    },
    {
     "k": "SPX vs 200-day",
-    "value": -0.13,
-    "pts": -20,
-    "why": "below its 200-day: a downtrend"
+    "value": 0.54,
+    "pts": 0,
+    "why": "above its 200-day"
    },
    {
     "k": "SPX vs 50-day",
-    "value": -0.45,
-    "pts": -5,
-    "why": "below its 50-day"
+    "value": 0.34,
+    "pts": 0,
+    "why": "above its 50-day"
    }
   ],
   "context": {
    "regime": "NO_CLEAR",
    "regime_held_weeks": 1,
-   "gex_regime": "negative",
-   "gex_net_B": -0.56,
-   "gex_flip": 7379.7,
-   "gex_dist_to_flip_pct": -0.38,
-   "spx_close": 7378.44,
-   "spx_vs_50d_pct": -0.45,
-   "spx_vs_200d_pct": -0.13,
-   "vix": 15.68,
-   "dayscore": 58.0,
-   "dayscore_verdict": "TRADE CAREFULLY"
+   "gex_regime": "positive",
+   "gex_net_B": 27.43,
+   "gex_flip": 7375.93,
+   "gex_dist_to_flip_pct": -1.1,
+   "spx_close": 7430.93,
+   "spx_vs_50d_pct": 0.34,
+   "spx_vs_200d_pct": 0.54,
+   "vix": 14.82,
+   "dayscore": 78.0,
+   "dayscore_verdict": "CLEAR"
   }
  },
  "ledger": {
@@ -246,25 +246,25 @@
   "FXI": "international"
  },
  "conditions": {
-  "dayscore": 58.0,
-  "verdict": "TRADE CAREFULLY",
+  "dayscore": 78.0,
+  "verdict": "CLEAR",
   "regime": "NO_CLEAR",
   "regime_held_weeks": 1,
   "stress": false,
-  "dial_state": "caution",
-  "dial_score": 55,
-  "eurusd": 1.0703,
+  "dial_state": "risk-on",
+  "dial_score": 100,
+  "eurusd": 1.0675,
   "fx_src": "yahoo"
  },
  "split_auto": {
   "core": 0.6,
-  "tactical": 0.15,
-  "risky": 0.075,
-  "cash": 0.175
+  "tactical": 0.2,
+  "risky": 0.1,
+  "cash": 0.1
  },
  "split_reasons": [
-  "Market dial 55/100 \u2014 caution: SPX dealer gamma negative: dealers amplify moves (-20); SPX vs 200-day below its 200-day: a downtrend (-20); SPX vs 50-day below its 50-day (-5).",
-  "Caution split: tactical 15%, risky 7.5%, cash raised to 17.5%.",
+  "Market dial 100/100 \u2014 risk-on: nothing on the dial is flashing.",
+  "Full split: core 60%, tactical 20%, risky 10%, cash 10%.",
   "The split is set when the book is locked or reviewed; between reviews a move into stress is an exception that asks you to cut the trading parts."
  ],
  "lt": {
@@ -295,15 +295,15 @@
     "score": 81,
     "industry": "Marine shipping",
     "sector": "Transportation",
-    "price": 88.99
+    "price": 89.93
    },
    {
     "t": "HNGE",
     "name": "Hinge Health, Inc.",
-    "score": 80,
+    "score": 79,
     "industry": "Packaged software",
     "sector": "Technology services",
-    "price": 131.12
+    "price": 131.26
    },
    {
     "t": "CON",
@@ -311,7 +311,7 @@
     "score": 78,
     "industry": "Medical/Nursing services",
     "sector": "Health services",
-    "price": 45.51
+    "price": 45.61
    },
    {
     "t": "FRO",
@@ -319,15 +319,15 @@
     "score": 73,
     "industry": "Marine shipping",
     "sector": "Transportation",
-    "price": 50.66
+    "price": 51.32
    },
    {
     "t": "RPRX",
     "name": "Royalty Pharma plc",
-    "score": 73,
+    "score": 72,
     "industry": "Pharmaceuticals: major",
     "sector": "Health technology",
-    "price": 67.03
+    "price": 67.37
    }
   ]
  },
@@ -336,12 +336,12 @@
    "t": "BIP",
    "name": "Brookfield Infrastructure Partners LP Limited Partnership",
    "industry": "Alternative power generation",
-   "score": 69,
+   "score": 68,
    "breakout": true,
-   "entry": 50.38,
+   "entry": 50.94,
    "stop": 49.5,
-   "stop_atr": 46.5,
-   "atr_pct": 2.57,
+   "stop_atr": 47.04,
+   "atr_pct": 2.55,
    "resistance": 47.46,
    "chart": "neutral",
    "patterns": [],
@@ -350,16 +350,16 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 1/120, +13.7% vs SPX over a month)",
-    "stop raised to 49.5, just under the put wall 50.0 (was 46.5)"
+    "industry leading (rank 1/120, +13.8% vs SPX over a month)",
+    "stop raised to 49.5, just under the put wall 50.0 (was 47.04)"
    ],
-   "rank_score": 74.0,
+   "rank_score": 73.0,
    "size_mult": 1.0,
    "dealer": {
     "flip": null,
     "call_wall": 55.0,
     "put_wall": 50.0,
-    "em": 0.88,
+    "em": 0.9,
     "regime": "green"
    }
   },
@@ -369,10 +369,10 @@
    "industry": "Broadcasting",
    "score": 67,
    "breakout": false,
-   "entry": 65.05,
-   "stop": 60.02,
-   "stop_atr": 60.02,
-   "atr_pct": 2.58,
+   "entry": 66.17,
+   "stop": 61.33,
+   "stop_atr": 61.33,
+   "atr_pct": 2.44,
    "resistance": 63.19,
    "chart": "bullish",
    "patterns": [],
@@ -381,7 +381,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 4/120, +4.2% vs SPX over a month)",
+    "industry leading (rank 3/120, +4.8% vs SPX over a month)",
     "no dealer levels (no option chain on file)"
    ],
    "rank_score": 72.0,
@@ -394,10 +394,10 @@
    "industry": "Hospital/Nursing management",
    "score": 66,
    "breakout": false,
-   "entry": 17.93,
+   "entry": 18.04,
    "stop": 17.32,
-   "stop_atr": 16.11,
-   "atr_pct": 3.39,
+   "stop_atr": 16.24,
+   "atr_pct": 3.32,
    "resistance": 17.83,
    "chart": "neutral",
    "patterns": [],
@@ -406,8 +406,8 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 9/120, +0.6% vs SPX over a month)",
-    "stop raised to 17.32, just under the put wall 17.5 (was 16.11)"
+    "industry leading (rank 9/120, +0.2% vs SPX over a month)",
+    "stop raised to 17.32, just under the put wall 17.5 (was 16.24)"
    ],
    "rank_score": 71.0,
    "size_mult": 1.0,
@@ -415,7 +415,7 @@
     "flip": null,
     "call_wall": 20.0,
     "put_wall": 17.5,
-    "em": 1.05,
+    "em": 0.79,
     "regime": "green"
    }
   },
@@ -425,10 +425,10 @@
    "industry": "Movies/Entertainment",
    "score": 65,
    "breakout": false,
-   "entry": 134.94,
+   "entry": 136.27,
    "stop": 128.7,
-   "stop_atr": 127.05,
-   "atr_pct": 1.95,
+   "stop_atr": 128.46,
+   "atr_pct": 1.91,
    "resistance": 130.68,
    "chart": "bullish",
    "patterns": [],
@@ -438,15 +438,15 @@
    "gates": [],
    "notes": [
     "industry leading (rank 6/120, +4.4% vs SPX over a month)",
-    "stop raised to 128.7, just under the put wall 130.0 (was 127.05)"
+    "stop raised to 128.7, just under the put wall 130.0 (was 128.46)"
    ],
    "rank_score": 70.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 118.29,
+    "flip": 122.63,
     "call_wall": 140.0,
     "put_wall": 130.0,
-    "em": 1.65,
+    "em": 1.5,
     "regime": "green"
    }
   },
@@ -454,12 +454,12 @@
    "t": "RELY",
    "name": "Remitly Global, Inc.",
    "industry": "Miscellaneous commercial services",
-   "score": 65,
+   "score": 64,
    "breakout": false,
    "entry": 27.39,
-   "stop": 23.82,
-   "stop_atr": 23.82,
-   "atr_pct": 4.34,
+   "stop": 23.8,
+   "stop_atr": 23.8,
+   "atr_pct": 4.37,
    "resistance": 26.68,
    "chart": "neutral",
    "patterns": [
@@ -471,15 +471,48 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 12/120, +2.5% vs SPX over a month)"
+    "industry leading (rank 12/120, +2.2% vs SPX over a month)"
    ],
-   "rank_score": 70.0,
+   "rank_score": 69.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": null,
+    "flip": 20.77,
     "call_wall": 30.0,
     "put_wall": 24.0,
-    "em": 0.73,
+    "em": 0.9,
+    "regime": "green"
+   }
+  },
+  {
+   "t": "LNG",
+   "name": "Cheniere Energy, Inc.",
+   "industry": "Oil & gas pipelines",
+   "score": 63,
+   "breakout": false,
+   "entry": 314.6,
+   "stop": 306.9,
+   "stop_atr": 290.25,
+   "atr_pct": 2.58,
+   "resistance": 329.58,
+   "chart": "bullish",
+   "patterns": [
+    "bullish belt hold"
+   ],
+   "sector": "Industrial services",
+   "industry_ok": true,
+   "sector_ok": false,
+   "gates": [],
+   "notes": [
+    "industry leading (rank 28/120, +2.8% vs SPX over a month)",
+    "stop raised to 306.9, just under the put wall 310.0 (was 290.25)"
+   ],
+   "rank_score": 68.0,
+   "size_mult": 1.0,
+   "dealer": {
+    "flip": 221.29,
+    "call_wall": 320.0,
+    "put_wall": 310.0,
+    "em": 5.12,
     "regime": "green"
    }
   },
@@ -489,21 +522,19 @@
    "industry": "Miscellaneous commercial services",
    "score": 63,
    "breakout": false,
-   "entry": 37.85,
-   "stop": 34.66,
-   "stop_atr": 34.66,
-   "atr_pct": 2.81,
+   "entry": 38.34,
+   "stop": 35.18,
+   "stop_atr": 35.18,
+   "atr_pct": 2.75,
    "resistance": 37.92,
    "chart": "neutral",
-   "patterns": [
-    "three outside up"
-   ],
+   "patterns": [],
    "sector": "Commercial services",
    "industry_ok": true,
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 12/120, +2.5% vs SPX over a month)"
+    "industry leading (rank 12/120, +2.2% vs SPX over a month)"
    ],
    "rank_score": 68.0,
    "size_mult": 1.0,
@@ -511,99 +542,7 @@
     "flip": null,
     "call_wall": 40.0,
     "put_wall": 35.0,
-    "em": 0.98,
-    "regime": "green"
-   }
-  },
-  {
-   "t": "TKO",
-   "name": "TKO Group Holdings, Inc.",
-   "industry": "Movies/Entertainment",
-   "score": 63,
-   "breakout": false,
-   "entry": 223.87,
-   "stop": 217.8,
-   "stop_atr": 203.45,
-   "atr_pct": 3.04,
-   "resistance": 214.21,
-   "chart": "bullish",
-   "patterns": [],
-   "sector": "Consumer services",
-   "industry_ok": true,
-   "sector_ok": false,
-   "gates": [],
-   "notes": [
-    "industry leading (rank 6/120, +4.4% vs SPX over a month)",
-    "stop raised to 217.8, just under the put wall 220.0 (was 203.45)"
-   ],
-   "rank_score": 68.0,
-   "size_mult": 1.0,
-   "dealer": {
-    "flip": 203.13,
-    "call_wall": 230.0,
-    "put_wall": 220.0,
-    "em": 4.96,
-    "regime": "green"
-   }
-  },
-  {
-   "t": "MPLX",
-   "name": "MPLX LP",
-   "industry": "Oil & gas pipelines",
-   "score": 62,
-   "breakout": false,
-   "entry": 58.65,
-   "stop": 55.25,
-   "stop_atr": 55.25,
-   "atr_pct": 1.93,
-   "resistance": 58.87,
-   "chart": "neutral",
-   "patterns": [],
-   "sector": "Industrial services",
-   "industry_ok": true,
-   "sector_ok": false,
-   "gates": [],
-   "notes": [
-    "industry leading (rank 30/120, +2.6% vs SPX over a month)"
-   ],
-   "rank_score": 67.0,
-   "size_mult": 1.0,
-   "dealer": {
-    "flip": 54.92,
-    "call_wall": 60.0,
-    "put_wall": 55.0,
-    "em": 0.58,
-    "regime": "green"
-   }
-  },
-  {
-   "t": "LNG",
-   "name": "Cheniere Energy, Inc.",
-   "industry": "Oil & gas pipelines",
-   "score": 61,
-   "breakout": false,
-   "entry": 309.48,
-   "stop": 297.0,
-   "stop_atr": 284.88,
-   "atr_pct": 2.65,
-   "resistance": 329.58,
-   "chart": "bullish",
-   "patterns": [],
-   "sector": "Industrial services",
-   "industry_ok": true,
-   "sector_ok": false,
-   "gates": [],
-   "notes": [
-    "industry leading (rank 30/120, +2.6% vs SPX over a month)",
-    "stop raised to 297.0, just under the put wall 300.0 (was 284.88)"
-   ],
-   "rank_score": 66.0,
-   "size_mult": 1.0,
-   "dealer": {
-    "flip": 223.12,
-    "call_wall": 320.0,
-    "put_wall": 300.0,
-    "em": 4.55,
+    "em": 1.04,
     "regime": "green"
    }
   },
@@ -611,28 +550,30 @@
    "t": "SHOP",
    "name": "Shopify Inc.",
    "industry": "Miscellaneous commercial services",
-   "score": 68,
+   "score": 67,
    "breakout": true,
-   "entry": 178.44,
+   "entry": 179.99,
    "stop": 168.3,
-   "stop_atr": 151.3,
-   "atr_pct": 5.07,
+   "stop_atr": 152.67,
+   "atr_pct": 5.06,
    "resistance": 170.85,
    "chart": "neutral",
-   "patterns": [],
+   "patterns": [
+    "three white soldiers"
+   ],
    "sector": "Commercial services",
    "industry_ok": true,
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 12/120, +2.5% vs SPX over a month)",
+    "industry leading (rank 12/120, +2.2% vs SPX over a month)",
     "call wall 180.0 within one expected move above: capped upside",
-    "stop raised to 168.3, just under the put wall 170.0 (was 151.3)"
+    "stop raised to 168.3, just under the put wall 170.0 (was 152.67)"
    ],
-   "rank_score": 63.0,
+   "rank_score": 62.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 113.48,
+    "flip": 115.32,
     "call_wall": 180.0,
     "put_wall": 170.0,
     "em": 4.47,
@@ -645,10 +586,10 @@
    "industry": "Real estate investment trusts",
    "score": 66,
    "breakout": false,
-   "entry": 65.05,
-   "stop": 61.05,
-   "stop_atr": 61.05,
-   "atr_pct": 2.05,
+   "entry": 66.31,
+   "stop": 62.39,
+   "stop_atr": 62.39,
+   "atr_pct": 1.97,
    "resistance": 63.25,
    "chart": "bullish",
    "patterns": [],
@@ -668,7 +609,7 @@
    "t": "SILA",
    "name": "Sila Realty Trust, Inc.",
    "industry": "Real estate investment trusts",
-   "score": 66,
+   "score": 65,
    "breakout": false,
    "entry": 30.36,
    "stop": 30.27,
@@ -685,20 +626,82 @@
     "industry not leading (rank 32/120)",
     "no dealer levels (no option chain on file)"
    ],
-   "rank_score": 61.0,
+   "rank_score": 60.0,
    "size_mult": 1.0,
    "dealer": null
+  },
+  {
+   "t": "TKO",
+   "name": "TKO Group Holdings, Inc.",
+   "industry": "Movies/Entertainment",
+   "score": 63,
+   "breakout": false,
+   "entry": 227.05,
+   "stop": 217.8,
+   "stop_atr": 206.96,
+   "atr_pct": 2.95,
+   "resistance": 214.21,
+   "chart": "bullish",
+   "patterns": [],
+   "sector": "Consumer services",
+   "industry_ok": true,
+   "sector_ok": false,
+   "gates": [],
+   "notes": [
+    "industry leading (rank 6/120, +4.4% vs SPX over a month)",
+    "call wall 230.0 within one expected move above: capped upside",
+    "stop raised to 217.8, just under the put wall 220.0 (was 206.96)"
+   ],
+   "rank_score": 58.0,
+   "size_mult": 1.0,
+   "dealer": {
+    "flip": 204.56,
+    "call_wall": 230.0,
+    "put_wall": 220.0,
+    "em": 4.65,
+    "regime": "green"
+   }
+  },
+  {
+   "t": "AMT",
+   "name": "American Tower Corporation (REIT)",
+   "industry": "Real estate investment trusts",
+   "score": 62,
+   "breakout": false,
+   "entry": 204.29,
+   "stop": 193.56,
+   "stop_atr": 193.56,
+   "atr_pct": 1.75,
+   "resistance": 198.26,
+   "chart": "bullish",
+   "patterns": [],
+   "sector": "Finance",
+   "industry_ok": false,
+   "sector_ok": false,
+   "gates": [],
+   "notes": [
+    "industry not leading (rank 32/120)"
+   ],
+   "rank_score": 57.0,
+   "size_mult": 1.0,
+   "dealer": {
+    "flip": 173.54,
+    "call_wall": 210.0,
+    "put_wall": 190.0,
+    "em": 2.16,
+    "regime": "green"
+   }
   },
   {
    "t": "CDNA",
    "name": "CareDx, Inc.",
    "industry": "Medical specialties",
-   "score": 62,
+   "score": 61,
    "breakout": false,
-   "entry": 82.68,
+   "entry": 82.63,
    "stop": 79.2,
-   "stop_atr": 67.4,
-   "atr_pct": 6.16,
+   "stop_atr": 67.83,
+   "atr_pct": 5.97,
    "resistance": 88.1,
    "chart": "neutral",
    "patterns": [
@@ -710,28 +713,28 @@
    "gates": [],
    "notes": [
     "industry not leading (rank 25/120)",
-    "stop raised to 79.2, just under the put wall 80.0 (was 67.4)"
+    "stop raised to 79.2, just under the put wall 80.0 (was 67.83)"
    ],
-   "rank_score": 57.0,
+   "rank_score": 56.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 77.23,
+    "flip": 80.69,
     "call_wall": 90.0,
     "put_wall": 80.0,
-    "em": 4.28,
-    "regime": "green"
+    "em": 4.62,
+    "regime": "amber"
    }
   },
   {
    "t": "BTSG",
    "name": "BrightSpring Health Services, Inc.",
    "industry": "Medical/Nursing services",
-   "score": 63,
+   "score": 62,
    "breakout": false,
-   "entry": 69.26,
+   "entry": 69.23,
    "stop": 64.35,
-   "stop_atr": 60.93,
-   "atr_pct": 4.01,
+   "stop_atr": 61.21,
+   "atr_pct": 3.86,
    "resistance": 72.91,
    "chart": "neutral",
    "patterns": [
@@ -743,51 +746,48 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry not leading (rank 58/120)",
+    "industry not leading (rank 61/120)",
     "call wall 70.0 within one expected move above: capped upside",
-    "stop raised to 64.35, just under the put wall 65.0 (was 60.93)"
-   ],
-   "rank_score": 48.0,
-   "size_mult": 1.0,
-   "dealer": {
-    "flip": 62.44,
-    "call_wall": 70.0,
-    "put_wall": 65.0,
-    "em": 1.51,
-    "regime": "green"
-   }
-  },
-  {
-   "t": "ELAN",
-   "name": "Elanco Animal Health Incorporated",
-   "industry": "Biotechnology",
-   "score": 62,
-   "breakout": false,
-   "entry": 26.78,
-   "stop": 24.75,
-   "stop_atr": 24.36,
-   "atr_pct": 3.01,
-   "resistance": 28.11,
-   "chart": "bullish",
-   "patterns": [
-    "double top"
-   ],
-   "sector": "Health technology",
-   "industry_ok": false,
-   "sector_ok": false,
-   "gates": [],
-   "notes": [
-    "industry not leading (rank 47/120)",
-    "call wall 27.0 within one expected move above: capped upside",
-    "stop raised to 24.75, just under the put wall 25.0 (was 24.36)"
+    "stop raised to 64.35, just under the put wall 65.0 (was 61.21)"
    ],
    "rank_score": 47.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 21.23,
-    "call_wall": 27.0,
-    "put_wall": 25.0,
-    "em": 0.48,
+    "flip": 62.72,
+    "call_wall": 70.0,
+    "put_wall": 65.0,
+    "em": 1.67,
+    "regime": "green"
+   }
+  },
+  {
+   "t": "WELL",
+   "name": "Welltower Inc.",
+   "industry": "Real estate investment trusts",
+   "score": 62,
+   "breakout": false,
+   "entry": 266.81,
+   "stop": 252.8,
+   "stop_atr": 252.8,
+   "atr_pct": 1.75,
+   "resistance": 254.11,
+   "chart": "bullish",
+   "patterns": [],
+   "sector": "Finance",
+   "industry_ok": false,
+   "sector_ok": false,
+   "gates": [],
+   "notes": [
+    "industry not leading (rank 32/120)",
+    "call wall 270.0 within one expected move above: capped upside"
+   ],
+   "rank_score": 47.0,
+   "size_mult": 1.0,
+   "dealer": {
+    "flip": 248.51,
+    "call_wall": 270.0,
+    "put_wall": 250.0,
+    "em": 3.35,
     "regime": "green"
    }
   }
@@ -802,13 +802,13 @@
    "exit_date": "2027-02-09",
    "max_loss_usd": 993.0,
    "credit": 5.12,
-   "ev_usd": 131.82,
-   "ev_pct": 0.1327,
-   "ev_cons_usd": 26.45,
-   "ev_cons_pct": 0.0266,
-   "ev_mkt_usd": -52.17,
+   "ev_usd": 129.22,
+   "ev_pct": 0.1301,
+   "ev_cons_usd": 49.06,
+   "ev_cons_pct": 0.0494,
+   "ev_mkt_usd": -46.56,
    "win": 0.752,
-   "net_delta": 3.8,
+   "net_delta": 3.9,
    "spot": 123.42,
    "bias": "neutral",
    "cluster": "consumer",
@@ -822,114 +822,22 @@
    "alts": []
   },
   {
-   "t": "KO",
-   "label": "Jan29 \u221294C +100C \u00b7 1.66",
-   "structure": "CCS",
-   "expiry": "2027-01-29",
-   "expiry_type": "weekly",
-   "exit_date": "2027-01-19",
-   "max_loss_usd": 436.0,
-   "credit": 1.66,
-   "ev_usd": 27.49,
-   "ev_pct": 0.0631,
-   "ev_cons_usd": 14.86,
-   "ev_cons_pct": 0.0341,
-   "ev_mkt_usd": 13.02,
-   "win": 0.687,
-   "net_delta": -34.1,
-   "spot": 93.08,
-   "bias": "bearish",
-   "cluster": "consumer",
-   "events": [
-    "NFP 01-08",
-    "CPI 01-13"
-   ],
-   "sized": {
-    "5000": {
-     "label": "Jan29 \u221294C +98C \u00b7 1.33",
-     "structure": "CCS",
-     "expiry": "2027-01-29",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 269.0,
-     "credit": 1.33,
-     "ev_usd": 14.38,
-     "ev_pct": 0.0535,
-     "ev_cons_usd": 6.79,
-     "ev_cons_pct": 0.0252,
-     "ev_mkt_usd": 5.71,
-     "win": 0.651,
-     "net_delta": -26.0
-    }
-   },
-   "alts": [
-    {
-     "label": "Jan29 \u221294C +99C \u00b7 1.54",
-     "structure": "CCS",
-     "expiry": "2027-01-29",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 349.0,
-     "credit": 1.54,
-     "ev_usd": 21.6,
-     "ev_pct": 0.0619,
-     "ev_cons_usd": 11.39,
-     "ev_cons_pct": 0.0326,
-     "ev_mkt_usd": 9.92,
-     "win": 0.669,
-     "net_delta": -30.9
-    },
-    {
-     "label": "Jan29 \u221294C +98C \u00b7 1.33",
-     "structure": "CCS",
-     "expiry": "2027-01-29",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 269.0,
-     "credit": 1.33,
-     "ev_usd": 14.38,
-     "ev_pct": 0.0535,
-     "ev_cons_usd": 6.79,
-     "ev_cons_pct": 0.0252,
-     "ev_mkt_usd": 5.71,
-     "win": 0.651,
-     "net_delta": -26.0
-    },
-    {
-     "label": "Jan22 \u221294C +99C \u00b7 1.31",
-     "structure": "CCS",
-     "expiry": "2027-01-22",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-12",
-     "max_loss_usd": 372.0,
-     "credit": 1.31,
-     "ev_usd": 9.95,
-     "ev_pct": 0.0267,
-     "ev_cons_usd": 0.09,
-     "ev_cons_pct": 0.0002,
-     "ev_mkt_usd": -0.18,
-     "win": 0.651,
-     "net_delta": -32.3
-    }
-   ]
-  },
-  {
    "t": "AAPL",
-   "label": "Jan29 \u2212350C +365C \u00b7 4.45",
+   "label": "Jan29 \u2212350C +370C \u00b7 6.22",
    "structure": "CCS",
    "expiry": "2027-01-29",
    "expiry_type": "weekly",
    "exit_date": "2027-01-19",
-   "max_loss_usd": 1058.0,
-   "credit": 4.45,
-   "ev_usd": 38.7,
-   "ev_pct": 0.0366,
-   "ev_cons_usd": 27.59,
-   "ev_cons_pct": 0.0261,
-   "ev_mkt_usd": 13.88,
+   "max_loss_usd": 1380.0,
+   "credit": 6.22,
+   "ev_usd": 69.71,
+   "ev_pct": 0.0505,
+   "ev_cons_usd": 47.49,
+   "ev_cons_pct": 0.0344,
+   "ev_mkt_usd": 36.76,
    "win": 0.66,
-   "net_delta": -22.0,
-   "spot": 342.26,
+   "net_delta": -29.9,
+   "spot": 345.53,
    "bias": "bearish",
    "cluster": "semis & tech",
    "events": [
@@ -938,41 +846,267 @@
    ],
    "sized": {
     "15000": {
-     "label": "Jan22 \u2212350C +360C \u00b7 2.72",
+     "label": "Jan29 \u2212355C +365C \u00b7 2.67",
+     "structure": "CCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 736.0,
+     "credit": 2.67,
+     "ev_usd": -18.95,
+     "ev_pct": -0.0257,
+     "ev_cons_usd": -31.17,
+     "ev_cons_pct": -0.0424,
+     "ev_mkt_usd": -37.04,
+     "win": 0.623,
+     "net_delta": -15.0
+    }
+   },
+   "alts": [
+    {
+     "label": "Jan29 \u2212350C +365C \u00b7 5.18",
+     "structure": "CCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 984.0,
+     "credit": 5.18,
+     "ev_usd": 40.31,
+     "ev_pct": 0.041,
+     "ev_cons_usd": 25.57,
+     "ev_cons_pct": 0.026,
+     "ev_mkt_usd": 18.51,
+     "win": 0.632,
+     "net_delta": -23.9
+    },
+    {
+     "label": "Jan22 \u2212350C +365C \u00b7 4.34",
      "structure": "CCS",
      "expiry": "2027-01-22",
      "expiry_type": "weekly",
      "exit_date": "2027-01-12",
-     "max_loss_usd": 730.0,
-     "credit": 2.72,
-     "ev_usd": -6.05,
-     "ev_pct": -0.0083,
-     "ev_cons_usd": -13.43,
-     "ev_cons_pct": -0.0184,
-     "ev_mkt_usd": -4.51,
+     "max_loss_usd": 1069.0,
+     "credit": 4.34,
+     "ev_usd": 17.83,
+     "ev_pct": 0.0167,
+     "ev_cons_usd": 1.12,
+     "ev_cons_pct": 0.001,
+     "ev_mkt_usd": 17.74,
      "win": 0.632,
-     "net_delta": -17.8
+     "net_delta": -27.5
     }
-   },
-   "alts": []
+   ]
   },
   {
-   "t": "BAC",
-   "label": "Jan22 \u221248C +51C \u00b7 0.79",
+   "t": "CRM",
+   "label": "Feb19 \u2212165C +180C \u00b7 3.86",
+   "structure": "CCS",
+   "expiry": "2027-02-19",
+   "expiry_type": "monthly",
+   "exit_date": "2027-02-09",
+   "max_loss_usd": 1117.0,
+   "credit": 3.86,
+   "ev_usd": 36.9,
+   "ev_pct": 0.033,
+   "ev_cons_usd": 36.9,
+   "ev_cons_pct": 0.033,
+   "ev_mkt_usd": 9.22,
+   "win": 0.687,
+   "net_delta": -19.7,
+   "spot": 156.29,
+   "bias": "bearish",
+   "cluster": "semis & tech",
+   "events": [
+    "NFP 01-08",
+    "CPI 01-13",
+    "FOMC 01-27",
+    "NFP 02-05"
+   ],
+   "sized": {},
+   "alts": [
+    {
+     "label": "Jan29 \u2212160C +175C \u00b7 4.08",
+     "structure": "CCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 1095.0,
+     "credit": 4.08,
+     "ev_usd": 9.66,
+     "ev_pct": 0.0088,
+     "ev_cons_usd": 9.66,
+     "ev_cons_pct": 0.0088,
+     "ev_mkt_usd": -4.75,
+     "win": 0.642,
+     "net_delta": -26.6
+    }
+   ]
+  },
+  {
+   "t": "NFLX",
+   "label": "Jan22 \u221264P +56P \u00b7 2.10",
+   "structure": "PCS",
+   "expiry": "2027-01-22",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-12",
+   "max_loss_usd": 593.0,
+   "credit": 2.1,
+   "ev_usd": 19.06,
+   "ev_pct": 0.0321,
+   "ev_cons_usd": 14.97,
+   "ev_cons_pct": 0.0252,
+   "ev_mkt_usd": -19.94,
+   "win": 0.642,
+   "net_delta": 29.5,
+   "spot": 65.5,
+   "bias": "bullish",
+   "cluster": "consumer",
+   "events": [
+    "NFP 01-08"
+   ],
+   "sized": {
+    "5000": {
+     "label": "Jan22 \u221262P +59P \u00b7 0.83",
+     "structure": "PCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 220.0,
+     "credit": 0.83,
+     "ev_usd": 3.44,
+     "ev_pct": 0.0156,
+     "ev_cons_usd": 1.78,
+     "ev_cons_pct": 0.0081,
+     "ev_mkt_usd": -11.99,
+     "win": 0.623,
+     "net_delta": 11.8
+    },
+    "10000": {
+     "label": "Jan29 \u221263P +56P \u00b7 1.76",
+     "structure": "PCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 526.0,
+     "credit": 1.76,
+     "ev_usd": 16.79,
+     "ev_pct": 0.0319,
+     "ev_cons_usd": 12.14,
+     "ev_cons_pct": 0.0231,
+     "ev_mkt_usd": -21.23,
+     "win": 0.651,
+     "net_delta": 23.9
+    }
+   },
+   "alts": [
+    {
+     "label": "Jan22 \u221262P +58P \u00b7 1.03",
+     "structure": "PCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 300.0,
+     "credit": 1.03,
+     "ev_usd": 9.25,
+     "ev_pct": 0.0308,
+     "ev_cons_usd": 6.99,
+     "ev_cons_pct": 0.0233,
+     "ev_mkt_usd": -11.97,
+     "win": 0.642,
+     "net_delta": 15.1
+    },
+    {
+     "label": "Jan29 \u221263P +56P \u00b7 1.76",
+     "structure": "PCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 526.0,
+     "credit": 1.76,
+     "ev_usd": 16.79,
+     "ev_pct": 0.0319,
+     "ev_cons_usd": 12.14,
+     "ev_cons_pct": 0.0231,
+     "ev_mkt_usd": -21.23,
+     "win": 0.651,
+     "net_delta": 23.9
+    },
+    {
+     "label": "Jan22 \u221264P +57P \u00b7 1.96",
+     "structure": "PCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 506.0,
+     "credit": 1.96,
+     "ev_usd": 14.97,
+     "ev_pct": 0.0296,
+     "ev_cons_usd": 11.41,
+     "ev_cons_pct": 0.0225,
+     "ev_mkt_usd": -18.6,
+     "win": 0.623,
+     "net_delta": 26.9
+    },
+    {
+     "label": "Jan29 \u221263P +57P \u00b7 1.62",
+     "structure": "PCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 441.0,
+     "credit": 1.62,
+     "ev_usd": 12.98,
+     "ev_pct": 0.0294,
+     "ev_cons_usd": 9.01,
+     "ev_cons_pct": 0.0204,
+     "ev_mkt_usd": -19.11,
+     "win": 0.642,
+     "net_delta": 21.4
+    }
+   ]
+  },
+  {
+   "t": "KO",
+   "label": "Jan22 \u221295C +100C \u00b7 1.27",
    "structure": "CCS",
    "expiry": "2027-01-22",
    "expiry_type": "weekly",
    "exit_date": "2027-01-12",
-   "max_loss_usd": 223.0,
-   "credit": 0.79,
-   "ev_usd": 7.1,
-   "ev_pct": 0.0318,
-   "ev_cons_usd": 7.1,
-   "ev_cons_pct": 0.0318,
-   "ev_mkt_usd": -1.11,
-   "win": 0.66,
-   "net_delta": -26.6,
-   "spot": 46.94,
+   "max_loss_usd": 375.0,
+   "credit": 1.27,
+   "ev_usd": 7.85,
+   "ev_pct": 0.0209,
+   "ev_cons_usd": -1.31,
+   "ev_cons_pct": -0.0035,
+   "ev_mkt_usd": 3.06,
+   "win": 0.642,
+   "net_delta": -33.2,
+   "spot": 94.07,
+   "bias": "bearish",
+   "cluster": "consumer",
+   "events": [
+    "NFP 01-08"
+   ],
+   "sized": {},
+   "alts": []
+  },
+  {
+   "t": "BAC",
+   "label": "Jan22 \u221249C +51C \u00b7 0.50",
+   "structure": "CCS",
+   "expiry": "2027-01-22",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-12",
+   "max_loss_usd": 152.0,
+   "credit": 0.5,
+   "ev_usd": 2.85,
+   "ev_pct": 0.0187,
+   "ev_cons_usd": 2.85,
+   "ev_cons_pct": 0.0187,
+   "ev_mkt_usd": -3.41,
+   "win": 0.651,
+   "net_delta": -17.3,
+   "spot": 47.46,
    "bias": "bearish",
    "cluster": "financials",
    "events": [
@@ -982,101 +1116,105 @@
    "alts": []
   },
   {
-   "t": "NFLX",
-   "label": "Jan22 \u221264P +55P \u00b7 2.42",
+   "t": "WFC",
+   "label": "Jan22 \u221281C +86C \u00b7 1.45",
+   "structure": "CCS",
+   "expiry": "2027-01-22",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-12",
+   "max_loss_usd": 358.0,
+   "credit": 1.45,
+   "ev_usd": 2.88,
+   "ev_pct": 0.008,
+   "ev_cons_usd": 2.88,
+   "ev_cons_pct": 0.008,
+   "ev_mkt_usd": -4.54,
+   "win": 0.613,
+   "net_delta": -26.8,
+   "spot": 79.84,
+   "bias": "bearish",
+   "cluster": "financials",
+   "events": [
+    "NFP 01-08"
+   ],
+   "sized": {},
+   "alts": []
+  },
+  {
+   "t": "ABNB",
+   "label": "IC Feb19 175/200 \u00b120 \u00b7 40%",
+   "structure": "IC",
+   "expiry": "2027-02-19",
+   "expiry_type": "monthly",
+   "exit_date": "2027-02-09",
+   "max_loss_usd": 1214.0,
+   "credit": 7.91,
+   "ev_usd": 6.97,
+   "ev_pct": 0.0057,
+   "ev_cons_usd": -12.96,
+   "ev_cons_pct": -0.0107,
+   "ev_mkt_usd": -73.3,
+   "win": 0.608,
+   "net_delta": 1.1,
+   "spot": 184.62,
+   "bias": "neutral",
+   "cluster": "consumer",
+   "events": [
+    "NFP 01-08",
+    "CPI 01-13",
+    "FOMC 01-27",
+    "NFP 02-05"
+   ],
+   "sized": {},
+   "alts": []
+  },
+  {
+   "t": "PG",
+   "label": "Jan22 \u2212175P +165P \u00b7 2.53",
    "structure": "PCS",
    "expiry": "2027-01-22",
    "expiry_type": "weekly",
    "exit_date": "2027-01-12",
-   "max_loss_usd": 660.0,
-   "credit": 2.42,
-   "ev_usd": 14.39,
-   "ev_pct": 0.0218,
-   "ev_cons_usd": 11.03,
-   "ev_cons_pct": 0.0167,
-   "ev_mkt_usd": -27.29,
-   "win": 0.613,
-   "net_delta": 32.1,
-   "spot": 64.78,
+   "max_loss_usd": 749.0,
+   "credit": 2.53,
+   "ev_usd": 2.52,
+   "ev_pct": 0.0034,
+   "ev_cons_usd": -17.4,
+   "ev_cons_pct": -0.0232,
+   "ev_mkt_usd": -54.49,
+   "win": 0.594,
+   "net_delta": 28.5,
+   "spot": 176.49,
    "bias": "bullish",
-   "cluster": "consumer",
+   "cluster": "other: PG",
    "events": [
     "NFP 01-08"
    ],
    "sized": {
     "10000": {
-     "label": "Jan22 \u221264P +58P \u00b7 1.98",
+     "label": "Jan22 \u2212172.5P +167.5P \u00b7 1.26",
      "structure": "PCS",
      "expiry": "2027-01-22",
      "expiry_type": "weekly",
      "exit_date": "2027-01-12",
-     "max_loss_usd": 405.0,
-     "credit": 1.98,
-     "ev_usd": 4.55,
-     "ev_pct": 0.0112,
-     "ev_cons_usd": 2.45,
-     "ev_cons_pct": 0.006,
-     "ev_mkt_usd": -20.59,
-     "win": 0.584,
-     "net_delta": 24.3
+     "max_loss_usd": 376.0,
+     "credit": 1.26,
+     "ev_usd": 1.04,
+     "ev_pct": 0.0028,
+     "ev_cons_usd": -10.02,
+     "ev_cons_pct": -0.0266,
+     "ev_mkt_usd": -30.13,
+     "win": 0.604,
+     "net_delta": 14.8
     }
    },
-   "alts": [
-    {
-     "label": "Jan22 \u221264P +56P \u00b7 2.31",
-     "structure": "PCS",
-     "expiry": "2027-01-22",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-12",
-     "max_loss_usd": 572.0,
-     "credit": 2.31,
-     "ev_usd": 11.33,
-     "ev_pct": 0.0198,
-     "ev_cons_usd": 8.35,
-     "ev_cons_pct": 0.0146,
-     "ev_mkt_usd": -25.18,
-     "win": 0.604,
-     "net_delta": 30.0
-    },
-    {
-     "label": "Jan22 \u221264P +58P \u00b7 1.98",
-     "structure": "PCS",
-     "expiry": "2027-01-22",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-12",
-     "max_loss_usd": 405.0,
-     "credit": 1.98,
-     "ev_usd": 4.55,
-     "ev_pct": 0.0112,
-     "ev_cons_usd": 2.45,
-     "ev_cons_pct": 0.006,
-     "ev_mkt_usd": -20.59,
-     "win": 0.584,
-     "net_delta": 24.3
-    },
-    {
-     "label": "Jan22 \u221264P +57P \u00b7 2.14",
-     "structure": "PCS",
-     "expiry": "2027-01-22",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-12",
-     "max_loss_usd": 489.0,
-     "credit": 2.14,
-     "ev_usd": 4.43,
-     "ev_pct": 0.0091,
-     "ev_cons_usd": 1.88,
-     "ev_cons_pct": 0.0038,
-     "ev_mkt_usd": -26.49,
-     "win": 0.594,
-     "net_delta": 27.3
-    }
-   ]
+   "alts": []
   }
  ],
  "counts": {
   "core": 4,
   "satellite": 5,
   "tactical": 15,
-  "options": 5
+  "options": 9
  }
 }

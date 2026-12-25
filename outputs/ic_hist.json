@@ -1,17 +1,17 @@
 {
- "asof": "2026-12-24 06:07 UTC",
- "date": "2026-12-24",
+ "asof": "2026-12-25 05:54 UTC",
+ "date": "2026-12-25",
  "names": {
   "AAPL": {
-   "hv30s": 0.2051,
-   "hv60s": 0.217,
-   "hv_cons": 0.217,
-   "hv30": 0.2051,
-   "close": 342.43,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1978,
+   "hv60s": 0.2167,
+   "hv_cons": 0.2167,
+   "hv30": 0.1978,
+   "close": 345.67,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 340.56,
-    "resistance": 344.01,
+    "support": 343.72,
+    "resistance": 347.89,
     "swings_high": [
      [
       "2026-09-22",
@@ -74,15 +74,15 @@
    }
   },
   "ABBV": {
-   "hv30s": 0.1625,
-   "hv60s": 0.2168,
-   "hv_cons": 0.2168,
-   "hv30": 0.2011,
-   "close": 288.17,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.1662,
+   "hv60s": 0.2152,
+   "hv_cons": 0.2152,
+   "hv30": 0.2035,
+   "close": 292.62,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 283.37,
-    "resistance": 291.4,
+    "resistance": 295.2,
     "swings_high": [
      [
       "2026-09-23",
@@ -145,12 +145,12 @@
    }
   },
   "ABNB": {
-   "hv30s": 0.3354,
-   "hv60s": 0.3315,
-   "hv_cons": 0.3354,
-   "hv30": 0.3354,
-   "close": 184.61,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.3191,
+   "hv60s": 0.3284,
+   "hv_cons": 0.3284,
+   "hv30": 0.3191,
+   "close": 184.62,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 177.97,
     "resistance": 187.12,
@@ -236,12 +236,12 @@
    }
   },
   "ADBE": {
-   "hv30s": 0.3686,
-   "hv60s": 0.3681,
-   "hv_cons": 0.3686,
-   "hv30": 0.3686,
-   "close": 205.06,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3751,
+   "hv60s": 0.3656,
+   "hv_cons": 0.3751,
+   "hv30": 0.3751,
+   "close": 209.3,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 194.89,
     "resistance": 227.29,
@@ -307,12 +307,12 @@
    }
   },
   "AEP": {
-   "hv30s": 0.1943,
-   "hv60s": 0.1879,
-   "hv_cons": 0.1943,
-   "hv30": 0.1943,
-   "close": 125.46,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.194,
+   "hv60s": 0.1883,
+   "hv_cons": 0.194,
+   "hv30": 0.194,
+   "close": 126.73,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 124.15,
     "resistance": 127.65,
@@ -378,12 +378,12 @@
    }
   },
   "AHR": {
-   "hv30s": 0.1982,
-   "hv60s": 0.2519,
-   "hv_cons": 0.2519,
-   "hv30": 0.1982,
-   "close": 64.34,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2038,
+   "hv60s": 0.2524,
+   "hv_cons": 0.2524,
+   "hv30": 0.2038,
+   "close": 66.31,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 60.27,
     "resistance": null,
@@ -440,7 +440,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 64.34 above the highest swing high of the window (63.09)"
+    "why": "breakout: closed 66.31 above the highest swing high of the window (63.09)"
    },
    "patterns": [],
    "pattern_view": {
@@ -449,20 +449,16 @@
    }
   },
   "ALAB": {
-   "hv30s": 1.2889,
-   "hv60s": 1.2053,
-   "hv_cons": 1.2889,
-   "hv30": 1.2889,
-   "close": 208.36,
-   "last_bar": "2026-12-22",
+   "hv30s": 1.2758,
+   "hv60s": 1.2055,
+   "hv_cons": 1.2758,
+   "hv30": 1.2758,
+   "close": 207.05,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 177.61,
     "resistance": 232.45,
     "swings_high": [
-     [
-      "2026-09-25",
-      377.87
-     ],
      [
       "2026-10-06",
       401.74
@@ -482,6 +478,10 @@
      [
       "2026-12-01",
       232.45
+     ],
+     [
+      "2026-12-18",
+      244.0
      ]
     ],
     "swings_low": [
@@ -510,8 +510,8 @@
       174.36
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 177.61 and 232.45"
+    "bias": "bullish",
+    "why": "uptrend: higher highs (232.45 \u2192 244.00) and higher lows (167.14 \u2192 174.36)"
    },
    "patterns": [
     {
@@ -527,7 +527,7 @@
      "trend_in": "up",
      "pattern_high": 209.62,
      "pattern_low": 201.55,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 209.62"
     },
@@ -546,7 +546,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.28,
+     "yearly_position": 0.27,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -569,7 +569,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.28,
+     "yearly_position": 0.27,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -577,25 +577,25 @@
     }
    ],
    "pattern_view": {
-    "agree": [],
+    "agree": [
+     "hanging man",
+     "double bottom (confirmed)",
+     "hs bottom (confirmed)"
+    ],
     "conflict": []
    }
   },
   "AMD": {
-   "hv30s": 1.0201,
-   "hv60s": 0.9164,
-   "hv_cons": 1.0201,
-   "hv30": 1.0201,
-   "close": 487.62,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.9971,
+   "hv60s": 0.9166,
+   "hv_cons": 0.9971,
+   "hv30": 0.9971,
+   "close": 481.1,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 480.33,
     "resistance": 491.12,
     "swings_high": [
-     [
-      "2026-09-09",
-      526.79
-     ],
      [
       "2026-09-25",
       639.0
@@ -615,6 +615,10 @@
      [
       "2026-12-03",
       492.77
+     ],
+     [
+      "2026-12-18",
+      515.64
      ]
     ],
     "swings_low": [
@@ -643,8 +647,8 @@
       402.69
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 480.33 and 491.12"
+    "bias": "bullish",
+    "why": "uptrend: higher highs (492.77 \u2192 515.64) and higher lows (370.40 \u2192 402.69)"
    },
    "patterns": [
     {
@@ -679,26 +683,29 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.64,
+     "yearly_position": 0.62,
      "context": [],
      "stop": 400.68
     }
    ],
    "pattern_view": {
-    "agree": [],
+    "agree": [
+     "hanging man",
+     "hs bottom"
+    ],
     "conflict": []
    }
   },
   "AMT": {
-   "hv30s": 0.2042,
-   "hv60s": 0.2517,
-   "hv_cons": 0.2517,
-   "hv30": 0.2373,
-   "close": 201.18,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2068,
+   "hv60s": 0.2516,
+   "hv_cons": 0.2516,
+   "hv30": 0.2404,
+   "close": 204.29,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 186.12,
-    "resistance": 202.5,
+    "resistance": null,
     "swings_high": [
      [
       "2026-09-04",
@@ -751,8 +758,8 @@
       178.21
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 186.12 and 202.50"
+    "bias": "bullish",
+    "why": "breakout: closed 204.29 above the highest swing high of the window (202.50)"
    },
    "patterns": [],
    "pattern_view": {
@@ -761,15 +768,15 @@
    }
   },
   "AMZN": {
-   "hv30s": 0.3569,
-   "hv60s": 0.3623,
-   "hv_cons": 0.3623,
-   "hv30": 0.3569,
-   "close": 273.24,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3529,
+   "hv60s": 0.3619,
+   "hv_cons": 0.3619,
+   "hv30": 0.3529,
+   "close": 274.21,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 251.93,
-    "resistance": 274.0,
+    "resistance": 275.34,
     "swings_high": [
      [
       "2026-09-21",
@@ -823,39 +830,21 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 251.93 and 274.00"
+    "why": "range: no clean trend in the swings between 251.93 and 275.34"
    },
-   "patterns": [
-    {
-     "kind": "candle",
-     "name": "rising_window",
-     "label": "rising window",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "continuation",
-     "note": "gap up: continues 75%",
-     "trend_in": "up",
-     "pattern_high": 270.2,
-     "pattern_low": 267.03,
-     "breakout": "up",
-     "confirmed": false,
-     "rule": "enter only on a close above 270.20"
-    }
-   ],
+   "patterns": [],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "ARDT": {
-   "hv30s": 0.3225,
-   "hv60s": 0.4052,
-   "hv_cons": 0.4052,
-   "hv30": 0.7016,
-   "close": 17.77,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.3207,
+   "hv60s": 0.3995,
+   "hv_cons": 0.3995,
+   "hv30": 0.7011,
+   "close": 18.04,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 15.49,
     "resistance": 18.38,
@@ -921,12 +910,12 @@
    }
   },
   "ARKK": {
-   "hv30s": 0.5005,
-   "hv60s": 0.49,
-   "hv_cons": 0.5005,
-   "hv30": 0.5005,
-   "close": 75.71,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.4951,
+   "hv60s": 0.4914,
+   "hv_cons": 0.4951,
+   "hv30": 0.4951,
+   "close": 77.2,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 75.6,
     "resistance": 79.81,
@@ -987,6 +976,23 @@
    },
    "patterns": [
     {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 77.69,
+     "pattern_low": 76.98,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 77.69"
+    },
+    {
      "kind": "chart",
      "name": "hs_bottom",
      "label": "hs bottom",
@@ -1001,7 +1007,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.41,
+     "yearly_position": 0.45,
      "context": [],
      "stop": 67.65
     }
@@ -1012,15 +1018,15 @@
    }
   },
   "ARM": {
-   "hv30s": 1.0843,
-   "hv60s": 0.9524,
-   "hv_cons": 1.0843,
-   "hv30": 1.0843,
-   "close": 187.13,
-   "last_bar": "2026-12-22",
+   "hv30s": 1.0279,
+   "hv60s": 0.9484,
+   "hv_cons": 1.0279,
+   "hv30": 1.0279,
+   "close": 184.79,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 163.13,
-    "resistance": 207.44,
+    "resistance": 185.87,
     "swings_high": [
      [
       "2026-09-09",
@@ -1074,7 +1080,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 163.13 and 207.44"
+    "why": "range: no clean trend in the swings between 163.13 and 185.87"
    },
    "patterns": [
     {
@@ -1092,7 +1098,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.25,
+     "yearly_position": 0.24,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -1107,12 +1113,12 @@
    }
   },
   "AVGO": {
-   "hv30s": 0.7115,
-   "hv60s": 0.6507,
-   "hv_cons": 0.7115,
-   "hv30": 0.7115,
-   "close": 399.65,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7051,
+   "hv60s": 0.6502,
+   "hv_cons": 0.7051,
+   "hv30": 0.7051,
+   "close": 398.38,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 368.16,
     "resistance": 406.03,
@@ -1187,7 +1193,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.57,
+     "yearly_position": 0.56,
      "context": [],
      "stop": 298.7
     }
@@ -1198,12 +1204,12 @@
    }
   },
   "AXP": {
-   "hv30s": 0.2422,
-   "hv60s": 0.2323,
-   "hv_cons": 0.2422,
-   "hv30": 0.2422,
-   "close": 302.54,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2465,
+   "hv60s": 0.2338,
+   "hv_cons": 0.2465,
+   "hv30": 0.2465,
+   "close": 306.66,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 300.9,
     "resistance": 316.82,
@@ -1269,12 +1275,12 @@
    }
   },
   "BA": {
-   "hv30s": 0.3329,
-   "hv60s": 0.2895,
-   "hv_cons": 0.3329,
-   "hv30": 0.3329,
-   "close": 161.19,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3328,
+   "hv60s": 0.2671,
+   "hv_cons": 0.3328,
+   "hv30": 0.3328,
+   "close": 162.22,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 155.56,
     "resistance": 177.8,
@@ -1333,39 +1339,19 @@
     "bias": "bearish",
     "why": "downtrend: lower highs (179.19 \u2192 177.80) and lower lows (155.56 \u2192 147.97)"
    },
-   "patterns": [
-    {
-     "kind": "candle",
-     "name": "bullish_belt_hold",
-     "label": "bullish belt hold",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.71,
-     "type": "reversal",
-     "note": "71% reversal, rank 62",
-     "trend_in": "down",
-     "pattern_high": 161.27,
-     "pattern_low": 157.15,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 161.27"
-    }
-   ],
+   "patterns": [],
    "pattern_view": {
     "agree": [],
-    "conflict": [
-     "bullish belt hold"
-    ]
+    "conflict": []
    }
   },
   "BAC": {
-   "hv30s": 0.2179,
-   "hv60s": 0.2168,
-   "hv_cons": 0.2179,
-   "hv30": 0.2179,
-   "close": 46.89,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2218,
+   "hv60s": 0.218,
+   "hv_cons": 0.2218,
+   "hv30": 0.2218,
+   "close": 47.45,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 46.56,
     "resistance": 49.02,
@@ -1431,12 +1417,12 @@
    }
   },
   "BHP": {
-   "hv30s": 0.4068,
+   "hv30s": 0.4047,
    "hv60s": 0.36,
-   "hv_cons": 0.4068,
-   "hv30": 0.4068,
-   "close": 76.31,
-   "last_bar": "2026-12-23",
+   "hv_cons": 0.4047,
+   "hv30": 0.4047,
+   "close": 76.24,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 75.17,
     "resistance": 77.46,
@@ -1511,7 +1497,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.48,
+     "yearly_position": 0.47,
      "context": [],
      "stop": 66.63,
      "stop_pct": 14.0,
@@ -1528,8 +1514,8 @@
    "hv60s": 0.3258,
    "hv_cons": 0.3922,
    "hv30": 0.3922,
-   "close": 50.38,
-   "last_bar": "2026-12-23",
+   "close": 50.94,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 44.97,
     "resistance": 51.03,
@@ -1595,12 +1581,12 @@
    }
   },
   "BTSG": {
-   "hv30s": 0.417,
-   "hv60s": 0.4439,
-   "hv_cons": 0.4439,
-   "hv30": 0.417,
-   "close": 67.61,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.399,
+   "hv60s": 0.4433,
+   "hv_cons": 0.4433,
+   "hv30": 0.399,
+   "close": 69.23,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 66.58,
     "resistance": 71.12,
@@ -1675,7 +1661,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.83,
+     "yearly_position": 0.88,
      "context": [],
      "stop": 73.89
     },
@@ -1694,7 +1680,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.83,
+     "yearly_position": 0.88,
      "context": [],
      "stop": 64.43
     }
@@ -1705,12 +1691,12 @@
    }
   },
   "C": {
-   "hv30s": 0.2762,
-   "hv60s": 0.2879,
-   "hv_cons": 0.2879,
-   "hv30": 0.2762,
-   "close": 111.48,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2721,
+   "hv60s": 0.288,
+   "hv_cons": 0.288,
+   "hv30": 0.2721,
+   "close": 112.22,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 109.99,
     "resistance": 120.93,
@@ -1769,19 +1755,39 @@
     "bias": "bearish",
     "why": "downtrend: lower highs (125.48 \u2192 120.93) and lower lows (109.99 \u2192 103.58)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "three_outside_up",
+     "label": "three outside up",
+     "date": "2026-12-24",
+     "bars": 3,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "reversal",
+     "note": "75% reversal, rank 34",
+     "trend_in": "down",
+     "pattern_high": 112.46,
+     "pattern_low": 109.3,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 112.46"
+    }
+   ],
    "pattern_view": {
     "agree": [],
-    "conflict": []
+    "conflict": [
+     "three outside up"
+    ]
    }
   },
   "CAT": {
-   "hv30s": 0.4972,
-   "hv60s": 0.5201,
-   "hv_cons": 0.5201,
-   "hv30": 0.4972,
-   "close": 586.4,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4899,
+   "hv60s": 0.5196,
+   "hv_cons": 0.5196,
+   "hv30": 0.4899,
+   "close": 588.78,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 550.81,
     "resistance": 604.67,
@@ -1892,12 +1898,12 @@
    }
   },
   "CDNA": {
-   "hv30s": 0.6406,
-   "hv60s": 0.6247,
-   "hv_cons": 0.6406,
-   "hv30": 0.6406,
-   "close": 86.16,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.6388,
+   "hv60s": 0.6299,
+   "hv_cons": 0.6388,
+   "hv30": 0.6388,
+   "close": 82.63,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 78.1,
     "resistance": 87.98,
@@ -1972,10 +1978,8 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.91,
-     "context": [
-      "near its yearly high \u2014 breakouts there usually do not outperform"
-     ],
+     "yearly_position": 0.86,
+     "context": [],
      "stop": 77.71
     }
    ],
@@ -1985,15 +1989,15 @@
    }
   },
   "CEG": {
-   "hv30s": 0.5534,
-   "hv60s": 0.6091,
-   "hv_cons": 0.6091,
-   "hv30": 0.5534,
-   "close": 279.81,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5411,
+   "hv60s": 0.6022,
+   "hv_cons": 0.6022,
+   "hv30": 0.5411,
+   "close": 280.65,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 267.59,
-    "resistance": 281.91,
+    "resistance": 284.54,
     "swings_high": [
      [
       "2026-08-26",
@@ -2047,26 +2051,9 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 267.59 and 281.91"
+    "why": "range: no clean trend in the swings between 267.59 and 284.54"
    },
    "patterns": [
-    {
-     "kind": "candle",
-     "name": "rising_window",
-     "label": "rising window",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "continuation",
-     "note": "gap up: continues 75%",
-     "trend_in": "up",
-     "pattern_high": 283.33,
-     "pattern_low": 277.1,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 283.33"
-    },
     {
      "kind": "chart",
      "name": "double_bottom",
@@ -2082,7 +2069,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.36,
+     "yearly_position": 0.37,
      "context": [],
      "stop": 224.3,
      "stop_pct": 16.7,
@@ -2103,7 +2090,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.36,
+     "yearly_position": 0.37,
      "context": [],
      "stop": 270.72
     }
@@ -2114,12 +2101,12 @@
    }
   },
   "COIN": {
-   "hv30s": 0.7763,
-   "hv60s": 0.712,
-   "hv_cons": 0.7763,
-   "hv30": 0.7763,
-   "close": 97.08,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.779,
+   "hv60s": 0.7195,
+   "hv_cons": 0.779,
+   "hv30": 0.779,
+   "close": 101.72,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 94.88,
     "resistance": 111.72,
@@ -2185,15 +2172,15 @@
    }
   },
   "CON": {
-   "hv30s": 0.2565,
-   "hv60s": 0.2577,
-   "hv_cons": 0.2577,
-   "hv30": 0.2565,
-   "close": 44.73,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2555,
+   "hv60s": 0.2518,
+   "hv_cons": 0.2555,
+   "hv30": 0.2555,
+   "close": 45.61,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 42.25,
-    "resistance": 45.0,
+    "resistance": null,
     "swings_high": [
      [
       "2026-08-07",
@@ -2222,10 +2209,6 @@
     ],
     "swings_low": [
      [
-      "2026-08-31",
-      33.57
-     ],
-     [
       "2026-09-09",
       33.27
      ],
@@ -2244,10 +2227,14 @@
      [
       "2026-12-01",
       42.25
+     ],
+     [
+      "2026-12-17",
+      41.48
      ]
     ],
     "bias": "bullish",
-    "why": "uptrend: higher highs (43.73 \u2192 45.00) and higher lows (40.90 \u2192 42.25)"
+    "why": "breakout: closed 45.61 above the highest swing high of the window (45.00)"
    },
    "patterns": [],
    "pattern_view": {
@@ -2256,12 +2243,12 @@
    }
   },
   "COP": {
-   "hv30s": 0.3009,
-   "hv60s": 0.3116,
-   "hv_cons": 0.3116,
-   "hv30": 0.3009,
-   "close": 135.37,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2975,
+   "hv60s": 0.3117,
+   "hv_cons": 0.3117,
+   "hv30": 0.2975,
+   "close": 136.24,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 131.76,
     "resistance": 140.69,
@@ -2327,12 +2314,12 @@
    }
   },
   "COST": {
-   "hv30s": 0.1911,
-   "hv60s": 0.2007,
-   "hv_cons": 0.2007,
-   "hv30": 0.1911,
-   "close": 1046.57,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1825,
+   "hv60s": 0.1971,
+   "hv_cons": 0.1971,
+   "hv30": 0.1825,
+   "close": 1051.81,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 997.06,
     "resistance": 1092.97,
@@ -2398,14 +2385,14 @@
    }
   },
   "CRM": {
-   "hv30s": 0.3503,
-   "hv60s": 0.3455,
-   "hv_cons": 0.3503,
-   "hv30": 0.4345,
-   "close": 153.8,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3485,
+   "hv60s": 0.3454,
+   "hv_cons": 0.3485,
+   "hv30": 0.433,
+   "close": 156.67,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 145.65,
+    "support": 155.77,
     "resistance": 174.63,
     "swings_high": [
      [
@@ -2469,20 +2456,16 @@
    }
   },
   "CRWD": {
-   "hv30s": 0.6543,
-   "hv60s": 0.6249,
-   "hv_cons": 0.6543,
-   "hv30": 0.7418,
-   "close": 253.46,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.654,
+   "hv60s": 0.6251,
+   "hv_cons": 0.654,
+   "hv30": 0.7405,
+   "close": 259.64,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 230.85,
-    "resistance": 256.73,
+    "resistance": 262.9,
     "swings_high": [
-     [
-      "2026-08-31",
-      233.88
-     ],
      [
       "2026-10-06",
       286.99
@@ -2502,6 +2485,10 @@
      [
       "2026-12-03",
       278.37
+     ],
+     [
+      "2026-12-18",
+      262.9
      ]
     ],
     "swings_low": [
@@ -2530,10 +2517,29 @@
       222.05
      ]
     ],
-    "bias": "bullish",
-    "why": "uptrend: higher highs (256.73 \u2192 278.37) and higher lows (194.70 \u2192 222.05)"
+    "bias": "neutral",
+    "why": "range: no clean trend in the swings between 230.85 and 262.90"
    },
    "patterns": [
+    {
+     "kind": "chart",
+     "name": "hs_top",
+     "label": "hs top",
+     "start": "2026-11-19",
+     "end": "2026-12-18",
+     "direction": "down",
+     "confirm_line": 194.7,
+     "confirmed": false,
+     "height": 83.67,
+     "target": 152.03,
+     "target_rule": "height x 51% (target-met rate)",
+     "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
+     "unconfirmed_note": null,
+     "odds_up": null,
+     "yearly_position": 0.86,
+     "context": [],
+     "stop": 264.21
+    },
     {
      "kind": "chart",
      "name": "hs_bottom",
@@ -2549,25 +2555,23 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.83,
+     "yearly_position": 0.86,
      "context": [],
      "stop": 220.94
     }
    ],
    "pattern_view": {
-    "agree": [
-     "hs bottom"
-    ],
+    "agree": [],
     "conflict": []
    }
   },
   "CSCO": {
-   "hv30s": 0.4941,
-   "hv60s": 0.4692,
-   "hv_cons": 0.4941,
-   "hv30": 0.4941,
-   "close": 131.09,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.492,
+   "hv60s": 0.4699,
+   "hv_cons": 0.492,
+   "hv30": 0.492,
+   "close": 133.23,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 111.23,
     "resistance": null,
@@ -2624,7 +2628,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 131.09 above the highest swing high of the window (124.23)"
+    "why": "breakout: closed 133.23 above the highest swing high of the window (124.23)"
    },
    "patterns": [
     {
@@ -2642,7 +2646,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.98,
+     "yearly_position": 0.99,
      "context": [
       "near its yearly high \u2014 breakouts there usually do not outperform"
      ],
@@ -2659,12 +2663,12 @@
    }
   },
   "CVX": {
-   "hv30s": 0.2268,
-   "hv60s": 0.266,
-   "hv_cons": 0.266,
-   "hv30": 0.2803,
-   "close": 208.5,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2259,
+   "hv60s": 0.2662,
+   "hv_cons": 0.2662,
+   "hv30": 0.2793,
+   "close": 209.73,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 205.34,
     "resistance": 215.99,
@@ -2737,7 +2741,7 @@
      "trend_in": "down",
      "pattern_high": 208.92,
      "pattern_low": 206.03,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 208.92"
     }
@@ -2750,12 +2754,12 @@
    }
   },
   "DE": {
-   "hv30s": 0.3361,
-   "hv60s": 0.3172,
-   "hv_cons": 0.3361,
-   "hv30": 0.3361,
-   "close": 638.08,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3359,
+   "hv60s": 0.3167,
+   "hv_cons": 0.3359,
+   "hv30": 0.3359,
+   "close": 641.24,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 625.24,
     "resistance": 642.46,
@@ -2830,7 +2834,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.69,
+     "yearly_position": 0.7,
      "context": [],
      "stop": 577.61,
      "stop_pct": 14.9,
@@ -2851,7 +2855,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.69,
+     "yearly_position": 0.7,
      "context": [],
      "stop": 681.89
     },
@@ -2870,7 +2874,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.69,
+     "yearly_position": 0.7,
      "context": [],
      "stop": 598.36
     }
@@ -2881,14 +2885,14 @@
    }
   },
   "DELL": {
-   "hv30s": 1.0978,
-   "hv60s": 1.0029,
-   "hv_cons": 1.0978,
-   "hv30": 1.0978,
-   "close": 348.72,
-   "last_bar": "2026-12-22",
+   "hv30s": 1.0499,
+   "hv60s": 1.0084,
+   "hv_cons": 1.0499,
+   "hv30": 1.0499,
+   "close": 369.71,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 315.0,
+    "support": 367.03,
     "resistance": 379.03,
     "swings_high": [
      [
@@ -2952,14 +2956,14 @@
    }
   },
   "DIA": {
-   "hv30s": 0.2063,
-   "hv60s": 0.1654,
-   "hv_cons": 0.2063,
-   "hv30": 0.2063,
-   "close": 500.17,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2075,
+   "hv60s": 0.165,
+   "hv_cons": 0.2075,
+   "hv30": 0.2075,
+   "close": 504.53,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 478.29,
+    "support": 502.86,
     "resistance": 512.99,
     "swings_high": [
      [
@@ -3023,12 +3027,12 @@
    }
   },
   "DIS": {
-   "hv30s": 0.2487,
-   "hv60s": 0.2368,
-   "hv_cons": 0.2487,
-   "hv30": 0.2487,
-   "close": 134.94,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2491,
+   "hv60s": 0.2363,
+   "hv_cons": 0.2491,
+   "hv30": 0.2491,
+   "close": 136.27,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 123.59,
     "resistance": null,
@@ -3085,7 +3089,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 134.94 above the highest swing high of the window (133.35)"
+    "why": "breakout: closed 136.27 above the highest swing high of the window (133.35)"
    },
    "patterns": [],
    "pattern_view": {
@@ -3094,15 +3098,15 @@
    }
   },
   "DUK": {
-   "hv30s": 0.125,
-   "hv60s": 0.1528,
-   "hv_cons": 0.1528,
-   "hv30": 0.125,
-   "close": 127.59,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1298,
+   "hv60s": 0.1705,
+   "hv_cons": 0.1705,
+   "hv30": 0.1298,
+   "close": 129.14,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 127.31,
-    "resistance": 128.14,
+    "resistance": 130.38,
     "swings_high": [
      [
       "2026-08-18",
@@ -3156,7 +3160,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 127.31 and 128.14"
+    "why": "range: no clean trend in the swings between 127.31 and 130.38"
    },
    "patterns": [
     {
@@ -3200,12 +3204,12 @@
    }
   },
   "ECL": {
-   "hv30s": 0.2068,
-   "hv60s": 0.2135,
-   "hv_cons": 0.2135,
-   "hv30": 0.2068,
-   "close": 304.65,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2071,
+   "hv60s": 0.2119,
+   "hv_cons": 0.2119,
+   "hv30": 0.2071,
+   "close": 306.82,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 296.18,
     "resistance": 312.38,
@@ -3271,15 +3275,15 @@
    }
   },
   "ECO": {
-   "hv30s": 0.6602,
-   "hv60s": 0.6664,
-   "hv_cons": 0.6664,
-   "hv30": 0.6602,
-   "close": 87.61,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.6474,
+   "hv60s": 0.6667,
+   "hv_cons": 0.6667,
+   "hv30": 0.6474,
+   "close": 89.93,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 79.04,
-    "resistance": 88.33,
+    "resistance": 92.19,
     "swings_high": [
      [
       "2026-10-13",
@@ -3333,21 +3337,39 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 79.04 and 88.33"
+    "why": "range: no clean trend in the swings between 79.04 and 92.19"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 91.3,
+     "pattern_low": 89.0,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 91.30"
+    }
+   ],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "EEM": {
-   "hv30s": 0.385,
-   "hv60s": 0.3335,
-   "hv_cons": 0.385,
-   "hv30": 0.385,
-   "close": 56.94,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3776,
+   "hv60s": 0.2983,
+   "hv_cons": 0.3776,
+   "hv30": 0.3776,
+   "close": 57.11,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 54.77,
     "resistance": 57.56,
@@ -3408,23 +3430,6 @@
    },
    "patterns": [
     {
-     "kind": "candle",
-     "name": "takuri",
-     "label": "takuri",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.66,
-     "type": "reversal",
-     "note": "66% reversal, rank 47 (a hammer with a lower shadow over 3x the body)",
-     "trend_in": "down",
-     "pattern_high": 57.55,
-     "pattern_low": 57.15,
-     "breakout": "down",
-     "confirmed": false,
-     "rule": "enter only on a close above 57.55"
-    },
-    {
      "kind": "chart",
      "name": "double_bottom",
      "label": "double bottom",
@@ -3439,7 +3444,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.23,
+     "yearly_position": 0.24,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -3462,7 +3467,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.23,
+     "yearly_position": 0.24,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -3475,12 +3480,12 @@
    }
   },
   "EFA": {
-   "hv30s": 0.1708,
-   "hv60s": 0.1827,
-   "hv_cons": 0.1827,
-   "hv30": 0.1928,
-   "close": 99.75,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1946,
+   "hv60s": 0.1833,
+   "hv_cons": 0.1946,
+   "hv30": 0.1946,
+   "close": 100.62,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 95.4,
     "resistance": 101.58,
@@ -3545,109 +3550,16 @@
     "conflict": []
    }
   },
-  "ELAN": {
-   "hv30s": 0.2418,
-   "hv60s": 0.3134,
-   "hv_cons": 0.3134,
-   "hv30": 0.2418,
-   "close": 26.85,
-   "last_bar": "2026-12-22",
-   "chart": {
-    "support": 25.31,
-    "resistance": 27.29,
-    "swings_high": [
-     [
-      "2026-09-17",
-      23.63
-     ],
-     [
-      "2026-10-06",
-      23.04
-     ],
-     [
-      "2026-10-16",
-      24.11
-     ],
-     [
-      "2026-11-09",
-      27.29
-     ],
-     [
-      "2026-11-19",
-      27.49
-     ],
-     [
-      "2026-12-08",
-      28.91
-     ]
-    ],
-    "swings_low": [
-     [
-      "2026-08-31",
-      23.41
-     ],
-     [
-      "2026-09-11",
-      22.65
-     ],
-     [
-      "2026-09-24",
-      21.75
-     ],
-     [
-      "2026-10-01",
-      21.62
-     ],
-     [
-      "2026-10-20",
-      22.03
-     ],
-     [
-      "2026-11-18",
-      25.31
-     ]
-    ],
-    "bias": "bullish",
-    "why": "uptrend: higher highs (27.49 \u2192 28.91) and higher lows (22.03 \u2192 25.31)"
-   },
-   "patterns": [
-    {
-     "kind": "chart",
-     "name": "double_top",
-     "label": "double top",
-     "start": "2026-11-19",
-     "end": "2026-12-08",
-     "direction": "down",
-     "confirm_line": 25.58,
-     "confirmed": false,
-     "height": 3.33,
-     "target": 23.78,
-     "target_rule": "height x 54% (target-met rate)",
-     "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
-     "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
-     "odds_up": null,
-     "yearly_position": 0.78,
-     "context": [],
-     "stop": 29.05
-    }
-   ],
-   "pattern_view": {
-    "agree": [],
-    "conflict": [
-     "double top"
-    ]
-   }
-  },
   "EQIX": {
-   "hv30s": 0.2613,
-   "hv60s": 0.3247,
-   "hv_cons": 0.3247,
-   "hv30": 0.2984,
-   "close": 1061.93,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2586,
+   "hv60s": 0.3252,
+   "hv_cons": 0.3252,
+   "hv30": 0.2958,
+   "close": 1072.96,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 997.24,
-    "resistance": 1063.0,
+    "resistance": 1073.75,
     "swings_high": [
      [
       "2026-09-22",
@@ -3701,7 +3613,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 997.24 and 1063.00"
+    "why": "range: no clean trend in the swings between 997.24 and 1073.75"
    },
    "patterns": [],
    "pattern_view": {
@@ -3710,12 +3622,12 @@
    }
   },
   "EWY": {
-   "hv30s": 0.6462,
-   "hv60s": 0.6371,
-   "hv_cons": 0.6462,
-   "hv30": 0.6462,
-   "close": 127.34,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.6216,
+   "hv60s": 0.6359,
+   "hv_cons": 0.6359,
+   "hv30": 0.6216,
+   "close": 126.69,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 126.19,
     "resistance": 128.92,
@@ -3790,7 +3702,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.39,
+     "yearly_position": 0.38,
      "context": [],
      "stop": 129.56
     },
@@ -3809,7 +3721,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.39,
+     "yearly_position": 0.38,
      "context": [],
      "stop": 117.89
     }
@@ -3820,12 +3732,12 @@
    }
   },
   "EWZ": {
-   "hv30s": 0.2995,
-   "hv60s": 0.3374,
-   "hv_cons": 0.3374,
-   "hv30": 0.4087,
-   "close": 30.23,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2977,
+   "hv60s": 0.3343,
+   "hv_cons": 0.3343,
+   "hv30": 0.4078,
+   "close": 30.32,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 28.58,
     "resistance": 31.7,
@@ -3900,7 +3812,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.18,
+     "yearly_position": 0.19,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -3917,12 +3829,12 @@
    }
   },
   "FCX": {
-   "hv30s": 0.578,
-   "hv60s": 0.5123,
-   "hv_cons": 0.578,
-   "hv30": 0.578,
-   "close": 51.53,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.5685,
+   "hv60s": 0.5121,
+   "hv_cons": 0.5685,
+   "hv30": 0.5685,
+   "close": 51.18,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 47.1,
     "resistance": 54.75,
@@ -3997,7 +3909,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.18,
+     "yearly_position": 0.17,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -4012,14 +3924,14 @@
    }
   },
   "FOX": {
-   "hv30s": 0.3006,
+   "hv30s": 0.3036,
    "hv60s": 0.3228,
    "hv_cons": 0.3228,
-   "hv30": 0.3006,
-   "close": 65.37,
-   "last_bar": "2026-12-22",
+   "hv30": 0.3036,
+   "close": 66.17,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 56.21,
+    "support": 60.58,
     "resistance": null,
     "swings_high": [
      [
@@ -4049,10 +3961,6 @@
     ],
     "swings_low": [
      [
-      "2026-07-23",
-      48.35
-     ],
-     [
       "2026-09-10",
       56.21
      ],
@@ -4071,10 +3979,14 @@
      [
       "2026-11-23",
       55.67
+     ],
+     [
+      "2026-12-18",
+      60.58
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 65.37 above the highest swing high of the window (64.61)"
+    "why": "breakout: closed 66.17 above the highest swing high of the window (64.61)"
    },
    "patterns": [],
    "pattern_view": {
@@ -4083,12 +3995,12 @@
    }
   },
   "FRO": {
-   "hv30s": 0.4994,
-   "hv60s": 0.565,
-   "hv_cons": 0.565,
-   "hv30": 0.4994,
-   "close": 50.66,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4912,
+   "hv60s": 0.5654,
+   "hv_cons": 0.5654,
+   "hv30": 0.4912,
+   "close": 51.32,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 46.77,
     "resistance": 54.66,
@@ -4152,18 +4064,18 @@
      "kind": "candle",
      "name": "rising_window",
      "label": "rising window",
-     "date": "2026-12-21",
+     "date": "2026-12-24",
      "bars": 1,
      "tested_direction": "bullish",
      "rate": 0.75,
      "type": "continuation",
      "note": "gap up: continues 75%",
      "trend_in": "up",
-     "pattern_high": 49.28,
-     "pattern_low": 47.86,
-     "breakout": "up",
+     "pattern_high": 51.89,
+     "pattern_low": 51.0,
+     "breakout": null,
      "confirmed": false,
-     "rule": "enter only on a close above 49.28"
+     "rule": "enter only on a close above 51.89"
     }
    ],
    "pattern_view": {
@@ -4172,14 +4084,14 @@
    }
   },
   "FXI": {
-   "hv30s": 0.1747,
-   "hv60s": 0.1889,
-   "hv_cons": 0.1889,
-   "hv30": 0.1747,
-   "close": 31.52,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1732,
+   "hv60s": 0.1894,
+   "hv_cons": 0.1894,
+   "hv30": 0.1732,
+   "close": 31.77,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 30.61,
+    "support": 31.56,
     "resistance": 33.69,
     "swings_high": [
      [
@@ -4234,21 +4146,39 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 30.61 and 33.69"
+    "why": "range: no clean trend in the swings between 31.56 and 33.69"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 31.87,
+     "pattern_low": 31.69,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 31.87"
+    }
+   ],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "GDX": {
-   "hv30s": 0.5173,
-   "hv60s": 0.5096,
-   "hv_cons": 0.5173,
-   "hv30": 0.5173,
-   "close": 77.18,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.517,
+   "hv60s": 0.5093,
+   "hv_cons": 0.517,
+   "hv30": 0.517,
+   "close": 77.72,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 75.03,
     "resistance": 79.34,
@@ -4323,7 +4253,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.2,
+     "yearly_position": 0.22,
      "context": [],
      "stop": 83.89
     },
@@ -4342,7 +4272,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.2,
+     "yearly_position": 0.22,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -4355,12 +4285,12 @@
    }
   },
   "GE": {
-   "hv30s": 0.3611,
-   "hv60s": 0.358,
-   "hv_cons": 0.3611,
-   "hv30": 0.3611,
-   "close": 356.07,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3603,
+   "hv60s": 0.3561,
+   "hv_cons": 0.3603,
+   "hv30": 0.3603,
+   "close": 360.12,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 347.13,
     "resistance": 375.01,
@@ -4426,12 +4356,12 @@
    }
   },
   "GEV": {
-   "hv30s": 0.6748,
-   "hv60s": 0.6737,
-   "hv_cons": 0.6748,
-   "hv30": 0.6748,
-   "close": 799.2,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.666,
+   "hv60s": 0.6742,
+   "hv_cons": 0.6742,
+   "hv30": 0.666,
+   "close": 813.74,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 795.95,
     "resistance": 845.0,
@@ -4506,10 +4436,8 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.32,
-     "context": [
-      "in the lowest third of its yearly range \u2014 where breakouts do best"
-     ],
+     "yearly_position": 0.34,
+     "context": [],
      "stop": 668.43,
      "stop_pct": 23.2,
      "stop_rule": "pass if the stop is more than ~10% below the entry"
@@ -4523,12 +4451,12 @@
    }
   },
   "GLD": {
-   "hv30s": 0.29,
-   "hv60s": 0.2638,
-   "hv_cons": 0.29,
-   "hv30": 0.29,
-   "close": 331.31,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2897,
+   "hv60s": 0.264,
+   "hv_cons": 0.2897,
+   "hv30": 0.2897,
+   "close": 332.44,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 313.96,
     "resistance": 352.91,
@@ -4594,12 +4522,12 @@
    }
   },
   "GOOG": {
-   "hv30s": 0.4135,
-   "hv60s": 0.2999,
-   "hv_cons": 0.4135,
-   "hv30": 0.4135,
-   "close": 286.02,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.4109,
+   "hv60s": 0.3313,
+   "hv_cons": 0.4109,
+   "hv30": 0.4109,
+   "close": 289.2,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 271.79,
     "resistance": 297.92,
@@ -4660,6 +4588,23 @@
    },
    "patterns": [
     {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 289.39,
+     "pattern_low": 286.97,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 289.39"
+    },
+    {
      "kind": "chart",
      "name": "double_bottom",
      "label": "double bottom",
@@ -4674,7 +4619,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.2,
+     "yearly_position": 0.23,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -4686,25 +4631,22 @@
    "pattern_view": {
     "agree": [],
     "conflict": [
+     "rising window",
      "double bottom"
     ]
    }
   },
   "GS": {
-   "hv30s": 0.3577,
-   "hv60s": 0.3428,
-   "hv_cons": 0.3577,
-   "hv30": 0.3577,
-   "close": 815.61,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3527,
+   "hv60s": 0.3414,
+   "hv_cons": 0.3527,
+   "hv30": 0.3527,
+   "close": 819.19,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 770.09,
-    "resistance": 859.2,
+    "resistance": 833.84,
     "swings_high": [
-     [
-      "2026-08-25",
-      1052.1
-     ],
      [
       "2026-09-08",
       1037.69
@@ -4724,6 +4666,10 @@
      [
       "2026-12-02",
       859.2
+     ],
+     [
+      "2026-12-18",
+      833.84
      ]
     ],
     "swings_low": [
@@ -4753,7 +4699,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 770.09 and 859.20"
+    "why": "range: no clean trend in the swings between 770.09 and 833.84"
    },
    "patterns": [
     {
@@ -4771,7 +4717,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.13,
+     "yearly_position": 0.14,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -4786,12 +4732,12 @@
    }
   },
   "HD": {
-   "hv30s": 0.1981,
-   "hv60s": 0.2605,
-   "hv_cons": 0.2605,
-   "hv30": 0.1981,
-   "close": 331.41,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1985,
+   "hv60s": 0.2589,
+   "hv_cons": 0.2589,
+   "hv30": 0.1985,
+   "close": 332.4,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 328.15,
     "resistance": 344.61,
@@ -4857,12 +4803,12 @@
    }
   },
   "HNGE": {
-   "hv30s": 0.5118,
-   "hv60s": 0.4551,
-   "hv_cons": 0.5118,
-   "hv30": 0.5118,
-   "close": 131.51,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5099,
+   "hv60s": 0.4516,
+   "hv_cons": 0.5099,
+   "hv30": 0.5099,
+   "close": 131.26,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 114.02,
     "resistance": null,
@@ -4919,7 +4865,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 131.51 above the highest swing high of the window (126.40)"
+    "why": "breakout: closed 131.26 above the highest swing high of the window (126.40)"
    },
    "patterns": [
     {
@@ -4937,7 +4883,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.98,
+     "yearly_position": 0.97,
      "context": [],
      "stop": 127.03
     },
@@ -4956,7 +4902,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.98,
+     "yearly_position": 0.97,
      "context": [
       "near its yearly high \u2014 breakouts there usually do not outperform"
      ],
@@ -4973,15 +4919,15 @@
    }
   },
   "HOOD": {
-   "hv30s": 0.7632,
-   "hv60s": 0.6754,
-   "hv_cons": 0.7632,
-   "hv30": 0.7632,
-   "close": 75.31,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.7521,
+   "hv60s": 0.6748,
+   "hv_cons": 0.7521,
+   "hv30": 0.7521,
+   "close": 76.64,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 62.9,
-    "resistance": 75.87,
+    "support": 75.51,
+    "resistance": 100.35,
     "swings_high": [
      [
       "2026-08-25",
@@ -5035,7 +4981,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 62.90 and 75.87"
+    "why": "range: no clean trend in the swings between 75.51 and 100.35"
    },
    "patterns": [
     {
@@ -5046,14 +4992,14 @@
      "end": "2026-12-16",
      "direction": "up",
      "confirm_line": 75.87,
-     "confirmed": false,
+     "confirmed": true,
      "height": 14.61,
      "target": 85.37,
      "target_rule": "height x 65% (target-met rate)",
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.21,
+     "yearly_position": 0.23,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -5072,19 +5018,19 @@
    "hv60s": 0.0372,
    "hv_cons": 0.0372,
    "hv30": 0.0317,
-   "close": 76.2,
-   "last_bar": "2026-12-23",
+   "close": 76.37,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 76.05,
     "resistance": 76.53,
     "swings_high": [
      [
-      "2026-08-27",
-      77.93
+      "2026-08-13",
+      77.83
      ],
      [
-      "2026-09-22",
-      77.16
+      "2026-08-27",
+      77.93
      ],
      [
       "2026-10-12",
@@ -5139,12 +5085,12 @@
    }
   },
   "IBIT": {
-   "hv30s": 0.5482,
-   "hv60s": 0.4451,
-   "hv_cons": 0.5482,
-   "hv30": 0.6355,
-   "close": 26.59,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5765,
+   "hv60s": 0.4617,
+   "hv_cons": 0.5765,
+   "hv30": 0.6622,
+   "close": 28.1,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 24.02,
     "resistance": 37.01,
@@ -5210,12 +5156,12 @@
    }
   },
   "IBM": {
-   "hv30s": 0.4228,
-   "hv60s": 0.3051,
-   "hv_cons": 0.4228,
-   "hv30": 0.4228,
-   "close": 280.08,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4229,
+   "hv60s": 0.3455,
+   "hv_cons": 0.4229,
+   "hv30": 0.4229,
+   "close": 284.53,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 262.29,
     "resistance": 290.34,
@@ -5281,12 +5227,12 @@
    }
   },
   "IEF": {
-   "hv30s": 0.0617,
-   "hv60s": 0.0603,
-   "hv_cons": 0.0617,
-   "hv30": 0.0617,
-   "close": 90.75,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.0616,
+   "hv60s": 0.0601,
+   "hv_cons": 0.0616,
+   "hv30": 0.0616,
+   "close": 90.73,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 89.98,
     "resistance": 91.53,
@@ -5352,15 +5298,15 @@
    }
   },
   "IGV": {
-   "hv30s": 0.3415,
-   "hv60s": 0.3324,
-   "hv_cons": 0.3415,
-   "hv30": 0.3415,
-   "close": 103.58,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3391,
+   "hv60s": 0.3325,
+   "hv_cons": 0.3391,
+   "hv30": 0.3391,
+   "close": 104.87,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 103.57,
-    "resistance": 103.61,
+    "support": 103.73,
+    "resistance": 106.75,
     "swings_high": [
      [
       "2026-08-31",
@@ -5414,9 +5360,26 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 103.57 and 103.61"
+    "why": "range: no clean trend in the swings between 103.73 and 106.75"
    },
    "patterns": [
+    {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 105.14,
+     "pattern_low": 104.03,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 105.14"
+    },
     {
      "kind": "chart",
      "name": "hs_bottom",
@@ -5432,7 +5395,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.75,
+     "yearly_position": 0.78,
      "context": [],
      "stop": 95.15
     }
@@ -5443,12 +5406,12 @@
    }
   },
   "INTC": {
-   "hv30s": 0.8825,
-   "hv60s": 0.7947,
-   "hv_cons": 0.8825,
-   "hv30": 0.8825,
-   "close": 58.0,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.8562,
+   "hv60s": 0.7899,
+   "hv_cons": 0.8562,
+   "hv30": 0.8562,
+   "close": 57.07,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 51.51,
     "resistance": 59.77,
@@ -5510,23 +5473,6 @@
    "patterns": [
     {
      "kind": "candle",
-     "name": "three_white_soldiers",
-     "label": "three white soldiers",
-     "date": "2026-12-21",
-     "bars": 3,
-     "tested_direction": "bullish",
-     "rate": 0.82,
-     "type": "reversal",
-     "note": "82% reversal, rank 32 \u2014 the last close already sits near the pattern edge, so watch for a counter-move",
-     "trend_in": "down",
-     "pattern_high": 59.32,
-     "pattern_low": 54.87,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 59.32"
-    },
-    {
-     "kind": "candle",
      "name": "hanging_man",
      "label": "hanging man",
      "date": "2026-12-22",
@@ -5557,7 +5503,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.21,
+     "yearly_position": 0.2,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -5580,7 +5526,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.21,
+     "yearly_position": 0.2,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -5589,7 +5535,6 @@
    ],
    "pattern_view": {
     "agree": [
-     "three white soldiers",
      "hanging man",
      "double bottom",
      "hs bottom"
@@ -5598,23 +5543,23 @@
    }
   },
   "IWM": {
-   "hv30s": 0.2314,
-   "hv60s": 0.2057,
-   "hv_cons": 0.2314,
-   "hv30": 0.2314,
-   "close": 266.77,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2301,
+   "hv60s": 0.2058,
+   "hv_cons": 0.2301,
+   "hv30": 0.2301,
+   "close": 268.07,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 255.45,
     "resistance": 277.13,
     "swings_high": [
      [
-      "2026-08-28",
-      298.4
+      "2026-08-14",
+      303.16
      ],
      [
-      "2026-09-04",
-      294.22
+      "2026-08-28",
+      298.4
      ],
      [
       "2026-09-22",
@@ -5669,15 +5614,15 @@
    }
   },
   "IYR": {
-   "hv30s": 0.1315,
-   "hv60s": 0.16,
-   "hv_cons": 0.16,
-   "hv30": 0.1315,
-   "close": 102.75,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1351,
+   "hv60s": 0.1591,
+   "hv_cons": 0.1591,
+   "hv30": 0.1351,
+   "close": 103.92,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 102.57,
-    "resistance": 102.91,
+    "resistance": 104.01,
     "swings_high": [
      [
       "2026-07-28",
@@ -5731,7 +5676,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 102.57 and 102.91"
+    "why": "range: no clean trend in the swings between 102.57 and 104.01"
    },
    "patterns": [],
    "pattern_view": {
@@ -5740,12 +5685,12 @@
    }
   },
   "JNJ": {
-   "hv30s": 0.2084,
-   "hv60s": 0.2634,
-   "hv_cons": 0.2634,
-   "hv30": 0.2084,
-   "close": 256.17,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.21,
+   "hv60s": 0.2347,
+   "hv_cons": 0.2347,
+   "hv30": 0.21,
+   "close": 257.76,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 249.92,
     "resistance": 263.08,
@@ -5811,14 +5756,14 @@
    }
   },
   "JPM": {
-   "hv30s": 0.2419,
-   "hv60s": 0.2377,
-   "hv_cons": 0.2419,
-   "hv30": 0.2419,
-   "close": 308.99,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2433,
+   "hv60s": 0.2373,
+   "hv_cons": 0.2433,
+   "hv30": 0.2433,
+   "close": 311.5,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 288.09,
+    "support": 309.18,
     "resistance": 329.91,
     "swings_high": [
      [
@@ -5882,14 +5827,14 @@
    }
   },
   "KO": {
-   "hv30s": 0.151,
-   "hv60s": 0.1782,
-   "hv_cons": 0.1782,
-   "hv30": 0.151,
-   "close": 93.59,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1503,
+   "hv60s": 0.1771,
+   "hv_cons": 0.1771,
+   "hv30": 0.1503,
+   "close": 94.07,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 92.49,
+    "support": 93.61,
     "resistance": 94.84,
     "swings_high": [
      [
@@ -5953,12 +5898,12 @@
    }
   },
   "KRE": {
-   "hv30s": 0.1672,
-   "hv60s": 0.19,
-   "hv_cons": 0.19,
-   "hv30": 0.1672,
-   "close": 61.01,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.172,
+   "hv60s": 0.1911,
+   "hv_cons": 0.1911,
+   "hv30": 0.172,
+   "close": 61.54,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 59.42,
     "resistance": 70.08,
@@ -6024,15 +5969,15 @@
    }
   },
   "KWEB": {
-   "hv30s": 0.2909,
-   "hv60s": 0.2768,
-   "hv_cons": 0.2909,
-   "hv30": 0.2909,
-   "close": 22.21,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2902,
+   "hv60s": 0.277,
+   "hv_cons": 0.2902,
+   "hv30": 0.2902,
+   "close": 22.57,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 20.94,
-    "resistance": 22.33,
+    "support": 22.54,
+    "resistance": 22.61,
     "swings_high": [
      [
       "2026-08-10",
@@ -6061,10 +6006,6 @@
     ],
     "swings_low": [
      [
-      "2026-07-23",
-      26.12
-     ],
-     [
       "2026-09-16",
       24.16
      ],
@@ -6083,28 +6024,32 @@
      [
       "2026-12-04",
       20.94
+     ],
+     [
+      "2026-12-18",
+      21.54
      ]
     ],
     "bias": "bullish",
-    "why": "uptrend: higher highs (22.33 \u2192 22.61) and higher lows (20.44 \u2192 20.94)"
+    "why": "uptrend: higher highs (22.33 \u2192 22.61) and higher lows (20.94 \u2192 21.54)"
    },
    "patterns": [
     {
      "kind": "candle",
      "name": "rising_window",
      "label": "rising window",
-     "date": "2026-12-21",
+     "date": "2026-12-24",
      "bars": 1,
      "tested_direction": "bullish",
      "rate": 0.75,
      "type": "continuation",
      "note": "gap up: continues 75%",
      "trend_in": "up",
-     "pattern_high": 22.37,
-     "pattern_low": 22.18,
+     "pattern_high": 22.67,
+     "pattern_low": 22.51,
      "breakout": null,
      "confirmed": false,
-     "rule": "enter only on a close above 22.37"
+     "rule": "enter only on a close above 22.67"
     }
    ],
    "pattern_view": {
@@ -6115,14 +6060,14 @@
    }
   },
   "LIN": {
-   "hv30s": 0.1898,
-   "hv60s": 0.1824,
-   "hv_cons": 0.1898,
-   "hv30": 0.1898,
-   "close": 504.7,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1889,
+   "hv60s": 0.1828,
+   "hv_cons": 0.1889,
+   "hv30": 0.1889,
+   "close": 508.25,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 503.91,
+    "support": 503.57,
     "resistance": 518.7,
     "swings_high": [
      [
@@ -6177,7 +6122,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 503.91 and 518.70"
+    "why": "range: no clean trend in the swings between 503.57 and 518.70"
    },
    "patterns": [],
    "pattern_view": {
@@ -6186,14 +6131,14 @@
    }
   },
   "LLY": {
-   "hv30s": 0.218,
-   "hv60s": 0.3034,
-   "hv_cons": 0.3034,
-   "hv30": 0.218,
-   "close": 1329.23,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2235,
+   "hv60s": 0.2999,
+   "hv_cons": 0.2999,
+   "hv30": 0.2235,
+   "close": 1349.81,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 1162.09,
+    "support": 1341.46,
     "resistance": 1451.24,
     "swings_high": [
      [
@@ -6223,10 +6168,6 @@
     ],
     "swings_low": [
      [
-      "2026-08-03",
-      1106.22
-     ],
-     [
       "2026-08-17",
       1162.09
      ],
@@ -6245,10 +6186,14 @@
      [
       "2026-11-19",
       1341.46
+     ],
+     [
+      "2026-12-18",
+      1285.35
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 1162.09 and 1451.24"
+    "bias": "bearish",
+    "why": "downtrend: lower highs (1475.25 \u2192 1451.26) and lower lows (1341.46 \u2192 1285.35)"
    },
    "patterns": [],
    "pattern_view": {
@@ -6257,15 +6202,15 @@
    }
   },
   "LNG": {
-   "hv30s": 0.2756,
-   "hv60s": 0.3638,
-   "hv_cons": 0.3638,
-   "hv30": 0.2756,
-   "close": 309.48,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2588,
+   "hv60s": 0.3648,
+   "hv_cons": 0.3648,
+   "hv30": 0.2588,
+   "close": 314.6,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 299.28,
-    "resistance": 313.13,
+    "resistance": 329.94,
     "swings_high": [
      [
       "2026-09-01",
@@ -6321,22 +6266,42 @@
     "bias": "bullish",
     "why": "uptrend: higher highs (313.13 \u2192 329.94) and higher lows (291.00 \u2192 299.28)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "bullish_belt_hold",
+     "label": "bullish belt hold",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.71,
+     "type": "reversal",
+     "note": "71% reversal, rank 62",
+     "trend_in": "down",
+     "pattern_high": 315.69,
+     "pattern_low": 309.62,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 315.69"
+    }
+   ],
    "pattern_view": {
-    "agree": [],
+    "agree": [
+     "bullish belt hold"
+    ],
     "conflict": []
    }
   },
   "LOW": {
-   "hv30s": 0.2445,
-   "hv60s": 0.2937,
-   "hv_cons": 0.2937,
-   "hv30": 0.2445,
-   "close": 218.14,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2455,
+   "hv60s": 0.2915,
+   "hv_cons": 0.2915,
+   "hv30": 0.2455,
+   "close": 219.4,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 212.49,
-    "resistance": 218.9,
+    "resistance": 222.5,
     "swings_high": [
      [
       "2026-08-11",
@@ -6406,7 +6371,7 @@
      "trend_in": "down",
      "pattern_high": 218.37,
      "pattern_low": 216.34,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 218.37"
     },
@@ -6425,7 +6390,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.37,
+     "yearly_position": 0.38,
      "context": [],
      "stop": 244.7
     }
@@ -6441,11 +6406,11 @@
   },
   "LQD": {
    "hv30s": 0.0491,
-   "hv60s": 0.0501,
-   "hv_cons": 0.0501,
+   "hv60s": 0.0498,
+   "hv_cons": 0.0498,
    "hv30": 0.0491,
-   "close": 103.03,
-   "last_bar": "2026-12-23",
+   "close": 103.04,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 102.57,
     "resistance": 103.43,
@@ -6511,12 +6476,12 @@
    }
   },
   "LRCX": {
-   "hv30s": 0.8707,
-   "hv60s": 0.8586,
-   "hv_cons": 0.8707,
-   "hv30": 0.8707,
-   "close": 181.28,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.8482,
+   "hv60s": 0.8571,
+   "hv_cons": 0.8571,
+   "hv30": 0.8482,
+   "close": 179.05,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 171.26,
     "resistance": 200.23,
@@ -6591,7 +6556,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.04,
+     "yearly_position": 0.03,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -6608,15 +6573,15 @@
    }
   },
   "MA": {
-   "hv30s": 0.206,
-   "hv60s": 0.2354,
-   "hv_cons": 0.2354,
-   "hv30": 0.206,
-   "close": 673.37,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2118,
+   "hv60s": 0.2316,
+   "hv_cons": 0.2316,
+   "hv30": 0.2118,
+   "close": 685.49,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 657.16,
-    "resistance": 681.99,
+    "resistance": null,
     "swings_high": [
      [
       "2026-08-25",
@@ -6669,8 +6634,8 @@
       631.25
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 657.16 and 681.99"
+    "bias": "bullish",
+    "why": "breakout: closed 685.49 above the highest swing high of the window (682.16)"
    },
    "patterns": [],
    "pattern_view": {
@@ -6679,12 +6644,12 @@
    }
   },
   "MCD": {
-   "hv30s": 0.1786,
-   "hv60s": 0.188,
-   "hv_cons": 0.188,
-   "hv30": 0.1786,
-   "close": 284.84,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1602,
+   "hv60s": 0.1855,
+   "hv_cons": 0.1855,
+   "hv30": 0.1602,
+   "close": 287.03,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 274.8,
     "resistance": 288.72,
@@ -6750,12 +6715,12 @@
    }
   },
   "META": {
-   "hv30s": 0.4542,
-   "hv60s": 0.4292,
-   "hv_cons": 0.4542,
-   "hv30": 0.4542,
-   "close": 732.04,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.4488,
+   "hv60s": 0.4229,
+   "hv_cons": 0.4488,
+   "hv30": 0.4488,
+   "close": 736.89,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 712.65,
     "resistance": 770.68,
@@ -6816,23 +6781,6 @@
    },
    "patterns": [
     {
-     "kind": "candle",
-     "name": "rising_window",
-     "label": "rising window",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "continuation",
-     "note": "gap up: continues 75%",
-     "trend_in": "up",
-     "pattern_high": 735.88,
-     "pattern_low": 721.45,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 735.88"
-    },
-    {
      "kind": "chart",
      "name": "double_bottom",
      "label": "double bottom",
@@ -6847,7 +6795,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.82,
+     "yearly_position": 0.84,
      "context": [],
      "stop": 555.46,
      "stop_pct": 14.3,
@@ -6860,12 +6808,12 @@
    }
   },
   "MPC": {
-   "hv30s": 0.368,
-   "hv60s": 0.4428,
-   "hv_cons": 0.4428,
-   "hv30": 0.368,
-   "close": 364.73,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3527,
+   "hv60s": 0.4425,
+   "hv_cons": 0.4425,
+   "hv30": 0.3527,
+   "close": 366.14,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 346.7,
     "resistance": 366.58,
@@ -6972,86 +6920,15 @@
     ]
    }
   },
-  "MPLX": {
-   "hv30s": 0.1936,
-   "hv60s": 0.1941,
-   "hv_cons": 0.1941,
-   "hv30": 0.1936,
-   "close": 58.44,
-   "last_bar": "2026-12-22",
-   "chart": {
-    "support": 56.42,
-    "resistance": 58.58,
-    "swings_high": [
-     [
-      "2026-09-09",
-      59.1
-     ],
-     [
-      "2026-09-22",
-      58.75
-     ],
-     [
-      "2026-10-07",
-      56.69
-     ],
-     [
-      "2026-10-30",
-      59.42
-     ],
-     [
-      "2026-11-17",
-      58.2
-     ],
-     [
-      "2026-12-08",
-      59.98
-     ]
-    ],
-    "swings_low": [
-     [
-      "2026-09-16",
-      56.13
-     ],
-     [
-      "2026-10-01",
-      54.75
-     ],
-     [
-      "2026-10-09",
-      54.83
-     ],
-     [
-      "2026-11-04",
-      54.4
-     ],
-     [
-      "2026-11-24",
-      55.55
-     ],
-     [
-      "2026-12-16",
-      55.49
-     ]
-    ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 56.42 and 58.58"
-   },
-   "patterns": [],
-   "pattern_view": {
-    "agree": [],
-    "conflict": []
-   }
-  },
   "MRK": {
-   "hv30s": 0.2666,
-   "hv60s": 0.3004,
-   "hv_cons": 0.3004,
-   "hv30": 0.2666,
-   "close": 137.88,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2677,
+   "hv60s": 0.296,
+   "hv_cons": 0.296,
+   "hv30": 0.2677,
+   "close": 138.86,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 133.81,
+    "support": 138.33,
     "resistance": 146.6,
     "swings_high": [
      [
@@ -7106,7 +6983,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 133.81 and 146.60"
+    "why": "range: no clean trend in the swings between 138.33 and 146.60"
    },
    "patterns": [
     {
@@ -7124,7 +7001,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.68,
+     "yearly_position": 0.7,
      "context": [],
      "stop": 129.88,
      "stop_pct": 11.4,
@@ -7137,14 +7014,14 @@
    }
   },
   "MRVL": {
-   "hv30s": 1.0124,
-   "hv60s": 1.0242,
-   "hv_cons": 1.0242,
-   "hv30": 1.0124,
-   "close": 164.58,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.9805,
+   "hv60s": 1.0245,
+   "hv_cons": 1.0245,
+   "hv30": 0.9805,
+   "close": 160.61,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 162.86,
+    "support": 138.97,
     "resistance": 165.76,
     "swings_high": [
      [
@@ -7217,7 +7094,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.36,
+     "yearly_position": 0.35,
      "context": [],
      "stop": 138.28
     }
@@ -7230,20 +7107,16 @@
    }
   },
   "MS": {
-   "hv30s": 0.3301,
-   "hv60s": 0.331,
-   "hv_cons": 0.331,
-   "hv30": 0.3301,
-   "close": 167.72,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.326,
+   "hv60s": 0.328,
+   "hv_cons": 0.328,
+   "hv30": 0.326,
+   "close": 168.66,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 162.58,
-    "resistance": 177.5,
+    "resistance": 170.49,
     "swings_high": [
-     [
-      "2026-09-08",
-      217.19
-     ],
      [
       "2026-10-06",
       191.97
@@ -7263,6 +7136,10 @@
      [
       "2026-12-02",
       177.5
+     ],
+     [
+      "2026-12-18",
+      170.49
      ]
     ],
     "swings_low": [
@@ -7292,7 +7169,7 @@
      ]
     ],
     "bias": "bearish",
-    "why": "downtrend: lower highs (192.01 \u2192 177.50) and lower lows (162.58 \u2192 158.00)"
+    "why": "downtrend: lower highs (177.50 \u2192 170.49) and lower lows (162.58 \u2192 158.00)"
    },
    "patterns": [
     {
@@ -7310,7 +7187,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.22,
+     "yearly_position": 0.23,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -7327,12 +7204,12 @@
    }
   },
   "MSFT": {
-   "hv30s": 0.3367,
-   "hv60s": 0.3283,
-   "hv_cons": 0.3367,
-   "hv30": 0.3367,
-   "close": 460.21,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3364,
+   "hv60s": 0.3293,
+   "hv_cons": 0.3364,
+   "hv30": 0.3364,
+   "close": 466.63,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 418.67,
     "resistance": 508.97,
@@ -7398,12 +7275,12 @@
    }
   },
   "MU": {
-   "hv30s": 1.1258,
-   "hv60s": 0.9857,
-   "hv_cons": 1.1258,
-   "hv30": 1.1258,
-   "close": 771.03,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.9544,
+   "hv60s": 0.9858,
+   "hv_cons": 0.9858,
+   "hv30": 1.0767,
+   "close": 760.19,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 737.76,
     "resistance": 774.8,
@@ -7478,7 +7355,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.51,
+     "yearly_position": 0.49,
      "context": [],
      "stop": 650.61
     }
@@ -7491,15 +7368,15 @@
    }
   },
   "NEE": {
-   "hv30s": 0.1863,
-   "hv60s": 0.1992,
-   "hv_cons": 0.1992,
-   "hv30": 0.1863,
-   "close": 83.53,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1869,
+   "hv60s": 0.1779,
+   "hv_cons": 0.1869,
+   "hv30": 0.1869,
+   "close": 83.95,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 82.34,
-    "resistance": 83.76,
+    "resistance": 86.23,
     "swings_high": [
      [
       "2026-07-17",
@@ -7562,12 +7439,12 @@
    }
   },
   "NEM": {
-   "hv30s": 0.5029,
-   "hv60s": 0.4793,
-   "hv_cons": 0.5029,
-   "hv30": 0.5029,
-   "close": 107.8,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.5032,
+   "hv60s": 0.4788,
+   "hv_cons": 0.5032,
+   "hv30": 0.5032,
+   "close": 108.69,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 104.24,
     "resistance": 115.23,
@@ -7642,7 +7519,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.42,
+     "yearly_position": 0.44,
      "context": [],
      "stop": 115.81
     },
@@ -7661,7 +7538,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.42,
+     "yearly_position": 0.44,
      "context": [],
      "stop": 99.92
     }
@@ -7672,14 +7549,14 @@
    }
   },
   "NFLX": {
-   "hv30s": 0.3187,
-   "hv60s": 0.3311,
-   "hv_cons": 0.3311,
-   "hv30": 0.3187,
-   "close": 64.75,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3156,
+   "hv60s": 0.3318,
+   "hv_cons": 0.3318,
+   "hv30": 0.3156,
+   "close": 65.59,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 61.39,
+    "support": 65.08,
     "resistance": 67.49,
     "swings_high": [
      [
@@ -7743,12 +7620,12 @@
    }
   },
   "NKE": {
-   "hv30s": 0.4628,
-   "hv60s": 0.4119,
-   "hv_cons": 0.4628,
-   "hv30": 0.4628,
-   "close": 33.01,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4642,
+   "hv60s": 0.4117,
+   "hv_cons": 0.4642,
+   "hv30": 0.4642,
+   "close": 33.29,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 32.52,
     "resistance": 36.62,
@@ -7823,7 +7700,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.05,
+     "yearly_position": 0.06,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -7838,12 +7715,12 @@
    }
   },
   "NOW": {
-   "hv30s": 0.4415,
-   "hv60s": 0.4358,
-   "hv_cons": 0.4415,
-   "hv30": 0.4415,
-   "close": 78.9,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.4338,
+   "hv60s": 0.4346,
+   "hv_cons": 0.4346,
+   "hv30": 0.4338,
+   "close": 80.26,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 74.24,
     "resistance": 94.57,
@@ -7909,12 +7786,12 @@
    }
   },
   "NVDA": {
-   "hv30s": 0.7605,
-   "hv60s": 0.6182,
-   "hv_cons": 0.7605,
-   "hv30": 1.1233,
-   "close": 140.81,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7521,
+   "hv60s": 0.6185,
+   "hv_cons": 0.7521,
+   "hv30": 1.1193,
+   "close": 141.83,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 124.3,
     "resistance": 159.72,
@@ -7980,15 +7857,15 @@
    }
   },
   "OKTA": {
-   "hv30s": 0.7869,
-   "hv60s": 0.7754,
-   "hv_cons": 0.7869,
-   "hv30": 0.7869,
-   "close": 225.95,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.7875,
+   "hv60s": 0.7753,
+   "hv_cons": 0.7875,
+   "hv30": 0.7875,
+   "close": 230.47,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 191.36,
-    "resistance": 228.72,
+    "resistance": 235.0,
     "swings_high": [
      [
       "2026-09-24",
@@ -8060,8 +7937,10 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.9,
-     "context": [],
+     "yearly_position": 0.92,
+     "context": [
+      "near its yearly high \u2014 breakouts there usually do not outperform"
+     ],
      "stop": 183.65,
      "stop_pct": 25.0,
      "stop_rule": "pass if the stop is more than ~10% below the entry"
@@ -8075,12 +7954,12 @@
    }
   },
   "ORCL": {
-   "hv30s": 0.7687,
-   "hv60s": 0.7314,
-   "hv_cons": 0.7687,
-   "hv30": 0.7687,
-   "close": 117.82,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7284,
+   "hv60s": 0.7327,
+   "hv_cons": 0.7327,
+   "hv30": 0.7284,
+   "close": 120.04,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 114.08,
     "resistance": 130.77,
@@ -8139,21 +8018,39 @@
     "bias": "neutral",
     "why": "range: no clean trend in the swings between 114.08 and 130.77"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 120.81,
+     "pattern_low": 118.9,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 120.81"
+    }
+   ],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "OXY": {
-   "hv30s": 0.3141,
-   "hv60s": 0.3201,
-   "hv_cons": 0.3201,
-   "hv30": 0.3141,
-   "close": 51.93,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3159,
+   "hv60s": 0.3208,
+   "hv_cons": 0.3208,
+   "hv30": 0.3159,
+   "close": 52.54,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 47.66,
+    "support": 52.28,
     "resistance": 56.71,
     "swings_high": [
      [
@@ -8210,19 +8107,39 @@
     "bias": "bearish",
     "why": "downtrend: lower highs (58.73 \u2192 56.71) and lower lows (52.28 \u2192 47.66)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "bullish_belt_hold",
+     "label": "bullish belt hold",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.71,
+     "type": "reversal",
+     "note": "71% reversal, rank 62",
+     "trend_in": "down",
+     "pattern_high": 52.61,
+     "pattern_low": 51.74,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 52.61"
+    }
+   ],
    "pattern_view": {
     "agree": [],
-    "conflict": []
+    "conflict": [
+     "bullish belt hold"
+    ]
    }
   },
   "PEP": {
-   "hv30s": 0.2273,
-   "hv60s": 0.2473,
-   "hv_cons": 0.2473,
-   "hv30": 0.2273,
-   "close": 139.7,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2321,
+   "hv60s": 0.2465,
+   "hv_cons": 0.2465,
+   "hv30": 0.2321,
+   "close": 141.93,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 135.87,
     "resistance": 142.37,
@@ -8288,12 +8205,12 @@
    }
   },
   "PFE": {
-   "hv30s": 0.2712,
-   "hv60s": 0.2535,
-   "hv_cons": 0.2712,
-   "hv30": 0.2712,
-   "close": 26.45,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2733,
+   "hv60s": 0.2541,
+   "hv_cons": 0.2733,
+   "hv30": 0.2733,
+   "close": 26.71,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 22.88,
     "resistance": 26.81,
@@ -8377,12 +8294,12 @@
    }
   },
   "PG": {
-   "hv30s": 0.136,
-   "hv60s": 0.175,
-   "hv_cons": 0.175,
-   "hv30": 0.136,
-   "close": 175.13,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1356,
+   "hv60s": 0.1687,
+   "hv_cons": 0.1687,
+   "hv30": 0.1356,
+   "close": 176.49,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 169.69,
     "resistance": 178.24,
@@ -8448,12 +8365,12 @@
    }
   },
   "PGNY": {
-   "hv30s": 0.2875,
-   "hv60s": 0.3181,
-   "hv_cons": 0.3181,
-   "hv30": 0.2875,
-   "close": 38.18,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2891,
+   "hv60s": 0.3111,
+   "hv_cons": 0.3111,
+   "hv30": 0.2891,
+   "close": 38.34,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 35.01,
     "resistance": 38.4,
@@ -8512,39 +8429,21 @@
     "bias": "neutral",
     "why": "range: no clean trend in the swings between 35.01 and 38.40"
    },
-   "patterns": [
-    {
-     "kind": "candle",
-     "name": "three_outside_up",
-     "label": "three outside up",
-     "date": "2026-12-21",
-     "bars": 3,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "reversal",
-     "note": "75% reversal, rank 34",
-     "trend_in": "down",
-     "pattern_high": 38.4,
-     "pattern_low": 35.45,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 38.40"
-    }
-   ],
+   "patterns": [],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "PLD": {
-   "hv30s": 0.1732,
-   "hv60s": 0.2062,
-   "hv_cons": 0.2062,
-   "hv30": 0.1732,
-   "close": 131.7,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1753,
+   "hv60s": 0.2024,
+   "hv_cons": 0.2024,
+   "hv30": 0.1753,
+   "close": 133.04,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 130.97,
+    "support": 132.91,
     "resistance": 135.16,
     "swings_high": [
      [
@@ -8599,7 +8498,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 130.97 and 135.16"
+    "why": "range: no clean trend in the swings between 132.91 and 135.16"
    },
    "patterns": [],
    "pattern_view": {
@@ -8608,12 +8507,12 @@
    }
   },
   "PLTR": {
-   "hv30s": 0.5827,
-   "hv60s": 0.5714,
-   "hv_cons": 0.5827,
-   "hv30": 0.5827,
-   "close": 205.75,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5809,
+   "hv60s": 0.5716,
+   "hv_cons": 0.5809,
+   "hv30": 0.5809,
+   "close": 208.16,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 184.45,
     "resistance": 212.94,
@@ -8679,69 +8578,69 @@
    }
   },
   "PM": {
-   "hv30s": 0.2442,
-   "hv60s": 0.2735,
-   "hv_cons": 0.2735,
-   "hv30": 0.2442,
-   "close": 183.87,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2445,
+   "hv60s": 0.2728,
+   "hv_cons": 0.2728,
+   "hv30": 0.2445,
+   "close": 184.37,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 182.79,
-    "resistance": 188.09,
+    "support": 182.66,
+    "resistance": 186.45,
     "swings_high": [
      [
       "2026-09-16",
-      193.83
+      192.14
      ],
      [
       "2026-09-30",
-      193.56
+      191.88
      ],
      [
       "2026-10-15",
-      210.45
+      208.62
      ],
      [
       "2026-10-30",
-      214.35
+      212.48
      ],
      [
       "2026-11-16",
-      200.75
+      199.0
      ],
      [
       "2026-12-04",
-      192.84
+      191.16
      ]
     ],
     "swings_low": [
      [
+      "2026-09-21",
+      182.66
+     ],
+     [
       "2026-10-05",
-      184.11
+      182.51
      ],
      [
       "2026-10-21",
-      184.0
+      182.4
      ],
      [
       "2026-11-09",
-      192.26
-     ],
-     [
-      "2026-11-23",
-      181.44
+      190.59
      ],
      [
       "2026-12-01",
-      179.32
+      177.76
      ],
      [
       "2026-12-17",
-      176.16
+      174.63
      ]
     ],
     "bias": "bearish",
-    "why": "downtrend: lower highs (200.75 \u2192 192.84) and lower lows (179.32 \u2192 176.16)"
+    "why": "downtrend: lower highs (199.00 \u2192 191.16) and lower lows (177.76 \u2192 174.63)"
    },
    "patterns": [],
    "pattern_view": {
@@ -8750,15 +8649,15 @@
    }
   },
   "PYPL": {
-   "hv30s": 0.3288,
-   "hv60s": 0.2913,
-   "hv_cons": 0.3288,
-   "hv30": 0.3288,
-   "close": 55.62,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.3278,
+   "hv60s": 0.2881,
+   "hv_cons": 0.3278,
+   "hv30": 0.3278,
+   "close": 57.17,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 54.99,
-    "resistance": 56.68,
+    "resistance": 57.39,
     "swings_high": [
      [
       "2026-08-20",
@@ -8830,7 +8729,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.72,
+     "yearly_position": 0.78,
      "context": [],
      "stop": 61.03
     }
@@ -8843,20 +8742,16 @@
    }
   },
   "QCOM": {
-   "hv30s": 0.6477,
-   "hv60s": 0.6093,
-   "hv_cons": 0.6477,
-   "hv30": 0.6477,
-   "close": 164.19,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.6454,
+   "hv60s": 0.6094,
+   "hv_cons": 0.6454,
+   "hv30": 0.6454,
+   "close": 164.86,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 162.97,
     "resistance": 167.03,
     "swings_high": [
-     [
-      "2026-08-10",
-      167.03
-     ],
      [
       "2026-09-25",
       204.71
@@ -8876,6 +8771,10 @@
      [
       "2026-11-30",
       180.46
+     ],
+     [
+      "2026-12-18",
+      170.63
      ]
     ],
     "swings_low": [
@@ -8905,7 +8804,7 @@
      ]
     ],
     "bias": "bearish",
-    "why": "downtrend: lower highs (182.39 \u2192 180.46) and lower lows (148.31 \u2192 145.82)"
+    "why": "downtrend: lower highs (180.46 \u2192 170.63) and lower lows (148.31 \u2192 145.82)"
    },
    "patterns": [
     {
@@ -8923,7 +8822,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.32,
+     "yearly_position": 0.33,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -8940,12 +8839,12 @@
    }
   },
   "QQQ": {
-   "hv30s": 0.3851,
-   "hv60s": 0.2862,
-   "hv_cons": 0.3851,
-   "hv30": 0.3851,
-   "close": 677.26,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3794,
+   "hv60s": 0.2865,
+   "hv_cons": 0.3794,
+   "hv30": 0.3794,
+   "close": 680.84,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 659.3,
     "resistance": 694.36,
@@ -9023,6 +8922,23 @@
      "rule": "enter only on a close above 670.27"
     },
     {
+     "kind": "candle",
+     "name": "rising_window",
+     "label": "rising window",
+     "date": "2026-12-24",
+     "bars": 1,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "continuation",
+     "note": "gap up: continues 75%",
+     "trend_in": "up",
+     "pattern_high": 683.49,
+     "pattern_low": 678.54,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 683.49"
+    },
+    {
      "kind": "chart",
      "name": "double_bottom",
      "label": "double bottom",
@@ -9037,7 +8953,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.6,
+     "yearly_position": 0.61,
      "context": [],
      "stop": 602.15,
      "stop_pct": 10.7,
@@ -9058,7 +8974,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.6,
+     "yearly_position": 0.61,
      "context": [],
      "stop": 622.12
     }
@@ -9069,15 +8985,15 @@
    }
   },
   "RELY": {
-   "hv30s": 0.5335,
-   "hv60s": 0.485,
-   "hv_cons": 0.5335,
-   "hv30": 0.5335,
-   "close": 26.47,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5277,
+   "hv60s": 0.4844,
+   "hv_cons": 0.5277,
+   "hv30": 0.5277,
+   "close": 27.39,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 24.35,
-    "resistance": 26.74,
+    "resistance": 27.48,
     "swings_high": [
      [
       "2026-08-14",
@@ -9131,7 +9047,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 24.35 and 26.74"
+    "why": "range: no clean trend in the swings between 24.35 and 27.48"
    },
    "patterns": [
     {
@@ -9166,7 +9082,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.9,
+     "yearly_position": 0.94,
      "context": [
       "near its yearly high \u2014 breakouts there usually do not outperform"
      ],
@@ -9181,14 +9097,14 @@
    }
   },
   "RPRX": {
-   "hv30s": 0.211,
-   "hv60s": 0.2275,
-   "hv_cons": 0.2275,
-   "hv30": 0.211,
-   "close": 66.99,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2077,
+   "hv60s": 0.2274,
+   "hv_cons": 0.2274,
+   "hv30": 0.2077,
+   "close": 67.37,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 64.62,
+    "support": 65.94,
     "resistance": 70.13,
     "swings_high": [
      [
@@ -9218,10 +9134,6 @@
     ],
     "swings_low": [
      [
-      "2026-08-04",
-      55.94
-     ],
-     [
       "2026-08-31",
       60.18
      ],
@@ -9240,10 +9152,14 @@
      [
       "2026-11-19",
       67.57
+     ],
+     [
+      "2026-12-17",
+      65.94
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 64.62 and 70.13"
+    "why": "range: no clean trend in the swings between 65.94 and 70.13"
    },
    "patterns": [],
    "pattern_view": {
@@ -9252,15 +9168,15 @@
    }
   },
   "RTX": {
-   "hv30s": 0.2108,
-   "hv60s": 0.2482,
-   "hv_cons": 0.2482,
-   "hv30": 0.2108,
-   "close": 209.39,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2118,
+   "hv60s": 0.2479,
+   "hv_cons": 0.2479,
+   "hv30": 0.2118,
+   "close": 211.38,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 206.66,
-    "resistance": 209.77,
+    "resistance": 212.69,
     "swings_high": [
      [
       "2026-08-19",
@@ -9314,7 +9230,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 206.66 and 209.77"
+    "why": "range: no clean trend in the swings between 206.66 and 212.69"
    },
    "patterns": [],
    "pattern_view": {
@@ -9323,12 +9239,12 @@
    }
   },
   "SBUX": {
-   "hv30s": 0.272,
-   "hv60s": 0.2887,
-   "hv_cons": 0.2887,
-   "hv30": 0.272,
-   "close": 105.4,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2747,
+   "hv60s": 0.2871,
+   "hv_cons": 0.2871,
+   "hv30": 0.2747,
+   "close": 106.66,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 102.68,
     "resistance": 107.21,
@@ -9394,12 +9310,12 @@
    }
   },
   "SHEL": {
-   "hv30s": 0.2831,
-   "hv60s": 0.2647,
-   "hv_cons": 0.2831,
-   "hv30": 0.2831,
-   "close": 97.51,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2261,
+   "hv60s": 0.2632,
+   "hv_cons": 0.2632,
+   "hv30": 0.2789,
+   "close": 98.05,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 95.53,
     "resistance": 98.37,
@@ -9474,7 +9390,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.74,
+     "yearly_position": 0.75,
      "context": [],
      "stop": 88.71,
      "stop_pct": 11.4,
@@ -9489,12 +9405,12 @@
    }
   },
   "SHOP": {
-   "hv30s": 0.6034,
-   "hv60s": 0.5817,
-   "hv_cons": 0.6034,
-   "hv30": 0.6034,
-   "close": 176.01,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.59,
+   "hv60s": 0.5797,
+   "hv_cons": 0.59,
+   "hv30": 0.59,
+   "close": 179.99,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 163.25,
     "resistance": 180.88,
@@ -9553,22 +9469,40 @@
     "bias": "neutral",
     "why": "range: no clean trend in the swings between 163.25 and 180.88"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "three_white_soldiers",
+     "label": "three white soldiers",
+     "date": "2026-12-23",
+     "bars": 3,
+     "tested_direction": "bullish",
+     "rate": 0.82,
+     "type": "reversal",
+     "note": "82% reversal, rank 32 \u2014 the last close already sits near the pattern edge, so watch for a counter-move",
+     "trend_in": "up",
+     "pattern_high": 179.14,
+     "pattern_low": 164.28,
+     "breakout": "up",
+     "confirmed": false,
+     "rule": "enter only on a close above 179.14"
+    }
+   ],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "SHW": {
-   "hv30s": 0.2421,
-   "hv60s": 0.3282,
-   "hv_cons": 0.3282,
-   "hv30": 0.2421,
-   "close": 344.29,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2432,
+   "hv60s": 0.325,
+   "hv_cons": 0.325,
+   "hv30": 0.2432,
+   "close": 346.83,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 338.94,
-    "resistance": 345.4,
+    "resistance": 352.05,
     "swings_high": [
      [
       "2026-08-26",
@@ -9622,7 +9556,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 338.94 and 345.40"
+    "why": "range: no clean trend in the swings between 338.94 and 352.05"
    },
    "patterns": [],
    "pattern_view": {
@@ -9631,14 +9565,14 @@
    }
   },
   "SLB": {
-   "hv30s": 0.3799,
-   "hv60s": 0.3604,
-   "hv_cons": 0.3799,
-   "hv30": 0.3799,
-   "close": 46.38,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3767,
+   "hv60s": 0.3587,
+   "hv_cons": 0.3767,
+   "hv30": 0.3767,
+   "close": 47.03,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 45.36,
+    "support": 46.89,
     "resistance": 48.19,
     "swings_high": [
      [
@@ -9702,12 +9636,12 @@
    }
   },
   "SLV": {
-   "hv30s": 0.5399,
-   "hv60s": 0.4791,
-   "hv_cons": 0.5399,
-   "hv30": 0.5399,
-   "close": 37.86,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.5417,
+   "hv60s": 0.4799,
+   "hv_cons": 0.5417,
+   "hv30": 0.5417,
+   "close": 38.3,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 34.48,
     "resistance": 42.55,
@@ -9797,7 +9731,7 @@
      "trend_in": "down",
      "pattern_high": 37.89,
      "pattern_low": 36.74,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 37.89"
     }
@@ -9812,12 +9746,12 @@
    }
   },
   "SMH": {
-   "hv30s": 0.796,
-   "hv60s": 0.6801,
-   "hv_cons": 0.796,
-   "hv30": 0.796,
-   "close": 451.68,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7822,
+   "hv60s": 0.6143,
+   "hv_cons": 0.7822,
+   "hv30": 0.7822,
+   "close": 448.65,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 444.41,
     "resistance": 472.68,
@@ -9881,23 +9815,6 @@
      "kind": "candle",
      "name": "hanging_man",
      "label": "hanging man",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.59,
-     "type": "continuation",
-     "note": "textbook bearish, tests: the uptrend CONTINUES 59% \u2014 not a sell signal",
-     "trend_in": "up",
-     "pattern_high": 470.44,
-     "pattern_low": 457.79,
-     "breakout": "down",
-     "confirmed": false,
-     "rule": "enter only on a close above 470.44"
-    },
-    {
-     "kind": "candle",
-     "name": "hanging_man",
-     "label": "hanging man",
      "date": "2026-12-22",
      "bars": 1,
      "tested_direction": "bullish",
@@ -9926,7 +9843,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.3,
+     "yearly_position": 0.29,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -9941,20 +9858,16 @@
    }
   },
   "SNDK": {
-   "hv30s": 1.2417,
-   "hv60s": 1.1471,
-   "hv_cons": 1.2417,
-   "hv30": 1.2417,
-   "close": 86.34,
-   "last_bar": "2026-12-22",
+   "hv30s": 1.1737,
+   "hv60s": 1.147,
+   "hv_cons": 1.1737,
+   "hv30": 1.1737,
+   "close": 87.46,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 82.11,
-    "resistance": 106.48,
+    "resistance": 98.44,
     "swings_high": [
-     [
-      "2026-09-08",
-      225.92
-     ],
      [
       "2026-09-22",
       238.68
@@ -9974,6 +9887,10 @@
      [
       "2026-12-04",
       106.48
+     ],
+     [
+      "2026-12-17",
+      98.44
      ]
     ],
     "swings_low": [
@@ -10003,39 +9920,21 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 82.11 and 106.48"
+    "why": "range: no clean trend in the swings between 82.11 and 98.44"
    },
-   "patterns": [
-    {
-     "kind": "candle",
-     "name": "falling_window",
-     "label": "falling window",
-     "date": "2026-12-18",
-     "bars": 1,
-     "tested_direction": "bearish",
-     "rate": 0.67,
-     "type": "continuation",
-     "note": "gap down: continues 67%, rank 7",
-     "trend_in": "down",
-     "pattern_high": 92.41,
-     "pattern_low": 85.82,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close below 85.82"
-    }
-   ],
+   "patterns": [],
    "pattern_view": {
     "agree": [],
     "conflict": []
    }
   },
   "SNOW": {
-   "hv30s": 0.547,
-   "hv60s": 0.5731,
-   "hv_cons": 0.5731,
-   "hv30": 0.547,
-   "close": 294.59,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5454,
+   "hv60s": 0.5712,
+   "hv_cons": 0.5712,
+   "hv30": 0.5454,
+   "close": 298.45,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 266.36,
     "resistance": 307.98,
@@ -10096,23 +9995,6 @@
    },
    "patterns": [
     {
-     "kind": "candle",
-     "name": "three_outside_up",
-     "label": "three outside up",
-     "date": "2026-12-21",
-     "bars": 3,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "reversal",
-     "note": "75% reversal, rank 34",
-     "trend_in": "down",
-     "pattern_high": 300.49,
-     "pattern_low": 280.5,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 300.49"
-    },
-    {
      "kind": "chart",
      "name": "double_bottom",
      "label": "double bottom",
@@ -10127,7 +10009,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.66,
+     "yearly_position": 0.68,
      "context": [],
      "stop": 249.82,
      "stop_pct": 19.5,
@@ -10148,14 +10030,13 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.66,
+     "yearly_position": 0.68,
      "context": [],
      "stop": 261.05
     }
    ],
    "pattern_view": {
     "agree": [
-     "three outside up",
      "double bottom",
      "hs bottom"
     ],
@@ -10163,14 +10044,14 @@
    }
   },
   "SO": {
-   "hv30s": 0.1468,
-   "hv60s": 0.1721,
-   "hv_cons": 0.1721,
-   "hv30": 0.1468,
-   "close": 93.43,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1495,
+   "hv60s": 0.1719,
+   "hv_cons": 0.1719,
+   "hv30": 0.1495,
+   "close": 94.38,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 92.04,
+    "support": 93.54,
     "resistance": 94.77,
     "swings_high": [
      [
@@ -10225,7 +10106,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 92.04 and 94.77"
+    "why": "range: no clean trend in the swings between 93.54 and 94.77"
    },
    "patterns": [
     {
@@ -10252,12 +10133,12 @@
    }
   },
   "SOFI": {
-   "hv30s": 0.4965,
-   "hv60s": 0.4934,
-   "hv_cons": 0.4965,
-   "hv30": 0.4965,
-   "close": 12.98,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5047,
+   "hv60s": 0.4975,
+   "hv_cons": 0.5047,
+   "hv30": 0.5047,
+   "close": 13.36,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 11.95,
     "resistance": 13.52,
@@ -10332,7 +10213,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.07,
+     "yearly_position": 0.09,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -10349,12 +10230,12 @@
    }
   },
   "SOXX": {
-   "hv30s": 0.831,
-   "hv60s": 0.7372,
-   "hv_cons": 0.831,
-   "hv30": 0.831,
-   "close": 143.13,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.8121,
+   "hv60s": 0.7371,
+   "hv_cons": 0.8121,
+   "hv30": 0.8121,
+   "close": 141.76,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 130.55,
     "resistance": 148.22,
@@ -10429,7 +10310,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.36,
+     "yearly_position": 0.35,
      "context": [],
      "stop": 127.7
     }
@@ -10442,15 +10323,15 @@
    }
   },
   "SPCX": {
-   "hv30s": 0.5011,
-   "hv60s": 0.617,
-   "hv_cons": 0.617,
-   "hv30": 0.5011,
-   "close": 150.35,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.5014,
+   "hv60s": 0.6175,
+   "hv_cons": 0.6175,
+   "hv30": 0.5014,
+   "close": 155.15,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 147.11,
-    "resistance": 155.0,
+    "resistance": 158.13,
     "swings_high": [
      [
       "2026-09-21",
@@ -10504,7 +10385,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 147.11 and 155.00"
+    "why": "range: no clean trend in the swings between 147.11 and 158.13"
    },
    "patterns": [
     {
@@ -10522,7 +10403,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.38,
+     "yearly_position": 0.42,
      "context": [],
      "stop": 126.25
     }
@@ -10533,12 +10414,12 @@
    }
   },
   "SPG": {
-   "hv30s": 0.1688,
-   "hv60s": 0.195,
-   "hv_cons": 0.195,
-   "hv30": 0.1688,
-   "close": 222.38,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1698,
+   "hv60s": 0.1911,
+   "hv_cons": 0.1911,
+   "hv30": 0.1698,
+   "close": 223.62,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 221.69,
     "resistance": 223.91,
@@ -10604,15 +10485,15 @@
    }
   },
   "SPY": {
-   "hv30s": 0.2633,
-   "hv60s": 0.1859,
-   "hv_cons": 0.2633,
-   "hv30": 0.2633,
-   "close": 734.44,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2614,
+   "hv60s": 0.1867,
+   "hv_cons": 0.2614,
+   "hv30": 0.2614,
+   "close": 740.23,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 730.33,
-    "resistance": 738.91,
+    "support": 735.28,
+    "resistance": 751.26,
     "swings_high": [
      [
       "2026-10-06",
@@ -10666,7 +10547,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 730.33 and 738.91"
+    "why": "range: no clean trend in the swings between 735.28 and 751.26"
    },
    "patterns": [],
    "pattern_view": {
@@ -10675,12 +10556,12 @@
    }
   },
   "TER": {
-   "hv30s": 0.9737,
-   "hv60s": 0.932,
-   "hv_cons": 0.9737,
-   "hv30": 0.9737,
-   "close": 226.39,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.9439,
+   "hv60s": 0.9326,
+   "hv_cons": 0.9439,
+   "hv30": 0.9439,
+   "close": 220.35,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 211.5,
     "resistance": 256.65,
@@ -10741,23 +10622,6 @@
    },
    "patterns": [
     {
-     "kind": "candle",
-     "name": "hanging_man",
-     "label": "hanging man",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.59,
-     "type": "continuation",
-     "note": "textbook bearish, tests: the uptrend CONTINUES 59% \u2014 not a sell signal",
-     "trend_in": "up",
-     "pattern_high": 245.11,
-     "pattern_low": 235.33,
-     "breakout": "down",
-     "confirmed": false,
-     "rule": "enter only on a close above 245.11"
-    },
-    {
      "kind": "chart",
      "name": "hs_bottom",
      "label": "hs bottom",
@@ -10772,7 +10636,7 @@
      "note": "rank 13/39: fails 11%, avg rise 45% (target-met rate not in the notes)",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.12,
+     "yearly_position": 0.1,
      "context": [
       "in the lowest third of its yearly range \u2014 where breakouts do best"
      ],
@@ -10785,20 +10649,16 @@
    }
   },
   "TGT": {
-   "hv30s": 0.3287,
-   "hv60s": 0.3395,
-   "hv_cons": 0.3395,
-   "hv30": 0.3287,
-   "close": 160.39,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.331,
+   "hv60s": 0.341,
+   "hv_cons": 0.341,
+   "hv30": 0.331,
+   "close": 157.95,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 159.06,
-    "resistance": 166.43,
+    "support": 157.0,
+    "resistance": 158.44,
     "swings_high": [
-     [
-      "2026-09-28",
-      159.68
-     ],
      [
       "2026-10-16",
       158.44
@@ -10818,6 +10678,10 @@
      [
       "2026-12-04",
       180.86
+     ],
+     [
+      "2026-12-18",
+      168.19
      ]
     ],
     "swings_low": [
@@ -10846,8 +10710,8 @@
       157.0
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 159.06 and 166.43"
+    "bias": "bearish",
+    "why": "downtrend: lower highs (180.86 \u2192 168.19) and lower lows (168.37 \u2192 157.00)"
    },
    "patterns": [],
    "pattern_view": {
@@ -10856,20 +10720,16 @@
    }
   },
   "TJX": {
-   "hv30s": 0.2699,
-   "hv60s": 0.2821,
-   "hv_cons": 0.2821,
+   "hv30s": 0.2706,
+   "hv60s": 0.2814,
+   "hv_cons": 0.2814,
    "hv30": 0.3512,
-   "close": 138.94,
-   "last_bar": "2026-12-23",
+   "close": 139.58,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 134.76,
-    "resistance": 146.21,
+    "resistance": 141.6,
     "swings_high": [
-     [
-      "2026-07-17",
-      157.1
-     ],
      [
       "2026-07-29",
       161.96
@@ -10889,6 +10749,10 @@
      [
       "2026-11-25",
       147.44
+     ],
+     [
+      "2026-12-18",
+      141.6
      ]
     ],
     "swings_low": [
@@ -10917,8 +10781,8 @@
       132.81
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 134.76 and 146.21"
+    "bias": "bearish",
+    "why": "downtrend: lower highs (147.44 \u2192 141.60) and lower lows (134.76 \u2192 132.81)"
    },
    "patterns": [],
    "pattern_view": {
@@ -10927,12 +10791,12 @@
    }
   },
   "TKO": {
-   "hv30s": 0.3488,
-   "hv60s": 0.317,
-   "hv_cons": 0.3488,
-   "hv30": 0.3488,
-   "close": 223.87,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3153,
+   "hv60s": 0.3173,
+   "hv_cons": 0.3173,
+   "hv30": 0.3499,
+   "close": 227.05,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 198.91,
     "resistance": null,
@@ -10989,7 +10853,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 223.87 above the highest swing high of the window (217.16)"
+    "why": "breakout: closed 227.05 above the highest swing high of the window (217.16)"
    },
    "patterns": [],
    "pattern_view": {
@@ -10998,14 +10862,14 @@
    }
   },
   "TLT": {
-   "hv30s": 0.1149,
-   "hv60s": 0.1104,
-   "hv_cons": 0.1149,
-   "hv30": 0.1149,
-   "close": 79.89,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1151,
+   "hv60s": 0.1098,
+   "hv_cons": 0.1151,
+   "hv30": 0.1151,
+   "close": 79.67,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 79.75,
+    "support": 79.56,
     "resistance": 80.62,
     "swings_high": [
      [
@@ -11060,7 +10924,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 79.75 and 80.62"
+    "why": "range: no clean trend in the swings between 79.56 and 80.62"
    },
    "patterns": [],
    "pattern_view": {
@@ -11069,15 +10933,15 @@
    }
   },
   "TMUS": {
-   "hv30s": 0.2697,
-   "hv60s": 0.2976,
-   "hv_cons": 0.2976,
-   "hv30": 0.2697,
-   "close": 169.48,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2708,
+   "hv60s": 0.2992,
+   "hv_cons": 0.2992,
+   "hv30": 0.2708,
+   "close": 172.89,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 167.8,
-    "resistance": 170.6,
+    "resistance": 173.78,
     "swings_high": [
      [
       "2026-09-03",
@@ -11131,7 +10995,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 167.80 and 170.60"
+    "why": "range: no clean trend in the swings between 167.80 and 173.78"
    },
    "patterns": [],
    "pattern_view": {
@@ -11140,12 +11004,12 @@
    }
   },
   "TSLA": {
-   "hv30s": 0.4493,
-   "hv60s": 0.4705,
-   "hv_cons": 0.4705,
-   "hv30": 0.6278,
-   "close": 394.02,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4412,
+   "hv60s": 0.4792,
+   "hv_cons": 0.4792,
+   "hv30": 0.6224,
+   "close": 393.52,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 368.6,
     "resistance": 404.4,
@@ -11250,12 +11114,12 @@
    }
   },
   "TTE": {
-   "hv30s": 0.2656,
-   "hv60s": 0.2456,
-   "hv_cons": 0.2656,
-   "hv30": 0.2656,
-   "close": 84.25,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2669,
+   "hv60s": 0.2446,
+   "hv_cons": 0.2669,
+   "hv30": 0.2669,
+   "close": 84.92,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 83.82,
     "resistance": 87.59,
@@ -11321,12 +11185,12 @@
    }
   },
   "TTWO": {
-   "hv30s": 0.4961,
-   "hv60s": 0.4588,
-   "hv_cons": 0.4961,
-   "hv30": 0.5672,
-   "close": 211.3,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.5595,
+   "hv60s": 0.4977,
+   "hv_cons": 0.5595,
+   "hv30": 0.5595,
+   "close": 211.25,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 208.52,
     "resistance": 215.66,
@@ -11392,20 +11256,16 @@
    }
   },
   "TXN": {
-   "hv30s": 0.7195,
-   "hv60s": 0.614,
-   "hv_cons": 0.7195,
-   "hv30": 0.7195,
-   "close": 293.7,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7134,
+   "hv60s": 0.6138,
+   "hv_cons": 0.7134,
+   "hv30": 0.7134,
+   "close": 293.69,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 282.56,
     "resistance": 297.3,
     "swings_high": [
-     [
-      "2026-08-12",
-      288.21
-     ],
      [
       "2026-09-11",
       272.0
@@ -11425,6 +11285,10 @@
      [
       "2026-12-03",
       297.61
+     ],
+     [
+      "2026-12-18",
+      300.34
      ]
     ],
     "swings_low": [
@@ -11453,27 +11317,10 @@
       258.73
      ]
     ],
-    "bias": "neutral",
-    "why": "range: no clean trend in the swings between 282.56 and 297.30"
+    "bias": "bullish",
+    "why": "uptrend: higher highs (297.61 \u2192 300.34) and higher lows (244.81 \u2192 258.73)"
    },
    "patterns": [
-    {
-     "kind": "candle",
-     "name": "hanging_man",
-     "label": "hanging man",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.59,
-     "type": "continuation",
-     "note": "textbook bearish, tests: the uptrend CONTINUES 59% \u2014 not a sell signal",
-     "trend_in": "up",
-     "pattern_high": 299.38,
-     "pattern_low": 292.55,
-     "breakout": "down",
-     "confirmed": false,
-     "rule": "enter only on a close above 299.38"
-    },
     {
      "kind": "candle",
      "name": "hanging_man",
@@ -11512,17 +11359,20 @@
     }
    ],
    "pattern_view": {
-    "agree": [],
+    "agree": [
+     "hanging man",
+     "hs bottom"
+    ],
     "conflict": []
    }
   },
   "UBER": {
-   "hv30s": 0.2756,
-   "hv60s": 0.2935,
-   "hv_cons": 0.2935,
-   "hv30": 0.2756,
-   "close": 60.92,
-   "last_bar": "2026-12-22",
+   "hv30s": 0.2745,
+   "hv60s": 0.2909,
+   "hv_cons": 0.2909,
+   "hv30": 0.2745,
+   "close": 61.67,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 56.13,
     "resistance": 71.86,
@@ -11588,20 +11438,16 @@
    }
   },
   "UNH": {
-   "hv30s": 0.3298,
-   "hv60s": 0.3052,
-   "hv_cons": 0.3298,
-   "hv30": 0.4469,
-   "close": 346.31,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2891,
+   "hv60s": 0.3025,
+   "hv_cons": 0.3025,
+   "hv30": 0.4495,
+   "close": 350.35,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 325.25,
-    "resistance": 370.14,
+    "resistance": 353.85,
     "swings_high": [
-     [
-      "2026-08-26",
-      401.18
-     ],
      [
       "2026-09-09",
       401.45
@@ -11621,6 +11467,10 @@
      [
       "2026-12-08",
       370.14
+     ],
+     [
+      "2026-12-18",
+      353.85
      ]
     ],
     "swings_low": [
@@ -11650,26 +11500,9 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 325.25 and 370.14"
+    "why": "range: no clean trend in the swings between 325.25 and 353.85"
    },
    "patterns": [
-    {
-     "kind": "candle",
-     "name": "takuri",
-     "label": "takuri",
-     "date": "2026-12-21",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.66,
-     "type": "reversal",
-     "note": "66% reversal, rank 47 (a hammer with a lower shadow over 3x the body)",
-     "trend_in": "down",
-     "pattern_high": 348.81,
-     "pattern_low": 341.02,
-     "breakout": null,
-     "confirmed": false,
-     "rule": "enter only on a close above 348.81"
-    },
     {
      "kind": "chart",
      "name": "double_bottom",
@@ -11685,7 +11518,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.46,
+     "yearly_position": 0.48,
      "context": [],
      "stop": 315.5,
      "stop_pct": 14.8,
@@ -11698,12 +11531,12 @@
    }
   },
   "USO": {
-   "hv30s": 0.4156,
-   "hv60s": 0.3904,
-   "hv_cons": 0.4156,
-   "hv30": 0.4156,
-   "close": 137.47,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.4165,
+   "hv60s": 0.3897,
+   "hv_cons": 0.4165,
+   "hv30": 0.4165,
+   "close": 136.02,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 132.28,
     "resistance": 142.33,
@@ -11778,7 +11611,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.67,
+     "yearly_position": 0.66,
      "context": [],
      "stop": 126.16,
      "stop_pct": 13.9,
@@ -11793,15 +11626,15 @@
    }
   },
   "V": {
-   "hv30s": 0.2169,
-   "hv60s": 0.2311,
-   "hv_cons": 0.2311,
-   "hv30": 0.2169,
-   "close": 440.76,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2201,
+   "hv60s": 0.228,
+   "hv_cons": 0.228,
+   "hv30": 0.2201,
+   "close": 447.41,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 412.56,
-    "resistance": 441.41,
+    "resistance": null,
     "swings_high": [
      [
       "2026-08-26",
@@ -11855,7 +11688,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "uptrend: higher highs (430.99 \u2192 441.49) and higher lows (400.74 \u2192 412.56)"
+    "why": "breakout: closed 447.41 above the highest swing high of the window (441.49)"
    },
    "patterns": [],
    "pattern_view": {
@@ -11864,12 +11697,12 @@
    }
   },
   "VLO": {
-   "hv30s": 0.363,
-   "hv60s": 0.4033,
-   "hv_cons": 0.4033,
-   "hv30": 0.363,
-   "close": 367.29,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.3481,
+   "hv60s": 0.4034,
+   "hv_cons": 0.4034,
+   "hv30": 0.3481,
+   "close": 365.52,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 363.63,
     "resistance": 379.28,
@@ -11957,12 +11790,12 @@
    }
   },
   "VSAT": {
-   "hv30s": 0.7407,
-   "hv60s": 0.8712,
-   "hv_cons": 0.8712,
-   "hv30": 0.7407,
-   "close": 63.92,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.7501,
+   "hv60s": 0.8753,
+   "hv_cons": 0.8753,
+   "hv30": 0.7501,
+   "close": 60.96,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 58.41,
     "resistance": 75.93,
@@ -12037,7 +11870,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.51,
+     "yearly_position": 0.46,
      "context": [],
      "stop": 55.25,
      "stop_pct": 30.6,
@@ -12058,7 +11891,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.51,
+     "yearly_position": 0.46,
      "context": [],
      "stop": 80.03
     }
@@ -12073,15 +11906,15 @@
    }
   },
   "VZ": {
-   "hv30s": 0.1784,
-   "hv60s": 0.2138,
-   "hv_cons": 0.2138,
-   "hv30": 0.1784,
-   "close": 50.86,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1788,
+   "hv60s": 0.2136,
+   "hv_cons": 0.2136,
+   "hv30": 0.1788,
+   "close": 51.29,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 48.37,
-    "resistance": 50.88,
+    "resistance": null,
     "swings_high": [
      [
       "2026-10-15",
@@ -12135,7 +11968,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "uptrend: higher highs (48.02 \u2192 49.56) and higher lows (46.33 \u2192 47.22)"
+    "why": "breakout: closed 51.29 above the highest swing high of the window (50.88)"
    },
    "patterns": [],
    "pattern_view": {
@@ -12144,15 +11977,15 @@
    }
   },
   "WCN": {
-   "hv30s": 0.176,
-   "hv60s": 0.2254,
-   "hv_cons": 0.2254,
-   "hv30": 0.2959,
-   "close": 172.65,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1793,
+   "hv60s": 0.225,
+   "hv_cons": 0.225,
+   "hv30": 0.2984,
+   "close": 174.82,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 166.08,
-    "resistance": 172.98,
+    "resistance": 175.98,
     "swings_high": [
      [
       "2026-08-24",
@@ -12206,7 +12039,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 166.08 and 172.98"
+    "why": "range: no clean trend in the swings between 166.08 and 175.98"
    },
    "patterns": [
     {
@@ -12222,7 +12055,7 @@
      "trend_in": "down",
      "pattern_high": 172.95,
      "pattern_low": 167.51,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 172.95"
     }
@@ -12233,12 +12066,12 @@
    }
   },
   "WELL": {
-   "hv30s": 0.1664,
-   "hv60s": 0.1846,
-   "hv_cons": 0.1846,
-   "hv30": 0.1664,
-   "close": 262.81,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1704,
+   "hv60s": 0.1837,
+   "hv_cons": 0.1837,
+   "hv30": 0.1704,
+   "close": 266.81,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 248.22,
     "resistance": null,
@@ -12295,7 +12128,7 @@
      ]
     ],
     "bias": "bullish",
-    "why": "breakout: closed 262.81 above the highest swing high of the window (258.29)"
+    "why": "breakout: closed 266.81 above the highest swing high of the window (258.29)"
    },
    "patterns": [],
    "pattern_view": {
@@ -12304,12 +12137,12 @@
    }
   },
   "WFC": {
-   "hv30s": 0.245,
+   "hv30s": 0.246,
    "hv60s": 0.2453,
-   "hv_cons": 0.2453,
-   "hv30": 0.245,
-   "close": 79.41,
-   "last_bar": "2026-12-23",
+   "hv_cons": 0.246,
+   "hv30": 0.246,
+   "close": 79.84,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 78.2,
     "resistance": 83.69,
@@ -12375,15 +12208,15 @@
    }
   },
   "WMB": {
-   "hv30s": 0.2865,
-   "hv60s": 0.3604,
-   "hv_cons": 0.3604,
-   "hv30": 0.2865,
-   "close": 73.83,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2829,
+   "hv60s": 0.3605,
+   "hv_cons": 0.3605,
+   "hv30": 0.2829,
+   "close": 74.81,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 71.06,
-    "resistance": 74.1,
+    "resistance": 75.21,
     "swings_high": [
      [
       "2026-09-01",
@@ -12446,12 +12279,12 @@
    }
   },
   "WMT": {
-   "hv30s": 0.1755,
-   "hv60s": 0.2239,
-   "hv_cons": 0.2239,
-   "hv30": 0.1755,
-   "close": 123.35,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1786,
+   "hv60s": 0.2157,
+   "hv_cons": 0.2157,
+   "hv30": 0.1786,
+   "close": 124.71,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 123.02,
     "resistance": 131.56,
@@ -12524,7 +12357,7 @@
      "trend_in": "down",
      "pattern_high": 123.5,
      "pattern_low": 122.64,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 123.50"
     }
@@ -12535,12 +12368,12 @@
    }
   },
   "XBI": {
-   "hv30s": 0.3432,
-   "hv60s": 0.3633,
-   "hv_cons": 0.3633,
-   "hv30": 0.3432,
+   "hv30s": 0.3424,
+   "hv60s": 0.3631,
+   "hv_cons": 0.3631,
+   "hv30": 0.3424,
    "close": 157.14,
-   "last_bar": "2026-12-23",
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 154.15,
     "resistance": 159.98,
@@ -12643,15 +12476,15 @@
    }
   },
   "XLB": {
-   "hv30s": 0.2414,
-   "hv60s": 0.2149,
-   "hv_cons": 0.2414,
-   "hv30": 0.2414,
-   "close": 49.31,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2429,
+   "hv60s": 0.2148,
+   "hv_cons": 0.2429,
+   "hv30": 0.2429,
+   "close": 49.73,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 49.25,
-    "resistance": 49.56,
+    "support": 49.61,
+    "resistance": 50.79,
     "swings_high": [
      [
       "2026-07-28",
@@ -12723,7 +12556,7 @@
      "note": "Adam & Eve rank 10/36: fails 21%, avg decline 16%, target met 54%",
      "unconfirmed_note": "unconfirmed double tops fail 60% of the time",
      "odds_up": null,
-     "yearly_position": 0.51,
+     "yearly_position": 0.55,
      "context": [],
      "stop": 54.45
     },
@@ -12742,7 +12575,7 @@
      "note": "rank 9/36: fails 19%, avg decline 16%, target met ~51%",
      "unconfirmed_note": null,
      "odds_up": null,
-     "yearly_position": 0.51,
+     "yearly_position": 0.55,
      "context": [],
      "stop": 52.79
     }
@@ -12756,12 +12589,12 @@
    }
   },
   "XLE": {
-   "hv30s": 0.2672,
-   "hv60s": 0.2749,
-   "hv_cons": 0.2749,
-   "hv30": 0.2672,
-   "close": 61.54,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2628,
+   "hv60s": 0.2755,
+   "hv_cons": 0.2755,
+   "hv30": 0.2628,
+   "close": 62.08,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 61.01,
     "resistance": 63.81,
@@ -12820,19 +12653,39 @@
     "bias": "bearish",
     "why": "downtrend: lower highs (64.54 \u2192 63.81) and lower lows (59.16 \u2192 56.33)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "three_outside_up",
+     "label": "three outside up",
+     "date": "2026-12-24",
+     "bars": 3,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "reversal",
+     "note": "75% reversal, rank 34",
+     "trend_in": "down",
+     "pattern_high": 62.22,
+     "pattern_low": 60.89,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 62.22"
+    }
+   ],
    "pattern_view": {
     "agree": [],
-    "conflict": []
+    "conflict": [
+     "three outside up"
+    ]
    }
   },
   "XLF": {
-   "hv30s": 0.1852,
-   "hv60s": 0.187,
-   "hv_cons": 0.187,
-   "hv30": 0.1852,
-   "close": 55.52,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1872,
+   "hv60s": 0.1864,
+   "hv_cons": 0.1872,
+   "hv30": 0.1872,
+   "close": 56.1,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 55.04,
     "resistance": 56.17,
@@ -12898,12 +12751,12 @@
    }
   },
   "XLI": {
-   "hv30s": 0.2606,
-   "hv60s": 0.2394,
-   "hv_cons": 0.2606,
-   "hv30": 0.2606,
-   "close": 168.57,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.2583,
+   "hv60s": 0.2382,
+   "hv_cons": 0.2583,
+   "hv30": 0.2583,
+   "close": 169.66,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 166.49,
     "resistance": 170.57,
@@ -12969,12 +12822,12 @@
    }
   },
   "XLK": {
-   "hv30s": 0.4981,
-   "hv60s": 0.3709,
-   "hv_cons": 0.4981,
-   "hv30": 0.4981,
-   "close": 166.81,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.489,
+   "hv60s": 0.3707,
+   "hv_cons": 0.489,
+   "hv30": 0.489,
+   "close": 167.56,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 166.01,
     "resistance": 168.1,
@@ -13066,7 +12919,7 @@
      "note": "Eve & Eve rank 5/39: fails 12%, avg rise 50%, target met 65%",
      "unconfirmed_note": "48% of unconfirmed twin bottoms keep falling",
      "odds_up": null,
-     "yearly_position": 0.53,
+     "yearly_position": 0.54,
      "context": [],
      "stop": 147.13,
      "stop_pct": 12.5,
@@ -13079,14 +12932,14 @@
    }
   },
   "XLP": {
-   "hv30s": 0.1469,
-   "hv60s": 0.1866,
-   "hv_cons": 0.1866,
-   "hv30": 0.1469,
-   "close": 88.37,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1479,
+   "hv60s": 0.1836,
+   "hv_cons": 0.1836,
+   "hv30": 0.1479,
+   "close": 89.01,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 87.98,
+    "support": 88.4,
     "resistance": 89.09,
     "swings_high": [
      [
@@ -13141,7 +12994,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 87.98 and 89.09"
+    "why": "range: no clean trend in the swings between 88.40 and 89.09"
    },
    "patterns": [],
    "pattern_view": {
@@ -13150,12 +13003,12 @@
    }
   },
   "XLU": {
-   "hv30s": 0.1551,
-   "hv60s": 0.1566,
-   "hv_cons": 0.1566,
-   "hv30": 0.1551,
-   "close": 43.35,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1567,
+   "hv60s": 0.1468,
+   "hv_cons": 0.1567,
+   "hv30": 0.1567,
+   "close": 43.69,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 42.29,
     "resistance": 43.73,
@@ -13221,14 +13074,14 @@
    }
   },
   "XLV": {
-   "hv30s": 0.1848,
-   "hv60s": 0.2,
-   "hv_cons": 0.2,
-   "hv30": 0.1848,
-   "close": 179.76,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.1875,
+   "hv60s": 0.1985,
+   "hv_cons": 0.1985,
+   "hv30": 0.1875,
+   "close": 181.48,
+   "last_bar": "2026-12-24",
    "chart": {
-    "support": 176.36,
+    "support": 180.41,
     "resistance": 181.52,
     "swings_high": [
      [
@@ -13283,7 +13136,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 176.36 and 181.52"
+    "why": "range: no clean trend in the swings between 180.41 and 181.52"
    },
    "patterns": [
     {
@@ -13299,7 +13152,7 @@
      "trend_in": "down",
      "pattern_high": 180.88,
      "pattern_low": 175.25,
-     "breakout": null,
+     "breakout": "up",
      "confirmed": false,
      "rule": "enter only on a close above 180.88"
     }
@@ -13310,15 +13163,15 @@
    }
   },
   "XLY": {
-   "hv30s": 0.2374,
+   "hv30s": 0.238,
    "hv60s": 0.2353,
-   "hv_cons": 0.2374,
-   "hv30": 0.2374,
-   "close": 118.39,
-   "last_bar": "2026-12-23",
+   "hv_cons": 0.238,
+   "hv30": 0.238,
+   "close": 119.01,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 116.36,
-    "resistance": 118.67,
+    "resistance": 119.9,
     "swings_high": [
      [
       "2026-08-07",
@@ -13372,7 +13225,7 @@
      ]
     ],
     "bias": "neutral",
-    "why": "range: no clean trend in the swings between 116.36 and 118.67"
+    "why": "range: no clean trend in the swings between 116.36 and 119.90"
    },
    "patterns": [],
    "pattern_view": {
@@ -13381,12 +13234,12 @@
    }
   },
   "XOM": {
-   "hv30s": 0.239,
-   "hv60s": 0.2417,
-   "hv_cons": 0.2417,
-   "hv30": 0.2838,
-   "close": 159.18,
-   "last_bar": "2026-12-23",
+   "hv30s": 0.204,
+   "hv60s": 0.2414,
+   "hv_cons": 0.2414,
+   "hv30": 0.2814,
+   "close": 160.16,
+   "last_bar": "2026-12-24",
    "chart": {
     "support": 159.11,
     "resistance": 163.88,
@@ -13445,10 +13298,30 @@
     "bias": "bearish",
     "why": "downtrend: lower highs (170.63 \u2192 166.03) and lower lows (156.67 \u2192 145.68)"
    },
-   "patterns": [],
+   "patterns": [
+    {
+     "kind": "candle",
+     "name": "three_outside_up",
+     "label": "three outside up",
+     "date": "2026-12-24",
+     "bars": 3,
+     "tested_direction": "bullish",
+     "rate": 0.75,
+     "type": "reversal",
+     "note": "75% reversal, rank 34",
+     "trend_in": "down",
+     "pattern_high": 160.24,
+     "pattern_low": 157.29,
+     "breakout": null,
+     "confirmed": false,
+     "rule": "enter only on a close above 160.24"
+    }
+   ],
    "pattern_view": {
     "agree": [],
-    "conflict": []
+    "conflict": [
+     "three outside up"
+    ]
    }
   }
  }

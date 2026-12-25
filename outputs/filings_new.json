@@ -1,669 +1,366 @@
 {
- "asof": "2026-12-24 06:17 UTC",
+ "asof": "2026-12-25 06:11 UTC",
  "latest": {
-  "run": "2026-12-24 06:17 UTC",
-  "count": 62,
+  "run": "2026-12-25 06:11 UTC",
+  "count": 14,
   "by_source": {
-   "SEC Form 4": 62
+   "House Clerk PTR": 1,
+   "SEC Form 4": 13
   },
   "top_members": [
    [
-    "Kurtz George (Director, PRESIDENT AND CEO)",
-    16
+    "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    5
    ],
    [
-    "McKinnon Todd (Director, Chief Executive Officer)",
-    8
-   ],
-   [
-    "Desale Pravin (SVP, R&amp;D)",
-    8
-   ],
-   [
-    "Feanny Tracy Ann (SVP, General Counsel)",
-    8
-   ],
-   [
-    "Pursley James (President)",
+    "Kwon David (Corp VP)",
     4
    ],
    [
-    "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
-    4
+    "Dwight Evans",
+    1
    ],
    [
-    "QUERY KENNETH REX (Executive Vice President)",
-    3
+    "MANCHESTER KEITH S (Director)",
+    1
    ],
    [
-    "Warden Robert G (Director)",
-    2
+    "Gold Daniel Allen (Director)",
+    1
+   ],
+   [
+    "QVT Financial LP",
+    1
+   ],
+   [
+    "Michaud Brian L. (Executive VP)",
+    1
    ]
   ],
   "rows": [
    {
+    "source": "House Clerk PTR",
+    "member": "Dwight Evans",
+    "ticker": "NVDA",
+    "side": "sell",
+    "date": "2026-12-11",
+    "reported": "2026-12-23",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock"
+   },
+   {
     "source": "SEC Form 4",
-    "member": "Newstead Jennifer (SVP, GC and Government Affairs)",
-    "ticker": "AAPL",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
     "side": "sell",
     "date": "2026-12-22",
     "reported": "2026-12-23",
-    "amount": "$855,699",
-    "shares": 2480.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kleinerman Christian (EVP, Product Management)",
-    "ticker": "SNOW",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "$768,923",
-    "shares": 2621.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Raghunathan Vivek (SVP, Engineering)",
-    "ticker": "SNOW",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "$2,009,504",
-    "shares": 6700.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Hunter Mark William (CHIEF ACCOUNTING OFFICER)",
-    "ticker": "BETA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "$16,635",
-    "shares": 1065.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 1792.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 2130.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 526.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 823.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 683.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 1298.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 2637.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "McKinnon Todd (Director, Chief Executive Officer)",
-    "ticker": "OKTA",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 449.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Pursley James (President)",
-    "ticker": "HNGE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 2088.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Pursley James (President)",
-    "ticker": "HNGE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 7286.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Pursley James (President)",
-    "ticker": "HNGE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 15526.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Pursley James (President)",
-    "ticker": "HNGE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "$13,351",
-    "shares": 100.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Foster Mark E. (EVP, GC &amp; Secretary)",
-    "ticker": "AHR",
-    "side": "sell",
-    "date": "2026-12-23",
-    "reported": "2026-12-23",
-    "amount": "$64,940",
-    "shares": 1000.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Weiler Kathy Johnson (Director)",
-    "ticker": "AXGN",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 21826.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Saha Anurag (CHIEF ACCOUNTING OFFICER)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "$1,554,357",
-    "shares": 6062.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Sentonas Michael (PRESIDENT)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "$12,528,193",
-    "shares": 48860.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 1317.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 3067.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 4249.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 4956.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 1140.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 50543.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 6210.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 2640.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 518.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 100.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-22",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 0.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 13049.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 5114.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "",
-    "shares": 14879.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Podbere Burt W. (CHIEF FINANCIAL OFFICER)",
-    "ticker": "CRWD",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-23",
-    "amount": "$180,831",
-    "shares": 700.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "QUERY KENNETH REX (Executive Vice President)",
-    "ticker": "NUE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-22",
-    "amount": "",
-    "shares": 4483.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "QUERY KENNETH REX (Executive Vice President)",
-    "ticker": "NUE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-22",
-    "amount": "",
-    "shares": 2292.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "QUERY KENNETH REX (Executive Vice President)",
-    "ticker": "NUE",
-    "side": "sell",
-    "date": "2026-12-21",
-    "reported": "2026-12-22",
-    "amount": "",
-    "shares": 725.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Warden Robert G (Director)",
-    "ticker": "AER",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 8141.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Warden Robert G (Director)",
-    "ticker": "AER",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 4459.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "LAWRENCE JAMES A (Director)",
-    "ticker": "AER",
-    "side": "sell",
-    "date": "2026-12-17",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 10400.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 700.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 600.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 2098.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 3472.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 1782.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 4733.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 3376.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Desale Pravin (SVP, R&amp;D)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 209.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 400.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
-    "amount": "",
-    "shares": 200.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
-    "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
     "amount": "",
     "shares": 1600.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
     "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
     "amount": "",
-    "shares": 1934.0
+    "shares": 320.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
     "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
     "amount": "",
-    "shares": 1200.0
+    "shares": 680.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
     "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
     "amount": "",
-    "shares": 3200.0
+    "shares": 400.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
     "side": "sell",
-    "date": "2026-12-18",
-    "reported": "2026-12-21",
+    "date": "2026-12-22",
+    "reported": "2026-12-23",
     "amount": "",
-    "shares": 1800.0
+    "shares": 300.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Feanny Tracy Ann (SVP, General Counsel)",
-    "ticker": "LSCC",
+    "member": "MANCHESTER KEITH S (Director)",
+    "ticker": "ROIV",
     "side": "sell",
     "date": "2026-12-18",
-    "reported": "2026-12-21",
+    "reported": "2026-12-22",
+    "amount": "$41,680,000",
+    "shares": 1000000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Gold Daniel Allen (Director)",
+    "ticker": "ROIV",
+    "side": "sell",
+    "date": "2026-12-18",
+    "reported": "2026-12-22",
+    "amount": "$41,680,000",
+    "shares": 1000000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "QVT Financial LP",
+    "ticker": "ROIV",
+    "side": "sell",
+    "date": "2026-12-18",
+    "reported": "2026-12-22",
+    "amount": "$41,680,000",
+    "shares": 1000000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Michaud Brian L. (Executive VP)",
+    "ticker": "ADP",
+    "side": "sell",
+    "date": "2026-12-09",
+    "reported": "2026-12-10",
     "amount": "",
-    "shares": 200.0
+    "shares": 0.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kwon David (Corp VP)",
+    "ticker": "ADP",
+    "side": "sell",
+    "date": "2026-08-20",
+    "reported": "2026-08-24",
+    "amount": "",
+    "shares": 0.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kwon David (Corp VP)",
+    "ticker": "ADP",
+    "side": "sell",
+    "date": "2026-07-30",
+    "reported": "2026-07-31",
+    "amount": "",
+    "shares": 0.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kwon David (Corp VP)",
+    "ticker": "ADP",
+    "side": "sell",
+    "date": "2026-07-30",
+    "reported": "2026-07-31",
+    "amount": "",
+    "shares": 0.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kwon David (Corp VP)",
+    "ticker": "ADP",
+    "side": "sell",
+    "date": "2026-07-30",
+    "reported": "2026-07-31",
+    "amount": "",
+    "shares": 0.0
    }
   ]
  },
  "history": [
+  {
+   "run": "2026-12-25 06:11 UTC",
+   "count": 14,
+   "by_source": {
+    "House Clerk PTR": 1,
+    "SEC Form 4": 13
+   },
+   "top_members": [
+    [
+     "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     5
+    ],
+    [
+     "Kwon David (Corp VP)",
+     4
+    ],
+    [
+     "Dwight Evans",
+     1
+    ],
+    [
+     "MANCHESTER KEITH S (Director)",
+     1
+    ],
+    [
+     "Gold Daniel Allen (Director)",
+     1
+    ],
+    [
+     "QVT Financial LP",
+     1
+    ],
+    [
+     "Michaud Brian L. (Executive VP)",
+     1
+    ]
+   ],
+   "rows": [
+    {
+     "source": "House Clerk PTR",
+     "member": "Dwight Evans",
+     "ticker": "NVDA",
+     "side": "sell",
+     "date": "2026-12-11",
+     "reported": "2026-12-23",
+     "amount": "$1,001 - $15,000",
+     "asset_type": "Stock"
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 1600.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 320.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 680.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 400.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-22",
+     "reported": "2026-12-23",
+     "amount": "",
+     "shares": 300.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "MANCHESTER KEITH S (Director)",
+     "ticker": "ROIV",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-22",
+     "amount": "$41,680,000",
+     "shares": 1000000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Gold Daniel Allen (Director)",
+     "ticker": "ROIV",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-22",
+     "amount": "$41,680,000",
+     "shares": 1000000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "QVT Financial LP",
+     "ticker": "ROIV",
+     "side": "sell",
+     "date": "2026-12-18",
+     "reported": "2026-12-22",
+     "amount": "$41,680,000",
+     "shares": 1000000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Michaud Brian L. (Executive VP)",
+     "ticker": "ADP",
+     "side": "sell",
+     "date": "2026-12-09",
+     "reported": "2026-12-10",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kwon David (Corp VP)",
+     "ticker": "ADP",
+     "side": "sell",
+     "date": "2026-08-20",
+     "reported": "2026-08-24",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kwon David (Corp VP)",
+     "ticker": "ADP",
+     "side": "sell",
+     "date": "2026-07-30",
+     "reported": "2026-07-31",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kwon David (Corp VP)",
+     "ticker": "ADP",
+     "side": "sell",
+     "date": "2026-07-30",
+     "reported": "2026-07-31",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kwon David (Corp VP)",
+     "ticker": "ADP",
+     "side": "sell",
+     "date": "2026-07-30",
+     "reported": "2026-07-31",
+     "amount": "",
+     "shares": 0.0
+    }
+   ]
+  },
   {
    "run": "2026-12-24 06:17 UTC",
    "count": 62,
@@ -22431,1430 +22128,6 @@
      "reported": "2026-06-15",
      "amount": "$260,730",
      "shares": 3000.0
-    }
-   ]
-  },
-  {
-   "run": "2026-12-09 05:39 UTC",
-   "count": 138,
-   "by_source": {
-    "House Clerk PTR": 4,
-    "SEC Form 4": 134
-   },
-   "top_members": [
-    [
-     "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     54
-    ],
-    [
-     "Kurtz George (Director, PRESIDENT AND CEO)",
-     25
-    ],
-    [
-     "Speiser Michael L (Director)",
-     7
-    ],
-    [
-     "Lee Chan Henry (SVP, General Counsel)",
-     6
-    ],
-    [
-     "Robinson Elliott (Director)",
-     5
-    ],
-    [
-     "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
-     4
-    ],
-    [
-     "Carol Devine Miller",
-     3
-    ],
-    [
-     "Knudsen Jeannette L (Chief Legal Officer)",
-     3
-    ]
-   ],
-   "rows": [
-    {
-     "source": "SEC Form 4",
-     "member": "Ohlgart Christiane (Chief Financial Officer)",
-     "ticker": "FTNT",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$7,740",
-     "shares": 43.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "GARRETT MARK (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 97824.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "GARRETT MARK (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$652,800",
-     "shares": 2176.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$112,840",
-     "shares": 403.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$3,632,440",
-     "shares": 12973.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$235,200",
-     "shares": 840.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$9,521,400",
-     "shares": 34005.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$235,200",
-     "shares": 840.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$235,200",
-     "shares": 840.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Speiser Michael L (Director)",
-     "ticker": "SNOW",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$235,200",
-     "shares": 840.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Zecher Linda Kay (Director)",
-     "ticker": "TENB",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$100,000",
-     "shares": 1767.721
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
-     "ticker": "BAC",
-     "side": "buy",
-     "date": "",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 1000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
-     "ticker": "BAC",
-     "side": "sell",
-     "date": "",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 1000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
-     "ticker": "BAC",
-     "side": "buy",
-     "date": "2026-07-12",
-     "reported": "2026-12-08",
-     "amount": "$22,173",
-     "shares": 1000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
-     "ticker": "BAC",
-     "side": "sell",
-     "date": "2026-07-12",
-     "reported": "2026-12-08",
-     "amount": "$21,995",
-     "shares": 1000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Megna Michael R (CHIEF ACCOUNTING OFFICER)",
-     "ticker": "KNSA",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 11419.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Leonard Justin L. (President &amp; COO)",
-     "ticker": "DRH",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$594,595",
-     "shares": 39508.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kurtz George (Director, PRESIDENT AND CEO)",
-     "ticker": "CRWD",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Weingarten Tomer (Director, President, CEO)",
-     "ticker": "S",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$1,284,062",
-     "shares": 39055.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Conder Keenan Michael (Chief Legal Officer &amp; Sec'y)",
-     "ticker": "S",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$275,323",
-     "shares": 8374.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "TOMASELLO ROBIN (Chief Accounting Officer)",
-     "ticker": "S",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$470,587",
-     "shares": 14313.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "deLorimier John A. (See Remarks)",
-     "ticker": "CON",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$366,158",
-     "shares": 8175.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Robinson Elliott (Director)",
-     "ticker": "HNGE",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Robinson Elliott (Director)",
-     "ticker": "HNGE",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Robinson Elliott (Director)",
-     "ticker": "HNGE",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Robinson Elliott (Director)",
-     "ticker": "HNGE",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Robinson Elliott (Director)",
-     "ticker": "HNGE",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 280.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 200.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 636.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 280.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 320.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Lee Chan Henry (SVP, General Counsel)",
-     "ticker": "ONC",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 848.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SMUCKER RICHARD K",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$2,806,838",
-     "shares": 20458.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SMUCKER RICHARD K",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$3,638,681",
-     "shares": 26521.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Knudsen Jeannette L (Chief Legal Officer)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 11522.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Knudsen Jeannette L (Chief Legal Officer)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 16294.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Knudsen Jeannette L (Chief Legal Officer)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 10227.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SMUCKER MARK T (Director, CEO, Chair of Board)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "",
-     "shares": 60611.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Ferguson Robert D (Chief Product Supply Officer)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$507,324",
-     "shares": 3786.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Ferguson Robert D (Chief Product Supply Officer)",
-     "ticker": "SJM",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-08",
-     "amount": "$569,098",
-     "shares": 4247.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "WOODFORD BRENT (EVP, Control, Fin Plan &amp; Tax)",
-     "ticker": "DIS",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-08",
-     "amount": "$317,520",
-     "shares": 2400.0
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Daniel Goldman",
-     "ticker": "TBLA",
-     "side": "sell",
-     "date": "2026-11-16",
-     "reported": "2026-12-07",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Carol Devine Miller",
-     "ticker": "CVX",
-     "side": "sell",
-     "date": "2026-11-02",
-     "reported": "2026-12-07",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Carol Devine Miller",
-     "ticker": "EOG",
-     "side": "sell",
-     "date": "2026-11-02",
-     "reported": "2026-12-07",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Carol Devine Miller",
-     "ticker": "SPGI",
-     "side": "buy",
-     "date": "2026-11-02",
-     "reported": "2026-12-07",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Mhatre Ravi (Director)",
-     "ticker": "RBRK",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 2117.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Mhatre Ravi (Director)",
-     "ticker": "RBRK",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 63.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "MARCHISOTTO KORY (See Remarks)",
-     "ticker": "ELF",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 10647.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "MARCHISOTTO KORY (See Remarks)",
-     "ticker": "ELF",
-     "side": "sell",
-     "date": "2026-12-04",
-     "reported": "2026-12-07",
-     "amount": "",
-     "shares": 12316.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "CAROLAN BRIAN (Chief Financial Officer)",
-     "ticker": "SAIL",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 60000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "HAGAN JAMES MALCOLM (Director)",
-     "ticker": "SAIL",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "$210,250",
-     "shares": 8410.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Mills Matt (President)",
-     "ticker": "SAIL",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 120000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Mills Matt (President)",
-     "ticker": "SAIL",
-     "side": "sell",
-     "date": "2026-12-03",
-     "reported": "2026-12-04",
-     "amount": "",
-     "shares": 120000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-02",
-     "amount": "",
-     "shares": 852042.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-12-01",
-     "reported": "2026-12-02",
-     "amount": "$58,000,000",
-     "shares": 1000000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-02",
-     "amount": "",
-     "shares": 392944.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-12-02",
-     "reported": "2026-12-02",
-     "amount": "",
-     "shares": 6086.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-17",
-     "reported": "2026-11-19",
-     "amount": "",
-     "shares": 32099.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-12",
-     "reported": "2026-11-16",
-     "amount": "",
-     "shares": 1809.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-13",
-     "reported": "2026-11-16",
-     "amount": "",
-     "shares": 9699.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-16",
-     "reported": "2026-11-16",
-     "amount": "",
-     "shares": 65464.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-30",
-     "reported": "2026-11-03",
-     "amount": "",
-     "shares": 20731.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-02",
-     "reported": "2026-11-03",
-     "amount": "",
-     "shares": 3267.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-11-03",
-     "reported": "2026-11-03",
-     "amount": "",
-     "shares": 14889.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-13",
-     "reported": "2026-10-15",
-     "amount": "$109,540,000",
-     "shares": 2000000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-08",
-     "reported": "2026-10-13",
-     "amount": "",
-     "shares": 119203.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-09",
-     "reported": "2026-10-13",
-     "amount": "",
-     "shares": 35300.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-09",
-     "reported": "2026-10-13",
-     "amount": "",
-     "shares": 23139.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-12",
-     "reported": "2026-10-13",
-     "amount": "",
-     "shares": 38377.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-05",
-     "reported": "2026-10-07",
-     "amount": "",
-     "shares": 15088.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-06",
-     "reported": "2026-10-07",
-     "amount": "",
-     "shares": 94570.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-10-07",
-     "reported": "2026-10-07",
-     "amount": "",
-     "shares": 58464.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-22",
-     "reported": "2026-09-24",
-     "amount": "",
-     "shares": 39937.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-23",
-     "reported": "2026-09-24",
-     "amount": "",
-     "shares": 24194.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-17",
-     "reported": "2026-09-21",
-     "amount": "",
-     "shares": 108977.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-18",
-     "reported": "2026-09-21",
-     "amount": "",
-     "shares": 96262.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-18",
-     "reported": "2026-09-21",
-     "amount": "",
-     "shares": 38822.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-21",
-     "reported": "2026-09-21",
-     "amount": "",
-     "shares": 21511.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-14",
-     "reported": "2026-09-16",
-     "amount": "",
-     "shares": 1025.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-15",
-     "reported": "2026-09-16",
-     "amount": "",
-     "shares": 4686.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-16",
-     "reported": "2026-09-16",
-     "amount": "",
-     "shares": 8772.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-08",
-     "reported": "2026-09-10",
-     "amount": "",
-     "shares": 58383.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-09",
-     "reported": "2026-09-10",
-     "amount": "",
-     "shares": 4585.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-10",
-     "reported": "2026-09-10",
-     "amount": "",
-     "shares": 4886.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-10",
-     "reported": "2026-09-10",
-     "amount": "",
-     "shares": 954.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-09-01",
-     "reported": "2026-09-03",
-     "amount": "",
-     "shares": 45428.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-26",
-     "reported": "2026-08-28",
-     "amount": "",
-     "shares": 76260.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-21",
-     "reported": "2026-08-25",
-     "amount": "",
-     "shares": 6963.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "O'Daniel Julie Marie (Chief Legal Officer)",
-     "ticker": "VVV",
-     "side": "sell",
-     "date": "2026-08-21",
-     "reported": "2026-08-24",
-     "amount": "$125,115",
-     "shares": 3700.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-18",
-     "reported": "2026-08-20",
-     "amount": "",
-     "shares": 64892.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-18",
-     "reported": "2026-08-20",
-     "amount": "",
-     "shares": 6.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-20",
-     "reported": "2026-08-20",
-     "amount": "",
-     "shares": 3107.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "SUGG LAURA A (Director)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-14",
-     "reported": "2026-08-18",
-     "amount": "",
-     "shares": 61180.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-13",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 38209.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-13",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 74866.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-14",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 10689.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-14",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 101098.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-14",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 373.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-17",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 134815.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-17",
-     "reported": "2026-08-17",
-     "amount": "",
-     "shares": 287.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Denny Jordan M. (Chief Accounting Officer)",
-     "ticker": "VVV",
-     "side": "buy",
-     "date": "2026-08-12",
-     "reported": "2026-08-14",
-     "amount": "$49,999",
-     "shares": 1506.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Byers Deborah L (Director)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-12",
-     "reported": "2026-08-13",
-     "amount": "",
-     "shares": 2739.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-10",
-     "reported": "2026-08-12",
-     "amount": "",
-     "shares": 40527.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-10",
-     "reported": "2026-08-12",
-     "amount": "",
-     "shares": 37947.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-11",
-     "reported": "2026-08-12",
-     "amount": "",
-     "shares": 57140.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-11",
-     "reported": "2026-08-12",
-     "amount": "",
-     "shares": 90376.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-12",
-     "reported": "2026-08-12",
-     "amount": "",
-     "shares": 84701.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "CONNELLY ELIZABETH H. (See Remarks)",
-     "ticker": "CDW",
-     "side": "sell",
-     "date": "2026-08-07",
-     "reported": "2026-08-11",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-03",
-     "reported": "2026-08-07",
-     "amount": "",
-     "shares": 2175.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-06",
-     "reported": "2026-08-07",
-     "amount": "",
-     "shares": 210552.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-06",
-     "reported": "2026-08-07",
-     "amount": "",
-     "shares": 24797.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "ISQ Global Fund II GP LLC; I Squared Capital, LLC; ISQ Holdings, LLC; Wahba Sadek; Bhandari Gautam (10% owner; 10% owner; 10% owner; 10% owner; 10% owner)",
-     "ticker": "KNTK",
-     "side": "sell",
-     "date": "2026-08-07",
-     "reported": "2026-08-07",
-     "amount": "",
-     "shares": 26550.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Caldwell Jonathan L. (Chief People Officer)",
-     "ticker": "VVV",
-     "side": "sell",
-     "date": "2026-06-25",
-     "reported": "2026-06-26",
-     "amount": "$114,040",
-     "shares": 2851.0
     }
    ]
   }
