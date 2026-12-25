@@ -266,6 +266,13 @@ select.qa-chip{padding:6px 12px;color:var(--inkLight)}
 .fd-av{width:28px;height:28px;border-radius:50%;background:var(--accentT);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 .pv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px}
 .pv-row:last-of-type{border-bottom:0}
+/* settings */
+.pf-l{border:1px solid var(--line);border-radius:16px;padding:0 14px;margin:0 0 14px} .pf-g{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:9px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer} .pf-g+.pf-g{border-top:1px solid var(--hair)}
+.pf-g svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--inkLight)} .pf-g .grow1,.pf-r .grow1{flex:1;min-width:0} .pf-g .grow1 b,.pf-r .grow1 b{display:block;font-size:15.5px;font-weight:600;overflow-wrap:anywhere} .pf-g .grow1 span,.pf-r .grow1 span{display:block;font-size:13px;line-height:1.4;color:var(--inkLight);margin-top:1px;overflow-wrap:anywhere} .pf-g i{font-style:normal;font-size:18px;color:var(--inkFade)} .pf-g em{font:600 12px/22px inherit;font-style:normal;font-size:12px;line-height:22px;min-width:22px;padding:0 6px;border-radius:99px;background:var(--accent);color:#fff;text-align:center}
+.sheet .pf-h{font-size:14px;font-weight:600;margin:20px 2px 8px} .sheet .pf-c .pf-h{margin:26px 0 2px} .pf-b{margin:-8px 0 6px -12px} .pf-p{color:var(--inkLight);font-size:14px;margin:-4px 0 6px} .pf-c>.muted.small{margin:12px 0 0}
+.pf-r{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 0;border-bottom:1px solid var(--hair)} .pf-r select{flex:none;max-width:56%;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--ink);font-size:16px;font-family:inherit} .pf-r .btn{flex:none}
+.pf-sw{flex:none;position:relative;width:52px;height:44px;padding:0;border:0;background:none;cursor:pointer} .pf-sw::before{content:"";position:absolute;left:0;top:6px;width:52px;height:32px;border-radius:99px;background:var(--line);transition:background-color .2s} .pf-sw i{position:absolute;left:3px;top:9px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .22s cubic-bezier(.3,.9,.4,1)} .pf-sw[aria-checked=true]::before{background:var(--green)} .pf-sw[aria-checked=true] i{transform:translateX(20px)}
+.pf-d{margin-top:18px} .pf-d summary{cursor:pointer;color:var(--red);font-size:15px;font-weight:600;min-height:44px;line-height:44px} .pf-d input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 .hdbtn{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--inkLight)}
 .hdbtn svg{width:16px;height:16px}
 @media (max-width:430px){ .thbtn{display:none !important} .navright{gap:6px} }   /* theme lives in Settings on small phones */ .hdbtn[aria-pressed="true"]{color:var(--accent);border-color:var(--accent)}
@@ -1672,7 +1679,7 @@ function qsItemsW(q){
   q = q.trim(); const Q = q.toLowerCase(), out = [];
   const pages = [["Overview", () => go("overview")], ["Budget", () => go("budget")], ["Accounts", () => go("accounts")], ["Spending report", () => { S.report = "spending"; go("reports"); }], ["Calendar", () => { S.report = "cal"; go("reports"); }],
     ["Subscriptions and scheduled", () => { S.report = "subs"; go("reports"); }], ["Letters", () => { S.report = "letters"; go("reports"); }], ["Forecast and what-ifs", () => { S.report = "fc"; go("reports"); }], ["Net worth", () => { S.report = "nw"; go("reports"); }]];
-  const acts = [["Add a transaction", () => openQuickAdd()], ["Schedule a payment", () => openScheduleSheet()], ["Can I afford it?", () => openAfford()], ["Import a file", () => openImport()], ["Settings", () => openSettings()], [hideOn() ? "Show amounts" : "Hide amounts", () => toggleHide()]];
+  const acts = [["Add a transaction", () => openQuickAdd()], ["Schedule a payment", () => openScheduleSheet()], ["Can I afford it?", () => openAfford()], ["Import a file", () => openImport()], ["Settings", () => openSettings("")], [hideOn() ? "Show amounts" : "Hide amounts", () => toggleHide()]];
   for (const [l, f] of pages) if (!Q || l.toLowerCase().includes(Q)) out.push({ g: "Go to", h: `<span>${esc(l)}</span>`, run: f });
   if (!S.meta || !S.meta.settings) return out;
   for (const [l, f] of acts) if (Q && l.toLowerCase().includes(Q)) out.push({ g: "Actions", h: `<span>${esc(l)}</span>`, run: f });
@@ -3328,45 +3335,65 @@ function promptSheet(title, label, value, cb){
     setTimeout(() => $("#p-in")?.focus(), 30);
   });
 }
-function openSettings(){
-  const curs = ["EUR","USD","GBP","CHF","BRL","CAD","AUD","JPY","SEK","NOK","DKK","PLN"];
-  const cur = S.meta?.settings?.currency || "EUR";
-  const ROLE = { owner: "Owner", editor: "Can edit", viewer: "Can view" };
-  const plansHtml = BACKEND === "supabase" && S.plan ? `<h3 style="margin-top:4px">Plans</h3>
-    <div class="pw-plans">${S.plans.map(p => `<button class="pw-plan${p.plan_id === S.plan.plan_id ? " on" : ""}" data-act="switchPlan" data-id="${esc(p.plan_id)}" aria-pressed="${p.plan_id === S.plan.plan_id}"><b>${esc(p.name)}</b><span>${ROLE[p.role] || esc(p.role)} · ${p.members} ${p.members === 1 ? "person" : "people"}</span></button>`).join("")}
-      <button class="pw-plan pw-new" data-act="newPlan"><b>New plan</b><span>A separate budget, e.g. for a household</span></button></div>
-    <div class="pv-row"><span><b>People in “${esc(S.plan.name)}”</b><span class="muted small"> · ${S.plan.members > 1 ? `shared with ${S.plan.members - 1}` : "only you"}</span></span><button class="btn sm" data-act="plOpen">${S.plan.role === "owner" ? "Share or manage" : "See"}</button></div>
-    <div class="pv-row"><span><b>Your account</b><span class="muted small"> · name, password, space, delete</span></span><button class="btn sm" data-act="meOpen">Open</button></div>
-    <div class="pv-row"><span><b>Purchases from Apple Pay</b><span class="muted small"> · ${window.Pay && Pay.on() ? "on" : "off"}</span></span><button class="btn sm" data-act="pyOpen">${window.Pay && Pay.on() ? "See" : "Set up"}</button></div>
-    ${S.me?.admin ? `<div class="pv-row"><span><b>Service</b><span class="muted small"> · ${S.me.messages ? `${S.me.messages} ${S.me.messages === 1 ? "message" : "messages"}` : "how full it is, backups"}</span></span><button class="btn sm${S.me.messages ? " primary" : ""}" data-act="svOpen">Open</button></div><div class="pv-row"><span><b>Who can use Phoenix</b><span class="muted small"> · ${S.adminWaiting ? `${S.adminWaiting} waiting` : "let people in"}</span></span><button class="btn sm${S.adminWaiting ? " primary" : ""}" data-act="adOpen">Open</button></div>` : ""}` : "";
-  const where = BACKEND === "supabase" ? `Signed in as <b>${esc(session?.email || "")}</b>. You're in <b>${esc(S.plan?.name || "")}</b>; only its members can open it.`
-    : S.mode === "cloud" ? `${S.userName ? `Signed in as <b>${esc(S.userName)}</b>. ` : ""}Your budget is saved in your private Phoenix space. Other people who open it can't read it, and you can't read theirs.` : "Preview mode: changes aren't saved.";
-  openSheet(`<h2>Settings</h2>
-    <p class="muted small" style="margin-top:-6px">${where}</p>${plansHtml}
-    ${S.meta ? `<div class="f2"><label class="f">Currency<select id="s-cur">${curs.map(c => `<option ${c===cur?"selected":""}>${c}</option>`).join("")}</select></label>
-    <label class="f">Theme<select id="s-theme"><option value="">Match my device</option><option value="dark" ${storedTheme()==="dark"?"selected":""}>Dark</option><option value="light" ${storedTheme()==="light"?"selected":""}>Light</option></select></label></div>
-    <h3 style="margin-top:6px">Display</h3>
-    <div class="f2"><label class="f">Text size<select id="s-text"><option value="">Standard</option><option value="large" ${DISP.text==="large"?"selected":""}>Larger</option></select></label>
-    <label class="f">Contrast<select id="s-contrast"><option value="">Standard</option><option value="more" ${DISP.contrast==="more"?"selected":""}>Higher</option></select></label>
-    <label class="f">Colours for up and down<select id="s-cb"><option value="">Green and red</option><option value="on" ${DISP.cb==="on"?"selected":""}>Blue and orange (colour-blind safe)</option></select></label>
-    <label class="f">Motion<select id="s-motion"><option value="">Match my device</option><option value="reduce" ${DISP.motion==="reduce"?"selected":""}>Reduce</option></select></label></div>
-    <div class="f2"><label class="f">Payday<select id="s-payday">${Array.from({length: 28}, (_, i) => i + 1).map(d => `<option value="${d}" ${payday() === d ? "selected" : ""}>${d === 1 ? "1st (calendar month)" : "the " + d + (d === 2 || d === 22 ? "nd" : d === 3 || d === 23 ? "rd" : d === 21 ? "st" : "th")}</option>`).join("")}</select></label>
-    <label class="f">Category icons<select id="s-icons"><option value="emoji">Emoji</option><option value="line" ${iconStyle() === "line" ? "selected" : ""}>Line icons</option></select></label></div>
-    <p class="muted small" style="margin:-6px 0 10px">Payday sets how many days “Safe to spend” and the weekly letter stretch your money over. Icons apply to everyone in this plan.</p>
-    <h3 style="margin-top:6px">Privacy</h3>
-    <div class="pv-row"><span><b>Face ID lock</b><span class="muted small"> · ${lockCfg() ? "on for this device" : "ask for Face ID when the app opens"}</span></span>${lockCfg() ? `<button class="btn sm" data-act="lockOff">Turn off</button>` : `<button class="btn sm primary" data-act="lockOn">Turn on</button>`}</div>
-    <div class="pv-row"><span><b>Hide amounts</b><span class="muted small"> · ${hideOn() ? "on" : "off"}; also the eye button at the top</span></span><button class="btn sm" data-act="hide">${hideOn() ? "Show" : "Hide"}</button></div>
-    <div class="pv-row"><span><b>Letter notifications</b><span class="muted small"> · ${pushIsOn() ? "on for this device" : isStandalone() ? "a notice when a letter is ready" : "open Phoenix from your Home Screen to turn on"}</span></span>${pushIsOn() ? `<button class="btn sm" data-act="pushOff">Turn off</button>` : `<button class="btn sm primary" data-act="pushOn">Turn on</button>`}</div>
-    <div class="pv-row"><span><b>What notifications say</b><span class="muted small"> · ${letterPrefs().quiet ? "only that a letter is ready" : "the category that moved most, never an amount"}</span></span><button class="btn sm" data-act="pushQuiet">${letterPrefs().quiet ? "Say more" : "Be discreet"}</button></div>
-    ${S.members && S.members.length > 1 ? `<div class="pv-row"><span><b>Split shared costs</b><span class="muted small"> · ${S.meta.split?.on ? "on: everyday costs split equally, with a running balance" : "who paid, who owes, settle up"}</span></span><button class="btn sm${S.meta.split?.on ? "" : " primary"}" data-act="splitToggle">${S.meta.split?.on ? "Turn off" : "Turn on"}</button></div>` : ""}
-    <h3 style="margin-top:6px">Letters</h3>
-    <p class="muted small" style="margin:-4px 0 8px">A short review of how it went, on the Overview until you've read it. Kept on this device.</p>
-    <div class="ltr-opts">${[["weekly","Weekly","every Monday: last week, safe to spend, what's coming"],["monthly","Monthly","on the 1st: the month that ended"],["quarterly","Quarterly","every 3 months: the bigger picture"]].map(([k,l,d]) => `<label class="row" style="gap:10px;padding:8px 0;min-height:40px"><input type="checkbox" id="s-ltr-${k}" ${letterPrefs()[k] ? "checked" : ""} style="width:20px;height:20px"><span><b>${l}</b> <span class="muted small">${d}</span></span></label>`).join("")}</div>
-    <h3 style="margin-top:6px">Your data</h3>
-    <div class="actions" style="justify-content:flex-start;margin-top:0"><button class="btn" data-act="import">Import a file</button><button class="btn" data-act="pvOpen">Who can see what</button><button class="btn" data-act="export">Back up (JSON)</button><button class="btn" data-act="exportCsv">Transactions (CSV)</button></div>
-    <div class="panel" style="margin-top:16px;border-color:color-mix(in srgb,var(--red) 40%,transparent)"><h3>Delete this plan's data</h3><p class="muted small">Removes every account, transaction, category and assignment in this plan, for all its members. Backups are kept for 30 days. Type DELETE to confirm.</p><div class="row"><input id="s-del" placeholder="DELETE" style="flex:1;min-width:0;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card)"><button class="btn danger" data-act="wipe">Delete everything</button></div></div>` : ""}
-    <div class="actions">${BACKEND === "supabase" ? `<button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button>` : ""}<button class="btn" data-act="cancel">Close</button>${S.meta ? `<button class="btn primary" data-act="saveSettings">Save</button>` : ""}</div>`);
+/* Settings: a short list of groups, each saying how it stands now, and one page per group. S.setPg is the open page ("" = the list).
+   Everything is saved the moment it changes (setApply), so there is no Save button to forget. */
+const ST_I = {
+  me: '<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.6-3.9 3.5-6 7.2-6s6.6 2.1 7.2 6"/>',
+  people: '<circle cx="9" cy="8.5" r="3.2"/><path d="M2.8 19.500c.500-3.4 3-5.2 6.2-5.200s5.7 1.8 6.2 5.200M15.8 5.600a3.2 3.2 0 0 1 0 5.800M18 14.700c1.9.700 3 2.3 3.3 4.8"/>',
+  budget: '<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+  look: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.500a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',
+  privacy: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.2 10.500V7.800a3.8 3.8 0 0 1 7.6 0v2.7"/>',
+  letters: '<rect x="3" y="5.5" width="18" height="13.5" rx="2.5"/><path d="m4 7.5 8 6 8-6"/>',
+  pay: '<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.8"/><path d="M10.5 18.300h3"/>',
+  data: '<path d="M12 3.500v11m0 0 4-4m-4 4-4-4M4.5 16v2.500a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V16"/>',
+  users: '<circle cx="10" cy="8.2" r="3.7"/><path d="M3 20c.600-3.9 3.3-6 7-6 1.3 0 2.5.300 3.5.800M18 14v6m-3-3h6"/>',
+  service: '<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="m12 15 3.5-5"/>' };
+const ordDay = d => d + (d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th");
+const CUR_N = { EUR: "Euro", USD: "US dollar", GBP: "British pound", CHF: "Swiss franc", BRL: "Brazilian real", CAD: "Canadian dollar", AUD: "Australian dollar", JPY: "Japanese yen", SEK: "Swedish krona", NOK: "Norwegian krone", DKK: "Danish krone", PLN: "Polish zloty" };
+function stSwitch(on, act, label, v){ return `<button class="pf-sw" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-act="${act}"${v ? ` data-v="${v}"` : ""}><i></i></button>`; }
+function stRow(t, sub, ctl){ return `<div class="pf-r"><span class="grow1"><b>${t}</b>${sub ? `<span>${sub}</span>` : ""}</span>${ctl}</div>`; }
+function stSel(key, opts, val, dis){ return `<select data-set="${key}" aria-label="${{ currency: "Currency", payday: "Payday", icons: "Category icons", theme: "Theme", text: "Text size", contrast: "Contrast", cb: "Up and down colours", motion: "Motion" }[key]}"${dis ? " disabled" : ""}>${opts.map(([v, l]) => `<option value="${v}"${String(v) === String(val) ? " selected" : ""}>${l}</option>`).join("")}</select>`; }
+function stList(){
+  const own = BACKEND === "supabase" && S.plan, L = letterPrefs(), on = [["weekly", "weekly"], ["monthly", "monthly"], ["quarterly", "quarterly"]].filter(([k]) => L[k]).map(x => x[1]), th = storedTheme(), cap = t => t[0].toUpperCase() + t.slice(1);
+  const line = (k, t, sub, act, hot) => `<button class="pf-g" ${act ? `data-act="${act}"` : `data-act="setPg" data-v="${k}"`}><svg viewBox="0 0 24 24" aria-hidden="true">${ST_I[k]}</svg><span class="grow1"><b>${t}</b><span>${sub}</span></span>${hot ? `<em>${hot}</em>` : ""}<i aria-hidden="true">›</i></button>`;
+  const set = S.meta?.settings || {}, extra = [DISP.text === "large" && "larger text", DISP.contrast === "more" && "higher contrast", DISP.cb === "on" && "blue and orange", DISP.motion === "reduce" && "less motion"].filter(Boolean);
+  const group = l => l.length ? `<div class="pf-l">${l.join("")}</div>` : "";
+  return `<h2>Settings</h2>` + (S.meta ? "" : `<p class="muted small">Preview mode: changes aren't saved.</p>`)
+    + group([own ? line("me", esc(S.userName || S.me?.name || "Your account"), esc(session?.email || "Name, password, delete account"), "meOpen") : "", own ? line("people", "Budgets and people", `${esc(S.plan.name)}, ${S.plan.members > 1 ? `shared with ${S.plan.members - 1}` : "only you"}`) : S.meta && S.members?.length > 1 ? line("people", "Budgets and people", `Shared with ${S.members.length - 1}`) : ""].filter(Boolean))
+    + (S.meta ? group([line("budget", "Your budget", `${CUR_N[set.currency || "EUR"] || esc(set.currency)}, payday on the ${ordDay(payday())}`), own ? line("pay", "Purchases from Apple Pay", window.Pay && Pay.on() ? "On" : "Not set up", "pyOpen") : "", line("letters", "Letters and notifications", `${on.length ? cap(on.length > 1 ? on.slice(0, -1).join(", ") + " and " + on.at(-1) : on[0]) : "No letters"}, notifications ${pushIsOn() ? "on" : "off"}`)].filter(Boolean)) : "")
+    + group([line("look", "Look", cap([th ? th : "matches your device", ...extra].join(", "))), line("privacy", "Privacy and lock", `Face ID ${lockCfg() ? "on" : "off"}, amounts ${hideOn() ? "hidden" : "shown"}`), S.meta ? line("data", "Your data", "Import, download or delete") : ""].filter(Boolean))
+    + (own && S.me?.admin ? `<h3 class="pf-h">Running Phoenix</h3>` + group([line("users", "Who can use Phoenix", S.adminWaiting ? "People are waiting" : "Let people in", "adOpen", S.adminWaiting), line("service", "Service", "How full it is, messages, backups", "svOpen", S.me.messages)]) : "")
+    + `<div class="actions">${BACKEND === "supabase" ? `<button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button>` : ""}<button class="btn" data-act="cancel">Close</button></div>`;
 }
+const ST_PG = {
+  people: ["Budgets and people", () => { const ROLE = { owner: "Owner", editor: "Can edit", viewer: "Can view" }, own = BACKEND === "supabase" && S.plan;
+    return (own ? `<div class="pw-plans">${S.plans.map(p => `<button class="pw-plan${p.plan_id === S.plan.plan_id ? " on" : ""}" data-act="switchPlan" data-id="${esc(p.plan_id)}" aria-pressed="${p.plan_id === S.plan.plan_id}"><b>${esc(p.name)}</b><span>${ROLE[p.role] || esc(p.role)}, ${p.members} ${p.members === 1 ? "person" : "people"}</span></button>`).join("")}
+      <button class="pw-plan pw-new" data-act="newPlan"><b>New budget</b><span>A separate one, for a household for example</span></button></div>` + stRow(`People in “${esc(S.plan.name)}”`, S.plan.members > 1 ? `Shared with ${S.plan.members - 1}` : "Only you", `<button class="btn sm" data-act="plOpen">${S.plan.role === "owner" ? "Share or manage" : "See"}</button>`) : "")
+      + (S.meta && S.members?.length > 1 ? stRow("Split shared costs", "Everyday costs are split equally, and you see who owes whom", stSwitch(S.meta.split?.on, "splitToggle", "Split shared costs")) : ""); }],
+  budget: ["Your budget", () => { const no = !canEdit(), set = S.meta.settings || {};
+    return stRow("Currency", "", stSel("currency", Object.entries(CUR_N).map(([k, n]) => [k, `${n} (${k})`]), set.currency || "EUR", no)) + stRow("Payday", "“Safe to spend” and the letter stretch your money until then", stSel("payday", Array.from({ length: 28 }, (_, i) => [i + 1, "The " + ordDay(i + 1)]), payday(), no)) + stRow("Category icons", S.members?.length > 1 ? "The same for everyone in this budget" : "", stSel("icons", [["emoji", "Emoji"], ["line", "Line icons"]], iconStyle(), no)) + (no ? `<p class="muted small">Only people who can edit this budget can change these.</p>` : ""); }],
+  letters: ["Letters and notifications", () => { const L = letterPrefs();
+    return `<p class="pf-p">A short review of how it went. It stays on the Overview until you've read it.</p>` + [["weekly", "Weekly", "Every Monday: last week and what's coming"], ["monthly", "Monthly", "On the 1st: the month that ended"], ["quarterly", "Quarterly", "Every 3 months: the bigger picture"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
+      + `<h3 class="pf-h">Notifications</h3>` + stRow("Tell me when a letter is ready", pushIsOn() || isStandalone() ? "On this device" : "Open Phoenix from your Home Screen to turn this on", stSwitch(pushIsOn(), pushIsOn() ? "pushOff" : "pushOn", "Tell me when a letter is ready")) + stRow("Name the category that moved most", "Never an amount. Turn it off to hear only that a letter is ready", stSwitch(!L.quiet, "pushQuiet", "Name the category that moved most")); }],
+  look: ["Look", () => stRow("Theme", "", stSel("theme", [["", "Match my device"], ["light", "Light"], ["dark", "Dark"]], storedTheme() || "")) + stRow("Text size", "", stSel("text", [["", "Standard"], ["large", "Larger"]], DISP.text || "")) + stRow("Contrast", "", stSel("contrast", [["", "Standard"], ["more", "Higher"]], DISP.contrast || "")) + stRow("Up and down", "Blue and orange is easier to tell apart if you're colour-blind", stSel("cb", [["", "Green and red"], ["on", "Blue and orange"]], DISP.cb || "")) + stRow("Motion", "", stSel("motion", [["", "Match my device"], ["reduce", "Less"]], DISP.motion || "")) + `<p class="muted small">These are for this device only.</p>`],
+  privacy: ["Privacy and lock", () => stRow("Face ID lock", "Asks for your face when the app opens on this device", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Face ID lock")) + stRow("Hide amounts", "The eye at the top does the same", stSwitch(hideOn(), "hide", "Hide amounts")) + stRow("Who can see what", "And how your data is looked after", `<button class="btn sm" data-act="pvOpen">Read</button>`)],
+  data: ["Your data", () => stRow("Import a file", "From your bank, YNAB or a Phoenix backup", `<button class="btn sm" data-act="import">Choose</button>`) + stRow("Everything", "A full copy you can bring back later (JSON)", `<button class="btn sm" data-act="export">Download</button>`) + stRow("Transactions", "For Excel or Numbers (CSV)", `<button class="btn sm" data-act="exportCsv">Download</button>`)
+    + `<details class="pf-d"><summary>Delete this budget's data</summary><p class="muted small">Removes every account, transaction and category in this budget, for everyone in it. Backups are kept for 30 days. Type DELETE to confirm.</p><div class="row"><input id="s-del" placeholder="DELETE" aria-label="Type DELETE to confirm" autocomplete="off"><button class="btn danger" data-act="wipe">Delete everything</button></div></details>`] };
+function openSettings(pg){
+  if (pg !== undefined) S.setPg = pg; if (!ST_PG[S.setPg] || !S.meta && S.setPg !== "look" && S.setPg !== "privacy") S.setPg = "";
+  const p = ST_PG[S.setPg], html = p ? `<button class="btn ghost sm pf-b" data-act="setPg" data-v="">‹ Settings</button><h2>${p[0]}</h2><div class="pf-c">${p[1]()}</div><div class="actions"><span class="muted small" style="margin-right:auto;align-self:center">Saved as you change it</span><button class="btn" data-act="cancel">Close</button></div>` : stList();
+  const open = $("#layer .sheet.pf"); if (open){ const y = pg === undefined ? open.scrollTop : 0; open.innerHTML = html; open.scrollTop = y; if (pg !== undefined) open.querySelector(p ? ".pf-b" : ".pf-g")?.focus({ preventScroll: true }); return; }
+  openSheet(html, el => el.classList.add("pf"));
+}
+V26.setPg = (id, v) => openSettings(v || "");
+V26.ltrToggle = (id, v) => { const p = letterPrefs(); p[v] = !p[v]; setLetterPrefs(p); pushSyncPrefs(); openSettings(); render(); };
+function setApply(k, v){
+  if (k === "theme"){ if (v) setTheme(v); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } }
+  else if (["text", "contrast", "cb", "motion"].includes(k)) setDisplay({ ...DISP, [k]: v });
+  else { S.meta.settings[k] = k === "payday" ? Number(v) || 1 : v; save("meta"); invalidate(); }
+  render();
+}
+document.addEventListener("change", e => { const k = e.target.dataset?.set; if (k) setApply(k, e.target.value); });
 async function offerDownload(filename, data){
   if (window.claude && window.claude.use){
     try { const dl = await window.claude.use("downloads"); if (dl){ await dl.save({filename, data}); return; } }
@@ -4015,7 +4042,7 @@ document.addEventListener("click", e => {
   switch (act){
     case "tab": go(v); break;
     case "theme": setTheme(v); break;
-    case "settings": openSettings(); break;
+    case "settings": openSettings(""); break;
     case "cancel": closeSheet(); break;
     case "month": S.month = addMonths(S.month, Number(v)); render(); break;
     case "gotoMonth": S.month = v; if (S.view !== "budget") go("budget"); else render(); break;
@@ -4045,7 +4072,7 @@ document.addEventListener("click", e => {
     case "lockOn": lockEnable().then(() => openSettings()); break;
     case "lockOff": lockDisable(); openSettings(); break;
     case "unlock": unlock(); break;
-    case "hide": toggleHide(); break;
+    case "hide": toggleHide(); if ($("#layer .sheet.pf")) openSettings(); break;
     case "pushOn": pushEnable(); break;
     case "pushOff": pushDisable(); break;
     case "mcLetter": closeSheet(); openLetter("monthly"); break;
@@ -4107,7 +4134,6 @@ document.addEventListener("click", e => {
     case "wiClear": S.meta.whatif = []; save("meta"); render(); break;
     case "wiType": { const d = S.wiDraft, T = WI_TYPES[v]; d.type = v; d.unit = T.unit === "eur" ? "eur" : "pct"; d.pct = T.unit === "eur" ? 0 : T.def; d.amount = T.unit === "eur" ? T.def * 100 : 0; if (v === "oneoff") d.months = null; S.wiPaint && S.wiPaint(); break; }
     case "wiSave": wiSave(); break;
-    case "saveSettings": { S.meta.settings.payday = Number($("#s-payday").value) || 1; S.meta.settings.icons = $("#s-icons").value; setLetterPrefs({ ...letterPrefs(), weekly: $("#s-ltr-weekly").checked, monthly: $("#s-ltr-monthly").checked, quarterly: $("#s-ltr-quarterly").checked }); pushSyncPrefs(); setDisplay({ text: $("#s-text").value, contrast: $("#s-contrast").value, cb: $("#s-cb").value, motion: $("#s-motion").value }); S.meta.settings.currency = $("#s-cur").value; const th = $("#s-theme").value; if (th) setTheme(th); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } save("meta"); closeSheet(); render(); break; }
     case "export": offerDownload("phoenix-wealth.json", JSON.stringify({meta: S.meta, assign: S.assign, tx: S.tx, moves: S.moves || []}, null, 2)); break;
     case "exportCsv": {
       const rows = [["Date","Account","Payee","Category","Memo","Amount","Cleared"]];
