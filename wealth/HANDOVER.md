@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.17 · 25 Dec 2026 · A shorter Overview, our own words, link previews
+## v2.17 · 25 Dec 2026 · A shorter Overview, our own words, link previews  (live 25 Dec)
 - **Overview** (`overviewView`): the headline, two figures (in your accounts, left to plan), Apple Pay purchases if any wait, what to do now, the letter, the next 90 days. The rest is one line each under "Everything else". Computers keep four figures (`.ov-w`), phones get the last two as lines (`.ov-n`). About two phone screens instead of more than four.
 - **Two new pages** opened from there: `#goals` and `#latest` (last 40 transactions, and what others added). `SUBS` keeps Overview lit in the menu.
 - **Month-end sweep and shared costs** are now lines in "What to do now" (`sweepInfo`, `splitMine`); when you're owed money it's a line under "Everything else" (`spOpen`).
