@@ -12,9 +12,9 @@ async def main():
       await pg.route("**/*google*",lambda r:r.abort())
       await pg.goto("http://localhost:8765/index.html?demo&embed#overview"); await pg.clock.run_for(900); await pg.evaluate(SETUP); await pg.clock.run_for(1500); return pg
     pg=await page(390,844,3)
-    await pg.evaluate("()=>[...document.querySelectorAll('#pxnav *')].filter(e=>e.children.length===0&&e.textContent.trim()==='Preview').forEach(e=>e.style.visibility='hidden')"); await pg.screenshot(path="/home/claude/lp2/out/overview.png")
+    await pg.evaluate("()=>[...document.querySelectorAll('#pxnav *')].filter(e=>e.children.length===0&&e.textContent.trim()==='Preview').forEach(e=>e.style.visibility='hidden')"); await pg.evaluate("()=>{ PY.list=[]; tidyList().forEach(x=>{x.t.dupOk=x.t.refundOk=1}); invalidate(); render(); const k=document.querySelector('#bdBtn'); k.hidden=true; k.closest('nav,header')?.classList.remove('bd-on'); document.documentElement.classList.remove('bd-on'); document.body.classList.remove('bd-on'); }"); await pg.clock.run_for(900); await pg.screenshot(path="/home/claude/lp2/out/overview.png")
     await pg.screenshot(path="/home/claude/lp2/out/full.png",full_page=True)
-    F=await pg.evaluate('''()=>({r9:r9Card(),life:lifeCard(),settle:settleCard(),feed:feedCard(),goals:goalsCard(),todo:todoCard()})''')
+    F=await pg.evaluate('''()=>({r9:r9Card(),life:lifeCard(),feed:feedCard(),goals:goalsCard(),todo:todoCard()})''')
     await pg.evaluate('''()=>{ stageAct(["ppOpen"]) }'''); await pg.clock.run_for(1500)
     F["pay"]=await pg.evaluate('''()=>document.querySelector(".sheet").innerHTML'''); await pg.screenshot(path="/home/claude/lp2/out/pay.png")
     await pg.evaluate('''()=>{ stageAct(null); goalSheet(S.meta.cats.find(c=>c.name==="Two weeks by the sea").id) }'''); await pg.clock.run_for(1500)

@@ -37,10 +37,10 @@ function pyInfo(p){
 }
 function pyCardHtml(){
   if (!PY.list.length || !pyHere() || !canEdit() || !accts().length) return "";
-  const l = PY.list.map(pyInfo), ok = l.filter(x => x.ready).length, show = l.slice(0, PY.all ? 300 : 4);
+  const l = PY.list.map(pyInfo), ok = l.filter(x => x.ready).length, show = l.slice(0, PY.all ? 300 : l.length === 3 ? 3 : 2);
   return `<section class="panel py" aria-label="Purchases from Apple Pay"><div class="py-h"><span class="grow1"><h2 class="ov-h">From Apple Pay</h2><span class="muted small">${l.length} ${l.length === 1 ? "purchase" : "purchases"} waiting</span></span>${ok ? `<button class="btn primary" data-act="pyAddAll">${ok === l.length ? ok === 1 ? "Add it" : `Add all ${ok}` : `Add ${ok}`}</button>` : ""}</div>
     ${show.map(x => `<button class="py-r" data-act="pyEdit" data-id="${esc(x.p.id)}">${x.cat ? emo(cat(x.cat)) : `<span class="py-q" aria-hidden="true">?</span>`}<span class="grow1"><b>${esc(x.name || "Unknown shop")}</b><span>${x.need ? `<em>${esc(x.need)}</em>, ` : x.cat ? esc(cat(x.cat).name) + ", " : ""}${esc(x.when)}</span></span><b class="py-a">${x.cents ? money(x.cents) : x.foreign ? esc(x.p.amount) : "–"}</b></button>`).join("")}
-    ${l.length > 4 ? `<button class="btn ghost sm" data-act="pyMore">${PY.all ? "Show less" : `${l.length - 4} more`}</button>` : ""}</section>`;
+    ${l.length > 3 ? `<button class="btn ghost sm" data-act="pyMore">${PY.all ? "Show less" : `${l.length - 2} more`}</button>` : ""}</section>`;
 }
 V26.pyMore = () => { PY.all = !PY.all; render(); };
 function pyPut(x, o = {}){

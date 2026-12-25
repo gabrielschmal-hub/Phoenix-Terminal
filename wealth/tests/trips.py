@@ -37,7 +37,7 @@ async def main():
                 async with lock: st, out = pg.rpc(fn, json.loads(r.request.post_data or "{}"), who if signed else None)
                 await r.fulfill(status=st, body=json.dumps(out), content_type="application/json")
             await g.route(lambda u: "localhost" not in u and "supabase.co" not in u, lambda r: r.abort()); await g.route("**/*.supabase.co/**", h_)
-            await g.goto("http://localhost:8765/index.html#" + start, wait_until="commit"); return c, g
+            await g.goto(start if start.startswith("http") else "http://localhost:8765/index.html#" + start, wait_until="commit"); return c, g
         async def signin(g, who):
             await g.wait_for_selector("#au-email"); await g.fill("#au-email", who[1]); await g.fill("#au-pw", "long enough"); await g.click('[data-act="auth"][data-v="signin"]'); await g.wait_for_function("S.mode==='cloud'")
         # Bea signs in with a plan that has 1,000.00 in it
@@ -58,7 +58,8 @@ async def main():
         await add(a, "Villa", "640"); t = await a.inner_text("#app"); check("640 split three ways: I'm owed the other two parts", "€426.6" in t, t)
         link = pg.q("select link from wealth.trips;"); tid = pg.q("select id from wealth.trips;")
         # Paolo has only the link
-        cp, g = await person(None, start="t=" + link); await g.wait_for_selector(".tp-join h1"); t = await g.inner_text("#app"); check("the link asks which name is his, without showing expenses", "Sardinia" in t and "Paolo" in t and "Villa" not in t and "640" not in t, t)
+        url = await a.evaluate("tpUrl(TP.t)"); check("the link he shares goes through the page with the preview", url == "http://localhost:8765/t#t=" + link, url)
+        cp, g = await person(None, start=url); await g.wait_for_selector(".tp-join h1"); check("and lands in the app, with one page in the history", g.url.startswith("http://localhost:8765/#t") or g.url.startswith("http://localhost:8765/#trip"), g.url); t = await g.inner_text("#app"); check("the link asks which name is his, without showing expenses", "Sardinia" in t and "Paolo" in t and "Villa" not in t and "640" not in t, t)
         check("no budget screens for a guest", not await g.is_visible("#pxlinks") and not await g.is_visible(".navright"))
         await g.click('[data-act=tpJoin]:has-text("Paolo")'); await g.wait_for_selector(".tp-e"); t = await g.inner_text("#app"); check("he sees the villa and what he owes", "Villa" in t and "€213.3" in t and "Bea paid" in t, t)
         check("nothing about anyone's budget reaches him", not ({"pw_my_plans", "pw_load", "pw_sync", "pw_trips"} & set(g.calls)) and "Bea home" not in t, g.calls)

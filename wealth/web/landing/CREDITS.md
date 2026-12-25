@@ -16,3 +16,5 @@
 | milan, milan-p | Piazza Gae Aulenti, Milan | Budgie Backgrounds, `piazza-gae-aulenti.jpg` | CC0 |
 | rome, rome-p | Colosseum | Budgie Backgrounds, `roman-colosseum.jpg` | CC0 |
 | ui-*, trip-* | The app with the sample household; neutral shop names. The pier in trip-*: Budgie/elementary wallpapers | own | own |
+
+`share.jpg` and `share-trip.jpg` (shown when a link is shared) are made from `hike.webp` and `rome.webp` by `tests/landing_build/share.py`.

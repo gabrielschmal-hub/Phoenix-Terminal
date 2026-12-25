@@ -263,7 +263,7 @@ V26.tpJoin = async (id, v, e, el) => {
   try { const r = await tpCall("pw_trip_join", { p_link: TP.link, p_person: id || null, p_name: n }); if (r.key){ const k = tpStore(TP_KEYS, {}); k[r.trip] = { key: r.key }; tpKeep(TP_KEYS, k); if (!tpStore(TP_KEYS, {})[r.trip]) toast("This browser doesn't keep data, so you'll have to pick your name again next time"); } TP.link = TP.peek = null; location.replace("#trip/" + r.trip); }
   catch (x){ el.disabled = false; toast(tpErr(x)); }
 };
-const tpUrl = t => location.origin + location.pathname.replace(/index(\.html)?$/, "") + "#t=" + t.link;
+const tpUrl = t => location.origin + location.pathname.replace(/index(\.html)?$/, "") + "t#t=" + t.link   /* t.html: a preview about trips, then straight on to the app */;
 async function tpSend(text, url){
   if (navigator.share && innerWidth < 1000) try { await navigator.share({ text: url ? `${text} ${url}` : text }); return; } catch (e){ if (e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url ? `${text} ${url}` : text); toast("Copied. Paste it to your friends."); } catch (_){ openSheet(`<h2>Send them this</h2><p style="user-select:text;-webkit-user-select:text;overflow-wrap:anywhere">${esc(text)} ${esc(url || "")}</p><div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`); }

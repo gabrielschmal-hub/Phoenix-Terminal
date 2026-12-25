@@ -1,6 +1,7 @@
 # Feature checks for v2.3 on sample data (no account needed). Usage: python3 features.py
 import asyncio, pathlib, sys
 from playwright.async_api import async_playwright
+ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = (pathlib.Path(__file__).resolve().parent.parent / "web" / "index.html").as_uri()
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/pw-feat"); OUT.mkdir(exist_ok=True)
 fails, passes = [], []
@@ -62,7 +63,7 @@ async def main():
         await pg.evaluate("S.meta.whatif = []; render()")
         # spacing on Overview: every block at least 16px apart
         await pg.evaluate("go('overview')"); await pg.wait_for_timeout(300)
-        gaps = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#app .ltr-card, #app .ov-now, #app .ov-2')]; const r = els.map(e => e.getBoundingClientRect());
+        gaps = await pg.evaluate("""(() => { const els = [...document.querySelectorAll('#app .ov-now, #app .ov-c>*, #app .r9, #app .mr-l')].filter(e => e.offsetParent); const r = els.map(e => e.getBoundingClientRect());
           const g = []; for (let i = 1; i < r.length; i++) g.push(Math.round(r[i].top - r[i-1].bottom)); return g; })()""")
         check("overview blocks are 16px apart", all(x >= 15 for x in gaps), str(gaps))
         # v2.5 spending filter + tap-through
@@ -136,7 +137,7 @@ async def main():
         check("hide amounts masks numbers", "••••" in body and "€2,850" not in body)
         await pg.screenshot(path=str(OUT / "hidden.png")); await pg.click("#hdBtn")
         # 13 icons
-        await pg.evaluate("S.meta.settings.icons = 'line'; render()"); check("line icons render", await pg.locator(".ic-line svg").count() > 3)
+        await pg.evaluate("S.meta.settings.icons = 'line'; go('budget')"); await pg.wait_for_timeout(200); check("line icons render", await pg.locator(".ic-line svg").count() > 3)
         await pg.evaluate("go('budget')"); await pg.wait_for_timeout(300)
         await pg.screenshot(path=str(OUT / "icons-line.png"))
         # ---------- v2.6 ----------
@@ -175,7 +176,7 @@ async def main():
         # goals
         r = await pg.evaluate("""(() => { const g = goalPlan(250000, 0, addMonths(curMonth(), 4), 0), room = goalRoom(); return [g.n, g.per, goalJudge(room * 2, room * 10, 'x').k, goalJudge(100, 1000, 'x').k] })()"""); check("goals: months and amount, and an honest no", r == [5, 50000, "no", "ok"], str(r))
         await pg.evaluate("V26.goNew()"); await pg.fill("#go-n", "Japan"); await pg.fill("#go-a", "2500"); await pg.wait_for_timeout(100); check("goal sheet gives a verdict", "a month for" in await pg.inner_text("#go-o")); await pg.click('[data-act="goSave"]'); await pg.wait_for_timeout(200)
-        check("the goal shows on the Overview", "Japan" in await pg.inner_text(".go") and await pg.evaluate("cats().find(c => c.name === 'Japan').target.type") == "bydate")
+        await pg.wait_for_selector(".go"); check("a new goal opens the goals page", "Japan" in await pg.inner_text(".go") and await pg.evaluate("cats().find(c => c.name === 'Japan').target.type") == "bydate")
         # essentials
         r = await pg.evaluate("(() => { const a = lifestyle(); const g = cats().find(c => c.name === 'Gym'); const e0 = isEss(g); g.ess = true; invalidate(); const b = lifestyle(); return [e0, b.ess > a.ess, Math.round(a.ess + a.opt) === Math.round(b.ess + b.opt), b.mEss < a.mEss, a.mEss > a.mAll] })()"); check("essential tag changes the months covered, not the total", r == [False, True, True, True, True], str(r))
         # renewals and life events
@@ -196,8 +197,10 @@ async def main():
           const l = allTx().filter(t => !t.xfer); l.forEach((t, i) => { t.by = i % 2 ? 'u2' : 'u1'; t.ts = i; });
           S.meta.split = { on: true, since: '2000-01-01', settle: [] }; invalidate(); render(); }""")
         body = await pg.text_content("#app")
-        check("activity feed shows the other member", "Ana added" in body)
-        check("split card shows a balance", "Shared costs" in body)
+        check("the Overview says what others added", "added by Ana" in body or "added by others" in body, body[-900:]); check("shared costs show a balance", "Shared costs" in body)
+        await pg.click('.mr:has-text("Latest transactions")'); await pg.wait_for_timeout(200); body = await pg.text_content("#app"); check("the latest page shows the other member", "Ana added" in body and "Latest transactions" in body); check("and Overview stays lit in the menu", (await pg.inner_text("#pxlinks a.on")).strip() == "Overview"); await pg.click('[data-act="tab"][data-v="overview"]'); await pg.wait_for_timeout(200)
+        await pg.evaluate("(()=>{const l=allTx().filter(t=>!t.xfer);l.forEach(t=>t.by='u1');invalidate();render()})()"); check("someone who paid more is owed", "You're owed" in await pg.inner_text(".mr-l")); await pg.click('.mr:has-text("Shared costs")'); t = await pg.inner_text(".sheet"); check("and sees who owes", "You are owed" in t and "Ana owes" in t, t); await pg.evaluate("closeSheet()")
+        await pg.evaluate("(()=>{const l=allTx().filter(t=>!t.xfer);l.forEach(t=>t.by='u2');invalidate();S.todoAll=true;render()})()"); check("someone who owes gets a button to settle", await pg.locator('.nx-i:has-text("You owe Ana") [data-act="settleUp"]').count() == 1); await pg.click('.nx-i:has-text("You owe Ana") [data-act="settleUp"]'); await pg.wait_for_timeout(150); check("settling clears it", "all square" in await pg.inner_text(".mr-l")); await pg.evaluate("S.todoAll=false;render()")
         await pg.screenshot(path=str(OUT / "shared.png"), full_page=True)
         bal = await pg.evaluate("Object.values(splitBalances()).reduce((a,b)=>a+b,0)"); check("split balances sum to zero", abs(bal) < 1, str(bal))
         for e in errs: fails.append("console: " + e)
@@ -205,10 +208,10 @@ async def main():
         # 7 sweep (30 Dec) and 14 month close (2 Jan)
         ctx, pg, errs = await page(b, when="2026-12-30T10:00:00+01:00")
         await pg.evaluate("setAssigned(curMonth(), cats().find(c => c.name === 'Groceries').id, 70000); render()"); await pg.wait_for_timeout(200)
-        check("month-end sweep appears on 30 Dec", await pg.locator(".sw-card").count() == 1)
+        await pg.evaluate("S.todoAll=true;render()"); sw = pg.locator('[data-act="sweepOpen"]'); check("month-end sweep appears on 30 Dec", await sw.count() == 1)
         await pg.screenshot(path=str(OUT / "sweep.png"))
-        if await pg.locator(".sw-card").count():
-            await pg.click('[data-act="sweepGo"]'); await pg.wait_for_timeout(200)
+        if await sw.count():
+            await sw.click(); await pg.wait_for_timeout(200); await pg.click('[data-act="sweepGo"]'); await pg.wait_for_timeout(200)
             left = await pg.evaluate("everydayCats().reduce((s,c)=>s+Math.max(0,budgetFor(curMonth()).rows[c.id].available),0)"); check("sweep empties everyday categories", left == 0, str(left))
         for e in errs: fails.append("console: " + e)
         await ctx.close()
@@ -237,6 +240,26 @@ async def main():
         await pg.click('[data-act="unlock"]'); await pg.wait_for_timeout(500)
         check("the app answers taps while the lock screen fades", await pg.evaluate("!document.elementFromPoint(195, 400).closest('#lk') && getComputedStyle(document.querySelector('#app')).visibility === 'visible'")); await pg.wait_for_timeout(1000)
         check("unlock opens the app", await pg.locator("#lk").count() == 0)
+        for e in errs: fails.append("console: " + e)
+        await ctx.close()
+        # v2.17: a shorter Overview, the open report in view, our own words, link previews
+        ctx, pg, errs = await page(b, when="2027-01-12T09:00:00+01:00"); await pg.set_viewport_size({"width": 393, "height": 852}); await pg.evaluate("PY.list=[]; go('overview'); render()"); await pg.wait_for_timeout(300)
+        h = await pg.evaluate("document.querySelector('.pxfoot').getBoundingClientRect().bottom + scrollY - (document.querySelector('.banner')?.offsetHeight||0)"); check("the Overview is about two phone screens", h < 852 * 2.2, str(h))
+        check("what to do now starts on the first screen", await pg.evaluate("document.querySelector('.nx').getBoundingClientRect().top < 500"))
+        for w in (393, 320):
+            await pg.set_viewport_size({"width": w, "height": 852})
+            for k in ("spending", "cal", "subs", "letters", "iv", "nw", "fc"):
+                await pg.evaluate(f"S.report='{k}'; go('reports')"); await pg.wait_for_timeout(650); q = await pg.evaluate("(()=>{const b=document.querySelector('.rp-t').getBoundingClientRect(),o=document.querySelector('.rp-t [aria-pressed=true]').getBoundingClientRect();return [o.left-b.left,b.right-o.right]})()"); check(f"{k} is in view in the strip at {w}", min(q) >= -1, str(q))
+        await pg.click('.rp-t [data-v="nw"]'); await pg.wait_for_timeout(700); check("tapping a tab keeps it in view", await pg.evaluate("(()=>{const o=document.querySelector('.rp-t [data-v=nw]').getBoundingClientRect();return o.left>=0&&o.right<=innerWidth})()"))
+        seen = ""
+        for v in ("overview", "budget", "accounts", "goals", "latest"): await pg.evaluate(f"go('{v}')"); await pg.wait_for_timeout(200); seen += await pg.inner_text("#app")
+        for a in ("ppOpen", "autoOpen", "newTx"): await pg.evaluate(f"(()=>{{go('budget');const b=document.createElement('button');b.dataset.act='{a}';document.body.append(b);b.click();b.remove()}})()"); await pg.wait_for_timeout(300); seen += await pg.inner_text(".sheet") if await pg.locator(".sheet").count() else ""; await pg.evaluate("closeSheet()")
+        import re as _re; bad = _re.findall(r"(?i)[^\n]*(?:ready to assign|\bassign(?:ed|s)?\b|has a job|a job,|funded)[^\n]*", seen); check("no borrowed words on the main screens", not bad, str(bad[:4]))
+        await pg.evaluate("(()=>{const a=accts().find(x=>x.type==='checking');putTx({id:'zz',date:today(),account:a.id,amount:12345678,payee:'Test',cat:'rta',cleared:true});go('overview');render()})()")
+        for w in (393, 375, 320): await pg.set_viewport_size({"width": w, "height": 852}); await pg.wait_for_timeout(120); check(f"six-figure amounts fit at {w}", await pg.evaluate("[...document.querySelectorAll('.ov-m')].filter(e=>e.offsetParent).every(e=>{const r=document.createRange();r.selectNodeContents(e.querySelector('.ov-b'));return r.getBoundingClientRect().right<=e.getBoundingClientRect().right-4})&&document.documentElement.scrollWidth<=innerWidth"))
+        head = (ROOT / "web/index.html").read_text().split("<style>")[0]; trip = (ROOT / "web/t.html").read_text()
+        for n, x, img in (("main link", head, "share.jpg"), ("trip invitation", trip, "share-trip.jpg")): check(f"the {n} has a preview", all(k in x for k in ("og:title", "og:description", "og:image", img)) and 20000 < (ROOT / "web/landing" / img).stat().st_size < 300000)
+        await pg.goto((ROOT / "web/t.html").as_uri() + "#t=" + "a" * 32, wait_until="commit"); await pg.wait_for_timeout(900); check("a trip invitation goes straight on to the app with its key", pg.url.endswith("/web/#t=" + "a" * 32), pg.url)
         for e in errs: fails.append("console: " + e)
         await ctx.close(); await b.close()
     print(f"{len(passes)} passed, {len(fails)} failed"); [print("  FAIL", f) for f in fails]

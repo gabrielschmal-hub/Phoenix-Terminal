@@ -126,6 +126,15 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.17 · 25 Dec 2026 · A shorter Overview, our own words, link previews
+- **Overview** (`overviewView`): the headline, two figures (in your accounts, left to plan), Apple Pay purchases if any wait, what to do now, the letter, the next 90 days. The rest is one line each under "Everything else". Computers keep four figures (`.ov-w`), phones get the last two as lines (`.ov-n`). About two phone screens instead of more than four.
+- **Two new pages** opened from there: `#goals` and `#latest` (last 40 transactions, and what others added). `SUBS` keeps Overview lit in the menu.
+- **Month-end sweep and shared costs** are now lines in "What to do now" (`sweepInfo`, `splitMine`); when you're owed money it's a line under "Everything else" (`spOpen`).
+- **Reports**: the strip follows the open tab (`rpTabs`). Before, Cash flow, Net worth and Forecast were off screen.
+- **Words**: "Left to plan" (was "Ready to assign"), "Set aside" (was "Assigned"), "Left" (was "Available"), "Fill in" (was "Auto-assign"), "Covered" (was "Funded"), "Income" for money that comes in. Don't bring YNAB's words back; `tests/features.py` checks it. The YNAB import still reads their column names. Names inside the code (`rta`, `assign`) are unchanged, and so is every calculation.
+- **Link previews**: `index.html` has its own picture and text. Trip invitations are now `/t#t=<key>`: `web/t.html` holds the preview and passes straight on to the app. The key stays behind the `#`, so it never reaches a server. Old `/#t=` links still work. Pictures: `web/landing/share.jpg`, `share-trip.jpg`, made by `tests/landing_build/share.py`. **When the address changes, change it in `index.html`, `t.html` and the five pages.**
+- Website: the phone on the first screen, the payday panel and one label in the Payday film were redone to match.
+
 ## v2.16 · 24 Dec 2026 · A first visit starts with what Phoenix is (live 24 Dec)
 - **First visit** (`authIntro()` in `web/index.html`): someone who has never signed in on this device gets the product page from the top, no form: the headline, what Phoenix is, "Join the beta", "Try it with sample data", the app looking in from below, and "Sign in" at the top right. `landing.js` gets the class `lp-new` (`PhoenixLanding.mount(true)`).
 - **Straight to the form**: `#signin` (the website's Sign in links), a personal link, a trip, a message about signing in, the Home Screen app, and anyone who has signed in on this device before (`phoenix.wealth.plan` is on it). Same page as before, with the product page under the form.
