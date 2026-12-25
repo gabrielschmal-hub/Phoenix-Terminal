@@ -519,6 +519,10 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
 .savebtn.due{background:var(--gold);border-color:var(--gold);color:var(--onGold)}
 .savebtn.off{opacity:.7}
 .savebtn[hidden]{display:none}
+/* no connection: one quiet line under the bar (of-) */
+#offbar{box-sizing:border-box;width:min(1076px,100% - 44px);margin:14px auto -4px;padding:11px 15px;display:flex;gap:11px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:14px;line-height:1.45}
+#offbar[hidden],.lk-on #offbar{display:none} #offbar p{margin:0;min-width:0;color:var(--muted)} #offbar b{color:var(--ink)} #offbar svg{flex:none;width:19px;height:19px;margin-top:1px;color:var(--muted)}
+@media (max-width:900px){ #offbar{width:calc(100% - 32px);margin-top:10px} }
 /* press and hold */
 .crow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .crow input{-webkit-user-select:text;user-select:text}
@@ -568,6 +572,7 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
     <button class="pxprof" data-act="settings" aria-haspopup="dialog" aria-label="Profile and settings"><span class="av" id="pxAv">·</span><span class="nm" id="pxNm">Profile</span><span class="cv">&#9662;</span></button>
   </div>
 </div></nav>
+<div id="offbar" role="status" hidden></div>
 <main class="wrap" id="app"><div class="empty"><p>Loading your budget…</p></div></main>
 <button class="btn primary fab" id="fab" data-act="newTx" hidden>+ Transaction</button>
 <div id="layer"></div>
@@ -626,6 +631,8 @@ const TEMPLATE = [
 const SUPA = { url: "https://jbhhgxgkypjotyaqehzu.supabase.co", key: "sb_publishable_JFQf-suKuonfKYTAyFMsrA_puiJI2Sz", authKey: "phoenix.wealth.auth" };
 let BACKEND = null, DB = null, UID = null, session = null;
 const dirty = new Set(), inflight = new Set(); let flushTimer = null;
+/* offline.js puts the real one here: the copy on this device, and what happens without a connection */
+window.Copy = Object.fromEntries("on mark now safe seen whole read show sendLeft wipe wipePlan keepLeft onlyMine fail good reach paint files waiting left tidy".split(" ").map(k => [k, () => k === "waiting" ? { n: 0, t: "" } : undefined]));
 function col(){ return DB.collection("data/users/" + UID); }
 function docBody(id){
   if (id === "meta") return { v: 1, ...S.meta };
@@ -635,7 +642,7 @@ function docBody(id){
 }
 function save(...ids){
   if (!canEdit()){ toast("You can view this plan but not change it"); return; }
-  ids.forEach(id => dirty.add(id));
+  ids.forEach(id => dirty.add(id)); Copy.mark(...ids);
   renderSaveState();
   if (S.mode !== "cloud") return;
   clearTimeout(flushTimer); flushTimer = setTimeout(flush, 2500);
@@ -644,10 +651,18 @@ function save(...ids){
 /* ---- Supabase (REST only, like Phoenix) ---- */
 function loadSession(){ try { session = JSON.parse(localStorage.getItem(SUPA.authKey) || "null"); } catch(_) { session = null; } }
 function storeSession(s){ session = s; try { s ? localStorage.setItem(SUPA.authKey, JSON.stringify(s)) : localStorage.removeItem(SUPA.authKey); } catch(_) {} }
+/* Every request to the server goes through here. One that got no answer (no signal, a dropped line, a server that's down) is marked e.net:
+   nothing was refused, so it can be tried again. */
+async function net(url, opt, ms){
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms); let r, x, j = {};
+  try { r = await fetch(url, { ...opt, signal: c.signal }); x = await r.text(); if (r.status > 500) throw 0; if (x) try { j = JSON.parse(x); } catch (_) { if (r.ok) throw 0; } }
+  catch (_) { Copy.fail(); throw Object.assign(new Error("No connection. Try again when you're back online."), { net: true }); }
+  finally { clearTimeout(t); }
+  Copy.good(); return { ok: r.ok, status: r.status, j };
+}
 async function supaAuth(path, body, method = "POST", token){
   const h = { apikey: SUPA.key, "Content-Type": "application/json" }; if (token) h.Authorization = "Bearer " + token;
-  const r = await fetch(SUPA.url + "/auth/v1/" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
-  const j = await r.json().catch(() => ({}));
+  const r = await net(SUPA.url + "/auth/v1/" + path, { method, headers: h, body: body ? JSON.stringify(body) : undefined }, 25000), j = r.j || {};
   if (!r.ok){ const e = new Error(j.msg || j.error_description || j.message || ("Sign-in service error " + r.status)); e.status = r.status; throw e; }
   return j;
 }
@@ -656,6 +671,8 @@ function acceptSession(j){
   storeSession({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now()/1000) + Number(j.expires_in || 3600), email: (j.user && j.user.email) || session?.email || "", uid: (j.user && j.user.id) || session?.uid || "" });
   return true;
 }
+/* The sign-in ran out. The budget leaves this device; changes that weren't sent yet wait, unseen, for the same person to sign in again. */
+function signedOff(){ if (!session) return; const u = session.uid; S.prevUid = u || S.prevUid; S.authEmail = session.email || S.authEmail; storeSession(null); Copy.keepLeft(u); }
 let refreshing = null;   // one refresh at a time: refresh tokens are single-use
 async function freshToken(){
   if (!session) throw Object.assign(new Error("signed out"), { status: 401 });
@@ -664,7 +681,7 @@ async function freshToken(){
     const rt = session.refresh_token;
     refreshing = supaAuth("token?grant_type=refresh_token", { refresh_token: rt })
       .then(j => { acceptSession(j); })
-      .catch(e => { if (e.status >= 400 && e.status < 500){ S.prevUid = session?.uid || S.prevUid; S.authEmail = session?.email || S.authEmail; storeSession(null); e.status = 401; } throw e; })
+      .catch(e => { if (e.status >= 400 && e.status < 500 && ![408, 425, 429].includes(e.status)){ signedOff(); e.status = 401; } throw e; })
       .finally(() => { refreshing = null; });
   }
   await refreshing;
@@ -678,27 +695,54 @@ async function amAllowed(){
   try {
     let g = null; try { g = await rpc("pw_gate", {}); } catch (e){ if (e.status !== 404) throw e; }
     if (g === "code"){ S.needCode = true; S.mode = "auth"; render(); throw Object.assign(new Error("code needed"), { status: 401 }); }
-    if (g === "out"){ S.prevUid = session?.uid; S.authEmail = session?.email; storeSession(null); S.mode = "auth"; S.authMsg = "This device was signed out. Sign in again."; render(); throw Object.assign(new Error("signed out"), { status: 401 }); }
+    if (g === "out"){ S.prevUid = session?.uid; S.authEmail = session?.email; storeSession(null); Copy.wipe(); S.mode = "auth"; S.authMsg = "This device was signed out. Sign in again."; render(); throw Object.assign(new Error("signed out"), { status: 401 }); }
     S.needCode = false; if (g === "ok") return true; if (g === "no") return false;
     return (await rpc("pw_am_i_allowed", {})) === true;
   }
-  catch (e) { if (e.status === 401) throw e; return true; }   // the database still enforces it on every read and write
+  catch (e) { if (e.status === 401 || e.net) throw e; return true; }   // the database still enforces it on every read and write
 }
-async function supaLoad(){
-  if (!S.allowChecked){ const ok = await amAllowed(); if (!ok){ const em = session?.email; storeSession(null); S.authMsg = `${em || "This account"} isn't on the Phoenix invite list yet. Ask Gabriel to add you.`; throw Object.assign(new Error("not allowed"), { status: 401 }); } S.allowChecked = true; }
-  S.plans = await rpc("pw_my_plans", {}) || [];
-  if (!S.plans.length){
+/* Only the newest load counts: opening another budget while one is still on its way makes the first one step aside. */
+let loadSeq = 0, loadNow = null;
+function supaLoad(){ const p = loadPlan(++loadSeq).finally(() => { if (loadNow === p) loadNow = null; }); return loadNow = p; }
+function clearPlan(){ dirty.clear(); inflight.clear(); resetSync(); S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; S.members = []; S.old = false; invalidate(); }
+async function loadPlan(n){
+  if (!S.allowChecked){ const ok = await amAllowed(); if (!ok){ const em = session?.email; storeSession(null); Copy.wipe(); S.authMsg = `${em || "This account"} isn't on the Phoenix invite list yet. Ask Gabriel to add you.`; throw Object.assign(new Error("not allowed"), { status: 401 }); } S.allowChecked = true; }
+  let plans = await rpc("pw_my_plans", {}) || [];
+  if (!plans.length){
     await rpc("pw_create_plan", { p_name: "My plan", p_currency: "EUR" });
-    S.plans = await rpc("pw_my_plans", {}) || [];
+    plans = await rpc("pw_my_plans", {}) || [];
   }
-  const before = S.plan?.plan_id; let want = before; if (!want){ try { want = localStorage.getItem(PLAN_KEY); } catch(_) {} }
-  S.plan = S.plans.find(p => p.plan_id === want) || S.plans[0];
-  if (before && before !== S.plan.plan_id) resetSync();   // versions belong to one plan
-  try { localStorage.setItem(PLAN_KEY, S.plan.plan_id); } catch(_) {}
-  const rows = await rpc("pw_load", { p_plan: S.plan.plan_id });
-  await Promise.all([loadMembers(), S.me ? null : loadMe()]);
-  applyDocs((rows || []).map(r => ({ id: r.doc_id, data: r.body, rev: r.rev })), true);
+  if (n !== loadSeq) return loadNow;
+  const was = S.plan, shown = S.mode === "cloud"; let want = was?.plan_id; if (!want){ try { want = localStorage.getItem(PLAN_KEY); } catch(_) {} }
+  S.plans = plans; S.plan = plans.find(p => p.plan_id === want) || plans[0];
+  const pid = S.plan.plan_id, gone = was && was.plan_id !== pid;
+  if (gone){   // the budget on the screen isn't open to this person any more: nothing of it may stay here, or end up in the next one
+    const w = Copy.waiting(); clearPlan(); Copy.wipePlan(was.plan_id); if (shown){ closeSheet(); S.mode = "loading"; render(); }
+    toast(`“${was.name}” isn't shared with you any more${w.n ? `, so ${w.t} couldn't be saved` : ""}`);
+  }
+  try { localStorage.setItem(PLAN_KEY, pid); } catch(_) {}
+  let rows; try { [rows] = await Promise.all([rpc("pw_load", { p_plan: pid }), loadMembers(), S.me && !S.meOld ? null : loadMe()]); } catch (e){ if (gone && shown && n === loadSeq){ S.mode = "unreachable"; render(); } throw e; }
+  if (n !== loadSeq) return loadNow;
+  if (S.plan?.plan_id !== pid) throw Object.assign(new Error("signed out"), { status: 401 });
+  S.old = false; if (gone && shown) S.mode = "cloud";
+  applyDocs((rows || []).map(r => ({ id: r.doc_id, data: r.body, rev: r.rev })), true); Copy.whole();
+  if (dirty.size) flush(); Copy.sendLeft(); Copy.files();
   if (window.Pay) setTimeout(() => Pay.load(true), 400);
+}
+/* Opening a budget. The server has two and a half seconds; after that, or without a connection, the copy on this device opens and the server
+   catches up behind it. Returns true once the server's figures are on the screen. */
+async function openPlan(c){
+  if (c === undefined) c = await Copy.read();
+  if (c && c.left.length && !dirty.size) Copy.show(c);                          // what wasn't sent yet comes first
+  const load = supaLoad().then(() => "ok", e => e || new Error("load"));
+  const r = await (c && c.ok ? Promise.race([load, new Promise(ok => setTimeout(ok, navigator.onLine === false ? 60 : 2500))]) : load);
+  const out = e => e.status === 401 || !session;
+  if (r === "ok"){ S.mode = "cloud"; render(); return true; }
+  if (r && out(r)){ S.mode = "auth"; render(); return false; }
+  if (!(c && c.ok)){ S.mode = S.meta && !S.old ? "cloud" : "unreachable"; render(); return false; }
+  if (S.plan && S.plan.plan_id !== c.plan){ const e = await load; S.mode = e === "ok" ? "cloud" : out(e) ? "auth" : "unreachable"; render(); return e === "ok"; }   // the server had already opened another one
+  if (!S.old) Copy.show(c); S.mode = "cloud"; render(); if (r) Copy.fail();
+  return load.then(e => { if (e !== "ok" && out(e) && S.mode === "cloud"){ S.mode = "auth"; render(); } return e === "ok"; });
 }
 /* The regular check while the app is open: asks only for documents newer than the ones here, and redraws only if something changed. */
 async function supaSync(){
@@ -711,18 +755,21 @@ async function supaSync(){
   const docs = r.docs.map(d => ({ id: d.doc_id, data: d.body, rev: d.rev })), was = J([S.plans, S.members]);
   S.plans = r.plans || S.plans; S.plan = S.plans.find(p => p.plan_id === pid) || S.plan; S.members = S.plan.members > 1 ? r.members || [] : [];
   const other = J([S.plans, S.members]) !== was;
-  if (docs.length) applyDocs(docs, false); else if (other) render();
+  if (docs.length){ applyDocs(docs, false); Copy.mark(...docs.map(d => d.id)); } else if (other) render();
+  Copy.seen();
   if (!dirty.size && !inflight.size && Object.keys(REV).length !== r.n) return supaLoad();   // counts differ: start over from the full plan
 }
 async function switchPlan(id){
   if (!S.plans.some(p => p.plan_id === id) || id === S.plan?.plan_id) return;
-  if (dirty.size){ try { await flush(); } catch(_) {} }
-  if (dirty.size){ toast("Still saving — try again in a moment"); return; }
-  resetSync(); S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate();
+  const c = await Copy.read(id);
+  if (S.off && !(c && c.ok)){ toast("That budget isn't on this device yet. Open it once with a connection."); return; }
+  if ((dirty.size || inflight.size) && !S.off) await flush();
+  if (dirty.size || inflight.size){ await Copy.now(); if (!Copy.safe()){ toast("Still saving — try again in a moment"); return; } }   // kept on this device: they go out from there (Copy.sendLeft)
+  clearPlan();
   S.plan = S.plans.find(p => p.plan_id === id); try { localStorage.setItem(PLAN_KEY, id); } catch(_) {}
-  closeSheet(); S.mode = "loading"; render();
-  try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; }
-  go("overview"); toast(`Switched to ${S.plan ? S.plan.name : "plan"}`);
+  closeSheet(); S.mode = "loading"; render(); go("overview"); const name = S.plan.name, open = openPlan(c);
+  await Promise.race([open, new Promise(r => { const t = setInterval(() => { if (S.mode !== "loading"){ clearInterval(t); r(); } }, 60); })]);
+  if (S.mode === "cloud") toast(`Switched to ${name}`);
 }
 async function newPlan(name){
   name = (name || "").trim(); if (!name){ toast("Give the plan a name"); return; }
@@ -743,9 +790,11 @@ const canEdit = () => BACKEND !== "supabase" || !S.plan || S.plan.role !== "view
    item (transaction, category, account, assigned amount) against the last version both devices
    agreed on, and the merged result is saved. When both devices changed the very same item,
    this device's edit wins; nothing either device added is ever dropped. */
-let REV = {}, BASE = {};
-function resetSync(){ REV = {}; BASE = {}; }
-const J = x => x === undefined ? undefined : JSON.stringify(x);
+let REV = {}, BASE = {}, SENT = {};                      // SENT: versions that went out without an answer, so the server may or may not have them
+function resetSync(){ REV = {}; BASE = {}; SENT = {}; }
+/* the database gives an entry's fields back in its own order, so entries are compared with their fields sorted */
+const sorted = (k, v) => v && typeof v === "object" && !Array.isArray(v) ? Object.keys(v).sort().reduce((o, x) => { o[x] = v[x]; return o; }, {}) : v;
+const J = x => x === undefined ? undefined : JSON.stringify(x, sorted);
 const clone = x => x === undefined || x === null ? x : JSON.parse(JSON.stringify(x));
 function pick3(b, l, r){
   const bb = J(b), ll = J(l), rr = J(r);
@@ -755,7 +804,7 @@ function pick3(b, l, r){
   return l !== undefined ? l : r;                  // both changed: keep this device's version, never lose an edit to a deletion
 }
 function keyOf(id, el){ return id === "moves" ? [el.ts, el.m, el.c, el.d, el.why, el.o].join("|") : el.id; }
-function mergeList(id, b, l, r){
+function mergeList(id, b, l, r, pick = pick3){
   b = b || []; l = l || []; r = r || [];
   const K = e => keyOf(id, e);
   const B = new Map(b.map(e => [K(e), e])), L = new Map(l.map(e => [K(e), e])), R = new Map(r.map(e => [K(e), e]));
@@ -763,34 +812,50 @@ function mergeList(id, b, l, r){
   const localReordered = ord(l, B) !== ord(b, L);
   const primary = localReordered ? l : r, secondary = localReordered ? r : l;
   const out = [], seen = new Set();
-  for (const e of [...primary, ...secondary, ...b]){ const k = K(e); if (seen.has(k)) continue; seen.add(k); const v = pick3(B.get(k), L.get(k), R.get(k)); if (v !== undefined) out.push(v); }
+  for (const e of [...primary, ...secondary, ...b]){ const k = K(e); if (seen.has(k)) continue; seen.add(k); const v = pick(B.get(k), L.get(k), R.get(k)); if (v !== undefined) out.push(v); }
   return out;
 }
-function mergeMap(b, l, r){
+function mergeMap(b, l, r, pick = pick3){
   b = b || {}; l = l || {}; r = r || {};
   const out = {};
-  for (const k of new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])){ const v = pick3(b[k], l[k], r[k]); if (v !== undefined) out[k] = v; }
+  for (const k of new Set([...Object.keys(b), ...Object.keys(l), ...Object.keys(r)])){ const v = pick(b[k], l[k], r[k]); if (v !== undefined) out[k] = v; }
   return out;
 }
-function merge3(id, base, local, remote){
+/* Settings hold smaller lists of their own (scheduled payments, what-ifs, renewals, hidden subscriptions, shared costs). Two people can each add
+   to them before either is saved, above all without a connection, so they're merged entry by entry too. */
+function mergeAny(b, l, r, pick = pick3){
+  const A = Array.isArray, O = x => !!x && typeof x === "object" && !A(x);
+  if (l === undefined || r === undefined || J(l) === J(r) || J(l) === J(b) || J(r) === J(b)) return pick(b, l, r);
+  if (A(l) && A(r)){
+    const k = e => O(e) && e.id !== undefined ? "#" + e.id : J(e), M = x => new Map((A(x) ? x : []).map(e => [k(e), e])), B = M(b), L = M(l), R = M(r), out = [];
+    for (const x of new Set([...R.keys(), ...L.keys(), ...B.keys()])){ const v = pick(B.get(x), L.get(x), R.get(x)); if (v !== undefined) out.push(v); }
+    return out;
+  }
+  if (O(l) && O(r)){ const out = {}, B = O(b) ? b : {}; for (const x of new Set([...Object.keys(r), ...Object.keys(l)])){ const v = mergeAny(B[x], l[x], r[x], pick); if (v !== undefined) out[x] = v; } return out; }
+  return pick(b, l, r);
+}
+/* Part of what the server has can be our own: a save that arrived while its answer got lost. Those entries count as known, or deleting one of them
+   afterwards would look like someone else adding it back. */
+const settled = (id, base, sent, remote) => (sent || []).reduce((b, s) => merge3(id, b, s, remote, (x, s, r) => J(s) === J(r) ? r : x), base);
+function merge3(id, base, local, remote, pick){
   if (!remote) return local;
   if (!local) return remote;
   base = base || {};
   if (id === "meta"){
     const out = {};
     for (const f of new Set([...Object.keys(base), ...Object.keys(local), ...Object.keys(remote)])){
-      if (f === "accounts" || f === "groups" || f === "cats") out[f] = mergeList(id, base[f], local[f], remote[f]);
-      else { const v = pick3(base[f], local[f], remote[f]); if (v !== undefined) out[f] = v; }
+      if (f === "accounts" || f === "groups" || f === "cats") out[f] = mergeList(id, base[f], local[f], remote[f], pick);
+      else { const v = mergeAny(base[f], local[f], remote[f], pick); if (v !== undefined) out[f] = v; }
     }
     return out;
   }
   if (id === "assign"){
     const flat = o => { const f = {}; for (const m in (o && o.months) || {}) for (const c in o.months[m]) f[m + "|" + c] = o.months[m][c]; return f; };
-    const fl = mergeMap(flat(base), flat(local), flat(remote)), months = {};
+    const fl = mergeMap(flat(base), flat(local), flat(remote), pick), months = {};
     for (const k in fl){ const [m, c] = k.split("|"); (months[m] = months[m] || {})[c] = fl[k]; }
     return { months };
   }
-  return { list: mergeList(id, base.list, local.list, remote.list) };   // tx-YYYY-MM and moves
+  return { list: mergeList(id, base.list, local.list, remote.list, pick) };   // tx-YYYY-MM and moves
 }
 function setDoc(id, v){
   if (!v) return;
@@ -799,21 +864,24 @@ function setDoc(id, v){
   else if (id === "moves") S.moves = clone(v.list || []);
   else if (id.startsWith("tx-")) S.tx[id.slice(3)] = clone(v.list || []);
 }
+const PATIENCE = { pw_load: 90000, pw_save: 40000, pw_sync: 25000, pw_gate: 20000, pw_my_plans: 20000 };   // milliseconds before a silent server counts as no connection
 async function rpc(fn, args){
   const t = await freshToken();
-  const r = await fetch(SUPA.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify(args) });
+  const r = await net(SUPA.url + "/rest/v1/rpc/" + fn, { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify(args) }, PATIENCE[fn] || 120000), j = r.j;
   if (r.status === 401){ throw Object.assign(new Error("signed out"), { status: 401 }); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw Object.assign(new Error(j.message || ("HTTP " + r.status)), { status: r.status, code: j.code });
+  if (!r.ok) throw Object.assign(new Error(j?.message || ("HTTP " + r.status)), { status: r.status, code: j?.code });
   return j;
 }
 async function supaSave(id){
+  const pid = S.plan.plan_id, here = () => S.plan?.plan_id === pid;                // opening another budget meanwhile: this one's answer no longer concerns what's on the screen
   for (let attempt = 0; attempt < 6; attempt++){
-    const body = docBody(id);
-    const res = await rpc("pw_save", { p_plan: S.plan.plan_id, p_doc: id, p_body: body, p_rev: REV[id] || 0 });
-    if (res.ok){ REV[id] = res.rev; BASE[id] = clone(body); return; }
+    const body = clone(docBody(id)); if (navigator.onLine !== false) SENT[id] = [...(SENT[id] || []).filter(x => J(x) !== J(body)), body].slice(-12);
+    const res = await rpc("pw_save", { p_plan: pid, p_doc: id, p_body: body, p_rev: REV[id] || 0 });
+    if (!here()) return;
+    const sent = SENT[id]; delete SENT[id];
+    if (res.ok){ REV[id] = res.rev; BASE[id] = body; return; }
     // someone else saved first: merge their version with ours, then try again on top of theirs
-    const merged = merge3(id, BASE[id], docBody(id), res.body);
+    const merged = merge3(id, settled(id, BASE[id], sent, res.body), docBody(id), res.body);
     REV[id] = res.rev; BASE[id] = clone(res.body);
     setDoc(id, merged); invalidate(); S.mergedFromOther = true;
   }
@@ -829,31 +897,39 @@ async function writeDoc(id, body){
   }
   if (BACKEND === "supabase") return supaSave(id);
 }
-async function flush(){
-  let full = false;                                   // no space left: keep the changes here and try again with the next one, not every second
-  for (const id of [...dirty]){
-    if (inflight.has(id)) continue;
-    dirty.delete(id); inflight.add(id); renderSaveState();
-    const body = docBody(id);
-    try { await writeDoc(id, body); }
+let flushing = null;                                  // one at a time; asking again waits for the same one
+function flush(){ return flushing || (flushing = flushAll().finally(() => { flushing = null; })); }
+async function flushAll(){
+  let full = false, stuck = false;                    // full: no space left, keep the changes here and try again with the next one, not every second
+  while (dirty.size && !full && !stuck) for (const id of [...dirty]){
+    if (!dirty.has(id)) continue;
+    dirty.delete(id); inflight.add(id); renderSaveState(); const pid = S.plan?.plan_id, moved = () => BACKEND === "supabase" && S.plan?.plan_id !== pid;
+    try { await writeDoc(id, docBody(id)); }
     catch (e) {
+      if (moved()) return;                            // kept on this device with the budget it belongs to
       dirty.add(id);
+      if (e && e.net) { stuck = true; break; }        // no connection: everything stays here, and Copy.reach() tries again
       if (e && e.status === 401){
-        if (session){ S.prevUid = session.uid; S.authEmail = session.email; storeSession(null); }
+        if (session) signedOff();
         S.allowChecked = false; S.mode = "auth";
-        S.authMsg = "You were signed out. Sign in again with your password — your unsaved changes are kept on this screen and will be saved straight after.";
+        S.authMsg = "You were signed out. Sign in again with your password — your unsaved changes are kept on this device and will be saved straight after.";
         render(); return;
       }
-      if (e && e.code === "42501" && !(await amAllowed().catch(() => false))){ dirty.add(id); return; }
-      if (e && e.code === "42501"){ toast("You can view this plan but not change it"); dirty.delete(id); }
-      else if (e && /STORAGE_FULL/.test(e.message)) { full = true; S.space = Math.max(S.space || 0, 1); acFull(); }
+      if (e && e.code === "42501" && !(await amAllowed().catch(() => false))) return;
+      if (e && e.code === "42501"){                   // view-only since the last visit: back to how the others have it
+        const n = Copy.waiting(); dirty.clear(); for (const k of new Set([...Object.keys(BASE), id])) setDoc(k, BASE[k] || (k === "meta" ? null : k === "assign" ? { months: {} } : { list: [] })); Copy.mark(id, ...Object.keys(BASE)); invalidate(); render(); setTimeout(Copy.reach, 0);
+        toast(`This budget is view-only for you now${n.n ? `, so ${n.t} couldn't be saved` : ""}`); return;
+      }
+      if (e && /STORAGE_FULL/.test(e.message)) { full = true; S.space = Math.max(S.space || 0, 1); acFull(); }
       else if (e && (e.code === "quota_exceeded" || e.code === "23514")) { toast("That month holds too much data to save. Export and split it."); dirty.delete(id); }
       else if (e && (e.code === "invalid_argument" || e.code === "revoked")) { toast("Changes can't be saved with your current access."); dirty.clear(); }
-      else toast("Couldn't save — retrying.");
-    } finally { inflight.delete(id); }
+      else { stuck = true; if (!flushAll.n) toast("Couldn't save — retrying."); }
+      if (stuck || full) break;
+    } finally { if (!moved()){ inflight.delete(id); Copy.mark(id); } }
   }
-  if (dirty.size) { clearTimeout(flushTimer); flushTimer = setTimeout(flush, full ? 60000 : 1500); }
-  if (S.mergedFromOther){ S.mergedFromOther = false; render(); toast("Combined with changes from your other device"); }
+  clearTimeout(flushTimer); flushAll.n = stuck ? (flushAll.n || 0) + 1 : 0;
+  if (dirty.size) flushTimer = setTimeout(flush, full ? 60000 : Math.min(60000, 1500 * 2 ** Math.min(flushAll.n, 6)));
+  if (S.mergedFromOther){ S.mergedFromOther = false; render(); toast("Combined with changes made elsewhere"); }
   renderSaveState();
 }
 function applyDocs(docs, definitive){
@@ -867,7 +943,7 @@ function applyDocs(docs, definitive){
     }
     if (d.rev != null && REV[d.id] > d.rev) return;                           // an answer sent before our last save
     if (d.rev != null) REV[d.id] = d.rev;
-    BASE[d.id] = clone(v);
+    BASE[d.id] = clone(v); delete SENT[d.id];
     if (d.id === "meta"){ const {v: _v, ...rest} = v; S.meta = JSON.parse(JSON.stringify(rest)); }
     else if (d.id === "assign") S.assign = JSON.parse(JSON.stringify(v.months || {}));
     else if (d.id === "moves") S.moves = JSON.parse(JSON.stringify(v.list || []));
@@ -878,16 +954,17 @@ function applyDocs(docs, definitive){
     Object.keys(REV).forEach(id => { if (!seen.has(id) && !dirty.has(id) && !inflight.has(id)){ delete REV[id]; delete BASE[id]; } });
     if (!seen.has("meta") && !dirty.has("meta") && !inflight.has("meta")) S.meta = null;
   }
-  invalidate(); render();
+  invalidate(); const a = document.activeElement;
+  if (S.mode === "cloud" && a && a.closest("#app") && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName)) a.addEventListener("blur", () => setTimeout(render, 0), { once: true }); else render();   // not under someone's typing
 }
 async function wipeAll(){
   const ids = ["meta", "assign", "moves", ...Object.keys(S.tx).map(m => "tx-" + m)];
-  resetSync();
+  const rev = { ...REV }; resetSync();
   if (BACKEND === "supabase"){   // empty every document of this plan (owner only); hourly backups keep 30 days
     if (S.plan.role !== "owner") throw new Error("only the owner can delete a plan's data");
     const empty = id => id === "meta" ? {} : id === "assign" ? { months: {} } : { list: [] };
-    for (const id of ids){ const r = await rpc("pw_save", { p_plan: S.plan.plan_id, p_doc: id, p_body: empty(id), p_rev: REV[id] || 0 }); if (!r.ok) throw new Error("changed elsewhere"); }
-    return;
+    for (const id of ids){ const r = await rpc("pw_save", { p_plan: S.plan.plan_id, p_doc: id, p_body: empty(id), p_rev: rev[id] || 0 }); if (!r.ok) throw new Error("changed elsewhere"); REV[id] = r.rev; BASE[id] = empty(id); }
+    return Copy.wipePlan(S.plan.plan_id);
   }
   if (BACKEND === "claude") return Promise.all(ids.map(id => col().doc(id).delete()));
 }
@@ -1274,9 +1351,8 @@ function sweepGo(){
 /* ---------- 8–9. shared plans: who added what, split and settle up ---------- */
 const myUid = () => session?.uid || "me";
 async function loadMembers(){
-  S.members = [];
-  if (BACKEND !== "supabase" || !S.plan || S.plan.members < 2) return;
-  try { S.members = (await rpc("pw_members", { p_plan: S.plan.plan_id })) || []; } catch(_) { S.members = []; }
+  if (BACKEND !== "supabase" || !S.plan || S.plan.members < 2){ S.members = []; return; }
+  const p = S.plan.plan_id; try { const l = (await rpc("pw_members", { p_plan: p })) || []; if (S.plan?.plan_id === p) S.members = l; } catch(e) { if (!e.net) S.members = []; }
 }
 function memberName(uid){ const m = (S.members || []).find(x => x.user_id === uid); return m ? m.name : uid === myUid() ? "You" : "Someone"; }
 function feedCard(){
@@ -1656,7 +1732,8 @@ function scSave(id, kind){
   if (i > -1) l[i] = s; else l.push(s);
   save("meta"); closeSheet(); render(); toast(`${name} scheduled · ${SC_FREQ[s.freq][0].toLowerCase()}`);
 }
-/* record due scheduled payments once, on or after their day; skip if the bank import already has it */
+/* record due scheduled payments once, on or after their day; skip if the bank import already has it. The payment and its day make the entry's id,
+   so two phones that open at the same moment write the same entry, not two. */
 function scRunDue(){
   if (!canEdit() || !S.meta || !scList().length) return;
   let made = 0, changed = false; const td = today();
@@ -1665,7 +1742,7 @@ function scRunDue(){
     const from = s.done ? addDays(s.done, 1) : s.start;
     for (const d of scOccurrences(s, from, td)){
       const dup = allTx().find(t => t.account === s.account && t.amount === s.amount && Math.abs(daysBetween(t.date, d)) <= 3 && !t.xfer);
-      if (!dup){ putTx({ id: newId(), ts: Date.now() + made, date: d, account: s.account, amount: s.amount, payee: s.name, cat: acct(s.account)?.onBudget ? (s.cat || (s.amount > 0 ? "rta" : null)) : null, cleared: false, memo: "Scheduled", sched: s.id }); made++; }
+      if (!dup){ const tid = `s${s.id}-${d.replace(/-/g, "")}`; putTx({ id: findTx(tid) ? newId() : tid, ts: Date.now() + made, date: d, account: s.account, amount: s.amount, payee: s.name, cat: acct(s.account)?.onBudget ? (s.cat || (s.amount > 0 ? "rta" : null)) : null, cleared: false, memo: "Scheduled", sched: s.id }); made++; }
       s.done = d; changed = true;
     }
   }
@@ -2291,7 +2368,7 @@ document.addEventListener("touchend", e => { if (!ST || stX == null) return; con
    Every rule here is enforced again by the database; these screens only ask. */
 const canRpc = () => BACKEND === "supabase" && S.mode === "cloud";
 const demoOnly = () => { toast("That works once you're signed in"); };
-async function loadMe(){ if (BACKEND !== "supabase") return; try { const m = await rpc("pw_me", {}); if (m){ S.me = m; S.adminWaiting = m.admin ? (m.waiting || 0) : 0; S.space = m.used != null && m.space ? m.used / m.space : 0; if (m.name) S.userName = m.name; } } catch(_) {} }
+async function loadMe(){ if (BACKEND !== "supabase") return; try { const m = await rpc("pw_me", {}); if (m){ S.me = m; S.meOld = false; S.adminWaiting = m.admin ? (m.waiting || 0) : 0; S.space = m.used != null && m.space ? m.used / m.space : 0; if (m.name) S.userName = m.name; } } catch(_) {} }
 const rpcMsg = e => (e.message || "Something went wrong").replace(/^.*?:\s*(?=[A-Z])/, "");
 V26.meOpen = () => { if (canRpc()) loadMe().then(() => { const b = $("#me-sp"); if (b) b.innerHTML = acSpace(); }); openSheet(`<h2>Your account</h2>
     <label class="f">Your name<input id="me-n" value="${esc(S.userName || "")}" autocomplete="name" maxlength="40"></label>
@@ -2309,7 +2386,7 @@ V26.meDelete = async () => { if (!canRpc()) return demoOnly(); if ($("#me-x").va
   try { if (dirty.size) await flush(); await rpc("pw_delete_account", {}); dirty.clear(); storeSession(null); try { ["phoenix.wealth.push", "phoenix.wealth.lock", PLAN_KEY].forEach(k => localStorage.removeItem(k)); } catch(_) {} S.authNote = "Your account is deleted."; await signOut(); } catch (e){ toast(rpcMsg(e)); } };
 V26.authUp = (id, v) => { S.authEmail = ($("#au-email")?.value || "").trim(); S.authUp = !!v; S.authMsg = S.authNote = ""; render(); if (!/^#(join|signin)/.test(location.hash)) history.replaceState(null, "", location.pathname + "#signin"); };
 V26.authHome = (id, v) => { if (window.PhoenixLanding) PhoenixLanding.to(v || "hero"); };
-V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>The person who runs Phoenix</b> sees your name, e-mail, when you were last active and how much space you use, never your money. They look after the database, so they could technically reach the stored data, as with any service. There is no screen for it, and they don't look unless you ask them to fix something.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, in Frankfurt. Pages come from Vercel, which also stores locked backups it can't open.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul>${acLinks()}<div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
+V26.pvOpen = () => openSheet(`<h2>Who can see what</h2><ul class="pv-l"><li><b>Your plan</b> opens only for you and the people you add to it. The database refuses everyone else, including other people on Phoenix.</li><li><b>A trip</b> shows its people, expenses and balances to everyone in it, and to anyone who has its private link. It never shows a budget, an account or an e-mail address. Whoever made the trip can replace the link at any time.</li><li><b>The person who runs Phoenix</b> sees your name, e-mail, when you were last active and how much space you use, never your money. They look after the database, so they could technically reach the stored data, as with any service. There is no screen for it, and they don't look unless you ask them to fix something.</li><li><b>No bank connection.</b> You add transactions or import files. Phoenix never has a bank login.</li><li><b>No ads, no trackers</b>, and nothing is sold or shared.</li><li><b>Where it is kept:</b> with Supabase, in Frankfurt. Pages come from Vercel, which also stores locked backups it can't open. This device keeps a copy of your budget until you sign out, so Phoenix opens without a connection. You can turn that off in Settings.</li><li><b>Letter notifications</b> name a category and a percentage, never an amount. You can make them say nothing personal.</li><li><b>Leaving:</b> download everything or delete your account whenever you like. Backups are erased after 30 days.</li></ul>${acLinks()}<div class="actions"><button class="btn primary" data-act="cancel">Close</button></div>`);
 
 /* Someone you shared with who has no account yet: their personal link, sent from here. Only the admin can. */
 async function plLink(email, fresh){
@@ -2338,7 +2415,7 @@ document.addEventListener("change", async e => { const u = e.target.dataset && e
   try { await rpc("pw_member_set", { p_plan: S.plan.plan_id, p_user: u, p_role: v }); S.plans = await rpc("pw_my_plans", {}) || S.plans; S.plan = S.plans.find(p => p.plan_id === S.plan.plan_id) || S.plan; await loadMembers(); render(); toast(v === "remove" ? `${n} no longer has access` : "Saved"); V26.plOpen(); } catch (err){ toast(rpcMsg(err)); e.target.value = e.target.dataset.was; } });
 V26.plCancel = async (id, v) => { try { await rpc("pw_invite_cancel", { p_plan: S.plan.plan_id, p_email: v }); toast("Invitation cancelled"); V26.plOpen(); } catch (e){ toast(rpcMsg(e)); } };
 V26.plRename = () => promptSheet("Rename plan", "Plan name", S.plan.name, async n => { try { await rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }); S.plan.name = n; render(); toast("Plan renamed"); } catch (e){ toast(rpcMsg(e)); } });
-async function planGone(msg){ dirty.clear(); resetSync(); S.plan = null; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate(); closeSheet(); S.mode = "loading"; render(); try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; } render(); toast(msg); }
+async function planGone(msg){ await Copy.wipePlan(S.plan.plan_id); clearPlan(); S.plan = null; closeSheet(); S.mode = "loading"; render(); try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; } render(); toast(msg); }
 V26.plLeave = async () => { if (!confirm(`Leave “${S.plan.name}”? You'll need a new invitation to come back.`)) return; try { await rpc("pw_leave", { p_plan: S.plan.plan_id }); await planGone("You left the plan"); } catch (e){ toast(rpcMsg(e)); } };
 V26.plDelete = async () => { const n = prompt(`This deletes “${S.plan.name}” for everyone in it. Type its name to confirm.`); if (n == null) return; if (n.trim() !== S.plan.name){ toast("The name doesn't match"); return; } try { await rpc("pw_delete_plan", { p_plan: S.plan.plan_id }); await planGone("Plan deleted"); } catch (e){ toast(rpcMsg(e)); } };
 
@@ -2471,6 +2548,11 @@ function bootDemo(){
 
 /* ---- boot ---- */
 async function boot(){
+  if (!(window.claude && window.claude.use) && (!window.Trips || !window.acHash || !window.Pay || !Copy.isFine)){   // part of the app didn't arrive: ask once more, then say so
+    let again = 1; try { again = sessionStorage.getItem("phoenix.again"); sessionStorage.setItem("phoenix.again", "1"); } catch(_) {} if (!again) return location.reload();
+    $("#app").innerHTML = `<div class="empty"><h2>Phoenix didn't load completely</h2><p>Check your connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return;
+  }
+  try { sessionStorage.removeItem("phoenix.again"); } catch(_) {}
   if (lockCfg() && !EMBED) showLock();
   if (/[?&]demo\b/.test(location.search)) return bootDemo();
   render();
@@ -2502,16 +2584,21 @@ async function bootSupabase(){
     history.replaceState(null, "", location.pathname + "#overview"); S.view = "overview";
   } else if (h.get("error_description")) { S.authMsg = h.get("error_description").replace(/\+/g, " "); history.replaceState(null, "", location.pathname); }
   loadSession(); acHash(); const inv = (location.hash.match(/^#join=([0-9a-f]{20})$/) || [])[1]; if (inv) S.invite = inv;
-  if (!session){ if (window.Trips && Trips.guest()) return; S.mode = "auth"; render(); return; }
+  if (!session){ Copy.tidy(); if (window.Trips && Trips.guest()) return; S.mode = "auth"; render(); return; }
   S.userName = (session.email || "").split("@")[0];
-  try { await supaLoad(); S.mode = "cloud"; render(); if (recovery) openNewPasswordSheet(); else acAsk(); }
-  catch (e){ if (e.status === 401 || !session){ S.mode = "auth"; } else S.mode = S.meta ? "cloud" : "unreachable"; render(); }
+  Copy.onlyMine(session.uid);
+  if (await openPlan()){ if (recovery) openNewPasswordSheet(); else acAsk(); }
 }
-setInterval(() => { if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size && !document.querySelector(".sheet,.ctxmenu") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) supaSync().catch(() => {}); }, 60000);
+setInterval(() => { if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !S.off && !dirty.size && !inflight.size && !document.querySelector(".sheet,.ctxmenu") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))) Copy.reach(); }, 60000);
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible" && BACKEND === "supabase" && S.mode === "cloud" && !dirty.size && !inflight.size) supaSync().catch(() => {});
-  if (document.visibilityState === "visible" && BACKEND === "supabase" && dirty.size) flush();
-  if (document.visibilityState === "hidden" && dirty.size) flush();
+  if (document.visibilityState === "visible") Copy.reach();                                    // also tries again if the budget couldn't be reached
+  else if (dirty.size && BACKEND) flush();
+});
+/* Signed out, or in again, in another window of this browser: this one follows. */
+addEventListener("storage", e => {
+  if (e.key !== SUPA.authKey || BACKEND !== "supabase" || !session) return; const was = session; loadSession(); if (session && session.uid === was.uid) return;
+  if (session){ location.reload(); return; }
+  S.prevUid = was.uid; S.authEmail = was.email; S.allowChecked = false; if (!dirty.size){ clearPlan(); S.plan = null; S.plans = []; S.me = null; } closeSheet(); S.mode = "auth"; S.authMsg = "You signed out in another window."; render();
 });
 
 /* ---- sign-in (Supabase e-mail + password, or an e-mail link) ---- */
@@ -2526,10 +2613,12 @@ async function doAuth(kind){
       if (!pw){ throw new Error("Enter your password, or use “E-mail me a sign-in link”."); }
       acceptSession(await supaAuth("token?grant_type=password", { email, password: pw }));
       S.authBusy = false; S.userName = email.split("@")[0]; S.mode = "loading"; render();
+      if (S.prevUid && S.prevUid !== session.uid){ clearPlan(); S.plan = null; S.plans = []; S.me = null; }
+      Copy.onlyMine(session.uid);
       if (S.prevUid && S.prevUid === session.uid && dirty.size){ try { await flush(); } catch(_) {} }
-      else if (S.prevUid && S.prevUid !== session.uid){ resetSync(); dirty.clear(); S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate(); }
+      else { const c = await Copy.read(); if (c && c.left.length) Copy.show(c); }                // changes from before the sign-in ran out
       S.prevUid = null; S.authMsg = "";
-      try { await supaLoad(); } catch(e){ S.authBusy = false; S.mode = "auth"; render(); return; }
+      try { await supaLoad(); if (flushing) await flushing; } catch(e){ S.authBusy = false; S.mode = "auth"; if (e.net) S.authMsg = e.message; render(); return; }
       S.mode = "cloud"; render(); acAsk(); if (!dirty.size) toast("Signed in · everything is saved"); return;
     }
     if (kind === "signup"){
@@ -2558,14 +2647,19 @@ async function doAuth(kind){
     : e.message; }
   S.authBusy = false; render();
 }
-async function signOut(){
+async function signOut(sure){
   if (BACKEND === "supabase"){
-    if (dirty.size) await flush();
-    try { if (session) await fetch(SUPA.url + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + session.access_token } }); } catch(_) {}
-    storeSession(null);
+    if ((dirty.size || inflight.size) && !S.off) await flush();
+    if (session && sure !== true){                                               // signing out deletes what's on this device, so say what would be lost
+      const w = Copy.waiting(), l = await Copy.left() || 0, n = w.n + l, t = l ? `${n} ${n === 1 ? "change" : "changes"}` : w.t;
+      if (n){ openSheet(`<h2>${esc(t[0].toUpperCase() + t.slice(1))} not saved yet</h2><p>There's no connection, so ${n === 1 ? "it's" : "they're"} only on this device. If you sign out now, ${n === 1 ? "it's" : "they're"} gone.</p><div class="actions"><button class="btn danger" data-act="signoutAnyway" style="margin-right:auto">Sign out anyway</button><button class="btn primary" data-act="cancel">Stay signed in</button></div>`); return; }
+    }
+    try { if (session) await Promise.race([fetch(SUPA.url + "/auth/v1/logout?scope=local", { method: "POST", headers: { apikey: SUPA.key, Authorization: "Bearer " + session.access_token } }), new Promise(r => setTimeout(r, 4000))]); } catch(_) {}
+    storeSession(null); await Copy.wipe();
   }
-  resetSync(); S.allowChecked = false; S.needCode = false; S.me = null; S.space = 0; S.adminWaiting = 0; S.members = []; S.plan = null; S.plans = []; S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; dirty.clear(); invalidate(); closeSheet(); S.mode = "auth"; render();
+  clearPlan(); S.allowChecked = false; S.needCode = false; S.me = null; S.space = 0; S.adminWaiting = 0; S.plan = null; S.plans = []; S.off = 0; closeSheet(); S.mode = "auth"; render();
 }
+V26.signoutAnyway = () => signOut(true);
 function openNewPasswordSheet(){
   openSheet(`<h2>Set a new password</h2><label class="f">New password<input id="np" type="password" autocomplete="new-password" minlength="10" placeholder="At least 10 characters"></label>
     <div class="actions"><button class="btn" data-act="cancel">Later</button><button class="btn primary" id="np-ok">Save password</button></div>`, el => {
@@ -2806,7 +2900,7 @@ function render(){
   auBg();
   if (S.mode === "auth"){ renderNav(false); app.innerHTML = authView(); if (land) loadLanding(); return; }
   if (S.mode === "loading"){ renderNav(false); app.innerHTML = `<div class="empty"><p>Loading your budget…</p></div>`; return; }
-  if (S.mode === "unreachable" && !ready){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>Check your connection. Phoenix tries again each time you come back to this page.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
+  if (S.mode === "unreachable" && (!ready || S.old)){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Your budget can't be reached yet</h2><p>${S.old ? "It's been more than a month since Phoenix was last online here, so it needs a connection once before it shows your figures." : "There's no connection, and this device doesn't have a copy of your budget yet."} Phoenix keeps trying.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
   if (!ready){ renderNav(false); app.innerHTML = welcomeView(); return; }
   renderNav(true);
   const banner = EMBED ? "" : S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Sample data.</b> A made-up household; nothing you change here is saved. <a href="./#signin" style="color:var(--accent);font-weight:600">Sign in</a></div>` : "";
@@ -2819,7 +2913,8 @@ function render(){
   app.innerHTML = banner + v() + `<footer class="pxfoot">Phoenix beta${S.plan ? " · " + esc(S.plan.name) + (S.plan.members > 1 ? " · shared with " + (S.plan.members - 1) + (S.plan.members === 2 ? " person" : " people") : " · private to you") : ""}</footer>`;
   window.scrollTo(0, y); rpTabs(rx);
   if (!S.hideNow) countUpOnce();
-  if (!S.mcChecked && S.meta && S.meta.settings && (S.mode === "cloud" || S.mode === "local")){ S.mcChecked = true; setTimeout(scRunDue, 300); setTimeout(maybeMonthClose, 600); }
+  // Not while the figures come from the copy on this device: someone else may have recorded those payments since.
+  if (!S.mcChecked && !S.old && !S.off && S.meta && S.meta.settings && (S.mode === "cloud" || S.mode === "local")){ S.mcChecked = true; setTimeout(scRunDue, 300); setTimeout(maybeMonthClose, 600); }
   if (/^#(story-|people$)/.test(location.hash) && (S.mode === "cloud" || S.mode === "local")) setTimeout(openFromHash, 60);
 }
 /* The strip of reports is wider than a phone: keep the open one in the middle, moving on from where the strip was. */
@@ -3376,7 +3471,7 @@ const ST_PG = {
     return `<p class="pf-p">A short review of how it went. It stays on the Overview until you've read it.</p>` + [["weekly", "Weekly", "Every Monday: last week and what's coming"], ["monthly", "Monthly", "On the 1st: the month that ended"], ["quarterly", "Quarterly", "Every 3 months: the bigger picture"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
       + `<h3 class="pf-h">Notifications</h3>` + stRow("Tell me when a letter is ready", pushIsOn() || isStandalone() ? "On this device" : "Open Phoenix from your Home Screen to turn this on", stSwitch(pushIsOn(), pushIsOn() ? "pushOff" : "pushOn", "Tell me when a letter is ready")) + stRow("Name the category that moved most", "Never an amount. Turn it off to hear only that a letter is ready", stSwitch(!L.quiet, "pushQuiet", "Name the category that moved most")); }],
   look: ["Look", () => stRow("Theme", "", stSel("theme", [["", "Match my device"], ["light", "Light"], ["dark", "Dark"]], storedTheme() || "")) + stRow("Text size", "", stSel("text", [["", "Standard"], ["large", "Larger"]], DISP.text || "")) + stRow("Contrast", "", stSel("contrast", [["", "Standard"], ["more", "Higher"]], DISP.contrast || "")) + stRow("Up and down", "Blue and orange is easier to tell apart if you're colour-blind", stSel("cb", [["", "Green and red"], ["on", "Blue and orange"]], DISP.cb || "")) + stRow("Motion", "", stSel("motion", [["", "Match my device"], ["reduce", "Less"]], DISP.motion || "")) + `<p class="muted small">These are for this device only.</p>`],
-  privacy: ["Privacy and lock", () => stRow("Face ID lock", "Asks for your face when the app opens on this device", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Face ID lock")) + stRow("Hide amounts", "The eye at the top does the same", stSwitch(hideOn(), "hide", "Hide amounts")) + stRow("Who can see what", "And how your data is looked after", `<button class="btn sm" data-act="pvOpen">Read</button>`)],
+  privacy: ["Privacy and lock", () => stRow("Face ID lock", "Asks for your face when the app opens on this device", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Face ID lock")) + (BACKEND === "supabase" ? stRow("Open without a connection", "Keeps a copy of your budget on this device until you sign out", stSwitch(!!Copy.on(), Copy.on() ? "copyOff" : "copyOn", "Open without a connection")) : "") + stRow("Hide amounts", "The eye at the top does the same", stSwitch(hideOn(), "hide", "Hide amounts")) + stRow("Who can see what", "And how your data is looked after", `<button class="btn sm" data-act="pvOpen">Read</button>`)],
   data: ["Your data", () => stRow("Import a file", "From your bank, YNAB or a Phoenix backup", `<button class="btn sm" data-act="import">Choose</button>`) + stRow("Everything", "A full copy you can bring back later (JSON)", `<button class="btn sm" data-act="export">Download</button>`) + stRow("Transactions", "For Excel or Numbers (CSV)", `<button class="btn sm" data-act="exportCsv">Download</button>`)
     + `<details class="pf-d"><summary>Delete this budget's data</summary><p class="muted small">Removes every account, transaction and category in this budget, for everyone in it. Backups are kept for 30 days. Type DELETE to confirm.</p><div class="row"><input id="s-del" placeholder="DELETE" aria-label="Type DELETE to confirm" autocomplete="off"><button class="btn danger" data-act="wipe">Delete everything</button></div></details>`] };
 function openSettings(pg){
@@ -3409,7 +3504,7 @@ async function wipe(){
   if ($("#s-del").value.trim() !== "DELETE"){ toast("Type DELETE to confirm"); return; }
   dirty.clear(); closeSheet();
   if (S.mode === "cloud"){ try { await wipeAll(); } catch(_) { toast("Some data couldn't be deleted. Try again."); return; } }
-  S.meta = null; S.assign = {}; S.tx = {}; invalidate();
+  S.meta = null; S.assign = {}; S.tx = {}; S.moves = []; invalidate();
   S.view = "overview"; render(); toast("Your budget was deleted");
 }
 /* ---------------- import: CSV · TSV · TXT · Excel · OFX/QFX · QIF · JSON (YNAB-aware) ---------------- */
@@ -3780,15 +3875,17 @@ function setAssigned(m, cid, cents, why, other){
 /* major changes: write now and confirm */
 async function commit(msg){
   if (S.mode !== "cloud"){ if (msg) toast(msg); return; }
-  clearTimeout(flushTimer); await flush(); renderSaveState();
-  if (!dirty.size) toast(msg ? msg + " · saved" : "Saved");
+  if (!S.off){ clearTimeout(flushTimer); await flush(); renderSaveState(); }
+  if (!dirty.size && !inflight.size) toast(msg ? msg + " · saved" : "Saved");
+  else if (S.off){ toast(msg ? msg + " · waiting for a connection" : "No connection yet. Your changes go out by themselves."); Copy.reach(); }
 }
 function renderSaveState(){
-  const b = $("#saveBtn"); if (!b) return;
+  Copy.paint(); const b = $("#saveBtn"); if (!b) return;
   const pending = dirty.size + inflight.size;
   b.hidden = !(S.meta && (S.mode === "cloud" || S.mode === "local")) || S.mode === "auth";
   const pr = document.querySelector(".pxprof"); if (pr) pr.hidden = S.mode === "auth";
   if (S.mode === "local"){ b.className = "savebtn off"; b.innerHTML = "Preview"; b.title = "Preview mode: nothing is saved"; return; }
+  if (S.off && pending){ b.className = "savebtn"; b.innerHTML = "Waiting"; b.title = "Kept on this device, and sent when you're back online"; return; }
   if (inflight.size){ b.className = "savebtn busy"; b.innerHTML = "Saving…"; return; }
   if (pending){ b.className = "savebtn due"; b.innerHTML = "Save"; b.title = "Save your changes now"; return; }
   b.className = "savebtn ok"; b.innerHTML = `<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 8.5l3 3 6-7"/></svg>Saved`; b.title = "Everything is saved";
@@ -4185,12 +4282,13 @@ document.addEventListener("input", e => {
     searchT = setTimeout(() => { S.q = val; const pos = e.target.selectionStart; render(); const s = document.querySelector('[data-act="search"]'); if (s){ s.focus(); s.setSelectionRange(pos, pos); } }, 200);
   }
 });
-window.addEventListener("beforeunload", e => { if (dirty.size || inflight.size){ flush(); e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", e => { if (dirty.size || inflight.size){ if (S.off && Copy.safe()) return; flush(); e.preventDefault(); e.returnValue = ""; } });
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();   // trips.js loads first
 </script>
-<script src="trips.js"></script>
-<script src="account.js"></script>
-<script src="pay.js"></script>
+<script src="trips.js?v=591c60dd"></script>
+<script src="account.js?v=6f7af3fe"></script>
+<script src="pay.js?v=97824a80"></script>
+<script src="offline.js?v=8b0a4933"></script>
 </body>
 </html>

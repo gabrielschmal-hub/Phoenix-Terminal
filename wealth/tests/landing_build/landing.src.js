@@ -10,7 +10,7 @@ const FAQ = [
   ["Does it connect to my bank?", "No. You add purchases as you go, or import a file from your bank (CSV, Excel, OFX or QIF). There is no bank login to hand over."],
   ["Can I bring my budget from YNAB?", "Yes. Export your plan there and choose the file here. Accounts, categories, transactions and what you set aside each month come with it."],
   ["Who can see my money?", "You, and the people you add to a plan. The person who runs it sees who has an account and has no screen that shows anyone's money. As with any service, whoever looks after the database could technically reach what's stored in it."],
-  ["Is there an app?", "Open it on your phone and add it to the Home Screen. It opens full screen, with Face ID and notifications."],
+  ["Is there an app?", "Open it on your phone and add it to the Home Screen. It opens full screen, with Face ID and notifications, and works without a connection."],
   ["Why can't I just sign up?", "Phoenix is in beta, so we let people in one at a time."],
 ];
 const pic = (n, alt, phone, eager) => `<picture>${phone ? `<source media="(max-width:760px)" srcset="landing/${n}-p.webp">` : ""}<img src="landing/${n}.webp" alt="${alt}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></picture>`;

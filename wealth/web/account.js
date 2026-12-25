@@ -1,7 +1,7 @@
 /* Phoenix: terms and privacy, two-step login, passwords, and the service page for the person who runs it (ac-).
    Loaded after the main script in index.html and uses its functions. The database checks every rule again (sql/007_protection.sql). */
 (() => {
-const LEGAL = window.LEGAL_V = "2026-12-24";
+const LEGAL = window.LEGAL_V = "2026-12-25";
 /* When the Phoenix account and later the company exist, their name and address go here; the notice must then say who is responsible (GDPR article 13). */
 const WHO = "", MAIL = "";
 const css = document.createElement("style"); css.textContent = `
@@ -31,7 +31,7 @@ const DOC = {
 <li><b>Safety records:</b> who was given access to a budget and when. They're kept for a year.</li>
 <li><b>Notifications,</b> only if you turn them on: an address your phone or browser gives out for that purpose.</li></ul>
 <p>In legal terms: your account, budget and trips are used to provide the service you asked for (GDPR article 6.1.b). Safety records, requests, and the names of friends in a trip rest on a legitimate interest in running a safe, usable app (6.1.f). Notifications rest on your consent (6.1.a), which you can take back in Settings.</p>
-<p>Nothing is sold, used for advertising, or used to make automatic decisions about you. There are no trackers and no cookies. Your browser keeps your sign-in and a few display choices.</p>
+<p>Nothing is sold, used for advertising, or used to make automatic decisions about you. There are no trackers and no cookies. Your browser keeps your sign-in, a few display choices and a copy of your budget, so Phoenix opens without a connection. Signing out deletes the sign-in and the copy. You can turn the copy off in Settings.</p>
 <h3>Who can see it</h3><ul>
 <li>The people you share a budget or a trip with. Anyone who has a trip's private link can see that trip.</li>
 <li><b>Supabase</b> stores the data in Frankfurt, Germany. Its companies in Singapore and the United States can be involved in running the service, under the European Commission's standard contract clauses.</li>
