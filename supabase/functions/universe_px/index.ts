@@ -113,6 +113,20 @@ async function chart(sym: string): Promise<Q | null> {
   return x ? parse(x.meta, x.timestamp) : null;
 }
 
+// The same endpoint read through its daily bars, for a quote that stands still: there Yahoo's "last price" can be months old while
+// the bars run on (Madison Square Garden Sports, 25 Dec 2026: 384.39 of 26 Oct against bars up to 23 Dec). The last bar counts
+// only when shares changed hands in the past five sessions; empty bars also continue for a stock that is gone.
+async function chartBars(sym: string): Promise<Q | null> {
+  const r = await fetch("https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(sym) + "?interval=1d&range=5d", { headers: UA });
+  if (!r.ok) throw new Error("chart HTTP " + r.status);
+  const x = (await r.json())?.chart?.result?.[0], q = x ? parse(x.meta, x.timestamp) : null; if (!q) return null;
+  const ts: number[] = x.timestamp ?? [], b = x.indicators?.quote?.[0] ?? {}, cl: (number | null)[] = b.close ?? [], off = Number(x.meta?.gmtoffset) || 0;
+  let k = ts.length - 1; while (k >= 0 && !(typeof cl[k] === "number" && cl[k]! > 0)) k--;
+  if (k < 0 || !(b.volume ?? []).some((v: number | null) => (v ?? 0) > 0)) return q;
+  const day = new Date((ts[k] + off) * 1000).toISOString().slice(0, 10); if (q.qd && q.qd >= day) return { ...q, prev: barBefore(ts, cl, off, q.qd).c };
+  return { last: cl[k]!, prev: barBefore(ts, cl, off, day).c, idle: false, cur: q.cur, qd: day, ts: new Date(ts[k] * 1000).toISOString() };
+}
+
 const newer = (a: Q, b: Q | undefined) => !b?.ts || (!!a.ts && Date.parse(a.ts) > Date.parse(b.ts));
 
 async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>, until: number) {
@@ -162,14 +176,18 @@ Deno.serve(async (req) => {
   let sparkErr = "", failed = 0, refused = false;
   await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g, host)); } catch (e) { sparkErr = (e as Error).message; failed++; if (REFUSED.test(sparkErr)) refused = true; throw e; } }, until);
   const blocked = refused || failed >= Math.max(2, groups.length * 0.2);
-  // 25 Dec 2026: spark can stop at an old day for a stock that still trades (Madison Square Garden Sports stood at 26 Oct with
-  // 217,000 shares traded on 23 Dec), and px_retire_dead then took it for a dead one. The chart endpoint has those, so an old
-  // answer is checked there too, after the missing ones, and the newer of the two is kept. An old answer that could not be
-  // checked this time is not written: it must never replace a newer price that is already there.
-  const old = syms.filter((s) => !!got[s]?.ts && t0 - Date.parse(got[s].ts!) > OLD_MS), asked = new Set<string>();
-  const miss = blocked ? [] : [...syms.filter((s) => !got[s]), ...old].slice(0, MAX_CHART);
-  await pool(miss, POOL + 2, async (s) => { const q = await chart(s); asked.add(s); if (q && newer(q, got[s])) got[s] = q; }, until);
-  for (const s of old) if (!asked.has(s)) delete got[s];
+  // 25 Dec 2026: spark can stop at an old day for a stock that still trades, and px_retire_dead then took it for a dead one. So an
+  // old answer is checked against the daily bars (chartBars), after the missing ones, and the newer of the two is kept. What is
+  // still old after that is written only if the price already stored is not newer.
+  const isOld = (s: string) => !!got[s]?.ts && t0 - Date.parse(got[s].ts!) > OLD_MS, gone = syms.filter((s) => !got[s]), old = syms.filter(isOld);
+  const miss = blocked ? [] : [...gone, ...old].slice(0, MAX_CHART), stale = new Set(old);
+  await pool(miss, POOL + 2, async (s) => { const q = await (stale.has(s) ? chartBars(s) : chart(s)); if (q && newer(q, got[s])) got[s] = q; }, until);
+  const left = old.filter(isOld);
+  for (let k = 0; k < left.length; k += 200) {
+    const part = left.slice(k, k + 200), { data: kept, error: e } = await SB.from("prices_universe").select("ticker,quote_date").in("ticker", part);
+    const at = Object.fromEntries((kept ?? []).map((r: any) => [r.ticker, r.quote_date ?? ""]));
+    for (const s of part) if (e || (at[s] ?? "") > (got[s].qd ?? "")) delete got[s];
+  }
   const ages = Object.values(got).filter((q) => q.ts).map((q) => (Date.now() - Date.parse(q.ts!)) / 1000).sort((a, b) => a - b);
   const medianAge = ages.length ? Math.round(ages[Math.floor(ages.length / 2)]) : null;
 
