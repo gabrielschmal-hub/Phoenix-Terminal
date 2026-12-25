@@ -3,7 +3,7 @@
 // A notice names a category and a percentage, never an amount; people who chose "discreet" get neither.
 // Notices are encrypted to the device. Keys live in Supabase Vault and only the service role can read them.
 import webpush from "npm:web-push@3.6.7";
-import { headline, quiet, langOf, type Notice } from "./headline.ts";
+import { headline, quiet, langOf, type Lang, type Notice } from "./headline.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -14,10 +14,10 @@ const rpc = async (fn: string, args: unknown) => {
 };
 const LETTERS = ["weekly", "monthly", "quarterly"];
 // notices for the person who runs the service, and where they open
-const OWNER: Record<string, Notice & { view: string }> = {
-  access: { title: "Someone is asking to join Phoenix", body: "Open to let them in or decline.", view: "people" },
-  message: { title: "New message about Phoenix", body: "Open to read it.", view: "service" },
-  backup: { title: "Last night's backup didn't finish", body: "Open to see what happened.", view: "service" },
+const OWNER: Record<string, Record<Lang, [string, string]> & { view: string }> = {
+  access: { view: "people", en: ["Someone is asking to join Phoenix", "Open to let them in or decline."], it: ["Qualcuno chiede di entrare in Phoenix", "Apri per farlo entrare o rifiutare."], pt: ["Alguém está pedindo para entrar no Phoenix", "Abra para aceitar ou recusar."] },
+  message: { view: "service", en: ["New message about Phoenix", "Open to read it."], it: ["Nuovo messaggio su Phoenix", "Apri per leggerlo."], pt: ["Nova mensagem sobre o Phoenix", "Abra para ler."] },
+  backup: { view: "service", en: ["Last night's backup didn't finish", "Open to see what happened."], it: ["Il backup di stanotte non è finito", "Apri per vedere cosa è successo."], pt: ["O backup desta noite não terminou", "Abra para ver o que aconteceu."] },
 };
 type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean; lang?: string };
 
@@ -32,8 +32,8 @@ Deno.serve(async (req) => {
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }), from = new Date(Date.now() - 500 * 864e5).toISOString().slice(0, 7);
     const written = new Map<string, Notice>();
     const noticeFor = async (t: Target): Promise<Notice> => {
-      if (OWNER[kind]) return { title: OWNER[kind].title, body: OWNER[kind].body };
       const lang = langOf(t.lang), key = t.user_id + lang;
+      if (OWNER[kind]) { const [title, body] = OWNER[kind][lang]; return { title, body }; }
       if (t.quiet) return quiet(kind, lang);
       if (!written.has(key)) { let n = quiet(kind, lang); try { n = headline(kind, await rpc("pw_push_digest", { p_user: t.user_id, p_from: from }) || {}, today, lang); } catch (_) { /* fall back to the plain notice */ } written.set(key, n); }
       return written.get(key)!;
