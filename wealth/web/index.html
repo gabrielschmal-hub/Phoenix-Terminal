@@ -556,6 +556,14 @@ footer.pxfoot{text-align:center;color:var(--faint);font-size:12px;padding:34px 0
 .fccard:hover{border-color:var(--line2)}
 .seg{overflow-x:auto}
 .seg button{white-space:nowrap}
+/* the flag: which language, and a tap to change it */
+.fl{position:relative;flex:none;line-height:1} .fl summary{list-style:none;display:grid;place-items:center;width:34px;height:34px;border-radius:999px;cursor:pointer;position:relative;transition:transform .22s var(--spring)} .fl summary::-webkit-details-marker{display:none} .fl summary::after{content:"";position:absolute;inset:-5px -2px} .fl summary:active{transform:scale(.93)}
+.fl svg{width:24px;height:24px;border-radius:50%;display:block;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14)} .navright .fl summary{border:1px solid var(--line);background:var(--card)} .navright .fl summary svg{width:20px;height:20px}
+.fl>div{position:absolute;right:0;top:calc(100% + 8px);z-index:30;min-width:216px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.16);animation:flin .18s var(--ease)} @keyframes flin{from{opacity:0;transform:translateY(-6px)}}
+.fl>div button{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin:0;min-height:46px;padding:0 12px;border:0;border-radius:11px;background:none;color:var(--ink);font-size:15px;font-weight:500;text-align:left;white-space:nowrap;cursor:pointer} .fl>div button:hover{background:rgba(128,128,128,.1)} .fl>div button[aria-current]{font-weight:700} .fl>div button[aria-current]::after{content:"";width:6px;height:11px;margin:-3px 4px 0 auto;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(42deg)}
+@media (prefers-reduced-motion:reduce){ .fl>div{animation:none} }
+@media (max-width:430px){ .savebtn.ok{width:34px;height:34px;padding:0;gap:0;justify-content:center;font-size:0} .savebtn.ok svg{width:15px;height:15px} .savebtn.off{display:none} }   /* the tick is enough here, and sample data says so on the page: it makes room for the flag */
+@media (max-width:350px){ .savebtn.ok{display:none} }
 </style>
 </head>
 <body>
@@ -588,9 +596,9 @@ window.LANG = (() => {
 })();
 /* every script of every language, with a fingerprint of its content (tests/stamp.py) */
 window.FILES = {
-  "en": ["app.js?v=4cd0ed44", "trips.js?v=0a419e82", "account.js?v=9263d0ec", "pay.js?v=97e94867", "offline.js?v=3da1eac7"],
-  "it": ["it/app.js?v=8eac79e4", "it/trips.js?v=58f8ef8d", "it/account.js?v=fa386a3a", "it/pay.js?v=e5d71a55", "it/offline.js?v=c272e726"],
-  "pt": ["pt/app.js?v=21dac145", "pt/trips.js?v=b905a80a", "pt/account.js?v=06e99238", "pt/pay.js?v=6b538657", "pt/offline.js?v=8d748e37"]
+  "en": ["app.js?v=6cd3b354", "trips.js?v=04974458", "account.js?v=9263d0ec", "pay.js?v=97e94867", "offline.js?v=3da1eac7"],
+  "it": ["it/app.js?v=9a8e7897", "it/trips.js?v=0807474f", "it/account.js?v=fa386a3a", "it/pay.js?v=e5d71a55", "it/offline.js?v=c272e726"],
+  "pt": ["pt/app.js?v=f9e44774", "pt/trips.js?v=88b9b629", "pt/account.js?v=06e99238", "pt/pay.js?v=6b538657", "pt/offline.js?v=8d748e37"]
 };
 for (const f of FILES[LANG]) document.write('<script src="' + f + '"><\/script>');
 </script>

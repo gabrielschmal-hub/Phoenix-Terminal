@@ -7,7 +7,8 @@ const bar = () => nav.classList.toggle("on", scrollY > (hero && nav.classList.co
 const open = on => { menu.hidden = !on; mn.setAttribute("aria-expanded", on); mn.setAttribute("aria-label", on ? "Chiudi il menu" : "Menu"); root.classList.toggle("mo", on); document.querySelectorAll("main,footer").forEach(e => { e.inert = on; }); if (on) menu.querySelector("a").focus({ preventScroll: true }); };
 mn.onclick = () => open(menu.hidden); addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden){ open(false); mn.focus(); } }); matchMedia("(min-width:1021px)").addEventListener("change", () => open(false)); addEventListener("pageshow", () => open(false));
 /* the language chosen here is the app's language too */
-const say = s => s; $$(".lg a").forEach(a => { if (a.lang === root.lang) a.setAttribute("aria-current", "true"); a.onclick = () => { try { localStorage.setItem("phoenix.wealth.lang", a.lang.slice(0, 2)); } catch (_) {} }; });
+const say = s => s; $$(".lg a,.fl a").forEach(a => { if (a.lang === root.lang) a.setAttribute("aria-current", "true"); a.onclick = () => { try { localStorage.setItem("phoenix.wealth.lang", a.lang.slice(0, 2)); } catch (_) {} }; });
+const fl = $(".fl"); addEventListener("click", e => { if (!fl.contains(e.target)) fl.open = false; }); addEventListener("keydown", e => { if (e.key === "Escape" && fl.open){ fl.open = false; fl.firstElementChild.focus(); } });
 /* somebody who is signed in on this device goes back to the app instead of being asked to join */
 try { if (localStorage.getItem("phoenix.wealth.auth")) { $$("[data-sign]").forEach(a => { a.textContent = "Apri Phoenix"; a.href = document.querySelector(".logo").getAttribute("href"); }); $$("[data-join]").forEach(a => a.remove()); } } catch (_) {}
 if (window.PhoenixFilm) PhoenixFilm.init(document);

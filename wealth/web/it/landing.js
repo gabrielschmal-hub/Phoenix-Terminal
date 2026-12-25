@@ -62,6 +62,7 @@ html.lp-on{background:#fff;scroll-padding-top:72px} html.lp-on #pxnav,html.lp-on
 #lp .lp-ui{font-size:16px;line-height:1.45} #lp .lp-ui button{cursor:default} #lp .lp-nav button{white-space:nowrap}
 
 @media (max-width:1020px){ #lp .lp-nav .lp-x{display:none} #lp .lp-mn{display:block} #lp .lp-nav .lp-in{gap:10px} }
+@media (max-width:365px){ #lp .lp-logo em{display:none} }
 @media (max-width:860px){
 #lp .lp-fm{padding-bottom:13vh} #lp .lp-fr{margin-top:34px;grid-template-columns:repeat(3,min(74vw,330px));gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;scrollbar-width:none} #lp .lp-fr::-webkit-scrollbar{display:none} #lp .lp-fr article{scroll-snap-align:start;min-width:0}
 #lp .lp-nav .lp-in{gap:10px;padding:0 18px;height:54px} #lp .lp-logo{font-size:17px} #lp .lp-logo svg{width:25px} #lp .lp-nav .lp-b{padding:0 14px}
@@ -87,7 +88,7 @@ const DOORS = [["what-you-get", "Cosa ottieni", "Un mese, dallo stipendio all’
 const LOGO = `<svg viewBox="0 0 89 69" aria-hidden="true"><path fill-rule="evenodd" d="${MARKD}"/></svg>`;
 const SAY = "Quando arriva lo stipendio, Phoenix mette da parte quello che serve al mese. Poi ti mostra i prossimi 90 giorni del tuo conto, così vedi una settimana stretta quando c’è ancora tempo per fare qualcosa.";
 const html = mv => `<style>${CSS}</style>
-<nav class="lp-nav" aria-label="Phoenix"><div class="lp-in"><span class="lp-logo">${LOGO}<span>Phoenix</span><em>Beta</em></span>${PAGES.map(([h, t]) => `<a class="lp-l lp-x" href="${PRE}${h}">${t}</a>`).join("")}<button class="lp-b lp-si" type="button" data-lp="in">Accedi</button><button class="lp-mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="lp-menu"><i></i><i></i></button></div></nav>
+<nav class="lp-nav" aria-label="Phoenix"><div class="lp-in"><span class="lp-logo">${LOGO}<span>Phoenix</span><em>Beta</em></span>${PAGES.map(([h, t]) => `<a class="lp-l lp-x" href="${PRE}${h}">${t}</a>`).join("")}<button class="lp-b lp-si" type="button" data-lp="in">Accedi</button>${langMenu()}<button class="lp-mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="lp-menu"><i></i><i></i></button></div></nav>
 <div class="lp-menu" id="lp-menu" hidden>${PAGES.map(([h, t]) => `<a href="${PRE}${h}">${t}</a>`).join("")}<button class="lp-b" type="button" data-lp="in">Accedi</button></div>
 <main class="${mv ? "lp-mv" : ""}">
 <section class="lp-hero"><div class="lp-pin"><div class="lp-in">

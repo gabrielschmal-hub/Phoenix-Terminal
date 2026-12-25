@@ -881,7 +881,9 @@ async function pushDisable(){
 }
 async function pushSyncPrefs(){
   let ep = null; try { ep = localStorage.getItem("phoenix.wealth.push"); } catch(_) {} if (!ep || BACKEND !== "supabase") return;
-  const p = letterPrefs(); rpc("pw_push_prefs", { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet, p_lang: LANG }).then(() => { try { localStorage.setItem("phoenix.wealth.pushlang", LANG); } catch (_) {} }).catch(() => {});
+  const p = letterPrefs(); const q = { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet };
+  /* a database without sql/012_lang.sql doesn't know p_lang: the choices still have to be saved, and the language goes along the next time */
+  rpc("pw_push_prefs", { ...q, p_lang: LANG }).then(() => { try { localStorage.setItem("phoenix.wealth.pushlang", LANG); } catch (_) {} }, e => e.net ? null : rpc("pw_push_prefs", q)).catch(() => {});
 }
 /* after a change of language the notices follow */
 const pushLang = () => { try { if (pushIsOn() && (localStorage.getItem("phoenix.wealth.pushlang") || "en") !== LANG) pushSyncPrefs(); } catch (_) {} };
@@ -2979,7 +2981,7 @@ function openSettings(pg){
 V26.setPg = (id, v) => openSettings(v || "");
 V26.ltrToggle = (id, v) => { const p = letterPrefs(); p[v] = !p[v]; setLetterPrefs(p); pushSyncPrefs(); openSettings(); render(); };
 function setApply(k, v){
-  if (k === "lang") return setLang(v);
+  if (k === "lang") return setLang(v, 1);
   if (k === "theme"){ if (v) setTheme(v); else { try { localStorage.removeItem(PHX.themeKey); } catch(_) {} applyTheme(null); } }
   else if (["text", "contrast", "cb", "motion"].includes(k)) setDisplay({ ...DISP, [k]: v });
   else { S.meta.settings[k] = k === "payday" ? Number(v) || 1 : v; save("meta"); invalidate(); }
@@ -2988,16 +2990,28 @@ function setApply(k, v){
 document.addEventListener("change", e => { const k = e.target.dataset?.set; if (k) setApply(k, e.target.value); });
 /* Another language is another set of scripts: get them first, so the change also works when the connection drops straight after. */
 const LANGS = [["en", "English"], ["it", "Italiano"], ["pt", "Português (Brasil)"]];
-async function setLang(v){
+/* The flag at the top right: tap it, choose a language. The same menu sits on the home page (landing.js); the website's own is in site/build.py, which takes the flags from here. */
+const FLAGS = {
+  en: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#012169" d="M0 0h24v24H0z"/><path stroke="#fff" stroke-width="5" d="m0 0 24 24M24 0 0 24"/><path stroke="#C8102E" stroke-width="2" d="m0 0 24 24M24 0 0 24"/><path stroke="#fff" stroke-width="8" d="M12 0v24M0 12h24"/><path stroke="#C8102E" stroke-width="4.6" d="M12 0v24M0 12h24"/></svg>`,
+  it: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#009246" d="M0 0h8v24H0z"/><path fill="#CE2B37" d="M16 0h8v24h-8z"/></svg>`,
+  pt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#009739" d="M0 0h24v24H0z"/><path fill="#FEDD00" d="M12 4 21.6 12 12 20 2.4 12z"/><circle cx="12" cy="12" r="4.2" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1.1" d="M8 11.3c2.8-.5 5.7.3 7.9 1.9"/></svg>`
+};
+const langMenu = () => `<details class="fl"><summary aria-label="Lingua">${FLAGS[LANG]}</summary><div>${LANGS.map(([k, l]) => `<button type="button" data-act="lang" data-v="${k}" lang="${k === "pt" ? "pt-BR" : k}"${k === LANG ? ' aria-current="true"' : ""}>${FLAGS[k]}<span>${l}</span></button>`).join("")}</div></details>`;
+const flShut = keep => document.querySelectorAll("details.fl[open]").forEach(d => { if (!keep || !d.contains(keep)) d.open = false; });
+document.addEventListener("click", e => flShut(e.target.closest?.("summary")), true);
+document.addEventListener("keydown", e => { const d = e.key === "Escape" && document.querySelector("details.fl[open]"); if (d){ d.open = false; d.querySelector("summary").focus(); e.stopPropagation(); } }, true);
+async function setLang(v, st){
+  const back = () => { if (st) openSettings("look"); };                                  // the list in Settings goes back to what it was
   if (v === LANG || !LANGS.some(l => l[0] === v)) return; toast("Un momento…");
-  if (dirty.size && BACKEND === "supabase"){ await flush(); if (dirty.size && !Copy.safe()){ toast("Aspetta che partano le ultime modifiche, poi riprova"); openSettings("look"); return; } }
-  try { for (const r of await Promise.all((window.FILES?.[v] || []).map(f => fetch(f)))) if (!r.ok) throw 0; } catch (_){ toast("Nessuna connessione. Riprova quando torni online."); openSettings("look"); return; }
+  if (dirty.size && BACKEND === "supabase"){ await flush(); if (dirty.size && !Copy.safe()){ toast("Aspetta che partano le ultime modifiche, poi riprova"); back(); return; } }
+  try { for (const r of await Promise.all((window.FILES?.[v] || []).map(f => fetch(f)))) if (!r.ok) throw 0; } catch (_){ toast("Nessuna connessione. Riprova quando torni online."); back(); return; }
   try { localStorage.setItem("phoenix.wealth.lang", v); } catch (_) {} await Copy.lang(v, navigator.serviceWorker?.controller ? window.FILES?.[v] : null);
   const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); location.reload();
 }
 V26.lang = (id, v) => setLang(v);
 /* the few texts that are in index.html itself */
 function pageTexts(){
+  $(".pxprof").insertAdjacentHTML("beforebegin", langMenu());
   if (LANG === "en") return;
   for (const [q, at, t] of [["#pxnav .pxbrand", "aria-label", "Phoenix, panoramica"], ["#bdBtn", "aria-label", "I tuoi budget e viaggi"], ["#gsUp", "", "Crea account"], ["#fab", "", "+ Transazione"], ["#pxNm", "", "Profilo"], ["#saveBtn", "", "Salvato"], ["#hdBtn", "aria-label", "Nascondi gli importi"], ["#app > .empty p", "", "Carico il tuo budget…"], [".thsw", "aria-label", "Tema"], ["#thLight", "", "Chiaro"], ["#thDark", "", "Scuro"], [".thbtn", "aria-label", "Passa da chiaro a scuro"], ["#qsBtn", "aria-label", "Cerca (⌘K)"], ["#qsBtn", "title", "Cerca · ⌘K o /"], [".pxprof", "aria-label", "Profilo e impostazioni"]]){
     const e = $(q); if (e) at ? e.setAttribute(at, t) : e.textContent = t; }

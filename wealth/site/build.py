@@ -9,6 +9,9 @@ LOGO = f'<svg viewBox="0 0 89 69" aria-hidden="true"><path fill-rule="evenodd" d
 PAGES = [("what-you-get", "What you get"), ("trips", "Trips"), ("pricing", "Pricing"), ("your-data", "Your data"), ("about", "About")]
 BETA = lambda c="b": f'<a class="{c}" href="/#ask" data-join>Join the beta</a>'
 SIGN = lambda c="b": f'<a class="{c}" href="/#signin" data-sign>Sign in</a>'
+FL = dict(re.findall(r"^  (en|it|pt): `(<svg.*?</svg>)`", (W / "app.js").read_text(), re.M)); assert len(FL) == 3   # the flags of the app
+LG = [("en", "", "en", "English"), ("it", "/it", "it", "Italiano"), ("pt", "/pt", "pt-BR", "Português (Brasil)")]
+FLAG = lambda slug: f"""<details class="fl"><summary aria-label="Language">{"".join(FL[k] for k, *_ in LG)}</summary><div>{"".join(f'<a href="{p}/{slug}" lang="{h}" hreflang="{h}">{FL[k]}<span>{n}</span></a>' for k, p, h, n in LG)}</div></details>"""
 TRY = lambda c="l": f'<a class="{c}" href="/?demo#overview">Try it with sample data</a>'
 def pic(n, alt, phone=True, eager=False): return f'<picture>{f"""<source media="(max-width:760px)" srcset="landing/{n}-p.webp">""" if phone else ""}<img src="landing/{n}.webp" alt="{alt}" {"fetchpriority=high" if eager else "loading=lazy"} decoding="async"></picture>'
 def img(n, w, h, alt, lazy=True): return f'<img src="landing/{n}.webp" width="{w}" height="{h}" alt="{alt}"{" loading=lazy" if lazy else ""} decoding="async">'
@@ -33,7 +36,7 @@ def page(slug, title, desc, main, tone="", top="#FFFFFF", body="", og="hike"):
 </head>
 <body{f' class="{body}"' if body else ""}>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="nav{" lt" if tone else ""}"><div class="in"><a class="logo" href="/" aria-label="Phoenix, home">{LOGO}<span>Phoenix</span><em>Beta</em></a><nav aria-label="Pages">{links}</nav>{SIGN()}<button class="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
+<header class="nav{" lt" if tone else ""}"><div class="in"><a class="logo" href="/" aria-label="Phoenix, home">{LOGO}<span>Phoenix</span><em>Beta</em></a><nav aria-label="Pages">{links}</nav>{SIGN()}{FLAG(slug)}<button class="mn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button></div></header>
 <div class="menu" id="menu" hidden><a href="/">Home</a>{links}{SIGN()}</div>
 <main id="main">
 {main}
