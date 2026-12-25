@@ -58,7 +58,7 @@ V26.pyEdit = id => {
   const p = PY.list.find(x => x.id === id); if (!p) return; const x = pyInfo(p), cur = S.meta?.settings?.currency || "EUR";
   openSheet(`<h2>${esc(x.name || "A purchase")}</h2><p class="muted small" style="margin-top:-6px">${esc(x.when[0].toUpperCase() + x.when.slice(1))}${p.card ? `, paid with ${esc(p.card)}` : ""}</p>
     ${x.dup ? `<div class="banner"><span>You already have ${money(-x.dup.amount)}${x.dup.payee ? ` at ${esc(x.dup.payee)}` : ""} on ${esc(dShort(x.dup.date))}. If that's this purchase, skip this one.</span></div>` : ""}${x.foreign ? `<div class="banner"><span>You paid ${esc(p.amount)}. Your bank app shows what that was in ${esc(cur)}.</span></div>` : ""}
-    <div class="f2"><label class="f">Amount in ${esc(cur)}<input id="py-amt" inputmode="decimal" value="${x.cents ? (x.cents / 100).toFixed(2) : ""}" placeholder="0.00"></label><label class="f">Shop<input id="py-shop" value="${esc(x.name)}" autocomplete="off"></label></div>
+    <div class="f2"><label class="f">Amount in ${esc(cur)}<input id="py-amt" inputmode="decimal" value="${x.cents ? plain(x.cents) : ""}" placeholder="0.00"></label><label class="f">Shop<input id="py-shop" value="${esc(x.name)}" autocomplete="off"></label></div>
     <label class="f" id="py-cat-w">Category<select id="py-cat">${catOptions(x.cat || "", false)}</select></label>
     <div class="f2"><label class="f">Account<select id="py-acc">${x.acc ? "" : `<option value="">Which account is this card?</option>`}${accts().filter(a => !a.closed).map(a => `<option value="${a.id}" ${a.id === x.acc ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label><label class="f">Date<input id="py-day" type="date" value="${x.day}"></label></div>
     <p class="muted small">Next time this shop and this card are filled in for you.</p>
@@ -85,7 +85,7 @@ async function pyLoad(force){
   if ($("#py-wait")) return pyPaint(); if (!document.querySelector(".sheet") && !(document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) && S.view === "overview") render();
 }
 function pyDemo(){ if (PY.demo) return; PY.demo = 1; const at = (h, m) => { const d = new Date(); d.setHours(h, m, 0, 0); if (d > new Date()) d.setDate(d.getDate() - 1); return d.toISOString(); }; PY.on = true; PY.last = at(12, 40);
-  PY.list = [{ id: "d1", amount: "€23.80", shop: "ESSELUNGA MILANO 214", card: "Visa", at: at(12, 40) }, { id: "d2", amount: "€6.20", shop: "BAR LUCE", card: "Visa", at: at(8, 15) }]; }
+  PY.list = [{ id: "d1", amount: CUR0 === "BRL" ? "R$ 23,80" : "€23.80", shop: "ESSELUNGA MILANO 214", card: "Visa", at: at(12, 40) }, { id: "d2", amount: CUR0 === "BRL" ? "R$ 6,20" : "€6.20", shop: "BAR LUCE", card: "Visa", at: at(8, 15) }]; }
 /* On the overview: the list itself, and a nudge when it's not set up or waits in another budget. */
 function pyTodo(out){
   if (!canRpc()) return; if (PY.list.length && !pyHere()){ const p = S.plans.find(x => x.plan_id === PY.plan); out.push({ i: "📲", t: `${PY.list.length} ${PY.list.length === 1 ? "purchase waits" : "purchases wait"} in “${p.name}”`, s: "They came from Apple Pay", b: "Open", a: "switchPlan", id: p.plan_id }); }
@@ -123,7 +123,7 @@ function pySheet(){
     <div class="actions"><button class="btn" data-act="cancel">Not now</button><button class="btn primary" data-act="pyKey">Set it up</button></div>`}`);
   if (steps){ pyPaint(); clearInterval(PY.poll); PY.from = PY.from || Date.now(); PY.poll = setInterval(() => { if (!$("#py-wait")){ clearInterval(PY.poll); return; } if (document.visibilityState === "visible") pyLoad(true); }, 5000); }
 }
-function pyPaint(){ const el = $("#py-wait"); if (!el) return; const p = PY.last ? PY.list[0] : null; el.classList.toggle("gold", !!PY.last); el.innerHTML = PY.last ? `<span><b>It works.</b> ${p ? `${esc(pyName(p.shop) || "A purchase")}${p.amount ? `, ${esc(p.amount)},` : ""} just arrived.` : "Your first purchase arrived."}</span>` : `<span>Waiting for your first purchase. You can close this; it'll be on the overview.</span>`; }
+function pyPaint(){ const el = $("#py-wait"); if (!el) return; const p = PY.last ? PY.list[0] : null; el.classList.toggle("gold", !!PY.last); el.innerHTML = PY.last ? `<span><b>It works.</b> ${p ? `Just arrived: ${esc(pyName(p.shop) || "A purchase")}${p.amount ? `, ${esc(p.amount)}` : ""}.` : "Your first purchase arrived."}</span>` : `<span>Waiting for your first purchase. You can close this; it'll be on the overview.</span>`; }
 V26.pyKey = async () => {
   if (!canRpc()) return demoOnly(); if (PY.on && !PY.key && !confirm("Make a new key? The one on your phone stops working until you paste the new one.")) return;
   try { PY.key = await rpc("pw_pay_key", { p_plan: S.plan.plan_id }); pyKeep(PY.key); PY.on = true; PY.plan = S.plan.plan_id; PY.last = null; pySheet(); } catch (e){ toast(rpcMsg(e)); }
@@ -170,7 +170,7 @@ V26.bkGo = () => {
 };
 V26.bkTx = id => { const f = findTx(id); if (f) openTxSheet(f.t); };
 V26.bkEnd = () => { closeSheet(); render(); };
-V26.bkAdd = () => { const a = acct(BK.id), c = Math.abs(BK.d), out = BK.d < 0; S.account = S.view === "accounts" ? a.id : S.account; openTxSheet(null); const f = $("#t-amt"); if (!f) return; if (!out) document.querySelector('[data-act="txKind"][data-v="in"]')?.click(); const acc = $("#t-acc"); if (acc) acc.value = a.id; $("#t-amt").value = (c / 100).toFixed(2); $("#t-amt").dispatchEvent(new Event("input", { bubbles: true })); };
+V26.bkAdd = () => { const a = acct(BK.id), c = Math.abs(BK.d), out = BK.d < 0; S.account = S.view === "accounts" ? a.id : S.account; openTxSheet(null); const f = $("#t-amt"); if (!f) return; if (!out) document.querySelector('[data-act="txKind"][data-v="in"]')?.click(); const acc = $("#t-acc"); if (acc) acc.value = a.id; $("#t-amt").value = plain(c); $("#t-amt").dispatchEvent(new Event("input", { bubbles: true })); };
 V26.bkFix = () => { const a = acct(BK.id), c = a.onBudget ? $("#bk-cat").value : null; if (a.onBudget && !c) return toast("Choose a category"); putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: BK.d, payee: "Balance correction", cat: c, cleared: true }); a.chk = { d: today(), v: BK.bank }; save("meta"); closeSheet(); render(); toast(`${a.name} matches your bank now`); };
 /* One gentle reminder: the account you use most, when it hasn't been compared for two weeks. */
 function bkTodo(out){

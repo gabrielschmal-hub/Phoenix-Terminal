@@ -7,11 +7,33 @@ export type Notice = { title: string; body: string };
 const day = (d: string, n: number) => { const [y, m, x] = d.split("-").map(Number); return new Date(Date.UTC(y, m - 1, x + n)).toISOString().slice(0, 10); };
 const mon = (m: string, n: number) => { const [y, x] = m.split("-").map(Number); return new Date(Date.UTC(y, x - 1 + n, 1)).toISOString().slice(0, 7); };
 const gap = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
-const NAME: Record<string, string> = { weekly: "week", monthly: "month", quarterly: "quarter" };
-export const quiet = (kind: string): Notice => ({ title: `Your ${NAME[kind]} is ready`, body: "Twenty seconds, then you're done." });
+export type Lang = "en" | "it" | "pt";
+type K = "weekly" | "monthly" | "quarterly";
+const one = (w: string, m: string, q: string): Record<K, string> => ({ weekly: w, monthly: m, quarterly: q });
+/* The words. Each language says it its own way, so whole sentences are kept, not pieces. r is how many times the usual, already written the local way. */
+const EN = (N: string) => ({
+  ready: `Your ${N} is ready`, done: "Twenty seconds, then you're done.", empty: `Last ${N} has nothing in it yet`, add: "Add what you spent while you still remember it.", first: `Your first ${N}, in 20 seconds`, next: "From next time you'll see how it compares.",
+  same: `The ${N} as a whole was a normal one`, high: `The ${N} as a whole ran well above usual`, up: `The ${N} as a whole was a bit heavier than usual`, low: `One of your lightest ${N}s`, down: `A lighter ${N} than usual overall`,
+  free: (n: number) => `, with ${n} days of spending nothing`, had: (n: number) => `You had ${n} days of spending nothing`, see: "See it in 20 seconds.", where: "See where it went in 20 seconds.", tSame: `A normal ${N}. Nothing jumped.`, tUp: `A heavier ${N} than usual`, tDown: `A lighter ${N} than usual`,
+  none: (c: string) => `${c}: nothing at all last ${N}`, minus: (c: string, p: number) => `${c} down ${p}% last ${N}`, times: (c: string, r: string) => `${c} was ${r}× a usual ${N}`, plus: (c: string, p: number) => `${c} up ${p}% last ${N}` });
+const WORDS: Record<Lang, Record<K, ReturnType<typeof EN>>> = {
+  en: { weekly: EN("week"), monthly: EN("month"), quarterly: EN("quarter") },
+  it: Object.fromEntries((["weekly", "monthly", "quarterly"] as K[]).map(k => { const last = one("la settimana scorsa", "il mese scorso", "lo scorso trimestre")[k], usual = one("una settimana normale", "un mese normale", "un trimestre normale")[k], f = k === "weekly", Un = f ? "Una settimana" : k === "monthly" ? "Un mese" : "Un trimestre"; return [k, {
+    ready: one("La tua settimana è pronta", "Il tuo mese è pronto", "Il tuo trimestre è pronto")[k], done: "Venti secondi e hai finito.", empty: one("La settimana scorsa è ancora vuota", "Il mese scorso è ancora vuoto", "Lo scorso trimestre è ancora vuoto")[k], add: "Aggiungi quello che hai speso finché te lo ricordi.", first: one("La tua prima settimana, in 20 secondi", "Il tuo primo mese, in 20 secondi", "Il tuo primo trimestre, in 20 secondi")[k], next: "Dalla prossima volta vedrai il confronto.",
+    same: `Nel complesso ${usual}`, high: "Nel complesso ben sopra il solito", up: "Nel complesso un po’ sopra il solito", low: one("Una delle tue settimane più leggere", "Uno dei tuoi mesi più leggeri", "Uno dei tuoi trimestri più leggeri")[k], down: "Nel complesso sotto il solito",
+    free: (n: number) => `, con ${n} giorni senza spese`, had: (n: number) => `Hai avuto ${n} giorni senza spese`, see: "Guarda in 20 secondi.", where: "Guarda dove sono andati i soldi, in 20 secondi.", tSame: `${Un} normale. Nessun salto.`, tUp: `${Un} più pesante del solito`, tDown: `${Un} più ${f ? "leggera" : "leggero"} del solito`,
+    none: (c: string) => `${c}: niente di niente ${last}`, minus: (c: string, p: number) => `${c}: −${p}% ${last}`, times: (c: string, r: string) => `${c}: ${r} volte ${usual}`, plus: (c: string, p: number) => `${c}: +${p}% ${last}` }]; })) as Record<K, ReturnType<typeof EN>>,
+  pt: Object.fromEntries((["weekly", "monthly", "quarterly"] as K[]).map(k => { const last = one("na semana passada", "no mês passado", "no trimestre passado")[k], usual = one("uma semana normal", "um mês normal", "um trimestre normal")[k], Um = one("Uma semana", "Um mês", "Um trimestre")[k]; return [k, {
+    ready: one("Sua semana está pronta", "Seu mês está pronto", "Seu trimestre está pronto")[k], done: "Vinte segundos e pronto.", empty: one("A semana passada ainda está vazia", "O mês passado ainda está vazio", "O trimestre passado ainda está vazio")[k], add: "Adicione o que gastou enquanto ainda lembra.", first: one("Sua primeira semana, em 20 segundos", "Seu primeiro mês, em 20 segundos", "Seu primeiro trimestre, em 20 segundos")[k], next: "Da próxima vez você verá a comparação.",
+    same: `No geral, ${usual}`, high: "No geral, bem acima do normal", up: "No geral, um pouco acima do normal", low: one("Uma das suas semanas mais leves", "Um dos seus meses mais leves", "Um dos seus trimestres mais leves")[k], down: "No geral, abaixo do normal",
+    free: (n: number) => `, com ${n} dias sem gastar nada`, had: (n: number) => `Você teve ${n} dias sem gastar nada`, see: "Veja em 20 segundos.", where: "Veja para onde foi o dinheiro, em 20 segundos.", tSame: `${Um} normal. Nada fora do comum.`, tUp: `${Um} mais ${k === "weekly" ? "pesada" : "pesado"} que o normal`, tDown: `${Um} mais leve que o normal`,
+    none: (c: string) => `${c}: nada mesmo ${last}`, minus: (c: string, p: number) => `${c}: −${p}% ${last}`, times: (c: string, r: string) => `${c}: ${r} vezes ${usual}`, plus: (c: string, p: number) => `${c}: +${p}% ${last}` }]; })) as Record<K, ReturnType<typeof EN>>,
+};
+export const langOf = (l: unknown): Lang => l === "it" || l === "pt" ? l : "en";
+export const quiet = (kind: string, lang: Lang = "en"): Notice => { const w = WORDS[lang][kind as K]; return { title: w.ready, body: w.done }; };
 
-export function headline(kind: string, docs: Record<string, any>, today: string): Notice {
-  const N = NAME[kind], meta: Meta = docs.meta || {}, on = new Set((meta.accounts || []).filter(a => a.onBudget).map(a => a.id));
+export function headline(kind: string, docs: Record<string, any>, today: string, lang: Lang = "en"): Notice {
+  const w = WORDS[lang][kind as K], meta: Meta = docs.meta || {}, on = new Set((meta.accounts || []).filter(a => a.onBudget).map(a => a.id));
   const cats = new Map((meta.cats || []).filter(c => !c.ccAccount).map(c => [c.id, c]));
   const legs: { date: string; cat: string; v: number }[] = [];
   for (const k in docs) if (k.startsWith("tx-")) for (const t of (docs[k]?.list || []) as Tx[]) {
@@ -35,17 +57,16 @@ export function headline(kind: string, docs: Record<string, any>, today: string)
   const sum = (p: { from: string; to: string }) => { const o: Record<string, number> = {}; for (const l of legs) if (use.has(l.cat) && l.date >= p.from && l.date <= p.to) o[l.cat] = (o[l.cat] || 0) + l.v; return o; };
   const now = sum(cur), olds = prev.map(sum), tot = (o: Record<string, number>) => Object.values(o).reduce((a, b) => a + b, 0);
   const total = tot(now), sorted = olds.map(tot).sort((a, b) => a - b), h = sorted.length >> 1, usual = !sorted.length ? 0 : sorted.length % 2 ? sorted[h] : (sorted[h - 1] + sorted[h]) / 2;
-  if (!legs.some(l => l.date >= cur.from && l.date <= cur.to)) return { title: `Last ${N} has nothing in it yet`, body: "Add what you spent while you still remember it." };
-  if (!usual) return { title: `Your first ${N}, in 20 seconds`, body: "From next time you'll see how it compares." };
+  if (!legs.some(l => l.date >= cur.from && l.date <= cur.to)) return { title: w.empty, body: w.add };
+  if (!usual) return { title: w.first, body: w.next };
   const min = kind === "weekly" ? 1000 : 4000, pct = total / usual - 1;
   // money put aside is not a story about spending
   const moves = [...use].filter(k => !/sav|invest|risparm|poupan/i.test(cats.get(k)!.name)).map(k => { const u = olds.reduce((s, o) => s + (o[k] || 0), 0) / olds.length; return { c: cats.get(k)!, n: now[k] || 0, u, d: (now[k] || 0) - u }; }).filter(x => x.u >= min / 2 && Math.abs(x.d) >= min && Math.abs(x.d / x.u) >= .2).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-  const overall = Math.abs(pct) <= .08 ? `The ${N} as a whole was a normal one` : pct > 0 ? (pct > .4 ? `The ${N} as a whole ran well above usual` : `The ${N} as a whole was a bit heavier than usual`) : pct < -.4 ? `One of your lightest ${N}s` : `A lighter ${N} than usual overall`;
-  let extra = "";
-  if (kind === "weekly") { const spentDays = new Set(legs.filter(l => l.v > 0 && l.date >= cur.from && l.date <= cur.to).map(l => l.date)).size, free = gap(cur.from, cur.to) + 1 - spentDays; if (free >= 2) extra = `, with ${free} days of spending nothing`; }
-  const body = `${overall}${extra}. See it in 20 seconds.`, top = moves[0];
-  if (!top) return { title: Math.abs(pct) <= .08 ? `A normal ${N}. Nothing jumped.` : pct > 0 ? `A heavier ${N} than usual` : `A lighter ${N} than usual`, body: extra ? `You had ${extra.replace(", with ", "")}. See it in 20 seconds.` : "See where it went in 20 seconds." };
-  const nm = `${top.c.emoji ? top.c.emoji + " " : ""}${top.c.name}`, r = top.n / top.u, p = Math.round(Math.abs(r - 1) * 100);
-  const title = r <= .05 ? `${nm}: nothing at all last ${N}` : r < 1 ? `${nm} down ${p}% last ${N}` : r >= 2.5 ? `${nm} was ${r.toFixed(1).replace(/\.0$/, "")}× a usual ${N}` : `${nm} up ${p}% last ${N}`;
-  return { title, body };
+  const overall = Math.abs(pct) <= .08 ? w.same : pct > 0 ? (pct > .4 ? w.high : w.up) : pct < -.4 ? w.low : w.down;
+  let free = 0;
+  if (kind === "weekly") { const spentDays = new Set(legs.filter(l => l.v > 0 && l.date >= cur.from && l.date <= cur.to).map(l => l.date)).size; free = gap(cur.from, cur.to) + 1 - spentDays; }
+  const top = moves[0];
+  if (!top) return { title: Math.abs(pct) <= .08 ? w.tSame : pct > 0 ? w.tUp : w.tDown, body: free >= 2 ? `${w.had(free)}. ${w.see}` : w.where };
+  const nm = `${top.c.emoji ? top.c.emoji + " " : ""}${top.c.name}`, r = top.n / top.u, p = Math.round(Math.abs(r - 1) * 100), x = r.toFixed(1).replace(/\.0$/, "");
+  return { title: r <= .05 ? w.none(nm) : r < 1 ? w.minus(nm, p) : r >= 2.5 ? w.times(nm, lang === "en" ? x : x.replace(".", ",")) : w.plus(nm, p), body: `${overall}${free >= 2 ? w.free(free) : ""}. ${w.see}` };
 }

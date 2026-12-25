@@ -25,6 +25,7 @@ def page(slug, title, desc, main, tone="", top="#FFFFFF", body="", og="hike"):
 <title>{title} | Phoenix</title>
 <meta name="description" content="{desc}">
 <meta name="theme-color" content="{top}">
+<link rel="alternate" hreflang="en" href="{SITE}/{slug}"><link rel="alternate" hreflang="it" href="{SITE}/it/{slug}"><link rel="alternate" hreflang="pt-BR" href="{SITE}/pt/{slug}">
 <meta property="og:title" content="{title} | Phoenix"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{SITE}/{slug}"><meta property="og:image" content="{SITE}/landing/{og}.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="stylesheet" href="site.css">
@@ -40,7 +41,8 @@ def page(slug, title, desc, main, tone="", top="#FFFFFF", body="", og="hike"):
 <footer><div class="in"><div class="g"><div><a class="logo" href="/">{LOGO}<span>Phoenix</span></a><p>Made in Milan. In beta.</p></div>
 <div><b>Pages</b><ul>{"".join(f'<li><a href="/{s}">{t}</a></li>' for s, t in PAGES)}</ul></div>
 <div><b>Start</b><ul><li><a href="/#ask">Join the beta</a></li><li><a href="/#signin">Sign in</a></li><li><a href="/?demo#overview">Try it with sample data</a></li><li><a href="/#questions">Questions</a></li><li><a href="/#write">Send a message</a></li></ul></div>
-<div><b>Small print</b><ul><li><a href="/#privacy">Privacy notice</a></li><li><a href="/#terms">Terms of use</a></li></ul></div></div>
+<div><b>Small print</b><ul><li><a href="/#privacy">Privacy notice</a></li><li><a href="/#terms">Terms of use</a></li></ul></div>
+<div><b>Language</b><ul class="lg"><li><a href="/{slug}" lang="en" hreflang="en">English</a></li><li><a href="/it/{slug}" lang="it" hreflang="it">Italiano</a></li><li><a href="/pt/{slug}" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a></li></ul></div></div>
 <details><summary>Photographs</summary><p>Moon: Jake Hills, Unsplash. Desert at night: Jared Evans, Unsplash. Canyon: Ashim D’Silva, Unsplash. Colosseum, Piazza Gae Aulenti and dune walkers: Budgie Backgrounds, public domain (CC0). The app screens show sample data from an invented household.</p></details></div></footer>
 <script src="film.js"></script>
 <script src="site.js"></script>
@@ -104,3 +106,4 @@ OUT["about"] = page("about", "About", "Phoenix is a small, independent budget ap
 ''' + end("Look around first.", "The app is open with an invented household in it. You don’t need an account, and nothing you change there is saved."),
  tone="lt", top="#000000", og="milan")
 for k, v in OUT.items(): (W / f"{k}.html").write_text(v); print(k, len(v))
+print("Now run i18n/build.py: it makes the Italian and Portuguese pages from these.")

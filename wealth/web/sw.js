@@ -8,18 +8,19 @@
 // fingerprint of their content in the address (tests/stamp.py), which is how one version is told from another.
 const FILES = "phoenix-files-1", HOME = new URL("./", self.registration.scope).href, WAIT = 3000;
 const EXTRA = ["manifest.webmanifest", "favicon.svg", "favicon-32.png", "icon-192.png", "apple-touch-icon.png", "landing/hike.webp", "landing/hike-p.webp"].map(f => new URL(f, HOME).href);
-const scripts = html => [...html.matchAll(/<script src="([\w-]+\.js\?v=[0-9a-f]{8})"><\/script>/g)].map(m => new URL(m[1], HOME).href);
+const LANG = new URL("__lang", HOME).href;                                               // written by the page: which language's scripts to keep
+const scripts = (html, lang) => [...html.matchAll(/"((?:(it|pt)\/)?[\w-]+\.js\?v=[0-9a-f]{8})"/g)].filter(m => (m[2] || "en") === lang).map(m => new URL(m[1], HOME).href);
 const after = (ms, v) => new Promise(r => setTimeout(() => r(v), ms));
 
 async function get(url){ const r = await fetch(url, { cache: "no-cache", credentials: "same-origin" }); if (!r.ok || r.redirected) throw new Error("not there"); return r; }
 /* keeps one whole version; if any script doesn't arrive, the version before stays */
 async function keep(html, headers){
-  const want = scripts(html); if (want.length < 4) return false;                     // not the app (an error page, a Wi-Fi sign-in page)
-  const c = await caches.open(FILES), old = await c.match(HOME); if (old && await old.text() === html && await c.match(want[0])) return true;
+  const c = await caches.open(FILES), lang = await c.match(LANG).then(r => r ? r.text() : "en"), want = scripts(html, lang); if (want.length < 5) return false;   // not the app (an error page, a Wi-Fi sign-in page)
+  const old = await c.match(HOME); if (old && await old.text() === html && await c.match(want[0])) return true;
   const got = await Promise.all(want.map(async u => [u, await c.match(u) || await get(u)]));
   for (const [u, r] of got) await c.put(u, r);
   await c.put(HOME, new Response(html, { headers }));
-  const stay = new Set([HOME, ...want, ...EXTRA]);
+  const stay = new Set([HOME, LANG, ...want, ...EXTRA]);
   await Promise.all(EXTRA.map(u => get(u).then(r => c.put(u, r)).catch(() => {})));
   for (const k of await c.keys()) if (!stay.has(k.url)) await c.delete(k);
   return true;
@@ -27,7 +28,7 @@ async function keep(html, headers){
 const page = (html, r) => { const h = new Headers(r.headers); h.delete("content-encoding"); h.delete("content-length"); return new Response(html, { status: r.status, headers: h }); };
 async function newest(req){                                                            // the page from the server, together with its scripts
   const r = await fetch(req); if (!r.ok || r.type !== "basic") return r.status >= 500 ? Promise.reject(new Error("down")) : r;
-  const html = await r.text(), out = page(html, r); if (!scripts(html).length) return out;
+  const html = await r.text(), out = page(html, r); if (!scripts(html, "en").length) return out;
   try { await keep(html, out.headers); } catch (e){ if (e.name !== "QuotaExceededError") throw e; }
   return out;
 }

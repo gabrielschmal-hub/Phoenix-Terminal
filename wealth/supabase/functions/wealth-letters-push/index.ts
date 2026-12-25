@@ -3,7 +3,7 @@
 // A notice names a category and a percentage, never an amount; people who chose "discreet" get neither.
 // Notices are encrypted to the device. Keys live in Supabase Vault and only the service role can read them.
 import webpush from "npm:web-push@3.6.7";
-import { headline, quiet, type Notice } from "./headline.ts";
+import { headline, quiet, langOf, type Notice } from "./headline.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -19,7 +19,7 @@ const OWNER: Record<string, Notice & { view: string }> = {
   message: { title: "New message about Phoenix", body: "Open to read it.", view: "service" },
   backup: { title: "Last night's backup didn't finish", body: "Open to see what happened.", view: "service" },
 };
-type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean };
+type Target = { endpoint: string; p256dh: string; auth: string; user_id: string; quiet: boolean; lang?: string };
 
 Deno.serve(async (req) => {
   try {
@@ -33,9 +33,10 @@ Deno.serve(async (req) => {
     const written = new Map<string, Notice>();
     const noticeFor = async (t: Target): Promise<Notice> => {
       if (OWNER[kind]) return { title: OWNER[kind].title, body: OWNER[kind].body };
-      if (t.quiet) return quiet(kind);
-      if (!written.has(t.user_id)) { let n = quiet(kind); try { n = headline(kind, await rpc("pw_push_digest", { p_user: t.user_id, p_from: from }) || {}, today); } catch (_) { /* fall back to the plain notice */ } written.set(t.user_id, n); }
-      return written.get(t.user_id)!;
+      const lang = langOf(t.lang), key = t.user_id + lang;
+      if (t.quiet) return quiet(kind, lang);
+      if (!written.has(key)) { let n = quiet(kind, lang); try { n = headline(kind, await rpc("pw_push_digest", { p_user: t.user_id, p_from: from }) || {}, today, lang); } catch (_) { /* fall back to the plain notice */ } written.set(key, n); }
+      return written.get(key)!;
     };
     const sent: string[] = [], gone: string[] = [], failed: string[] = [];
     for (const t of targets) {

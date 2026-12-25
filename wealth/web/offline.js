@@ -145,8 +145,8 @@ function waiting(){                                                             
   for (const k of was.keys()) if (!is.has(k)) n++;
   return { n, t: buy === n ? `${n} ${n === 1 ? "purchase" : "purchases"}` : `${n} ${n === 1 ? "change" : "changes"}` };
 }
-function when(at){ if (!at) return "your last visit"; const d = new Date(at), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); return k === today() ? t : k === addDays(today(), -1) ? `yesterday, ${t}` : `${d.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}, ${t}`; }
-const phone = () => matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600 ? "phone" : "device";
+function when(at){ if (!at) return "your last visit"; const d = new Date(at), k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`, t = d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }); return k === today() ? t : k === addDays(today(), -1) ? `yesterday, ${t}` : `${d.toLocaleDateString(LANG === "en" ? "en-GB" : locale(), { day: "numeric", month: "long" })}, ${t}`; }
+const phone = () => matchMedia("(pointer:coarse)").matches && Math.min(screen.width, screen.height) < 600 ? say("phone") : say("device");
 function paint(){
   const b = document.getElementById("offbar"); if (!b) return; const show = BACKEND === "supabase" && S.mode === "cloud" && S.meta && (S.off || S.old);
   document.documentElement.classList.toggle("of-on", !!show); b.hidden = !show; if (!show){ if (b.innerHTML) b.innerHTML = ""; return; }
@@ -157,9 +157,10 @@ function paint(){
 }
 
 /* ---------- the app's own files, and the switch in Settings ---------- */
-function files(){ if (EMBED || !on() || !("serviceWorker" in navigator)) return; navigator.serviceWorker.register("sw.js").catch(() => {}); if (isStandalone() && navigator.storage?.persist) navigator.storage.persist().catch(() => {}); }
+const lang = async (v, l) => { try { const c = await caches.open("phoenix-files-1"); await c.put("__lang", new Response(v || LANG)); for (const f of l || []) await c.add(f); } catch (_) {} };
+async function files(){ if (EMBED || !on() || !("serviceWorker" in navigator)) return; await lang(); navigator.serviceWorker.register("sw.js").catch(() => {}); if (isStandalone() && navigator.storage?.persist) navigator.storage.persist().catch(() => {}); }
 V26.copyOn = async () => { try { localStorage.removeItem(NO); } catch (_) {} fine = true; haveOf = ""; head = true; files(); await now(); openSettings(); toast(fine ? "Phoenix now opens without a connection" : "This browser doesn't let Phoenix keep a copy"); };
 V26.copyOff = async () => { if (dirty.size) await flush(); if (dirty.size) return toast("Wait until your last changes are sent, then turn this off"); try { localStorage.setItem(NO, "1"); } catch (_) {} await wipe(); openSettings(); toast("The copy on this device is deleted"); };
 
-window.Copy = { on, mark, now, safe, seen, whole, read, show, sendLeft, wipe, wipePlan, keepLeft, onlyMine, fail, good, reach, waiting, paint, files, left, tidy, isFine: () => fine };
+window.Copy = { on, mark, now, safe, seen, whole, read, show, sendLeft, wipe, wipePlan, keepLeft, onlyMine, fail, good, reach, waiting, paint, files, left, tidy, lang, isFine: () => fine };
 })();

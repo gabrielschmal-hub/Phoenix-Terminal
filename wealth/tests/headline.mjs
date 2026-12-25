@@ -16,4 +16,9 @@ r = headline("weekly", {}, today); T("no plan at all", !!r.title, r);
 r = headline("monthly", plan([]), "2026-12-01"); T("monthly", !!r.title, r);
 r = headline("quarterly", plan([]), "2027-01-01"); T("quarterly", !!r.title, r);
 for (const k of ["weekly", "monthly", "quarterly"]) for (const x of [quiet(k), headline(k, plan([W(1, "e", -26000)]), today)]) if (/[€$£]|\d{3,}/.test(x.title + x.body)){ bad++; console.log("FAIL amount in notice", x); }
+// the same plans in Italian and Portuguese: same figures, no English left
+const num = s => (s.match(/\d+([.,]\d+)?/g) || []).join(" ").replace(/,/g, "."), sets = [[W(1, "g", -9000), W(3, "e", -2500)], [W(1, "g", -9000), W(3, "e", -26000)], [W(1, "g", -9000), W(2, "e", -7000)], [W(1, "g", -30000)], [W(1, "r", -100)], []];
+for (const k of ["weekly", "monthly", "quarterly"]) for (const l of sets) for (const L of ["it", "pt"]){ const e = headline(k, plan(l), k === "weekly" ? today : "2027-01-01"), x = headline(k, plan(l), k === "weekly" ? today : "2027-01-01", L), t = x.title + " " + x.body;
+  T(`${L} ${k}`, num(x.title) === num(e.title) && num(x.body) === num(e.body) && !/\b(the|your|last|week|month|quarter|usual|see|with|days|nothing)\b/i.test(t), x); }
+for (const L of ["it", "pt"]) for (const k of ["weekly", "monthly", "quarterly"]) T(`${L} ${k} plain`, !!quiet(k, L).title && quiet(k, L).title !== quiet(k).title, quiet(k, L));
 console.log(bad ? bad + " failed" : "all passed"); process.exit(bad ? 1 : 0);

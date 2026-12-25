@@ -6,6 +6,8 @@ const nav = $(".nav"), menu = $(".menu"), mn = $(".mn"), hero = $(".hero");
 const bar = () => nav.classList.toggle("on", scrollY > (hero && nav.classList.contains("lt") && !document.body.classList.contains("night") ? hero.offsetHeight - 70 : 24)); addEventListener("scroll", bar, { passive: true }); addEventListener("resize", bar); bar();
 const open = on => { menu.hidden = !on; mn.setAttribute("aria-expanded", on); mn.setAttribute("aria-label", on ? "Close the menu" : "Menu"); root.classList.toggle("mo", on); document.querySelectorAll("main,footer").forEach(e => { e.inert = on; }); if (on) menu.querySelector("a").focus({ preventScroll: true }); };
 mn.onclick = () => open(menu.hidden); addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden){ open(false); mn.focus(); } }); matchMedia("(min-width:1021px)").addEventListener("change", () => open(false)); addEventListener("pageshow", () => open(false));
+/* the language chosen here is the app's language too */
+const say = s => s; $$(".lg a").forEach(a => { if (a.lang === root.lang) a.setAttribute("aria-current", "true"); a.onclick = () => { try { localStorage.setItem("phoenix.wealth.lang", a.lang.slice(0, 2)); } catch (_) {} }; });
 /* somebody who is signed in on this device goes back to the app instead of being asked to join */
 try { if (localStorage.getItem("phoenix.wealth.auth")) { $$("[data-sign]").forEach(a => { a.textContent = "Open Phoenix"; a.href = document.querySelector(".logo").getAttribute("href"); }); $$("[data-join]").forEach(a => a.remove()); } } catch (_) {}
 if (window.PhoenixFilm) PhoenixFilm.init(document);
@@ -18,15 +20,15 @@ if (steps.length){
 /* trips: who pays whom. Whole cents; the leftover cents of an uneven split go to the first people, one each. */
 const box = $("#calc");
 if (box){
-  const list = $("#cr"), out = $("#cr-out"), add = $("#cr-add"), money = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }), P = [["You", "240"], ["Luca", "96"], ["Marta", ""], ["Paolo", "60"]];
+  const list = $("#cr"), out = $("#cr-out"), add = $("#cr-add"), money = new Intl.NumberFormat({ en: "en-IE", it: "it-IT", "pt-BR": "pt-BR" }[root.lang], { style: "currency", currency: root.lang === "pt-BR" ? "BRL" : "EUR" }), P = [["You", "240"], ["Luca", "96"], ["Marta", ""], ["Paolo", "60"]];
   const cents = s => { s = String(s).replace(/[^\d.,]/g, ""); const m = s.match(/^(.*)[.,](\d{1,2})$/); const v = m ? Number(m[1].replace(/[.,]/g, "") || 0) * 100 + Number(m[2].padEnd(2, "0")) : Number(s.replace(/[.,]/g, "") || 0) * 100; return Math.min(v, 99999999); };
   const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
   const settle = bal => { const r = [], b = bal.slice(); for (let n = 0; n < 60; n++){ let a = 0, z = 0; b.forEach((v, i) => { if (v < b[a]) a = i; if (v > b[z]) z = i; }); const v = Math.min(-b[a], b[z]); if (v <= 0) break;
     const twin = b.findIndex((x, i) => x > 0 && x === -b[a]), to = twin >= 0 ? twin : z, amt = Math.min(-b[a], b[to]); r.push([a, to, amt]); b[a] += amt; b[to] -= amt; } return r; };
   const paint = () => {
-    const paid = P.map(p => cents(p[1])), tot = paid.reduce((a, b) => a + b, 0), each = Math.floor(tot / P.length), rest = tot - each * P.length, bal = paid.map((v, i) => v - each - (i < rest ? 1 : 0)), S = settle(bal), nm = i => P[i][0].trim() || "Person " + (i + 1), you = n => n.toLowerCase() === "you";
+    const paid = P.map(p => cents(p[1])), tot = paid.reduce((a, b) => a + b, 0), each = Math.floor(tot / P.length), rest = tot - each * P.length, bal = paid.map((v, i) => v - each - (i < rest ? 1 : 0)), S = settle(bal), nm = i => P[i][0].trim() || "Person " + (i + 1), you = n => n.toLowerCase() === say("You").toLowerCase();
     out.replaceChildren(el("p", { textContent: !tot ? "Type what each person paid." : S.length ? `${S.length} payment${S.length > 1 ? "s" : ""}, and everyone is even.` : "Everyone is already even." }), el("p", { textContent: tot ? `${money.format(tot / 100)} in all, ${money.format(each / 100)} each.` : "The sums appear here." }),
-      el("ul", {}, ...S.map(([a, b, v]) => el("li", {}, el("span", {}, el("b", { textContent: you(nm(a)) ? "You" : nm(a) }), you(nm(a)) ? " pay " : " pays ", el("b", { textContent: you(nm(b)) ? "you" : nm(b) })), el("b", { textContent: money.format(v / 100) })))));
+      el("ul", {}, ...S.map(([a, b, v]) => el("li", {}, el("span", {}, el("b", { textContent: you(nm(a)) ? "You" : nm(a) }), you(nm(a)) ? say(" pay ") : say(" pays "), el("b", { textContent: you(nm(b)) ? say("you") : nm(b) })), el("b", { textContent: money.format(v / 100) })))));
   };
   const draw = focus => {
     list.replaceChildren(...P.map((p, i) => { const n = el("input", { value: p[0], maxLength: 24, autocomplete: "off", oninput: e => { p[0] = e.target.value; paint(); } }), a = el("input", { value: p[1], inputMode: "decimal", placeholder: "0", maxLength: 12, autocomplete: "off", oninput: e => { p[1] = e.target.value; paint(); } }), x = el("button", { type: "button", textContent: "×", onclick: () => { P.splice(i, 1); draw(Math.max(0, i - 1)); } });
@@ -35,5 +37,5 @@ if (box){
   add.onclick = () => { P.push(["", ""]); draw(P.length - 1); }; draw(); window.__settle = settle;
 }
 /* pricing: the receipt carries today's date */
-const d = $("#rc-d"); if (d) d.textContent = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const d = $("#rc-d"); if (d) d.textContent = new Date().toLocaleDateString({ en: "en-GB", it: "it-IT", "pt-BR": "pt-BR" }[root.lang], { day: "numeric", month: "long", year: "numeric" });
 })();

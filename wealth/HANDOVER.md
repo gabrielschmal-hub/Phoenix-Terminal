@@ -11,7 +11,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - His first name is still on the product page, the sign-in help and the invitations ("Gabriel lets people in himself"). Search for `Gabriel` in `web/`.
 
 ## Where things are
-- Code: `web/` (single-file app `index.html`, PWA manifest, icons, `vercel.json`).
+- Code: `web/` (`index.html` with the page and its styles, `app.js` with the program, PWA manifest, icons, `vercel.json`).
   Lives for now in the Phoenix-Terminal repo under `wealth/`; moves to its own repo later.
 - Database: Supabase project `phoenix-wealth` (jbhhgxgkypjotyaqehzu, eu-central-1).
   Script: `sql/001_wealth.sql` (re-runnable). Applied 20 Dec 2026 as migration `pw_001_wealth_v2`.
@@ -125,6 +125,18 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - Checked: Gabriel's real plan, 42 months, every figure identical before and after the engine change.
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
+
+## v2.20 · 25 Dec 2026 · Italian and Brazilian Portuguese  (built and tested, NOT live: waiting for Gabriel's yes)
+- **What it does**: app, home page, website, trip page and letter notifications in English, Italian and Brazilian Portuguese. A new visitor gets the phone's language; anyone already signed in on a device keeps English until they choose in Settings, Look, Language. `?lang=it` in an address wins. Amounts, dates and bank files follow the language; the sample household is in reais for Portuguese.
+- **English is the only source.** The program moved from `index.html` to `web/app.js`. Everything in `web/it/` and `web/pt/` is generated: never edit it by hand.
+- **To change or add a text**: write it in English in `web/*.js`, add its translation to `i18n/words.json` (website pages: `i18n/pages.json`; texts that stay as they are: `i18n/keep.json`), run `python3 i18n/build.py`. It stops at a text without a translation. `near` in the list gives one text two translations in two places. `say("…")` in the code marks a text the tool wouldn't recognise by itself.
+- **Order of building**: home page `tests/landing_build/build.py` → website `site/build.py` → `i18n/build.py` (runs `tests/stamp.py` too). Pictures of the app in another language: `tests/site_pics.py it`.
+- **Order of publishing, this once**: `sql/012_lang.sql` → function `wealth-letters-push` → website. The new app sends the language with the notification choices; the old database would refuse that. The old app keeps working with the new database.
+- **Stays English**: the three films and their voices (the pages say so), the link preview `share.jpg`, the backup note only the admin sees, and what people typed themselves.
+- **To be checked by a person**: the legal texts in both languages (a lawyer, before strangers use Phoenix) and the names of the iPhone Shortcuts steps on a phone set to Italian or Portuguese (`web/pay.js`).
+- **Words we chose**: Italian says "tu", Portuguese "você"; payday is "stipendio" / "salário"; the word to delete everything is ELIMINA / EXCLUIR.
+- **Tests**: `tests/lang.py` (61: same figures in all three, local amounts, bank files, widths), `tests/offline.py language` (12: each language opens without a connection), `tests/lang.sql` (12, on the local database), `tests/headline.mjs` (notifications). All earlier sets pass unchanged in English.
+- **When the web address changes**: search for `phoenix-wealth-beryl.vercel.app` in `site/`, `tests/landing_build/`, `i18n/` and `web/`, rebuild, and add the new address in Supabase, Authentication, URL configuration.
 
 ## v2.19 · 25 Dec 2026 · Phoenix without a connection  (live 25 Dec)
 - **What it does**: opens without a signal with the last figures, keeps what's added, sends it when the connection is back. One line under the bar says how old the figures are and what is waiting; the button at the top says Waiting. Needs one visit with a connection after the update. Trips, sharing, the Apple Pay list and signing in still need a connection and say so.
