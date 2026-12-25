@@ -2,7 +2,7 @@
 MME-X — the extended-hours arm of the MME forward test (rules: controls/mme_x_rules_v0_1.json).
 
 From 6 Dec 2026 US stocks trade 23 hours a day, 5 days a week. Arm X asks what MME does when it may act outside
-09:30-16:00 ET. It runs every 15 minutes from 06:00 to 23:00 Italy time (nothing while we sleep), on both accounts,
+09:30-16:00 ET. It checks every 15 minutes from 06:00 to 23:00 Italy time (nothing while we sleep), on both accounts,
 with arm C's entry rules (every MME v1.5.0 rule except the SPX colour: the S&P 500 index is not calculated overnight).
 There is no backtest — 23/5 data did not exist before — so this is where the evidence starts.
 
@@ -14,6 +14,10 @@ What changes against arm C, and only this:
   * the morning review (R10, R11, T1) is arm C's, on official regular-session closes.
 Levels (walls, flip, EM) are the latest morning map: they come from option open interest, which does not change
 overnight. A price is used only when its quote is fresh; stale overnight quotes are counted, never traded.
+
+25 Dec 2026: no job of its own any more. It takes no new trades since 22 Dec, so the hourly MME run catches up on the
+15-minute checks for whatever is still open (catch_up): same times, same stored 5-minute prices, same exits, seen up to
+an hour later (a stop after the last hourly run is booked the next session, at the price and time it was hit).
 
 Trades go to Supabase mme_ft_trades with arm "X"; the day log and equity to mme_ft_days kind "x_day" (one row per
 trade date) and "x_review". trading/mme_ft.py never touches arm X rows (Data.trades excludes them).
@@ -328,12 +332,45 @@ def review_open(now, td, R, data, rows, chains, trades, write=True):
     return {"session": last_closed.isoformat(), "raised": log} if (any_bar or not has_open) else {"waiting": "no daily bar yet"}
 
 
+CATCH_UP_UTC = (13, 21)          # hours the 15-minute job ran in since 22 Dec 2026 (pg_cron '1-59/15 13-21 * * 1-5')
+CATCH_UP_DAYS = 6                # prices_intraday keeps 7 days
+
+
+def check_times(last, now):
+    """Every 15-minute check (:01, :16, :31, :46, 13:00-21:59 UTC, Monday to Friday) after `last`, up to `now`."""
+    last = max(last, now - timedelta(days=CATCH_UP_DAYS))
+    t, out = last.replace(minute=1, second=0, microsecond=0), []
+    while t <= now:
+        if t > last and t.weekday() < 5 and CATCH_UP_UTC[0] <= t.hour <= CATCH_UP_UTC[1]:
+            out.append(t)
+        t += timedelta(minutes=15)
+    return out
+
+
+def catch_up(now=None, R=None, X=None, data=None, write=True):
+    """Run the checks missed since the last one, oldest first. Nothing open: nothing to do (entries are off)."""
+    R = R or ft.load_rules(); X = X or load_x(); data = data or XData()
+    now = now or datetime.now(timezone.utc)
+    if X.get("entries", True) is not False:              # entries back on: one check now, as the 15-minute job did
+        return run_check(now, R, X, data, write)
+    out, n = {"skipped": "nothing open"}, 0
+    trades = data.x_trades(("open",))
+    if trades:
+        seen = [(t.get("entry") or {}).get("last_at") or (t.get("entry") or {}).get("decided_at") for t in trades]
+        last = min(datetime.fromisoformat(str(x).replace("Z", "+00:00")) if x else now - timedelta(days=CATCH_UP_DAYS) for x in seen)
+        for at in check_times(last, now):
+            if n and not data.x_trades(("open",)):
+                break
+            out = run_check(at, R, X, data, write); n += 1
+    return {**out, "checks": n}
+
+
 def run():
     R = ft.load_rules(); X = load_x(); d = XData()
     if not d.ok():
         print("[mme_x] no Supabase credentials — skipped"); return None
     try:
-        out = run_check(None, R, X, d)
+        out = catch_up(None, R, X, d)
     except Exception as e:
         d.heartbeat("mme_x", False, f"{type(e).__name__}: {e}"); raise
     print("[mme_x] " + json.dumps({k: v for k, v in (out or {}).items() if k != "_new"}, default=str)[:1500])

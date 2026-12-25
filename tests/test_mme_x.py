@@ -179,3 +179,43 @@ def test_switched_off_takes_no_new_trades_but_still_exits(monkeypatch):
     F.q["AAA"].append(q(t3 - timedelta(minutes=2), 195.0))
     XM.run_check(t3, R, OFF, F)
     assert all(t["status"] == "closed" for t in F.trs) and F.trs
+
+
+# ---------------------------------------------------------------- no job of its own (25 Dec 2026)
+
+def _open_book():
+    """One trade opened Monday 7 Dec 15:01 UTC (stop 196), then quotes every 5 minutes: a dip under the stop between two
+    hourly runs (16:20-16:35) that has recovered by the next one."""
+    t1 = T(2026, 12, 7, 15, 1)
+    px = {}
+    t = t1 - timedelta(minutes=1)
+    while t <= T(2026, 12, 7, 21, 55):
+        px[t] = 195.2 if T(2026, 12, 7, 16, 20) <= t <= T(2026, 12, 7, 16, 35) else 201.0
+        t += timedelta(minutes=5)
+    F = FakeX(ROWS, {"AAA": [q(k, v) for k, v in sorted(px.items())]}, "2026-12-04")
+    XM.run_check(t1, R, X, F)
+    assert len(F.trs) == 2 and all(t["status"] == "open" for t in F.trs)
+    return F
+
+
+def test_hourly_catch_up_books_the_same_exit_as_the_15_minute_job(monkeypatch):
+    monkeypatch.setattr(M, "notify", lambda *a, **k: True)
+    OFF = {**X, "entries": False}
+    A, B = _open_book(), _open_book()
+    t = T(2026, 12, 7, 15, 16)
+    while t <= T(2026, 12, 7, 21, 46):                       # the old job
+        XM.run_check(t, R, OFF, A); t += timedelta(minutes=15)
+    for h in range(16, 21):                                  # the hourly MME run at :05
+        XM.catch_up(T(2026, 12, 7, h, 5), R, OFF, B)
+    keys = ("acct", "status", "pnl", "r", "d_close", "exit_reason", "exits")
+    assert [{k: t.get(k) for k in keys} for t in A.trs] == [{k: t.get(k) for k in keys} for t in B.trs]
+    assert B.trs[0]["status"] == "closed" and "11:31 ET" in B.trs[0]["exit_reason"]     # seen at 16:31 UTC, booked at 17:05
+
+
+def test_catch_up_does_nothing_without_an_open_trade_and_knows_the_calendar():
+    F = FakeX(ROWS, {}, "2026-12-04")
+    assert XM.catch_up(T(2026, 12, 7, 16, 5), R, {**X, "entries": False}, F) == {"skipped": "nothing open", "checks": 0}
+    assert F.beats == [] and F.days == {}
+    ts = XM.check_times(T(2026, 12, 11, 21, 46), T(2026, 12, 14, 14, 5))                  # Friday evening to Monday
+    assert ts[0] == T(2026, 12, 14, 13, 1) and ts[-1] == T(2026, 12, 14, 14, 1) and len(ts) == 5
+    assert min(XM.check_times(T(2026, 1, 1, 0), T(2026, 12, 14, 14, 5))) >= T(2026, 12, 8, 14, 0)   # never past the stored prices

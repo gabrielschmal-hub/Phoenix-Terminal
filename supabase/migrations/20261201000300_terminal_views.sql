@@ -63,7 +63,6 @@ begin
     when 'moves' then $q$select jsonb_agg(jsonb_build_array(p.ticker, round(p.chg_pct,2), p.quote_ts)) rows from prices_universe p join universe_meta m using (ticker) where m.tier='top' and p.quote_date >= current_date - 5$q$
     when 'mme_x' then $q$select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20$q$
     when 'street' then $q$select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400$q$
-    when 'parity' then $q$select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300$q$
     when 'triggers' then $q$select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600$q$
     when 'signals' then $q$select ts, ticker, kind, price, trigger, note from signals_intraday where ts > now() - interval '5 days' order by ts desc limit 300$q$
     when 'opt_screen' then $q$with s as (select (select payload from snapshots where name='ic_screen.json' order by created_at desc limit 1) p) select p->>'asof' asof, p->'counts' counts, p->'rules'->'exits' exits, (select created_at from snapshots where name='ic_screen.json' order by created_at desc limit 1) at,

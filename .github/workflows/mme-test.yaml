@@ -59,3 +59,13 @@ jobs:
           else
             python -m trading.mme_ft decide
           fi
+      # MME-X takes no new trades (22 Dec 2026). Its 15-minute stop checks for what is still open are caught up here, from the
+      # stored 5-minute prices, instead of in a job of its own (25 Dec 2026). Nothing open: it stops after one read.
+      - name: MME-X, stops of what is still open
+        if: always()
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MME_NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          MME_EMAIL: ${{ secrets.MME_EMAIL }}
+        run: python -m trading.mme_x

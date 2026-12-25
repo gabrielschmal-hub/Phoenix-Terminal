@@ -57,7 +57,8 @@ begin
   select backup into b from retired_tickers where ticker = p_ticker;
   if b is null then return false; end if;
   if jsonb_typeof(b->'meta') = 'object' then insert into universe_meta select * from jsonb_populate_record(null::universe_meta, b->'meta') on conflict do nothing; end if;
-  if jsonb_typeof(b->'price') = 'object' then insert into prices_universe select * from jsonb_populate_record(null::prices_universe, b->'price') on conflict do nothing; end if;
+  if jsonb_typeof(b->'price') = 'object' then insert into prices_universe(ticker, last, prev_close, volume, currency, source, quote_date, updated_at, quote_ts)      -- chg_pct is worked out by the table
+    select ticker, last, prev_close, volume, currency, source, quote_date, updated_at, quote_ts from jsonb_populate_record(null::prices_universe, b->'price') on conflict do nothing; end if;
   if jsonb_typeof(b->'watch') = 'array' then insert into watch_tickers select x.* from jsonb_array_elements(b->'watch') e, jsonb_populate_record(null::watch_tickers, e) x on conflict do nothing; end if;
   delete from retired_tickers where ticker = p_ticker;
   return true;

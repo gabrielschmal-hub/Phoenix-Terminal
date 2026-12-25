@@ -27,7 +27,8 @@ const BUDGET_MS = 115_000;       // stop fetching here and write what we have (w
 const SPARK_N = 20;              // symbols per spark request
 const POOL = 6;                  // requests in flight
 const MAX_CHART = 150;           // one-by-one retries per run, so a bad spark run cannot turn into a thousand calls
-const IDX: Record<string, string> = { "^GSPC": "SPX", "^DJI": "DOW", "BTC-USD": "BTC" };
+const IDX: Record<string, string> = { "^GSPC": "SPX", "^DJI": "DOW", "BTC-USD": "BTC", "EURUSD=X": "EURUSD" };   // the euro rate: 25 Dec 2026, from the retired GitHub lane
+const OLD_MS = 5 * 864e5;        // an answer this old is checked against the chart endpoint (a long weekend is 4-5 days)
 const REFUSED = /HTTP (401|403|429|999)\b/;
 
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
@@ -112,6 +113,8 @@ async function chart(sym: string): Promise<Q | null> {
   return x ? parse(x.meta, x.timestamp) : null;
 }
 
+const newer = (a: Q, b: Q | undefined) => !b?.ts || (!!a.ts && Date.parse(a.ts) > Date.parse(b.ts));
+
 async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>, until: number) {
   let i = 0;
   await Promise.all(Array.from({ length: n }, async () => {
@@ -159,8 +162,14 @@ Deno.serve(async (req) => {
   let sparkErr = "", failed = 0, refused = false;
   await pool(groups, POOL, async (g) => { try { Object.assign(got, await spark(g, host)); } catch (e) { sparkErr = (e as Error).message; failed++; if (REFUSED.test(sparkErr)) refused = true; throw e; } }, until);
   const blocked = refused || failed >= Math.max(2, groups.length * 0.2);
-  const miss = blocked ? [] : syms.filter((s) => !got[s]).slice(0, MAX_CHART);
-  await pool(miss, POOL + 2, async (s) => { const q = await chart(s); if (q) got[s] = q; }, until);
+  // 25 Dec 2026: spark can stop at an old day for a stock that still trades (Madison Square Garden Sports stood at 26 Oct with
+  // 217,000 shares traded on 23 Dec), and px_retire_dead then took it for a dead one. The chart endpoint has those, so an old
+  // answer is checked there too, after the missing ones, and the newer of the two is kept. An old answer that could not be
+  // checked this time is not written: it must never replace a newer price that is already there.
+  const old = syms.filter((s) => !!got[s]?.ts && t0 - Date.parse(got[s].ts!) > OLD_MS), asked = new Set<string>();
+  const miss = blocked ? [] : [...syms.filter((s) => !got[s]), ...old].slice(0, MAX_CHART);
+  await pool(miss, POOL + 2, async (s) => { const q = await chart(s); asked.add(s); if (q && newer(q, got[s])) got[s] = q; }, until);
+  for (const s of old) if (!asked.has(s)) delete got[s];
   const ages = Object.values(got).filter((q) => q.ts).map((q) => (Date.now() - Date.parse(q.ts!)) / 1000).sort((a, b) => a - b);
   const medianAge = ages.length ? Math.round(ages[Math.floor(ages.length / 2)]) : null;
 

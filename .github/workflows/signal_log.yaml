@@ -24,17 +24,30 @@ jobs:
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY || secrets.SUPABASE_KEY }}
       MODE: ${{ github.event.inputs.mode }}
     steps:
+      # The second nightly run is a spare for the days GitHub skips the first. Until 25 Dec 2026 it did all the work again
+      # (4 minutes); now it stops here when today's mark is done and Yahoo answered for at least 90% of the tickers.
+      - name: is today's mark already done?
+        id: done
+        if: github.event_name == 'schedule'
+        run: |
+          at=$(curl -sf "$SUPABASE_URL/rest/v1/heartbeats?lane=eq.signal_mark&ok=is.true&select=ts,note" \
+                 -H "apikey: $SUPABASE_SERVICE_ROLE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY" | jq -r '.[0] | select(((.note // "") | capture("(?<a>[0-9]+)/(?<b>[0-9]+) tickers")) | (.a | tonumber) >= 0.9 * (.b | tonumber)) | .ts' | cut -c1-10 || true)
+          echo "last good mark: ${at:-none}"
+          if [ "$at" = "$(date -u +%F)" ]; then echo "skip=yes" >> "$GITHUB_OUTPUT"; echo "done today: nothing to do"; fi
       - uses: actions/checkout@v4
+        if: steps.done.outputs.skip != 'yes'
       - uses: actions/setup-python@v5
+        if: steps.done.outputs.skip != 'yes'
         with: { python-version: "3.11" }
       - run: pip install -q pandas supabase yfinance
+        if: steps.done.outputs.skip != 'yes'
 
       - name: append (after the daily run)
         if: github.event_name == 'workflow_run'
         run: python signal_log.py append
 
       - name: nightly (schedule, or manual default)
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'nightly')
+        if: steps.done.outputs.skip != 'yes' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'nightly'))
         run: |
           python signal_log.py mark
           python signal_log.py report
@@ -45,7 +58,7 @@ jobs:
         run: python signal_log.py "$MODE"
 
       - name: commit the git twin of the log
-        if: always()
+        if: always() && steps.done.outputs.skip != 'yes'
         run: |
           set -euo pipefail
           git config user.name phoenix-bot

@@ -25,9 +25,6 @@ Orders          none                                      none. The code exists 
 | `trading/mme_ft.py`, `tests/test_mme_ft.py` | Same as Phoenix, except notifications now open the terminal's MME test (`/#tests`). |
 | `bridge/` | The Phoenix Bridge: IBKR ⇄ Client Portal Gateway ⇄ Supabase ⇄ terminal. |
 | `tools/gen_views_sql.js` | Rebuilds `terminal_view` after a view changes in `px-core.js`. |
-| `tools/parity_check.py` | The daily comparison with Phoenix. |
-| `.github/workflows/clone-phoenix-db.yaml` | Copies Phoenix's database into the new project, once. |
-| `.github/workflows/parity.yaml` | Compares the two systems each weekday. |
 | `.github/workflows/terminal-db.yaml` | Applies `supabase/migrations/` whenever they change. |
 | `.github/workflows/terminal-checks.yaml` | Checks that the scripts parse, the views are in sync, no secret is in `web/`, and the bridge self-test passes. |
 
@@ -100,26 +97,13 @@ Check that the counts match, then **delete the `OLD_DB_URL` secret**.
 ### 9. The Phoenix Bridge for live IBKR (optional, 20 min)
 Follow `bridge/README.md`: it runs on a computer you own that stays on. Without it, the terminal still has all of Phoenix. With it, you also get live prices, option chains and your own IBKR account, read-only.
 
-### 10. Parallel run: 2–3 weeks
-- **The comparison:** every weekday the **Parity with Phoenix** workflow compares the two systems:
-  - MME orders and trades
-  - options test trades
-  - the screener's signals and top 20
-  - regime and day score
-  - whether each daily snapshot was written
-
-  The result is on the run page and in the terminal's **Checks** panel.
-- **When they differ:** small differences in live prices can push a borderline name to the other side of a rule, because each project fetches its own quotes a few minutes apart. Note every difference in the parity log with its reason.
-- **Ready to switch when:**
-  - 10 trading days in a row are all green, or every difference is explained
-  - the MME and options trades are identical
-  - notifications arrive on your phones
-  - the morning run finishes on time every day
+### 10. Parallel run: over (25 Dec 2026)
+Phoenix's daily run last ran on 18 Dec 2026 and its database is paused, so there was nothing left to compare. The Parity with Phoenix workflow, its script and its line in the Checks panel are gone; `parity_log` keeps the old results.
 
 ### 11. Switch (needs both owners' dated go)
 1. **Stop Phoenix's schedules:** in Phoenix's SQL editor, run `select cron.unschedule(jobname) from cron.job where jobname like 'phoenix-%';`. Then, in the Project-Phoenix- repo, disable its Actions.
 2. **Turn on the alerts you want** in phoenix-terminal: `NTFY_TOPIC` and `MME_EMAIL`, if you still use them.
-3. **Remove the comparison:** delete the parity workflow and the `OLD_*` secrets.
+3. **Remove the `OLD_*` secrets** in GitHub (the comparison itself is gone since 25 Dec 2026).
 4. **Keep Phoenix read-only for a month,** then archive the Project-Phoenix- repo and pause its Supabase project.
 
 ### Orders, later

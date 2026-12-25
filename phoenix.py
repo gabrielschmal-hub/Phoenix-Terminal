@@ -10926,7 +10926,22 @@ def parse_gex_briefing(path):
 # unmarked. Every request now waits for the previous one (CBOE_MIN_GAP seconds, all steps together), and a 429, a
 # 5xx or a network error is retried after a growing pause (Retry-After when CBOE sends one).
 _CBOE_STATE = {"last": 0.0, "session": None, "n": 0, "n429": 0, "stale_fixed": 0, "stale_failed": 0, "stale_names": [],
-               "hosts": {}}
+               "hosts": {}, "second": {"stale": [0, 0], "refused": [0, 0]}, "stuck": {}}
+# FEWER REQUESTS (25 Dec 2026): a stale or missing file was asked for up to three times, in two steps of the same run. In
+# the 12 runs of 14-25 Dec that was ~450 of ~690 requests a day (7-8 of the run's 50 minutes) and not one came back fresh.
+# So a second try is a probe: the first CBOE_PROBES of each run still go out, and if none helps the rest are skipped. If
+# CBOE repairs its files, the probes find it the same day and every name is tried again. A file several sessions old is
+# not asked for twice in one run.
+CBOE_PROBES = 6
+
+
+def _cboe_second_try(kind):
+    """kind "stale" (file from an old session) or "refused" (HTTP 403/404). True while second tries are worth a request."""
+    tried, helped = _CBOE_STATE["second"][kind]
+    return helped > 0 or tried < CBOE_PROBES
+
+
+
 # 17 Dec 2026: cdn.cboe.com now redirects browsers to cdn-api.cboe.com, and the old host kept serving files frozen
 # on old sessions. The new host is asked first; the old one stays as a second chance.
 CBOE_HOSTS = ("cdn-api.cboe.com", "cdn.cboe.com")
@@ -10982,6 +10997,8 @@ def _cboe_get(symbol, bust=False, host=None):
     still old the name counts as failed for this run, so no trade is marked or opened at old prices."""
     import os, time, requests
     gap = float(os.environ.get("CBOE_MIN_GAP", "1.0"))
+    if host is None and not bust and symbol in _CBOE_STATE["stuck"]:
+        return None, _CBOE_STATE["stuck"][symbol]
     if _CBOE_STATE["session"] is None:
         _CBOE_STATE["session"] = requests.Session()
     url = f"https://{host or CBOE_HOSTS[0]}/api/global/delayed_quotes/options/{symbol}.json"
@@ -11015,11 +11032,14 @@ def _cboe_get(symbol, bust=False, host=None):
                         # STALE (17 Dec 2026): CBOE moved its delayed quotes to cdn-api.cboe.com and the old
                         # cdn.cboe.com copies stopped updating for most names (238 of 470 files dated 23 Nov).
                         # Try every host, past the cache, and keep the freshest file.
-                        best, best_d, note2 = None, fd, f"stale file (quoted {fd}, needs {ref})"
-                        for h in CBOE_HOSTS:
+                        note2, second = f"stale file (quoted {fd}, needs {ref})", _CBOE_STATE["second"]["stale"]
+                        again = _cboe_second_try("stale")
+                        second[0] += again
+                        for h in CBOE_HOSTS if again else ():
                             j2, n2 = _cboe_get(symbol, bust=True, host=h)
                             d2 = _cboe_date(j2) if j2 is not None else None
                             if j2 is not None and d2 and d2 >= ref:
+                                second[1] += 1
                                 _CBOE_STATE["stale_fixed"] += 1
                                 _CBOE_STATE["hosts"][h] = _CBOE_STATE["hosts"].get(h, 0) + 1
                                 return j2, f"ok (fresh file from {h})"
@@ -11027,6 +11047,8 @@ def _cboe_get(symbol, bust=False, host=None):
                                 note2 = n2
                         _CBOE_STATE["stale_failed"] += 1
                         _CBOE_STATE["stale_names"].append(str(symbol).lstrip("_"))
+                        if (datetime.strptime(ref, "%Y-%m-%d") - datetime.strptime(fd, "%Y-%m-%d")).days >= 4:
+                            _CBOE_STATE["stuck"][symbol] = note2
                         return None, note2
                     return None, f"stale file (quoted {fd}, needs {ref})"
                 _CBOE_STATE["hosts"][host or CBOE_HOSTS[0]] = _CBOE_STATE["hosts"].get(host or CBOE_HOSTS[0], 0) + 1
@@ -11043,9 +11065,13 @@ def _cboe_get(symbol, bust=False, host=None):
     fail = f"HTTP {code}" if code else (note or "no response")
     if host is None and not bust:
         # the first host refused or never answered (17 Dec 2026): ask the others before giving up
-        for h in CBOE_HOSTS[1:]:
+        no_file = code in (403, 404)                       # no such file: a name without options, on every host
+        again = not no_file or _cboe_second_try("refused")
+        _CBOE_STATE["second"]["refused"][0] += no_file and again
+        for h in CBOE_HOSTS[1:] if again else ():
             j2, n2 = _cboe_get(symbol, host=h)
             if j2 is not None:
+                _CBOE_STATE["second"]["refused"][1] += no_file
                 return j2, n2
         return None, fail
     return None, fail
@@ -11986,7 +12012,8 @@ def run_mme_chains(max_dte=180, band=0.35):
           + (f" — {'; '.join(fails[:4])}" if fails else ""))
     miss_fwd = sorted({t for t in fwd if t not in out_all})
     print(f"[chains] CBOE requests this run {_CBOE_STATE['n']}, HTTP 429 answers {_CBOE_STATE['n429']}, "
-          f"stale files re-fetched {_CBOE_STATE['stale_fixed']}, still stale {_CBOE_STATE['stale_failed']}"
+          f"stale files re-fetched {_CBOE_STATE['stale_fixed']}, still stale {_CBOE_STATE['stale_failed']}, "
+          f"second tries {_CBOE_STATE['second']}"
           + (f" ({','.join(_CBOE_STATE['stale_names'][:10])})" if _CBOE_STATE['stale_names'] else "")
           + f" · file dates {_CBOE_STATE.get('dates')}"
           + (f" · forward-test names still missing: {','.join(miss_fwd)}" if miss_fwd else " · every forward-test name fetched"))

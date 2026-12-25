@@ -1,4 +1,4 @@
--- Phoenix Terminal: runs once, after the copy of Phoenix's database (see .github/workflows/clone-phoenix-db.yaml).
+-- Phoenix Terminal: runs once, after the copy of Phoenix's database (done on 9 Dec 2026).
 -- The workflow replaces __NEW_REF__ with the new project's reference before running this file.
 -- 1. functions that call Phoenix's own project URL now call the new one
 -- 2. the scheduled jobs: cleared here, then copied from Phoenix by the workflow; the terminal's own jobs below

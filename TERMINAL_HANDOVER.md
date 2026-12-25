@@ -85,7 +85,7 @@ Paste or attach this file at the start of the new chat. Everything below is the 
   - GEX panel right of the price axis: `gexW`, `gexBins`, `drawGexPanel`; puts red on the left, calls green on the right, label "Puts | Calls"; scales with zoom
   - volume profile by price (`st.ind.vp`), point of control in gold, same bins as GEX
 - **`px-core.js`**: data layer.
-  - `VIEWS`: about 31 named SQL views, e.g. `quotes`, `intra`, `mme_x`, `street`, `heatmap`, `my_opts`, `parity`
+  - `VIEWS`: about 31 named SQL views, e.g. `quotes`, `intra`, `mme_x`, `street`, `heatmap`, `my_opts`
   - cache settings `CACHE_MIN` and `LOW`
   - adapters: MCP (artifact), REST (website) and mirror (shared copy)
 - **`px-standalone.js`**: website only.
@@ -124,14 +124,11 @@ Paste or attach this file at the start of the new chat. Everything below is the 
 
 ### Engine (GitHub Actions in Phoenix-Terminal)
 
-- It is Phoenix's engine (`phoenix.py`, `trading/`, `street_research.py` and others) running against the terminal's Supabase. Workflows: daily, phoenix-fast, mme-test, mme-x, signal_log, street-research, smart_money, briefing_gex, and so on.
+- It is Phoenix's engine (`phoenix.py`, `trading/`, `street_research.py` and others) running against the terminal's Supabase. Workflows: daily, mme-test (also catches up MME-X's stop checks), signal_log, street-research, briefing_gex, and so on.
 - The daily run commits `outputs/` (including `outputs/charts/*.json`), which redeploys the site.
 - Terminal-only workflows:
-  - `clone-phoenix-db.yaml`: one-time copy, already run
-  - `copy-storage.yaml`
   - `terminal-db.yaml`: applies migrations on push
   - `terminal-checks.yaml`
-  - `parity.yaml` with `tools/parity_check.py`: the daily comparison against Phoenix
   - `supabase-deploy.yaml`: deploys functions on push
 - On 10 Dec Gabriel uploaded a new `phoenix.py` to Phoenix-Terminal directly. **During the parallel run, keep engine changes in step between the two repos.**
 
@@ -164,6 +161,10 @@ Limits:
 ---
 
 ## 6. Features as of 10 Dec (most recent first)
+
+**25 Dec — fewer GitHub jobs (Gabriel).** Both repos go private on 1 Jan 2027, where the free plan gives 2,000 Actions minutes a month; the pace of 21-25 Dec was ~3,000. Now ~1,600 by the same count. (1) `mme-x.yaml` gone: `trading/mme_x.py` `catch_up` replays its 15-minute checks (13:01-21:46 UTC) from `prices_intraday` inside `mme-test.yaml`; same exits, booked up to an hour later, evening ones the next session. (2) `phoenix-fast.yaml` and `phoenix_fast.py` gone: `universe_px` has done that work since 17 Dec. The only thing the old lane still fed alone was EURUSD, now in `universe_px`'s index list. (3) `_cboe_get`: second tries are a probe (`CBOE_PROBES` = 6 a run) and a file 4+ days old is asked for once a run; in 12 runs not one of ~320 second tries a day had helped. About 7 minutes off the daily run. (4) Signal log: the spare nightly run stops when today's mark is done with at least 90% of the tickers fetched. (5) Gone because the daily run already does the same: `refresh_detail.yml`, `smart_money.yml`; because nothing read the result: `portfolio_backtest.yaml` (the script stays); because Phoenix's database is paused: `parity.yaml`, `clone-phoenix-db.yaml`, `copy-storage.yaml`. (6) `quotes` no longer deletes old `prices_intraday` rows on every run; `phoenix-prune-intraday` does it nightly. (7) In Project-Phoenix- the eight workflows with a GitHub schedule are disabled (Actions, workflow, Enable workflow brings one back); no file changed there. Migration 20261225000100.
+
+**25 Dec — names wrongly retired on 23 Dec.** 33 of the 87 retired names still trade (MSGS, SQZ.L, ACT.DE, ILCB, Swiss lines): Yahoo's spark endpoint stands still for them while the chart endpoint is current. `universe_px` now checks a quote older than 5 days against the chart endpoint, so `px_retire_dead` only sees names old in both. An old answer that could not be checked is not written, so it never replaces a newer stored price. The 33 come back through `px_unretire`, which had never worked (it wrote the generated column `chg_pct`) and is fixed.
 
 **22 Dec — MME-X wound down (Gabriel).** `"entries": false` in controls/mme_x_rules_v0_1.json: no new trades; NVDA and SOFI (21 Dec) run to their exits. The cron job now runs 13-21 UTC and only while an arm X trade is open, so it ends itself. Why: no quotes outside 09:30-16:00 ET, 3 of 5 names repeated arm C. Restart steps are in migration 20261222000300.
 
@@ -291,7 +292,7 @@ Limits:
    - Gabriel and his dad were recreated with passwords on 9 Dec.
 3. **Bridge (step 9)** not set up, so there is no live IBKR on the website and no IBKR positions there.
 4. **Notifications** (web push) on the new site not yet re-subscribed; `push_subs` was emptied in the copy.
-5. **Parallel run → switch:** watch `parity_log` and the parity workflow. Then the switch, with both owners' dated go. After the switch: point the artifact's `SB_PROJECT` at `xxvtefgkkyrzglkgsspb`, delete the `OLD_SUPABASE_*` secrets, and retire `parity.yaml`.
+5. **Switch from Phoenix:** the comparison ended (Phoenix's database is paused, its daily run stopped on 18 Dec). The formal switch still needs both owners' dated go; then delete the `OLD_SUPABASE_*` secrets.
 6. **Phoenix Wealth:** resume it or fold it into the terminal before about 2 Mar 2027. `api/ping.js` and `wealth/` still reference it.
 7. **GitHub Actions minutes:** both repos are private. Check usage after a few days.
 8. Legacy files in the repo still point at Phoenix but aren't used by the site: `phoenix_app.html`, `portfolio_builder.html`, `MacroFlow_Command_Dashboard.html`.

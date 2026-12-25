@@ -243,8 +243,8 @@ Deno.serve(async (req: Request) => {
       ticker: r.ticker, ts: r.updated_at, last: r.last, quote_ts: r.quote_ts ?? null }));
     const { error: herr } = await SB.from("prices_intraday").insert(hist);
     if (herr) console.error("intraday insert:", herr.message);
-    await SB.from("prices_intraday").delete()
-      .lt("ts", new Date(Date.now() - 7 * 864e5).toISOString());
+    // rows older than 7 days: deleted once a night by pg_cron (phoenix-prune-intraday). Until 25 Dec 2026 every run
+    // deleted them as well, which read the whole table each time and was the heaviest thing the database did.
   }
 
   const note = `${rows.length}/${tickers.length} ok` +

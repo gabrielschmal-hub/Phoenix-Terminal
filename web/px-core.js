@@ -152,7 +152,6 @@ const VIEWS = {
   moves:    { sql:()=>"select jsonb_agg(jsonb_build_array(p.ticker, round(p.chg_pct,2), p.quote_ts)) rows from prices_universe p join universe_meta m using (ticker) where m.tier='top' and p.quote_date >= current_date - 5" },
   mme_x:    { sql:()=>"select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20" },
   street:   { sql:()=>"select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400" },
-  parity:   { sql:()=>`select d, "check", ok, detail, at from parity_log where d >= current_date - 14 order by d desc, at desc limit 300` },
   triggers: { sql:()=>"select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600",
               phx:A=>A.rows("/rest/v1/screener_triggers?select=ticker,trigger,atr_pct,opp_score,rank,asof,updated_at&order=rank.asc.nullslast&limit=600") },
   signals:  { sql:()=>"select ts, ticker, kind, price, trigger, note from signals_intraday where ts > now() - interval '5 days' order by ts desc limit 300",

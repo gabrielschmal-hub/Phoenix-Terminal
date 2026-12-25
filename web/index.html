@@ -4076,9 +4076,6 @@ getMcp().then(mcp=>{
     S.mcp=mcp?queuedMcp(mcp):{phoenixOnly:true}; S.live=!!mcp; PXCore.useRest(X.supaUrl, X.supaKey, X.token);
     registerChecks(); registerChecksV6(); registerChecksV7(); registerChecksV8(); PXCore.onHealth(paintChecks); initDb(); loadPhxQuotes();
     if(mcp) goLive(); else { route(INIT_HASH); setIb("warn","Phoenix Bridge is off: no live IBKR prices. Phoenix's data is all here."); } setTimeout(startPhoenix,mcp?4000:0);
-    /* parallel run: the latest daily comparison with Phoenix shows in Checks */
-    setTimeout(()=>PXCore.get("parity").then(rows=>{ const d=rows[0]&&rows[0].d; if(!d) return PXCore.record("parity","warn","no parity run yet"); const day=rows.filter(r=>r.d===d), bad=day.filter(r=>!r.ok);
-      PXCore.record("parity", bad.length?"warn":"ok", `Parity with Phoenix on ${d}: ${day.length-bad.length} of ${day.length} agree`+(bad.length?" · differs: "+bad.slice(0,3).map(r=>r.check).join("; "):""), d); }).catch(()=>{}), 8000);
     return; }
   if(!mcp&&window.PX_PHOENIX){ phoenixBoot(window.PX_PHOENIX); return; }
   if(!mcp){ copyBoot(); return; }
