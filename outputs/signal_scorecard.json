@@ -1,42 +1,42 @@
 {
- "n": 701,
- "e_price_R": -0.307,
- "stop_hit": 0.518,
+ "n": 709,
+ "e_price_R": -0.304,
+ "stop_hit": 0.515,
  "median_mfe_R": 0.62,
- "win_20d": 0.372,
+ "win_20d": 0.375,
  "fails": [
-  "E_price -0.307R < 0.054R",
+  "E_price -0.304R < 0.054R",
   "median MFE 0.62R < 1R (never reaches breakeven)"
  ],
  "verdict": "STOP",
  "decision_variable": "2.5x ATR, stop only, 20 bars",
  "atr_grid": {
   "1.5x": {
-   "n": 701,
-   "E_stop_R": -0.396,
-   "E_tp2_R": -0.258,
-   "E_tp3_R": -0.318,
-   "stop_hit": 0.718,
+   "n": 709,
+   "E_stop_R": -0.391,
+   "E_tp2_R": -0.254,
+   "E_tp3_R": -0.314,
+   "stop_hit": 0.714,
    "tp2_first": 0.178,
-   "tp3_first": 0.077,
+   "tp3_first": 0.076,
    "median_mfe_R": 1.03
   },
   "2.0x": {
-   "n": 701,
-   "E_stop_R": -0.353,
-   "E_tp2_R": -0.29,
-   "E_tp3_R": -0.312,
-   "stop_hit": 0.615,
-   "tp2_first": 0.104,
-   "tp3_first": 0.036,
+   "n": 709,
+   "E_stop_R": -0.35,
+   "E_tp2_R": -0.288,
+   "E_tp3_R": -0.31,
+   "stop_hit": 0.611,
+   "tp2_first": 0.103,
+   "tp3_first": 0.035,
    "median_mfe_R": 0.77
   },
   "2.5x": {
-   "n": 701,
-   "E_stop_R": -0.307,
-   "E_tp2_R": -0.255,
-   "E_tp3_R": -0.286,
-   "stop_hit": 0.518,
+   "n": 709,
+   "E_stop_R": -0.304,
+   "E_tp2_R": -0.253,
+   "E_tp3_R": -0.284,
+   "stop_hit": 0.515,
    "tp2_first": 0.071,
    "tp3_first": 0.014,
    "median_mfe_R": 0.62
@@ -46,11 +46,11 @@
   "sector": [
    {
     "group": "Health technology",
-    "n": 158,
+    "n": 164,
     "thin": false,
-    "E_stop_R": -0.094,
-    "stop_hit": 0.449,
-    "tp2_first": 0.114,
+    "E_stop_R": -0.092,
+    "stop_hit": 0.439,
+    "tp2_first": 0.11,
     "median_mfe_R": 0.74
    },
    {
@@ -127,12 +127,12 @@
    },
    {
     "group": "Retail trade",
-    "n": 21,
+    "n": 23,
     "thin": false,
-    "E_stop_R": -0.444,
-    "stop_hit": 0.667,
-    "tp2_first": 0.143,
-    "median_mfe_R": 1.0
+    "E_stop_R": -0.43,
+    "stop_hit": 0.652,
+    "tp2_first": 0.13,
+    "median_mfe_R": 0.76
    },
    {
     "group": "Commercial services",
@@ -228,11 +228,11 @@
   "industry": [
    {
     "group": "Biotechnology",
-    "n": 58,
+    "n": 61,
     "thin": false,
-    "E_stop_R": -0.31,
-    "stop_hit": 0.552,
-    "tp2_first": 0.086,
+    "E_stop_R": -0.298,
+    "stop_hit": 0.525,
+    "tp2_first": 0.082,
     "median_mfe_R": 0.68
    },
    {
@@ -246,12 +246,12 @@
    },
    {
     "group": "Pharmaceuticals: major",
-    "n": 53,
+    "n": 56,
     "thin": false,
-    "E_stop_R": -0.11,
-    "stop_hit": 0.472,
-    "tp2_first": 0.113,
-    "median_mfe_R": 0.76
+    "E_stop_R": -0.105,
+    "stop_hit": 0.464,
+    "tp2_first": 0.107,
+    "median_mfe_R": 0.8
    },
    {
     "group": "Medical specialties",
@@ -972,43 +972,61 @@
     "stop_hit": 0.0,
     "tp2_first": 0.0,
     "median_mfe_R": 0.56
+   },
+   {
+    "group": "Apparel/Footwear retail",
+    "n": 1,
+    "thin": true,
+    "E_stop_R": 0.418,
+    "stop_hit": 0.0,
+    "tp2_first": 0.0,
+    "median_mfe_R": 0.76
+   },
+   {
+    "group": "Department stores",
+    "n": 1,
+    "thin": true,
+    "E_stop_R": -1.0,
+    "stop_hit": 1.0,
+    "tp2_first": 0.0,
+    "median_mfe_R": 0.51
    }
   ],
   "profitability": [
    {
     "group": "profitable",
-    "n": 430,
+    "n": 434,
     "thin": false,
-    "E_stop_R": -0.286,
-    "stop_hit": 0.507,
-    "tp2_first": 0.07,
+    "E_stop_R": -0.283,
+    "stop_hit": 0.505,
+    "tp2_first": 0.069,
     "median_mfe_R": 0.62
    },
    {
     "group": "marginal",
-    "n": 106,
+    "n": 107,
     "thin": false,
-    "E_stop_R": -0.195,
-    "stop_hit": 0.528,
-    "tp2_first": 0.104,
+    "E_stop_R": -0.19,
+    "stop_hit": 0.523,
+    "tp2_first": 0.103,
     "median_mfe_R": 0.73
    },
    {
     "group": "unknown",
-    "n": 86,
+    "n": 87,
     "thin": false,
-    "E_stop_R": -0.415,
-    "stop_hit": 0.523,
-    "tp2_first": 0.058,
-    "median_mfe_R": 0.54
+    "E_stop_R": -0.421,
+    "stop_hit": 0.529,
+    "tp2_first": 0.057,
+    "median_mfe_R": 0.51
    },
    {
     "group": "lossmaking",
-    "n": 42,
+    "n": 44,
     "thin": false,
-    "E_stop_R": -0.487,
-    "stop_hit": 0.619,
-    "tp2_first": 0.071,
+    "E_stop_R": -0.472,
+    "stop_hit": 0.591,
+    "tp2_first": 0.068,
     "median_mfe_R": 0.35
    },
    {
@@ -1024,29 +1042,29 @@
   "mcap": [
    {
     "group": "2-10B",
-    "n": 217,
+    "n": 221,
     "thin": false,
-    "E_stop_R": -0.355,
-    "stop_hit": 0.525,
-    "tp2_first": 0.051,
+    "E_stop_R": -0.352,
+    "stop_hit": 0.52,
+    "tp2_first": 0.05,
     "median_mfe_R": 0.61
    },
    {
     "group": "10-50B",
-    "n": 169,
+    "n": 170,
     "thin": false,
-    "E_stop_R": -0.172,
-    "stop_hit": 0.503,
+    "E_stop_R": -0.169,
+    "stop_hit": 0.5,
     "tp2_first": 0.112,
-    "median_mfe_R": 0.72
+    "median_mfe_R": 0.74
    },
    {
     "group": ">50B",
-    "n": 146,
+    "n": 149,
     "thin": false,
-    "E_stop_R": -0.322,
-    "stop_hit": 0.527,
-    "tp2_first": 0.048,
+    "E_stop_R": -0.317,
+    "stop_hit": 0.523,
+    "tp2_first": 0.047,
     "median_mfe_R": 0.65
    },
    {
@@ -1062,21 +1080,21 @@
   "atr": [
    {
     "group": "2-4%",
-    "n": 354,
+    "n": 356,
     "thin": false,
-    "E_stop_R": -0.248,
+    "E_stop_R": -0.249,
     "stop_hit": 0.503,
-    "tp2_first": 0.082,
+    "tp2_first": 0.081,
     "median_mfe_R": 0.65
    },
    {
     "group": "4-7%",
-    "n": 211,
+    "n": 215,
     "thin": false,
-    "E_stop_R": -0.309,
-    "stop_hit": 0.479,
+    "E_stop_R": -0.301,
+    "stop_hit": 0.474,
     "tp2_first": 0.047,
-    "median_mfe_R": 0.53
+    "median_mfe_R": 0.54
    },
    {
     "group": "<2%",
@@ -1089,11 +1107,11 @@
    },
    {
     "group": ">7%",
-    "n": 29,
+    "n": 31,
     "thin": false,
-    "E_stop_R": -0.097,
-    "stop_hit": 0.345,
-    "tp2_first": 0.069,
+    "E_stop_R": -0.102,
+    "stop_hit": 0.323,
+    "tp2_first": 0.065,
     "median_mfe_R": 0.6
    }
   ],
@@ -1109,11 +1127,11 @@
    },
    {
     "group": "POLICY_TIGHTENING",
-    "n": 249,
+    "n": 257,
     "thin": false,
-    "E_stop_R": -0.234,
-    "stop_hit": 0.482,
-    "tp2_first": 0.084,
+    "E_stop_R": -0.23,
+    "stop_hit": 0.475,
+    "tp2_first": 0.082,
     "median_mfe_R": 0.65
    },
    {
@@ -1129,11 +1147,11 @@
   "gex_regime": [
    {
     "group": "negative",
-    "n": 369,
+    "n": 377,
     "thin": false,
-    "E_stop_R": -0.205,
-    "stop_hit": 0.472,
-    "tp2_first": 0.089,
+    "E_stop_R": -0.203,
+    "stop_hit": 0.467,
+    "tp2_first": 0.088,
     "median_mfe_R": 0.74
    },
    {
@@ -1158,22 +1176,22 @@
    },
    {
     "group": "below 200d",
-    "n": 53,
+    "n": 61,
     "thin": false,
-    "E_stop_R": -0.246,
-    "stop_hit": 0.453,
-    "tp2_first": 0.057,
+    "E_stop_R": -0.227,
+    "stop_hit": 0.426,
+    "tp2_first": 0.049,
     "median_mfe_R": 0.63
    }
   ],
   "breakout": [
    {
     "group": "no breakout",
-    "n": 602,
+    "n": 610,
     "thin": false,
-    "E_stop_R": -0.302,
-    "stop_hit": 0.527,
-    "tp2_first": 0.078,
+    "E_stop_R": -0.299,
+    "stop_hit": 0.523,
+    "tp2_first": 0.077,
     "median_mfe_R": 0.65
    },
    {
@@ -1189,20 +1207,20 @@
   "days_on_list": [
    {
     "group": "6+",
-    "n": 529,
+    "n": 535,
     "thin": false,
-    "E_stop_R": -0.277,
-    "stop_hit": 0.507,
-    "tp2_first": 0.076,
+    "E_stop_R": -0.274,
+    "stop_hit": 0.503,
+    "tp2_first": 0.075,
     "median_mfe_R": 0.68
    },
    {
     "group": "day 1",
-    "n": 81,
+    "n": 83,
     "thin": false,
-    "E_stop_R": -0.406,
-    "stop_hit": 0.593,
-    "tp2_first": 0.062,
+    "E_stop_R": -0.403,
+    "stop_hit": 0.59,
+    "tp2_first": 0.06,
     "median_mfe_R": 0.56
    },
    {
@@ -1218,11 +1236,11 @@
   "time_in_trade": [
    {
     "group": "held 20",
-    "n": 338,
+    "n": 344,
     "thin": false,
-    "E_stop_R": 0.438,
+    "E_stop_R": 0.434,
     "stop_hit": 0.0,
-    "tp2_first": 0.13,
+    "tp2_first": 0.128,
     "median_mfe_R": 1.0
    },
    {
@@ -1236,11 +1254,11 @@
    },
    {
     "group": "stopped d11-20",
-    "n": 144,
+    "n": 146,
     "thin": false,
     "E_stop_R": -1.0,
     "stop_hit": 1.0,
-    "tp2_first": 0.028,
+    "tp2_first": 0.027,
     "median_mfe_R": 0.45
    },
    {
@@ -1255,7 +1273,7 @@
   ]
  },
  "min_cell": 20,
- "logged_new": 935,
- "asof": "2026-12-24T13:53",
+ "logged_new": 938,
+ "asof": "2026-12-25T10:57",
  "note": "1.5x and 2.0x and the target policies are descriptive. The pre-registered verdict is the 2.5x stop-only column; choosing the best cell after the fact is not a result."
 }
