@@ -1,0 +1,30 @@
+"""The Terminal logo (26 Dec 2026): the home screen icon is always the light one; inside the app the bars follow light or dark mode."""
+import json, pathlib, re, struct
+
+WEB = pathlib.Path(__file__).resolve().parent.parent / "web"
+HTML = (WEB / "index.html").read_text(encoding="utf-8")
+
+
+def png_size(path):
+    head = path.read_bytes()[:24]
+    assert head[:8] == b"\x89PNG\r\n\x1a\n"
+    return struct.unpack(">II", head[16:24])
+
+
+def test_every_icon_exists_in_its_size():
+    man = json.loads((WEB / "manifest.webmanifest").read_text(encoding="utf-8"))
+    assert man["name"] == man["short_name"] == "Terminal"
+    for ic in man["icons"]:
+        assert "%dx%d" % png_size(WEB / ic["src"].lstrip("/")) == ic["sizes"]
+    touch = re.search(r'rel="apple-touch-icon" href="/(.+?)"', HTML).group(1)
+    assert png_size(WEB / touch) == (180, 180)
+    for p in re.findall(r'"/(icons/.+?)"', (WEB / "sw.js").read_text(encoding="utf-8")):
+        assert (WEB / p).exists()
+
+
+def test_logo_follows_the_theme():
+    light = re.search(r":root,:root\[data-theme=light\]\{--tm1:(#\w+);--tm2:(#\w+);--tm3:(#\w+)\}", HTML).groups()
+    dark = re.search(r":root\[data-theme=dark\]\{--tm1:(#\w+);--tm2:(#\w+);--tm3:(#\w+)\}", HTML).groups()
+    assert not set(light) & set(dark)
+    mark = re.search(r'<svg class="mark".*?</svg>', HTML, re.S).group(0)
+    assert [n for n in re.findall(r'fill="var\(--tm(\d)\)"', mark)] == ["1", "2", "3"]

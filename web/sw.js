@@ -1,4 +1,4 @@
-/* Phoenix Terminal service worker: web push only. No caching, so the app always loads fresh from Vercel.
+/* Terminal service worker: web push only. No caching, so the app always loads fresh from Vercel.
    A push carries {title, body, url, tag}; tapping the notification opens (or focuses) Phoenix at that url. */
 self.addEventListener("install", function(){ self.skipWaiting(); });
 self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim()); });
@@ -6,11 +6,11 @@ self.addEventListener("activate", function(e){ e.waitUntil(self.clients.claim())
 self.addEventListener("push", function(e){
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch(_) { d = { body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "Phoenix Terminal", {
+  e.waitUntil(self.registration.showNotification(d.title || "Terminal", {
     body: d.body || "",
     tag: d.tag || undefined,
-    icon: "/icons/phoenix-192.png",
-    badge: "/icons/phoenix-192.png",
+    icon: "/icons/terminal-192.png",
+    badge: "/icons/terminal-192.png",
     data: { url: d.url || "/#mission" }
   }));
 });
