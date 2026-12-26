@@ -16,7 +16,7 @@ def test_every_icon_exists_in_its_size():
     assert man["name"] == man["short_name"] == "Terminal"
     for ic in man["icons"]:
         assert "%dx%d" % png_size(WEB / ic["src"].lstrip("/")) == ic["sizes"]
-    touch = re.search(r'rel="apple-touch-icon" href="/(.+?)"', HTML).group(1)
+    touch = re.search(r'rel="apple-touch-icon" sizes="180x180" href="/(.+?)"', HTML).group(1)
     assert png_size(WEB / touch) == (180, 180)
     for p in re.findall(r'"/(icons/.+?)"', (WEB / "sw.js").read_text(encoding="utf-8")):
         assert (WEB / p).exists()
@@ -28,3 +28,12 @@ def test_logo_follows_the_theme():
     assert not set(light) & set(dark)
     mark = re.search(r'<svg class="mark".*?</svg>', HTML, re.S).group(0)
     assert [n for n in re.findall(r'fill="var\(--tm(\d)\)"', mark)] == ["1", "2", "3"]
+
+
+def test_icons_sit_in_the_head():
+    """Safari only reads icon and manifest links that are direct children of the head; lower down it draws its own letter icon."""
+    head = HTML[:HTML.index("</head>")]
+    for tag in ('rel="apple-touch-icon"', 'rel="manifest"', 'rel="icon"', 'name="apple-mobile-web-app-title"', 'name="robots"'):
+        assert head.count(tag) == 1 and HTML.count("<link " + tag) + HTML.count("<meta " + tag) == 1, tag
+    for f in ("apple-touch-icon.png", "apple-touch-icon-precomposed.png"):   # where iPhones look by default
+        assert png_size(WEB / f) == (180, 180)
