@@ -97,7 +97,19 @@
 #pxsGate #pl-mesa{--b:43%;--dy:-10vh} #pxsGate .pl-bird{left:52%;width:32vw;margin-left:-16vw}}
 @media(prefers-reduced-motion:reduce){#pxsGate *{transition:none!important;animation:none!important}}
 #pxsGate .pl-sb .pl-alt{background:#ececec;color:#111} #pxsGate .pl-sb input{color:#111} #pxsGate .pl-sb #pxsCodeRow{margin-top:16px} #pxsGate .pl-err{color:#B3201A;font-size:15px;min-height:22px;margin-top:10px} #pxsGate .pl-sb{max-height:100%;overflow-y:auto}
+html.pxs-out,html.pxs-out body{background:#8DA5E2} html.pxs-out .app{visibility:hidden}
+.pxs-edge{position:fixed;left:0;right:0;height:12px;z-index:10000} #pxsEdgeT{top:-7px} #pxsEdgeB{bottom:-7px} @media(min-width:900px) and (min-aspect-ratio:1/1){.pxs-edge{display:none}}
 `;
+  /* The colour at 13 heights of every landscape, top to bottom. iPhones (Safari 26 and later) ignore theme-color and copy the bars' colour from
+     the element that touches the screen's top and bottom edge, so two thin strips carry these while you scroll. */
+  const EDGE = {"pl-dune": "8da5e2 93aae5 98afe8 9eb5eb a3baee a9bff1 afc4f4 b4c9f7 b8c8f0 ed8042 f2762f a93910 b43a0d",
+    "pl-alps": "a9b1b6 a9b1b6 a9b1b6 a9b1b6 a9b1b6 a3aeb3 babcbe b6b5b3 746b62 4c413a a8a39f 89807a 211814",
+    "pl-rome": "3e97b6 4098b8 4497b3 4495b1 4b97b1 599bb4 98b6c3 98b6c1 8cb0bc 97abb2 7197a6 c0c2c0 8a8b88",
+    "pl-lake": "5f97d8 5f97d8 5f97d8 5f97d8 5f97d8 6498d7 80a9dc 90add6 5c657e 323e59 272928 2f3c48 616f79",
+    "pl-wave": "a3c5c8 a3c5c8 a3c5c8 a3c5c8 a3c5c8 a3c5c8 a8c7c4 6e96b3 161b48 335681 417299 1f568e 498cb4",
+    "pl-dish": "303030 303030 303030 303030 303030 303030 393939 a5a5a5 b9b9b9 adadad 080808 0a0a0a 0f0f0f",
+    "pl-wren": "d7dee5 d9dfe5 dae0e5 d9dee5 d7dee4 d5dce3 d2d9e1 c9d0d7 c0bbb4 c5b7ab 87776a 7b6e63 887c72",
+    "pl-mesa": "0a4a6c 0a4a6c 0a4a6c 0a4a6c 0a4a6c 095074 4d8dae 9bb4c4 c78b6d 594d45 634d44 c57a5c ae7359"};
   function gate() {
     const d = document.createElement("div"); d.id = "pxsGate";
     d.innerHTML = `<style>${LAND_CSS}</style><main><section class="pl-hr" id="pl-dune"><header class="pl-nav"><span class="pl-logo">${PXMARK.replace("170 170 684 684","64 64 896 896")}<span>Terminal</span></span><button class="pl-btn" type="button" data-signin>Sign in</button></header><div class="pl-tx"><h1>The market has terrain. Here’s the map.</h1><p>Phoenix surveys 6,800 stocks every night, so you know the ground before you move.</p></div><div class="pl-land"><div class="pl-num" data-t="6800" data-a="5120" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/dune.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-alps"><div class="pl-tx"><h2>Here’s where it gets steep.</h2><p>Resistance. Apple has been turned back around 345 before.</p></div><div class="pl-land"><img class="pl-sk" src="landing/alps-sky.webp" alt="" decoding="async"><div class="pl-num" data-t="345" data-a="301" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/alps.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-rome"><div class="pl-tx"><h2>Here’s what holds.</h2><p>Support. Buyers have stepped into Apple around 330 before.</p></div><div class="pl-land"><img class="pl-sk" src="landing/rome-sky.webp" alt="" decoding="async" loading=lazy><div class="pl-num" data-t="330" data-a="359" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/rome.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-lake"><div class="pl-tx"><h2>Calm water.</h2><p>The S&amp;P 500, one point above the gamma flip. Moves tend to stay small.</p></div><div class="pl-land"><img class="pl-sk" src="landing/lake-sky.webp" alt="" decoding="async" loading=lazy><div class="pl-num" data-t="7481" data-a="7620" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/lake.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-wave"><div class="pl-tx"><h2>Two points lower, rough water.</h2><p>Below the flip, every move tends to get bigger.</p></div><div class="pl-land"><img class="pl-sk" src="landing/wave-sky.webp" alt="" decoding="async" loading=lazy><div class="pl-num" data-t="7479" data-a="7620" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/wave.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-dish"><div class="pl-tx"><h2>Hear the big money.</h2><p>When politicians and funds file a purchase, Phoenix picks up the signal.</p></div><div class="pl-land"><img class="pl-sk" src="landing/dish-sky.webp" alt="" decoding="async" loading=lazy><div class="pl-sig"><i></i><i></i><i></i></div><div class="pl-num" data-t="980" data-a="110" data-u="$M" aria-hidden="true"></div><img class="pl-fg" src="landing/dish.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-wren"><div class="pl-tx"><h2>One message. Only if it matters.</h2><p>If a stop is hit, you hear about it. Otherwise Phoenix stays quiet.</p></div><div class="pl-land"><div class="pl-num" data-t="1" data-a="9" data-u="" aria-hidden="true"></div><img class="pl-fg" src="landing/wren.webp" alt="" decoding="async"></div></section><section class="pl-hr" id="pl-mesa"><div class="pl-tx"><h2>Take the map with you.</h2><button class="pl-btn" type="button" data-signin>Sign in</button></div><div class="pl-land"><img class="pl-sk" src="landing/mesa-sky.webp" alt="" decoding="async" loading=lazy><div class="pl-bird">${PXMARK}</div><img class="pl-fg" src="landing/mesa.webp" alt="" decoding="async"></div></section>
@@ -112,6 +124,17 @@
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, cl = v => Math.min(1, Math.max(0, v)), ease = t => 1 - Math.pow(1 - t, 3);
     // the browser bars take the sky's colour while this page is up
     const tc = document.createElement("meta"); tc.name = "theme-color"; tc.content = "#8DA5E2"; document.head.prepend(tc);
+    const root = document.documentElement, strip = id => { const e = document.createElement("div"); e.id = id; e.className = "pxs-edge"; e.setAttribute("aria-hidden", "true"); document.body.appendChild(e); return e; };
+    root.classList.add("pxs-out"); const eT = strip("pxsEdgeT"), eB = strip("pxsEdgeB"); let edgeAt = 0, edgeTimer = 0, edgeWas = "";
+    const rgb = h => [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)), hex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
+    const RAMP = {}; for (const k in EDGE) RAMP[k] = EDGE[k].split(" ").map(rgb);
+    const colourAt = y => { for (const s of d.querySelectorAll(".pl-hr")) { const r = s.getBoundingClientRect(); if (y < r.top || y >= r.bottom) continue;
+      const a = RAMP[s.id], f = (y - r.top) / r.height * (a.length - 1), i = Math.min(a.length - 2, Math.floor(f)), k = Math.min(1, f - i); return a[i].map((v, j) => v + (a[i + 1][j] - v) * k); } return [255, 255, 255]; };
+    const edges = () => { edgeTimer = 0; edgeAt = performance.now(); if (!d.isConnected) return; const open = !!d.querySelector(".pl-sh.pl-open"), dim = c => open ? c.map(v => v * .5) : c;
+      const t = hex(dim(colourAt(1))), b = open && innerWidth < 640 ? "#ffffff" : hex(dim(colourAt(innerHeight - 1))); if (t + b === edgeWas) return; edgeWas = t + b;
+      eT.style.backgroundColor = t; eB.style.backgroundColor = b; root.style.backgroundColor = document.body.style.backgroundColor = d.style.backgroundColor = t;
+      tc.content = t; requestAnimationFrame(() => { tc.content = t + "fe"; requestAnimationFrame(() => { if (tc.content === t + "fe") tc.content = t; }); }); };   // Safari looks again when this changes
+    const edgeSoon = () => { if (!edgeTimer) edgeTimer = setTimeout(edges, Math.max(0, 120 - (performance.now() - edgeAt))); };
     const scenes = [...d.querySelectorAll(".pl-hr")].map(s => { const e = s.querySelector(".pl-num") || s.querySelector(".pl-bird"), t = e.dataset.t; let c = [];
       if (t) { const u = e.dataset.u || "", f = (u[0] || "") + (+t).toLocaleString("en-US") + (u[1] || ""); e.innerHTML = [...f].map(x => `<span class="${x === "," ? "pl-c" : x === "M" ? "pl-m" : ""}">${x}</span>`).join(""); c = [...e.children].filter(x => /\d/.test(x.textContent)); }
       return { s, e, c, t: +t, a: +e.dataset.a, fg: s.querySelector(".pl-fg"), side: s.id === "pl-rome", sea: s.id === "pl-wave", last: -1 }; });
@@ -127,14 +150,16 @@
       if (more) ask(); };
     const ask = () => { if (!req) req = requestAnimationFrame(frame); };
     d.addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); frame(t0); ask();
+    d.addEventListener("scroll", edgeSoon, { passive: true }); addEventListener("resize", edgeSoon); edges();
     const $ = id => document.getElementById(id), err = m => { const e = $("pxsErr"); e.textContent = m || ""; e.style.color = /^Code sent/.test(m || "") ? "#087A3E" : ""; }, sheet = $("pxsSheet"); let back = null;
-    const openSheet = e => { back = e.currentTarget; sheet.classList.add("pl-open"); d.style.overflowY = "hidden"; setTimeout(() => d.isConnected && $($("pxsE").value ? "pxsP" : "pxsE").focus(), 60); };
-    const closeSheet = () => { sheet.classList.remove("pl-open"); d.style.overflowY = ""; if (back) back.focus({ preventScroll: true }); };
+    const openSheet = e => { back = e.currentTarget; sheet.classList.add("pl-open"); d.style.overflowY = "hidden"; edges(); setTimeout(() => d.isConnected && $($("pxsE").value ? "pxsP" : "pxsE").focus(), 60); };
+    const closeSheet = () => { sheet.classList.remove("pl-open"); d.style.overflowY = ""; edges(); if (back) back.focus({ preventScroll: true }); };
     d.querySelectorAll("[data-signin]").forEach(b => { b.onclick = openSheet; });
     $("pxsX").onclick = closeSheet; sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
     d.addEventListener("keydown", e => { if (!sheet.classList.contains("pl-open")) return; if (e.key === "Escape") return closeSheet();
       if (e.key === "Tab") { const f = [...sheet.querySelectorAll("button,input")].filter(x => x.offsetParent), n = f.length - 1; if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[n]) { e.preventDefault(); f[e.shiftKey ? n : 0].focus(); } } });
-    const done = s => { if (!s) return err("No session in the reply."); removeEventListener("resize", ask); tc.remove(); d.remove(); signedIn(s); };
+    const done = s => { if (!s) return err("No session in the reply."); removeEventListener("resize", ask); removeEventListener("resize", edgeSoon); clearTimeout(edgeTimer); [tc, eT, eB, d].forEach(x => x.remove());
+      root.classList.remove("pxs-out"); root.style.backgroundColor = document.body.style.backgroundColor = ""; signedIn(s); };
     $("pxsGo").onclick = () => { err(""); auth("token?grant_type=password", { email: $("pxsE").value.trim(), password: $("pxsP").value }).then(store).then(done).catch(e => err(e.message)); };
     $("pxsP").onkeydown = e => { if (e.key === "Enter") $("pxsGo").click(); };
     $("pxsCode").onclick = () => { err(""); const em = $("pxsE").value.trim(); if (!em) return err("Type your e-mail first.");

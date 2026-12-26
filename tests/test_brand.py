@@ -37,3 +37,11 @@ def test_icons_sit_in_the_head():
         assert head.count(tag) == 1 and HTML.count("<link " + tag) + HTML.count("<meta " + tag) == 1, tag
     for f in ("apple-touch-icon.png", "apple-touch-icon-precomposed.png"):   # where iPhones look by default
         assert png_size(WEB / f) == (180, 180)
+
+
+def test_every_landscape_has_edge_colours():
+    """iPhones copy the browser bars' colour from the strips at the screen's edges; each landscape needs its own colours for them."""
+    js = (WEB / "px-standalone.js").read_text(encoding="utf-8")
+    ramps = dict(re.findall(r'"(pl-\w+)": "([0-9a-f ]+)"', js))
+    assert set(ramps) == set(re.findall(r'class="pl-hr" id="(pl-\w+)"', js))
+    assert all(len(v.split()) == 13 for v in ramps.values())
