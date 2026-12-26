@@ -28,7 +28,7 @@ async function read(model, photo, token){
     messages: [{ role: "system", content: ASK }, { role: "user", content: [{ type: "text", text: "Read this bill." }, { type: "image_url", image_url: { url: "data:image/jpeg;base64," + photo } }] }],
     response_format: { type: "json_schema", json_schema: { name: "bill", schema: SCHEMA } },
     providerOptions: { gateway: { only: ["vertex"], disallowPromptTraining: true, inferenceRegion: { scope: "zone", geoRegion: "eu" } } } }) });
-  if (!r.ok) throw Object.assign(new Error("reader " + r.status), { status: r.status });
+  if (!r.ok){ const t = await r.text().catch(() => ""); throw Object.assign(new Error("reader " + r.status), { status: r.status, why: words(t.replace(/[A-Za-z0-9+/_-]{60,}/g, "…"), 400) }); }   // the service's own words, for the log
   const j = await r.json(), c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content; return tidy(JSON.parse(String(c || "null").replace(/^```(?:json)?|```$/g, "")));
 }
 module.exports = async (req, res) => {
@@ -44,7 +44,7 @@ module.exports = async (req, res) => {
   let best = null, off = false;
   for (const m of READERS){
     try { const x = await read(m, photo, token); if (x && (!best || x.off < best.off)) best = x; if (best && best.off <= 2) break; }
-    catch (e){ if ([401, 402, 403, 404].includes(e.status)) off = true; console.error("receipt", m, e.status || e.name); }     // the reason, never the photo or what was on it
+    catch (e){ if ([401, 402, 403, 404].includes(e.status)) off = true; console.error("receipt", m, e.status || e.name, e.why || ""); }     // the reason, never the photo or what was on it
   }
   if (!best) return off ? no(503, "off") : no(422, "unreadable");
   const { off: _, ...out } = best; return res.status(200).json(out);
