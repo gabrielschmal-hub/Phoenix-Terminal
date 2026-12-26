@@ -2051,7 +2051,8 @@ async function boot(){
     $("#app").innerHTML = `<div class="empty"><h2>Phoenix didn't load completely</h2><p>Check your connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return;
   }
   try { sessionStorage.removeItem("phoenix.again"); } catch(_) {}
-  if (lockCfg() && !EMBED) showLock();
+  let open = 0; try { open = Number(sessionStorage.getItem("phoenix.open")); sessionStorage.removeItem("phoenix.open"); } catch (_) {}
+  if (lockCfg() && !EMBED && !(Date.now() - open < 20000)) showLock();
   if (/[?&]demo\b/.test(location.search)) return bootDemo();
   render();
   const inClaude = !!(window.claude && window.claude.use);
@@ -2996,16 +2997,26 @@ const FLAGS = {
   it: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M0 0h24v24H0z"/><path fill="#009246" d="M0 0h8v24H0z"/><path fill="#CE2B37" d="M16 0h8v24h-8z"/></svg>`,
   pt: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#009739" d="M0 0h24v24H0z"/><path fill="#FEDD00" d="M12 4 21.6 12 12 20 2.4 12z"/><circle cx="12" cy="12" r="4.2" fill="#012169"/><path fill="none" stroke="#fff" stroke-width="1.1" d="M8 11.3c2.8-.5 5.7.3 7.9 1.9"/></svg>`
 };
-const langMenu = () => `<details class="fl"><summary aria-label="Language">${FLAGS[LANG]}</summary><div>${LANGS.map(([k, l]) => `<button type="button" data-act="lang" data-v="${k}" lang="${k === "pt" ? "pt-BR" : k}"${k === LANG ? ' aria-current="true"' : ""}>${FLAGS[k]}<span>${l}</span></button>`).join("")}</div></details>`;
-const flShut = keep => document.querySelectorAll("details.fl[open]").forEach(d => { if (!keep || !d.contains(keep)) d.open = false; });
-document.addEventListener("click", e => flShut(e.target.closest?.("summary")), true);
-document.addEventListener("keydown", e => { const d = e.key === "Escape" && document.querySelector("details.fl[open]"); if (d){ d.open = false; d.querySelector("summary").focus(); e.stopPropagation(); } }, true);
+const langMenu = () => `<button type="button" class="fl" data-act="flOpen" aria-haspopup="menu" aria-expanded="false" aria-label="Language">${FLAGS[LANG]}</button>`;
+/* The list hangs on the page itself, over a clear sheet: inside the bar, which clips what's wider than the screen, an iPhone could flicker or lose it. */
+function flShut(back){ const m = $("#flm"); if (!m) return; m.remove(); document.querySelectorAll('.fl[aria-expanded="true"]').forEach(b => { b.setAttribute("aria-expanded", "false"); if (back) b.focus({ preventScroll: true }); }); }
+V26.flShut = () => flShut();
+V26.flOpen = (id, v, e, b) => {
+  if ($("#flm")) return flShut(1); const r = b.getBoundingClientRect(), m = document.createElement("div"); m.id = "flm"; m.dataset.act = "flShut";
+  m.innerHTML = `<div role="menu" aria-label="Language" style="top:${Math.round(r.bottom + 10)}px;right:${Math.max(8, Math.round(document.documentElement.clientWidth - r.right))}px">${LANGS.map(([k, l]) => `<button type="button" role="menuitemradio" aria-checked="${k === LANG}" data-act="lang" data-v="${k}" lang="${k === "pt" ? "pt-BR" : k}">${FLAGS[k]}<span>${l}</span></button>`).join("")}</div>`;
+  document.body.append(m); b.setAttribute("aria-expanded", "true"); if (!e.detail) m.querySelector('[aria-checked="true"]').focus();
+};
+document.addEventListener("keydown", e => {
+  const m = $("#flm"); if (!m) return; const l = [...m.querySelectorAll("button")], i = l.indexOf(document.activeElement);
+  if (e.key === "Escape" || e.key === "Tab") flShut(1); else if (e.key === "ArrowDown" || e.key === "ArrowUp") l[(i + (e.key === "ArrowDown" ? 1 : i < 0 ? 0 : -1) + l.length) % l.length].focus(); else return; e.preventDefault(); e.stopPropagation();
+}, true);
 async function setLang(v, st){
   const back = () => { if (st) openSettings("look"); };                                  // the list in Settings goes back to what it was
-  if (v === LANG || !LANGS.some(l => l[0] === v)) return; toast("One moment…");
+  flShut(); if (v === LANG || !LANGS.some(l => l[0] === v)) return; toast("One moment…");
   if (dirty.size && BACKEND === "supabase"){ await flush(); if (dirty.size && !Copy.safe()){ toast("Wait until your last changes are sent, then try again"); back(); return; } }
   try { for (const r of await Promise.all((window.FILES?.[v] || []).map(f => fetch(f)))) if (!r.ok) throw 0; } catch (_){ toast("No connection. Try again when you're back online."); back(); return; }
-  try { localStorage.setItem("phoenix.wealth.lang", v); } catch (_) {} await Copy.lang(v, navigator.serviceWorker?.controller ? window.FILES?.[v] : null);
+  try { localStorage.setItem("phoenix.wealth.lang", v); } catch (_) {} await Promise.race([Copy.lang(v, navigator.serviceWorker?.controller ? window.FILES?.[v] : null), new Promise(r => setTimeout(r, 1500))]);
+  if (!$("#lk")) try { sessionStorage.setItem("phoenix.open", Date.now()); } catch (_) {}      // already unlocked: Face ID isn't asked again for this one reload
   const u = new URL(location.href); u.searchParams.delete("lang"); history.replaceState(null, "", u); location.reload();
 }
 V26.lang = (id, v) => setLang(v);

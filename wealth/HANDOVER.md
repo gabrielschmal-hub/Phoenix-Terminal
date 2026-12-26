@@ -126,6 +126,13 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.21 · 26 Dec 2026 · Changing language on an iPhone  (live 26 Dec)
+- **What was wrong**: with Face ID on, choosing a language reloads Phoenix, and the lock screen came straight back over it. The list also hung inside the top bar, which clips and animates; an iPhone may show that badly (suspected, not seen here: there is no iPhone browser to test with).
+- **Now**: the list (`#flm`) hangs on the page itself over a clear sheet (`V26.flOpen`, `flShut` in `web/app.js`). It stays open while the page redraws, scrolls or changes size, and works from the keyboard. The website's own flag (`site/build.py`) is still the old list with plain links.
+- **Face ID**: `phoenix.open` in sessionStorage lets that one reload through, for 20 seconds, only if Phoenix was unlocked. The next opening asks again.
+- **Quicker**: the other language's files are fetched together, and a slow store can hold the change up for 1.5 seconds at most.
+- **Tests**: `tests/lang.py` (104). `tests/trips.py` needs the local Postgres running (`pg_ctlcluster 16 main start`), or it hangs.
+
 ## v2.20 · 25 Dec 2026 · Italian and Brazilian Portuguese  (live 25 Dec)
 - **What it does**: app, home page, website, trip page and letter notifications in English, Italian and Brazilian Portuguese. A new visitor gets the phone's language; anyone already signed in on a device keeps English until they choose in Settings, Look, Language. `?lang=it` in an address wins. Amounts, dates and bank files follow the language; the sample household is in reais for Portuguese.
 - **The flag at the top right** (home page, website, sign-in, app, trip guests): tap, choose. `FLAGS` and `langMenu` in `web/app.js`; `site/build.py` takes the flags from there. On phones the app's "Saved" became a tick to make room.

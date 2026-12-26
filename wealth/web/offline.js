@@ -157,7 +157,7 @@ function paint(){
 }
 
 /* ---------- the app's own files, and the switch in Settings ---------- */
-const lang = async (v, l) => { try { const c = await caches.open("phoenix-files-1"); await c.put("__lang", new Response(v || LANG)); for (const f of l || []) await c.add(f); } catch (_) {} };
+const lang = async (v, l) => { try { const c = await caches.open("phoenix-files-1"); await c.put("__lang", new Response(v || LANG)); await Promise.all((l || []).map(f => c.add(f))); } catch (_) {} };
 async function files(){ if (EMBED || !on() || !("serviceWorker" in navigator)) return; await lang(); navigator.serviceWorker.register("sw.js").catch(() => {}); if (isStandalone() && navigator.storage?.persist) navigator.storage.persist().catch(() => {}); }
 V26.copyOn = async () => { try { localStorage.removeItem(NO); } catch (_) {} fine = true; haveOf = ""; head = true; files(); await now(); openSettings(); toast(fine ? "Phoenix now opens without a connection" : "This browser doesn't let Phoenix keep a copy"); };
 V26.copyOff = async () => { if (dirty.size) await flush(); if (dirty.size) return toast("Wait until your last changes are sent, then turn this off"); try { localStorage.setItem(NO, "1"); } catch (_) {} await wipe(); openSettings(); toast("The copy on this device is deleted"); };
