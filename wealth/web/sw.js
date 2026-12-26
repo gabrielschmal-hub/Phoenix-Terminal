@@ -1,7 +1,7 @@
 // Phoenix service worker.
 // 1. Keeps the app's own files on the device, so Phoenix opens without a connection. Never figures, trips or photos of yours: those are in
 //    offline.js (your budget) or only on the server. The website's other pages aren't touched.
-// 2. Shows letter notices and opens the app when one is tapped.
+// 2. Shows notifications (letters, new expenses, reminders) and opens the app where they belong when one is tapped.
 //
 // The newest version always comes first: opening Phoenix asks the server, and the kept files are used only if it doesn't answer in time.
 // The page and its scripts belong together, so a new version is kept, and shown, only once all of it has arrived. The scripts carry a
@@ -56,7 +56,7 @@ self.addEventListener("fetch", e => {
 self.addEventListener("push", e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (_) {}
   e.waitUntil(self.registration.showNotification(d.title || "Phoenix", {
-    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: "letter-" + (d.kind || "x"), data: { view: d.view || "overview" }
+    body: d.body || "", icon: "icon-192.png", badge: "icon-192.png", tag: d.tag || "letter-" + (d.kind || "x"), data: { view: d.view || "overview" }
   }));
 });
 self.addEventListener("notificationclick", e => {

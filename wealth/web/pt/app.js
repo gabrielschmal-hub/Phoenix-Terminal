@@ -861,27 +861,36 @@ const IC_EYE_OFF = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
 const VAPID_PUBLIC = "BIfD1vIl3tfKWAcPak6q-IBxL9lrASrqy9HctqEWwT7LW25yidgRYIbPbqxtoGUTxZoOBFCb59PAqhHjFJspam4";
 const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-async function pushEnable(){
-  if (!pushSupported()){ toast(isStandalone() ? "As notificações não estão disponíveis neste aparelho" : "Primeiro adicione o Phoenix à Tela de Início, depois ligue as notificações por lá"); return; }
-  if (BACKEND !== "supabase"){ toast("Entre para ligar as notificações"); return; }
+/* Asks the device once. True when notifications can arrive here. Letters are their own switch: following a trip doesn't turn them on. */
+async function pushTurn(){
+  if (!pushSupported()){ toast(isStandalone() ? "As notificações não estão disponíveis neste aparelho" : "Primeiro adicione o Phoenix à Tela de Início, depois ligue as notificações por lá"); return false; }
+  if (BACKEND !== "supabase"){ toast("Entre para ligar as notificações"); return false; }
   try {
-    const perm = await Notification.requestPermission(); if (perm !== "granted"){ toast("As notificações não foram permitidas"); return; }
+    const perm = await Notification.requestPermission(); if (perm !== "granted"){ toast("As notificações não foram permitidas"); return false; }
     const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(VAPID_PUBLIC) });
-    const j = sub.toJSON(), p = letterPrefs();
+    const j = sub.toJSON(), p = pushLetters();
     await rpc("pw_push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly });
     try { localStorage.setItem("phoenix.wealth.push", j.endpoint); } catch(_) {}
-    pushSyncPrefs(); toast("Notificações ligadas: você será avisado quando uma carta estiver pronta"); openSettings();
-  } catch (e){ toast("Não foi possível ligar as notificações: " + said(e.message || e)); }
+    pushSyncPrefs(); return true;
+  } catch (e){ toast("Não foi possível ligar as notificações: " + said(e.message || e)); return false; }
 }
+const PUSH_L = "phoenix.wealth.pushletters", pushLettersOn = () => { try { return pushIsOn() && localStorage.getItem(PUSH_L) !== "0"; } catch (_) { return false; } };
+/* which letters this device is told about: none when it only follows trips or budgets */
+const pushLetters = () => { let no = false; try { no = localStorage.getItem(PUSH_L) === "0"; } catch (_) {} const p = letterPrefs(); return no ? { ...p, weekly: false, monthly: false, quarterly: false } : p; };
+async function pushEnable(){
+  try { localStorage.removeItem(PUSH_L); } catch (_) {} if (pushIsOn()) pushSyncPrefs(); else if (!await pushTurn()) return;
+  toast("Notificações ligadas: você será avisado quando uma carta estiver pronta"); openSettings();
+}
+function pushNoLetters(){ try { localStorage.setItem(PUSH_L, "0"); } catch (_) {} pushSyncPrefs(); toast("Você não será avisado sobre as cartas"); openSettings(); }
 async function pushDisable(){
   try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
     if (sub){ await rpc("pw_push_unsubscribe", { p_endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } } catch(_) {}
-  try { localStorage.removeItem("phoenix.wealth.push"); } catch(_) {} toast("Notificações desligadas"); openSettings();
+  try { localStorage.removeItem("phoenix.wealth.push"); localStorage.removeItem(PUSH_L); } catch(_) {} toast("Notificações desligadas"); openSettings();
 }
 async function pushSyncPrefs(){
   let ep = null; try { ep = localStorage.getItem("phoenix.wealth.push"); } catch(_) {} if (!ep || BACKEND !== "supabase") return;
-  const p = letterPrefs(); const q = { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet };
+  const p = pushLetters(); const q = { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet };
   /* a database without sql/012_lang.sql doesn't know p_lang: the choices still have to be saved, and the language goes along the next time */
   rpc("pw_push_prefs", { ...q, p_lang: LANG }).then(() => { try { localStorage.setItem("phoenix.wealth.pushlang", LANG); } catch (_) {} }, e => e.net ? null : rpc("pw_push_prefs", q)).catch(() => {});
 }
@@ -1844,6 +1853,10 @@ const SAID = {
   "The person who made the trip stays in it": "Quem criou a viagem continua nela",
   "They are part of an expense. Take them out of it first.": "Essa pessoa faz parte de um gasto. Tire-a de lá primeiro.",
   "This trip is finished. Reopen it to make changes.": "Esta viagem está encerrada. Reabra para fazer alterações.",
+  "No more bills can be read today. You can still add the items yourself.": "Não dá para ler mais contas hoje. Você ainda pode adicionar os itens à mão.",
+  "You sent three reminders here today. Try again tomorrow.": "Você já enviou três lembretes aqui hoje. Tente de novo amanhã.",
+  "Write up to 160 letters": "Escreva até 160 caracteres",
+  "You're not part of this any more": "Você não faz mais parte disso",
   "This trip is finished, so nobody new can be added.": "Esta viagem está encerrada, então ninguém novo pode entrar.",
   "This trip can't be brought back": "Esta viagem não pode ser recuperada",
   "This trip has 3,000 expenses. Start a new one.": "Esta viagem tem 3.000 gastos. Comece uma nova.",
@@ -1913,8 +1926,13 @@ document.addEventListener("change", async e => { const u = e.target.dataset && e
 V26.plCancel = async (id, v) => { try { await rpc("pw_invite_cancel", { p_plan: S.plan.plan_id, p_email: v }); toast("Convite cancelado"); V26.plOpen(); } catch (e){ toast(rpcMsg(e)); } };
 V26.plRename = () => promptSheet("Renomear plano", "Nome do plano", S.plan.name, async n => { try { await rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }); S.plan.name = n; render(); toast("Plano renomeado"); } catch (e){ toast(rpcMsg(e)); } });
 async function planGone(msg){ await Copy.wipePlan(S.plan.plan_id); clearPlan(); S.plan = null; closeSheet(); S.mode = "loading"; render(); try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; } render(); toast(msg); }
-V26.plLeave = async () => { if (!confirm(`Sair de “${S.plan.name}”? Para voltar, será preciso um novo convite.`)) return; try { await rpc("pw_leave", { p_plan: S.plan.plan_id }); await planGone("Você saiu do plano"); } catch (e){ toast(rpcMsg(e)); } };
-V26.plDelete = async () => { const n = prompt(`Isso exclui “${S.plan.name}” para todos que fazem parte dele. Digite o nome do plano para confirmar.`); if (n == null) return; if (n.trim() !== S.plan.name){ toast("O nome não confere"); return; } try { await rpc("pw_delete_plan", { p_plan: S.plan.plan_id }); await planGone("Plano excluído"); } catch (e){ toast(rpcMsg(e)); } };
+V26.plLeave = async id => { const p = (S.plans || []).find(x => x.plan_id === id) || S.plan; if (!canRpc()) return demoOnly(); if (!confirm(`Sair de “${p.name}”? Para voltar, será preciso um novo convite.`)) return; try { await rpc("pw_leave", { p_plan: p.plan_id }); if (p.plan_id === S.plan?.plan_id) await planGone("Você saiu do plano"); else { S.plans = S.plans.filter(x => x !== p); render(); toast("Você saiu do plano"); } } catch (e){ toast(rpcMsg(e)); } };
+/* Deleting a budget takes two steps: what goes, then its name typed out. */
+V26.plDelete = id => { const p = (S.plans || []).find(x => x.plan_id === id) || S.plan; if (!p) return; if (!canRpc()) return demoOnly();
+  if (S.plans.length < 2){ openSheet(`<h2>Este é seu único orçamento</h2><p>Crie outro primeiro e depois você pode excluir “${esc(p.name)}”. Para sair do Phoenix de vez, use Sua conta.</p><div class="actions"><button class="btn" data-act="cancel">Fechar</button><button class="btn primary" data-act="newPlan">Novo orçamento</button></div>`); return; }
+  openSheet(`<h2>Excluir “${esc(p.name)}”?</h2><p>Somem as contas, as compras, as metas e as cartas${p.members > 1 ? `, para as ${p.members} pessoas que fazem parte dele` : ""}. Não dá para desfazer.</p>${p.plan_id === S.plan?.plan_id ? `<p><button type="button" class="lnk" data-act="export">Baixar uma cópia antes</button></p>` : ""}<div class="actions"><button class="btn" data-act="cancel">Manter</button><button class="btn danger" data-act="plDelete2" data-id="${esc(p.plan_id)}">Continuar</button></div>`); };
+V26.plDelete2 = id => { const p = S.plans.find(x => x.plan_id === id); openSheet(`<h2>Tem certeza?</h2><label class="f">Digite “${esc(p.name)}” para excluir<input id="pl-del" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="actions"><button class="btn" data-act="cancel">Manter</button><button class="btn danger go" id="pl-go" data-act="plDeleteGo" data-id="${esc(id)}" disabled>Excluir de vez</button></div>`, () => { const i = $("#pl-del"); i.focus(); i.oninput = () => { $("#pl-go").disabled = i.value.trim().toLowerCase() !== p.name.trim().toLowerCase(); }; }); };
+V26.plDeleteGo = async (id, v, e, el) => { el.disabled = true; try { await rpc("pw_delete_plan", { p_plan: id }); if (id === S.plan?.plan_id) await planGone("Orçamento excluído"); else { S.plans = S.plans.filter(p => p.plan_id !== id); closeSheet(); render(); toast("Orçamento excluído"); } } catch (x){ el.disabled = false; toast(rpcMsg(x)); } };
 
 /* Gabriel's screen: who asked to join, who is in. No financial data is available here. */
 const agoTxt = d => { if (!d) return "nunca entrou"; const n = daysBetween(d.slice(0, 10), today()); return n <= 0 ? "último acesso hoje" : n === 1 ? "último acesso ontem" : n < 60 ? `último acesso há ${n} dias` : `último acesso em ${dateLabel(d.slice(0, 10))}`; };
@@ -2968,7 +2986,8 @@ const ST_PG = {
     return stRow("Moeda", "", stSel("currency", Object.entries(CUR_N).map(([k, n]) => [k, `${n} (${k})`]), set.currency || "EUR", no)) + stRow("Dia do salário", "“Pode gastar” e a carta fazem o dinheiro durar até esse dia", stSel("payday", Array.from({ length: 28 }, (_, i) => [i + 1, "Dia " + ordDay(i + 1)]), payday(), no)) + stRow("Ícones das categorias", S.members?.length > 1 ? "Igual para todos neste orçamento" : "", stSel("icons", [["emoji", "Emoji"], ["line", "Ícones de linha"]], iconStyle(), no)) + (no ? `<p class="muted small">Só quem pode editar este orçamento pode alterar isto.</p>` : ""); }],
   letters: ["Cartas e notificações", () => { const L = letterPrefs();
     return `<p class="pf-p">Um resumo curto de como foi. Fica na Visão geral até você ler.</p>` + [["weekly", "Semanal", "Toda segunda-feira: a semana passada e o que vem aí"], ["monthly", "Mensal", "No dia 1º: o mês que terminou"], ["quarterly", "Trimestral", "A cada 3 meses: a visão mais ampla"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
-      + `<h3 class="pf-h">Notificações</h3>` + stRow("Avisar quando uma carta estiver pronta", pushIsOn() || isStandalone() ? "Neste aparelho" : "Abra o Phoenix pela Tela de Início para ligar", stSwitch(pushIsOn(), pushIsOn() ? "pushOff" : "pushOn", "Avisar quando uma carta estiver pronta")) + stRow("Citar a categoria que mais mudou", "Nunca um valor. Desligue para saber apenas que uma carta está pronta", stSwitch(!L.quiet, "pushQuiet", "Citar a categoria que mais mudou")); }],
+      + `<h3 class="pf-h">Notificações</h3>` + stRow("Avisar quando uma carta estiver pronta", pushIsOn() || isStandalone() ? "Neste aparelho" : "Abra o Phoenix pela Tela de Início para ligar", stSwitch(pushLettersOn(), pushLettersOn() ? "pushNoLetters" : "pushOn", "Avisar quando uma carta estiver pronta")) + stRow("Citar a categoria que mais mudou", "Nunca um valor. Desligue para saber apenas que uma carta está pronta", stSwitch(!L.quiet, "pushQuiet", "Citar a categoria que mais mudou"))
+      + stRow("Viagens e orçamentos compartilhados", "Em Seus orçamentos, deslize uma linha para a esquerda para saber dos novos gastos", `<button class="btn sm" data-act="bdOpen">Seus orçamentos</button>`) + (pushIsOn() ? stRow("Tudo neste aparelho", "", `<button class="btn sm" data-act="pushOff">Desligar</button>`) : ""); }],
   look: ["Aparência", () => stRow("Idioma", "", stSel("lang", LANGS, LANG)) + stRow("Tema", "", stSel("theme", [["", "Igual ao aparelho"], ["light", "Claro"], ["dark", "Escuro"]], storedTheme() || "")) + stRow("Tamanho do texto", "", stSel("text", [["", "Padrão"], ["large", "Maior"]], DISP.text || "")) + stRow("Contraste", "", stSel("contrast", [["", "Padrão"], ["more", "Maior"]], DISP.contrast || "")) + stRow("Alta e queda", "Azul e laranja são mais fáceis de distinguir para quem é daltônico", stSel("cb", [["", "Verde e vermelho"], ["on", "Azul e laranja"]], DISP.cb || "")) + stRow("Animações", "", stSel("motion", [["", "Igual ao aparelho"], ["reduce", "Menos"]], DISP.motion || "")) + `<p class="muted small">Valem só para este aparelho.</p>`],
   privacy: ["Privacidade e bloqueio", () => stRow("Bloqueio com Face ID", "Pede seu rosto quando o app abre neste aparelho", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Bloqueio com Face ID")) + (BACKEND === "supabase" ? stRow("Abrir sem conexão", "Guarda uma cópia do seu orçamento neste aparelho até você sair", stSwitch(!!Copy.on(), Copy.on() ? "copyOff" : "copyOn", "Abrir sem conexão")) : "") + stRow("Ocultar valores", "O olho no topo faz o mesmo", stSwitch(hideOn(), "hide", "Ocultar valores")) + stRow("Quem pode ver o quê", "E como seus dados são cuidados", `<button class="btn sm" data-act="pvOpen">Ler</button>`)],
   data: ["Seus dados", () => stRow("Importar um arquivo", "Do seu banco, do YNAB ou de um backup do Phoenix", `<button class="btn sm" data-act="import">Escolher</button>`) + stRow("Tudo", "Uma cópia completa que você pode trazer de volta depois (JSON)", `<button class="btn sm" data-act="export">Baixar</button>`) + stRow("Transações", "Para Excel ou Numbers (CSV)", `<button class="btn sm" data-act="exportCsv">Baixar</button>`)
@@ -3711,6 +3730,7 @@ document.addEventListener("click", e => {
     case "hide": toggleHide(); if ($("#layer .sheet.pf")) openSettings(); break;
     case "pushOn": pushEnable(); break;
     case "pushOff": pushDisable(); break;
+    case "pushNoLetters": pushNoLetters(); break;
     case "mcLetter": closeSheet(); openLetter("monthly"); break;
     case "editTx": openTxSheet(findTx(id)?.t); break;
     case "txKind": TXK = v; document.querySelectorAll('[data-act="txKind"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); refreshTx(v === "in" ? "rta" : ""); break;

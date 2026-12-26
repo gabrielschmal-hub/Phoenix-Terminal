@@ -861,27 +861,36 @@ const IC_EYE_OFF = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" s
 const VAPID_PUBLIC = "BIfD1vIl3tfKWAcPak6q-IBxL9lrASrqy9HctqEWwT7LW25yidgRYIbPbqxtoGUTxZoOBFCb59PAqhHjFJspam4";
 const pushSupported = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-async function pushEnable(){
-  if (!pushSupported()){ toast(isStandalone() ? "Notifications aren't available on this device" : "Add Phoenix to your Home Screen first, then turn notifications on from there"); return; }
-  if (BACKEND !== "supabase"){ toast("Sign in to turn on notifications"); return; }
+/* Asks the device once. True when notifications can arrive here. Letters are their own switch: following a trip doesn't turn them on. */
+async function pushTurn(){
+  if (!pushSupported()){ toast(isStandalone() ? "Notifications aren't available on this device" : "Add Phoenix to your Home Screen first, then turn notifications on from there"); return false; }
+  if (BACKEND !== "supabase"){ toast("Sign in to turn on notifications"); return false; }
   try {
-    const perm = await Notification.requestPermission(); if (perm !== "granted"){ toast("Notifications weren't allowed"); return; }
+    const perm = await Notification.requestPermission(); if (perm !== "granted"){ toast("Notifications weren't allowed"); return false; }
     const reg = await navigator.serviceWorker.register("sw.js"); await navigator.serviceWorker.ready;
     const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(VAPID_PUBLIC) });
-    const j = sub.toJSON(), p = letterPrefs();
+    const j = sub.toJSON(), p = pushLetters();
     await rpc("pw_push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly });
     try { localStorage.setItem("phoenix.wealth.push", j.endpoint); } catch(_) {}
-    pushSyncPrefs(); toast("Notifications on · you'll hear when a letter is ready"); openSettings();
-  } catch (e){ toast("Couldn't turn on notifications: " + said(e.message || e)); }
+    pushSyncPrefs(); return true;
+  } catch (e){ toast("Couldn't turn on notifications: " + said(e.message || e)); return false; }
 }
+const PUSH_L = "phoenix.wealth.pushletters", pushLettersOn = () => { try { return pushIsOn() && localStorage.getItem(PUSH_L) !== "0"; } catch (_) { return false; } };
+/* which letters this device is told about: none when it only follows trips or budgets */
+const pushLetters = () => { let no = false; try { no = localStorage.getItem(PUSH_L) === "0"; } catch (_) {} const p = letterPrefs(); return no ? { ...p, weekly: false, monthly: false, quarterly: false } : p; };
+async function pushEnable(){
+  try { localStorage.removeItem(PUSH_L); } catch (_) {} if (pushIsOn()) pushSyncPrefs(); else if (!await pushTurn()) return;
+  toast("Notifications on · you'll hear when a letter is ready"); openSettings();
+}
+function pushNoLetters(){ try { localStorage.setItem(PUSH_L, "0"); } catch (_) {} pushSyncPrefs(); toast("You won't be told about letters"); openSettings(); }
 async function pushDisable(){
   try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
     if (sub){ await rpc("pw_push_unsubscribe", { p_endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } } catch(_) {}
-  try { localStorage.removeItem("phoenix.wealth.push"); } catch(_) {} toast("Notifications off"); openSettings();
+  try { localStorage.removeItem("phoenix.wealth.push"); localStorage.removeItem(PUSH_L); } catch(_) {} toast("Notifications off"); openSettings();
 }
 async function pushSyncPrefs(){
   let ep = null; try { ep = localStorage.getItem("phoenix.wealth.push"); } catch(_) {} if (!ep || BACKEND !== "supabase") return;
-  const p = letterPrefs(); const q = { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet };
+  const p = pushLetters(); const q = { p_endpoint: ep, p_weekly: !!p.weekly, p_monthly: !!p.monthly, p_quarterly: !!p.quarterly, p_quiet: !!p.quiet };
   /* a database without sql/012_lang.sql doesn't know p_lang: the choices still have to be saved, and the language goes along the next time */
   rpc("pw_push_prefs", { ...q, p_lang: LANG }).then(() => { try { localStorage.setItem("phoenix.wealth.pushlang", LANG); } catch (_) {} }, e => e.net ? null : rpc("pw_push_prefs", q)).catch(() => {});
 }
@@ -1844,6 +1853,10 @@ const SAID = {
   "The person who made the trip stays in it": "The person who made the trip stays in it",
   "They are part of an expense. Take them out of it first.": "They are part of an expense. Take them out of it first.",
   "This trip is finished. Reopen it to make changes.": "This trip is finished. Reopen it to make changes.",
+  "No more bills can be read today. You can still add the items yourself.": "No more bills can be read today. You can still add the items yourself.",
+  "You sent three reminders here today. Try again tomorrow.": "You sent three reminders here today. Try again tomorrow.",
+  "Write up to 160 letters": "Write up to 160 letters",
+  "You're not part of this any more": "You're not part of this any more",
   "This trip is finished, so nobody new can be added.": "This trip is finished, so nobody new can be added.",
   "This trip can't be brought back": "This trip can't be brought back",
   "This trip has 3,000 expenses. Start a new one.": "This trip has 3,000 expenses. Start a new one.",
@@ -1913,8 +1926,13 @@ document.addEventListener("change", async e => { const u = e.target.dataset && e
 V26.plCancel = async (id, v) => { try { await rpc("pw_invite_cancel", { p_plan: S.plan.plan_id, p_email: v }); toast("Invitation cancelled"); V26.plOpen(); } catch (e){ toast(rpcMsg(e)); } };
 V26.plRename = () => promptSheet("Rename plan", "Plan name", S.plan.name, async n => { try { await rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }); S.plan.name = n; render(); toast("Plan renamed"); } catch (e){ toast(rpcMsg(e)); } });
 async function planGone(msg){ await Copy.wipePlan(S.plan.plan_id); clearPlan(); S.plan = null; closeSheet(); S.mode = "loading"; render(); try { await supaLoad(); S.mode = "cloud"; } catch(e){ S.mode = e.status === 401 ? "auth" : "unreachable"; } render(); toast(msg); }
-V26.plLeave = async () => { if (!confirm(`Leave “${S.plan.name}”? You'll need a new invitation to come back.`)) return; try { await rpc("pw_leave", { p_plan: S.plan.plan_id }); await planGone("You left the plan"); } catch (e){ toast(rpcMsg(e)); } };
-V26.plDelete = async () => { const n = prompt(`This deletes “${S.plan.name}” for everyone in it. Type its name to confirm.`); if (n == null) return; if (n.trim() !== S.plan.name){ toast("The name doesn't match"); return; } try { await rpc("pw_delete_plan", { p_plan: S.plan.plan_id }); await planGone("Plan deleted"); } catch (e){ toast(rpcMsg(e)); } };
+V26.plLeave = async id => { const p = (S.plans || []).find(x => x.plan_id === id) || S.plan; if (!canRpc()) return demoOnly(); if (!confirm(`Leave “${p.name}”? You'll need a new invitation to come back.`)) return; try { await rpc("pw_leave", { p_plan: p.plan_id }); if (p.plan_id === S.plan?.plan_id) await planGone("You left the plan"); else { S.plans = S.plans.filter(x => x !== p); render(); toast("You left the plan"); } } catch (e){ toast(rpcMsg(e)); } };
+/* Deleting a budget takes two steps: what goes, then its name typed out. */
+V26.plDelete = id => { const p = (S.plans || []).find(x => x.plan_id === id) || S.plan; if (!p) return; if (!canRpc()) return demoOnly();
+  if (S.plans.length < 2){ openSheet(`<h2>This is your only budget</h2><p>Make another one first, then you can delete “${esc(p.name)}”. To leave Phoenix altogether, use Your account.</p><div class="actions"><button class="btn" data-act="cancel">Close</button><button class="btn primary" data-act="newPlan">New budget</button></div>`); return; }
+  openSheet(`<h2>Delete “${esc(p.name)}”?</h2><p>Its accounts, purchases, goals and letters all go${p.members > 1 ? `, for all ${p.members} people in it` : ""}. This can't be undone.</p>${p.plan_id === S.plan?.plan_id ? `<p><button type="button" class="lnk" data-act="export">Download a copy first</button></p>` : ""}<div class="actions"><button class="btn" data-act="cancel">Keep it</button><button class="btn danger" data-act="plDelete2" data-id="${esc(p.plan_id)}">Continue</button></div>`); };
+V26.plDelete2 = id => { const p = S.plans.find(x => x.plan_id === id); openSheet(`<h2>Are you sure?</h2><label class="f">Type “${esc(p.name)}” to delete it<input id="pl-del" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="actions"><button class="btn" data-act="cancel">Keep it</button><button class="btn danger go" id="pl-go" data-act="plDeleteGo" data-id="${esc(id)}" disabled>Delete for good</button></div>`, () => { const i = $("#pl-del"); i.focus(); i.oninput = () => { $("#pl-go").disabled = i.value.trim().toLowerCase() !== p.name.trim().toLowerCase(); }; }); };
+V26.plDeleteGo = async (id, v, e, el) => { el.disabled = true; try { await rpc("pw_delete_plan", { p_plan: id }); if (id === S.plan?.plan_id) await planGone("Budget deleted"); else { S.plans = S.plans.filter(p => p.plan_id !== id); closeSheet(); render(); toast("Budget deleted"); } } catch (x){ el.disabled = false; toast(rpcMsg(x)); } };
 
 /* Gabriel's screen: who asked to join, who is in. No financial data is available here. */
 const agoTxt = d => { if (!d) return "never signed in"; const n = daysBetween(d.slice(0, 10), today()); return n <= 0 ? "active today" : n === 1 ? "active yesterday" : n < 60 ? `active ${n} days ago` : `last active ${dateLabel(d.slice(0, 10))}`; };
@@ -2968,7 +2986,8 @@ const ST_PG = {
     return stRow("Currency", "", stSel("currency", Object.entries(CUR_N).map(([k, n]) => [k, `${n} (${k})`]), set.currency || "EUR", no)) + stRow("Payday", "“Safe to spend” and the letter stretch your money until then", stSel("payday", Array.from({ length: 28 }, (_, i) => [i + 1, "The " + ordDay(i + 1)]), payday(), no)) + stRow("Category icons", S.members?.length > 1 ? "The same for everyone in this budget" : "", stSel("icons", [["emoji", "Emoji"], ["line", "Line icons"]], iconStyle(), no)) + (no ? `<p class="muted small">Only people who can edit this budget can change these.</p>` : ""); }],
   letters: ["Letters and notifications", () => { const L = letterPrefs();
     return `<p class="pf-p">A short review of how it went. It stays on the Overview until you've read it.</p>` + [["weekly", "Weekly", "Every Monday: last week and what's coming"], ["monthly", "Monthly", "On the 1st: the month that ended"], ["quarterly", "Quarterly", "Every 3 months: the bigger picture"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
-      + `<h3 class="pf-h">Notifications</h3>` + stRow("Tell me when a letter is ready", pushIsOn() || isStandalone() ? "On this device" : "Open Phoenix from your Home Screen to turn this on", stSwitch(pushIsOn(), pushIsOn() ? "pushOff" : "pushOn", "Tell me when a letter is ready")) + stRow("Name the category that moved most", "Never an amount. Turn it off to hear only that a letter is ready", stSwitch(!L.quiet, "pushQuiet", "Name the category that moved most")); }],
+      + `<h3 class="pf-h">Notifications</h3>` + stRow("Tell me when a letter is ready", pushIsOn() || isStandalone() ? "On this device" : "Open Phoenix from your Home Screen to turn this on", stSwitch(pushLettersOn(), pushLettersOn() ? "pushNoLetters" : "pushOn", "Tell me when a letter is ready")) + stRow("Name the category that moved most", "Never an amount. Turn it off to hear only that a letter is ready", stSwitch(!L.quiet, "pushQuiet", "Name the category that moved most"))
+      + stRow("Trips and shared budgets", "In Your budgets, swipe one to the left to hear about new expenses", `<button class="btn sm" data-act="bdOpen">Your budgets</button>`) + (pushIsOn() ? stRow("Everything on this device", "", `<button class="btn sm" data-act="pushOff">Turn off</button>`) : ""); }],
   look: ["Look", () => stRow("Language", "", stSel("lang", LANGS, LANG)) + stRow("Theme", "", stSel("theme", [["", "Match my device"], ["light", "Light"], ["dark", "Dark"]], storedTheme() || "")) + stRow("Text size", "", stSel("text", [["", "Standard"], ["large", "Larger"]], DISP.text || "")) + stRow("Contrast", "", stSel("contrast", [["", "Standard"], ["more", "Higher"]], DISP.contrast || "")) + stRow("Up and down", "Blue and orange is easier to tell apart if you're colour-blind", stSel("cb", [["", "Green and red"], ["on", "Blue and orange"]], DISP.cb || "")) + stRow("Motion", "", stSel("motion", [["", "Match my device"], ["reduce", "Less"]], DISP.motion || "")) + `<p class="muted small">These are for this device only.</p>`],
   privacy: ["Privacy and lock", () => stRow("Face ID lock", "Asks for your face when the app opens on this device", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Face ID lock")) + (BACKEND === "supabase" ? stRow("Open without a connection", "Keeps a copy of your budget on this device until you sign out", stSwitch(!!Copy.on(), Copy.on() ? "copyOff" : "copyOn", "Open without a connection")) : "") + stRow("Hide amounts", "The eye at the top does the same", stSwitch(hideOn(), "hide", "Hide amounts")) + stRow("Who can see what", "And how your data is looked after", `<button class="btn sm" data-act="pvOpen">Read</button>`)],
   data: ["Your data", () => stRow("Import a file", "From your bank, YNAB or a Phoenix backup", `<button class="btn sm" data-act="import">Choose</button>`) + stRow("Everything", "A full copy you can bring back later (JSON)", `<button class="btn sm" data-act="export">Download</button>`) + stRow("Transactions", "For Excel or Numbers (CSV)", `<button class="btn sm" data-act="exportCsv">Download</button>`)
@@ -3711,6 +3730,7 @@ document.addEventListener("click", e => {
     case "hide": toggleHide(); if ($("#layer .sheet.pf")) openSettings(); break;
     case "pushOn": pushEnable(); break;
     case "pushOff": pushDisable(); break;
+    case "pushNoLetters": pushNoLetters(); break;
     case "mcLetter": closeSheet(); openLetter("monthly"); break;
     case "editTx": openTxSheet(findTx(id)?.t); break;
     case "txKind": TXK = v; document.querySelectorAll('[data-act="txKind"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); refreshTx(v === "in" ? "rta" : ""); break;

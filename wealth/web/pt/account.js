@@ -1,7 +1,7 @@
 /* Phoenix: terms and privacy, two-step login, passwords, and the service page for the person who runs it (ac-).
    Loaded after the main script in index.html and uses its functions. The database checks every rule again (sql/007_protection.sql). */
 (() => {
-const LEGAL = window.LEGAL_V = "2026-12-25";
+const LEGAL = window.LEGAL_V = "2026-12-26";
 /* When the Phoenix account and later the company exist, their name and address go here; the notice must then say who is responsible (GDPR article 13). */
 const WHO = "", MAIL = "";
 const css = document.createElement("style"); css.textContent = `
@@ -27,21 +27,23 @@ const DOC = {
 <li><b>Seu orçamento:</b> contas, valores, compras, categorias, metas e observações que você digita ou importa. É preciso para o app funcionar. Deixe de fora o que não quiser guardar, como detalhes de saúde em uma observação.</li>
 <li><b>Compras do Apple Pay, se você ligar isso:</b> a loja, o valor, o nome do cartão e a hora, enviados pelo seu iPhone. Elas saem da lista de espera quando você as adiciona ao orçamento, ou depois de 60 dias.</li>
 <li><b>Viagens:</b> os nomes das pessoas de uma viagem e o que cada uma pagou. Se um amigo colocou seu nome em uma viagem, foi assim que chegou até nós. Se você colocar uma foto sua em uma viagem, uma cópia menor fica guardada com ela. A cópia é feita no seu aparelho e não leva onde nem quando a foto foi tirada.</li>
+<li><b>Fotos de contas,</b> só se você tirar uma: a foto é lida uma vez para montar a lista de itens e depois some. O Phoenix guarda os itens e quem os consumiu, nunca a foto. Uma conta pode mostrar parte do número de um cartão, então cubra essa parte se preferir não enviá-la.</li>
 <li><b>Pedidos para entrar e mensagens:</b> o nome, o e-mail e o texto que você envia.</li>
 <li><b>Registros de segurança:</b> quem recebeu acesso a um orçamento e quando. Ficam guardados por um ano.</li>
-<li><b>Notificações,</b> só se você ligar: um endereço que o celular ou o navegador fornece para isso.</li></ul>
+<li><b>Notificações,</b> só se você ligar: um endereço que o celular ou o navegador fornece para isso, e as viagens e os orçamentos dos quais você quer notícias. Os lembretes que você envia aos outros são excluídos depois de 30 dias.</li></ul>
 <p>Em termos legais: sua conta, seu orçamento e suas viagens são usados para prestar o serviço que você pediu (GDPR, artigo 6.1.b). Os registros de segurança, os pedidos e os nomes de amigos em uma viagem se baseiam no interesse legítimo de manter um app seguro e utilizável (6.1.f). As notificações se baseiam no seu consentimento (6.1.a), que você pode retirar em Ajustes.</p>
 <p>Nada é vendido, usado para publicidade nem usado para tomar decisões automáticas sobre você. Não há rastreadores nem cookies. Seu navegador guarda seu login, algumas escolhas de exibição e uma cópia do seu orçamento, para o Phoenix abrir sem conexão. Ao sair, o login e a cópia são apagados. Você pode desligar a cópia em Ajustes.</p>
 <h3>Quem pode ver</h3><ul>
 <li>As pessoas com quem você divide um orçamento ou uma viagem. Quem tem o link privado de uma viagem pode ver essa viagem.</li>
 <li>A <b>Supabase</b> guarda os dados em Frankfurt, na Alemanha. Suas empresas em Singapura e nos Estados Unidos podem participar da operação do serviço, sob as cláusulas contratuais padrão da Comissão Europeia.</li>
-<li>A <b>Vercel</b>, nos Estados Unidos, envia as páginas ao seu navegador, então vê seu endereço de internet. Também guarda cópias de backup criptografadas que não consegue abrir.</li>
+<li>A <b>Vercel</b>, nos Estados Unidos, envia as páginas para o seu navegador, então vê seu endereço de internet. Também guarda cópias de segurança trancadas que não consegue abrir, e repassa a foto de uma conta ao Google sem guardá-la.</li>
+<li>O <b>Google</b> lê a foto de uma conta quando você tira uma, em seus servidores na União Europeia. Ela não é usada para treinar os modelos dele.</li>
 <li>Apple, Google ou Mozilla transportam as notificações, que vão criptografadas no caminho.</li>
 <li>Quando você escolhe uma senha, cinco caracteres da forma embaralhada dela são comparados com a lista pública de senhas vazadas em haveibeenpwned.com. A senha em si nunca sai do seu aparelho.</li>
 <li>Quem administra o Phoenix vê seu nome, seu e-mail, quando você usou o app pela última vez e quanto espaço ocupa. Essa pessoa cuida do banco de dados e tecnicamente poderia chegar ao que há nele. O app não oferece nenhuma tela com o seu dinheiro, e ela só olha se você pedir para consertar algo.</li></ul>
 <h3>Por quanto tempo</h3><p>Enquanto você tiver uma conta. Quando você a exclui, seus dados somem na hora e saem dos backups em até 30 dias. Viagens e gastos removidos também somem depois de 30 dias. A foto de uma viagem some na hora quando você a troca, ou junto com sua conta. Pedidos recusados e mensagens respondidas são apagados depois de 90 dias. Se você ficar dois anos sem entrar, avisaremos antes de excluir a conta.</p>
 <h3>Seus direitos</h3><p>Você pode ver, corrigir, baixar, transferir, limitar ou excluir seus dados, e se opor ao uso deles. Quase tudo está em Sua conta; para o resto, ${mail}. Você terá resposta em até um mês. Se não ficar satisfeito, pode reclamar à autoridade italiana de proteção de dados, o <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>, ou à do lugar onde você mora.</p>
-<p class="muted small">Versão de 25 de dezembro de 2026. Se algo importante mudar, o app avisa antes de valer.</p>`],
+<p class="muted small">Versão de 26 de dezembro de 2026. Se algo importante mudar, o app avisa antes de valer.</p>`],
   terms: ["Termos de uso", `<p>O Phoenix é um app gratuito de orçamento, em beta e mantido de forma particular. Ao usar, você concorda com isto.</p>
 <h3>Sua conta</h3><p>Você precisa ter pelo menos 18 anos. A conta é só sua: não compartilhe sua senha. Se achar que alguém entrou, troque a senha e desconecte os outros aparelhos.</p>
 <h3>Não é consultoria financeira</h3><p>O app faz contas com os números que você dá. Previsões, metas e sugestões são estimativas. Não são consultoria financeira, tributária ou jurídica, e as decisões são suas. O app não pode movimentar seu dinheiro.</p>
@@ -50,7 +52,7 @@ const DOC = {
 <h3>Uso responsável</h3><p>Não tente acessar dados de outras pessoas, sobrecarregar o app nem usá-lo para algo ilegal. Uma conta que faça isso pode ser encerrada. Cada conta tem um espaço definido, mostrado em Sua conta. Você pode sair quando quiser.</p>
 <h3>Responsabilidade</h3><p>Como o app é gratuito, não respondemos por perdas causadas por confiar nos números dele ou por ele estar indisponível, até onde a lei permite. Nada aqui limita a responsabilidade por dolo ou culpa grave, nem os direitos que a lei dá a você como consumidor.</p>
 <h3>Lei</h3><p>Vale a lei italiana. Se você é consumidor e mora em outro país da UE, as proteções da lei desse país continuam valendo para você.</p>
-<p class="muted small">Versão de 25 de dezembro de 2026. Alguma dúvida? ${mail.replace("envie uma mensagem", "Envie uma mensagem").replace("escreva para", "Escreva para")}.</p>`] };
+<p class="muted small">Versão de 26 de dezembro de 2026. Alguma dúvida? ${mail.replace("envie uma mensagem", "Envie uma mensagem").replace("escreva para", "Escreva para")}.</p>`] };
 V26.acLegal = (id, v, e) => { if (e) e.preventDefault(); const d = DOC[v] || DOC.privacy; openSheet(`<article class="ac-doc"><h2 tabindex="-1">${d[0]}</h2>${d[1]}</article><div class="actions" style="justify-content:space-between">${v === "terms" ? lnk("privacy", "Aviso de privacidade") : lnk("terms", "Termos de uso")}<button class="btn primary" data-act="cancel">Fechar</button></div>`, null, { wide: true }); };
 window.acHash = () => { const h = location.hash.slice(1); if (h !== "privacy" && h !== "terms" && h !== "write") return false; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => h === "write" ? V26.acWrite() : V26.acLegal(null, h), 60); return true; };
 /* a message to whoever runs the service: from an account it carries that e-mail, otherwise it asks for one */

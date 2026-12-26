@@ -1,7 +1,7 @@
 /* Phoenix: terms and privacy, two-step login, passwords, and the service page for the person who runs it (ac-).
    Loaded after the main script in index.html and uses its functions. The database checks every rule again (sql/007_protection.sql). */
 (() => {
-const LEGAL = window.LEGAL_V = "2026-12-25";
+const LEGAL = window.LEGAL_V = "2026-12-26";
 /* When the Phoenix account and later the company exist, their name and address go here; the notice must then say who is responsible (GDPR article 13). */
 const WHO = "", MAIL = "";
 const css = document.createElement("style"); css.textContent = `
@@ -27,21 +27,23 @@ const DOC = {
 <li><b>Il tuo budget:</b> conti, importi, acquisti, categorie, obiettivi e note che scrivi o importi. Serve per darti l’app. Lascia fuori quello che non vuoi conservare, come dettagli sulla salute in una nota.</li>
 <li><b>Acquisti da Apple Pay, se li attivi:</b> il negozio, l’importo, il nome della carta e l’ora, inviati dal tuo iPhone. Escono dalla lista d’attesa quando li aggiungi al budget, o dopo 60 giorni.</li>
 <li><b>Viaggi:</b> i nomi delle persone di un viaggio e quello che ognuna ha pagato. Se un amico ha aggiunto il tuo nome a un viaggio, è così che lo abbiamo. Se aggiungi una tua foto a un viaggio, ne conserviamo una copia più piccola. Viene creata sul tuo dispositivo e non contiene dove e quando la foto è stata scattata.</li>
+<li><b>Foto dei conti,</b> solo se ne scatti una: la foto viene letta una volta per ricavare l’elenco delle voci e poi non c’è più. Phoenix conserva le voci e chi le ha prese, mai la foto. Un conto può mostrare una parte del numero di una carta: coprila, se preferisci non inviarla.</li>
 <li><b>Richieste di entrare e messaggi:</b> il nome, l’e-mail e il testo che invii.</li>
 <li><b>Registri di sicurezza:</b> chi ha avuto accesso a un budget e quando. Si conservano per un anno.</li>
-<li><b>Notifiche,</b> solo se le attivi: un indirizzo che il telefono o il browser fornisce a questo scopo.</li></ul>
+<li><b>Notifiche,</b> solo se le attivi: un indirizzo che il telefono o il browser fornisce per questo scopo, e i viaggi e i budget di cui vuoi avere notizie. I promemoria che mandi agli altri vengono eliminati dopo 30 giorni.</li></ul>
 <p>In termini legali: account, budget e viaggi si usano per fornire il servizio che hai chiesto (GDPR, articolo 6.1.b). I registri di sicurezza, le richieste e i nomi degli amici in un viaggio si basano sul legittimo interesse a gestire un’app sicura e utilizzabile (6.1.f). Le notifiche si basano sul tuo consenso (6.1.a), che puoi revocare nelle Impostazioni.</p>
 <p>Niente viene venduto, usato per la pubblicità o usato per prendere decisioni automatiche su di te. Non ci sono tracciamento né cookie. Il browser conserva il tuo accesso, alcune scelte di visualizzazione e una copia del budget, così Phoenix si apre senza connessione. Quando esci, l’accesso e la copia vengono cancellati. Puoi disattivare la copia nelle Impostazioni.</p>
 <h3>Chi può vederli</h3><ul>
 <li>Le persone con cui condividi un budget o un viaggio. Chi ha il link privato di un viaggio può vedere quel viaggio.</li>
 <li><b>Supabase</b> conserva i dati a Francoforte, in Germania. Le sue società a Singapore e negli Stati Uniti possono essere coinvolte nella gestione del servizio, secondo le clausole contrattuali tipo della Commissione europea.</li>
-<li><b>Vercel</b>, negli Stati Uniti, invia le pagine al tuo browser, quindi vede il tuo indirizzo internet. Conserva anche copie di backup cifrate che non può aprire.</li>
+<li><b>Vercel</b>, negli Stati Uniti, invia le pagine al tuo browser, quindi vede il tuo indirizzo internet. Conserva anche copie di sicurezza bloccate che non può aprire, e passa la foto di un conto a Google senza conservarla.</li>
+<li><b>Google</b> legge la foto di un conto quando ne scatti una, sui suoi server nell’Unione Europea. Non la usa per addestrare i suoi modelli.</li>
 <li>Apple, Google o Mozilla trasportano le notifiche, che sono cifrate durante il percorso.</li>
 <li>Quando scegli una password, cinque caratteri della sua forma cifrata vengono confrontati con l’elenco pubblico delle password trapelate su haveibeenpwned.com. La password non lascia mai il tuo dispositivo.</li>
 <li>Chi gestisce Phoenix vede il tuo nome, la tua e-mail, quando hai usato l’app l’ultima volta e quanto spazio occupi. Si occupa del database e tecnicamente potrebbe arrivare al contenuto. L’app non offre nessuna schermata per vedere i tuoi soldi, e guarda solo se sei tu a chiedere di sistemare qualcosa.</li></ul>
 <h3>Per quanto tempo</h3><p>Finché hai un account. Quando lo elimini, i tuoi dati spariscono subito e dai backup entro 30 giorni. Anche i viaggi e le spese rimossi spariscono dopo 30 giorni. La foto di un viaggio sparisce subito quando la cambi, o insieme al tuo account. Le richieste rifiutate e i messaggi a cui è stato risposto vengono eliminati dopo 90 giorni. Se non accedi per due anni, ti scriviamo prima di eliminare l’account.</p>
 <h3>I tuoi diritti</h3><p>Puoi vedere, correggere, scaricare, trasferire, limitare o eliminare i tuoi dati, e opporti al loro uso. Quasi tutto si fa in Il tuo account; per il resto, ${mail}. Riceverai una risposta entro un mese. Se non ti soddisfa, puoi fare reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>, o all’autorità del paese in cui vivi.</p>
-<p class="muted small">Versione del 25 dicembre 2026. Se cambia qualcosa di importante, l’app te lo dice prima che entri in vigore.</p>`],
+<p class="muted small">Versione del 26 dicembre 2026. Se cambia qualcosa di importante, l’app te lo dice prima che entri in vigore.</p>`],
   terms: ["Condizioni d’uso", `<p>Phoenix è un’app gratuita per il budget, in beta e gestita privatamente. Usandola, accetti queste condizioni.</p>
 <h3>Il tuo account</h3><p>Devi avere almeno 18 anni. L’account è solo tuo: non condividere la password. Se pensi che qualcuno sia entrato, cambiala e disconnetti gli altri dispositivi.</p>
 <h3>Non è consulenza finanziaria</h3><p>L’app fa i conti con i numeri che le dai. Previsioni, obiettivi e suggerimenti sono stime. Non sono consulenza finanziaria, fiscale o legale, e le decisioni sono tue. L’app non può muovere i tuoi soldi.</p>
@@ -50,7 +52,7 @@ const DOC = {
 <h3>Uso corretto</h3><p>Non cercare di arrivare ai dati di altri, non sovraccaricare l’app e non usarla per qualcosa di illegale. Un account che lo fa può essere chiuso. Ogni account ha uno spazio limitato, indicato in Il tuo account. Puoi andartene quando vuoi.</p>
 <h3>Responsabilità</h3><p>Dato che l’app è gratuita, non rispondiamo di perdite dovute all’aver fatto affidamento sui suoi numeri o al fatto che non fosse disponibile, nei limiti consentiti dalla legge. Niente qui limita la responsabilità per dolo o colpa grave, né i diritti che la legge ti dà come consumatore.</p>
 <h3>Legge</h3><p>Si applica la legge italiana. Se sei un consumatore e vivi in un altro paese dell’UE, le tutele previste dalla legge di quel paese restano tue.</p>
-<p class="muted small">Versione del 25 dicembre 2026. Una domanda? ${mail.replace("invia un messaggio", "Invia un messaggio").replace("scrivi a", "Scrivi a")}.</p>`] };
+<p class="muted small">Versione del 26 dicembre 2026. Una domanda? ${mail.replace("invia un messaggio", "Invia un messaggio").replace("scrivi a", "Scrivi a")}.</p>`] };
 V26.acLegal = (id, v, e) => { if (e) e.preventDefault(); const d = DOC[v] || DOC.privacy; openSheet(`<article class="ac-doc"><h2 tabindex="-1">${d[0]}</h2>${d[1]}</article><div class="actions" style="justify-content:space-between">${v === "terms" ? lnk("privacy", "Informativa sulla privacy") : lnk("terms", "Condizioni d’uso")}<button class="btn primary" data-act="cancel">Chiudi</button></div>`, null, { wide: true }); };
 window.acHash = () => { const h = location.hash.slice(1); if (h !== "privacy" && h !== "terms" && h !== "write") return false; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => h === "write" ? V26.acWrite() : V26.acLegal(null, h), 60); return true; };
 /* a message to whoever runs the service: from an account it carries that e-mail, otherwise it asks for one */

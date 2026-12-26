@@ -1,7 +1,7 @@
 /* Phoenix: terms and privacy, two-step login, passwords, and the service page for the person who runs it (ac-).
    Loaded after the main script in index.html and uses its functions. The database checks every rule again (sql/007_protection.sql). */
 (() => {
-const LEGAL = window.LEGAL_V = "2026-12-25";
+const LEGAL = window.LEGAL_V = "2026-12-26";
 /* When the Phoenix account and later the company exist, their name and address go here; the notice must then say who is responsible (GDPR article 13). */
 const WHO = "", MAIL = "";
 const css = document.createElement("style"); css.textContent = `
@@ -27,21 +27,23 @@ const DOC = {
 <li><b>Your budget:</b> accounts, amounts, purchases, categories, goals and notes that you type or import. It's needed to give you the app. Leave out things you don't want stored, such as health details in a note.</li>
 <li><b>Purchases from Apple Pay, if you turn that on:</b> the shop, the amount, the card's name and the time, sent by your iPhone. They leave the waiting list when you add them to your budget, or after 60 days.</li>
 <li><b>Trips:</b> the names of the people in a trip and what each one paid. If a friend added your name to a trip, that is how we have it. If you add your own photo to a trip, a smaller copy of it is kept with the trip. It's made on your device and leaves out where and when the photo was taken.</li>
+<li><b>Photos of bills,</b> only if you take one: the photo is read once to get the list of items, and then it's gone. Phoenix keeps the items and who had them, never the photo. A bill can show part of a card number, so cover it if you'd rather not send it.</li>
 <li><b>Requests to join and messages:</b> the name, e-mail and text you send.</li>
 <li><b>Safety records:</b> who was given access to a budget and when. They're kept for a year.</li>
-<li><b>Notifications,</b> only if you turn them on: an address your phone or browser gives out for that purpose.</li></ul>
+<li><b>Notifications,</b> only if you turn them on: an address your phone or browser gives out for that purpose, and which trips and budgets you want to hear about. Reminders you send to others are deleted after 30 days.</li></ul>
 <p>In legal terms: your account, budget and trips are used to provide the service you asked for (GDPR article 6.1.b). Safety records, requests, and the names of friends in a trip rest on a legitimate interest in running a safe, usable app (6.1.f). Notifications rest on your consent (6.1.a), which you can take back in Settings.</p>
 <p>Nothing is sold, used for advertising, or used to make automatic decisions about you. There are no trackers and no cookies. Your browser keeps your sign-in, a few display choices and a copy of your budget, so Phoenix opens without a connection. Signing out deletes the sign-in and the copy. You can turn the copy off in Settings.</p>
 <h3>Who can see it</h3><ul>
 <li>The people you share a budget or a trip with. Anyone who has a trip's private link can see that trip.</li>
 <li><b>Supabase</b> stores the data in Frankfurt, Germany. Its companies in Singapore and the United States can be involved in running the service, under the European Commission's standard contract clauses.</li>
-<li><b>Vercel</b>, in the United States, sends the pages to your browser, so it sees your internet address. It also stores locked backup copies that it can't open.</li>
+<li><b>Vercel</b>, in the United States, sends the pages to your browser, so it sees your internet address. It also stores locked backup copies that it can't open, and passes the photo of a bill on to Google without keeping it.</li>
+<li><b>Google</b> reads the photo of a bill when you take one, on its servers in the European Union. It isn't used to train its models.</li>
 <li>Apple, Google or Mozilla carry notifications, which are encrypted on the way.</li>
 <li>When you choose a password, five characters of its scrambled form are checked against the public list of leaked passwords at haveibeenpwned.com. The password itself never leaves your device.</li>
 <li>The person who runs Phoenix sees your name, e-mail, when you were last active and how much space you use. They look after the database and could technically reach what's in it. The app gives them no screen for your money, and they only look if you ask them to fix something.</li></ul>
 <h3>How long</h3><p>As long as you have an account. When you delete it, your data goes at once and disappears from backups within 30 days. Removed trips and expenses also go after 30 days. A trip's photo goes at once when you change it, or with your account. Declined requests and answered messages are deleted after 90 days. If you haven't signed in for two years, you'll hear from us before the account is deleted.</p>
 <h3>Your rights</h3><p>You can see, correct, download, move, limit or delete your data, and object to its use. Most of this is in Your account; for the rest, ${mail}. You'll get an answer within a month. If you're not happy with it, you can complain to the Italian data protection authority, the <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>, or to the one where you live.</p>
-<p class="muted small">Version of 25 December 2026. If something important changes, the app will tell you before it applies.</p>`],
+<p class="muted small">Version of 26 December 2026. If something important changes, the app will tell you before it applies.</p>`],
   terms: ["Terms of use", `<p>Phoenix is a free budgeting app in beta, run privately. By using it, you agree to this.</p>
 <h3>Your account</h3><p>You must be at least 18. Your account is yours alone: don't share your password. If you think someone got in, change it and sign out your other devices.</p>
 <h3>Not financial advice</h3><p>The app does sums with the numbers you give it. Forecasts, goals and suggestions are estimates. They aren't financial, tax or legal advice, and the decisions are yours. The app can't move your money.</p>
@@ -50,7 +52,7 @@ const DOC = {
 <h3>Fair use</h3><p>Don't try to get into other people's data, overload the app or use it for something illegal. An account that does can be closed. Each account has a set amount of space, shown in Your account. You can leave whenever you like.</p>
 <h3>Responsibility</h3><p>Since the app is free, we aren't responsible for losses from relying on its numbers or from it being unavailable, as far as the law allows. Nothing here limits responsibility for intent or gross negligence, or the rights the law gives you as a consumer.</p>
 <h3>Law</h3><p>Italian law applies. If you're a consumer living in another EU country, the protections of that country's law stay yours.</p>
-<p class="muted small">Version of 25 December 2026. A question? ${mail.replace("send a message", "Send a message").replace("write to", "Write to")}.</p>`] };
+<p class="muted small">Version of 26 December 2026. A question? ${mail.replace("send a message", "Send a message").replace("write to", "Write to")}.</p>`] };
 V26.acLegal = (id, v, e) => { if (e) e.preventDefault(); const d = DOC[v] || DOC.privacy; openSheet(`<article class="ac-doc"><h2 tabindex="-1">${d[0]}</h2>${d[1]}</article><div class="actions" style="justify-content:space-between">${v === "terms" ? lnk("privacy", "Privacy notice") : lnk("terms", "Terms of use")}<button class="btn primary" data-act="cancel">Close</button></div>`, null, { wide: true }); };
 window.acHash = () => { const h = location.hash.slice(1); if (h !== "privacy" && h !== "terms" && h !== "write") return false; history.replaceState(null, "", location.pathname + location.search); setTimeout(() => h === "write" ? V26.acWrite() : V26.acLegal(null, h), 60); return true; };
 /* a message to whoever runs the service: from an account it carries that e-mail, otherwise it asks for one */

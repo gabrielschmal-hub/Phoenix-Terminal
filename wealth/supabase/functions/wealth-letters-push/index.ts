@@ -1,9 +1,11 @@
-// Sends letter notices to devices that asked for them, and tells the admin when someone asks to join or a backup is missing.
-// Called by the database only (pg_cron, pw_request_access and the backup watch), checked by a shared key.
-// A notice names a category and a percentage, never an amount; people who chose "discreet" get neither.
+// Sends letter notices to devices that asked for them, tells the admin when someone asks to join or a backup is missing, and since 013
+// tells people about new expenses in the trips and budgets they follow, and carries reminders.
+// Called by the database only (pg_cron, pw_request_access, the backup watch, wealth._tell), checked by a shared key.
+// A letter notice names a category and a percentage, never an amount; people who chose "discreet" get neither, and no names or amounts in news.
 // Notices are encrypted to the device. Keys live in Supabase Vault and only the service role can read them.
 import webpush from "npm:web-push@3.6.7";
 import { headline, quiet, langOf, type Lang, type Notice } from "./headline.ts";
+import { news, type News } from "./news.ts";
 
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const SRK = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
@@ -12,7 +14,7 @@ const rpc = async (fn: string, args: unknown) => {
   if (!r.ok) throw new Error(`${fn}: HTTP ${r.status}`);
   const t = await r.text(); return t ? JSON.parse(t) : null;
 };
-const LETTERS = ["weekly", "monthly", "quarterly"];
+const LETTERS = ["weekly", "monthly", "quarterly"], NEWS = ["trip", "plan", "remind"];
 // notices for the person who runs the service, and where they open
 const OWNER: Record<string, Record<Lang, [string, string]> & { view: string }> = {
   access: { view: "people", en: ["Someone is asking to join Phoenix", "Open to let them in or decline."], it: ["Qualcuno chiede di entrare in Phoenix", "Apri per farlo entrare o rifiutare."], pt: ["Alguém está pedindo para entrar no Phoenix", "Abra para aceitar ou recusar."] },
@@ -25,10 +27,11 @@ Deno.serve(async (req) => {
   try {
     const cfg = await rpc("pw_push_config", {});
     if (!cfg || !cfg.cron_key || req.headers.get("x-cron-key") !== cfg.cron_key) return new Response("forbidden", { status: 403 });
-    const { kind, dry } = await req.json().catch(() => ({}));
-    if (!LETTERS.includes(kind) && !OWNER[kind]) return new Response(JSON.stringify({ error: "unknown kind" }), { status: 400 });
+    const ask = await req.json().catch(() => ({})), { kind, dry } = ask;
+    if (!LETTERS.includes(kind) && !OWNER[kind] && !NEWS.includes(kind)) return new Response(JSON.stringify({ error: "unknown kind" }), { status: 400 });
     webpush.setVapidDetails("mailto:gabrielschmal@gmail.com", cfg.vapid_public, cfg.vapid_private);
-    const targets: Target[] = await rpc("pw_push_targets", { p_kind: kind }) || [];
+    const what: (News & { targets: (Target & { part?: number | null })[] }) | null = NEWS.includes(kind) ? await rpc("pw_push_news", { p: ask }) : null;
+    const targets: (Target & { part?: number | null })[] = NEWS.includes(kind) ? what?.targets || [] : await rpc("pw_push_targets", { p_kind: kind }) || [];
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Rome" }), from = new Date(Date.now() - 500 * 864e5).toISOString().slice(0, 7);
     const written = new Map<string, Notice>();
     const noticeFor = async (t: Target): Promise<Notice> => {
@@ -40,9 +43,9 @@ Deno.serve(async (req) => {
     };
     const sent: string[] = [], gone: string[] = [], failed: string[] = [];
     for (const t of targets) {
-      const n = await noticeFor(t); if (dry) continue;
+      const n = what ? news(kind, what, { quiet: t.quiet, lang: langOf(t.lang), part: t.part }) : { ...await noticeFor(t), view: OWNER[kind] ? OWNER[kind].view : "story-" + kind }; if (dry) continue;
       try {
-        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...n, kind, view: OWNER[kind] ? OWNER[kind].view : "story-" + kind }), { TTL: 60 * 60 * 24 });
+        await webpush.sendNotification({ endpoint: t.endpoint, keys: { p256dh: t.p256dh, auth: t.auth } }, JSON.stringify({ ...n, kind }), { TTL: 60 * 60 * 24 });
         sent.push(t.endpoint);
       } catch (e) {
         const code = (e as { statusCode?: number }).statusCode;
