@@ -196,6 +196,18 @@ def test_index_rows_are_not_tradeable(tmp_path, monkeypatch):
     assert "JPM" not in rows and "XOM" in rows            # Sector Top 5: watch rows stay out until they join
 
 
+def test_record_only_names_are_never_traded(monkeypatch):
+    """ANT (27 Dec 2026): its gamma is recorded every day, but no test may trade it."""
+    import phoenix as px
+    rows = px._mark_record_only({"ANT": {"ticker": "ANT"}, "AAA": {"ticker": "AAA"}})
+    m = {"date": "2026-12-28", "groups": {"green": list(rows.values()), "amber": [], "red": []}}
+    monkeypatch.setattr(M, "_j", lambda name: m if name == "mme_map.json" else None)
+    tradeable, _, _ = M.Data().map()
+    assert list(tradeable) == ["AAA"]
+    assert "ANT" not in px.GEX_UNIVERSE["seed"] and "ANT" not in px.MME_SECTOR5 and "ANT" not in px._ic_universe()
+    assert px._mme_archive_row(rows["ANT"])["record_only"] is True      # the history says so too
+
+
 def test_second_morning_run_leaves_todays_orders_alone(tmp_path, monkeypatch):
     monkeypatch.setattr(M, "OUT", str(tmp_path))
     d1, d2 = date(2026, 11, 23), date(2026, 11, 24)

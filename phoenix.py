@@ -9149,6 +9149,22 @@ MME_SECTOR5 = ["NFLX", "TMUS", "VZ",                       # XLC
 MME_SECTOR5_JOIN = "2026-11-23"
 MME_SECTOR5_STREAK = 3
 
+# GAMMA RECORDED, NEVER TRADED (Gabriel, 27 Dec 2026). These names get the same chain, dealer map, per-ticker GEX and
+# line in the levels history as everyone else, so their own gamma history builds up, but no test may use them: their
+# map row is always WATCH (the MME and S5 tests skip those, and unlike Sector Top 5 it never expires), and the options
+# screens and Condor v1 leave them out. ANT = Anthropic (Nasdaq, listed 19 Nov 2026), for the hyped-stocks video.
+GAMMA_RECORD_ONLY = ["ANT"]
+
+
+def _mark_record_only(rows):
+    """Flag the record-only names on the dealer map so that no forward test picks them up. An open or planned trade
+    of Gabriel's own in one of them changes nothing here: the map still shows it, the tests still leave it alone."""
+    for tk in GAMMA_RECORD_ONLY:
+        if rows.get(tk):
+            rows[tk]["watch"] = True
+            rows[tk]["record_only"] = True
+    return rows
+
 
 def _mme_sector5_trial(rows, map_date, today):
     """Mark each Sector Top 5 row WATCH (display only) or in the test, and record today's map in mme_watch.json."""
@@ -11573,6 +11589,7 @@ def run_mme_map():
     except Exception:
         pass
     names += MME_SECTOR5                                   # Sector Top 5 (17 Nov 2026): WATCH rows until they join
+    names += GAMMA_RECORD_ONLY                             # gamma recorded, never traded (27 Dec 2026)
     try:
         names += [str(t.get("ticker")).upper() for t in _load_trades() if t.get("status") in ("open", "plan")]
     except Exception:
@@ -11681,6 +11698,7 @@ def run_mme_map():
         _mme_sector5_trial(rows, chains_date if (computed and not use_upload) else None, today)
     except Exception as e:
         print(f"[mmemap] sector top 5 trial not recorded: {e}")
+    _mark_record_only(rows)
     # SPX on the map: the same row the stocks get, from Phoenix's SPX gamma read (gex.json, CBOE chain) with the MME
     # rule's own SPX expected move (SPX x VIX/100 / 16 x 0.71). Flagged index=True: shown on the page, never traded by
     # the MME forward test (its engine skips index rows).
@@ -11829,7 +11847,7 @@ def _chain_source_track(map_date, rows, keep_days=60):
 
 
 MME_ARCHIVE_KEYS = ("ticker", "spot", "flip", "em", "em_src", "dist_flip_em", "regime", "status", "support", "resist",
-                    "net_gex_B", "stale_days", "src", "chain_src", "flip_wide", "watch", "index", "sector5", "earn")
+                    "net_gex_B", "stale_days", "src", "chain_src", "flip_wide", "watch", "record_only", "index", "sector5", "earn")
 
 
 def _mme_archive_row(r):
@@ -11877,6 +11895,7 @@ def run_mme_chains(max_dte=180, band=0.35):
     except Exception:
         pass
     names += MME_SECTOR5                                   # Sector Top 5 on the MME map (17 Nov 2026)
+    names += GAMMA_RECORD_ONLY                             # gamma recorded, never traded (27 Dec 2026)
     try:
         names += [str(t.get("ticker")).upper() for t in _load_trades() if t.get("status") in ("open", "plan")]
     except Exception:
@@ -12955,7 +12974,7 @@ def run_ic_screen(variant=None):
     except Exception:
         cal = []
     today = datetime.strptime(str(ch.get("close_of") or ch.get("date"))[:10], "%Y-%m-%d").date()
-    names = ch.get("names") or {}
+    names = {t: c for t, c in (ch.get("names") or {}).items() if t not in GAMMA_RECORD_ONLY}
     groups = dict(ch.get("groups") or {})
     uni = _ic_universe()
     for t in names:
@@ -15360,7 +15379,7 @@ def _cv1_run(d, ch, ctx, notes):
                 ivh.setdefault(r["ticker"], []).append((str(r["d"])[:10], float(r["iv30"])))
     except Exception:
         pass
-    names = ch.get("names") or {}
+    names = {t: c for t, c in (ch.get("names") or {}).items() if t not in GAMMA_RECORD_ONLY}
     uni = [(t, "etf") for t in P["etf"]] + [(t, "stock") for t in P["stock"]]
     if P.get("universe_all"):                       # + every other name in today's chain set (10 Dec 2026)
         core = {t for t, _ in uni}
@@ -15851,6 +15870,7 @@ def run_gex_stocks_cboe(tickers=None, limit=None):
         except Exception:
             pass
         tickers += MME_SECTOR5                             # Sector Top 5 on the MME map (17 Nov 2026)
+        tickers += GAMMA_RECORD_ONLY                       # gamma recorded, never traded (27 Dec 2026)
         try:
             tickers += [t for t in (_held_and_planned_tickers() or [])]
         except Exception:
