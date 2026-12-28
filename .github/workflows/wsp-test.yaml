@@ -1,8 +1,9 @@
 name: WSP Forward Test (after the US close)
 
-# WSP Trading Rules v1.2 as a paper test. Supabase starts this at 21:40 UTC, after the US close. It pulls the day's bars for the 200
-# largest US stocks from Yahoo, plays the session (exits, then entries at the close) and writes the result to Terminal's own database.
-# It places no orders anywhere and commits nothing. A missed evening is played by the next one.
+# The evening half of the WSP paper test. The buying is done by the hourly checks in mme-test.yaml (rules v1.3). Supabase starts this at
+# 21:40 UTC, after the US close: it pulls the day's bars for the 200 largest US stocks from Yahoo, plays the exits and trailing stops,
+# buys at the close for the comparison book (v1.2), and lists the stocks tomorrow's checks look at. It writes to Terminal's own database,
+# places no orders anywhere, sends no notification and commits nothing. A missed evening is played by the next one.
 on:
   workflow_dispatch:
 

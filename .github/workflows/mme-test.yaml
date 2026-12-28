@@ -1,10 +1,12 @@
-name: MME Forward Test (10:00 ET + hourly checks)
+name: MME + WSP Forward Tests (10:00 ET + hourly checks)
 
 # Phoenix 2.0, Trading module: the MME forward test (FT-1.4, rules v1.5.0). Supabase fires this workflow at :05 past
 # the hour; the engine decides what to do from the New York clock: 10:00 ET the decision (once a day), 11:00 to 15:00 ET
 # that hour's entry check (once an hour, v1.5.0 R02), anything else nothing. It reads the MORNING run's levels (the
 # last commit before 09:00 UTC, v1.5.0 section 5; never an intraday rewrite) and the live 5-minute prices in Supabase,
 # and writes only to Supabase: no commit, so it never races the daily run's push.
+# 28 Dec 2026: the WSP test's hourly check (trading/wsp_ft.py check, rules v1.3) is the last step, so it costs no extra run. A problem
+# there never fails the MME test, and it runs even when the MME step failed.
 on:
   schedule:
     - cron: '5 14 * * 1-5'
@@ -59,3 +61,11 @@ jobs:
           else
             python -m trading.mme_ft decide
           fi
+      - name: WSP check of the hour (paper trades only)
+        if: ${{ !cancelled() && github.event.inputs.force != 'true' }}
+        continue-on-error: true
+        timeout-minutes: 4
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m trading.wsp_ft check
