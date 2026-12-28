@@ -124,17 +124,16 @@ async def main():
         r = await pg.evaluate("(() => { const p = document.querySelector('.pxprof').getBoundingClientRect(); return p.right <= innerWidth - 4 })()")
         check("phone top bar fits (profile not clipped)", r)
         # 5 payday
-        left1 = await pg.evaluate("safeToSpend().left"); await pg.evaluate("S.meta.settings.payday = 27"); left2 = await pg.evaluate("safeToSpend().left")
+        left1 = await pg.evaluate("safeToSpend().left"); await pg.evaluate("S.meta.settings.payday = 27; invalidate()"); left2 = await pg.evaluate("safeToSpend().left")
         import datetime, calendar
         d = datetime.date.today(); last = calendar.monthrange(d.year, d.month)[1]
-        nx = d.replace(day=27) if d.day < 27 else (d.replace(day=1) + datetime.timedelta(days=32)).replace(day=27)
-        check("payday 27 changes how long the money must last", left1 == last - d.day + 1 and left2 == (nx - d).days, f"{left1}, {left2}")
-        await pg.evaluate("S.meta.settings.payday = 1")
+        check("pay on the 27th is for the next month: this month's money still lasts to its end", left1 == left2 == last - d.day + 1, f"{left1}, {left2}")
+        await pg.evaluate("S.meta.settings.payday = 1; invalidate()")
         # 6 goal dates
         txt = await pg.evaluate("etaText(cats().find(c => c.name === 'Vacation'))"); check("goal date shown for Vacation", "at this pace" in txt, txt)
         # 11 hide
         await pg.click("#hdBtn"); await pg.wait_for_timeout(200); body = await pg.text_content("#app")
-        check("hide amounts masks numbers", "••••" in body and "€2,850" not in body)
+        import re as _re; seen = _re.findall(r"€\s?\d[\d.,]*", body); check("hide amounts masks numbers, rounded ones too", "••••" in body and not seen, seen)
         await pg.screenshot(path=str(OUT / "hidden.png")); await pg.click("#hdBtn")
         # 13 icons
         await pg.evaluate("S.meta.settings.icons = 'line'; go('budget')"); await pg.wait_for_timeout(200); check("line icons render", await pg.locator(".ic-line svg").count() > 3)
@@ -267,7 +266,7 @@ async def main():
         for k, h in (("people", "Budgets and people"), ("budget", "Your budget"), ("letters", "Letters and notifications"), ("look", "Look"), ("privacy", "Privacy and lock"), ("data", "Your data")):
             await pg.click(f'.pf-g[data-v="{k}"]'); check(f"{h} opens, fits and goes back", await pg.inner_text(".sheet h2") == h and await pg.evaluate("(()=>{const e=document.querySelector('.sheet');return e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth})()")); await pg.click('[data-act="setPg"][data-v=""]'); 
         check("back on the list", await pg.inner_text(".sheet h2") == "Settings")
-        await pg.click('.pf-g[data-v="budget"]'); await pg.select_option('[data-set="payday"]', "27"); await pg.select_option('[data-set="currency"]', "GBP"); await pg.select_option('[data-set="icons"]', "line"); check("payday, currency and icons are saved at once", await pg.evaluate("[S.meta.settings.payday,S.meta.settings.currency,S.meta.settings.icons,dirty.has('meta')||BACKEND==='demo'].join()") == "27,GBP,line,true" and "£" in await pg.inner_text("#app")); await pg.click('[data-act="setPg"][data-v=""]'); check("and the list says so", "British pound, payday on the 27th" in await pg.inner_text(".sheet"), await pg.inner_text(".sheet"))
+        await pg.click('.pf-g[data-v="budget"]'); await pg.select_option('[data-set="currency"]', "GBP"); await pg.select_option('[data-set="icons"]', "line"); check("currency and icons are saved at once", await pg.evaluate("[S.meta.settings.currency,S.meta.settings.icons,dirty.has('meta')||BACKEND==='demo'].join()") == "GBP,line,true" and "£" in await pg.inner_text("#app")); await pg.click('[data-act="setPg"][data-v=""]'); check("and the list says so", "British pound, paid" in await pg.inner_text(".sheet"), await pg.inner_text(".sheet"))
         await pg.click('.pf-g[data-v="look"]'); await pg.select_option('[data-set="theme"]', "dark"); await pg.select_option('[data-set="text"]', "large"); await pg.select_option('[data-set="motion"]', "reduce"); check("the look changes at once and stays on this device", await pg.evaluate("storedTheme()+DISP.text+DISP.motion+JSON.parse(localStorage.getItem('phoenix.wealth.display')).text") == "darklargereducelarge" and await pg.locator(".sheet.pf").count() == 1); await pg.select_option('[data-set="theme"]', ""); check("and matches the device again", await pg.evaluate("!storedTheme()")); await pg.select_option('[data-set="text"]', ""); await pg.select_option('[data-set="motion"]', "")
         await pg.click('[data-act="setPg"][data-v=""]'); await pg.click('.pf-g[data-v="letters"]'); L0 = await pg.evaluate("letterPrefs().quarterly"); await pg.click('[data-act="ltrToggle"][data-v="quarterly"]'); check("a letter is switched where you are", await pg.evaluate("letterPrefs().quarterly") != L0 and await pg.get_attribute('[data-act="ltrToggle"][data-v="quarterly"]', "aria-checked") == str(not L0).lower() and await pg.inner_text(".sheet h2") == "Letters and notifications"); await pg.click('[data-act="pushQuiet"]'); check("and what a notification says", await pg.evaluate("letterPrefs().quiet") is True)
         await pg.click('[data-act="setPg"][data-v=""]'); await pg.click('.pf-g[data-v="privacy"]'); await pg.click('.sheet [data-act="hide"]'); check("hiding amounts works from here", await pg.evaluate("hideOn()") and await pg.get_attribute('.sheet [data-act="hide"]', "aria-checked") == "true"); await pg.click('.sheet [data-act="hide"]')

@@ -20,7 +20,8 @@ const PT_DOT = LANG === "pt" ? /\.|,| de(?= )/g : /$^/;       // "dom., 31 de ja
 function monthLabel(m, short){ const [y, mo] = m.split("-").map(Number); return new Date(y, mo-1, 1).toLocaleDateString(locale(), short ? {month:"short"} : {month:"long", year:"numeric"}).replace(short ? PT_DOT : "", ""); }
 function dateLabel(d){ const [y, m, dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString(locale(), {day:"numeric", month:"short", year: y === new Date().getFullYear() ? undefined : "numeric"}).replace(PT_DOT, ""); }
 function money(c){ const cur = S.meta?.settings?.currency || OB?.cur || "EUR"; const f = new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always"}).format((c||0)/100);
-  return S.hideNow ? f.replace(/[\d.,\s\u00a0\u202f]+/g, m => /\d/.test(m) ? "••••" : m) : f; }
+  return dots(f); }
+const dots = f => S.hideNow ? f.replace(/[\d.,\s\u00a0\u202f]+/g, m => /\d/.test(m) ? "••••" : m) : f;
 function plain(c){ return ((c||0)/100).toLocaleString(locale(), {minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:"always"}); }
 function parseAmount(s){
   s = String(s ?? "").trim().replace(/[^\d.,-]/g, "");
@@ -585,7 +586,7 @@ function buildLetter(kind, back = 0){
   if (top.length && prevObjs.length) para.push("O que mudou: " + top.map(x => `${esc(x.c.name)} ${x.d > 0 ? `subiu` : `caiu`} ${money(Math.abs(x.d))} (${money(x.now)} contra ${money(Math.round(x.usual))} normalmente)`).join("; ") + ".");
   if (kind === "weekly"){
     const s = safeToSpend(), r = atRisk(), up = expectedBetween(today(), addDays(today(), 6));
-    if (s.perDay != null) para.push(`Até ${payday() === 1 ? "o fim de " + esc(monthLabel(curMonth())) : "o salário"} você pode gastar cerca de <b>${money(s.perDay)} por dia</b> nas categorias do dia a dia sem sair do plano (${s.left === 1 ? `falta` : `faltam`} ${s.left} ${s.left === 1 ? `dia` : `dias`}).`);
+    if (s.perDay != null) para.push(`Até ${!payEnds() ? "o fim de " + esc(monthLabel(curMonth())) : "o salário"} você pode gastar cerca de <b>${money(s.perDay)} por dia</b> nas categorias do dia a dia sem sair do plano (${s.left === 1 ? `falta` : `faltam`} ${s.left} ${s.left === 1 ? `dia` : `dias`}).`);
     if (r.length) para.push("Atenção: " + r.slice(0, 3).map(x => `${esc(x.c.name)} ainda tem ${money(Math.max(0, x.av))} e, no ritmo de sempre, acaba por volta de ${esc(dateLabel(x.runOut))}`).join("; ") + ". Mover dinheiro de outra categoria agora evita uma semana apertada depois.");
     else para.push("Nenhuma categoria do dia a dia deve acabar antes do fim do mês.");
     const upOut = up.filter(x => !x.inflow);
@@ -745,12 +746,6 @@ function goalDelay(c, amt){ const e = goalEta(c); if (!e || !e.perMonth) return 
 
 /* ---------- 5. payday month ---------- */
 function payday(){ const p = Number(S.meta?.settings?.payday || 1); return p >= 1 && p <= 28 ? p : 1; }
-function daysToPayday(){
-  const p = payday(), td = today(), d = Number(td.slice(8));
-  if (p === 1){ const [y, m] = curMonth().split("-").map(Number); return new Date(y, m, 0).getDate() - d + 1; }
-  let next = d < p ? `${curMonth()}-${String(p).padStart(2, "0")}` : `${addMonths(curMonth(), 1)}-${String(p).padStart(2, "0")}`;
-  return daysBetween(td, next);                      // days you need to make the money last, today included
-}
 
 /* ---------- 6. goal dates ---------- */
 function goalEta(c){
@@ -1013,7 +1008,7 @@ function wiChart(base, scen, b){
 function safeCard(){
   const s = safeToSpend(), up = expectedBetween(today(), addDays(today(), 6));
   return `<div class="card wk-card"><div><span class="clabel">Pode gastar hoje</span><div class="big">${s.perDay == null ? "—" : money(s.perDay)}</div>
-      <div class="muted small">${s.left} ${s.left === 1 ? `dia` : `dias`} até ${payday() === 1 ? `o fim do mês` : `o salário`}${s.cats.length ? ` · de ${s.cats.map(c => esc(c.name)).join(", ")}` : ""}</div>
+      <div class="muted small">${s.left} ${s.left === 1 ? `dia` : `dias`} até ${payEnds() ? `o fim do mês` : `o salário`}${s.cats.length ? ` · de ${s.cats.map(c => esc(c.name)).join(", ")}` : ""}</div>
       <button class="btn sm" style="margin-top:10px" data-act="afford">Cabe no meu bolso?</button></div>
     <div><span class="clabel">Próximos 7 dias</span>${up.length ? `<div class="small" style="margin-top:6px">${up.slice(0, 4).map(r => `${esc(dateLabel(r.next))} · ${esc(r.name)} <b>${money(r.amount)}</b>`).join("<br>")}${up.length > 4 ? `<br><span class="muted">mais ${up.length - 4}</span>` : ""}</div>` : `<div class="muted small" style="margin-top:6px">Nenhuma cobrança recorrente prevista.</div>`}</div></div>`;
 }
@@ -1265,7 +1260,7 @@ function letterReport(kind, back = 0){
   const vsU = L.usual ? `${L.spent >= L.usual ? "▲" : "▼"} ${money(Math.abs(L.spent - L.usual))} em relação a ${PW[kind].usual}` : "";
   const tiles = kind === "weekly" ? [["Gastos do dia a dia", money(L.spent), vsU], ["Todos os gastos", money(allSpent), "contas fixas incluídas"]] : [["Gasto", money(allSpent), vsU]];
   if (kind !== "weekly") tiles.push(["Entradas", money(income), ""], ["Guardado", money(kept), income ? `${Math.round(kept / income * 100)}% da renda` : ""]);
-  else { const s = safeToSpend(); tiles.push(["Pode gastar agora", s.perDay == null ? "—" : money(s.perDay) + say("/dia"), `${s.left} dias até ${payday() === 1 ? `o fim do mês` : `o salário`}`]); }
+  else { const s = safeToSpend(); tiles.push(["Pode gastar agora", s.perDay == null ? "—" : money(s.perDay) + say("/dia"), `${s.left} dias até ${payEnds() ? `o fim do mês` : `o salário`}`]); }
   if (kind === "quarterly" && P.from >= firstDay){ const a = netWorthAt(addMonths(mk(P.from), -1)), b = netWorthAt(mk(P.to)); tiles.push(["Patrimônio líquido", money(b), `${b >= a ? "▲" : "▼"} ${money(Math.abs(b - a))}`]); }
   const sec = (t, body) => body ? `<section class="rp-sec"><h3>${t}</h3>${body}</section>` : "";
   const risk = kind === "weekly" ? atRisk() : [], up = kind === "weekly" ? expectedAll(today(), addDays(today(), 6)) : [];
@@ -1277,7 +1272,7 @@ function letterReport(kind, back = 0){
     ${sec(kind === "weekly" ? "Dia a dia" : kind === "monthly" ? "Semana a semana" : "Mês a mês", rpBars(labels, vals, vals.indexOf(Math.max(...vals))))}
     ${sec("Para onde foi", rowsC.length ? `<table class="ptable rp-t"><thead><tr><th>Categoria</th><th style="text-align:right">${kind === "weekly" ? "Esta semana" : kind === "monthly" ? "Este mês" : "Este trimestre"}</th><th style="text-align:right">Normal</th><th style="text-align:right">Variação</th></tr></thead><tbody>${rowsC.map(r => `<tr${ev && !ev.has(r.c.id) ? ' class="rp-dim"' : ""}><td>${emo(r.c, true)}${esc(r.c.name)}</td><td style="text-align:right">${money(r.now)}</td><td style="text-align:right" class="muted">${r.usual ? money(r.usual) : "—"}</td><td style="text-align:right">${ev && !ev.has(r.c.id) ? '<span class="rp-flat">—</span>' : rpPill(r.now - r.usual, r.usual)}</td></tr>`).join("")}</tbody></table>${ev ? `<p class="muted small" style="margin:6px 0 0">As semanas são comparadas só nas categorias do dia a dia; as linhas mais claras são contas fixas e outros custos que não caem toda semana.</p>` : ""}` : `<p class="muted">Nenhum gasto neste período.</p>`)}
     ${sec("As maiores compras", big.length ? `<div class="list">${big.map(t => txRow(t, null)).join("")}</div>` : "")}
-    ${kind === "weekly" ? sec("Atenção", risk.length ? risk.slice(0, 4).map(x => `<p class="ltr-p" style="margin:0 0 8px">⚠︎ <b>${esc(x.c.name)}</b> ainda tem ${money(Math.max(0, x.av))}; nos ${money(Math.round(x.perDay))} por dia de sempre, acaba por volta de <b>${esc(dateLabel(x.runOut))}</b>.</p>`).join("") + `<p class="muted small" style="margin:0">Mova dinheiro de outra categoria agora para evitar uma semana apertada depois.</p>` : `<p class="ltr-p" style="margin:0">Nenhuma categoria do dia a dia deve acabar antes ${payday() === 1 ? `do fim do mês` : `do salário`}.</p>`) : ""}
+    ${kind === "weekly" ? sec("Atenção", risk.length ? risk.slice(0, 4).map(x => `<p class="ltr-p" style="margin:0 0 8px">⚠︎ <b>${esc(x.c.name)}</b> ainda tem ${money(Math.max(0, x.av))}; nos ${money(Math.round(x.perDay))} por dia de sempre, acaba por volta de <b>${esc(dateLabel(x.runOut))}</b>.</p>`).join("") + `<p class="muted small" style="margin:0">Mova dinheiro de outra categoria agora para evitar uma semana apertada depois.</p>` : `<p class="ltr-p" style="margin:0">Nenhuma categoria do dia a dia deve acabar antes ${payEnds() ? `do fim do mês` : `do salário`}.</p>`) : ""}
     ${kind === "weekly" ? sec("Nos próximos 7 dias", up.length ? `<div class="list">${up.map(x => `<div class="li"><span class="grow1"><span class="t">${esc(x.name)}</span><span class="s">${esc(dateLabel(x.next))}${x.sched ? " · agendado" : " · previsto"}</span></span><b class="${x.inflow ? "up" : ""}">${x.inflow ? "+" : ""}${money(x.amount)}</b></div>`).join("")}</div>` : `<p class="muted" style="margin:0">Nada agendado nem previsto.</p>`) : ""}
     ${B ? sec("Fim do mês", `<p class="ltr-p" style="margin:0 0 6px">${B.overspent.length ? `Acima do orçamento: ${B.overspent.map(c => `<b>${esc(c.name)}</b> ${money(-B.rows[c.id].available)}`).join(", ")}.` : "Nenhuma categoria acima do orçamento."} ${B.underfunded ? `Ainda faltam <b>${money(B.underfunded)}</b> nas categorias.` : "Toda categoria recebeu o que precisava."}</p>`) : ""}
     ${kind !== "weekly" ? sec("Assinaturas e contas recorrentes", R.length || scList().length ? `<p class="ltr-p" style="margin:0">Cerca de <b>${money(Math.round((R.reduce((s, x) => s + x.yearly, 0)) / 12))}</b> por mês em cobranças recorrentes${scList().length ? `, mais ${scList().length} ${scList().length === 1 ? `pagamento agendado` : `pagamentos agendados`}` : ""}.${R.filter(x => x.rise).length ? ` Aumentos de preço: ${R.filter(x => x.rise).map(x => `${esc(x.name)} +${money(x.rise)}`).join(", ")}.` : ""}</p>` : "") : ""}
@@ -1304,16 +1299,92 @@ function flowAccts(){
   const d = on.filter(a => a.type !== "savings"); return d.length ? d : on;
 }
 const flowFloor = () => S.meta?.settings?.floor ?? 50000;
-/* Regular pay, found from your own history: the biggest income of each month, when it is steady. */
+/* ---------- paydays ----------
+   settings.pays: [{ id, name, freq: month | twice | 2w | week, days: [27], on: "2027-01-08", amount, next, payee, since }], set by the person.
+   Without it Phoenix guesses from the biggest income of each month (salaryGuess) and says that it's a guess.
+   Phoenix plans in calendar months, because rent and bills do. A monthly pay says which month it's for: next = the one after it lands, as for a
+   pay on the 27th. Pays that come more often fill this month first, then the next one. */
+const PAY_N = { month: 1, twice: 2, "2w": 2, week: 4 }, PAY_ADJ = /reconcil|adjust|balance correction|rettific|ajuste|corre[cç]/i;
+const incomes = () => cached("inc", () => Object.keys(S.tx).filter(m => m >= addMonths(curMonth(), -8)).flatMap(m => S.tx[m] || []).flatMap(legs).filter(t => t.cat === "rta" && !t.start && t.amount > 0 && acct(t.account)?.onBudget && !PAY_ADJ.test(t.payee || "")));
+/* Regular pay, found from the history: the biggest income of each month, when it is steady. */
 function salaryGuess(){ return cached("sal", () => {
   const ms = fullMonths(5), best = [];
-  for (const m of ms){ const l = (S.tx[m] || []).flatMap(legs).filter(t => t.cat === "rta" && !t.start && t.amount > 0 && acct(t.account)?.onBudget).sort((a, b) => b.amount - a.amount)[0]; if (l) best.push(l); }
+  for (const m of ms){ const l = incomes().filter(t => mk(t.date) === m).sort((a, b) => b.amount - a.amount)[0]; if (l) best.push(l); }
   if (best.length < 2 || best.length < ms.length * .6) return null;
   const amt = median(best.map(t => t.amount)), near = best.filter(t => Math.abs(t.amount - amt) <= amt * .35);
   if (near.length < Math.max(2, best.length * .6)) return null;
-  return { amount: Math.round(median(near.map(t => t.amount))), day: Math.round(median(near.map(t => Number(t.date.slice(8))))), name: near[0].payee || "Salário", n: near.length };
+  return { amount: Math.round(median(near.map(t => t.amount))), day: Math.round(median(near.map(t => Number(t.date.slice(8))))), name: near[0].payee || say("Salário"), n: near.length };
 }); }
-function salaryLanded(m){ const s = salaryGuess(); if (!s) return null; return (S.tx[m] || []).flatMap(legs).filter(t => t.cat === "rta" && !t.start && t.amount >= s.amount * .65 && acct(t.account)?.onBudget).sort((a, b) => b.date.localeCompare(a.date) || (b.ts || 0) - (a.ts || 0))[0] || null; }
+function pays(){ return cached("pays", () => {
+  const s = S.meta?.settings || {}; if (s.pays) return s.pays;
+  const g = salaryGuess(), d = payday(); if (d === 1 && !g) return []; const day = d > 1 ? d : g.day;
+  return [{ id: "guess", guess: 1, name: g?.name || say("Salário"), freq: "month", days: [day], amount: g?.amount || s.pay || 0, next: day >= 20 }];
+}); }
+function payDates(p, from, to){
+  const out = []; if (p.freq === "week" || p.freq === "2w"){ const st = p.freq === "week" ? 7 : 14; if (!p.on) return out; let d = addDays(p.on, Math.ceil(daysBetween(p.on, from) / st) * st); for (let i = 0; d <= to && i < 90; i++){ out.push(d); d = addDays(d, st); } return out; }
+  for (let m = mk(from); m <= mk(to); m = addMonths(m, 1)) for (const x of (p.days || []).slice().sort((a, b) => a - b)){ const d = `${m}-${pad(Math.min(x, dimOf(m)))}`; if (d >= from && d <= to && !out.includes(d)) out.push(d); }
+  return out;
+}
+/* Which incomes were this pay: near its day (it comes early at weekends), from the same payer if one was picked, closest to the usual amount. */
+function payHits(p){ return cached("hit" + JSON.stringify(p), () => {
+  const w = { month: 6, twice: 5, "2w": 4, week: 2 }[p.freq] || 6, pool = incomes().filter(t => (!p.payee || normPayee(t.payee) === p.payee) && (!p.amount || t.amount >= p.amount * .5)), used = new Set(), out = [];
+  for (const d of payDates(p, addDays(today(), -240), addDays(today(), w))){ const t = pool.filter(t => !used.has(t.id) && Math.abs(daysBetween(d, t.date)) <= w).sort((a, b) => p.amount ? Math.abs(a.amount - p.amount) - Math.abs(b.amount - p.amount) : b.amount - a.amount)[0]; if (t){ used.add(t.id); out.push({ d, t }); } }
+  return out; }); }
+/* What to expect: the average of the last three, so small changes are followed. A 13th or a bonus (more than a third off) isn't. */
+function payAmt(p){ if (p.guess) return p.amount; const l = payHits(p).map(h => h.t.amount).filter(a => !p.amount || Math.abs(a - p.amount) <= p.amount * .35).slice(-3); return l.length ? Math.round(l.reduce((a, b) => a + b, 0) / l.length) : p.amount || 0; }
+/* Still to come, up to a day. One that's a few days late is expected tomorrow. */
+function payEvents(to){ const td = today(), out = []; for (const p of pays()){ const a = payAmt(p); if (!a) continue; const got = new Set(payHits(p).map(h => h.d)), since = p.since || S.meta.settings.created || "";
+  for (const d of payDates(p, addDays(td, -5), to)) if (!got.has(d) && (d > td || d > since)) out.push({ d: d <= td ? addDays(td, 1) : d, p, a }); } return out; }
+function payLanded(){ let b = null; for (const p of pays()) for (const h of payHits(p)){ const n = daysBetween(h.t.date, today()); if (n >= 0 && n <= 10 && (!b || h.t.date > b.t.date)) b = { ...h, p }; } return b; }
+/* What was earned for a month: a pay on 27 December that's for January counts in January. */
+function earnedFor(m){ let v = incomeOf(m); for (const p of pays()) if (!p.guess && p.freq === "month" && p.next) for (const h of payHits(p)){ const a = mk(h.t.date), f = addMonths(mk(h.d), 1); if (a === m && f > m) v -= h.t.amount; else if (a < m && f === m) v += h.t.amount; } return v; }
+/* The day this month's money has to last until: the end of the month, or an earlier pay that's also for this month. */
+function payUntil(){ return cached("until", () => { const td = today(), end = addMonths(curMonth(), 1) + "-01"; let d = end;
+  for (const p of pays()){ if (p.freq === "month" && p.next || p.guess && payday() === 1) continue; const got = new Set(payHits(p).map(h => h.d)), n = payDates(p, addDays(td, 1), end).find(x => x < end && !got.has(x)); if (n && n < d) d = n; }
+  return { d, pay: d < end }; }); }
+const payEnds = () => payUntil().pay, daysToPayday = () => daysBetween(today(), payUntil().d);                  // days the money has to last, today included
+const payOrd = d => d >= 31 ? say("último dia do mês") : `dia ${ordDay(d)}`;
+function payWhen(p){ const D = p.days || []; if (p.freq === "month") return D[0] ? `No ${payOrd(D[0])}` : "Ainda sem dia"; if (p.freq === "twice") return `No ${payOrd(D[0])} e no ${payOrd(D[1] || D[0])}`; const n = payDates(p, addDays(today(), 1), addDays(today(), 15))[0]; return `${p.freq === "week" ? "Toda semana" : "A cada duas semanas"}${n ? `, o próximo em ${dShort(n)}` : ""}`; }
+const payFor = p => p.freq === "month" ? p.next ? "para o mês seguinte" : "para o mesmo mês" : "cobre primeiro este mês";
+function payLine(){ const l = S.meta.settings.pays; if (l) return !l.length ? "sem recebimento regular" : l.length > 1 ? `${l.length} recebimentos` : l[0].freq === "month" ? `pagamento no ${payOrd(l[0].days[0])}` : l[0].freq === "twice" ? "pagamento duas vezes por mês" : l[0].freq === "week" ? "pagamento toda semana" : "pagamento a cada duas semanas"; const p = pays()[0]; return p ? `pagamento por volta do ${payOrd(p.days[0])}` : "recebimentos a definir"; }
+
+/* The fields that say when money comes, the same in the setup and in the settings. v: { freq, d1, d2, on, next } */
+const PAY_F = [["month", "Uma vez por mês"], ["twice", "Duas vezes por mês"], ["2w", "A cada duas semanas"], ["week", "Toda semana"]];
+const monthOnly = m => new Date(m + "-15T12:00:00").toLocaleDateString(locale(), { month: "long" });
+const payNext = v => v.next == null ? Number(v.d1) >= 20 : !!v.next;
+function payFields(v){
+  const day = (id, l, x) => `<label class="f">${l}<select id="${id}"><option value="">Escolha um dia</option>${Array.from({ length: 30 }, (_, i) => i + 1).concat(31).map(d => `<option value="${d}" ${d === Number(x) ? "selected" : ""}>${d === 31 ? "O último dia" : `Dia ${ordDay(d)}`}</option>`).join("")}</select></label>`;
+  return `<div class="f2"><label class="f">Frequência<select id="pd-f">${PAY_F.map(([k, l]) => `<option value="${k}" ${k === v.freq ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    ${v.freq === "month" ? day("pd-1", "Que dia", v.d1) : v.freq === "twice" ? day("pd-1", "Primeiro dia", v.d1) : `<label class="f">A próxima vez<input id="pd-o" type="date" value="${esc(v.on || "")}"></label>`}</div>${v.freq === "twice" ? `<div class="f2">${day("pd-2", "Segundo dia", v.d2)}</div>` : ""}
+    ${v.freq === "month" ? `<div class="pd-n"><span class="pd-l">Você usa para</span><div class="seg" role="group" aria-label="Você usa para"><button type="button" data-act="pdNext" data-v="0" aria-pressed="${!payNext(v)}">O mesmo mês</button><button type="button" data-act="pdNext" data-v="1" aria-pressed="${payNext(v)}">O mês seguinte</button></div><p class="muted small pd-x">O que cai em ${monthOnly(curMonth())} paga ${monthOnly(addMonths(curMonth(), payNext(v) ? 1 : 0))}.</p></div>`
+      : `<p class="muted small pd-h">${v.freq === "twice" ? "Cada recebimento cobre primeiro este mês, depois o próximo." : `O Phoenix conta com ${PAY_N[v.freq]} recebimentos por mês. Alguns meses trazem um a mais: esse é extra.`}</p>`}`;
+}
+function payRead(v){ for (const [k, i] of [["freq", "#pd-f"], ["d1", "#pd-1"], ["d2", "#pd-2"], ["on", "#pd-o"]]) if ($(i)) v[k] = $(i).value; return v; }
+const payDays = v => v.freq === "month" ? v.d1 ? [Number(v.d1)] : [] : v.freq === "twice" ? [v.d1, v.d2].filter(Boolean).map(Number).sort((a, b) => a - b) : [], payOk = v => v.freq === "month" ? !!v.d1 : v.freq === "twice" ? !!v.d1 && !!v.d2 && v.d1 !== v.d2 : !!v.on;
+const payMake = (v, o) => ({ ...o, freq: v.freq, ...(payDays(v).length ? { days: payDays(v) } : {}), ...(v.freq === "2w" || v.freq === "week" ? { on: v.on } : {}), ...(v.freq === "month" ? { next: payNext(v) } : {}), since: today() });
+let PD = null;
+V26.pdOpen = () => { const l = pays(), set = !!S.meta.settings.pays, ed = canEdit(); PD = null;
+  openSheet(`<h2>Quando o dinheiro entra</h2>${l.length ? `${set ? "" : `<div class="banner"><span>O Phoenix estimou isto pelo seu histórico. Toque para corrigir.</span></div>`}<div class="list">${l.map(p => `<button class="li" data-act="pdEdit" data-id="${p.id}" ${ed ? "" : "disabled"}><span class="grow1"><span class="t">${esc(p.name)}</span><span class="s">${esc(payWhen(p))}, ${payFor(p)}</span></span><b class="up">${payAmt(p) ? `cerca de ${moneyR(payAmt(p))}` : "–"}</b></button>`).join("")}</div>` : `<p style="margin-top:-6px">Diga quando você recebe: o Phoenix sabe o que vem e para qual mês.</p>`}
+    <p class="muted small" style="margin-top:14px">Seu orçamento vai do dia 1º ao último dia do mês, como o aluguel e as contas. O que cai no fim do mês pode servir para o mês seguinte: você escolhe em cada recebimento.</p>
+    <div class="actions"><button class="btn" data-act="cancel">Fechar</button>${ed ? `<button class="btn primary" data-act="pdEdit">${l.length ? "Adicionar outro recebimento" : "Adicionar um recebimento"}</button>` : ""}</div>`); };
+V26.pdEdit = id => { if (!canEdit()) return; const p = id && pays().find(x => x.id === id), g = p?.guess;
+  PD = { id: g ? "" : id || "", first: !!g, name: p?.name || (pays().length ? "" : say("Salário")), amount: p ? plain(g ? payAmt(p) : payHits(p).length ? payAmt(p) : p.amount) : "", freq: p?.freq || "month", d1: p?.days?.[0] || "", d2: p?.days?.[1] || "", on: p?.on || "", next: p ? p.next : null, payee: p?.payee || "" }; pdPaint(); };
+function pdPaint(){
+  const from = [...new Map(incomes().filter(t => t.payee).map(t => [normPayee(t.payee), t.payee])).entries()].slice(0, 30), v = PD, old = v.id ? S.meta.settings.pays.find(p => p.id === v.id) : null, last = old ? payHits(old).slice(-3).reverse() : [], y = document.querySelector(".sheet")?.scrollTop || 0;
+  openSheet(`<h2>${v.id || v.first ? "Seu recebimento" : "Adicionar um recebimento"}</h2><div class="f2"><label class="f">Nome<input id="pd-w" value="${esc(v.name)}" autocomplete="off" maxlength="40" placeholder="Salário"></label><label class="f">${v.freq === "month" ? "Valor habitual" : "Valor habitual de cada vez"}<input id="pd-a" inputmode="decimal" autocomplete="off" value="${esc(v.amount)}" placeholder="0,00"></label></div>
+    <p class="muted small pd-h">Se varia um pouco de vez em quando, o Phoenix segue os três últimos.</p>${payFields(v)}
+    ${from.length > 1 || v.payee ? `<label class="f">Pago por<select id="pd-p"><option value="">Qualquer um</option>${from.map(([k, n]) => `<option value="${esc(k)}" ${k === v.payee ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}
+    ${last.length ? `<p class="muted small">Os últimos: ${last.map(h => `${esc(dShort(h.t.date))} ${money(h.t.amount)}`).join(", ")}</p>` : ""}
+    <div class="actions">${v.id ? `<button class="btn danger" data-act="pdDel" style="margin-right:auto">Remover</button>` : ""}<button class="btn" data-act="pdOpen">Voltar</button><button class="btn primary" data-act="pdSave">Salvar</button></div>`);
+  const s = document.querySelector(".sheet"); if (s) s.scrollTop = y;
+}
+function pdKeep(){ payRead(PD); if ($("#pd-w")) PD.name = $("#pd-w").value; if ($("#pd-a")) PD.amount = $("#pd-a").value; if ($("#pd-p")) PD.payee = $("#pd-p").value; }
+document.addEventListener("change", e => { if (e.target.id !== "pd-f" && e.target.id !== "pd-1") return; if (OB && $("#ob-i")){ obKeep(); obStay(); } else if (PD && $("#pd-w")){ pdKeep(); pdPaint(); } });
+V26.pdNext = (id, v) => { if (OB && $("#ob-i")){ obKeep(); OB.pd.next = v === "1"; obStay(); } else if (PD){ pdKeep(); PD.next = v === "1"; pdPaint(); } };
+V26.pdSave = () => { pdKeep(); const v = PD, a = Math.abs(parseAmount(v.amount)); if (!payOk(v)){ toast(v.freq === "month" ? "Escolha o dia" : v.freq === "twice" ? "Escolha dois dias diferentes" : "Escolha a próxima data"); return; } if (!a){ toast("Digite o valor habitual"); return; }
+  const s = S.meta.settings, p = payMake(v, { id: v.id || newId(), name: v.name.trim() || say("Salário"), amount: a, ...(v.payee ? { payee: v.payee } : {}) }), l = (s.pays || []).slice(), i = l.findIndex(x => x.id === v.id); if (i >= 0) l[i] = p; else l.push(p);
+  s.pays = l; s.payday = l.find(x => x.freq === "month")?.days[0] > 28 ? 28 : l.find(x => x.freq === "month")?.days[0] || 1; save("meta"); invalidate(); render(); V26.pdOpen(); commit("Recebimento salvo"); };
+V26.pdDel = () => { const s = S.meta.settings; s.pays = s.pays.filter(p => p.id !== PD.id); save("meta"); invalidate(); render(); V26.pdOpen(); commit("Recebimento removido"); };
 function radarRepeats(from, to){
   const hide = new Set(S.meta?.radarHide || []), names = new Set(scList().map(s => normPayee(s.name))), out = [];
   for (const r of radar()){
@@ -1333,13 +1404,9 @@ function radar90(){ return cached("r90", () => {
   const add = (d, e) => (ev[d] = ev[d] || []).push(e);
   for (const s of scList()) for (const d of scOccurrences(s, td, end)) if (ids.has(s.account) && !(d === td && (s.done || "") >= d)) add(d, { name: s.name, amount: s.amount, sched: s.id });
   for (const r of radarRepeats(td, end)) add(r.next, { name: r.name, amount: -r.amount });
-  // pay: scheduled if you scheduled it, otherwise the steady monthly income found in your history
-  const sal = salaryGuess(), schedPay = scList().some(s => s.amount > 0 && s.freq !== "once");
-  if (sal && !schedPay) for (let m = curMonth(); m <= mk(end); m = addMonths(m, 1)){
-    if (m === curMonth() && salaryLanded(m)) continue;
-    let d = `${m}-${pad(Math.min(sal.day, dimOf(m)))}`; if (d <= td) d = addDays(td, 1);
-    if (d <= end) add(d, { name: sal.name, amount: sal.amount, pay: true });
-  }
+  // pay: scheduled if you scheduled it, otherwise the paydays you set, or the steady income found in your history
+  const schedPay = scList().some(s => s.amount > 0 && s.freq !== "once"), P0 = pays().find(p => payAmt(p)), sal = P0 ? { amount: payAmt(P0), day: P0.days?.[0] || 1, name: P0.name } : null;
+  if (!schedPay) for (const e of payEvents(end)) add(e.d, { name: e.p.name, amount: e.a, pay: e.p.id });
   // everything else you usually spend, spread evenly: average month, minus the regular charges placed above
   const ms = fullMonths(3), n = ms.length || 1;
   const spend = ms.reduce((s, m) => s + spendBetween(m + "-01", m + "-31"), 0) / n;
@@ -1412,19 +1479,20 @@ function r9Verdict(R){
 }
 function r9Card(){
   const R = radar90(); if (!R.known) return "";
-  const soon = R.days.slice(0, 31).flatMap(x => x.ev.map(e => ({ ...e, d: x.d }))).slice(0, 3);
+  const next = R.days.slice(0, 32).flatMap(x => x.ev.map(e => ({ ...e, d: x.d }))), soon = next.slice(0, 3), pay = next.find(e => e.amount > 0);
+  if (pay && !soon.includes(pay)) soon[2] = pay;                                       // the next pay is always there, after the bills that come first
   return `<section class="panel r9" aria-label="Próximos 90 dias"><div class="row between" style="align-items:flex-start"><h2 class="ov-h">Próximos 90 dias</h2><button class="btn ghost sm" data-act="r9Open">Todos os dias</button></div>
     <p class="ov-lead">${esc(r9Verdict(R))} ${R.below ? r9Fix(R) : ""}</p>
     ${!R.income ? `<div class="banner" style="margin:0 0 10px">Ainda não encontrei um salário regular, por isso a linha só desce. <button class="lnk" data-act="r9Pay">Adicionar meu salário</button></div>` : ""}
     ${r9Chart(R)}
-    ${soon.length ? `<ul class="r9-soon">${soon.map(e => `<li><span class="r9-d">${esc(dShort(e.d))}</span><span class="r9-n">${esc(e.name)}</span><b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : ""}${money(e.amount > 0 ? e.amount : -e.amount)}</b></li>`).join("")}</ul>` : ""}</section>`;
+    ${soon.length ? `<ul class="r9-soon">${soon.map(e => `<li><span class="r9-d">${esc(dShort(e.d))}</span><span class="r9-n">${e.pay ? `<button class="lnk" data-act="pdOpen">${esc(e.name)}</button>` : esc(e.name)}</span><b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : ""}${e.pay ? `${moneyR(e.amount)}` : money(e.amount > 0 ? e.amount : -e.amount)}</b></li>`).join("")}</ul>` : ""}</section>`;
 }
 V26.r9Open = () => {
   const R = radar90(); let mo = "", rows = "";
   R.days.forEach((x, i) => { if (!x.ev.length && i) return; if (mk(x.d) !== mo){ mo = mk(x.d); rows += `<tr class="r9-m"><th colspan="3">${esc(monthLabel(mo))}</th></tr>`; }
     rows += `<tr><td>${esc(dayLong(x.d))}</td><td>${x.ev.length ? x.ev.map(e => `${esc(e.name)} <b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : "−"}${money(Math.abs(e.amount))}</b>`).join("<br>") : "Saldo agora"}</td><td class="n ${x.bal < R.floor ? "down" : ""}">${money(x.bal)}</td></tr>`; });
   openSheet(`<h2>Próximos 90 dias</h2><p class="muted" style="margin-top:-6px">${esc(r9Verdict(R))} ${R.below ? r9Fix(R) : ""}</p>${r9Chart(R, 210)}
-    <p class="muted small">Calculado com ${R.sal ? `seu salário habitual (${money(R.sal.amount)} por volta do dia ${ordinal(R.sal.day)}), ` : ""}os pagamentos agendados, as cobranças que se repetem no seu histórico e cerca de ${money(R.pace)} por dia para todo o resto, sua média dos últimos meses.</p>
+    <p class="muted small">Calculado com ${R.sal ? `seus recebimentos (${esc(pays().filter(payAmt).map(p => `${p.name}, cerca de ${moneyR(payAmt(p))}`).join("; "))}), ` : ""}os pagamentos agendados, as cobranças que se repetem no seu histórico e cerca de ${money(R.pace)} por dia para todo o resto, sua média dos últimos meses.</p>
     <table class="ptable r9-t"><colgroup><col><col><col></colgroup><tbody>${rows}</tbody></table>
     <h3 style="margin-top:18px">Ajustes</h3>
     <label class="f">Avisar abaixo de<input id="r9-floor" inputmode="decimal" value="${plain(R.floor)}"></label>
@@ -1432,7 +1500,7 @@ V26.r9Open = () => {
     <div class="actions"><button class="btn" data-act="scAdd">Agendar um pagamento</button><button class="btn primary" data-act="r9Save">Salvar</button></div>`, null, { wide: true });
 };
 V26.r9Save = () => { const ids = [...document.querySelectorAll("[data-r9a]:checked")].map(x => x.dataset.r9a); if (!ids.length){ toast("Escolha pelo menos uma conta"); return; } S.meta.settings.floor = Math.abs(parseAmount($("#r9-floor").value)); S.meta.settings.flowAcc = ids; save("meta"); invalidate(); closeSheet(); render(); toast("Salvo"); };
-V26.r9Pay = () => { openScheduleSheet(null, { name: "Salário", freq: "month" }); document.querySelector('[data-act="scKind"][data-v="in"]')?.click(); };
+V26.r9Pay = () => V26.pdOpen();
 
 /* ---------- essential or optional ---------- */
 const ESS_RE = /rent|mortgage|affitto|mutuo|aluguel|condo|trasport|electric|power|luce|energia|\bgas\b|utilit|water|acqua|internet|wifi|fibra|phone|mobile|telefon|grocer|supermarket|\bfood\b|spesa|mercado|transport|metro|train|\bbus\b|treno|commute|fuel|petrol|benzina|insur|assicura|health|doctor|medic|pharma|farmacia|dentist|\btax|tasse|imposte|loan|debt|prestito|school|child|baby|kid|nursery|asilo|household|bollett|contas? fixa|financiamento|condom|riscaldament|\bluz\b|[áa]gua|celular|[ôo]nibus|\btrem\b|gasolina|combust|\bseguro|salute|sa[úu]de|m[ée]dic|farm[áa]cia|impost|empr[ée]st|scuola|escola|creche|figli|filho|crian[çc]a|beb[êe]/i;
@@ -1532,7 +1600,8 @@ V26.goSave = id => {
 
 /* ---------- payday plan ---------- */
 function ppMonth(){ // money that lands late in the month is for the next one, once this month is covered
-  const m = curMonth(), d = Number(today().slice(8)); if (d < 20) return m;
+  const m = curMonth(), d = Number(today().slice(8)), L = payLanded(); if (L && !L.p.guess && L.p.freq === "month"){ const x = addMonths(mk(L.d), L.p.next ? 1 : 0); return x < m ? m : x; }
+  if (d < 20) return m;
   if (lateStart() && mk(S.meta.settings.created || "") === m && S.meta.settings.kind) return addMonths(m, 1);      // started in the last days of a month: plan the next one
   const B = budgetFor(m); return B.underfunded > 0 || B.overspent.length ? m : addMonths(m, 1);
 }
@@ -1552,7 +1621,7 @@ function ppPlan(m){
 }
 function ppReady(){ // pay landed in the last 10 days and there is money without a job
   if (!canEdit() || budgetFor(curMonth()).rta <= 0) return null;
-  const t = salaryLanded(curMonth()) || salaryLanded(addMonths(curMonth(), -1)); if (!t || daysBetween(t.date, today()) > 10) return null;
+  const t = payLanded()?.t; if (!t) return null;
   return (S.meta.settings.payDone === t.id) ? null : t;
 }
 let PP = null;
@@ -1563,7 +1632,7 @@ function ppPaint(){
   const P = ppPlan(PP.m), on = P.out.filter(b => !PP.off.has(b.k)), used = on.reduce((s, b) => s + b.give, 0), t = ppReady(), col = { tax: "--c5", bills: "--c1", every: "--c2", goals: "--c3", extra: "--c4", slow: "--c6", yearly: "--c7" }, scroll = document.querySelector(".sheet")?.scrollTop || 0;
   const cm = curMonth(), nm = addMonths(cm, 1);
   openSheet(`<h2>${t ? `Caiu na conta: ${esc(t.payee || "Salário")}` : "Distribua seu dinheiro"}</h2>
-    <p class="muted" style="margin-top:-6px">${money(P.total)} para distribuir. ${P.out[0]?.k === "tax" ? "Primeiro a parte dos impostos, depois contas, dia a dia e metas." : "Primeiro as contas, depois o dia a dia, depois as metas."}</p>
+    <p class="muted" style="margin-top:-6px">${money(P.total)} para distribuir. ${P.out[0]?.k === "tax" ? "Primeiro a parte dos impostos, depois contas, dia a dia e metas." : "Primeiro as contas, depois o dia a dia, depois as metas."}${(L => L && !L.p.guess && L.p.next ? ` ${esc(L.p.name)} de ${esc(dShort(L.t.date))} é para ${esc(monthLabel(addMonths(mk(L.d), 1)))}.` : "")(payLanded())}</p>
     <div class="seg" role="group" aria-label="Para qual mês"><button data-act="ppMonth" data-v="${cm}" aria-pressed="${PP.m === cm}">${esc(monthLabel(cm))}</button><button data-act="ppMonth" data-v="${nm}" aria-pressed="${PP.m === nm}">${esc(monthLabel(nm))}</button></div>
     ${P.out.length ? `<div class="pp-bar" aria-hidden="true">${on.map(b => `<i style="flex:${b.give};background:var(${col[b.k]})"></i>`).join("")}<i style="flex:${Math.max(0, P.total - used)};background:var(--fill)"></i></div>
     ${P.out.map(b => `<details class="pp-b"${PP.off.has(b.k) ? " data-off" : ""}><summary><i style="background:var(${col[b.k]})"></i><span class="grow1">${b.label}<span class="muted small">${b.l.length} ${b.l.length === 1 ? `categoria` : `categorias`}${b.give < b.want ? `, faltam ${money(b.want - b.give)}` : ""}</span></span><b>${money(b.give)}</b><button class="es-t" data-act="ppOff" data-id="${b.k}" aria-pressed="${!PP.off.has(b.k)}">${PP.off.has(b.k) ? "Pulado" : "Incluído"}</button></summary>
@@ -1583,7 +1652,7 @@ V26.ppGo = () => {
 /* ---------- refunds and duplicates ---------- */
 function tidyList(){ return cached("tidy", () => {
   const out = [], td = today(), since = addDays(td, -60), all = allTx().filter(t => !t.xfer && !t.start && acct(t.account)?.onBudget), recent = all.filter(t => t.date >= since);
-  const used = new Set(all.map(t => t.refundOf).filter(Boolean)), sal = salaryGuess();
+  const used = new Set(all.map(t => t.refundOf).filter(Boolean)), sal = pays().length ? { amount: Math.max(...pays().map(payAmt)) } : null;
   for (const t of recent){
     if (t.amount <= 0 || t.refundOk || t.sched || isSplit(t) || (t.cat && t.cat !== "rta") || (sal && t.amount >= sal.amount * .65)) continue;
     const p = normPayee(t.payee);
@@ -1675,6 +1744,7 @@ function todoList(){
   for (const x of rnDue()) out.push({ i: "📄", t: `${x.r.name} renova em ${dShort(x.d)}`, s: x.act === x.d ? "Decida antes disso" : `Último dia para cancelar: ${dShort(x.act)}`, b: "Pronto", a: "rnSeen", id: x.r.id });
   const td = ed ? tidyList() : []; if (td.length){ const f = td[0], n = f.t.payee || f.t.memo || catLabel(f.t); out.push({ i: "🔍", t: td.length > 1 ? `${td.length} transações para conferir` : f.k === "refund" ? `${n} ${money(f.t.amount)} parece um reembolso` : `${n} ${money(Math.abs(f.t.amount))} aparece duas vezes`, s: "Reembolsos e possíveis duplicatas", b: "Conferir", a: "tdOpen" }); }
   const risk = atRisk()[0]; if (risk && !B.overspent.includes(risk.c)) out.push({ i: "⏳", t: `${risk.c.name} acaba por volta de ${dShort(risk.runOut)}`, s: `Restam ${money(Math.max(0, risk.av))}, a cerca de ${money(Math.round(risk.perDay))} por dia`, b: "Completar", a: "ctxMove", id: risk.c.id });
+  if (ed && !S.meta.settings.pays && !["varies", "last"].includes(S.meta.settings.kind) && R.known && pays().length) out.push({ i: "🗓️", t: "Quando você recebe, e quanto?", s: `O Phoenix estima: ${moneyR(payAmt(pays()[0]))} no ${payOrd(pays()[0].days[0])}`, b: "Definir", a: "pdEdit", id: "guess" });
   if (!pay && ed && B.rta >= 2000 && !ahead()) out.push({ i: "💶", t: `${money(B.rta)} ainda sem plano`, s: "Divida entre contas fixas, dia a dia e metas", b: "Planejar", a: "ppOpen" });
   const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && !hid.has(r.key) && daysBetween(r.last, today()) <= 35)[0]; if (rise) out.push({ i: "🔺", t: `${rise.name} custa ${money(rise.rise)} a mais`, s: `Agora ${money(rise.yearly)} por ano`, b: "Ver", a: "openSubs" });
   const st = S.meta.settings, m0 = curMonth(); if (ed && st.kind === "last" && !(st.until > today())) out.push({ i: "🎓", t: "Quando chega seu próximo dinheiro?", s: "O Phoenix calcula quanto você pode gastar por semana", b: "Definir", a: "unOpen" });
@@ -1703,7 +1773,7 @@ function ovHeadline(){
 function overviewView(){
   const m = curMonth(), E = engine(), dt = new Date(today() + "T12:00:00").toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" });
   if (!accts().length) return pageHead("Que bom ter você aqui", dt) + `<div class="panel empty"><h2>Adicione sua primeira conta</h2><p>Comece pela conta em que cai o salário, ou traga seu histórico do banco ou do YNAB.</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" data-act="import">Importar um arquivo</button><button class="btn primary" data-act="addAccount">Adicionar conta</button></div></div>`;
-  const B = budgetFor(m), b = E.byMonth[m] || { act: {}, incomeReal: 0 }, R = radar90();
+  const B = budgetFor(m), earned = earnedFor(m), R = radar90();
   const spent = spendingByCat([m]), spentTotal = spent.reduce((t, x) => t + x.v, 0); S.spMonths = [m];
   const nw = accts().reduce((t, a) => t + (E.bal[a.id] || 0), 0), nwD = nw - netWorthAt(addMonths(m, -1));
   const recent = allTx().sort((x, y) => y.date.localeCompare(x.date) || (y.ts || 0) - (x.ts || 0)).slice(0, 5), have = R.accts.reduce((t, a) => t + (E.bal[a.id] || 0), 0);
@@ -1716,13 +1786,13 @@ function overviewView(){
   <div class="ov-now${Math.max(money(have).length, money(B.rta).length) > 10 ? " ov-long" : ""}">
     <div class="ov-m"><span class="ov-l">Nas suas contas</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${lw ? `<button class="lnk" data-act="unOpen">${moneyR(lw.week)} por semana até ${esc(dShort(lw.until))}</button>` : rw && rw.now >= .1 ? `<button class="lnk" data-act="rwOpen">Cobre ${esc(howLong(rw.now))} sem trabalho</button>` : dy ? `Suas economias duram ${esc(howLong(dy))}` : pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "O salário cai hoje" : `${pd} ${pd === 1 ? `dia` : `dias`} até o salário`}</span></div>
     <div class="ov-m"><span class="ov-l">${B.rta < 0 ? "Planejado demais" : "A planejar"}</span><b class="ov-b ${B.rta < 0 ? "down" : ""}">${money(B.rta)}</b>${B.rta > 0 && lw && ahead() ? `<span class="ov-s">Para os próximos meses</span>` : B.rta > 0 && canEdit() ? `<button class="lnk" data-act="ppOpen">Planejar</button>` : B.rta < 0 && canEdit() ? `<a class="lnk" href="#budget">Ajustar</a>` : `<span class="ov-s">${B.rta < 0 ? "Diminua alguns valores" : B.rta > 0 ? "Ainda sem categoria" : "Tudo tem um destino"}</span>`}</div>
-    <div class="ov-m ov-w"><span class="ov-l">Gasto em ${esc(monthLabel(m, true))}</span><b class="ov-b">${money(spentTotal)}</b><span class="ov-s">de ${money(b.incomeReal)} recebidos</span></div>
+    <div class="ov-m ov-w"><span class="ov-l">Gasto em ${esc(monthLabel(m, true))}</span><b class="ov-b">${money(spentTotal)}</b><span class="ov-s">de ${money(earned)} recebidos</span></div>
     <div class="ov-m ov-w"><span class="ov-l">Patrimônio líquido</span><b class="ov-b">${money(nw)}</b><span class="ov-s">${delta}</span></div>
   </div>
   <div class="ov-2"><div class="ov-c">${window.Pay ? Pay.card() : ""}${todoCard()}${letterCard()}</div>${r9Card()}</div>
   <h2 class="ov-h mr-h">Todo o resto</h2>
   <div class="panel mr-l">
-    ${row(`data-act="rpOpen" data-v="spending"`, `Gasto em ${esc(monthLabel(m, true))}`, b.incomeReal ? `de ${money(b.incomeReal)} recebidos` : "Por categoria", money(spentTotal), " ov-n")}
+    ${row(`data-act="rpOpen" data-v="spending"`, `Gasto em ${esc(monthLabel(m, true))}`, earned ? `de ${money(earned)} recebidos` : "Por categoria", money(spentTotal), " ov-n")}
     ${row(`data-act="rpOpen" data-v="nw"`, "Patrimônio líquido", delta, money(nw), " ov-n")}
     ${row(`data-act="tab" data-v="goals"`, "Metas", g ? `${esc(g.c.name)}: ${moneyR(g.have)} de ${moneyR(g.amount)}${gj ? `, ${gj}` : ""}` : goals.length ? "Todas alcançadas" : "Diga o que quer e para quando")}
     ${own && own.mine > -50 ? row(`data-act="spOpen"`, "Gastos em comum", own.mine < 50 ? "Vocês estão quites" : "Você tem a receber", own.mine < 50 ? "" : money(own.mine)) : ""}
@@ -1761,7 +1831,7 @@ function spendingBy(months){
 
 /* ================= v2.6: the letter as a 20-second story (st-) ================= */
 let ST = null;
-const safeTxt = (s, pre) => s.perDay == null ? "" : s.perDay < 100 ? `<p>Não sobra dinheiro para o dia a dia até ${payday() === 1 ? `o fim do mês` : `o salário`}.</p>` : `<p>${pre} <b>${money(s.perDay)}</b> por dia.</p>`;
+const safeTxt = (s, pre) => s.perDay == null ? "" : s.perDay < 100 ? `<p>Não sobra dinheiro para o dia a dia até ${payEnds() ? `o fim do mês` : `o salário`}.</p>` : `<p>${pre} <b>${money(s.perDay)}</b> por dia.</p>`;
 function storySlides(kind, back = 0){
   const L = buildLetter(kind, back), P = L.P, N = PW[kind], out = [], ab = Math.abs(L.pct ?? 0);
   const word = L.pct == null || !L.usual ? N.your : ab <= 8 ? N.normal : L.pct > 0 ? (ab > 40 ? N.dear : N.more) : ab > 40 ? N.least : N.less;
@@ -2016,10 +2086,11 @@ const OB_ASK = {
 const obCents = v => Math.abs(parseAmount(v || "")), obRound = c => c >= 20000 ? Math.round(c / 1000) * 1000 : c >= 1000 ? Math.round(c / 500) * 500 : c > 0 ? Math.max(100, Math.round(c / 100) * 100) : 0;
 /* What there is to plan with in a month, from what was typed. Nothing typed: no guesses. */
 function obBase(){
-  const i = obCents(OB.in), end = OB.until > today() ? addDays(OB.until, Number(OB.a.room || 0)) : null;
+  const i = obPay(), end = OB.until > today() ? addDays(OB.until, Number(OB.a.room || 0)) : null;
   if (OB.kind === "last"){ if (!end) return obCents(OB.bal) || i; const l = laterMonths(end); return Math.round((obCents(OB.bal) + i * l) / Math.max(1, l + (lateStart() ? 0 : 1))); }
   return OB.kind === "varies" ? Math.round(i * (1 - obPct() / 100)) : i + (OB.kind === "pension" && OB.a.save === "y" ? obCents(OB.draw) : 0);
 }
+const obPaid = () => OB.kind === "steady" || OB.kind === "pension", obPay = () => obCents(OB.in) * (obPaid() ? PAY_N[OB.pd.freq] : 1);      // a month's pay
 const obPct = () => Math.min(90, pctOf(OB.pct || "")), obSig = () => [OB.kind, obBase(), OB.pct, OB.share, OB.with, JSON.stringify(OB.a)].join("|");
 function obFill(){
   const base = obBase(), sig = obSig(), A = OB.a; if (OB.sig === sig) return; OB.sig = sig;
@@ -2035,7 +2106,7 @@ function obFill(){
 }
 const obAll = () => OB.groups.flatMap(g => g.l), obCuts = () => (OB_ASK[OB.kind].find(q => q.k === "cut")?.o || []).map(o => o[0]);
 /* A 13th or 14th salary pays for yearly costs, in order, as far as it goes: { line: cents paid from it }. */
-function obCov(){ let left = obCents(OB.in) * Number(OB.a.extra || 0); const out = {}; if (left) for (const x of obAll()) if (x.on && x.y && x.amt){ out[x.id] = left >= x.amt * .9 ? x.amt : left; left = Math.max(0, left - x.amt); } return out; }
+function obCov(){ let left = obPay() * Number(OB.a.extra || 0); const out = {}; if (left) for (const x of obAll()) if (x.on && x.y && x.amt){ out[x.id] = left >= x.amt * .9 ? x.amt : left; left = Math.max(0, left - x.amt); } return out; }
 const obMonth = skip => { const c = obCov(); return obAll().filter(x => x.on && !x.p && !x.b && !(skip && skip.includes(x.k))).reduce((s, x) => s + (x.y ? Math.round((x.amt - (c[x.id] || 0)) / 12) : x.amt), 0); };
 const obYear = x => { const c = obCov()[x.id] || 0, m = (x.amt - c) / 12; return !x.amt ? say("Por ano") : m < 50 ? say("Do seu salário extra") : c ? `${moneyR(m)} por mês, o resto do salário extra` : `${moneyR(m)} por mês`; };
 /* How long a number of months is, in words. */
@@ -2068,7 +2139,7 @@ function obRow(x){
     ${x.b ? "" : `<span class="ob-n"><input inputmode="decimal" data-obv="${x.id}" value="${v}" placeholder="0" aria-label="${esc(x.n)}">${x.p ? "<i>%</i>" : ""}</span>`}<button class="ob-x" data-act="obOff" data-id="${x.id}" aria-label="Remover ${esc(x.n)}">✕</button></div>`;
 }
 function welcomeView(){
-  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, pay: 1, how: "fresh", kind: "", a: {}, acc: say("Conta corrente") };
+  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, how: "fresh", kind: "", a: {}, pd: { freq: "month" }, acc: say("Conta corrente") };
   const n = 5, bar = `<div class="ob-p" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${OB.step + 1}">${Array.from({ length: n }, (_, i) => `<i class="${i <= OB.step ? "on" : ""}"></i>`).join("")}</div>`;
   const K = OB_KINDS[OB.kind], skip = `<p class="ob-skip"><button class="lnk" data-act="obSkip">${OB.again ? "Agora não" : "Pular, configuro do meu jeito"}</button></p>`;
   const nav = (act, label) => `<div class="actions"><button class="btn" data-act="obBack" style="margin-right:auto">Voltar</button><button class="btn primary" data-act="${act}">${label}</button></div>${skip}`;
@@ -2080,7 +2151,7 @@ function welcomeView(){
     () => `<h1>Como seu dinheiro entra?</h1><p class="muted">O Phoenix monta um orçamento inicial para você. Dá para mudar tudo.</p><div class="ob-c">${Object.entries(OB_KINDS).map(([k, x]) => `<button class="ob-o ob-k" data-act="obKind" data-v="${k}"><span class="ob-e" aria-hidden="true">${x.e}</span><span><b>${x.t}</b><span>${x.s}</span></span></button>`).join("")}</div>
       ${OB.again ? `<div class="actions"><button class="btn" data-act="obSkip" style="margin-right:auto">Agora não</button></div>` : `<div class="ob-own"><button class="btn" data-act="obSkip">Pular, configuro do meu jeito</button>${OB.how === "bank" ? "" : `<button class="lnk" data-act="obHist">Tenho meu histórico no YNAB ou no banco</button>`}</div><div class="actions"><button class="btn ghost" data-act="obBack" style="margin-right:auto">Voltar</button></div>`}`,
     () => `<h1>${K.h}</h1><p class="muted">Deixe em branco o que não souber.</p>
-      ${OB.kind === "steady" || OB.kind === "pension" ? `<div class="f2">${num("ob-i", OB.kind === "pension" ? "Sua aposentadoria por mês" : "Cai na conta todo mês", OB.in)}<label class="f">${OB.kind === "pension" ? "Quando chega" : "Dia do salário"}<select id="ob-d">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === OB.pay ? "selected" : ""}>${d === 1 ? "Dia 1º, ou varia" : "Dia " + ordinal(d)}</option>`).join("")}</select></label></div>`
+      ${OB.kind === "steady" || OB.kind === "pension" ? `${num("ob-i", OB.pd.freq !== "month" ? "Quanto cai a cada vez" : OB.kind === "pension" ? "Sua aposentadoria por mês" : "Cai na conta todo mês", OB.in)}${payFields(OB.pd)}`
       : OB.kind === "varies" ? `<div class="f2">${num("ob-i", "Em um mês fraco, cerca de", OB.in)}${num("ob-t", "Reservado para impostos, em %", OB.pct, "0")}</div><p class="muted small ob-note">Planejando por um mês fraco, um mês ruim não dói. Não sabe quanto de imposto? Pergunte ao contador e adicione depois.</p>`
       : `<div class="f2">${num("ob-b", "Na conta hoje", OB.bal)}<label class="f">Quando chega mais?<input id="ob-u" type="date" min="${addDays(today(), 1)}" value="${esc(OB.until || "")}"></label></div>${num("ob-i", "Entra todo mês, se houver", OB.in)}`}
       ${acct1}
@@ -2094,14 +2165,14 @@ function welcomeView(){
       ${nav("obDone", OB.how === "bank" ? "Escolher o arquivo" : OB.again ? "Adicionar ao meu orçamento" : "Criar meu orçamento")}` ][OB.step];
   return `<section class="welcome ob">${bar}${step()}</section>`;
 }
-const obGo = n => { OB.step = n; render(); scrollTo(0, 0); }, obKeep = () => { const v = i => $(i)?.value.trim(); for (const [k, i] of [["name", "#ob-n"], ["cur", "#ob-c"], ["in", "#ob-i"], ["pct", "#ob-t"], ["bal", "#ob-b"], ["until", "#ob-u"], ["acc", "#ob-a"], ["with", "#ob-w"], ["sav", "#ob-sv"], ["draw", "#ob-dr"]]) if ($(i)) OB[k] = v(i); if ($("#ob-d")) OB.pay = Number(v("#ob-d")) || 1; };
+const obGo = n => { OB.step = n; render(); scrollTo(0, 0); }, obKeep = () => { const v = i => $(i)?.value.trim(); for (const [k, i] of [["name", "#ob-n"], ["cur", "#ob-c"], ["in", "#ob-i"], ["pct", "#ob-t"], ["bal", "#ob-b"], ["until", "#ob-u"], ["acc", "#ob-a"], ["with", "#ob-w"], ["sav", "#ob-sv"], ["draw", "#ob-dr"]]) if ($(i)) OB[k] = v(i); if (OB.pd) payRead(OB.pd); };
 V26.obNext = () => { obKeep(); if (!OB.name){ toast("Digite seu nome"); $("#ob-n").focus(); return; } obGo(1); };
 V26.obBack = () => { obKeep(); if (OB.hist){ OB.hist = false; return obGo(1); } obGo(Math.max(0, OB.step - 1)); };
 V26.obHist = () => { OB.hist = true; obGo(1); };
 V26.obHow = (id, v) => { OB.hist = false; if (v === "ynab"){ obCreate(true); setTimeout(() => openImport(null), 80); return; } OB.how = v; obGo(1); };
 V26.obKind = (id, v) => { if (OB.kind !== v) OB.a = {}; OB.kind = v; obGo(2); };
 V26.obShareOn = () => { obKeep(); OB.share = !OB.share; const y = scrollY; render(); scrollTo(0, y); if (OB.share) $("#ob-w")?.focus(); };
-V26.obNums = () => { obKeep(); if (OB.until && OB.until <= today()){ toast("Escolha um dia depois de hoje"); return; } obGo(3); };
+V26.obNums = () => { obKeep(); if (obPaid() && OB.pd.freq === "twice" && OB.pd.d1 && OB.pd.d1 === OB.pd.d2){ toast("Escolha dois dias diferentes"); return; } if (OB.until && OB.until <= today()){ toast("Escolha um dia depois de hoje"); return; } obGo(3); };
 V26.obAsk = () => { obKeep(); obFill(); obGo(4); };
 V26.obPick = (id, v) => { obKeep(); const q = OB_ASK[OB.kind].find(x => x.k === id), a = OB.a[id]; OB.a[id] = q.many ? (a || []).includes(v) ? a.filter(x => x !== v) : [...(a || []), v] : a === v ? undefined : v; obStay(); };
 const obStay = () => { const y = scrollY; render(); scrollTo(0, y); }, obItem = id => obAll().find(x => x.id === id);
@@ -2111,7 +2182,7 @@ V26.obNew = (id, v) => promptSheet("Nova categoria", "Nome", "", n => { const g 
 document.addEventListener("input", e => { const id = e.target.dataset?.obv; if (!id || !OB) return; const x = obItem(id); if (x.p) OB.pct = e.target.value; else x.amt = obCents(e.target.value);
   if (x.p) OB.sig = obSig(); $("#ob-sum").innerHTML = obSum(); document.querySelectorAll("[data-oby]").forEach(y => { y.textContent = obYear(obItem(y.dataset.oby)); }); });
 V26.obSkip = () => { obKeep(); if (OB.again){ OB = null; render(); return; } obCreate(true); };
-V26.obAgain = () => { const s = S.meta.settings; OB = { step: 1, again: true, name: S.userName || S.me?.name || "", cur: s.currency, pay: payday(), how: "fresh", kind: "", a: {}, acc: say("Conta corrente") }; render(); scrollTo(0, 0); };
+V26.obAgain = () => { const s = S.meta.settings; OB = { step: 1, again: true, name: S.userName || S.me?.name || "", cur: s.currency, how: "fresh", kind: "", a: {}, pd: { freq: "month" }, acc: say("Conta corrente") }; render(); scrollTo(0, 0); };
 V26.obDone = () => {
   const file = OB.how === "bank", add = !file && !(OB.again && accts().length), nm = OB.acc || say("Conta corrente"), bal = add ? parseAmount(OB.bal || "") : 0, sav = OB.kind === "pension" && OB.a.save === "y" ? obCents(OB.sav) : 0, draw = obCents(OB.draw); obCreate(false);
   if (add){ const a = { id: newId(), name: nm, type: "checking", onBudget: true }; S.meta.accounts.push(a); save("meta"); if (bal) putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: bal, payee: "Saldo inicial", cat: "rta", start: true, cleared: true }); }
@@ -2124,9 +2195,10 @@ function obCreate(blank){
   if (!blank){ const m = obMonth(), cov = obCov(), cut = OB.a.cut; for (const g of OB.groups){ const on = g.l.filter(x => x.on); if (!on.length) continue; const gid = newId(); gs.push({ id: gid, name: g.name });
     for (const x of on){ const pct = x.p ? obPct() : 0, c = cov[x.id] || 0, y = x.y ? Math.round((x.amt - c) / 12) : 0, target = x.p ? pct ? { type: "share", pct } : null : x.b ? m ? { type: "balance", amount: m * Number(OB.a.ready || 1) } : null : x.y ? y ? { type: "setaside", amount: y } : null : !x.amt ? null : g.l.some(q => q.d) || x.ess ? { type: "monthly", amount: x.amt } : { type: "setaside", amount: x.amt };
       cs.push({ id: newId(), group: gid, name: x.n, emoji: x.e, ess: cut?.length && obCuts().includes(x.k) ? !cut.includes(x.k) : !!x.ess, ...(x.d ? { day: true } : {}), ...(x.b ? { slow: true } : {}), ...(c ? { year: x.amt } : {}), ...(target ? { target } : {}) }); } } }
-  const A = OB.a || {}, last = kind === "last", inc = obCents(OB.in), extra = { ...(kind ? { kind } : {}), ...(last && OB.until ? { until: OB.until } : {}), ...(last && inc ? { inMonth: inc } : {}), ...(last && Number(A.room) ? { room: Number(A.room) } : {}), ...(Number(A.extra) && inc ? { pay: inc, extra: Number(A.extra) } : {}), ...(A.tax?.length ? { taxMonths: A.tax.map(Number) } : {}), ...(kind === "varies" ? { ready: Number(A.ready || 1) } : {}), ...(kind && OB.share ? { share: OB.with || true } : {}) }, paid = kind === "steady" || kind === "pension";
-  if (OB.again){ Object.assign(S.meta.settings, extra, paid ? { payday: OB.pay } : {}); S.meta.groups.push(...gs); S.meta.cats.push(...cs); }
-  else S.meta = { settings: { currency: OB.cur, payday: paid ? OB.pay : 1, created: today(), app: PHX.app, schema: PHX.schema, ...extra }, accounts: [], groups: gs, cats: cs };
+  const A = OB.a || {}, last = kind === "last", inc = kind ? obPay() : 0, paid = !!kind && obPaid(), extra = { ...(paid && payOk(OB.pd) ? { pays: [payMake(OB.pd, { id: newId(), name: kind === "pension" ? say("Aposentadoria") : say("Salário"), amount: obCents(OB.in) })] } : {}), ...(kind ? { kind } : {}), ...(last && OB.until ? { until: OB.until } : {}), ...(last && inc ? { inMonth: inc } : {}), ...(last && Number(A.room) ? { room: Number(A.room) } : {}), ...(Number(A.extra) && inc ? { pay: inc, extra: Number(A.extra) } : {}), ...(A.tax?.length ? { taxMonths: A.tax.map(Number) } : {}), ...(kind === "varies" ? { ready: Number(A.ready || 1) } : {}), ...(kind && OB.share ? { share: OB.with || true } : {}) }, day = Math.min(28, payDays(OB.pd || {})[0] || 1);
+  if (OB.again && S.meta.settings.pays) delete extra.pays;
+  if (OB.again){ Object.assign(S.meta.settings, extra, paid && !S.meta.settings.pays ? { payday: day } : {}); S.meta.groups.push(...gs); S.meta.cats.push(...cs); }
+  else S.meta = { settings: { currency: OB.cur, payday: paid ? day : 1, created: today(), app: PHX.app, schema: PHX.schema, ...extra }, accounts: [], groups: gs, cats: cs };
   const nm = OB.name, first = !OB.again; save("meta"); invalidate(); if (first) S.userName = nm;
   if (first && canRpc()){ rpc("pw_set_name", { p_name: nm }).catch(() => {}); if (S.plan && ["Meu plano", say("Meu plano")].includes(S.plan.name) && S.plan.role === "owner"){ const n = `Plano de ${nm}`; rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }).then(() => { S.plan.name = n; }).catch(() => {}); } }
   OB = null; go("overview"); render();
@@ -2200,7 +2272,7 @@ function sampleData(){
   cat("emerg", g.goals, "Reserva", "🛟", {type: "balance", amount: 600000});
   cat("trip", g.goals, "Férias", "✈️", {type: "bydate", amount: 120000, due: addMonths(curMonth(), 6)});
   cat("gifts", g.goals, "Presentes", "🎁", {type: "setaside", amount: 5000});
-  const meta = { settings: { currency: CUR0, created: addMonths(curMonth(), -3) + "-01", app: PHX.app, schema: PHX.schema },
+  const meta = { settings: { currency: CUR0, created: addMonths(curMonth(), -3) + "-01", pays: [{ id: "pay1", name: say("Salário"), freq: "month", days: [1], next: false, amount: 285000, since: addMonths(curMonth(), -3) + "-01" }], app: PHX.app, schema: PHX.schema },
     accounts: Object.values(A), groups: [g.cc, g.bills, g.life, g.goals], cats: Object.values(C) };
   const tx = {}, assign = {}, end = today();
   const put = (date, account, amount, payee, c, extra) => { if (date > end) return; const m = mk(date); (tx[m] = tx[m] || []).push({id: id("t"), ts: 0, date, account, amount, payee, cat: c, cleared: date < end, ...extra}); };
@@ -2844,7 +2916,7 @@ function spendingByCat(months){
   return Object.entries(sums).map(([k, v]) => ({id: k, name: cat(k).name, v: -v})).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
 }
 /* ---------------- forecast: "if you carry on like this" ---------------- */
-function moneyR(c){ const cur = S.meta?.settings?.currency || OB?.cur || "EUR"; return new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always", maximumFractionDigits:0}).format(Math.round((c||0)/100)); }
+function moneyR(c){ const cur = S.meta?.settings?.currency || OB?.cur || "EUR"; return dots(new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always", maximumFractionDigits:0}).format(Math.round((c||0)/100))); }
 S.fc = S.fc || { look: 3, adj: 0, extra: 0 };
 function monthFlows(m){
   // real money in and out of budget accounts in month m: no starting balances, no moves between your own budget accounts
@@ -2942,7 +3014,7 @@ function openSheet(html, onMount, opts){
   layer.innerHTML = `<div class="overlay" data-act="overlay"><div class="sheet${opts && opts.wide ? " wide" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
   const first = layer.querySelector("input:not([type=hidden]):not([hidden]),select,textarea"); if (first && window.innerWidth > 700) first.focus();
   sheetClose = () => { layer.innerHTML = ""; sheetClose = null; };
-  onMount && onMount(layer.querySelector(".sheet"));
+  onMount && onMount(layer.querySelector(".sheet")); layer.querySelectorAll(".qa-pad").forEach(tickOn);
 }
 function closeSheet(){ sheetClose && sheetClose(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
@@ -3156,7 +3228,7 @@ function stList(){
   const group = l => l.length ? `<div class="pf-l">${l.join("")}</div>` : "";
   return `<h2>Ajustes</h2>` + (S.meta ? "" : `<p class="muted small">Modo demo: as alterações não são salvas.</p>`)
     + group([own ? line("me", esc(S.userName || S.me?.name || "Sua conta"), esc(session?.email || "Nome, senha, excluir conta"), "meOpen") : "", own ? line("people", "Orçamentos e pessoas", `${esc(S.plan.name)}, ${S.plan.members > 1 ? `compartilhado com ${S.plan.members - 1} ${S.plan.members === 2 ? "pessoa" : "pessoas"}` : "só você"}`) : S.meta && S.members?.length > 1 ? line("people", "Orçamentos e pessoas", `Compartilhado com ${S.members.length - 1} ${S.members.length === 2 ? "pessoa" : "pessoas"}`) : ""].filter(Boolean))
-    + (S.meta ? group([line("budget", "Seu orçamento", `${CUR_N[set.currency || "EUR"] || esc(set.currency)}, salário no dia ${ordDay(payday())}`), own ? line("pay", "Compras do Apple Pay", window.Pay && Pay.on() ? "Ligado" : "Não configurado", "pyOpen") : "", line("letters", "Cartas e notificações", `${on.length ? cap(on.length > 1 ? on.slice(0, -1).join(", ") + say(" e ") + on.at(-1) : on[0]) : "Nenhuma carta"}, notificações ${pushIsOn() ? `ligadas` : `desligadas`}`)].filter(Boolean)) : "")
+    + (S.meta ? group([line("budget", "Seu orçamento", `${CUR_N[set.currency || "EUR"] || esc(set.currency)}, ${payLine()}`), own ? line("pay", "Compras do Apple Pay", window.Pay && Pay.on() ? "Ligado" : "Não configurado", "pyOpen") : "", line("letters", "Cartas e notificações", `${on.length ? cap(on.length > 1 ? on.slice(0, -1).join(", ") + say(" e ") + on.at(-1) : on[0]) : "Nenhuma carta"}, notificações ${pushIsOn() ? `ligadas` : `desligadas`}`)].filter(Boolean)) : "")
     + group([line("look", "Aparência", cap([th ? th : "segue o aparelho", ...extra].join(", "))), line("privacy", "Privacidade e bloqueio", `Face ID ${lockCfg() ? `ligado` : `desligado`}, valores ${hideOn() ? `ocultos` : `visíveis`}`), S.meta ? line("data", "Seus dados", "Importar, baixar ou excluir") : ""].filter(Boolean))
     + (own && S.me?.admin ? `<h3 class="pf-h">Administração do Phoenix</h3>` + group([line("users", "Quem pode usar o Phoenix", S.adminWaiting ? "Há pessoas esperando" : "Liberar pessoas", "adOpen", S.adminWaiting), line("service", "Serviço", "Espaço usado, mensagens, backups", "svOpen", S.me.messages)]) : "")
     + `<div class="actions">${BACKEND === "supabase" ? `<button class="btn ghost" data-act="signout" style="margin-right:auto">Sair</button>` : ""}<button class="btn" data-act="cancel">Fechar</button></div>`;
@@ -3166,8 +3238,8 @@ const ST_PG = {
     return (own ? `<div class="pw-plans">${S.plans.map(p => `<button class="pw-plan${p.plan_id === S.plan.plan_id ? " on" : ""}" data-act="switchPlan" data-id="${esc(p.plan_id)}" aria-pressed="${p.plan_id === S.plan.plan_id}"><b>${esc(p.name)}</b><span>${ROLE[p.role] || esc(p.role)}, ${p.members} ${p.members === 1 ? "pessoa" : "pessoas"}</span></button>`).join("")}
       <button class="pw-plan pw-new" data-act="newPlan"><b>Novo orçamento</b><span>Um separado, para a casa, por exemplo</span></button></div>` + stRow(`Pessoas em “${esc(S.plan.name)}”`, S.plan.members > 1 ? `Compartilhado com ${S.plan.members - 1} ${S.plan.members === 2 ? "pessoa" : "pessoas"}` : "Só você", `<button class="btn sm" data-act="plOpen">${S.plan.role === "owner" ? "Compartilhar ou gerenciar" : "Ver"}</button>`) : "")
       + (S.meta && S.members?.length > 1 ? stRow("Dividir gastos em comum", "Os gastos do dia a dia são divididos por igual, e você vê quem deve a quem", stSwitch(S.meta.split?.on, "splitToggle", "Dividir gastos em comum")) : ""); }],
-  budget: ["Seu orçamento", () => { const no = !canEdit(), set = S.meta.settings || {};
-    return stRow("Moeda", "", stSel("currency", Object.entries(CUR_N).map(([k, n]) => [k, `${n} (${k})`]), set.currency || "EUR", no)) + stRow("Dia do salário", "“Pode gastar” e a carta fazem o dinheiro durar até esse dia", stSel("payday", Array.from({ length: 28 }, (_, i) => [i + 1, "Dia " + ordDay(i + 1)]), payday(), no)) + stRow("Ícones das categorias", S.members?.length > 1 ? "Igual para todos neste orçamento" : "", stSel("icons", [["emoji", "Emoji"], ["line", "Ícones de linha"]], iconStyle(), no)) + (no ? `<p class="muted small">Só quem pode editar este orçamento pode alterar isto.</p>` : ""); }],
+  budget: ["Seu orçamento", () => { const no = !canEdit(), set = S.meta.settings || {}, l0 = () => pays().map(p => `${esc(p.name)}: ${esc((w => w[0].toLowerCase() + w.slice(1))(payWhen(p)))}, ${payFor(p)}`).join("<br>") || "A definir";
+    return stRow("Moeda", "", stSel("currency", Object.entries(CUR_N).map(([k, n]) => [k, `${n} (${k})`]), set.currency || "EUR", no)) + stRow("Recebimentos", l0(), `<button class="btn sm" data-act="pdOpen">${no ? "Ver" : "Variação"}</button>`) + stRow("Ícones das categorias", S.members?.length > 1 ? "Igual para todos neste orçamento" : "", stSel("icons", [["emoji", "Emoji"], ["line", "Ícones de linha"]], iconStyle(), no)) + (no ? `<p class="muted small">Só quem pode editar este orçamento pode alterar isto.</p>` : ""); }],
   letters: ["Cartas e notificações", () => { const L = letterPrefs();
     return `<p class="pf-p">Um resumo curto de como foi. Fica na Visão geral até você ler.</p>` + [["weekly", "Semanal", "Toda segunda-feira: a semana passada e o que vem aí"], ["monthly", "Mensal", "No dia 1º: o mês que terminou"], ["quarterly", "Trimestral", "A cada 3 meses: a visão mais ampla"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
       + `<h3 class="pf-h">Notificações</h3>` + stRow("Avisar quando uma carta estiver pronta", pushIsOn() || isStandalone() ? "Neste aparelho" : "Abra o Phoenix pela Tela de Início para ligar", stSwitch(pushLettersOn(), pushLettersOn() ? "pushNoLetters" : "pushOn", "Avisar quando uma carta estiver pronta")) + stRow("Citar a categoria que mais mudou", "Nunca um valor. Desligue para saber apenas que uma carta está pronta", stSwitch(!L.quiet, "pushQuiet", "Citar a categoria que mais mudou"))
@@ -3904,11 +3976,19 @@ function openCtxMenu(cid, x, y, row){
   document.body.append(scrim, menu);
   if (row){ row.classList.add("pressed"); menu._row = row; }
   const w = menu.offsetWidth, h = menu.offsetHeight;
-  const left = Math.max(10, Math.min(x - 20, innerWidth - w - 10)), top = y + h + 14 > innerHeight ? Math.max(10, y - h - 10) : y + 10;
+  const left = Math.max(10, Math.min(x - 20, innerWidth - w - 10)), R = row && asTouch() ? row.getBoundingClientRect() : null, up = R ? R.top : y, down = R ? R.bottom : y, top = down + h + 14 > innerHeight ? Math.max(10, up - h - 10) : down + 10;
   menu.style.left = left + "px"; menu.style.top = top + "px";
   menu.querySelector("button").focus({ preventScroll: true });
-  if (navigator.vibrate) try { navigator.vibrate(8); } catch(_) {}
+  tick(12); tickOn(menu);
 }
+/* A tick you can feel. Android vibrates whenever asked. An iPhone has no such thing for web apps: the only tick is a native switch being toggled,
+   up to iOS 26.4 also by a script, from 26.5 only by the finger that taps it. So buttons get an invisible switch under the finger (tickOn),
+   and holding can't tick there: the row lifts instead. */
+const TICK_IOS = /iPhone/.test(navigator.userAgent) && "switch" in HTMLInputElement.prototype;
+function tick(ms = 8){ if (navigator.vibrate) try { navigator.vibrate(ms); } catch(_) {} else if (TICK_IOS) try { const l = document.createElement("label"); l.className = "tk"; l.innerHTML = `<input type="checkbox" switch tabindex="-1">`; document.body.append(l); l.click(); l.remove(); } catch(_) {} }
+function tickOn(root){ if (!TICK_IOS) return; root.querySelectorAll("button:not([disabled])").forEach(b => { if (!b.querySelector(".tk")) b.insertAdjacentHTML("beforeend", `<label class="tk" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>`); }); }
+document.addEventListener("click", e => { if (e.target.matches?.(".tk input")) e.stopImmediatePropagation(); }, true);        // the switch's own click isn't a second tap
+document.addEventListener("pointerdown", e => { if (navigator.vibrate && e.target.closest?.(".qa-key,.ctxmenu button")) tick(6); });
 function closeCtxMenu(){ const m = document.querySelector(".ctxmenu"); if (m && m._row) m._row.classList.remove("pressed"); document.querySelectorAll(".ctxmenu,.ctxscrim").forEach(e => e.remove()); }
 (function wirePressAndHold(){
   let timer = null, sx = 0, sy = 0, fired = false, firedAt = 0;
