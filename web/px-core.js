@@ -61,9 +61,9 @@ const T = {
 
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LV_F = ["ticker","spot","support","flip","resist","em","net_gex_B","regime","status","asof","chain_src","support_tiered","resist_tiered","flip_side","contracts","thin"];
-const LOW = new Set(["street","mme_x","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
+const LOW = new Set(["street","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,mme_x:10,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
@@ -151,7 +151,6 @@ const VIEWS = {
                 return {...o,rows:[...U,...rows.filter(x=>!have.has(x.t))].filter(x=>x.t!=="GOOGL"),urows:undefined,inds:(o.inds||[]).map(a=>({ind:a[0],sec:a[1],d1:+a[2],w1:+a[3],m1:+a[4],m3:+a[5],mc:+a[6]||0}))}; }) },
   /* light refresh of the heat map's day moves: the ~1,150 names priced every minute */
   moves:    { sql:()=>"select jsonb_agg(jsonb_build_array(p.ticker, round(p.chg_pct,2), p.quote_ts)) rows from prices_universe p join universe_meta m using (ticker) where m.tier='top' and p.quote_date >= current_date - 5" },
-  mme_x:    { sql:()=>"select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20" },
   street:   { sql:()=>"select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400" },
   triggers: { sql:()=>"select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600",
               phx:A=>A.rows("/rest/v1/screener_triggers?select=ticker,trigger,atr_pct,opp_score,rank,asof,updated_at&order=rank.asc.nullslast&limit=600") },

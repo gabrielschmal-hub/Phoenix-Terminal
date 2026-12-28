@@ -143,7 +143,7 @@ def test_decide_then_morning_cycle(tmp_path, monkeypatch):
     assert f["AAA"]["blocked"] is None and f["AAA"]["band"].startswith("in the band")
     assert f["BBB"]["blocked"] in ("R03", "R04")
     arms = sorted({t["arm"] for t in F.trs if t["ticker"] == "AAA"})
-    assert arms == ["A", "B", "C", "D", "G", "H"]                 # same entry in every wall arm; E has no partner here
+    assert arms == ["A", "B", "D", "G", "H"]                 # same entry in every wall arm; E has no partner here
     a2 = [t for t in F.trs if t["arm"] == "A" and t["acct"] == 2000][0]
     assert a2["stop"] == 196.0 and a2["qty"] == 3.4 and a2["dry"] is (not R["approved"])   # live from the start date once approved
     # next morning: the 196 stop was touched on day 2 -> closed about -1R after costs
@@ -166,7 +166,7 @@ def test_push_messages_group_by_name(tmp_path, monkeypatch):
     F = Fake(d1, S, rows)
     M.decide(d1, R, F)
     title, lines = sent[0][0], sent[0][1]
-    assert "1 new order" in title and lines[0].startswith("AAA") and "arms A B C D G H" in lines[0]   # one line, not 12
+    assert "1 new order" in title and lines[0].startswith("AAA") and "arms A B D G H" in lines[0]   # one line, not 12
     F.T = d2
     M.morning(d2 + timedelta(days=1), R, F)
     title, lines = sent[1][0], sent[1][1]
@@ -257,7 +257,7 @@ def test_v150_above_band_waits_then_hourly_check_enters(tmp_path, monkeypatch):
     assert f["AAA"]["blocked"] == "R07" and f["AAA"]["band"].startswith("above the band: wait") and F.trs == []
     assert sent[-1][1] == ["No orders today"]
     out = M.check(d1, R, F, at=_ts(d1, 16, 5))                 # 11:05 ET: back inside the band -> a new setup
-    assert sorted({t["arm"] for t in F.trs}) == ["A", "B", "C", "D", "G", "H"] and all(t["status"] == "open" for t in F.trs)
+    assert sorted({t["arm"] for t in F.trs}) == ["A", "B", "D", "G", "H"] and all(t["status"] == "open" for t in F.trs)
     a2 = [t for t in F.trs if t["arm"] == "A" and t["acct"] == 2000][0]
     assert a2["fill"] == round(200.6 * 1.0005, 4) and a2["stop"] == 196.0 and a2["entry"]["check"] == "11:00 ET"
     assert a2["entry"]["next_wall"] == 206.0
@@ -460,3 +460,17 @@ def test_bars_filled_from_5min_prices_and_split_guard():
     # no 5-minute prices for a missing session: stays short
     F3 = FakeS5(d, {}, dict(ROWS), b)
     assert M.wilder_atr(M.bars_upto(F3, "AAA", "2026-11-27", R), "2026-11-27") is None
+
+
+def test_no_trade_unless_spx_is_green(tmp_path, monkeypatch):
+    """28 Dec 2026 (Gabriel): arm C is off, so with SPX AMBER or RED no arm opens a trade."""
+    monkeypatch.setattr(M, "OUT", str(tmp_path))
+    monkeypatch.setattr(M, "notify", lambda *a, **k: True)
+    d = date(2026, 12, 29)
+    for spx, colour, n in ((7600.0, "GREEN", True), (7425.0, "AMBER", False), (7300.0, "RED", False)):
+        S = {d.isoformat(): {"SPX": [(_ts(d, 15, 0), spx)], "VIX": [(_ts(d, 15, 0), 16.0)], "AAA": [(_ts(d, 15, 0), 200.8)]}}
+        F = Fake(d, S, dict(ROWS))
+        out = M.decide(d, R, F)
+        assert out["spx"]["colour"] == colour
+        assert next(e for e in out["funnel"] if e["ticker"] == "AAA")["blocked_c"] is None
+        assert bool(F.trs) is n and not [t for t in F.trs if t["arm"] == "C"]

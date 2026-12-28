@@ -61,7 +61,6 @@ begin
          from cur c left join prv p using(k) left join lp l on l.ticker=c.k) urows,
       (select payload->>'asof' from snapshots where name='universe_ledger.json' order by created_at desc limit 1) u_asof$q$
     when 'moves' then $q$select jsonb_agg(jsonb_build_array(p.ticker, round(p.chg_pct,2), p.quote_ts)) rows from prices_universe p join universe_meta m using (ticker) where m.tier='top' and p.quote_date >= current_date - 5$q$
-    when 'mme_x' then $q$select d, kind, data, updated_at from mme_ft_days where kind in ('x_day','x_review') order by d desc, kind limit 20$q$
     when 'street' then $q$select id, institution, title, subtype, published, status, storage_path, url, parent_url, words, card->>'summary' summary, fetched_at from street_docs where status in ('fetched','thin','gated') order by published desc nulls last, id desc limit 400$q$
     when 'triggers' then $q$select ticker, trigger, atr_pct, opp_score, rank, asof, updated_at from screener_triggers order by rank nulls last limit 600$q$
     when 'signals' then $q$select ts, ticker, kind, price, trigger, note from signals_intraday where ts > now() - interval '5 days' order by ts desc limit 300$q$

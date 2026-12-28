@@ -73,7 +73,7 @@ The workflow:
 - refuses to run if the new project is Phoenix's
 - copies the tables, functions and rules, then the data, with notifications switched off during the copy
 - adds the terminal's tables and `terminal_view`
-- copies Phoenix's scheduled jobs as they are today (MME-X and the 5-minute fast lane included), pointed at the new project, plus the terminal's own jobs
+- copies Phoenix's scheduled jobs as they are today (the 5-minute fast lane included; MME-X was removed on 28 Dec 2026), pointed at the new project, plus the terminal's own jobs
 - creates the private storage buckets `street` and `phoenix-archive`, with the same read rule as Phoenix, and copies their files (about 160)
 - prints a row count for both databases side by side
 

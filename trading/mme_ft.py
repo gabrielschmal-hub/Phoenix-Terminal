@@ -456,7 +456,7 @@ class Data:
         return out
 
     def trades(self, statuses=("open", "pending")):
-        # arm X (MME-X, trading/mme_x.py, 23/5) has its own engine: this engine never settles, reviews or cuts it
+        # arm X (MME-X, 23/5) was removed on 28 Dec 2026; the filter stays so a restored old row is never touched
         return self.get("mme_ft_trades", {"select": "*", "status": "in.(" + ",".join(statuses) + ")", "arm": "neq.X",
                                           "order": "id.asc"})
 
@@ -1063,7 +1063,7 @@ def _entries(today, at, R, data, rows, chains, px, spx, data_ok, trades, held, d
     ok = {e["ticker"]: e for e in funnel if "checks" in e}
     plan = {}
     for arm, cfg in R["arms"].items():
-        if cfg.get("random"):
+        if cfg.get("random") or cfg.get("off"):         # off: no new trades (arm C, Gabriel 28 Dec 2026: only trades that follow the SPX rule)
             continue
         if cfg.get("spx_any"):
             cands = [e for e in ok.values() if e["blocked_c"] is None]

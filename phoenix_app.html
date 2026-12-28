@@ -12118,10 +12118,9 @@ html.light #page-research .rs-btn:not(.ghost){color:#FFFDF9}
   // Engine trading/mme_ft.py, rules controls/mme_rules_v1.5.0.json (v1.4.3 until 19 Nov 2026). This tab only reads; nothing here decides.
   var MT={acct:"2000", per:"day", data:null};
   var MT_ARMS=[["A","Rules as written","Primary control · Q1"],["B","Trailing exit","Primary test, live intent · Q2"],
-               ["C","SPX any colour","Shadow · Q3"],["D","Earnings rule off","Shadow · Q4"],["E","Random dip","Benchmark · Q5"],
+               ["D","Earnings rule off","Shadow · Q4"],["E","Random dip","Benchmark · Q5"],
                ["G","Min risk $10","Shadow · Q6"],["H","Hold through RED","Shadow · Q8"],
-               ["S5","S5 v1.0 · 2×ATR stop, 2R target","Frozen backtest winner · live from 30 Nov"],
-               ["X","MME-X · 23/5 extended hours","Experimental · 06–23 Italy · from 7 Dec"]];
+               ["S5","S5 v1.0 · 2×ATR stop, 2R target","Frozen backtest winner · live from 30 Nov"]];
   var MT_COL={A:"#9AA7B4",B:"#D37736",C:"#4A86D0",D:"#B07CD8",E:"#6C7A89",G:"#3FBF77",H:"#E0B341",S5:"#2962FF",X:"#E0559A",SPY:"#E7EEF6",QQQ:"#7FA7C9"};
   function mtE(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
   function mtUsd(v,sign){ if(v==null||isNaN(v)) return "—"; var s=Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}); return (v<0?"−$":(sign&&v>0?"+$":"$"))+s; }
@@ -12214,9 +12213,6 @@ html.light #page-research .rs-btn:not(.ghost){color:#FFFDF9}
     var chkPlaced=chk.reduce(function(a,d){ return a+(((d.data||{}).placed)||[]).length; },0);
     var mor=D.days.filter(function(d){ return d.kind==="morning"; }), lastM=mor.length?mor[mor.length-1]:null;
     var ser=mtEquitySeries(D.days), cur=ser.length?ser[ser.length-1].eq:{};
-    // MME-X (arm X, trading/mme_x.py) keeps its own day rows: the latest x_day carries its equity
-    var xd=D.days.filter(function(d){ return d.kind==="x_day"&&d.data&&d.data.equity; });
-    if(xd.length){ cur=Object.assign({},cur); cur.X=xd[xd.length-1].data.equity.X; }
     var start=(MT.data.contract&&MT.data.contract.start)||"2026-11-16", nDays=dec.filter(function(d){ return d.d>=start&&!d.dry; }).length;
     var spx=L.spx||{}, col=spx.colour||"—";
     var status=D.live?('<b>Live</b> · trading day '+nDays+' of at least 60 (and 30 closed Arm B trades)')
@@ -12260,7 +12256,7 @@ html.light #page-research .rs-btn:not(.ghost){color:#FFFDF9}
         var blk=e.blocked||"", cls=blk?"neg":"pos";
         return '<div class="r"><span class="tk">'+mtE(e.ticker)+'</span><span>'+(e.price!=null?(+e.price).toFixed(2):'—')+'</span><span>'+(e.dist_em!=null?e.dist_em:'—')+'</span>'+
           '<span>'+(e.spacing_em!=null?e.spacing_em:'—')+'</span><span>'+mtE(e.wall||"—")+'</span><span>'+mtE(e.band||e.note||"")+'</span>'+
-          '<span>'+mtE(e.earnings||"")+'</span><span class="'+cls+'">'+(blk?'blocked: '+blk:'passes')+(e.blocked_c==null&&blk?' <i>(C passes)</i>':'')+'</span></div>'; }).join("");
+          '<span>'+mtE(e.earnings||"")+'</span><span class="'+cls+'">'+(blk?'blocked: '+blk:'passes')+'</span></div>'; }).join("");
     // EM log + deviations
     var emRows=[]; D.trades.filter(function(t){ return String(t.acct)===A; }).forEach(function(t){ (t.emlog||[]).forEach(function(x){ emRows.push([x.d,t.ticker,t.arm,x.widen_pct,x.em_pct_price,x.em_src]); }); });
     emRows.sort(function(a,b){ return String(b[0]).localeCompare(String(a[0])); });
@@ -12270,7 +12266,7 @@ html.light #page-research .rs-btn:not(.ghost){color:#FFFDF9}
       '<div class="opt-hero"><div class="opt-k">MME forward test · FT-1.4 · rules '+mtE(L.rules||"1.5.0")+'</div>'+
         '<div class="opt-h">Buying the heaviest support wall, measured before any money is risked</div>'+
         '<div class="opt-sub">'+status+'</div></div>'+
-      '<div class="opt-meta">Seven MME v1.5.0 arms plus S5 v1.0 (same entries as arm B; stop wall − 2×ATR, take-profit 2R, holds through AMBER/RED, no position cap) on the same daily Phoenix snapshot · decision at 10:00 ET, then an entry check every hour to 15:00 ET (rules v1.5.0), from Phoenix’s 5-minute prices · stops reviewed each morning with that day’s walls and EM</div>'+
+      '<div class="opt-meta">Six MME v1.5.0 arms plus S5 v1.0 (same entries as arm B; stop wall − 2×ATR, take-profit 2R, holds through AMBER/RED, no position cap) on the same daily Phoenix snapshot · decision at 10:00 ET, then an entry check every hour to 15:00 ET (rules v1.5.0), from Phoenix’s 5-minute prices · stops reviewed each morning with that day’s walls and EM</div>'+
       today+
       '<div class="opt-grp" id="mtAcct"><button data-a="2000"'+(A==="2000"?' class="on"':'')+'>$2,000 account</button><button data-a="10000"'+(A==="10000"?' class="on"':'')+'>$10,000 account</button></div>'+
       '<div class="opt-sec"><div class="opt-sk"><b>1</b> The arms</div><div class="mt-arms">'+cards+'</div></div>'+
@@ -12278,7 +12274,7 @@ html.light #page-research .rs-btn:not(.ghost){color:#FFFDF9}
         '<div class="opt-grp" id="mtPer"><button data-p="day"'+(MT.per==="day"?' class="on"':'')+'>Day</button><button data-p="week"'+(MT.per==="week"?' class="on"':'')+'>Week</button><button data-p="month"'+(MT.per==="month"?' class="on"':'')+'>Month</button></div>'+per+'</div>'+
       '<div class="opt-sec"><div class="opt-sk"><b>3</b> Open trades <span class="mt-n">'+open.length+'</span></div>'+
         (open.length?'<div class="opt-tbl mt-op"><div class="hd"><span>Name</span><span>Opened</span><span>Fill</span><span>Qty</span><span>Stop</span><span>Now</span><span>Why it was bought</span></div>'+oRows+'</div>'
-                    :'<div class="ed-note">No open trades'+(L.spx&&L.spx.colour&&L.spx.colour!=="GREEN"?' — SPX is '+mtE(L.spx.colour)+', so only Arm C can enter.':'.')+'</div>')+'</div>'+
+                    :'<div class="ed-note">No open trades'+(L.spx&&L.spx.colour&&L.spx.colour!=="GREEN"?' — SPX is '+mtE(L.spx.colour)+', so MME buys nothing.':'.')+'</div>')+'</div>'+
       '<div class="opt-sec"><div class="opt-sk"><b>4</b> Closed trades <span class="mt-n">'+closed.length+'</span></div>'+
         (closed.length?'<div class="opt-tbl mt-cl"><div class="hd"><span>Name</span><span>Held</span><span>P&amp;L</span><span>R</span><span>Exit</span></div>'+cRows+'</div>':'<div class="ed-note">No closed trades yet.</div>')+'</div>'+
       '<details class="opt-det"><summary>Today’s funnel <span>· '+F.length+' names checked at 10:00 ET · '+passN+' pass every rule</span></summary>'+
