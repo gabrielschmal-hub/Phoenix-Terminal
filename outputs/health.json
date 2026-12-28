@@ -1,94 +1,94 @@
 {
- "asof": "2026-12-25 06:11 UTC",
- "date": "2026-12-25",
+ "asof": "2026-12-28 06:02 UTC",
+ "date": "2026-12-28",
  "summary": {
-  "pass": 35,
+  "pass": 34,
   "warn": 3,
-  "fail": 0
+  "fail": 1
  },
  "checks": [
   {
    "id": "file.ic_screen",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_screen.json as of 2026-12-25",
+   "detail": "outputs/ic_screen.json as of 2026-12-28",
    "where": "step ic_screen"
   },
   {
    "id": "file.ic_universe",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_universe.json as of 2026-12-25",
+   "detail": "outputs/ic_universe.json as of 2026-12-28",
    "where": "step mme_chains"
   },
   {
    "id": "file.ic_hist",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_hist.json as of 2026-12-25",
+   "detail": "outputs/ic_hist.json as of 2026-12-28",
    "where": "step ic_screen (_ic_hist)"
   },
   {
    "id": "file.dossier",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/dossier.json as of 2026-12-25",
+   "detail": "outputs/dossier.json as of 2026-12-28",
    "where": "step dossier"
   },
   {
    "id": "file.calendar",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/calendar.json as of 2026-12-25",
+   "detail": "outputs/calendar.json as of 2026-12-28",
    "where": "step calendar"
   },
   {
    "id": "file.mme_map",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/mme_map.json as of 2026-12-25",
+   "detail": "outputs/mme_map.json as of 2026-12-28",
    "where": "step mme_map"
   },
   {
    "id": "file.ic_screen_b",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/ic_screen_b.json as of 2026-12-25",
+   "detail": "outputs/ic_screen_b.json as of 2026-12-28",
    "where": "step ic_screen_b"
   },
   {
    "id": "file.iv_em",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/iv_em.json as of 2026-12-25",
+   "detail": "outputs/iv_em.json as of 2026-12-28",
    "where": "step iv_em"
   },
   {
    "id": "file.macro",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/macro.json as of 2026-12-25",
+   "detail": "outputs/macro.json as of 2026-12-28",
    "where": "step macro"
   },
   {
    "id": "file.gex",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/gex.json as of 2026-12-25",
+   "detail": "outputs/gex.json as of 2026-12-28",
    "where": "step gex"
   },
   {
    "id": "file.dayscore",
    "area": "files",
    "status": "pass",
-   "detail": "outputs/dayscore.json as of 2026-12-25",
+   "detail": "outputs/dayscore.json as of 2026-12-28",
    "where": "step dayscore"
   },
   {
    "id": "bars.last_session",
    "area": "data",
    "status": "pass",
-   "detail": "99.5% of US names have the 2026-12-24 close",
+   "detail": "99.8% of US names have the 2026-12-24 close",
    "where": "step stocks (fetch_daily_bars_yfinance, fill_last_session)"
   },
   {
@@ -102,7 +102,7 @@
    "id": "mme_map.chains",
    "area": "data",
    "status": "pass",
-   "detail": "dealer map computed on the 2026-12-25 option chains (0 days old)",
+   "detail": "dealer map computed on the 2026-12-28 option chains (0 days old)",
    "where": "steps mme_chains \u2192 mme_map (a run that never committed leaves the map on old chains)"
   },
   {
@@ -116,7 +116,7 @@
    "id": "bars.coverage",
    "area": "data",
    "status": "pass",
-   "detail": "155 of 156 names have Yahoo bars (chart read, patterns, realised vol)",
+   "detail": "154 of 156 names have Yahoo bars (chart read, patterns, realised vol)",
    "where": "step ic_screen (_ic_hist, Yahoo)"
   },
   {
@@ -130,14 +130,14 @@
    "id": "screen.rules",
    "area": "options",
    "status": "pass",
-   "detail": "55 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
+   "detail": "40 picks re-checked: equal wings, delta bands, credit < width, chart \u2194 structure, earnings gate",
    "where": "run_ic_screen (outputs/ic_screen.json)"
   },
   {
    "id": "screen.proposed",
    "area": "options",
    "status": "pass",
-   "detail": "9 proposed of 55 winners",
+   "detail": "9 proposed of 40 winners",
    "where": "run_ic_screen"
   },
   {
@@ -151,14 +151,14 @@
    "id": "dossier.sections",
    "area": "dossier",
    "status": "warn",
-   "detail": "missing: dealer 2, chart 1, earnings 2",
+   "detail": "missing: chart 1, earnings 2",
    "where": "run_dossier (names in outputs/dossier.json 'missing_names')"
   },
   {
    "id": "forward.marked",
    "area": "forward test",
-   "status": "pass",
-   "detail": "130 of 130 open trades marked for 2026-12-25 (0 opened today)",
+   "status": "fail",
+   "detail": "124 of 128 open trades marked for 2026-12-28 (0 opened today)",
    "where": "run_ic_record step 3a"
   },
   {
@@ -179,7 +179,7 @@
    "id": "decisions.logged",
    "area": "learning",
    "status": "pass",
-   "detail": "156 options decisions logged for 2026-12-25",
+   "detail": "155 options decisions logged for 2026-12-28",
    "where": "run_ic_record (decisions table)"
   },
   {
@@ -193,14 +193,14 @@
    "id": "news",
    "area": "data",
    "status": "pass",
-   "detail": "250 Finnhub calls, 217/249 names with news, 0 failed",
+   "detail": "252 Finnhub calls, 174/251 names with news, 0 failed",
    "where": "run_news (Finnhub)"
   },
   {
    "id": "auto_brief",
    "area": "brief",
    "status": "pass",
-   "detail": "auto brief for 2026-12-25",
+   "detail": "auto brief for 2026-12-28",
    "where": "run_auto_brief"
   },
   {
@@ -270,7 +270,7 @@
    "id": "heartbeats",
    "area": "pipeline",
    "status": "warn",
-   "detail": "33 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 185 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026- | senate_efd: 13 PTRs parsed \u00b7 0 rows \u00b7 13 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 154} \u00b7 no-ticker sample: Other: MH B",
+   "detail": "32 steps reported today; not ok: mme_chains: 156/158 names \u00b7 87001 contracts \u00b7 failed 2 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 102} \u00b7 from Yahoo 94 \u00b7 stal | iv_em: 160 requested (160 tier A) \u00b7 0 straddle \u00b7 0 iv-proxy \u00b7 0 no chain \u00b7 160 failures \u00b7 1004 on file \u00b7 136s | senate_efd: 11 PTRs parsed \u00b7 0 rows \u00b7 11 zero-row \u00b7 1 paper \u00b7 rejects {'no_ticker': 101} \u00b7 no-ticker sample: Other: MH B | house_ptr: 28 unseen filings \u00b7 0 PDFs parsed \u00b7 28 fetch/parse failures {'pdftotext empty': 28} \u00b7 0 rows",
    "where": "heartbeats table"
   }
  ]

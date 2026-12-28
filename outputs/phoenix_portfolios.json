@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-25 06:00 UTC",
- "date": "2026-12-25",
+ "asof": "2026-12-28 05:54 UTC",
+ "date": "2026-12-28",
  "rules": {
   "accounts_eur": [
    5000,
@@ -99,14 +99,14 @@
    "regime": "NO_CLEAR",
    "regime_held_weeks": 1,
    "gex_regime": "positive",
-   "gex_net_B": 27.43,
-   "gex_flip": 7375.93,
-   "gex_dist_to_flip_pct": -1.1,
+   "gex_net_B": 20.53,
+   "gex_flip": 7384.26,
+   "gex_dist_to_flip_pct": -1.03,
    "spx_close": 7430.93,
    "spx_vs_50d_pct": 0.34,
    "spx_vs_200d_pct": 0.54,
    "vix": 14.82,
-   "dayscore": 78.0,
+   "dayscore": 77.3,
    "dayscore_verdict": "CLEAR"
   }
  },
@@ -246,7 +246,7 @@
   "FXI": "international"
  },
  "conditions": {
-  "dayscore": 78.0,
+  "dayscore": 77.3,
   "verdict": "CLEAR",
   "regime": "NO_CLEAR",
   "regime_held_weeks": 1,
@@ -292,7 +292,7 @@
    {
     "t": "ECO",
     "name": "Okeanis Eco Tankers Corp.",
-    "score": 81,
+    "score": 82,
     "industry": "Marine shipping",
     "sector": "Transportation",
     "price": 89.93
@@ -308,7 +308,7 @@
    {
     "t": "CON",
     "name": "Concentra Group Holdings Parent, Inc.",
-    "score": 78,
+    "score": 77,
     "industry": "Medical/Nursing services",
     "sector": "Health services",
     "price": 45.61
@@ -359,7 +359,7 @@
     "flip": null,
     "call_wall": 55.0,
     "put_wall": 50.0,
-    "em": 0.9,
+    "em": 0.73,
     "regime": "green"
    }
   },
@@ -370,7 +370,7 @@
    "score": 67,
    "breakout": false,
    "entry": 66.17,
-   "stop": 61.33,
+   "stop": 64.35,
    "stop_atr": 61.33,
    "atr_pct": 2.44,
    "resistance": 63.19,
@@ -382,11 +382,17 @@
    "gates": [],
    "notes": [
     "industry leading (rank 3/120, +4.8% vs SPX over a month)",
-    "no dealer levels (no option chain on file)"
+    "stop raised to 64.35, just under the put wall 65.0 (was 61.33)"
    ],
    "rank_score": 72.0,
    "size_mult": 1.0,
-   "dealer": null
+   "dealer": {
+    "flip": null,
+    "call_wall": 70.0,
+    "put_wall": 65.0,
+    "em": 1.29,
+    "regime": "green"
+   }
   },
   {
    "t": "ARDT",
@@ -415,7 +421,7 @@
     "flip": null,
     "call_wall": 20.0,
     "put_wall": 17.5,
-    "em": 0.79,
+    "em": 1.13,
     "regime": "green"
    }
   },
@@ -426,7 +432,7 @@
    "score": 65,
    "breakout": false,
    "entry": 136.27,
-   "stop": 128.7,
+   "stop": 133.65,
    "stop_atr": 128.46,
    "atr_pct": 1.91,
    "resistance": 130.68,
@@ -438,15 +444,15 @@
    "gates": [],
    "notes": [
     "industry leading (rank 6/120, +4.4% vs SPX over a month)",
-    "stop raised to 128.7, just under the put wall 130.0 (was 128.46)"
+    "stop raised to 133.65, just under the put wall 135.0 (was 128.46)"
    ],
    "rank_score": 70.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 122.63,
+    "flip": 120.53,
     "call_wall": 140.0,
-    "put_wall": 130.0,
-    "em": 1.5,
+    "put_wall": 135.0,
+    "em": 1.41,
     "regime": "green"
    }
   },
@@ -457,7 +463,7 @@
    "score": 64,
    "breakout": false,
    "entry": 27.39,
-   "stop": 23.8,
+   "stop": 25.74,
    "stop_atr": 23.8,
    "atr_pct": 4.37,
    "resistance": 26.68,
@@ -471,15 +477,16 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 12/120, +2.2% vs SPX over a month)"
+    "industry leading (rank 12/120, +2.2% vs SPX over a month)",
+    "stop raised to 25.74, just under the put wall 26.0 (was 23.8)"
    ],
    "rank_score": 69.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 20.77,
-    "call_wall": 30.0,
-    "put_wall": 24.0,
-    "em": 0.9,
+    "flip": null,
+    "call_wall": 29.0,
+    "put_wall": 26.0,
+    "em": 0.73,
     "regime": "green"
    }
   },
@@ -509,10 +516,10 @@
    "rank_score": 68.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 221.29,
+    "flip": 224.27,
     "call_wall": 320.0,
     "put_wall": 310.0,
-    "em": 5.12,
+    "em": 4.51,
     "regime": "green"
    }
   },
@@ -542,7 +549,37 @@
     "flip": null,
     "call_wall": 40.0,
     "put_wall": 35.0,
-    "em": 1.04,
+    "em": 0.95,
+    "regime": "green"
+   }
+  },
+  {
+   "t": "MPLX",
+   "name": "MPLX LP",
+   "industry": "Oil & gas pipelines",
+   "score": 61,
+   "breakout": false,
+   "entry": 59.34,
+   "stop": 55.92,
+   "stop_atr": 55.92,
+   "atr_pct": 1.92,
+   "resistance": 58.87,
+   "chart": "neutral",
+   "patterns": [],
+   "sector": "Industrial services",
+   "industry_ok": true,
+   "sector_ok": false,
+   "gates": [],
+   "notes": [
+    "industry leading (rank 28/120, +2.8% vs SPX over a month)"
+   ],
+   "rank_score": 66.0,
+   "size_mult": 1.0,
+   "dealer": {
+    "flip": 55.16,
+    "call_wall": 60.0,
+    "put_wall": 55.0,
+    "em": 0.5,
     "regime": "green"
    }
   },
@@ -573,7 +610,7 @@
    "rank_score": 62.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 115.32,
+    "flip": 117.18,
     "call_wall": 180.0,
     "put_wall": 170.0,
     "em": 4.47,
@@ -598,37 +635,17 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry not leading (rank 32/120)",
-    "no dealer levels (no option chain on file)"
+    "industry not leading (rank 32/120)"
    ],
    "rank_score": 61.0,
    "size_mult": 1.0,
-   "dealer": null
-  },
-  {
-   "t": "SILA",
-   "name": "Sila Realty Trust, Inc.",
-   "industry": "Real estate investment trusts",
-   "score": 65,
-   "breakout": false,
-   "entry": 30.36,
-   "stop": 30.27,
-   "stop_atr": 30.27,
-   "atr_pct": 0.1,
-   "resistance": 30.31,
-   "chart": null,
-   "patterns": [],
-   "sector": "Finance",
-   "industry_ok": false,
-   "sector_ok": false,
-   "gates": [],
-   "notes": [
-    "industry not leading (rank 32/120)",
-    "no dealer levels (no option chain on file)"
-   ],
-   "rank_score": 60.0,
-   "size_mult": 1.0,
-   "dealer": null
+   "dealer": {
+    "flip": null,
+    "call_wall": 70.0,
+    "put_wall": 60.0,
+    "em": 2.55,
+    "regime": "green"
+   }
   },
   {
    "t": "TKO",
@@ -637,7 +654,7 @@
    "score": 63,
    "breakout": false,
    "entry": 227.05,
-   "stop": 217.8,
+   "stop": 206.96,
    "stop_atr": 206.96,
    "atr_pct": 2.95,
    "resistance": 214.21,
@@ -649,16 +666,15 @@
    "gates": [],
    "notes": [
     "industry leading (rank 6/120, +4.4% vs SPX over a month)",
-    "call wall 230.0 within one expected move above: capped upside",
-    "stop raised to 217.8, just under the put wall 220.0 (was 206.96)"
+    "call wall 230.0 within one expected move above: capped upside"
    ],
    "rank_score": 58.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 204.56,
+    "flip": 208.59,
     "call_wall": 230.0,
-    "put_wall": 220.0,
-    "em": 4.65,
+    "put_wall": 200.0,
+    "em": 4.38,
     "regime": "green"
    }
   },
@@ -669,7 +685,7 @@
    "score": 62,
    "breakout": false,
    "entry": 204.29,
-   "stop": 193.56,
+   "stop": 198.0,
    "stop_atr": 193.56,
    "atr_pct": 1.75,
    "resistance": 198.26,
@@ -680,15 +696,16 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry not leading (rank 32/120)"
+    "industry not leading (rank 32/120)",
+    "stop raised to 198.0, just under the put wall 200.0 (was 193.56)"
    ],
    "rank_score": 57.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 173.54,
+    "flip": 172.4,
     "call_wall": 210.0,
-    "put_wall": 190.0,
-    "em": 2.16,
+    "put_wall": 200.0,
+    "em": 3.46,
     "regime": "green"
    }
   },
@@ -718,11 +735,11 @@
    "rank_score": 56.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 80.69,
+    "flip": 68.75,
     "call_wall": 90.0,
     "put_wall": 80.0,
-    "em": 4.62,
-    "regime": "amber"
+    "em": 4.52,
+    "regime": "green"
    }
   },
   {
@@ -753,10 +770,10 @@
    "rank_score": 47.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 62.72,
+    "flip": 63.55,
     "call_wall": 70.0,
     "put_wall": 65.0,
-    "em": 1.67,
+    "em": 1.51,
     "regime": "green"
    }
   },
@@ -784,10 +801,10 @@
    "rank_score": 47.0,
    "size_mult": 1.0,
    "dealer": {
-    "flip": 248.51,
+    "flip": 245.01,
     "call_wall": 270.0,
     "put_wall": 250.0,
-    "em": 3.35,
+    "em": 3.24,
     "regime": "green"
    }
   }
@@ -802,13 +819,13 @@
    "exit_date": "2027-02-09",
    "max_loss_usd": 993.0,
    "credit": 5.12,
-   "ev_usd": 129.22,
-   "ev_pct": 0.1301,
-   "ev_cons_usd": 49.06,
-   "ev_cons_pct": 0.0494,
-   "ev_mkt_usd": -46.56,
-   "win": 0.752,
-   "net_delta": 3.9,
+   "ev_usd": 141.99,
+   "ev_pct": 0.143,
+   "ev_cons_usd": 64.42,
+   "ev_cons_pct": 0.0649,
+   "ev_mkt_usd": -29.12,
+   "win": 0.768,
+   "net_delta": 4.2,
    "spot": 123.42,
    "bias": "neutral",
    "cluster": "consumer",
@@ -830,13 +847,13 @@
    "exit_date": "2027-01-19",
    "max_loss_usd": 1380.0,
    "credit": 6.22,
-   "ev_usd": 69.71,
-   "ev_pct": 0.0505,
-   "ev_cons_usd": 47.49,
-   "ev_cons_pct": 0.0344,
-   "ev_mkt_usd": 36.76,
+   "ev_usd": 85.02,
+   "ev_pct": 0.0616,
+   "ev_cons_usd": 63.09,
+   "ev_cons_pct": 0.0457,
+   "ev_mkt_usd": 52.41,
    "win": 0.66,
-   "net_delta": -29.9,
+   "net_delta": -30.6,
    "spot": 345.53,
    "bias": "bearish",
    "cluster": "semis & tech",
@@ -845,21 +862,37 @@
     "CPI 01-13"
    ],
    "sized": {
-    "15000": {
-     "label": "Jan29 \u2212355C +365C \u00b7 2.67",
+    "10000": {
+     "label": "Jan22 \u2212355C +360C \u00b7 1.33",
      "structure": "CCS",
-     "expiry": "2027-01-29",
+     "expiry": "2027-01-22",
      "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 736.0,
-     "credit": 2.67,
-     "ev_usd": -18.95,
-     "ev_pct": -0.0257,
-     "ev_cons_usd": -31.17,
-     "ev_cons_pct": -0.0424,
-     "ev_mkt_usd": -37.04,
-     "win": 0.623,
-     "net_delta": -15.0
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 369.0,
+     "credit": 1.33,
+     "ev_usd": -10.06,
+     "ev_pct": -0.0273,
+     "ev_cons_usd": -15.82,
+     "ev_cons_pct": -0.0429,
+     "ev_mkt_usd": -10.09,
+     "win": 0.613,
+     "net_delta": -9.8
+    },
+    "15000": {
+     "label": "Jan22 \u2212350C +360C \u00b7 3.30",
+     "structure": "CCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 673.0,
+     "credit": 3.3,
+     "ev_usd": 12.97,
+     "ev_pct": 0.0193,
+     "ev_cons_usd": 3.51,
+     "ev_cons_pct": 0.0052,
+     "ev_mkt_usd": 12.91,
+     "win": 0.613,
+     "net_delta": -20.8
     }
    },
    "alts": [
@@ -871,13 +904,13 @@
      "exit_date": "2027-01-19",
      "max_loss_usd": 984.0,
      "credit": 5.18,
-     "ev_usd": 40.31,
-     "ev_pct": 0.041,
-     "ev_cons_usd": 25.57,
-     "ev_cons_pct": 0.026,
-     "ev_mkt_usd": 18.51,
+     "ev_usd": 50.59,
+     "ev_pct": 0.0514,
+     "ev_cons_usd": 35.9,
+     "ev_cons_pct": 0.0365,
+     "ev_mkt_usd": 28.82,
      "win": 0.632,
-     "net_delta": -23.9
+     "net_delta": -24.6
     },
     {
      "label": "Jan22 \u2212350C +365C \u00b7 4.34",
@@ -887,58 +920,29 @@
      "exit_date": "2027-01-12",
      "max_loss_usd": 1069.0,
      "credit": 4.34,
-     "ev_usd": 17.83,
-     "ev_pct": 0.0167,
-     "ev_cons_usd": 1.12,
-     "ev_cons_pct": 0.001,
-     "ev_mkt_usd": 17.74,
-     "win": 0.632,
-     "net_delta": -27.5
-    }
-   ]
-  },
-  {
-   "t": "CRM",
-   "label": "Feb19 \u2212165C +180C \u00b7 3.86",
-   "structure": "CCS",
-   "expiry": "2027-02-19",
-   "expiry_type": "monthly",
-   "exit_date": "2027-02-09",
-   "max_loss_usd": 1117.0,
-   "credit": 3.86,
-   "ev_usd": 36.9,
-   "ev_pct": 0.033,
-   "ev_cons_usd": 36.9,
-   "ev_cons_pct": 0.033,
-   "ev_mkt_usd": 9.22,
-   "win": 0.687,
-   "net_delta": -19.7,
-   "spot": 156.29,
-   "bias": "bearish",
-   "cluster": "semis & tech",
-   "events": [
-    "NFP 01-08",
-    "CPI 01-13",
-    "FOMC 01-27",
-    "NFP 02-05"
-   ],
-   "sized": {},
-   "alts": [
-    {
-     "label": "Jan29 \u2212160C +175C \u00b7 4.08",
-     "structure": "CCS",
-     "expiry": "2027-01-29",
-     "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 1095.0,
-     "credit": 4.08,
-     "ev_usd": 9.66,
-     "ev_pct": 0.0088,
-     "ev_cons_usd": 9.66,
-     "ev_cons_pct": 0.0088,
-     "ev_mkt_usd": -4.75,
+     "ev_usd": 34.17,
+     "ev_pct": 0.032,
+     "ev_cons_usd": 17.81,
+     "ev_cons_pct": 0.0167,
+     "ev_mkt_usd": 34.08,
      "win": 0.642,
-     "net_delta": -26.6
+     "net_delta": -28.3
+    },
+    {
+     "label": "Jan22 \u2212350C +360C \u00b7 3.30",
+     "structure": "CCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 673.0,
+     "credit": 3.3,
+     "ev_usd": 12.97,
+     "ev_pct": 0.0193,
+     "ev_cons_usd": 3.51,
+     "ev_cons_pct": 0.0052,
+     "ev_mkt_usd": 12.91,
+     "win": 0.613,
+     "net_delta": -20.8
     }
    ]
   },
@@ -951,13 +955,13 @@
    "exit_date": "2027-01-12",
    "max_loss_usd": 593.0,
    "credit": 2.1,
-   "ev_usd": 19.06,
-   "ev_pct": 0.0321,
-   "ev_cons_usd": 14.97,
-   "ev_cons_pct": 0.0252,
-   "ev_mkt_usd": -19.94,
-   "win": 0.642,
-   "net_delta": 29.5,
+   "ev_usd": 25.93,
+   "ev_pct": 0.0437,
+   "ev_cons_usd": 22.25,
+   "ev_cons_pct": 0.0375,
+   "ev_mkt_usd": -9.91,
+   "win": 0.651,
+   "net_delta": 30.4,
    "spot": 65.5,
    "bias": "bullish",
    "cluster": "consumer",
@@ -973,29 +977,29 @@
      "exit_date": "2027-01-12",
      "max_loss_usd": 220.0,
      "credit": 0.83,
-     "ev_usd": 3.44,
-     "ev_pct": 0.0156,
-     "ev_cons_usd": 1.78,
-     "ev_cons_pct": 0.0081,
-     "ev_mkt_usd": -11.99,
-     "win": 0.623,
-     "net_delta": 11.8
+     "ev_usd": 6.26,
+     "ev_pct": 0.0285,
+     "ev_cons_usd": 4.74,
+     "ev_cons_pct": 0.0215,
+     "ev_mkt_usd": -8.1,
+     "win": 0.632,
+     "net_delta": 12.2
     },
     "10000": {
-     "label": "Jan29 \u221263P +56P \u00b7 1.76",
+     "label": "Jan22 \u221262P +58P \u00b7 1.03",
      "structure": "PCS",
-     "expiry": "2027-01-29",
+     "expiry": "2027-01-22",
      "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 526.0,
-     "credit": 1.76,
-     "ev_usd": 16.79,
-     "ev_pct": 0.0319,
-     "ev_cons_usd": 12.14,
-     "ev_cons_pct": 0.0231,
-     "ev_mkt_usd": -21.23,
-     "win": 0.651,
-     "net_delta": 23.9
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 300.0,
+     "credit": 1.03,
+     "ev_usd": 13.07,
+     "ev_pct": 0.0436,
+     "ev_cons_usd": 11.02,
+     "ev_cons_pct": 0.0367,
+     "ev_mkt_usd": -6.58,
+     "win": 0.66,
+     "net_delta": 15.5
     }
    },
    "alts": [
@@ -1007,29 +1011,29 @@
      "exit_date": "2027-01-12",
      "max_loss_usd": 300.0,
      "credit": 1.03,
-     "ev_usd": 9.25,
-     "ev_pct": 0.0308,
-     "ev_cons_usd": 6.99,
-     "ev_cons_pct": 0.0233,
-     "ev_mkt_usd": -11.97,
-     "win": 0.642,
-     "net_delta": 15.1
+     "ev_usd": 13.07,
+     "ev_pct": 0.0436,
+     "ev_cons_usd": 11.02,
+     "ev_cons_pct": 0.0367,
+     "ev_mkt_usd": -6.58,
+     "win": 0.66,
+     "net_delta": 15.5
     },
     {
-     "label": "Jan29 \u221263P +56P \u00b7 1.76",
+     "label": "Jan22 \u221263P +57P \u00b7 1.53",
      "structure": "PCS",
-     "expiry": "2027-01-29",
+     "expiry": "2027-01-22",
      "expiry_type": "weekly",
-     "exit_date": "2027-01-19",
-     "max_loss_usd": 526.0,
-     "credit": 1.76,
-     "ev_usd": 16.79,
-     "ev_pct": 0.0319,
-     "ev_cons_usd": 12.14,
-     "ev_cons_pct": 0.0231,
-     "ev_mkt_usd": -21.23,
-     "win": 0.651,
-     "net_delta": 23.9
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 450.0,
+     "credit": 1.53,
+     "ev_usd": 18.76,
+     "ev_pct": 0.0417,
+     "ev_cons_usd": 15.8,
+     "ev_cons_pct": 0.0351,
+     "ev_mkt_usd": -9.83,
+     "win": 0.66,
+     "net_delta": 23.0
     },
     {
      "label": "Jan22 \u221264P +57P \u00b7 1.96",
@@ -1039,56 +1043,109 @@
      "exit_date": "2027-01-12",
      "max_loss_usd": 506.0,
      "credit": 1.96,
-     "ev_usd": 14.97,
-     "ev_pct": 0.0296,
-     "ev_cons_usd": 11.41,
-     "ev_cons_pct": 0.0225,
-     "ev_mkt_usd": -18.6,
-     "win": 0.623,
-     "net_delta": 26.9
+     "ev_usd": 20.99,
+     "ev_pct": 0.0415,
+     "ev_cons_usd": 17.76,
+     "ev_cons_pct": 0.0351,
+     "ev_mkt_usd": -10.05,
+     "win": 0.642,
+     "net_delta": 27.9
     },
     {
-     "label": "Jan29 \u221263P +57P \u00b7 1.62",
+     "label": "Jan29 \u221263P +56P \u00b7 1.76",
      "structure": "PCS",
      "expiry": "2027-01-29",
      "expiry_type": "weekly",
      "exit_date": "2027-01-19",
-     "max_loss_usd": 441.0,
-     "credit": 1.62,
-     "ev_usd": 12.98,
-     "ev_pct": 0.0294,
-     "ev_cons_usd": 9.01,
-     "ev_cons_pct": 0.0204,
-     "ev_mkt_usd": -19.11,
-     "win": 0.642,
-     "net_delta": 21.4
+     "max_loss_usd": 526.0,
+     "credit": 1.76,
+     "ev_usd": 22.42,
+     "ev_pct": 0.0426,
+     "ev_cons_usd": 18.04,
+     "ev_cons_pct": 0.0343,
+     "ev_mkt_usd": -13.91,
+     "win": 0.669,
+     "net_delta": 24.5
     }
    ]
   },
   {
-   "t": "KO",
-   "label": "Jan22 \u221295C +100C \u00b7 1.27",
+   "t": "CRM",
+   "label": "Feb19 \u2212165C +180C \u00b7 3.86",
    "structure": "CCS",
-   "expiry": "2027-01-22",
-   "expiry_type": "weekly",
-   "exit_date": "2027-01-12",
-   "max_loss_usd": 375.0,
-   "credit": 1.27,
-   "ev_usd": 7.85,
-   "ev_pct": 0.0209,
-   "ev_cons_usd": -1.31,
-   "ev_cons_pct": -0.0035,
-   "ev_mkt_usd": 3.06,
-   "win": 0.642,
-   "net_delta": -33.2,
-   "spot": 94.07,
+   "expiry": "2027-02-19",
+   "expiry_type": "monthly",
+   "exit_date": "2027-02-09",
+   "max_loss_usd": 1117.0,
+   "credit": 3.86,
+   "ev_usd": 44.07,
+   "ev_pct": 0.0395,
+   "ev_cons_usd": 44.07,
+   "ev_cons_pct": 0.0395,
+   "ev_mkt_usd": 16.2,
+   "win": 0.696,
+   "net_delta": -20.0,
+   "spot": 156.29,
    "bias": "bearish",
-   "cluster": "consumer",
+   "cluster": "semis & tech",
    "events": [
-    "NFP 01-08"
+    "NFP 01-08",
+    "CPI 01-13",
+    "FOMC 01-27",
+    "NFP 02-05"
    ],
-   "sized": {},
-   "alts": []
+   "sized": {
+    "15000": {
+     "label": "Jan22 \u2212160C +170C \u00b7 2.86",
+     "structure": "CCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 716.0,
+     "credit": 2.86,
+     "ev_usd": 0.48,
+     "ev_pct": 0.0007,
+     "ev_cons_usd": 0.48,
+     "ev_cons_pct": 0.0007,
+     "ev_mkt_usd": -4.14,
+     "win": 0.613,
+     "net_delta": -22.3
+    }
+   },
+   "alts": [
+    {
+     "label": "Jan29 \u2212160C +175C \u00b7 4.08",
+     "structure": "CCS",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 1095.0,
+     "credit": 4.08,
+     "ev_usd": 20.67,
+     "ev_pct": 0.0189,
+     "ev_cons_usd": 20.67,
+     "ev_cons_pct": 0.0189,
+     "ev_mkt_usd": 6.38,
+     "win": 0.642,
+     "net_delta": -27.4
+    },
+    {
+     "label": "Jan22 \u2212160C +170C \u00b7 2.86",
+     "structure": "CCS",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 716.0,
+     "credit": 2.86,
+     "ev_usd": 0.48,
+     "ev_pct": 0.0007,
+     "ev_cons_usd": 0.48,
+     "ev_cons_pct": 0.0007,
+     "ev_mkt_usd": -4.14,
+     "win": 0.613,
+     "net_delta": -22.3
+    }
+   ]
   },
   {
    "t": "BAC",
@@ -1099,13 +1156,13 @@
    "exit_date": "2027-01-12",
    "max_loss_usd": 152.0,
    "credit": 0.5,
-   "ev_usd": 2.85,
-   "ev_pct": 0.0187,
-   "ev_cons_usd": 2.85,
-   "ev_cons_pct": 0.0187,
-   "ev_mkt_usd": -3.41,
-   "win": 0.651,
-   "net_delta": -17.3,
+   "ev_usd": 4.84,
+   "ev_pct": 0.0318,
+   "ev_cons_usd": 4.84,
+   "ev_cons_pct": 0.0318,
+   "ev_mkt_usd": -1.13,
+   "win": 0.66,
+   "net_delta": -17.8,
    "spot": 47.46,
    "bias": "bearish",
    "cluster": "financials",
@@ -1116,96 +1173,187 @@
    "alts": []
   },
   {
-   "t": "WFC",
-   "label": "Jan22 \u221281C +86C \u00b7 1.45",
+   "t": "MSFT",
+   "label": "IC Jan29 435/490 \u00b130 \u00b7 42%",
+   "structure": "IC",
+   "expiry": "2027-01-29",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-19",
+   "max_loss_usd": 1751.0,
+   "credit": 12.54,
+   "ev_usd": 38.3,
+   "ev_pct": 0.0219,
+   "ev_cons_usd": 38.3,
+   "ev_cons_pct": 0.0219,
+   "ev_mkt_usd": -44.89,
+   "win": 0.624,
+   "net_delta": -3.6,
+   "spot": 465.2,
+   "bias": "neutral",
+   "cluster": "semis & tech",
+   "events": [
+    "NFP 01-08",
+    "CPI 01-13"
+   ],
+   "sized": {
+    "15000": {
+     "label": "IC Jan22 450/480 \u00b115 \u00b7 46%",
+     "structure": "IC",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-04",
+     "max_loss_usd": 808.0,
+     "credit": 6.97,
+     "ev_usd": -166.14,
+     "ev_pct": -0.2056,
+     "ev_cons_usd": -166.14,
+     "ev_cons_pct": -0.2056,
+     "ev_mkt_usd": -122.74,
+     "win": 0.0,
+     "net_delta": -1.6
+    }
+   },
+   "alts": [
+    {
+     "label": "IC Jan29 440/490 \u00b130 \u00b7 44%",
+     "structure": "IC",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 1696.0,
+     "credit": 13.09,
+     "ev_usd": 11.77,
+     "ev_pct": 0.0069,
+     "ev_cons_usd": 11.77,
+     "ev_cons_pct": 0.0069,
+     "ev_mkt_usd": -70.93,
+     "win": 0.605,
+     "net_delta": -2.5
+    },
+    {
+     "label": "IC Jan29 445/490 \u00b130 \u00b7 46%",
+     "structure": "IC",
+     "expiry": "2027-01-29",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-19",
+     "max_loss_usd": 1610.0,
+     "credit": 13.95,
+     "ev_usd": 4.68,
+     "ev_pct": 0.0029,
+     "ev_cons_usd": 4.68,
+     "ev_cons_pct": 0.0029,
+     "ev_mkt_usd": -76.35,
+     "win": 0.597,
+     "net_delta": -1.0
+    }
+   ]
+  },
+  {
+   "t": "XOM",
+   "label": "Jan29 \u2212165C +170C \u00b7 1.27",
+   "structure": "CCS",
+   "expiry": "2027-01-29",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-19",
+   "max_loss_usd": 376.0,
+   "credit": 1.27,
+   "ev_usd": 5.15,
+   "ev_pct": 0.0137,
+   "ev_cons_usd": -5.71,
+   "ev_cons_pct": -0.0152,
+   "ev_mkt_usd": -9.13,
+   "win": 0.651,
+   "net_delta": -13.5,
+   "spot": 159.39,
+   "bias": "bearish",
+   "cluster": "energy",
+   "events": [
+    "NFP 01-08",
+    "CPI 01-13"
+   ],
+   "sized": {},
+   "alts": []
+  },
+  {
+   "t": "NOW",
+   "label": "Jan22 \u221282C +91C \u00b7 2.30",
    "structure": "CCS",
    "expiry": "2027-01-22",
    "expiry_type": "weekly",
    "exit_date": "2027-01-12",
-   "max_loss_usd": 358.0,
-   "credit": 1.45,
-   "ev_usd": 2.88,
-   "ev_pct": 0.008,
-   "ev_cons_usd": 2.88,
-   "ev_cons_pct": 0.008,
-   "ev_mkt_usd": -4.54,
-   "win": 0.613,
-   "net_delta": -26.8,
-   "spot": 79.84,
+   "max_loss_usd": 673.0,
+   "credit": 2.3,
+   "ev_usd": 3.75,
+   "ev_pct": 0.0056,
+   "ev_cons_usd": 3.58,
+   "ev_cons_pct": 0.0053,
+   "ev_mkt_usd": -0.22,
+   "win": 0.632,
+   "net_delta": -29.0,
+   "spot": 79.91,
    "bias": "bearish",
-   "cluster": "financials",
-   "events": [
-    "NFP 01-08"
-   ],
-   "sized": {},
-   "alts": []
-  },
-  {
-   "t": "ABNB",
-   "label": "IC Feb19 175/200 \u00b120 \u00b7 40%",
-   "structure": "IC",
-   "expiry": "2027-02-19",
-   "expiry_type": "monthly",
-   "exit_date": "2027-02-09",
-   "max_loss_usd": 1214.0,
-   "credit": 7.91,
-   "ev_usd": 6.97,
-   "ev_pct": 0.0057,
-   "ev_cons_usd": -12.96,
-   "ev_cons_pct": -0.0107,
-   "ev_mkt_usd": -73.3,
-   "win": 0.608,
-   "net_delta": 1.1,
-   "spot": 184.62,
-   "bias": "neutral",
-   "cluster": "consumer",
-   "events": [
-    "NFP 01-08",
-    "CPI 01-13",
-    "FOMC 01-27",
-    "NFP 02-05"
-   ],
-   "sized": {},
-   "alts": []
-  },
-  {
-   "t": "PG",
-   "label": "Jan22 \u2212175P +165P \u00b7 2.53",
-   "structure": "PCS",
-   "expiry": "2027-01-22",
-   "expiry_type": "weekly",
-   "exit_date": "2027-01-12",
-   "max_loss_usd": 749.0,
-   "credit": 2.53,
-   "ev_usd": 2.52,
-   "ev_pct": 0.0034,
-   "ev_cons_usd": -17.4,
-   "ev_cons_pct": -0.0232,
-   "ev_mkt_usd": -54.49,
-   "win": 0.594,
-   "net_delta": 28.5,
-   "spot": 176.49,
-   "bias": "bullish",
-   "cluster": "other: PG",
+   "cluster": "semis & tech",
    "events": [
     "NFP 01-08"
    ],
    "sized": {
     "10000": {
-     "label": "Jan22 \u2212172.5P +167.5P \u00b7 1.26",
-     "structure": "PCS",
+     "label": "Jan22 \u221282C +89C \u00b7 1.98",
+     "structure": "CCS",
      "expiry": "2027-01-22",
      "expiry_type": "weekly",
      "exit_date": "2027-01-12",
-     "max_loss_usd": 376.0,
-     "credit": 1.26,
-     "ev_usd": 1.04,
-     "ev_pct": 0.0028,
-     "ev_cons_usd": -10.02,
-     "ev_cons_pct": -0.0266,
-     "ev_mkt_usd": -30.13,
-     "win": 0.604,
-     "net_delta": 14.8
+     "max_loss_usd": 504.0,
+     "credit": 1.98,
+     "ev_usd": -1.86,
+     "ev_pct": -0.0037,
+     "ev_cons_usd": -1.99,
+     "ev_cons_pct": -0.0039,
+     "ev_mkt_usd": -4.74,
+     "win": 0.613,
+     "net_delta": -24.5
+    }
+   },
+   "alts": []
+  },
+  {
+   "t": "UBER",
+   "label": "IC Jan22 60/64 \u00b15 \u00b7 38%",
+   "structure": "IC",
+   "expiry": "2027-01-22",
+   "expiry_type": "weekly",
+   "exit_date": "2027-01-12",
+   "max_loss_usd": 314.0,
+   "credit": 1.91,
+   "ev_usd": 0.48,
+   "ev_pct": 0.0015,
+   "ev_cons_usd": -6.58,
+   "ev_cons_pct": -0.021,
+   "ev_mkt_usd": -11.33,
+   "win": 0.627,
+   "net_delta": 3.0,
+   "spot": 61.52,
+   "bias": "neutral",
+   "cluster": "consumer",
+   "events": [
+    "NFP 01-08"
+   ],
+   "sized": {
+    "5000": {
+     "label": "IC Jan22 60/64 \u00b13 \u00b7 48%",
+     "structure": "IC",
+     "expiry": "2027-01-22",
+     "expiry_type": "weekly",
+     "exit_date": "2027-01-12",
+     "max_loss_usd": 162.0,
+     "credit": 1.43,
+     "ev_usd": -8.19,
+     "ev_pct": -0.0506,
+     "ev_cons_usd": -12.4,
+     "ev_cons_pct": -0.0765,
+     "ev_mkt_usd": -15.21,
+     "win": 0.572,
+     "net_delta": 1.4
     }
    },
    "alts": []

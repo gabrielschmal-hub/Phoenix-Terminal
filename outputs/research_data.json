@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25 06:06 UTC",
+ "asof": "2026-12-28 05:57 UTC",
  "tickers": {
   "ATEN": {
    "profile": {
@@ -24,7 +24,7 @@
    },
    "range52": {
     "low": 16.8,
-    "high": 47.6179
+    "high": 47.62
    },
    "pe": 71.953125,
    "financials": [],
@@ -39,44 +39,6 @@
     "next_date": "2027-02-03"
    }
   },
-  "WSR": {
-   "profile": {
-    "name": "Whitestone REIT",
-    "exchange": "NYQ",
-    "sector": "Real Estate",
-    "industry": "REIT - Retail",
-    "summary": "Whitestone REIT is a community-centered real estate investment trust (REIT) that acquires, owns, operates, and develops open-air, retail centers located in some of the fastest growing markets in the country: Phoenix, Austin, Dallas-Fort Worth, Houston and San Antonio. The firm's centers are convenience focused on merchandised with a mix of service-oriented tenants providing food (restaurants and grocers), self-care (health and fitness), services (financial and logistics), education and entertainment to the surrounding communities. The Company believes its strong community connections and deep tenant relationships are key to the success of its current centers and its acquisition strategy. Whitestone REIT was incorporated in 1998 in Maryland, USA. As of July 14, 2026, Whitestone REIT operates as a subsidiary of Ares Real Estate Management Holdings, LLC.",
-    "country": "United States",
-    "employees": 70,
-    "website": "https://www.whitestonereit.com",
-    "forward_pe": 42.38839,
-    "div_yield": 0.03,
-    "recommendation": "none",
-    "target_mean": 19.0
-   },
-   "quote": {
-    "last": 18.99,
-    "prev": 18.97,
-    "mcap_B": 0.99,
-    "volume": 572549
-   },
-   "range52": {
-    "low": 11.4307,
-    "high": 19.1
-   },
-   "pe": 19.78125,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 1,
-    "hold": 8,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "[]"
-   }
-  },
   "RLAY": {
    "profile": {
     "name": "Relay Therapeutics, Inc.",
@@ -87,7 +49,7 @@
     "country": "United States",
     "employees": 218,
     "website": "https://www.relaytx.com",
-    "forward_pe": -16.489851,
+    "forward_pe": -16.595102,
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 32.91667
@@ -163,7 +125,7 @@
     "country": "United States",
     "employees": 156000,
     "website": "https://www.gm.com",
-    "forward_pe": 6.157758,
+    "forward_pe": 6.204172,
     "div_yield": 0.79,
     "recommendation": "buy",
     "target_mean": 103.33333
@@ -178,7 +140,7 @@
     "low": 70.43,
     "high": 93.7
    },
-   "pe": 19.671675,
+   "pe": 20.05908,
    "financials": [],
    "ratings": {
     "strong_buy": 7,
@@ -201,7 +163,7 @@
     "country": "United States",
     "employees": 761,
     "website": "https://caredx.com",
-    "forward_pe": 53.233433,
+    "forward_pe": 53.743088,
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 100.44444
@@ -216,7 +178,7 @@
     "low": 15.56,
     "high": 93.525
    },
-   "pe": 37.55909,
+   "pe": 34.86498,
    "financials": [],
    "ratings": {
     "strong_buy": 1,
@@ -337,6 +299,44 @@
     "next_date": "2027-02-23"
    }
   },
+  "ARDT": {
+   "profile": {
+    "name": "Ardent Health, Inc.",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "summary": "Ardent Health, Inc. owns and operates a network of hospitals and clinics that provides healthcare services in the United States. The company offers general and specialty services, including internal medicine, general surgery, cardiology, oncology, orthopedics, women's services, neurology, urology, and emergency services within inpatient and ambulatory care settings. It also operates a network of ambulatory facilities and telehealth services, including primary care and specialty care clinics, ambulatory surgery centers, urgent care centers, free-standing emergency departments, and diagnostic imaging centers. The company operates acute care hospitals, including rehabilitation hospitals and surgical hospitals. Ardent Health, Inc. was formerly known as Ardent Health Partners, Inc. and changed its name to Ardent Health, Inc. in June 2025. The company was founded in 2001 and is based in Brentwood, Tennessee. Ardent Health, Inc. is a subsidiary of EGI-AM Investments, L.L.C.",
+    "country": "United States",
+    "employees": 19500,
+    "website": "https://www.ardenthealth.com",
+    "forward_pe": 12.997119,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 18.875
+   },
+   "quote": {
+    "last": 18.04,
+    "prev": 17.94,
+    "mcap_B": 2.52,
+    "volume": 248399
+   },
+   "range52": {
+    "low": 7.71,
+    "high": 18.57
+   },
+   "pe": 17.514565,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 7,
+    "hold": 3,
+    "sell": 1,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-03-03"
+   }
+  },
   "VSTS": {
    "profile": {
     "name": "Vestis Corporation",
@@ -375,44 +375,6 @@
     "next_date": "2027-01-28"
    }
   },
-  "ARDT": {
-   "profile": {
-    "name": "Ardent Health, Inc.",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Care Facilities",
-    "summary": "Ardent Health, Inc. owns and operates a network of hospitals and clinics that provides healthcare services in the United States. The company offers general and specialty services, including internal medicine, general surgery, cardiology, oncology, orthopedics, women's services, neurology, urology, and emergency services within inpatient and ambulatory care settings. It also operates a network of ambulatory facilities and telehealth services, including primary care and specialty care clinics, ambulatory surgery centers, urgent care centers, free-standing emergency departments, and diagnostic imaging centers. The company operates acute care hospitals, including rehabilitation hospitals and surgical hospitals. Ardent Health, Inc. was formerly known as Ardent Health Partners, Inc. and changed its name to Ardent Health, Inc. in June 2025. The company was founded in 2001 and is based in Brentwood, Tennessee. Ardent Health, Inc. is a subsidiary of EGI-AM Investments, L.L.C.",
-    "country": "United States",
-    "employees": 19500,
-    "website": "https://www.ardenthealth.com",
-    "forward_pe": 13.053547,
-    "div_yield": 0.0,
-    "recommendation": "buy",
-    "target_mean": 18.875
-   },
-   "quote": {
-    "last": 18.04,
-    "prev": 17.94,
-    "mcap_B": 2.52,
-    "volume": 248399
-   },
-   "range52": {
-    "low": 7.71,
-    "high": 18.57
-   },
-   "pe": 17.686275,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 1,
-    "buy": 7,
-    "hold": 3,
-    "sell": 1,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-03-03"
-   }
-  },
   "HNGE": {
    "profile": {
     "name": "Hinge Health, Inc.",
@@ -436,9 +398,9 @@
    },
    "range52": {
     "low": 30.08,
-    "high": 133.8999
+    "high": 133.97
    },
-   "pe": 35.571815,
+   "pe": 32.65174,
    "financials": [],
    "ratings": {
     "strong_buy": 7,
@@ -451,44 +413,6 @@
     "next_date": "2027-02-09"
    }
   },
-  "CON": {
-   "profile": {
-    "name": "Concentra Group Holdings Parent, Inc.",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Care Facilities",
-    "summary": "Concentra Group Holdings Parent, Inc. provides occupational health services in the United States. The company operates in three segments: Occupational Health centers, Onsite health clinics, and Other business. It offers occupational health services, including workers compensation, employer, and consumer health services; and employer-sponsored primary care services at workplace, including mobile health and episodic specialty testing services. It also operates Concentra Telemed, a telemedicine platform for the treatment of work-related injuries and illnesses; Concentra Pharmacy for distributing repackaged medications; and Concentra Medical Compliance Administration, a third-party administrator that helps to manage abuse testing programs for employers with regulated or non-regulated workforces. In addition, the company provides injury care, primary care, urgent care, preventive care, clinical testing, physical examinations and evaluations, drug and alcohol screenings, clinical testing, vaccinations and other preventive care, and a range of consultative services designed to protect employees from workplace hazards. The company was founded in 1979 and is based in Addison, Texas.",
-    "country": "United States",
-    "employees": 9967,
-    "website": "https://www.concentra.com",
-    "forward_pe": 23.90624,
-    "div_yield": 0.55,
-    "recommendation": "strong_buy",
-    "target_mean": 48.8
-   },
-   "quote": {
-    "last": 45.61,
-    "prev": 45.49,
-    "mcap_B": 5.73,
-    "volume": 213968
-   },
-   "range52": {
-    "low": 19.049,
-    "high": 45.8678
-   },
-   "pe": 26.988165,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 9,
-    "hold": 0,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-25"
-   }
-  },
   "NAVN": {
    "profile": {
     "name": "Navan, Inc.",
@@ -499,7 +423,7 @@
     "country": "United States",
     "employees": 3700,
     "website": "https://navan.com",
-    "forward_pe": 81.18979,
+    "forward_pe": 65.50874,
     "div_yield": 0.0,
     "recommendation": "strong_buy",
     "target_mean": 39.26667
@@ -590,7 +514,7 @@
     "low": 36.87,
     "high": 73.75
    },
-   "pe": 49.099293,
+   "pe": 48.41259,
    "financials": [],
    "ratings": {
     "strong_buy": 3,
@@ -601,6 +525,44 @@
    },
    "earnings": {
     "next_date": "2027-02-26"
+   }
+  },
+  "CON": {
+   "profile": {
+    "name": "Concentra Group Holdings Parent, Inc.",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "summary": "Concentra Group Holdings Parent, Inc. provides occupational health services in the United States. The company operates in three segments: Occupational Health centers, Onsite health clinics, and Other business. It offers occupational health services, including workers compensation, employer, and consumer health services; and employer-sponsored primary care services at workplace, including mobile health and episodic specialty testing services. It also operates Concentra Telemed, a telemedicine platform for the treatment of work-related injuries and illnesses; Concentra Pharmacy for distributing repackaged medications; and Concentra Medical Compliance Administration, a third-party administrator that helps to manage abuse testing programs for employers with regulated or non-regulated workforces. In addition, the company provides injury care, primary care, urgent care, preventive care, clinical testing, physical examinations and evaluations, drug and alcohol screenings, clinical testing, vaccinations and other preventive care, and a range of consultative services designed to protect employees from workplace hazards. The company was founded in 1979 and is based in Addison, Texas.",
+    "country": "United States",
+    "employees": 9967,
+    "website": "https://www.concentra.com",
+    "forward_pe": 23.90624,
+    "div_yield": 0.55,
+    "recommendation": "strong_buy",
+    "target_mean": 48.8
+   },
+   "quote": {
+    "last": 45.61,
+    "prev": 45.49,
+    "mcap_B": 5.73,
+    "volume": 213968
+   },
+   "range52": {
+    "low": 19.049,
+    "high": 45.868
+   },
+   "pe": 26.988165,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 9,
+    "hold": 0,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
    }
   },
   "PRCH": {
@@ -803,7 +765,7 @@
     "country": "United States",
     "employees": 11800,
     "website": "https://www.corpay.com",
-    "forward_pe": 14.757551,
+    "forward_pe": 14.789025,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 515.94446
@@ -818,7 +780,7 @@
     "low": 281.16,
     "high": 479.53
    },
-   "pe": 25.575775,
+   "pe": 25.885101,
    "financials": [],
    "ratings": {
     "strong_buy": 6,
@@ -894,7 +856,7 @@
     "low": 10.82,
     "high": 33.9
    },
-   "pe": 27.04878,
+   "pe": 27.724998,
    "financials": [],
    "ratings": {
     "strong_buy": 3,
@@ -1059,44 +1021,6 @@
     "next_date": "2027-03-11"
    }
   },
-  "XERS": {
-   "profile": {
-    "name": "Xeris Biopharma Holdings, Inc.",
-    "exchange": "NMS",
-    "sector": "Healthcare",
-    "industry": "Drug Manufacturers - Specialty & Generic",
-    "summary": "Xeris Biopharma Holdings, Inc., a commercial-stage biopharmaceutical company, engages in developing and commercializing therapies for chronic endocrine and neurological diseases in Illinois. It offers Gvoke, a ready-to-use liquid-stable glucagon for the treatment of severe hypoglycemia in pediatric and adult patients; Keveyis, a therapy for the treatment of hyperkalemic, hypokalemic, and related variants of primary periodic paralysis; and Recorlev, a cortisol synthesis inhibitor for the treatment of endogenous hypercortisolemia in adult patients with Cushing's syndrome. It is also developing XP-8121, a once-weekly subcutaneous injection of levothyroxine that is in phase 3 clinical trial for the treatment of hypothyroidism. The company was incorporated in 2005 and is headquartered in Chicago, Illinois.",
-    "country": "United States",
-    "employees": 435,
-    "website": "https://www.xerispharma.com",
-    "forward_pe": 76.061905,
-    "div_yield": 0.0,
-    "recommendation": "strong_buy",
-    "target_mean": 18.71429
-   },
-   "quote": {
-    "last": 20.79,
-    "prev": 20.84,
-    "mcap_B": 3.8,
-    "volume": 845247
-   },
-   "range52": {
-    "low": 5.25,
-    "high": 21.31
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 1,
-    "buy": 5,
-    "hold": 1,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-03-04"
-   }
-  },
   "IDT": {
    "profile": {
     "name": "IDT Corporation",
@@ -1107,7 +1031,7 @@
     "country": "United States",
     "employees": 1965,
     "website": "https://www.idt.net",
-    "forward_pe": 17.652468,
+    "forward_pe": 16.505241,
     "div_yield": 0.36,
     "recommendation": "none",
     "target_mean": 87.0
@@ -1122,7 +1046,7 @@
     "low": 46.48,
     "high": 84.56
    },
-   "pe": 22.754335,
+   "pe": 21.336044,
    "financials": [],
    "ratings": {
     "strong_buy": 0,
@@ -1317,12 +1241,88 @@
    "ratings": {
     "strong_buy": 6,
     "buy": 13,
-    "hold": 3,
+    "hold": 2,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-09"
+   }
+  },
+  "XERS": {
+   "profile": {
+    "name": "Xeris Biopharma Holdings, Inc.",
+    "exchange": "NMS",
+    "sector": "Healthcare",
+    "industry": "Drug Manufacturers - Specialty & Generic",
+    "summary": "Xeris Biopharma Holdings, Inc., a commercial-stage biopharmaceutical company, engages in developing and commercializing therapies for chronic endocrine and neurological diseases in Illinois. It offers Gvoke, a ready-to-use liquid-stable glucagon for the treatment of severe hypoglycemia in pediatric and adult patients; Keveyis, a therapy for the treatment of hyperkalemic, hypokalemic, and related variants of primary periodic paralysis; and Recorlev, a cortisol synthesis inhibitor for the treatment of endogenous hypercortisolemia in adult patients with Cushing's syndrome. It is also developing XP-8121, a once-weekly subcutaneous injection of levothyroxine that is in phase 3 clinical trial for the treatment of hypothyroidism. The company was incorporated in 2005 and is headquartered in Chicago, Illinois.",
+    "country": "United States",
+    "employees": 435,
+    "website": "https://www.xerispharma.com",
+    "forward_pe": 76.061905,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 18.71429
+   },
+   "quote": {
+    "last": 20.79,
+    "prev": 20.84,
+    "mcap_B": 3.8,
+    "volume": 845247
+   },
+   "range52": {
+    "low": 5.25,
+    "high": 21.31
+   },
+   "pe": null,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 5,
+    "hold": 1,
     "sell": 0,
     "strong_sell": 0
    },
    "earnings": {
-    "next_date": "2027-02-09"
+    "next_date": "2027-03-04"
+   }
+  },
+  "BIP": {
+   "profile": {
+    "name": "Brookfield Infrastructure Partners Inc.",
+    "exchange": "NYQ",
+    "sector": "Utilities",
+    "industry": "Utilities - Diversified",
+    "summary": "Brookfield Infrastructure Partners Inc. engages in the utilities, transport, midstream, and data businesses. The company provides transmission of energy and natural gas, and distribution; transport infrastructure including freight, toll road operations, transportation services and intermodal logistics; midstream infrastructure, such as midstream and storage services; and data transmission and distribution operations. It also owns and operates telecommunication towers. In addition, it offers asset management, and wealth solutions. It operates in the United States, Canada, India, the United Kingdom, Brazil, Japan, Colombia, France, Australia, Germany, and internationally. The company was founded in 2007 and is based in New York, New York.",
+    "country": "United States",
+    "employees": null,
+    "website": "https://www.bip.brookfield.com",
+    "forward_pe": 57.862305,
+    "div_yield": 3.57,
+    "recommendation": "buy",
+    "target_mean": 50.737022
+   },
+   "quote": {
+    "last": 50.94,
+    "prev": 50.38,
+    "mcap_B": 57.36,
+    "volume": 997716
+   },
+   "range52": {
+    "low": 33.21,
+    "high": 51.41
+   },
+   "pe": 363.85712,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 2,
+    "hold": 2,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-01-28"
    }
   },
   "FROG": {
@@ -1401,6 +1401,44 @@
     "next_date": "2027-02-04"
    }
   },
+  "EXTR": {
+   "profile": {
+    "name": "Extreme Networks, Inc.",
+    "exchange": "NMS",
+    "sector": "Technology",
+    "industry": "Communication Equipment",
+    "summary": "Extreme Networks, Inc., together with its subsidiaries, develops, markets, and sells network infrastructure equipment and related software in the Americas, Europe, the Middle East, Africa, and the Asia-Pacific. It offers ExtremeCloud IQ, a machine learning/AI powered, wired and wireless cloud network management solution that offers visibility and control over users, devices, and applications; ExtremeCloud IQ-Site Engine which extends cloud management to non-cloud native and multi-vendor devices; ExtremeCloud IQ Essentials provides wireless intrusion prevention system, location services, and guest management services; and ExtremeCloud SD-WAN, a software-defined wide area networks solution offered as an all-inclusive subscription, which includes hardware, the cloud-based SD-WAN service, support and maintenance, and customer success support. The company also provides indoor and outdoor Wi-Fi 7 and prior generation Aps; WIPS solutions; switch products; Cloud Native Platforms and Applications for Service Providers; and ExtremeCloud Universal ZTNA. In addition, the company offers customer and support services, such as support services for end-users, resellers, and distributors; and premier, professional, and education services. It sells its products through original equipment manufacturers, strategic relationships, distributors, resellers, and field sales. The company serves mid-market and enterprise customers, and services providers. Extreme Networks, Inc., was incorporated in 1996 and is headquartered in Morrisville, North Carolina.",
+    "country": "United States",
+    "employees": 2894,
+    "website": "https://www.extremenetworks.com",
+    "forward_pe": 20.892574,
+    "div_yield": 0.0,
+    "recommendation": "none",
+    "target_mean": 33.33333
+   },
+   "quote": {
+    "last": 32.99,
+    "prev": 33.2,
+    "mcap_B": 4.33,
+    "volume": 739629
+   },
+   "range52": {
+    "low": 13.48,
+    "high": 34.29
+   },
+   "pe": 76.72093,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 6,
+    "hold": 2,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-01-27"
+   }
+  },
   "ATEX": {
    "profile": {
     "name": "Anterix Inc.",
@@ -1437,44 +1475,6 @@
    },
    "earnings": {
     "next_date": "2027-02-10"
-   }
-  },
-  "BIP": {
-   "profile": {
-    "name": "Brookfield Infrastructure Partners Inc.",
-    "exchange": "NYQ",
-    "sector": "Utilities",
-    "industry": "Utilities - Diversified",
-    "summary": "Brookfield Infrastructure Partners Inc. engages in the utilities, transport, midstream, and data businesses. The company provides transmission of energy and natural gas, and distribution; transport infrastructure including freight, toll road operations, transportation services and intermodal logistics; midstream infrastructure, such as midstream and storage services; and data transmission and distribution operations. It also owns and operates telecommunication towers. In addition, it offers asset management, and wealth solutions. It operates in the United States, Canada, India, the United Kingdom, Brazil, Japan, Colombia, France, Australia, Germany, and internationally. The company was founded in 2007 and is based in New York, New York.",
-    "country": "United States",
-    "employees": null,
-    "website": "https://www.bip.brookfield.com",
-    "forward_pe": 226.61928,
-    "div_yield": 3.57,
-    "recommendation": "buy",
-    "target_mean": 50.793995
-   },
-   "quote": {
-    "last": 50.94,
-    "prev": 50.38,
-    "mcap_B": 57.36,
-    "volume": 997716
-   },
-   "range52": {
-    "low": 33.21,
-    "high": 51.39
-   },
-   "pe": 363.85712,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 3,
-    "buy": 2,
-    "hold": 2,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-01-28"
    }
   },
   "KNSA": {
@@ -1515,42 +1515,42 @@
     "next_date": "2027-02-23"
    }
   },
-  "LNG": {
+  "BAH": {
    "profile": {
-    "name": "Cheniere Energy, Inc.",
+    "name": "Booz Allen Hamilton Holding Corporation",
     "exchange": "NYQ",
-    "sector": "Energy",
-    "industry": "Oil & Gas Midstream",
-    "summary": "Cheniere Energy, Inc., an energy infrastructure company, primarily engages in the liquefied natural gas (LNG) related businesses in the United States. The company owns and operates the Sabine Pass LNG terminal in Cameron Parish, Louisiana; and the Corpus Christi LNG terminal near Corpus Christi, Texas. It also owns and operates the Creole Trail pipeline, a 94-mile natural gas supply pipeline that interconnects the Sabine Pass LNG Terminal with several large interstate and intrastate pipelines; and the Corpus Christi pipeline, a 21-mile natural gas supply pipeline that interconnects the Corpus Christi LNG terminal with interstate and intrastate natural gas pipelines. In addition, the company engages in the LNG and natural gas marketing business. Cheniere Energy, Inc. was incorporated in 1983 and is headquartered in Houston, Texas.",
+    "sector": "Industrials",
+    "industry": "Consulting Services",
+    "summary": "Booz Allen Hamilton Holding Corporation, a technology company, provides technology solutions using artificial intelligence, cyber, and other technologies for government's cabinet-level departments and commercial customers in the United States and internationally. The company offers artificial intelligence (AI) which creates purpose-built AI solutions that adapt commercial and technology to the needs of the federal government; cyber solutions; and legacy systems with cloud-enabled infrastructure, data platforms, and software applications.It also provides multi-modal data fusion coupled with cyber and AI for intelligence, surveillance, and reconnaissance, earth observation, and domain awareness and battle management; and quantum information sciences that provides quantum computing, quantum sensing, quantum communications, post-quantum compute readiness, and post-quantum cryptography. Booz Allen Hamilton Holding Corporation was founded in 1914 and is headquartered in McLean, Virginia.",
     "country": "United States",
-    "employees": 1717,
-    "website": "https://www.cheniere.com",
-    "forward_pe": 13.674967,
-    "div_yield": 0.79,
-    "recommendation": "buy",
-    "target_mean": 344.3
+    "employees": 31000,
+    "website": "https://www.boozallen.com",
+    "forward_pe": 15.873627,
+    "div_yield": 2.2,
+    "recommendation": "hold",
+    "target_mean": 98.5
    },
    "quote": {
-    "last": 314.6,
-    "prev": 309.48,
-    "mcap_B": 64.24,
-    "volume": 692462
+    "last": 107.17,
+    "prev": 106.32,
+    "mcap_B": 12.71,
+    "volume": 1085102
    },
    "range52": {
-    "low": 188.13,
-    "high": 330.73
+    "low": 59.5,
+    "high": 112.59
    },
-   "pe": 22.030813,
+   "pe": 16.641304,
    "financials": [],
    "ratings": {
-    "strong_buy": 4,
-    "buy": 14,
-    "hold": 3,
-    "sell": 0,
-    "strong_sell": 1
+    "strong_buy": 1,
+    "buy": 5,
+    "hold": 7,
+    "sell": 1,
+    "strong_sell": 2
    },
    "earnings": {
-    "next_date": "2027-02-25"
+    "next_date": "2027-01-29"
    }
   },
   "CVLT": {
@@ -1578,7 +1578,7 @@
     "low": 71.75,
     "high": 186.18
    },
-   "pe": 92.85929,
+   "pe": 95.74612,
    "financials": [],
    "ratings": {
     "strong_buy": 0,
@@ -1591,6 +1591,44 @@
     "next_date": "2027-01-26"
    }
   },
+  "LNG": {
+   "profile": {
+    "name": "Cheniere Energy, Inc.",
+    "exchange": "NYQ",
+    "sector": "Energy",
+    "industry": "Oil & Gas Midstream",
+    "summary": "Cheniere Energy, Inc., an energy infrastructure company, primarily engages in the liquefied natural gas (LNG) related businesses in the United States. The company owns and operates the Sabine Pass LNG terminal in Cameron Parish, Louisiana; and the Corpus Christi LNG terminal near Corpus Christi, Texas. It also owns and operates the Creole Trail pipeline, a 94-mile natural gas supply pipeline that interconnects the Sabine Pass LNG Terminal with several large interstate and intrastate pipelines; and the Corpus Christi pipeline, a 21-mile natural gas supply pipeline that interconnects the Corpus Christi LNG terminal with interstate and intrastate natural gas pipelines. In addition, the company engages in the LNG and natural gas marketing business. Cheniere Energy, Inc. was incorporated in 1983 and is headquartered in Houston, Texas.",
+    "country": "United States",
+    "employees": 1717,
+    "website": "https://www.cheniere.com",
+    "forward_pe": 13.674967,
+    "div_yield": 0.79,
+    "recommendation": "buy",
+    "target_mean": 344.3
+   },
+   "quote": {
+    "last": 314.6,
+    "prev": 309.48,
+    "mcap_B": 64.24,
+    "volume": 692462
+   },
+   "range52": {
+    "low": 189.31,
+    "high": 330.73
+   },
+   "pe": 22.030813,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 4,
+    "buy": 14,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
   "MRNA": {
    "profile": {
     "name": "Moderna, Inc.",
@@ -1601,7 +1639,7 @@
     "country": "United States",
     "employees": 4700,
     "website": "https://www.modernatx.com",
-    "forward_pe": -61.90971,
+    "forward_pe": -59.88928,
     "div_yield": 0.0,
     "recommendation": "hold",
     "target_mean": 169.89474
@@ -1627,44 +1665,6 @@
    },
    "earnings": {
     "next_date": "2027-02-12"
-   }
-  },
-  "MSI": {
-   "profile": {
-    "name": "Motorola Solutions, Inc.",
-    "exchange": "NYQ",
-    "sector": "Technology",
-    "industry": "Communication Equipment",
-    "summary": "Motorola Solutions, Inc. provides public safety, government, defense, and enterprise security solutions in the United States, the United Kingdom, Canada, and internationally. It operates in two segments, Products and Systems Integration, and Software and Services. The Products and Systems Integration segment offers a portfolio of infrastructure, devices, accessories, and the implementation and integration of systems, devices, software, and applications for government, including defense, public safety, and enterprise customers who operate private communications systems and video security solutions, as well as manage a mobile workforce. This segment also provides mission critical networks, and video security and access control technologies, including two-way portable and vehicle-mounted radios, video cameras, and accessories; communications network core and central processing software, base stations, consoles, and repeaters; and video analytics, network video management hardware and software, and access control solutions. The Software and Services segment offers public safety and enterprise command center, unified communications applications, mobile video equipment, and video software solutions; repair, technical support, and maintenance services; and monitoring, software updates, and cybersecurity services to government, public safety, and commercial communications networks. It serves hospitality; manufacturing; military and defence; police; air transportation; fire and rescue; stadium; emergency medical services; mining; oil and gas; transportation and logistics; utilities; education; retail; and healthcare industries. The company was formerly known as Motorola, Inc. and changed its name to Motorola Solutions, Inc. in January 2011. Motorola Solutions, Inc. was founded in 1928 and is headquartered in Chicago, Illinois.",
-    "country": "United States",
-    "employees": 23000,
-    "website": "https://www.motorolasolutions.com",
-    "forward_pe": 29.090853,
-    "div_yield": 0.94,
-    "recommendation": "buy",
-    "target_mean": 563.7
-   },
-   "quote": {
-    "last": 568.7,
-    "prev": 564.58,
-    "mcap_B": 94.03,
-    "volume": 348607
-   },
-   "range52": {
-    "low": 375.0,
-    "high": 574.52
-   },
-   "pe": 45.605453,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 5,
-    "buy": 5,
-    "hold": 3,
-    "sell": 0,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-02-09"
    }
   },
   "TGTX": {
@@ -1705,44 +1705,6 @@
     "next_date": "2027-03-01"
    }
   },
-  "BAH": {
-   "profile": {
-    "name": "Booz Allen Hamilton Holding Corporation",
-    "exchange": "NYQ",
-    "sector": "Industrials",
-    "industry": "Consulting Services",
-    "summary": "Booz Allen Hamilton Holding Corporation, a technology company, provides technology solutions using artificial intelligence, cyber, and other technologies for government's cabinet-level departments and commercial customers in the United States and internationally. The company offers artificial intelligence (AI) which creates purpose-built AI solutions that adapt commercial and technology to the needs of the federal government; cyber solutions; and legacy systems with cloud-enabled infrastructure, data platforms, and software applications.It also provides multi-modal data fusion coupled with cyber and AI for intelligence, surveillance, and reconnaissance, earth observation, and domain awareness and battle management; and quantum information sciences that provides quantum computing, quantum sensing, quantum communications, post-quantum compute readiness, and post-quantum cryptography. Booz Allen Hamilton Holding Corporation was founded in 1914 and is headquartered in McLean, Virginia.",
-    "country": "United States",
-    "employees": 31000,
-    "website": "https://www.boozallen.com",
-    "forward_pe": 15.873627,
-    "div_yield": 2.2,
-    "recommendation": "hold",
-    "target_mean": 98.5
-   },
-   "quote": {
-    "last": 107.17,
-    "prev": 106.32,
-    "mcap_B": 12.71,
-    "volume": 1085102
-   },
-   "range52": {
-    "low": 59.5,
-    "high": 112.59
-   },
-   "pe": 16.641304,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 1,
-    "buy": 5,
-    "hold": 7,
-    "sell": 1,
-    "strong_sell": 2
-   },
-   "earnings": {
-    "next_date": "2027-01-29"
-   }
-  },
   "S": {
    "profile": {
     "name": "SentinelOne, Inc.",
@@ -1753,7 +1715,7 @@
     "country": "United States",
     "employees": 2900,
     "website": "https://www.sentinelone.com",
-    "forward_pe": 71.523155,
+    "forward_pe": 75.0038,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 32.8
@@ -1766,7 +1728,7 @@
    },
    "range52": {
     "low": 11.81,
-    "high": 35.005
+    "high": 35.01
    },
    "pe": null,
    "financials": [],
@@ -1780,36 +1742,6 @@
    "earnings": {
     "next_date": "2027-03-11"
    }
-  },
-  "SILA": {
-   "profile": {
-    "name": "SILA",
-    "exchange": null,
-    "sector": null,
-    "industry": null,
-    "summary": null,
-    "country": null,
-    "employees": null,
-    "website": null,
-    "forward_pe": null,
-    "div_yield": null,
-    "recommendation": null,
-    "target_mean": null
-   },
-   "quote": {
-    "last": null,
-    "prev": null,
-    "mcap_B": null,
-    "volume": null
-   },
-   "range52": {
-    "low": null,
-    "high": null
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": null,
-   "earnings": {}
   },
   "THC": {
    "profile": {
@@ -1836,7 +1768,7 @@
     "low": 157.58,
     "high": 315.43
    },
-   "pe": 8.995368,
+   "pe": 8.915352,
    "financials": [],
    "ratings": {
     "strong_buy": 5,
@@ -1847,6 +1779,44 @@
    },
    "earnings": {
     "next_date": "2027-02-10"
+   }
+  },
+  "INSW": {
+   "profile": {
+    "name": "International Seaways, Inc.",
+    "exchange": "NYQ",
+    "sector": "Energy",
+    "industry": "Oil & Gas Midstream",
+    "summary": "International Seaways, Inc. owns and operates a fleet of oceangoing vessels for the transportation of crude oil and petroleum products in the international flag trade. The company operates in two segments: Crude Tankers and Product Carriers. It operates fleet of 70 vessels of VLCCs, Suezmaxes, and Aframaxes, as well as MRs, LR1, and LR2 product carrier. The company provides ship-to-ship (STS) lightering support services, such as hoses and fenders; and full-service STS lightering that includes lightering vessels. It also offers MR product carriers, including IMO III compliant for carrying edible oils, such as palm and vegetable oil, increasing flexibility when switching between cargo grades. The company serves independent and state-owned oil companies, oil traders, refinery operators, and international government entities. The company was formerly known as OSG International, Inc. and changed its name to International Seaways, Inc. in October 2016. International Seaways, Inc. was incorporated in 1999 and is headquartered in New York, New York.",
+    "country": "United States",
+    "employees": 2837,
+    "website": "https://www.intlseas.com",
+    "forward_pe": 9.53871,
+    "div_yield": 11.32,
+    "recommendation": "strong_buy",
+    "target_mean": 129.2857
+   },
+   "quote": {
+    "last": 109.31,
+    "prev": 108.83,
+    "mcap_B": 5.59,
+    "volume": 217890
+   },
+   "range52": {
+    "low": 46.09,
+    "high": 126.274
+   },
+   "pe": 5.1781144,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 6,
+    "hold": 0,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
    }
   },
   "ECO": {
@@ -1885,6 +1855,44 @@
    },
    "earnings": {
     "next_date": "2027-02-23"
+   }
+  },
+  "MSI": {
+   "profile": {
+    "name": "Motorola Solutions, Inc.",
+    "exchange": "NYQ",
+    "sector": "Technology",
+    "industry": "Communication Equipment",
+    "summary": "Motorola Solutions, Inc. provides public safety, government, defense, and enterprise security solutions in the United States, the United Kingdom, Canada, and internationally. It operates in two segments, Products and Systems Integration, and Software and Services. The Products and Systems Integration segment offers a portfolio of infrastructure, devices, accessories, and the implementation and integration of systems, devices, software, and applications for government, including defense, public safety, and enterprise customers who operate private communications systems and video security solutions, as well as manage a mobile workforce. This segment also provides mission critical networks, and video security and access control technologies, including two-way portable and vehicle-mounted radios, video cameras, and accessories; communications network core and central processing software, base stations, consoles, and repeaters; and video analytics, network video management hardware and software, and access control solutions. The Software and Services segment offers public safety and enterprise command center, unified communications applications, mobile video equipment, and video software solutions; repair, technical support, and maintenance services; and monitoring, software updates, and cybersecurity services to government, public safety, and commercial communications networks. It serves hospitality; manufacturing; military and defence; police; air transportation; fire and rescue; stadium; emergency medical services; mining; oil and gas; transportation and logistics; utilities; education; retail; and healthcare industries. The company was formerly known as Motorola, Inc. and changed its name to Motorola Solutions, Inc. in January 2011. Motorola Solutions, Inc. was founded in 1928 and is headquartered in Chicago, Illinois.",
+    "country": "United States",
+    "employees": 23000,
+    "website": "https://www.motorolasolutions.com",
+    "forward_pe": 29.090853,
+    "div_yield": 0.94,
+    "recommendation": "buy",
+    "target_mean": 563.7
+   },
+   "quote": {
+    "last": 568.7,
+    "prev": 564.58,
+    "mcap_B": 94.03,
+    "volume": 348607
+   },
+   "range52": {
+    "low": 375.1,
+    "high": 574.52
+   },
+   "pe": 45.752213,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 5,
+    "buy": 5,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-09"
    }
   },
   "ORKA": {
@@ -2001,44 +2009,6 @@
     "next_date": "2027-03-10"
    }
   },
-  "OUT": {
-   "profile": {
-    "name": "OUTFRONT Media Inc.",
-    "exchange": "NYQ",
-    "sector": "Real Estate",
-    "industry": "REIT - Specialty",
-    "summary": "OUTFRONT Media Inc. is one of the largest and most trusted out-of-home media companies in the U.S., helping brands connect with audiences in the moments and environments that matter most. As OUTFRONT evolves, it's defining a new era of in-real-life marketing, turning public spaces into platforms for creativity, connection, and cultural relevance. With a nationwide footprint across billboards, digital displays, transit systems, and other out-of-home formats, OUTFRONT turns creative into powerful real-world experiences. Its in-house agency, OUTFRONT STUDIOS, and award-winning innovation team, XLabs, deliver standout storytelling, supported by advanced technology and data tools that can drive measurable impact. OUTFRONT Media Inc. was established in 2013 and was incorporated in Maryland.",
-    "country": "United States",
-    "employees": 1981,
-    "website": "https://www.outfront.com",
-    "forward_pe": 22.353472,
-    "div_yield": 3.81,
-    "recommendation": "buy",
-    "target_mean": 37.6
-   },
-   "quote": {
-    "last": 34.63,
-    "prev": 34.25,
-    "mcap_B": 6.1,
-    "volume": 392726
-   },
-   "range52": {
-    "low": 23.57,
-    "high": 34.96
-   },
-   "pe": 23.557823,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 2,
-    "hold": 2,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-25"
-   }
-  },
   "SAIL": {
    "profile": {
     "name": "SailPoint, Inc.",
@@ -2049,7 +2019,7 @@
     "country": "United States",
     "employees": 3229,
     "website": "https://www.sailpoint.com",
-    "forward_pe": 68.258224,
+    "forward_pe": 68.51359,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 28.6
@@ -2077,6 +2047,82 @@
     "next_date": "2027-03-17"
    }
   },
+  "OUT": {
+   "profile": {
+    "name": "OUTFRONT Media Inc.",
+    "exchange": "NYQ",
+    "sector": "Real Estate",
+    "industry": "REIT - Specialty",
+    "summary": "OUTFRONT Media Inc. is one of the largest and most trusted out-of-home media companies in the U.S., helping brands connect with audiences in the moments and environments that matter most. As OUTFRONT evolves, it's defining a new era of in-real-life marketing, turning public spaces into platforms for creativity, connection, and cultural relevance. With a nationwide footprint across billboards, digital displays, transit systems, and other out-of-home formats, OUTFRONT turns creative into powerful real-world experiences. Its in-house agency, OUTFRONT STUDIOS, and award-winning innovation team, XLabs, deliver standout storytelling, supported by advanced technology and data tools that can drive measurable impact. OUTFRONT Media Inc. was established in 2013 and was incorporated in Maryland.",
+    "country": "United States",
+    "employees": 1981,
+    "website": "https://www.outfront.com",
+    "forward_pe": 22.353472,
+    "div_yield": 3.81,
+    "recommendation": "none",
+    "target_mean": 37.6
+   },
+   "quote": {
+    "last": 34.63,
+    "prev": 34.25,
+    "mcap_B": 6.1,
+    "volume": 392726
+   },
+   "range52": {
+    "low": 23.57,
+    "high": 34.96
+   },
+   "pe": 23.557823,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 2,
+    "hold": 2,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
+  "WST": {
+   "profile": {
+    "name": "West Pharmaceutical Services, Inc.",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Instruments & Supplies",
+    "summary": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge components, including custom solutions for the needs of injectable drug applications, as well as administration systems that enhance the safe delivery of drugs through advanced reconstitution, mixing, and transfer technologies; and films, coatings, washing, and vision inspection and sterilization processes and services to enhance the quality of packaging products. This segment also provides drug containment solutions in the form of vials, syringes, and cartridges; and self-injection devices; and a range of integrated solutions, including analytical lab services, pre-approval primary packaging support and engineering development, regulatory expertise, and after-sales technical support. This segment serves biologic, generic, and pharmaceutical drug companies. The Contract-Manufactured Products segment is involved in the design, manufacture, and automated assembly of devices used in surgical, diagnostic, ophthalmic, injectable, and other drug delivery systems, as well as consumer products. This segment primarily serves pharmaceutical, diagnostic, and medical device companies. It sells and distributes its products through its sales force and distribution network, contract sales agents, and regional distributors. West Pharmaceutical Services, Inc. was founded in 1923 and is headquartered in Exton, Pennsylvania.",
+    "country": "United States",
+    "employees": 10000,
+    "website": "https://www.westpharma.com",
+    "forward_pe": 36.903942,
+    "div_yield": 0.27,
+    "recommendation": "strong_buy",
+    "target_mean": 460.0
+   },
+   "quote": {
+    "last": 383.56,
+    "prev": 378.84,
+    "mcap_B": 26.72,
+    "volume": 173821
+   },
+   "range52": {
+    "low": 223.83,
+    "high": 438.27
+   },
+   "pe": 44.703964,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 13,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-18"
+   }
+  },
   "CNK": {
    "profile": {
     "name": "Cinemark Holdings, Inc.",
@@ -2089,7 +2135,7 @@
     "website": "https://www.cinemark.com",
     "forward_pe": 15.031648,
     "div_yield": 0.9,
-    "recommendation": "buy",
+    "recommendation": "none",
     "target_mean": 44.36364
    },
    "quote": {
@@ -2140,88 +2186,12 @@
     "low": 63.62,
     "high": 182.12
    },
-   "pe": 30.143106,
+   "pe": 29.175676,
    "financials": [],
    "ratings": {
     "strong_buy": 2,
     "buy": 0,
     "hold": 2,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-04"
-   }
-  },
-  "WST": {
-   "profile": {
-    "name": "West Pharmaceutical Services, Inc.",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Instruments & Supplies",
-    "summary": "West Pharmaceutical Services, Inc. designs, manufactures, and sells containment and delivery systems for injectable drugs and healthcare products in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It operates in two segments, Proprietary Products and Contract-Manufactured Products. The Proprietary Products segment offers stoppers and seals for injectable packaging systems; syringe and cartridge components, including custom solutions for the needs of injectable drug applications, as well as administration systems that enhance the safe delivery of drugs through advanced reconstitution, mixing, and transfer technologies; and films, coatings, washing, and vision inspection and sterilization processes and services to enhance the quality of packaging products. This segment also provides drug containment solutions in the form of vials, syringes, and cartridges; and self-injection devices; and a range of integrated solutions, including analytical lab services, pre-approval primary packaging support and engineering development, regulatory expertise, and after-sales technical support. This segment serves biologic, generic, and pharmaceutical drug companies. The Contract-Manufactured Products segment is involved in the design, manufacture, and automated assembly of devices used in surgical, diagnostic, ophthalmic, injectable, and other drug delivery systems, as well as consumer products. This segment primarily serves pharmaceutical, diagnostic, and medical device companies. It sells and distributes its products through its sales force and distribution network, contract sales agents, and regional distributors. West Pharmaceutical Services, Inc. was founded in 1923 and is headquartered in Exton, Pennsylvania.",
-    "country": "United States",
-    "employees": 10000,
-    "website": "https://www.westpharma.com",
-    "forward_pe": 37.028385,
-    "div_yield": 0.27,
-    "recommendation": "strong_buy",
-    "target_mean": 460.0
-   },
-   "quote": {
-    "last": 383.56,
-    "prev": 378.84,
-    "mcap_B": 26.72,
-    "volume": 173821
-   },
-   "range52": {
-    "low": 223.83,
-    "high": 438.27
-   },
-   "pe": 42.808037,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 3,
-    "buy": 13,
-    "hold": 1,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-18"
-   }
-  },
-  "HAE": {
-   "profile": {
-    "name": "Haemonetics Corporation",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Devices",
-    "summary": "Haemonetics Corporation, a medical technology company, provides a suite of hospital technologies solutions. The company operates through Plasma, Blood Center, and Hospital segments. It provides automated plasma collection systems, donor management software, and supporting software solutions, such as NexSys PCS plasmapheresis equipment system and related disposables and solutions, as well as integrated information technology platforms for plasma customers to manage their donors, operations, and supply chain; and NexLynk DMS donor management system and Donor360 tools. The company also offers treatment in electrophysiology, critical care, neurocritical care, trauma, burn surgery, spine surgery, and cancer surgery; SavvyWire, a sensor-guided 3-in-1 guidewire for TAVR procedures; and OptoWire, a pressure guidewire that measures fractional flow reserve and diastolic pressure ratio, as well as fiber optic sensor solutions used in medical devices and other critical industrial applications. In addition, it provides hospital products comprising TEG 6s system, smallest cartridge-based viscoelastic analyzer that provides a comprehensive assessment of a patient's overall hemostasis; and TEG Manager software, which connects various TEG analyzers throughout the hospital, providing clinicians remote access to active and historical test results that inform treatment decisions. Further, the company offers Cell Saver Elite +, an autologous blood recovery system for cardiovascular, orthopedic, trauma, transplant, vascular, obstetrical, and gynecological surgeries;vascular closure products comprise VASCADE 5F, VASCADE 6/7F, VASCADE MVP XL, and VASCADE MVP, a technology platform which offers catheter-based delivery system and leverages the natural clot-inducing properties of collagen; and transfusion management solutions. It sells its products through direct sales force and independent distributors. The company was founded in 1971 and is headquartered in Boston, Massachusetts.",
-    "country": "United States",
-    "employees": 3009,
-    "website": "https://www.haemonetics.com",
-    "forward_pe": 21.482336,
-    "div_yield": 0.0,
-    "recommendation": "buy",
-    "target_mean": 149.45454
-   },
-   "quote": {
-    "last": 134.65,
-    "prev": 133.9,
-    "mcap_B": 6.13,
-    "volume": 221425
-   },
-   "range52": {
-    "low": 51.0,
-    "high": 136.35
-   },
-   "pe": 60.381165,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 5,
-    "buy": 6,
-    "hold": 1,
     "sell": 0,
     "strong_sell": 0
    },
@@ -2265,6 +2235,158 @@
    },
    "earnings": {
     "next_date": "2027-04-08"
+   }
+  },
+  "HAE": {
+   "profile": {
+    "name": "Haemonetics Corporation",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Devices",
+    "summary": "Haemonetics Corporation, a medical technology company, provides a suite of hospital technologies solutions. The company operates through Plasma, Blood Center, and Hospital segments. It provides automated plasma collection systems, donor management software, and supporting software solutions, such as NexSys PCS plasmapheresis equipment system and related disposables and solutions, as well as integrated information technology platforms for plasma customers to manage their donors, operations, and supply chain; and NexLynk DMS donor management system and Donor360 tools. The company also offers treatment in electrophysiology, critical care, neurocritical care, trauma, burn surgery, spine surgery, and cancer surgery; SavvyWire, a sensor-guided 3-in-1 guidewire for TAVR procedures; and OptoWire, a pressure guidewire that measures fractional flow reserve and diastolic pressure ratio, as well as fiber optic sensor solutions used in medical devices and other critical industrial applications. In addition, it provides hospital products comprising TEG 6s system, smallest cartridge-based viscoelastic analyzer that provides a comprehensive assessment of a patient's overall hemostasis; and TEG Manager software, which connects various TEG analyzers throughout the hospital, providing clinicians remote access to active and historical test results that inform treatment decisions. Further, the company offers Cell Saver Elite +, an autologous blood recovery system for cardiovascular, orthopedic, trauma, transplant, vascular, obstetrical, and gynecological surgeries;vascular closure products comprise VASCADE 5F, VASCADE 6/7F, VASCADE MVP XL, and VASCADE MVP, a technology platform which offers catheter-based delivery system and leverages the natural clot-inducing properties of collagen; and transfusion management solutions. It sells its products through direct sales force and independent distributors. The company was founded in 1971 and is headquartered in Boston, Massachusetts.",
+    "country": "United States",
+    "employees": 3009,
+    "website": "https://www.haemonetics.com",
+    "forward_pe": 21.482336,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 149.45454
+   },
+   "quote": {
+    "last": 134.65,
+    "prev": 133.9,
+    "mcap_B": 6.13,
+    "volume": 221425
+   },
+   "range52": {
+    "low": 51.0,
+    "high": 136.35
+   },
+   "pe": 59.579643,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 5,
+    "buy": 6,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-04"
+   }
+  },
+  "V": {
+   "profile": {
+    "name": "Visa Inc.",
+    "exchange": "NYQ",
+    "sector": "Financial Services",
+    "industry": "Credit Services",
+    "summary": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients to collect, hold, convert, and send funds across its network; and issuing solutions, such as airport lounge access, dining reservations, shopping experiences, event tickets, and seller offers. In addition, it provides acceptance solutions, an omnichannel payment integration with e-commerce platforms; risk detection and prevention solutions; and advisory and other services comprising consulting practice, proprietary analytics models, data scientists and economists, marketing services, and managed services. The company provides its services under the Visa, Visa Electron, V PAY, Interlink, and PLUS brands. It serves consumers, sellers, financial institutions, and government entities. Visa Inc. was founded in 1958 and is headquartered in San Francisco, California.",
+    "country": "United States",
+    "employees": 34800,
+    "website": "https://corporate.visa.com",
+    "forward_pe": 26.087059,
+    "div_yield": 0.7,
+    "recommendation": "strong_buy",
+    "target_mean": 462.65683
+   },
+   "quote": {
+    "last": 447.41,
+    "prev": 440.76,
+    "mcap_B": 834.11,
+    "volume": 1999941
+   },
+   "range52": {
+    "low": 293.89,
+    "high": 447.54
+   },
+   "pe": 35.936546,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 9,
+    "buy": 28,
+    "hold": 4,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-01-26"
+   }
+  },
+  "AMGN": {
+   "profile": {
+    "name": "Amgen Inc.",
+    "exchange": "NMS",
+    "sector": "Healthcare",
+    "industry": "Drug Manufacturers - General",
+    "summary": "Amgen Inc. discovers, develops, manufactures, and delivers human therapeutics worldwide. The company's principal products include Enbrel for the treatment of rheumatoid arthritis, plaque psoriasis, and psoriatic arthritis; Otezla for the treatment of adult patients with plaque psoriasis, psoriatic arthritis, and oral ulcers associated with Beh\u00e7et's disease; Prolia to treat postmenopausal women with osteoporosis; XGEVA for skeletal-related events prevention; Repatha, which reduces the risks of myocardial infarction, stroke, and coronary revascularization; Nplate for the treatment of patients with immune thrombocytopenia; KYPROLIS to treat patients with relapsed or refractory multiple myeloma; Aranesp to treat a lower-than-normal number of red blood cells and anemia; EVENITY for the treatment of osteoporosis in postmenopausal for women; Vectibix to treat patients with wild-type RAS metastatic colorectal cancer; BLINCYTO for the treatment of patients with acute lymphoblastic leukemia; TEPEZZA to treat thyroid eye disease; and KRYSTEXXA for the treatment of chronic refractory gout. It also markets other products, including PROLIA, REPATHA, OTEZLA, ENBREL, EVENITY, XGEVA, TEPEZZA, BLINCYTO, NPLATE, TEZSPIRE, KYPROLIS, ARANESP, KRYSTEXXA AND VECTIBIX, MVASI, PAVBLU, UPLIZNA, IMDELLTRA/IMDYLLTRA, AMJEVITA/AMGEVITA, TAVNEOS, NEULASTA, LUMAKRAS/LUMYKRAS, RAVICTI, PARSABIV, AIMOVIG, WEZLANA/WEZENLA, AND PROCYSBI. The company serves healthcare providers, including physicians or their clinics, dialysis centers, hospitals, and pharmacies. It distributes its products through pharmaceutical wholesale distributors. The company has collaboration agreements with AstraZeneca plc for the development and commercialization of TEZSPIRE; BEONE MEDICINES LTD. to develop and commercialize Aimovig; UCB for the development and commercialization of EVENITY; Kyowa Kirin Co., Ltd. for rocatinlimab development and commercialization; and BeiGene, Ltd. for oncology products expansion and development. The company was incorporated in 1980 and is headquartered in Thousand Oaks, California.",
+    "country": "United States",
+    "employees": 31500,
+    "website": "https://www.amgen.com",
+    "forward_pe": 18.91987,
+    "div_yield": 2.22,
+    "recommendation": "hold",
+    "target_mean": 445.71234
+   },
+   "quote": {
+    "last": 476.44,
+    "prev": 473.88,
+    "mcap_B": 257.71,
+    "volume": 855461
+   },
+   "range52": {
+    "low": 318.21,
+    "high": 488.53
+   },
+   "pe": 27.61971,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 4,
+    "buy": 9,
+    "hold": 17,
+    "sell": 3,
+    "strong_sell": 2
+   },
+   "earnings": {
+    "next_date": "2027-02-02"
+   }
+  },
+  "CDW": {
+   "profile": {
+    "name": "CDW Corporation",
+    "exchange": "NMS",
+    "sector": "Technology",
+    "industry": "Information Technology Services",
+    "summary": "CDW Corporation provides information technology (IT) solutions in the United States, the United Kingdom, and Canada. It operates through three segments: Commercial, Government, and Education. The company offers discrete hardware and software products and services, as well as integrated IT solutions, including on-premise and cloud capabilities across hybrid infrastructure, digital experience, and security. It also provides hardware products comprising notebooks/mobile devices, tablets, network communications, collaboration hardware, data storage and servers, desktop computers, and other hardware; and software products, such as cloud solutions, software assurance, application suites, security, virtualization, collaboration and productivity applications, operating systems, and network management. In addition, the company offers advisory and design, software development, implementation, and managed services, as well as warranties. It serves business, government, education, and healthcare customers. The company was formerly known as CDW Computer Centers, Inc. and changed its name to CDW Corporation in June 2003. CDW Corporation was founded in 1984 and is based in Vernon Hills, Illinois.",
+    "country": "United States",
+    "employees": 14800,
+    "website": "https://www.cdw.com",
+    "forward_pe": 15.11073,
+    "div_yield": 1.45,
+    "recommendation": "none",
+    "target_mean": 187.22221
+   },
+   "quote": {
+    "last": 188.06,
+    "prev": 184.87,
+    "mcap_B": 23.47,
+    "volume": 408049
+   },
+   "range52": {
+    "low": 97.12,
+    "high": 191.35
+   },
+   "pe": 22.021076,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 5,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-03"
    }
   },
   "CRL": {
@@ -2343,226 +2465,6 @@
     "next_date": "2027-02-25"
    }
   },
-  "PACS": {
-   "profile": {
-    "name": "PACS Group, Inc.",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Care Facilities",
-    "summary": "PACS Group, Inc., through its subsidiaries, operates skilled nursing facilities and assisted living facilities in the United States. It also provides senior care and independent living facilities. The company engages in the acquisition, ownership, and leasing of health care-related properties. PACS Group, Inc. was founded in 2013 and is headquartered in Salt Lake City, Utah.",
-    "country": "United States",
-    "employees": 47455,
-    "website": "https://pacs.com",
-    "forward_pe": 18.166208,
-    "div_yield": 0.0,
-    "recommendation": "strong_buy",
-    "target_mean": 63.16667
-   },
-   "quote": {
-    "last": 51.84,
-    "prev": 51.43,
-    "mcap_B": 8.23,
-    "volume": 141268
-   },
-   "range52": {
-    "low": 29.355,
-    "high": 52.28
-   },
-   "pe": 29.454546,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 4,
-    "hold": 0,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-25"
-   }
-  },
-  "STEL": {
-   "profile": {
-    "name": "STEL",
-    "exchange": null,
-    "sector": null,
-    "industry": null,
-    "summary": null,
-    "country": null,
-    "employees": null,
-    "website": null,
-    "forward_pe": null,
-    "div_yield": null,
-    "recommendation": null,
-    "target_mean": null
-   },
-   "quote": {
-    "last": null,
-    "prev": null,
-    "mcap_B": null,
-    "volume": null
-   },
-   "range52": {
-    "low": null,
-    "high": null
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": null,
-   "earnings": {}
-  },
-  "V": {
-   "profile": {
-    "name": "Visa Inc.",
-    "exchange": "NYQ",
-    "sector": "Financial Services",
-    "industry": "Credit Services",
-    "summary": "Visa Inc. operates as a payments technology company in the United States and internationally. It operates VisaNet, a transaction processing network that enables authorization, clearing, and settlement of payment transactions. The company also offers credit, debit, and prepaid card products; tap to pay, tokenization, and click to pay services; Visa Direct, a platform which facilitates money movement, enabling clients to collect, hold, convert, and send funds across its network; and issuing solutions, such as airport lounge access, dining reservations, shopping experiences, event tickets, and seller offers. In addition, it provides acceptance solutions, an omnichannel payment integration with e-commerce platforms; risk detection and prevention solutions; and advisory and other services comprising consulting practice, proprietary analytics models, data scientists and economists, marketing services, and managed services. The company provides its services under the Visa, Visa Electron, V PAY, Interlink, and PLUS brands. It serves consumers, sellers, financial institutions, and government entities. Visa Inc. was founded in 1958 and is headquartered in San Francisco, California.",
-    "country": "United States",
-    "employees": 34800,
-    "website": "https://corporate.visa.com",
-    "forward_pe": 26.114573,
-    "div_yield": 0.7,
-    "recommendation": "strong_buy",
-    "target_mean": 462.65683
-   },
-   "quote": {
-    "last": 447.41,
-    "prev": 440.76,
-    "mcap_B": 834.11,
-    "volume": 1999941
-   },
-   "range52": {
-    "low": 293.89,
-    "high": 447.45
-   },
-   "pe": 36.315746,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 9,
-    "buy": 28,
-    "hold": 4,
-    "sell": 0,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-01-26"
-   }
-  },
-  "AMGN": {
-   "profile": {
-    "name": "Amgen Inc.",
-    "exchange": "NMS",
-    "sector": "Healthcare",
-    "industry": "Drug Manufacturers - General",
-    "summary": "Amgen Inc. discovers, develops, manufactures, and delivers human therapeutics worldwide. The company's principal products include Enbrel for the treatment of rheumatoid arthritis, plaque psoriasis, and psoriatic arthritis; Otezla for the treatment of adult patients with plaque psoriasis, psoriatic arthritis, and oral ulcers associated with Beh\u00e7et's disease; Prolia to treat postmenopausal women with osteoporosis; XGEVA for skeletal-related events prevention; Repatha, which reduces the risks of myocardial infarction, stroke, and coronary revascularization; Nplate for the treatment of patients with immune thrombocytopenia; KYPROLIS to treat patients with relapsed or refractory multiple myeloma; Aranesp to treat a lower-than-normal number of red blood cells and anemia; EVENITY for the treatment of osteoporosis in postmenopausal for women; Vectibix to treat patients with wild-type RAS metastatic colorectal cancer; BLINCYTO for the treatment of patients with acute lymphoblastic leukemia; TEPEZZA to treat thyroid eye disease; and KRYSTEXXA for the treatment of chronic refractory gout. It also markets other products, including PROLIA, REPATHA, OTEZLA, ENBREL, EVENITY, XGEVA, TEPEZZA, BLINCYTO, NPLATE, TEZSPIRE, KYPROLIS, ARANESP, KRYSTEXXA AND VECTIBIX, MVASI, PAVBLU, UPLIZNA, IMDELLTRA/IMDYLLTRA, AMJEVITA/AMGEVITA, TAVNEOS, NEULASTA, LUMAKRAS/LUMYKRAS, RAVICTI, PARSABIV, AIMOVIG, WEZLANA/WEZENLA, AND PROCYSBI. The company serves healthcare providers, including physicians or their clinics, dialysis centers, hospitals, and pharmacies. It distributes its products through pharmaceutical wholesale distributors. The company has collaboration agreements with AstraZeneca plc for the development and commercialization of TEZSPIRE; BEONE MEDICINES LTD. to develop and commercialize Aimovig; UCB for the development and commercialization of EVENITY; Kyowa Kirin Co., Ltd. for rocatinlimab development and commercialization; and BeiGene, Ltd. for oncology products expansion and development. The company was incorporated in 1980 and is headquartered in Thousand Oaks, California.",
-    "country": "United States",
-    "employees": 31500,
-    "website": "https://www.amgen.com",
-    "forward_pe": 18.91987,
-    "div_yield": 2.22,
-    "recommendation": "hold",
-    "target_mean": 445.71234
-   },
-   "quote": {
-    "last": 476.44,
-    "prev": 473.88,
-    "mcap_B": 257.71,
-    "volume": 855461
-   },
-   "range52": {
-    "low": 318.21,
-    "high": 488.53
-   },
-   "pe": 27.61971,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 4,
-    "buy": 9,
-    "hold": 17,
-    "sell": 3,
-    "strong_sell": 2
-   },
-   "earnings": {
-    "next_date": "2027-02-02"
-   }
-  },
-  "CDW": {
-   "profile": {
-    "name": "CDW Corporation",
-    "exchange": "NMS",
-    "sector": "Technology",
-    "industry": "Information Technology Services",
-    "summary": "CDW Corporation provides information technology (IT) solutions in the United States, the United Kingdom, and Canada. It operates through three segments: Commercial, Government, and Education. The company offers discrete hardware and software products and services, as well as integrated IT solutions, including on-premise and cloud capabilities across hybrid infrastructure, digital experience, and security. It also provides hardware products comprising notebooks/mobile devices, tablets, network communications, collaboration hardware, data storage and servers, desktop computers, and other hardware; and software products, such as cloud solutions, software assurance, application suites, security, virtualization, collaboration and productivity applications, operating systems, and network management. In addition, the company offers advisory and design, software development, implementation, and managed services, as well as warranties. It serves business, government, education, and healthcare customers. The company was formerly known as CDW Computer Centers, Inc. and changed its name to CDW Corporation in June 2003. CDW Corporation was founded in 1984 and is based in Vernon Hills, Illinois.",
-    "country": "United States",
-    "employees": 14800,
-    "website": "https://www.cdw.com",
-    "forward_pe": 15.11073,
-    "div_yield": 1.45,
-    "recommendation": "none",
-    "target_mean": 187.22221
-   },
-   "quote": {
-    "last": 188.06,
-    "prev": 184.87,
-    "mcap_B": 23.47,
-    "volume": 408049
-   },
-   "range52": {
-    "low": 97.12,
-    "high": 191.35
-   },
-   "pe": 21.249716,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 5,
-    "hold": 3,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-03"
-   }
-  },
-  "CSCO": {
-   "profile": {
-    "name": "Cisco Systems, Inc.",
-    "exchange": "NMS",
-    "sector": "Technology",
-    "industry": "Communication Equipment",
-    "summary": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China. The company provides data center switching; network security, identity and access management, and secure access service edge; identity and agentic security solutions; interconnects public and private wireline and mobile networks, delivering connectivity to campus, data center, and branch networks; WEBEX suite, collaboration devices, and contact center; communication platform as a service software, including perpetual licenses, subscription arrangements, and hardware solutions; network assurance and observability suite; accelerated issue resolution, software support, and hardware replacement; professional services, such as planning, design, implementation, and high-value consulting; service and support packages, financing, and managed network services; and regional, national, and international wireline carriers, webscale products, internet, and cable. It also provides wireless products, including indoor and outdoor coverage designed for seamless roaming use of voice, video, and data applications; end-to-end collaboration solutions through cloud, on-premise, or within hybrid cloud environments. In addition, it offers technical support services. The company serves businesses, public institutions, governments, and service providers. It sells its products and services directly, through systems integrators, service providers, and resellers, and distributors. It has a collaboration with NVIDIA Corporation to develop Ultra-Dense Small Form Factor Pluggable (USFP), a high-density optical module pluggable transceiver. Cisco Systems, Inc. was incorporated in 1984 and is headquartered in San Jose, California.",
-    "country": "United States",
-    "employees": 82400,
-    "website": "https://www.cisco.com",
-    "forward_pe": 22.023853,
-    "div_yield": 1.26,
-    "recommendation": "buy",
-    "target_mean": 129.04167
-   },
-   "quote": {
-    "last": 133.23,
-    "prev": 131.09,
-    "mcap_B": 525.25,
-    "volume": 9261996
-   },
-   "range52": {
-    "low": 72.8,
-    "high": 133.97
-   },
-   "pe": 35.43351,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 3,
-    "buy": 15,
-    "hold": 10,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-10"
-   }
-  },
   "GIC": {
    "profile": {
     "name": "Global Industrial Company",
@@ -2588,7 +2490,7 @@
     "low": 28.0,
     "high": 51.63
    },
-   "pe": 19.491453,
+   "pe": 19.163864,
    "financials": [],
    "ratings": {
     "strong_buy": 0,
@@ -2611,7 +2513,7 @@
     "country": "United States",
     "employees": 71000,
     "website": "https://www.labcorp.com",
-    "forward_pe": 19.448969,
+    "forward_pe": 19.45397,
     "div_yield": 0.76,
     "recommendation": "buy",
     "target_mean": 401.0
@@ -2677,6 +2579,44 @@
     "next_date": "2027-02-25"
    }
   },
+  "PACS": {
+   "profile": {
+    "name": "PACS Group, Inc.",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "summary": "PACS Group, Inc., through its subsidiaries, operates skilled nursing facilities and assisted living facilities in the United States. It also provides senior care and independent living facilities. The company engages in the acquisition, ownership, and leasing of health care-related properties. PACS Group, Inc. was founded in 2013 and is headquartered in Salt Lake City, Utah.",
+    "country": "United States",
+    "employees": 47455,
+    "website": "https://pacs.com",
+    "forward_pe": 18.166208,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 63.16667
+   },
+   "quote": {
+    "last": 51.84,
+    "prev": 51.43,
+    "mcap_B": 8.23,
+    "volume": 141268
+   },
+   "range52": {
+    "low": 29.355,
+    "high": 52.28
+   },
+   "pe": 29.454546,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 4,
+    "hold": 0,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
   "PLGO": {
    "profile": {
     "name": "Pelagos Insurance Capital Limit",
@@ -2687,7 +2627,7 @@
     "country": "Bermuda",
     "employees": 108,
     "website": "https://www.pelagosinsurancecapital.com",
-    "forward_pe": 6.9023404,
+    "forward_pe": 6.8976173,
     "div_yield": 3.23,
     "recommendation": "hold",
     "target_mean": 27.83333
@@ -2702,7 +2642,7 @@
     "low": 18.06,
     "high": 29.7
    },
-   "pe": 7.4168935,
+   "pe": 7.603352,
    "financials": [],
    "ratings": {
     "strong_buy": 2,
@@ -2734,7 +2674,7 @@
     "last": 167.54,
     "prev": 167.33,
     "mcap_B": 2.45,
-    "volume": 74043
+    "volume": 74048
    },
    "range52": {
     "low": 72.225,
@@ -2753,43 +2693,35 @@
     "next_date": "2027-03-31"
    }
   },
-  "ABNB": {
+  "STEL": {
    "profile": {
-    "name": "Airbnb, Inc.",
-    "exchange": "NMS",
-    "sector": "Consumer Cyclical",
-    "industry": "Travel Services",
-    "summary": "Airbnb, Inc., together with its subsidiaries, operates a platform for stays, experiences, and services worldwide. The company's marketplace connects hosts and guests online or through mobile devices to book spaces, experiences, and services. It also offers gift cards. The company was formerly known as AirBed & Breakfast, Inc. and changed its name to Airbnb, Inc. in November 2010. Airbnb, Inc. was founded in 2007 and is headquartered in San Francisco, California.",
-    "country": "United States",
-    "employees": 8200,
-    "website": "https://www.airbnb.com",
-    "forward_pe": 29.120655,
-    "div_yield": 0.0,
-    "recommendation": "buy",
-    "target_mean": 208.2545
+    "name": "STEL",
+    "exchange": null,
+    "sector": null,
+    "industry": null,
+    "summary": null,
+    "country": null,
+    "employees": null,
+    "website": null,
+    "forward_pe": null,
+    "div_yield": null,
+    "recommendation": null,
+    "target_mean": null
    },
    "quote": {
-    "last": 184.62,
-    "prev": 183.6,
-    "mcap_B": 110.17,
-    "volume": 1068874
+    "last": null,
+    "prev": null,
+    "mcap_B": null,
+    "volume": null
    },
    "range52": {
-    "low": 115.53,
-    "high": 197.87
+    "low": null,
+    "high": null
    },
-   "pe": 34.637897,
+   "pe": null,
    "financials": [],
-   "ratings": {
-    "strong_buy": 6,
-    "buy": 23,
-    "hold": 15,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-11"
-   }
+   "ratings": null,
+   "earnings": {}
   },
   "ALKS": {
    "profile": {
@@ -2867,44 +2799,6 @@
     "next_date": "2027-02-18"
    }
   },
-  "CBOE": {
-   "profile": {
-    "name": "Cboe Global Markets, Inc.",
-    "exchange": "BTS",
-    "sector": "Financial Services",
-    "industry": "Financial Data & Stock Exchanges",
-    "summary": "Cboe Global Markets, Inc., through its subsidiaries, operates as a derivatives and securities exchange network that delivers trading, clearing, and investment solutions in the United States and internationally. It operates through five segments: Options, North American Equities, Europe and Asia Pacific, Futures, and Global FX. The Options segment includes options on market indices, stocks of individual corporations, and exchange-traded products (ETPs), such as exchange-traded funds (ETFs) and exchange-traded notes (ETNs). This segment also offers trading in listed options through a single system. The North American Equities segment comprises U.S. equities and ETP transaction services. This segment also includes listing services on Cboe Canada, ETP listings on BZX, the Cboe Global Markets, Inc. common stock listing, and applicable market data. The Europe and Asia Pacific segment provides pan-European derivatives transaction services; ETPs, including exchange-traded funds, exchange-traded notes, and exchange-traded commodities; international depository receipts; and an ETP listings business on regulated markets and clearing activities, as well as equities services. The Futures segment offers transaction services, including trading in VIX futures and other futures products, the licensing of proprietary market data, and access and capacity services. The Global FX segment provides institutional foreign exchange (FX) trading and non-deliverable forward FX transaction services. The company also provides trading solutions and products in multiple asset classes, including equities, derivatives, and FX across North America, Europe, and Asia Pacific. It has strategic relationships with S&P Dow Jones Indices, LLC; Frank Russell Company; and FTSE International Limited. The company was formerly known as CBOE Holdings, Inc. and changed its name to Cboe Global Markets, Inc. in October 2017. Cboe Global Markets, Inc. was founded in 1973 and is headquartered in Chicago, Illinois.",
-    "country": "United States",
-    "employees": 1661,
-    "website": "https://www.cboe.com",
-    "forward_pe": 23.820019,
-    "div_yield": 0.92,
-    "recommendation": "hold",
-    "target_mean": 374.6
-   },
-   "quote": {
-    "last": 373.37,
-    "prev": 373.1,
-    "mcap_B": 38.95,
-    "volume": 417913
-   },
-   "range52": {
-    "low": 227.15,
-    "high": 391.37
-   },
-   "pe": 26.574377,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 3,
-    "buy": 2,
-    "hold": 11,
-    "sell": 0,
-    "strong_sell": 2
-   },
-   "earnings": {
-    "next_date": "2027-02-05"
-   }
-  },
   "CMBT": {
    "profile": {
     "name": "Cmb.Tech NV",
@@ -2930,7 +2824,7 @@
     "low": 9.37,
     "high": 21.19
    },
-   "pe": 4.9021482,
+   "pe": 4.913876,
    "financials": [],
    "ratings": {
     "strong_buy": 1,
@@ -2981,44 +2875,6 @@
     "next_date": "2027-02-03"
    }
   },
-  "DIS": {
-   "profile": {
-    "name": "The Walt Disney Company",
-    "exchange": "NYQ",
-    "sector": "Communication Services",
-    "industry": "Entertainment",
-    "summary": "The Walt Disney Company operates as an entertainment company in Americas, Europe, and the Asia Pacific. It operates in three segments: Entertainment, Sports, and Experiences. It produces and distributes film and television content under the ABC Television Network, Disney, Freeform, FX, Fox, National Geographic, and Star brand television channels, as well as ABC television stations and A+E television networks; and produces original content under the Disney Branded Television, FX Productions, Lucasfilm, Marvel, National Geographic Studios, Pixar, Searchlight Pictures, Twentieth Century Studios, 20th Television, and Walt Disney Pictures banners. It provides consumer streaming services through Disney+, Disney+ Hotstar, and Hulu; sports-related video streaming content through ESPN, ESPN on ABC, ESPN+ DTC, and Star; sale/licensing of film and episodic content to television and video-on-demand services; theatrical, home entertainment, and music distribution services; DVD and Blu-ray discs, electronic home video licenses, and VOD rental services; staging and licensing of live entertainment events; and post-production services. Further, it licenses its intellectual property (IP) to a third party that owns and operates Tokyo Disney Resort; licenses trade names, characters, visual, literary, and other IP for use on merchandise, published materials, and games; operates a direct-to-home satellite distribution platform; sells branded merchandise through retail, online, and wholesale businesses; and publishes books, comic books, and magazines. The company has strategic alliance with Adobe to support Disney innovation with new AI-powered tools. The company was founded in 1923 and is based in Burbank, California.",
-    "country": "United States",
-    "employees": 180180,
-    "website": "https://thewaltdisneycompany.com",
-    "forward_pe": 15.848574,
-    "div_yield": 1.47,
-    "recommendation": "buy",
-    "target_mean": 139.89531
-   },
-   "quote": {
-    "last": 136.27,
-    "prev": 134.94,
-    "mcap_B": 232.75,
-    "volume": 3525869
-   },
-   "range52": {
-    "low": 92.19,
-    "high": 136.635
-   },
-   "pe": 24.204264,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 7,
-    "buy": 21,
-    "hold": 4,
-    "sell": 1,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-01"
-   }
-  },
   "LFST": {
    "profile": {
     "name": "LifeStance Health Group, Inc.",
@@ -3055,6 +2911,82 @@
    },
    "earnings": {
     "next_date": "2027-02-25"
+   }
+  },
+  "REGN": {
+   "profile": {
+    "name": "Regeneron Pharmaceuticals, Inc.",
+    "exchange": "NMS",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "summary": "Regeneron Pharmaceuticals, Inc. discovers, invents, develops, manufactures, and commercializes medicines to treat various diseases worldwide. The company develops product candidates to treat eye, allergic and inflammatory, cardiovascular, metabolic, neurological, infectious, and rare diseases; and cancer, hematologic conditions. It also offers EYLEA injections for wet age-related macular degeneration and diabetic macular edema; myopic choroidal neovascularization; diabetic retinopathy; neovascular glaucoma; retinopathy of prematurity; Dupixent injection to treat atopic dermatitis and asthma; Libtayo injection for metastatic or locally advanced cutaneous squamous cell carcinoma; Praluent injection to treat heterozygous familial hypercholesterolemia (HoFH); and Kevzara solution for rheumatoid arthritis. It has license and collaboration agreement with Bayer for the development and commercialization of EYLEA 8 mg and EYLEA; Alnylam Pharmaceuticals, Inc. to discover, develop, and commercialize RNAi therapeutics for diseases by addressing therapeutic disease targets expressed in eye and central nervous system; Intellia Therapeutics, Inc. to advance CRISPR/Cas9 gene-editing technology for in vivo therapeutic development for therapies focused on neurological and muscular diseases; Hansoh Pharmaceuticals Group Company Limited to acquire development and commercial rights for HS-20094, a dual GLP-1/GIP receptor; and Tessera Therapeutics, Inc. develops and commercializes TSRA-196, an investigational gene editing therapy for Alpha-1 antitrypsin deficiency. The company has a strategic collaboration with Telix Pharmaceuticals Limited to develop and commercialize radiopharmaceutical therapies. It also has a strategic collaboration with CytomX Therapeutics, Inc. to create conditionally-activated bispecific cancer therapies. It has a strategic alliance with Sanofi to develop long-acting immunology antibodies. The company was incorporated in 1988 and is based in Tarrytown, New York.",
+    "country": "United States",
+    "employees": 15410,
+    "website": "https://www.regeneron.com",
+    "forward_pe": 14.400211,
+    "div_yield": 0.36,
+    "recommendation": "buy",
+    "target_mean": 1043.9796
+   },
+   "quote": {
+    "last": 1049.51,
+    "prev": 1043.34,
+    "mcap_B": 108.57,
+    "volume": 263908
+   },
+   "range52": {
+    "low": 591.52,
+    "high": 1068.0
+   },
+   "pe": 23.198717,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 4,
+    "buy": 16,
+    "hold": 8,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-01-29"
+   }
+  },
+  "ABNB": {
+   "profile": {
+    "name": "Airbnb, Inc.",
+    "exchange": "NMS",
+    "sector": "Consumer Cyclical",
+    "industry": "Travel Services",
+    "summary": "Airbnb, Inc., together with its subsidiaries, operates a platform for stays, experiences, and services worldwide. The company's marketplace connects hosts and guests online or through mobile devices to book spaces, experiences, and services. It also offers gift cards. The company was formerly known as AirBed & Breakfast, Inc. and changed its name to Airbnb, Inc. in November 2010. Airbnb, Inc. was founded in 2007 and is headquartered in San Francisco, California.",
+    "country": "United States",
+    "employees": 8200,
+    "website": "https://www.airbnb.com",
+    "forward_pe": 29.120655,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 208.2545
+   },
+   "quote": {
+    "last": 184.62,
+    "prev": 183.6,
+    "mcap_B": 110.17,
+    "volume": 1068874
+   },
+   "range52": {
+    "low": 115.53,
+    "high": 197.87
+   },
+   "pe": 34.637897,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 6,
+    "buy": 23,
+    "hold": 15,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-11"
    }
   },
   "AER": {
@@ -3143,7 +3075,7 @@
     "country": "United States",
     "employees": 5156,
     "website": "https://www.chefswarehouse.com",
-    "forward_pe": 38.87518,
+    "forward_pe": 38.7875,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 119.44444
@@ -3158,7 +3090,7 @@
     "low": 56.56,
     "high": 120.46
    },
-   "pe": 50.20763,
+   "pe": 50.854076,
    "financials": [],
    "ratings": {
     "strong_buy": 0,
@@ -3171,36 +3103,80 @@
     "next_date": "2027-02-10"
    }
   },
-  "COKE": {
+  "CSCO": {
    "profile": {
-    "name": "Coca-Cola Consolidated, Inc.",
+    "name": "Cisco Systems, Inc.",
     "exchange": "NMS",
-    "sector": "Consumer Defensive",
-    "industry": "Beverages - Non-Alcoholic",
-    "summary": "Coca-Cola Consolidated, Inc., together with its subsidiaries, manufactures, markets, and distributes nonalcoholic beverages in the United States. It operates through Nonalcoholic Beverages and All Other segments. The company offers sparkling beverages; still beverages, including energy products; noncarbonated beverages, such as bottled water, ready to drink coffee and tea, enhanced water, juices, and sports drinks. It also sells its products to other Coca-Cola bottlers; and post-mix products that are dispensed through equipment, which mix the fountain syrups with carbonated or still water enabling fountain retailers to sell finished products to consumers in cups or glasses. In addition, the company manufactures and distributes various other beverage brands comprising Dr Pepper and Monster Energy. It sells and distributes its products directly to customers, including grocery stores, mass merchandise stores, club stores, convenience stores and drug stores, restaurants, schools, amusement parks, and recreational facilities, as well as vending machine outlets. The company was formerly known as Coca-Cola Bottling Co. Consolidated and changed its name to Coca-Cola Consolidated, Inc. in January 2019. Coca-Cola Consolidated, Inc. was founded in 1902 and is headquartered in Charlotte, North Carolina.",
+    "sector": "Technology",
+    "industry": "Communication Equipment",
+    "summary": "Cisco Systems, Inc. designs, develops, and sells technologies to power, help, secure, and draw insights from the internet in the Americas, Europe, the Middle East, Africa, the Asia Pacific, Japan, and China. The company provides data center switching; network security, identity and access management, and secure access service edge; identity and agentic security solutions; interconnects public and private wireline and mobile networks, delivering connectivity to campus, data center, and branch networks; WEBEX suite, collaboration devices, and contact center; communication platform as a service software, including perpetual licenses, subscription arrangements, and hardware solutions; network assurance and observability suite; accelerated issue resolution, software support, and hardware replacement; professional services, such as planning, design, implementation, and high-value consulting; service and support packages, financing, and managed network services; and regional, national, and international wireline carriers, webscale products, internet, and cable. It also provides wireless products, including indoor and outdoor coverage designed for seamless roaming use of voice, video, and data applications; end-to-end collaboration solutions through cloud, on-premise, or within hybrid cloud environments. In addition, it offers technical support services. The company serves businesses, public institutions, governments, and service providers. It sells its products and services directly, through systems integrators, service providers, and resellers, and distributors. It has a collaboration with NVIDIA Corporation to develop Ultra-Dense Small Form Factor Pluggable (USFP), a high-density optical module pluggable transceiver. Cisco Systems, Inc. was incorporated in 1984 and is headquartered in San Jose, California.",
     "country": "United States",
-    "employees": 15000,
-    "website": "https://www.cokeconsolidated.com",
-    "forward_pe": 5.82075,
-    "div_yield": 0.88,
-    "recommendation": "none",
-    "target_mean": null
+    "employees": 82400,
+    "website": "https://www.cisco.com",
+    "forward_pe": 22.023853,
+    "div_yield": 1.26,
+    "recommendation": "buy",
+    "target_mean": 129.04167
    },
    "quote": {
-    "last": 226.66,
-    "prev": 223.7,
-    "mcap_B": 15.09,
-    "volume": 130077
+    "last": 133.23,
+    "prev": 131.09,
+    "mcap_B": 525.25,
+    "volume": 9261996
    },
    "range52": {
-    "low": 142.83,
-    "high": 228.59
+    "low": 72.8,
+    "high": 133.97
    },
-   "pe": 26.603285,
+   "pe": 35.43351,
    "financials": [],
-   "ratings": null,
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 15,
+    "hold": 10,
+    "sell": 0,
+    "strong_sell": 0
+   },
    "earnings": {
-    "next_date": "2027-02-17"
+    "next_date": "2027-02-10"
+   }
+  },
+  "DIS": {
+   "profile": {
+    "name": "The Walt Disney Company",
+    "exchange": "NYQ",
+    "sector": "Communication Services",
+    "industry": "Entertainment",
+    "summary": "The Walt Disney Company operates as an entertainment company in Americas, Europe, and the Asia Pacific. It operates in three segments: Entertainment, Sports, and Experiences. It produces and distributes film and television content under the ABC Television Network, Disney, Freeform, FX, Fox, National Geographic, and Star brand television channels, as well as ABC television stations and A+E television networks; and produces original content under the Disney Branded Television, FX Productions, Lucasfilm, Marvel, National Geographic Studios, Pixar, Searchlight Pictures, Twentieth Century Studios, 20th Television, and Walt Disney Pictures banners. It provides consumer streaming services through Disney+, Disney+ Hotstar, and Hulu; sports-related video streaming content through ESPN, ESPN on ABC, ESPN+ DTC, and Star; sale/licensing of film and episodic content to television and video-on-demand services; theatrical, home entertainment, and music distribution services; DVD and Blu-ray discs, electronic home video licenses, and VOD rental services; staging and licensing of live entertainment events; and post-production services. Further, it licenses its intellectual property (IP) to a third party that owns and operates Tokyo Disney Resort; licenses trade names, characters, visual, literary, and other IP for use on merchandise, published materials, and games; operates a direct-to-home satellite distribution platform; sells branded merchandise through retail, online, and wholesale businesses; and publishes books, comic books, and magazines. The company has strategic alliance with Adobe to support Disney innovation with new AI-powered tools. The company was founded in 1923 and is based in Burbank, California.",
+    "country": "United States",
+    "employees": 180180,
+    "website": "https://thewaltdisneycompany.com",
+    "forward_pe": 15.848574,
+    "div_yield": 1.47,
+    "recommendation": "buy",
+    "target_mean": 139.89531
+   },
+   "quote": {
+    "last": 136.27,
+    "prev": 134.94,
+    "mcap_B": 232.75,
+    "volume": 3525869
+   },
+   "range52": {
+    "low": 92.19,
+    "high": 136.64
+   },
+   "pe": 24.204264,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 7,
+    "buy": 21,
+    "hold": 4,
+    "sell": 1,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-01"
    }
   },
   "JOYY": {
@@ -3213,7 +3189,7 @@
     "country": "Singapore",
     "employees": 5421,
     "website": "https://joyy.sg",
-    "forward_pe": 13.191447,
+    "forward_pe": 13.130734,
     "div_yield": 7.31,
     "recommendation": "strong_buy",
     "target_mean": 98.44733
@@ -3279,80 +3255,74 @@
     "next_date": "2027-02-24"
    }
   },
-  "REGN": {
+  "CBOE": {
    "profile": {
-    "name": "Regeneron Pharmaceuticals, Inc.",
-    "exchange": "NMS",
-    "sector": "Healthcare",
-    "industry": "Biotechnology",
-    "summary": "Regeneron Pharmaceuticals, Inc. discovers, invents, develops, manufactures, and commercializes medicines to treat various diseases worldwide. The company develops product candidates to treat eye, allergic and inflammatory, cardiovascular, metabolic, neurological, infectious, and rare diseases; and cancer, hematologic conditions. It also offers EYLEA injections for wet age-related macular degeneration and diabetic macular edema; myopic choroidal neovascularization; diabetic retinopathy; neovascular glaucoma; retinopathy of prematurity; Dupixent injection to treat atopic dermatitis and asthma; Libtayo injection for metastatic or locally advanced cutaneous squamous cell carcinoma; Praluent injection to treat heterozygous familial hypercholesterolemia (HoFH); and Kevzara solution for rheumatoid arthritis. It has license and collaboration agreement with Bayer for the development and commercialization of EYLEA 8 mg and EYLEA; Alnylam Pharmaceuticals, Inc. to discover, develop, and commercialize RNAi therapeutics for diseases by addressing therapeutic disease targets expressed in eye and central nervous system; Intellia Therapeutics, Inc. to advance CRISPR/Cas9 gene-editing technology for in vivo therapeutic development for therapies focused on neurological and muscular diseases; Hansoh Pharmaceuticals Group Company Limited to acquire development and commercial rights for HS-20094, a dual GLP-1/GIP receptor; and Tessera Therapeutics, Inc. develops and commercializes TSRA-196, an investigational gene editing therapy for Alpha-1 antitrypsin deficiency. The company has a strategic collaboration with Telix Pharmaceuticals Limited to develop and commercialize radiopharmaceutical therapies. It also has a strategic collaboration with CytomX Therapeutics, Inc. to create conditionally-activated bispecific cancer therapies. It has a strategic alliance with Sanofi to develop long-acting immunology antibodies. The company was incorporated in 1988 and is based in Tarrytown, New York.",
+    "name": "Cboe Global Markets, Inc.",
+    "exchange": "BTS",
+    "sector": "Financial Services",
+    "industry": "Financial Data & Stock Exchanges",
+    "summary": "Cboe Global Markets, Inc., through its subsidiaries, operates as a derivatives and securities exchange network that delivers trading, clearing, and investment solutions in the United States and internationally. It operates through five segments: Options, North American Equities, Europe and Asia Pacific, Futures, and Global FX. The Options segment includes options on market indices, stocks of individual corporations, and exchange-traded products (ETPs), such as exchange-traded funds (ETFs) and exchange-traded notes (ETNs). This segment also offers trading in listed options through a single system. The North American Equities segment comprises U.S. equities and ETP transaction services. This segment also includes listing services on Cboe Canada, ETP listings on BZX, the Cboe Global Markets, Inc. common stock listing, and applicable market data. The Europe and Asia Pacific segment provides pan-European derivatives transaction services; ETPs, including exchange-traded funds, exchange-traded notes, and exchange-traded commodities; international depository receipts; and an ETP listings business on regulated markets and clearing activities, as well as equities services. The Futures segment offers transaction services, including trading in VIX futures and other futures products, the licensing of proprietary market data, and access and capacity services. The Global FX segment provides institutional foreign exchange (FX) trading and non-deliverable forward FX transaction services. The company also provides trading solutions and products in multiple asset classes, including equities, derivatives, and FX across North America, Europe, and Asia Pacific. It has strategic relationships with S&P Dow Jones Indices, LLC; Frank Russell Company; and FTSE International Limited. The company was formerly known as CBOE Holdings, Inc. and changed its name to Cboe Global Markets, Inc. in October 2017. Cboe Global Markets, Inc. was founded in 1973 and is headquartered in Chicago, Illinois.",
     "country": "United States",
-    "employees": 15410,
-    "website": "https://www.regeneron.com",
-    "forward_pe": 14.438192,
-    "div_yield": 0.36,
-    "recommendation": "buy",
-    "target_mean": 1043.9796
+    "employees": 1661,
+    "website": "https://www.cboe.com",
+    "forward_pe": 23.820019,
+    "div_yield": 0.92,
+    "recommendation": "hold",
+    "target_mean": 374.6
    },
    "quote": {
-    "last": 1049.51,
-    "prev": 1043.34,
-    "mcap_B": 108.57,
-    "volume": 263908
+    "last": 373.37,
+    "prev": 373.1,
+    "mcap_B": 38.95,
+    "volume": 417913
    },
    "range52": {
-    "low": 591.52,
-    "high": 1068.0
+    "low": 227.15,
+    "high": 391.37
    },
-   "pe": 23.198717,
+   "pe": 26.574377,
    "financials": [],
    "ratings": {
-    "strong_buy": 4,
-    "buy": 16,
-    "hold": 8,
+    "strong_buy": 3,
+    "buy": 2,
+    "hold": 11,
     "sell": 0,
-    "strong_sell": 1
+    "strong_sell": 2
    },
    "earnings": {
-    "next_date": "2027-01-29"
+    "next_date": "2027-02-05"
    }
   },
-  "DGX": {
+  "COKE": {
    "profile": {
-    "name": "Quest Diagnostics Incorporated",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Diagnostics & Research",
-    "summary": "Quest Diagnostics Incorporated provides diagnostic testing and services in the United States. The company develops and delivers diagnostic information services, such as routine, non-routine and advanced clinical testing, anatomic pathology testing, and other diagnostic information services. It also provides services under the Quest Diagnostics brand, as well as under the AmeriPath, Dermpath Diagnostics, ExamOne, and Quanum brands to physicians, hospitals, patients and consumers, health plans, government agencies, employers, retailers, pharmaceutical companies and insurers commercial clinical laboratories, and accountable care organizations through a network of laboratories, patient service centers, phlebotomists in physician offices, call centers and mobile phlebotomists, nurses, and other health and wellness professionals. In addition, the company offers risk assessment services for the life insurance industry; healthcare IT healthcare providers and payers; testing and medical director services at hospital laboratories; test offerings in cardiometabolic and endocrine; cancer; clinical drug monitoring and toxicology; infectious disease, including autoimmune; neurology diagnostics, including Alzheimer's disease; and women's health, such as prenatal genetic; workplace drug testing, testing urine, hair, and oral fluid specimens services; and employer population health services, including biometric screenings, flu shots, and related preventative services. Further, it provides population health solutions; extended care services; develops in vitro diagnostic tests; laboratory diagnostic information and digital health connectivity systems; underwriting support services, including data gathering, paramedical examinations, and clinical laboratory testing and analytics; and national specimen collection and health data solutions. Quest Diagnostics Incorporated was founded in 1967 and is headquartered in Secaucus, New Jersey.",
+    "name": "Coca-Cola Consolidated, Inc.",
+    "exchange": "NMS",
+    "sector": "Consumer Defensive",
+    "industry": "Beverages - Non-Alcoholic",
+    "summary": "Coca-Cola Consolidated, Inc., together with its subsidiaries, manufactures, markets, and distributes nonalcoholic beverages in the United States. It operates through Nonalcoholic Beverages and All Other segments. The company offers sparkling beverages; still beverages, including energy products; noncarbonated beverages, such as bottled water, ready to drink coffee and tea, enhanced water, juices, and sports drinks. It also sells its products to other Coca-Cola bottlers; and post-mix products that are dispensed through equipment, which mix the fountain syrups with carbonated or still water enabling fountain retailers to sell finished products to consumers in cups or glasses. In addition, the company manufactures and distributes various other beverage brands comprising Dr Pepper and Monster Energy. It sells and distributes its products directly to customers, including grocery stores, mass merchandise stores, club stores, convenience stores and drug stores, restaurants, schools, amusement parks, and recreational facilities, as well as vending machine outlets. The company was formerly known as Coca-Cola Bottling Co. Consolidated and changed its name to Coca-Cola Consolidated, Inc. in January 2019. Coca-Cola Consolidated, Inc. was founded in 1902 and is headquartered in Charlotte, North Carolina.",
     "country": "United States",
-    "employees": 60000,
-    "website": "https://www.questdiagnostics.com",
-    "forward_pe": 22.629044,
-    "div_yield": 1.27,
-    "recommendation": "buy",
-    "target_mean": 268.3125
+    "employees": 15000,
+    "website": "https://www.cokeconsolidated.com",
+    "forward_pe": 5.82075,
+    "div_yield": 0.88,
+    "recommendation": "none",
+    "target_mean": null
    },
    "quote": {
-    "last": 271.21,
-    "prev": 270.49,
-    "mcap_B": 29.84,
-    "volume": 218416
+    "last": 226.66,
+    "prev": 223.7,
+    "mcap_B": 15.09,
+    "volume": 130077
    },
    "range52": {
-    "low": 171.18,
-    "high": 274.88
+    "low": 142.83,
+    "high": 228.59
    },
-   "pe": 27.012947,
+   "pe": 26.603285,
    "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 7,
-    "hold": 9,
-    "sell": 0,
-    "strong_sell": 0
-   },
+   "ratings": null,
    "earnings": {
-    "next_date": "2027-02-09"
+    "next_date": "2027-02-17"
    }
   },
   "FRO": {
@@ -3403,7 +3373,7 @@
     "country": "United States",
     "employees": 67060,
     "website": "https://www.humana.com",
-    "forward_pe": 21.052393,
+    "forward_pe": 21.151064,
     "div_yield": 0.81,
     "recommendation": "buy",
     "target_mean": 530.24
@@ -3456,7 +3426,7 @@
     "low": 33.86,
     "high": 46.92
    },
-   "pe": 4.685358,
+   "pe": 4.562184,
    "financials": [],
    "ratings": {
     "strong_buy": 2,
@@ -3545,80 +3515,42 @@
     "next_date": "2027-03-02"
    }
   },
-  "PTRN": {
+  "DGX": {
    "profile": {
-    "name": "Pattern Group Inc.",
-    "exchange": "NMS",
-    "sector": "Consumer Cyclical",
-    "industry": "Internet Retail",
-    "summary": "Pattern Group Inc. operates as an e-commerce accelerator that combines proprietary technology and on-demand expertise to support consumer brands operating across e-commerce marketplaces in the United States and internationally. The company acquires inventory from brand partners to sell to consumers in various industries, including health and wellness; beauty and personal care; home and lifestyle; pet; sports and outdoors; and consumer electronics. The company was formerly known as Covalent Group, Inc. and changed its name to Pattern Group Inc. in November 2024. Pattern Group Inc. was incorporated in 2018 and is headquartered in Lehi, Utah.",
+    "name": "Quest Diagnostics Incorporated",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Diagnostics & Research",
+    "summary": "Quest Diagnostics Incorporated provides diagnostic testing and services in the United States. The company develops and delivers diagnostic information services, such as routine, non-routine and advanced clinical testing, anatomic pathology testing, and other diagnostic information services. It also provides services under the Quest Diagnostics brand, as well as under the AmeriPath, Dermpath Diagnostics, ExamOne, and Quanum brands to physicians, hospitals, patients and consumers, health plans, government agencies, employers, retailers, pharmaceutical companies and insurers commercial clinical laboratories, and accountable care organizations through a network of laboratories, patient service centers, phlebotomists in physician offices, call centers and mobile phlebotomists, nurses, and other health and wellness professionals. In addition, the company offers risk assessment services for the life insurance industry; healthcare IT healthcare providers and payers; testing and medical director services at hospital laboratories; test offerings in cardiometabolic and endocrine; cancer; clinical drug monitoring and toxicology; infectious disease, including autoimmune; neurology diagnostics, including Alzheimer's disease; and women's health, such as prenatal genetic; workplace drug testing, testing urine, hair, and oral fluid specimens services; and employer population health services, including biometric screenings, flu shots, and related preventative services. Further, it provides population health solutions; extended care services; develops in vitro diagnostic tests; laboratory diagnostic information and digital health connectivity systems; underwriting support services, including data gathering, paramedical examinations, and clinical laboratory testing and analytics; and national specimen collection and health data solutions. Quest Diagnostics Incorporated was founded in 1967 and is headquartered in Secaucus, New Jersey.",
     "country": "United States",
-    "employees": 2300,
-    "website": "https://www.pattern.com",
-    "forward_pe": 25.85162,
-    "div_yield": 0.0,
-    "recommendation": "strong_buy",
-    "target_mean": 28.11111
+    "employees": 60000,
+    "website": "https://www.questdiagnostics.com",
+    "forward_pe": 22.6308,
+    "div_yield": 1.27,
+    "recommendation": "buy",
+    "target_mean": 268.3125
    },
    "quote": {
-    "last": 21.325,
-    "prev": 21.54,
-    "mcap_B": 3.77,
-    "volume": 410130
+    "last": 271.21,
+    "prev": 270.49,
+    "mcap_B": 29.84,
+    "volume": 218416
    },
    "range52": {
-    "low": 8.92,
-    "high": 29.8
+    "low": 171.18,
+    "high": 274.88
    },
-   "pe": 19.56422,
+   "pe": 27.012947,
    "financials": [],
    "ratings": {
     "strong_buy": 2,
-    "buy": 8,
-    "hold": 0,
+    "buy": 7,
+    "hold": 9,
     "sell": 0,
     "strong_sell": 0
    },
    "earnings": {
-    "next_date": "2027-03-04"
-   }
-  },
-  "SGRY": {
-   "profile": {
-    "name": "Surgery Partners, Inc.",
-    "exchange": "NMS",
-    "sector": "Healthcare",
-    "industry": "Medical Care Facilities",
-    "summary": "Surgery Partners, Inc., together with its subsidiaries, owns and operates a network of surgical facilities and ancillary services in the United States. The company provides ambulatory surgery centers and surgical hospitals that offer non-emergency surgical procedures in various specialties, including orthopedics and pain management, ophthalmology, gastroenterology, and general surgery. It offers emergency departments; ancillary services such as physician practices and diagnostic testing; multi-specialty physician practices; urgent care facilities; and anesthesia services. In addition, it offers single- and multi-specialty facilities. Surgery Partners, Inc. was founded in 2004 and is headquartered in Brentwood, Tennessee.",
-    "country": "United States",
-    "employees": 16000,
-    "website": "https://surgerypartners.com",
-    "forward_pe": 91.596245,
-    "div_yield": 0.0,
-    "recommendation": "hold",
-    "target_mean": 24.7
-   },
-   "quote": {
-    "last": 27.75,
-    "prev": 27.84,
-    "mcap_B": 3.63,
-    "volume": 1031896
-   },
-   "range52": {
-    "low": 11.41,
-    "high": 27.88
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 0,
-    "hold": 7,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-03-01"
+    "next_date": "2027-02-09"
    }
   },
   "AVAH": {
@@ -3659,42 +3591,42 @@
     "next_date": "2027-03-11"
    }
   },
-  "EXPO": {
+  "CACI": {
    "profile": {
-    "name": "Exponent, Inc.",
-    "exchange": "NMS",
-    "sector": "Industrials",
-    "industry": "Engineering & Construction",
-    "summary": "Exponent, Inc., together with its subsidiaries, operates as a science and engineering consulting company in the United States and internationally. The company operates in two segments, Engineering and Other Scientific, and Environmental and Health. It provides services in the areas of biomechanics, biomedical engineering and sciences, civil and structural engineering, construction consulting, data sciences, electrical engineering and computer science, human factors, materials and corrosion engineering, mechanical engineering, metallurgical and corrosion engineering polymer and chemistry, thermal sciences, and vehicle engineering. The company also offers services in the areas of chemical regulation and food safety, ecological and biological sciences, environmental and earth sciences, and health sciences. In addition, it provides proactive and reactive product safety, litigation support, and technical, regulatory services. It serves clients in chemical, construction, consumer products, energy, food, beverage and nutrition, government, life sciences, insurance, manufacturing, technology, industrial equipment, transportation, and other sectors. The company was formerly known as The Failure Group, Inc. and changed its name to Exponent, Inc. in 1998. The company was founded in 1967 and is headquartered in Menlo Park, California.",
+    "name": "CACI International Inc",
+    "exchange": "NYQ",
+    "sector": "Technology",
+    "industry": "Information Technology Services",
+    "summary": "CACI International Inc, through its subsidiaries, provides expertise and technology solutions in the United States, the United Kingdom, continental Europe, and internationally. The company offers command, control, communications, and intelligence technology and networks; software-defined signals intelligence and electronic warfare solutions; and digital solutions, such as enterprise and agency-unique applications, enterprise infrastructure, and business processes. It also develops and deploys technologies to conduct offensive and defensive operations, defend critical infrastructure, and maintain information dominance against cyber threats; designs, implements, protects, and manages secure enterprise IT solutions for federal agencies; and designs and develops differentiated technology across the radio-frequency spectrum for intelligence, surveillance, reconnaissance, and electronic warfare, as well as build specialized photonics, waveforms, and technology to enable secure communications across the battlefield. In addition, the company provides mission and engineering support services, including platform integration, modernization and sustainment, system engineering, naval architecture, training and simulation services, and logistics engineering; and technology, people, and systems that sense, process, and deliver information to and from space along with the protection of these vital space assets using both offensive and defensive capabilities. Further, it offers various IT services, and proprietary data and software products for commercial and government customers. The company serves national security in the intelligence, defense, and federal civilian sectors. CACI International Inc was founded in 1962 and is headquartered in Reston, Virginia.",
     "country": "United States",
-    "employees": 1016,
-    "website": "https://www.exponent.com",
-    "forward_pe": 32.32503,
-    "div_yield": 1.31,
+    "employees": 27000,
+    "website": "https://www.caci.com",
+    "forward_pe": 18.425367,
+    "div_yield": 0.0,
     "recommendation": "none",
-    "target_mean": 97.33333
+    "target_mean": 749.5333
    },
    "quote": {
-    "last": 94.36,
-    "prev": 93.04,
-    "mcap_B": 4.49,
-    "volume": 224066
+    "last": 705.56,
+    "prev": 716.5,
+    "mcap_B": 15.67,
+    "volume": 113222
    },
    "range52": {
-    "low": 51.91,
-    "high": 95.25
+    "low": 434.7,
+    "high": 741.53
    },
-   "pe": 40.672417,
+   "pe": 28.963875,
    "financials": [],
    "ratings": {
     "strong_buy": 1,
-    "buy": 2,
-    "hold": 1,
+    "buy": 13,
+    "hold": 2,
     "sell": 0,
-    "strong_sell": 0
+    "strong_sell": 1
    },
    "earnings": {
-    "next_date": "2027-02-04"
+    "next_date": "2027-01-20"
    }
   },
   "MA": {
@@ -3707,7 +3639,7 @@
     "country": "United States",
     "employees": 39800,
     "website": "https://www.mastercard.com",
-    "forward_pe": 29.568394,
+    "forward_pe": 29.562632,
     "div_yield": 0.58,
     "recommendation": "strong_buy",
     "target_mean": 734.78375
@@ -3735,42 +3667,42 @@
     "next_date": "2027-01-28"
    }
   },
-  "PBA": {
+  "SGRY": {
    "profile": {
-    "name": "Pembina Pipeline Corporation",
-    "exchange": "NYQ",
-    "sector": "Energy",
-    "industry": "Oil & Gas Midstream",
-    "summary": "Pembina Pipeline Corporation provides energy transportation and midstream services. It operates through three segments: Pipelines, Facilities, and Marketing & New Ventures. The Pipelines segment operates conventional, oil sands and heavy oil, and transmission assets with a transportation capacity of 3.0 million of barrels of oil equivalent per day, and the ground storage capacity of 10 million of barrels serving markets and basins across North America. The Facilities segment offers infrastructure that provides customers with crude oil, natural gas, condensate, and natural gas liquids (NGLs), including ethane, propane, butane, and condensate; and includes 430 thousands of barrels of NGL fractionation capacity, 21 million of barrels of cavern storage capacity, and various oil batteries, associated pipeline, and rail terminalling facilities and a liquefied propane export facility. The Marketing & New Ventures segment buys and sells hydrocarbon liquids and natural gas originating in the Western Canadian sedimentary basin and other basins. Pembina Pipeline Corporation was incorporated in 1954 and is headquartered in Calgary, Canada.",
-    "country": "Canada",
-    "employees": 2974,
-    "website": "https://www.pembina.com",
-    "forward_pe": 22.950518,
-    "div_yield": 3.89,
-    "recommendation": "buy",
-    "target_mean": 48.207462
+    "name": "Surgery Partners, Inc.",
+    "exchange": "NMS",
+    "sector": "Healthcare",
+    "industry": "Medical Care Facilities",
+    "summary": "Surgery Partners, Inc., together with its subsidiaries, owns and operates a network of surgical facilities and ancillary services in the United States. The company provides ambulatory surgery centers and surgical hospitals that offer non-emergency surgical procedures in various specialties, including orthopedics and pain management, ophthalmology, gastroenterology, and general surgery. It offers emergency departments; ancillary services such as physician practices and diagnostic testing; multi-specialty physician practices; urgent care facilities; and anesthesia services. In addition, it offers single- and multi-specialty facilities. Surgery Partners, Inc. was founded in 2004 and is headquartered in Brentwood, Tennessee.",
+    "country": "United States",
+    "employees": 16000,
+    "website": "https://surgerypartners.com",
+    "forward_pe": 91.596245,
+    "div_yield": 0.0,
+    "recommendation": "hold",
+    "target_mean": 24.7
    },
    "quote": {
-    "last": 52.54,
-    "prev": 52.02,
-    "mcap_B": 30.56,
-    "volume": 313571
+    "last": 27.75,
+    "prev": 27.84,
+    "mcap_B": 3.63,
+    "volume": 1031896
    },
    "range52": {
-    "low": 36.2,
-    "high": 52.615
+    "low": 11.41,
+    "high": 27.88
    },
-   "pe": 21.710743,
+   "pe": null,
    "financials": [],
    "ratings": {
-    "strong_buy": 5,
-    "buy": 6,
-    "hold": 8,
+    "strong_buy": 0,
+    "buy": 0,
+    "hold": 7,
     "sell": 0,
     "strong_sell": 0
    },
    "earnings": {
-    "next_date": "2027-02-25"
+    "next_date": "2027-03-01"
    }
   },
   "WTRG": {
@@ -3821,7 +3753,7 @@
     "country": "United States",
     "employees": 3443,
     "website": "https://www.avepoint.com",
-    "forward_pe": 37.103577,
+    "forward_pe": 37.091988,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 20.42633
@@ -3836,7 +3768,7 @@
     "low": 8.835,
     "high": 19.6
    },
-   "pe": 52.777775,
+   "pe": 55.88235,
    "financials": [],
    "ratings": {
     "strong_buy": 2,
@@ -3849,42 +3781,42 @@
     "next_date": "2027-02-25"
    }
   },
-  "CACI": {
+  "AWR": {
    "profile": {
-    "name": "CACI International Inc",
+    "name": "American States Water Company",
     "exchange": "NYQ",
-    "sector": "Technology",
-    "industry": "Information Technology Services",
-    "summary": "CACI International Inc, through its subsidiaries, provides expertise and technology solutions in the United States, the United Kingdom, continental Europe, and internationally. The company offers command, control, communications, and intelligence technology and networks; software-defined signals intelligence and electronic warfare solutions; and digital solutions, such as enterprise and agency-unique applications, enterprise infrastructure, and business processes. It also develops and deploys technologies to conduct offensive and defensive operations, defend critical infrastructure, and maintain information dominance against cyber threats; designs, implements, protects, and manages secure enterprise IT solutions for federal agencies; and designs and develops differentiated technology across the radio-frequency spectrum for intelligence, surveillance, reconnaissance, and electronic warfare, as well as build specialized photonics, waveforms, and technology to enable secure communications across the battlefield. In addition, the company provides mission and engineering support services, including platform integration, modernization and sustainment, system engineering, naval architecture, training and simulation services, and logistics engineering; and technology, people, and systems that sense, process, and deliver information to and from space along with the protection of these vital space assets using both offensive and defensive capabilities. Further, it offers various IT services, and proprietary data and software products for commercial and government customers. The company serves national security in the intelligence, defense, and federal civilian sectors. CACI International Inc was founded in 1962 and is headquartered in Reston, Virginia.",
+    "sector": "Utilities",
+    "industry": "Utilities - Regulated Water",
+    "summary": "American States Water Company, through its subsidiaries, engages in the provision of water and electric services to residential, commercial, industrial, and other customers in the United States. It operates through three segments: Water, Electric, and Contracted Services. The company purchases, produces, distributes, and sells water, as well as distributes electricity. It provides water service to approximately 265,100 customers; and distributes electricity to approximately 24,900 customers in several San Bernardino County Mountain communities in California. The company also offers water and/or wastewater services at various military installations. American States Water Company was founded in 1929 and is headquartered in San Dimas, California.",
     "country": "United States",
-    "employees": 27000,
-    "website": "https://www.caci.com",
-    "forward_pe": 18.425367,
-    "div_yield": 0.0,
+    "employees": 900,
+    "website": "https://www.aswater.com",
+    "forward_pe": 23.368422,
+    "div_yield": 2.36,
     "recommendation": "none",
-    "target_mean": 749.5333
+    "target_mean": 90.5
    },
    "quote": {
-    "last": 705.56,
-    "prev": 716.5,
-    "mcap_B": 15.67,
-    "volume": 113222
+    "last": 88.8,
+    "prev": 88.05,
+    "mcap_B": 3.52,
+    "volume": 56636
    },
    "range52": {
-    "low": 434.7,
-    "high": 741.53
+    "low": 69.5,
+    "high": 94.64
    },
-   "pe": 28.963875,
+   "pe": 24.59834,
    "financials": [],
    "ratings": {
-    "strong_buy": 1,
-    "buy": 13,
-    "hold": 2,
+    "strong_buy": 0,
+    "buy": 1,
+    "hold": 1,
     "sell": 0,
     "strong_sell": 1
    },
    "earnings": {
-    "next_date": "2027-01-20"
+    "next_date": "2027-02-17"
    }
   },
   "CHYM": {
@@ -3925,39 +3857,39 @@
     "next_date": "2027-02-24"
    }
   },
-  "FTNT": {
+  "EXPO": {
    "profile": {
-    "name": "Fortinet, Inc.",
+    "name": "Exponent, Inc.",
     "exchange": "NMS",
-    "sector": "Technology",
-    "industry": "Software - Infrastructure",
-    "summary": "Fortinet, Inc. provides cybersecurity and convergence of networking and security solutions worldwide. The company offers FortiOS, a unified operating system designed to address cybersecurity threats; FortiASIC application-specific integrated circuit (ASIC)-based security processing units; FortiCloud, a private cloud software as a service platform; FortiAI, which provides a dual-layered defense across the Fortinet Security Fabric; FortiEndpoint, which converges secure connectivity, endpoint protection, and capabilities into a single agent; and OT Security, which protect the engineered systems that underpin infrastructure and supply chains. It also provides secure networking solutions that focus on the convergence of networking and security; network firewall solutions comprising FortiGate data centers, hyperscale, and distributed firewalls; wireless local area network solutions; and secure connectivity solutions. In addition, the company offers the Fortinet Unified Secure Access Service Edge solutions that include firewall, software-defined wide-area network, secure web gateway, cloud access services broker, data loss prevention, and zero trust network access; and web application firewalls, cloud network security with virtualized firewalls, cloud-native firewalls, cloud-native application protection, and code security. Further, it provides AI-driven security operation solutions, which include a suite of cybersecurity solutions, as well as FortiEDR, FortiXDR, FortiNDR, FortiSandbox, FortiDeceptor, FortiDLP, and FortiRecon. Additionally, the company offers FortiGuard Labs, a cybersecurity threat intelligence and research organization; FortiGuard and Other Security Services, a suite of AI-powered security capabilities that consists of FortiGuard application, content, device, NOC/SOC, and web security services; and FortiCare technical support services. Fortinet, Inc. was incorporated in 2000 and is headquartered in Sunnyvale, California.",
+    "sector": "Industrials",
+    "industry": "Engineering & Construction",
+    "summary": "Exponent, Inc., together with its subsidiaries, operates as a science and engineering consulting company in the United States and internationally. The company operates in two segments, Engineering and Other Scientific, and Environmental and Health. It provides services in the areas of biomechanics, biomedical engineering and sciences, civil and structural engineering, construction consulting, data sciences, electrical engineering and computer science, human factors, materials and corrosion engineering, mechanical engineering, metallurgical and corrosion engineering polymer and chemistry, thermal sciences, and vehicle engineering. The company also offers services in the areas of chemical regulation and food safety, ecological and biological sciences, environmental and earth sciences, and health sciences. In addition, it provides proactive and reactive product safety, litigation support, and technical, regulatory services. It serves clients in chemical, construction, consumer products, energy, food, beverage and nutrition, government, life sciences, insurance, manufacturing, technology, industrial equipment, transportation, and other sectors. The company was formerly known as The Failure Group, Inc. and changed its name to Exponent, Inc. in 1998. The company was founded in 1967 and is headquartered in Menlo Park, California.",
     "country": "United States",
-    "employees": 15540,
-    "website": "https://www.fortinet.com",
-    "forward_pe": 51.786156,
-    "div_yield": 0.0,
-    "recommendation": "hold",
-    "target_mean": 154.52081
+    "employees": 1016,
+    "website": "https://www.exponent.com",
+    "forward_pe": 32.32503,
+    "div_yield": 1.31,
+    "recommendation": "none",
+    "target_mean": 97.33333
    },
    "quote": {
-    "last": 202.14,
-    "prev": 199.41,
-    "mcap_B": 148.51,
-    "volume": 2230073
+    "last": 94.36,
+    "prev": 93.04,
+    "mcap_B": 4.49,
+    "volume": 224066
    },
    "range52": {
-    "low": 73.55,
-    "high": 204.4953
+    "low": 51.91,
+    "high": 95.27
    },
-   "pe": 66.05882,
+   "pe": 40.672417,
    "financials": [],
    "ratings": {
-    "strong_buy": 3,
-    "buy": 6,
-    "hold": 29,
-    "sell": 4,
-    "strong_sell": 2
+    "strong_buy": 1,
+    "buy": 2,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 0
    },
    "earnings": {
     "next_date": "2027-02-04"
@@ -4001,42 +3933,156 @@
     "next_date": "2027-01-28"
    }
   },
-  "VRSN": {
+  "PBA": {
    "profile": {
-    "name": "VeriSign, Inc.",
-    "exchange": "NMS",
-    "sector": "Technology",
-    "industry": "Software - Infrastructure",
-    "summary": "VeriSign, Inc., together with its subsidiaries, provides internet infrastructure and domain name registry services that enable internet navigation for various recognized domain names worldwide. The company provides root zone maintainer services operating two of thirteen internet root servers; and registration services and authoritative resolution for the .com and .net domains, which support global e-commerce. It also operates directory for .name and .cc; and back-end systems for .edu domain names. The company was incorporated in 1995 and is headquartered in Reston, Virginia.",
-    "country": "United States",
-    "employees": 926,
-    "website": "https://www.verisign.com",
-    "forward_pe": 31.230103,
-    "div_yield": 0.95,
+    "name": "Pembina Pipeline Corporation",
+    "exchange": "NYQ",
+    "sector": "Energy",
+    "industry": "Oil & Gas Midstream",
+    "summary": "Pembina Pipeline Corporation provides energy transportation and midstream services. It operates through three segments: Pipelines, Facilities, and Marketing & New Ventures. The Pipelines segment operates conventional, oil sands and heavy oil, and transmission assets with a transportation capacity of 3.0 million of barrels of oil equivalent per day, and the ground storage capacity of 10 million of barrels serving markets and basins across North America. The Facilities segment offers infrastructure that provides customers with crude oil, natural gas, condensate, and natural gas liquids (NGLs), including ethane, propane, butane, and condensate; and includes 430 thousands of barrels of NGL fractionation capacity, 21 million of barrels of cavern storage capacity, and various oil batteries, associated pipeline, and rail terminalling facilities and a liquefied propane export facility. The Marketing & New Ventures segment buys and sells hydrocarbon liquids and natural gas originating in the Western Canadian sedimentary basin and other basins. Pembina Pipeline Corporation was incorporated in 1954 and is headquartered in Calgary, Canada.",
+    "country": "Canada",
+    "employees": 2974,
+    "website": "https://www.pembina.com",
+    "forward_pe": 22.950518,
+    "div_yield": 3.89,
     "recommendation": "buy",
-    "target_mean": 347.4
+    "target_mean": 48.17387
    },
    "quote": {
-    "last": 342.37,
-    "prev": 338.05,
-    "mcap_B": 30.71,
-    "volume": 195210
+    "last": 52.54,
+    "prev": 52.02,
+    "mcap_B": 30.56,
+    "volume": 313571
    },
    "range52": {
-    "low": 208.86,
-    "high": 343.88
+    "low": 36.2,
+    "high": 52.62
    },
-   "pe": 36.306465,
+   "pe": 21.891666,
    "financials": [],
    "ratings": {
-    "strong_buy": 0,
-    "buy": 3,
-    "hold": 1,
+    "strong_buy": 5,
+    "buy": 6,
+    "hold": 8,
     "sell": 0,
-    "strong_sell": 1
+    "strong_sell": 0
    },
    "earnings": {
-    "next_date": "2027-02-04"
+    "next_date": "2027-02-25"
+   }
+  },
+  "PTRN": {
+   "profile": {
+    "name": "Pattern Group Inc.",
+    "exchange": "NMS",
+    "sector": "Consumer Cyclical",
+    "industry": "Internet Retail",
+    "summary": "Pattern Group Inc. operates as an e-commerce accelerator that combines proprietary technology and on-demand expertise to support consumer brands operating across e-commerce marketplaces in the United States and internationally. The company acquires inventory from brand partners to sell to consumers in various industries, including health and wellness; beauty and personal care; home and lifestyle; pet; sports and outdoors; and consumer electronics. The company was formerly known as Covalent Group, Inc. and changed its name to Pattern Group Inc. in November 2024. Pattern Group Inc. was incorporated in 2018 and is headquartered in Lehi, Utah.",
+    "country": "United States",
+    "employees": 2300,
+    "website": "https://www.pattern.com",
+    "forward_pe": 25.85162,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 28.11111
+   },
+   "quote": {
+    "last": 21.325,
+    "prev": 21.54,
+    "mcap_B": 3.77,
+    "volume": 410130
+   },
+   "range52": {
+    "low": 8.92,
+    "high": 29.8
+   },
+   "pe": 19.56422,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 8,
+    "hold": 0,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-03-04"
+   }
+  },
+  "KYMR": {
+   "profile": {
+    "name": "Kymera Therapeutics, Inc.",
+    "exchange": "NGM",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "summary": "Kymera Therapeutics, Inc., a clinical-stage biopharmaceutical company, focuses on discovering and developing small molecule therapeutics that selectively degrade disease-causing proteins by harnessing the body's own natural protein degradation system. It engages in developing KT-621, an oral STAT6 degrader in Phase 2b clinical trials for moderate to severe atopic dermatitis, asthma, COPD, EoE, CRSwNP, CSU, PN, BP, and others; KT-579, an oral IRF5 degrader in Phase 1 trials for autoimmune diseases such as systemic lupus erythematosus, rheumatoid arthritis, inflammatory bowel disease, SSc, DM, and others; KT-485/SAR447971, IRAK4 program, which is in Phase II clinical trial for the treatment of immunology-inflammation diseases, including hidradenitis suppurativa and atopic dermatitis; and cyclin-dependent kinase 2 (CDK2) with broad oncology treatment potential, including in breast cancer and other solid tumors. The company has a strategic alliance with Sanofi S.A. for the development of drug candidates targeting IRAK4 outside the oncology and immuno-oncology fields. Kymera Therapeutics, Inc. was incorporated in 2015 and is headquartered in Watertown, Massachusetts.",
+    "country": "United States",
+    "employees": 285,
+    "website": "https://www.kymeratx.com",
+    "forward_pe": -30.537348,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 190.22726
+   },
+   "quote": {
+    "last": 153.23,
+    "prev": 153.55,
+    "mcap_B": 15.13,
+    "volume": 355269
+   },
+   "range52": {
+    "low": 66.205,
+    "high": 182.26
+   },
+   "pe": null,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 5,
+    "buy": 15,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
+  "XMTR": {
+   "profile": {
+    "name": "Xometry, Inc.",
+    "exchange": "NMS",
+    "sector": "Industrials",
+    "industry": "Industrial Distribution",
+    "summary": "Xometry, Inc. operates an artificial intelligence (AI) powered online manufacturing marketplace in the United States and internationally. The company's marketplace uses AI to assist buyers to source custom-manufactured parts and assemblies and attain instant pricing and lead times. It operates Xometry marketplace, an AI powered online marketplace that connects buyers with suppliers of manufacturing services; Xometry instant quoting engine, which prices transactions based on volume, manufacturing process, material, and location; and Thomasnet, an industrial sourcing platform that features an online directory of industrial suppliers, products, and services, as well as digital marketing services and insights to manufacturers and industrial services providers. The company also provides cloud-based systems, such as Workcenter, a financial service product that facilitates payments and a cloud-based manufacturing execution system; and Teamspace, a cloud-based solution within the Xometry platform that enables customers to collaborate with other users on projects and custom part orders. In addition, it offers computer numerical control (\u0093CNC\u0094) machining, injection molding, 3D printing, sheet forming and cutting, die casting, urethane casting, tube cutting, and tube bending, as well as finishing, rapid prototyping, and production services. It serves the aerospace, industrial, medical devices, automotive, consumer goods, defense, government, energy, education, and robotics industries. The company was formerly known as NextLine Manufacturing Corp. and changed its name to Xometry, Inc. in June 2015. Xometry, Inc. was incorporated in 2013 and is headquartered in North Bethesda, Maryland.",
+    "country": "United States",
+    "employees": 1174,
+    "website": "https://www.xometry.com",
+    "forward_pe": 87.67631,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 127.72727
+   },
+   "quote": {
+    "last": 120.22,
+    "prev": 120.61,
+    "mcap_B": 6.93,
+    "volume": 134650
+   },
+   "range52": {
+    "low": 35.86,
+    "high": 127.49
+   },
+   "pe": null,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 6,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-23"
    }
   },
   "ADP": {
@@ -4077,44 +4123,6 @@
     "next_date": "2027-01-27"
    }
   },
-  "APLE": {
-   "profile": {
-    "name": "Apple Hospitality REIT, Inc.",
-    "exchange": "NYQ",
-    "sector": "Real Estate",
-    "industry": "REIT - Hotel & Motel",
-    "summary": "Apple Hospitality REIT, Inc. is a publicly traded real estate investment trust that owns one of the largest and most diverse portfolios of upscale, rooms-focused hotels in the United States. Apple Hospitality's portfolio consists of 212 hotels with approximately 29,100 guest rooms located in 82 markets throughout 36 states and the District of Columbia. Apple Hospitality REIT, Inc. was established on 8 November 2007 and was incorporated in Virginia.",
-    "country": "United States",
-    "employees": 64,
-    "website": "https://www.applehospitalityreit.com",
-    "forward_pe": 21.860947,
-    "div_yield": 5.17,
-    "recommendation": "buy",
-    "target_mean": 19.95
-   },
-   "quote": {
-    "last": 18.57,
-    "prev": 18.64,
-    "mcap_B": 4.38,
-    "volume": 696828
-   },
-   "range52": {
-    "low": 11.355,
-    "high": 20.555
-   },
-   "pe": 23.506329,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 5,
-    "hold": 6,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-22"
-   }
-  },
   "ATRC": {
    "profile": {
     "name": "AtriCure, Inc.",
@@ -4140,7 +4148,7 @@
     "low": 25.36,
     "high": 67.23
    },
-   "pe": 188.09375,
+   "pe": 200.63332,
    "financials": [],
    "ratings": {
     "strong_buy": 4,
@@ -4151,44 +4159,6 @@
    },
    "earnings": {
     "next_date": "2027-02-16"
-   }
-  },
-  "AWR": {
-   "profile": {
-    "name": "American States Water Company",
-    "exchange": "NYQ",
-    "sector": "Utilities",
-    "industry": "Utilities - Regulated Water",
-    "summary": "American States Water Company, through its subsidiaries, engages in the provision of water and electric services to residential, commercial, industrial, and other customers in the United States. It operates through three segments: Water, Electric, and Contracted Services. The company purchases, produces, distributes, and sells water, as well as distributes electricity. It provides water service to approximately 265,100 customers; and distributes electricity to approximately 24,900 customers in several San Bernardino County Mountain communities in California. The company also offers water and/or wastewater services at various military installations. American States Water Company was founded in 1929 and is headquartered in San Dimas, California.",
-    "country": "United States",
-    "employees": 900,
-    "website": "https://www.aswater.com",
-    "forward_pe": 23.368422,
-    "div_yield": 2.36,
-    "recommendation": "none",
-    "target_mean": 90.5
-   },
-   "quote": {
-    "last": 88.8,
-    "prev": 88.05,
-    "mcap_B": 3.52,
-    "volume": 56636
-   },
-   "range52": {
-    "low": 69.5,
-    "high": 94.64
-   },
-   "pe": 24.328768,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 1,
-    "hold": 1,
-    "sell": 0,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-02-17"
    }
   },
   "AXGN": {
@@ -4267,6 +4237,82 @@
     "next_date": "2027-03-02"
    }
   },
+  "FTNT": {
+   "profile": {
+    "name": "Fortinet, Inc.",
+    "exchange": "NMS",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "summary": "Fortinet, Inc. provides cybersecurity and convergence of networking and security solutions worldwide. The company offers FortiOS, a unified operating system designed to address cybersecurity threats; FortiASIC application-specific integrated circuit (ASIC)-based security processing units; FortiCloud, a private cloud software as a service platform; FortiAI, which provides a dual-layered defense across the Fortinet Security Fabric; FortiEndpoint, which converges secure connectivity, endpoint protection, and capabilities into a single agent; and OT Security, which protect the engineered systems that underpin infrastructure and supply chains. It also provides secure networking solutions that focus on the convergence of networking and security; network firewall solutions comprising FortiGate data centers, hyperscale, and distributed firewalls; wireless local area network solutions; and secure connectivity solutions. In addition, the company offers the Fortinet Unified Secure Access Service Edge solutions that include firewall, software-defined wide-area network, secure web gateway, cloud access services broker, data loss prevention, and zero trust network access; and web application firewalls, cloud network security with virtualized firewalls, cloud-native firewalls, cloud-native application protection, and code security. Further, it provides AI-driven security operation solutions, which include a suite of cybersecurity solutions, as well as FortiEDR, FortiXDR, FortiNDR, FortiSandbox, FortiDeceptor, FortiDLP, and FortiRecon. Additionally, the company offers FortiGuard Labs, a cybersecurity threat intelligence and research organization; FortiGuard and Other Security Services, a suite of AI-powered security capabilities that consists of FortiGuard application, content, device, NOC/SOC, and web security services; and FortiCare technical support services. Fortinet, Inc. was incorporated in 2000 and is headquartered in Sunnyvale, California.",
+    "country": "United States",
+    "employees": 15540,
+    "website": "https://www.fortinet.com",
+    "forward_pe": 51.8119,
+    "div_yield": 0.0,
+    "recommendation": "hold",
+    "target_mean": 154.52081
+   },
+   "quote": {
+    "last": 202.14,
+    "prev": 199.41,
+    "mcap_B": 148.51,
+    "volume": 2230073
+   },
+   "range52": {
+    "low": 73.55,
+    "high": 204.5
+   },
+   "pe": 66.05882,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 6,
+    "hold": 29,
+    "sell": 4,
+    "strong_sell": 2
+   },
+   "earnings": {
+    "next_date": "2027-02-04"
+   }
+  },
+  "FTRE": {
+   "profile": {
+    "name": "Fortrea Holdings Inc.",
+    "exchange": "NMS",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "summary": "Fortrea Holdings Inc., a contract research organization, provides biopharmaceutical product and medical device development solutions to pharmaceutical, biotechnology, and medical device customers worldwide. It offers clinical pharmacology, such as clinical research units, external partnerships, project management, study design and monitoring, bioanalytics and biomarkers, pharmacokinetics, modeling and simulation, and biometrics; and clinical development, including phase I through IV clinical and real-world evidence studies, regulatory affairs, protocol design, operational planning, study and site start-up, patient recruitment, project management, comprehensive site and medical monitoring, data management and biostatistics, pharmacovigilance, medical writing, and mobile clinical services. The company also provides consulting services comprising product development and regulatory, market access and health economics, and outcomes research, as well as RWE services. Fortrea Holdings Inc. was incorporated in 2023 and is headquartered in Durham, North Carolina.",
+    "country": "United States",
+    "employees": 14000,
+    "website": "https://www.fortrea.com",
+    "forward_pe": 20.646135,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 24.0
+   },
+   "quote": {
+    "last": 23.0,
+    "prev": 22.58,
+    "mcap_B": 2.22,
+    "volume": 248604
+   },
+   "range52": {
+    "low": 8.55,
+    "high": 26.16
+   },
+   "pe": null,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 7,
+    "hold": 3,
+    "sell": 2,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
   "MBX": {
    "profile": {
     "name": "MBX Biosciences, Inc.",
@@ -4315,7 +4361,7 @@
     "country": "United States",
     "employees": 5156,
     "website": "https://www.cloudflare.com",
-    "forward_pe": 204.46725,
+    "forward_pe": 212.36343,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 379.3088
@@ -4353,7 +4399,7 @@
     "country": "United States",
     "employees": 33000,
     "website": "https://nucor.com",
-    "forward_pe": 11.399102,
+    "forward_pe": 10.956187,
     "div_yield": 0.84,
     "recommendation": "strong_buy",
     "target_mean": 306.1875
@@ -4368,7 +4414,7 @@
     "low": 155.14,
     "high": 287.7
    },
-   "pe": 17.745174,
+   "pe": 17.564333,
    "financials": [],
    "ratings": {
     "strong_buy": 4,
@@ -4495,6 +4541,120 @@
     "next_date": "2027-03-11"
    }
   },
+  "VRSN": {
+   "profile": {
+    "name": "VeriSign, Inc.",
+    "exchange": "NMS",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "summary": "VeriSign, Inc., together with its subsidiaries, provides internet infrastructure and domain name registry services that enable internet navigation for various recognized domain names worldwide. The company provides root zone maintainer services operating two of thirteen internet root servers; and registration services and authoritative resolution for the .com and .net domains, which support global e-commerce. It also operates directory for .name and .cc; and back-end systems for .edu domain names. The company was incorporated in 1995 and is headquartered in Reston, Virginia.",
+    "country": "United States",
+    "employees": 926,
+    "website": "https://www.verisign.com",
+    "forward_pe": 31.230103,
+    "div_yield": 0.95,
+    "recommendation": "buy",
+    "target_mean": 347.4
+   },
+   "quote": {
+    "last": 342.37,
+    "prev": 338.05,
+    "mcap_B": 30.71,
+    "volume": 195210
+   },
+   "range52": {
+    "low": 208.86,
+    "high": 343.88
+   },
+   "pe": 36.306465,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 0,
+    "buy": 3,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-04"
+   }
+  },
+  "PLMR": {
+   "profile": {
+    "name": "Palomar Holdings, Inc.",
+    "exchange": "NMS",
+    "sector": "Financial Services",
+    "industry": "Insurance - Property & Casualty",
+    "summary": "Palomar Holdings, Inc., a specialty insurance company, provides property and casualty insurance to individuals and businesses in the United States. The company offers personal and commercial specialty insurance products, including residential and commercial earthquake; fronting; and inland marine and other property products, such as inland marine, Hawaii hurricane, excess national property, residential flood, and other property products, as well as assumed reinsurance and crop insurance products. It markets and distributes its products through retail agents, program administrators, wholesale brokers, and strategic partnerships. The company was formerly known as GC Palomar Holdings and changed its name to Palomar Holdings, Inc. The company was incorporated in 2013 and is headquartered in La Jolla, California.",
+    "country": "United States",
+    "employees": 439,
+    "website": "https://plmr.com",
+    "forward_pe": 15.001822,
+    "div_yield": 1.03,
+    "recommendation": "buy",
+    "target_mean": 174.16667
+   },
+   "quote": {
+    "last": 175.26,
+    "prev": 173.29,
+    "mcap_B": 4.61,
+    "volume": 117229
+   },
+   "range52": {
+    "low": 100.81,
+    "high": 175.51
+   },
+   "pe": 21.962406,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 4,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-11"
+   }
+  },
+  "APLE": {
+   "profile": {
+    "name": "Apple Hospitality REIT, Inc.",
+    "exchange": "NYQ",
+    "sector": "Real Estate",
+    "industry": "REIT - Hotel & Motel",
+    "summary": "Apple Hospitality REIT, Inc. is a publicly traded real estate investment trust that owns one of the largest and most diverse portfolios of upscale, rooms-focused hotels in the United States. Apple Hospitality's portfolio consists of 212 hotels with approximately 29,100 guest rooms located in 82 markets throughout 36 states and the District of Columbia. Apple Hospitality REIT, Inc. was established on 8 November 2007 and was incorporated in Virginia.",
+    "country": "United States",
+    "employees": 64,
+    "website": "https://www.applehospitalityreit.com",
+    "forward_pe": 21.860947,
+    "div_yield": 5.17,
+    "recommendation": "buy",
+    "target_mean": 19.95
+   },
+   "quote": {
+    "last": 18.57,
+    "prev": 18.64,
+    "mcap_B": 4.38,
+    "volume": 696828
+   },
+   "range52": {
+    "low": 11.355,
+    "high": 20.555
+   },
+   "pe": 23.506329,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 0,
+    "buy": 5,
+    "hold": 6,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-22"
+   }
+  },
   "ARGX": {
    "profile": {
     "name": "argenx SE",
@@ -4505,13 +4665,13 @@
     "country": "Netherlands",
     "employees": 1863,
     "website": "https://argenx.com",
-    "forward_pe": 33.209366,
+    "forward_pe": 33.209225,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 1270.8334
    },
    "quote": {
-    "last": 1157.28,
+    "last": 1157.275,
     "prev": 1155.0,
     "mcap_B": 72.78,
     "volume": 83838
@@ -4520,7 +4680,7 @@
     "low": 661.85,
     "high": 1215.28
    },
-   "pe": 40.67768,
+   "pe": 40.085728,
    "financials": [],
    "ratings": {
     "strong_buy": 7,
@@ -4531,6 +4691,82 @@
    },
    "earnings": {
     "next_date": "2027-02-25"
+   }
+  },
+  "CAH": {
+   "profile": {
+    "name": "Cardinal Health, Inc.",
+    "exchange": "NYQ",
+    "sector": "Healthcare",
+    "industry": "Medical Distribution",
+    "summary": "Cardinal Health, Inc. operates as a healthcare services and products company in the United States and internationally. It operates in two segments: Pharmaceutical and Specialty Solutions, and Global Medical Products and Distribution. The company offers customized solutions for hospitals, healthcare systems, pharmacies, ambulatory surgery centers, clinical laboratories, physician offices, and patients in the home. It distributes branded and generic pharmaceutical, specialty pharmaceutical, and over-the-counter healthcare and consumer products. The company also provides services to pharmaceutical manufacturers and healthcare providers for specialty pharmaceutical products; pharmacy management services to hospitals; operates pharmacies, including pharmacies in community health centers; and repackages generic pharmaceuticals and over-the-counter healthcare products. In addition, it manufactures, sources, and distributes Cardinal Health branded medical, surgical, and laboratory products and devices that include exam and surgical gloves; needles, syringe, and sharps disposals; compression, incontinence, nutritional delivery, and wound care products; single-use surgical drapes, gowns, and apparel products; fluid suction and collection systems; urology products; operating room supply products; and electrode product lines. Further, the company distributes a range of national brand products, including medical, surgical, and laboratory products; provides supply chain services and solutions to hospitals, ambulatory surgery centers, clinical laboratories, and other healthcare providers; and assembles and sells sterile and non-sterile procedure kits. Additionally, it manufactures, prepares, and delivers radiopharmaceuticals; and optimizes direct shipments through integrated technology solutions. The company was incorporated in 1979 and is headquartered in Dublin, Ohio.",
+    "country": "United States",
+    "employees": 58788,
+    "website": "https://www.cardinalhealth.com",
+    "forward_pe": 19.307854,
+    "div_yield": 0.74,
+    "recommendation": "buy",
+    "target_mean": 301.2
+   },
+   "quote": {
+    "last": 278.85,
+    "prev": 278.11,
+    "mcap_B": 64.45,
+    "volume": 377906
+   },
+   "range52": {
+    "low": 180.45,
+    "high": 286.29
+   },
+   "pe": 36.07374,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 3,
+    "buy": 11,
+    "hold": 3,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-04"
+   }
+  },
+  "PANW": {
+   "profile": {
+    "name": "Palo Alto Networks, Inc.",
+    "exchange": "NMS",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "summary": "Palo Alto Networks, Inc. provides cybersecurity solutions in the Americas, Europe, the Middle East, Africa, the Asia Pacific, and Japan. It offers Prisma Access, a secure access service edge solution; Strata Cloud Manager, a network security management solution; and Prisma AIRS to protect customers' entire AI ecosystem. It provides a comprehensive cloud native application protection platform; and Code to Cloud platform, as well as offers VM-Series and CN-Series virtual firewalls for inline network security on multi- and hybrid-cloud environments. It provides security operation solutions through the Cortex platform that includes Cortex XSIAM, an AI-driven security operations platform; Cortex XDR to prevent, detect, and respond to cybersecurity attacks; and Cortex XSOAR for security orchestration, automation, and response; and Cortex Xpanse for attack surface management, as well as offers threat intelligence and advisory services under the Unit 42 name. It provides subscription services covering the areas of threat prevention, malware and persistent threat, URL filtering, laptop and mobile device protection, DNS security, Internet of Things security, SaaS security API, and SaaS security inline; and threat intelligence, data loss prevention, services to resolve network disruptions, and sensitive data protection. It offers professional services, including architecture design and planning, implementation, configuration, and firewall migration; education services, such as certifications, as well as online and in-classroom training; and support services. It sells its products and services through its channel partners, as well as directly to enterprises, service providers, and government entities operating in various industries, including education, energy, financial services, government entities, healthcare, Internet and media, manufacturing, public sector, and telecommunications. The company was incorporated in 2005 and is headquartered in Santa Clara, California.",
+    "country": "United States",
+    "employees": 22339,
+    "website": "https://www.paloaltonetworks.com",
+    "forward_pe": 101.649284,
+    "div_yield": 0.0,
+    "recommendation": "buy",
+    "target_mean": 436.18463
+   },
+   "quote": {
+    "last": 500.95,
+    "prev": 496.6,
+    "mcap_B": 411.28,
+    "volume": 2876195
+   },
+   "range52": {
+    "low": 139.57,
+    "high": 506.91
+   },
+   "pe": 878.8597,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 10,
+    "buy": 35,
+    "hold": 10,
+    "sell": 1,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-16"
    }
   },
   "AZTA": {
@@ -4569,196 +4805,6 @@
    },
    "earnings": {
     "next_date": "2027-02-03"
-   }
-  },
-  "CAH": {
-   "profile": {
-    "name": "Cardinal Health, Inc.",
-    "exchange": "NYQ",
-    "sector": "Healthcare",
-    "industry": "Medical Distribution",
-    "summary": "Cardinal Health, Inc. operates as a healthcare services and products company in the United States and internationally. It operates in two segments: Pharmaceutical and Specialty Solutions, and Global Medical Products and Distribution. The company offers customized solutions for hospitals, healthcare systems, pharmacies, ambulatory surgery centers, clinical laboratories, physician offices, and patients in the home. It distributes branded and generic pharmaceutical, specialty pharmaceutical, and over-the-counter healthcare and consumer products. The company also provides services to pharmaceutical manufacturers and healthcare providers for specialty pharmaceutical products; pharmacy management services to hospitals; operates pharmacies, including pharmacies in community health centers; and repackages generic pharmaceuticals and over-the-counter healthcare products. In addition, it manufactures, sources, and distributes Cardinal Health branded medical, surgical, and laboratory products and devices that include exam and surgical gloves; needles, syringe, and sharps disposals; compression, incontinence, nutritional delivery, and wound care products; single-use surgical drapes, gowns, and apparel products; fluid suction and collection systems; urology products; operating room supply products; and electrode product lines. Further, the company distributes a range of national brand products, including medical, surgical, and laboratory products; provides supply chain services and solutions to hospitals, ambulatory surgery centers, clinical laboratories, and other healthcare providers; and assembles and sells sterile and non-sterile procedure kits. Additionally, it manufactures, prepares, and delivers radiopharmaceuticals; and optimizes direct shipments through integrated technology solutions. The company was incorporated in 1979 and is headquartered in Dublin, Ohio.",
-    "country": "United States",
-    "employees": 58788,
-    "website": "https://www.cardinalhealth.com",
-    "forward_pe": 19.307854,
-    "div_yield": 0.74,
-    "recommendation": "buy",
-    "target_mean": 301.2
-   },
-   "quote": {
-    "last": 278.85,
-    "prev": 278.11,
-    "mcap_B": 64.45,
-    "volume": 377906
-   },
-   "range52": {
-    "low": 180.45,
-    "high": 286.29
-   },
-   "pe": 35.387054,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 3,
-    "buy": 11,
-    "hold": 3,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-04"
-   }
-  },
-  "FTRE": {
-   "profile": {
-    "name": "Fortrea Holdings Inc.",
-    "exchange": "NMS",
-    "sector": "Healthcare",
-    "industry": "Biotechnology",
-    "summary": "Fortrea Holdings Inc., a contract research organization, provides biopharmaceutical product and medical device development solutions to pharmaceutical, biotechnology, and medical device customers worldwide. It offers clinical pharmacology, such as clinical research units, external partnerships, project management, study design and monitoring, bioanalytics and biomarkers, pharmacokinetics, modeling and simulation, and biometrics; and clinical development, including phase I through IV clinical and real-world evidence studies, regulatory affairs, protocol design, operational planning, study and site start-up, patient recruitment, project management, comprehensive site and medical monitoring, data management and biostatistics, pharmacovigilance, medical writing, and mobile clinical services. The company also provides consulting services comprising product development and regulatory, market access and health economics, and outcomes research, as well as RWE services. Fortrea Holdings Inc. was incorporated in 2023 and is headquartered in Durham, North Carolina.",
-    "country": "United States",
-    "employees": 14000,
-    "website": "https://www.fortrea.com",
-    "forward_pe": 20.646135,
-    "div_yield": 0.0,
-    "recommendation": "buy",
-    "target_mean": 24.0
-   },
-   "quote": {
-    "last": 23.0,
-    "prev": 22.58,
-    "mcap_B": 2.22,
-    "volume": 248604
-   },
-   "range52": {
-    "low": 8.55,
-    "high": 26.16
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 1,
-    "buy": 7,
-    "hold": 3,
-    "sell": 2,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-02-25"
-   }
-  },
-  "MO": {
-   "profile": {
-    "name": "Altria Group, Inc.",
-    "exchange": "NYQ",
-    "sector": "Consumer Defensive",
-    "industry": "Tobacco",
-    "summary": "Altria Group, Inc., through its subsidiaries, manufactures and sells smokeable and oral tobacco products in the United States. It offers cigarettes primarily under the Marlboro brand; large cigars and pipe tobacco under the Black & Mild brand; moist smokeless tobacco and oral tobacco products under the Copenhagen, Skoal, Red Seal, and Husky brands; oral nicotine pouches under the on! brand; and e-vapor products under the NJOY ACE brand. The company sells its products to distributors, as well as large retail organizations, such as chain stores. Altria Group, Inc. was founded in 1822 and is headquartered in Richmond, Virginia.",
-    "country": "United States",
-    "employees": 5900,
-    "website": "https://www.altria.com",
-    "forward_pe": 13.018219,
-    "div_yield": 5.73,
-    "recommendation": "hold",
-    "target_mean": 74.85714
-   },
-   "quote": {
-    "last": 77.42,
-    "prev": 76.83,
-    "mcap_B": 128.78,
-    "volume": 3175954
-   },
-   "range52": {
-    "low": 54.7,
-    "high": 80.31
-   },
-   "pe": 15.962887,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 3,
-    "hold": 6,
-    "sell": 1,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-01-28"
-   }
-  },
-  "UI": {
-   "profile": {
-    "name": "Ubiquiti Inc.",
-    "exchange": "NYQ",
-    "sector": "Technology",
-    "industry": "Communication Equipment",
-    "summary": "Ubiquiti Inc. engages in the development of networking technology for service providers, enterprises, and consumers in North America, Europe, the Middle East, Africa, Asia Pacific, South America. The company develops technology platforms for high-capacity distributed Internet access and unified information technology. Its service provider product platforms offer carrier-class network infrastructure for fixed wireless broadband, wireless backhaul systems, and routing and related software; and enterprise product platforms provide wireless LAN infrastructure, video surveillance products, switching and routing solutions, security gateways, door access systems, and other WLAN products. It also provides technology platforms, such as UniFi Cloud Gateway, an Enterprise class internet and security gateway device; UniFi Wi-Fi, an enterprise Wi-Fi system; UniFi Protect, a video surveillance platform; UniFi Switch that deliver performance, switching, and power of ethernet support for enterprise networks; UniFi Access, a door access solution; UniFi Talk, a plug-and-play phone system and VoIP subscription service. In addition, the company offers airMAX, which include proprietary protocols that contain technologies for minimizing signal noise; airFiber, a wireless backhauls point-to-point radio system; UFiber GPON, a plug and play fiber network technology to build high speed fiber internet networks; and Wave, a technology platform. Further, the company provides base stations, radios, backhaul equipment, and customer premise equipment; embedded radio products; and antennas. It serves customers through a network of distributors, online retailers, and direct to customers through webstores. The company was formerly known as Ubiquiti Networks, Inc. and changed its name to Ubiquiti Inc. in August 2019. Ubiquiti Inc. was incorporated in 2003 and is headquartered in New York, New York.",
-    "country": "United States",
-    "employees": 1818,
-    "website": "https://www.ui.com",
-    "forward_pe": 39.208065,
-    "div_yield": 0.48,
-    "recommendation": "none",
-    "target_mean": 758.5
-   },
-   "quote": {
-    "last": 842.15,
-    "prev": 840.35,
-    "mcap_B": 50.93,
-    "volume": 25947
-   },
-   "range52": {
-    "low": 500.23,
-    "high": 1099.99
-   },
-   "pe": 46.044285,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 1,
-    "buy": 0,
-    "hold": 0,
-    "sell": 0,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-02-05"
-   }
-  },
-  "ZETA": {
-   "profile": {
-    "name": "Zeta Global Holdings Corp.",
-    "exchange": "NYQ",
-    "sector": "Technology",
-    "industry": "Software - Infrastructure",
-    "summary": "Zeta Global Holdings Corp. operates as an AI infrastructure company. The company's Zeta Data Cloud and Athena connect enterprise knowledge with advanced AI. It helps enterprises in transforming proprietary data into enterprise intelligence. The company provides Zeta Marketing platform, a single platform that enable enterprises to acquire, grow, and retain consumer relationships efficiently and effectively than alternative solutions. It operates in the United States and internationally. The company was incorporated in 2007 and is headquartered in New York, New York.",
-    "country": "United States",
-    "employees": 3300,
-    "website": "https://www.zetaglobal.com",
-    "forward_pe": 26.813221,
-    "div_yield": 0.0,
-    "recommendation": "strong_buy",
-    "target_mean": 43.28571
-   },
-   "quote": {
-    "last": 37.25,
-    "prev": 36.8,
-    "mcap_B": 9.79,
-    "volume": 1226323
-   },
-   "range52": {
-    "low": 14.365,
-    "high": 39.34
-   },
-   "pe": 232.8125,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 11,
-    "hold": 2,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-23"
    }
   },
   "CHT": {
@@ -4803,7 +4849,7 @@
     "country": "United States",
     "employees": 3875,
     "website": "https://www.cmegroup.com",
-    "forward_pe": 24.316412,
+    "forward_pe": 24.31219,
     "div_yield": 1.62,
     "recommendation": "buy",
     "target_mean": 323.3125
@@ -4818,7 +4864,7 @@
     "low": 218.31,
     "high": 329.16
    },
-   "pe": 25.798077,
+   "pe": 25.922705,
    "financials": [],
    "ratings": {
     "strong_buy": 5,
@@ -4829,38 +4875,6 @@
    },
    "earnings": {
     "next_date": "2027-02-03"
-   }
-  },
-  "CPRX": {
-   "profile": {
-    "name": "CPRX",
-    "exchange": "NGM",
-    "sector": null,
-    "industry": null,
-    "summary": null,
-    "country": null,
-    "employees": null,
-    "website": null,
-    "forward_pe": null,
-    "div_yield": null,
-    "recommendation": null,
-    "target_mean": null
-   },
-   "quote": {
-    "last": null,
-    "prev": null,
-    "mcap_B": null,
-    "volume": null
-   },
-   "range52": {
-    "low": null,
-    "high": null
-   },
-   "pe": null,
-   "financials": [],
-   "ratings": null,
-   "earnings": {
-    "next_date": "[]"
    }
   },
   "CTAS": {
@@ -5015,42 +5029,118 @@
     "next_date": "2027-02-08"
    }
   },
-  "VCEL": {
+  "MO": {
    "profile": {
-    "name": "Vericel Corporation",
-    "exchange": "NGM",
-    "sector": "Healthcare",
-    "industry": "Biotechnology",
-    "summary": "Vericel Corporation, a commercial-stage biopharmaceutical company, engages in the research, development, manufacture, and distribution of cellular therapies and specialty biologic products for sports medicine and severe burn care markets in North America. The company markets autologous cell therapy products comprising MACI, an autologous cultured chondrocytes on porcine collagen membrane for the repair of symptomatic, and single or multiple full-thickness cartilage defects of the knee; Epicel, a permanent skin replacement humanitarian use device for the treatment of adult and pediatric patients with deep-dermal or full-thickness burns; and NexoBrid, a biological orphan product for eschar removal in adults and pediatric patients with deep partial-thickness and/or full-thickness thermal burns. Vericel Corporation was formerly known as Aastrom Biosciences, Inc. and changed its name to Vericel Corporation in November 2014. The company was incorporated in 1989 and is headquartered in Burlington, Massachusetts.",
+    "name": "Altria Group, Inc.",
+    "exchange": "NYQ",
+    "sector": "Consumer Defensive",
+    "industry": "Tobacco",
+    "summary": "Altria Group, Inc., through its subsidiaries, manufactures and sells smokeable and oral tobacco products in the United States. It offers cigarettes primarily under the Marlboro brand; large cigars and pipe tobacco under the Black & Mild brand; moist smokeless tobacco and oral tobacco products under the Copenhagen, Skoal, Red Seal, and Husky brands; oral nicotine pouches under the on! brand; and e-vapor products under the NJOY ACE brand. The company sells its products to distributors, as well as large retail organizations, such as chain stores. Altria Group, Inc. was founded in 1822 and is headquartered in Richmond, Virginia.",
     "country": "United States",
-    "employees": 398,
-    "website": "https://www.vcel.com",
-    "forward_pe": 67.08068,
-    "div_yield": 0.0,
-    "recommendation": "strong_buy",
-    "target_mean": 68.42857
+    "employees": 5900,
+    "website": "https://www.altria.com",
+    "forward_pe": 13.018219,
+    "div_yield": 5.73,
+    "recommendation": "hold",
+    "target_mean": 74.85714
    },
    "quote": {
-    "last": 63.19,
-    "prev": 63.03,
-    "mcap_B": 3.22,
-    "volume": 272760
+    "last": 77.42,
+    "prev": 76.83,
+    "mcap_B": 128.78,
+    "volume": 3175954
    },
    "range52": {
-    "low": 28.95,
-    "high": 64.5
+    "low": 54.7,
+    "high": 80.31
    },
-   "pe": 100.30158,
+   "pe": 15.962887,
    "financials": [],
    "ratings": {
     "strong_buy": 0,
-    "buy": 7,
-    "hold": 1,
+    "buy": 3,
+    "hold": 6,
+    "sell": 1,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-01-28"
+   }
+  },
+  "UI": {
+   "profile": {
+    "name": "Ubiquiti Inc.",
+    "exchange": "NYQ",
+    "sector": "Technology",
+    "industry": "Communication Equipment",
+    "summary": "Ubiquiti Inc. engages in the development of networking technology for service providers, enterprises, and consumers in North America, Europe, the Middle East, Africa, Asia Pacific, South America. The company develops technology platforms for high-capacity distributed Internet access and unified information technology. Its service provider product platforms offer carrier-class network infrastructure for fixed wireless broadband, wireless backhaul systems, and routing and related software; and enterprise product platforms provide wireless LAN infrastructure, video surveillance products, switching and routing solutions, security gateways, door access systems, and other WLAN products. It also provides technology platforms, such as UniFi Cloud Gateway, an Enterprise class internet and security gateway device; UniFi Wi-Fi, an enterprise Wi-Fi system; UniFi Protect, a video surveillance platform; UniFi Switch that deliver performance, switching, and power of ethernet support for enterprise networks; UniFi Access, a door access solution; UniFi Talk, a plug-and-play phone system and VoIP subscription service. In addition, the company offers airMAX, which include proprietary protocols that contain technologies for minimizing signal noise; airFiber, a wireless backhauls point-to-point radio system; UFiber GPON, a plug and play fiber network technology to build high speed fiber internet networks; and Wave, a technology platform. Further, the company provides base stations, radios, backhaul equipment, and customer premise equipment; embedded radio products; and antennas. It serves customers through a network of distributors, online retailers, and direct to customers through webstores. The company was formerly known as Ubiquiti Networks, Inc. and changed its name to Ubiquiti Inc. in August 2019. Ubiquiti Inc. was incorporated in 2003 and is headquartered in New York, New York.",
+    "country": "United States",
+    "employees": 1818,
+    "website": "https://www.ui.com",
+    "forward_pe": 39.208065,
+    "div_yield": 0.48,
+    "recommendation": "none",
+    "target_mean": 758.5
+   },
+   "quote": {
+    "last": 842.15,
+    "prev": 840.35,
+    "mcap_B": 50.93,
+    "volume": 25947
+   },
+   "range52": {
+    "low": 500.23,
+    "high": 1099.99
+   },
+   "pe": 46.42503,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 1,
+    "buy": 0,
+    "hold": 0,
+    "sell": 0,
+    "strong_sell": 1
+   },
+   "earnings": {
+    "next_date": "2027-02-05"
+   }
+  },
+  "ZETA": {
+   "profile": {
+    "name": "Zeta Global Holdings Corp.",
+    "exchange": "NYQ",
+    "sector": "Technology",
+    "industry": "Software - Infrastructure",
+    "summary": "Zeta Global Holdings Corp. operates as an AI infrastructure company. The company's Zeta Data Cloud and Athena connect enterprise knowledge with advanced AI. It helps enterprises in transforming proprietary data into enterprise intelligence. The company provides Zeta Marketing platform, a single platform that enable enterprises to acquire, grow, and retain consumer relationships efficiently and effectively than alternative solutions. It operates in the United States and internationally. The company was incorporated in 2007 and is headquartered in New York, New York.",
+    "country": "United States",
+    "employees": 3300,
+    "website": "https://www.zetaglobal.com",
+    "forward_pe": 26.813221,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 43.28571
+   },
+   "quote": {
+    "last": 37.25,
+    "prev": 36.8,
+    "mcap_B": 9.79,
+    "volume": 1226323
+   },
+   "range52": {
+    "low": 14.365,
+    "high": 39.34
+   },
+   "pe": 232.8125,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 11,
+    "hold": 2,
     "sell": 0,
     "strong_sell": 0
    },
    "earnings": {
-    "next_date": "2027-02-25"
+    "next_date": "2027-02-23"
    }
   },
   "ACHC": {
@@ -5210,7 +5300,7 @@
     "last": 2.07,
     "prev": 2.07,
     "mcap_B": 1.39,
-    "volume": 0
+    "volume": 13120202
    },
    "range52": {
     "low": 0.9923,
@@ -5315,7 +5405,7 @@
     "country": "United States",
     "employees": 5119,
     "website": "https://www.siriusxm.com",
-    "forward_pe": 10.595768,
+    "forward_pe": 10.525329,
     "div_yield": 3.21,
     "recommendation": "buy",
     "target_mean": 34.30769
@@ -5343,44 +5433,6 @@
     "next_date": "2027-02-04"
    }
   },
-  "TPC": {
-   "profile": {
-    "name": "Tutor Perini Corporation",
-    "exchange": "NYQ",
-    "sector": "Industrials",
-    "industry": "Engineering & Construction",
-    "summary": "Tutor Perini Corporation, a construction company, provides diversified general contracting, construction management, and design-build services to private customers and public agencies in the United States and internationally. It operates through three segments: Civil, Building, and Specialty Contractors. The Civil segment engages in public works construction and the replacement and reconstruction of infrastructure; and offers civil contracting services, including construction and rehabilitation of highways, bridges, tunnels, mass-transit systems, military and other government facilities, and water management and wastewater treatment facilities, as well as provides drilling, foundation, and excavation support for shoring, bridges, piers, roads, and highway projects. The Building segment offers various specialized building markets, such as hospitality and gaming, transportation, healthcare, commercial offices, government facilities, sports and entertainment, education, correctional and detention facilities, biotech, pharmaceutical, industrial, and technology. The Specialty Contractors segment provides electrical, mechanical, plumbing, and fire protection systems, as well as heating, ventilation, and air conditioning services (HVAC) for civil and building construction projects in industrial, commercial, hospitality and gaming, and mass-transit end markets. It also offers pre-construction planning and project management services comprising planning and scheduling of the manpower, equipment, materials, and subcontractor services; and self-performed construction services consisting of site work, concrete forming and placement, and steel erection. The company was formerly known as Perini Corporation and changed its name to Tutor Perini Corporation in May 2009. Tutor Perini Corporation was founded in 1894 and is headquartered in Sylmar, California.",
-    "country": "United States",
-    "employees": 7400,
-    "website": "https://tutorperini.com",
-    "forward_pe": 15.708301,
-    "div_yield": 0.35,
-    "recommendation": "none",
-    "target_mean": 118.0
-   },
-   "quote": {
-    "last": 102.36,
-    "prev": 102.02,
-    "mcap_B": 5.38,
-    "volume": 186412
-   },
-   "range52": {
-    "low": 66.77,
-    "high": 104.31
-   },
-   "pe": 38.92015,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 0,
-    "buy": 4,
-    "hold": 0,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-24"
-   }
-  },
   "TRGP": {
    "profile": {
     "name": "Targa Resources Corp.",
@@ -5391,7 +5443,7 @@
     "country": "United States",
     "employees": 3570,
     "website": "https://www.targaresources.com",
-    "forward_pe": 26.534836,
+    "forward_pe": 25.64414,
     "div_yield": 1.58,
     "recommendation": "strong_buy",
     "target_mean": 342.16666
@@ -5441,7 +5493,7 @@
     "volume": 308950
    },
    "range52": {
-    "low": 19.34,
+    "low": 19.455,
     "high": 43.31
    },
    "pe": 5.1401615,
@@ -5450,6 +5502,44 @@
     "strong_buy": 1,
     "buy": 1,
     "hold": 0,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-02-25"
+   }
+  },
+  "VCEL": {
+   "profile": {
+    "name": "Vericel Corporation",
+    "exchange": "NGM",
+    "sector": "Healthcare",
+    "industry": "Biotechnology",
+    "summary": "Vericel Corporation, a commercial-stage biopharmaceutical company, engages in the research, development, manufacture, and distribution of cellular therapies and specialty biologic products for sports medicine and severe burn care markets in North America. The company markets autologous cell therapy products comprising MACI, an autologous cultured chondrocytes on porcine collagen membrane for the repair of symptomatic, and single or multiple full-thickness cartilage defects of the knee; Epicel, a permanent skin replacement humanitarian use device for the treatment of adult and pediatric patients with deep-dermal or full-thickness burns; and NexoBrid, a biological orphan product for eschar removal in adults and pediatric patients with deep partial-thickness and/or full-thickness thermal burns. Vericel Corporation was formerly known as Aastrom Biosciences, Inc. and changed its name to Vericel Corporation in November 2014. The company was incorporated in 1989 and is headquartered in Burlington, Massachusetts.",
+    "country": "United States",
+    "employees": 398,
+    "website": "https://www.vcel.com",
+    "forward_pe": 67.08068,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 68.42857
+   },
+   "quote": {
+    "last": 63.19,
+    "prev": 63.03,
+    "mcap_B": 3.22,
+    "volume": 272760
+   },
+   "range52": {
+    "low": 28.95,
+    "high": 64.5
+   },
+   "pe": 98.734375,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 0,
+    "buy": 7,
+    "hold": 1,
     "sell": 0,
     "strong_sell": 0
    },
@@ -5467,7 +5557,7 @@
     "country": "Israel",
     "employees": 4714,
     "website": "https://www.zim.com",
-    "forward_pe": 3.8531795,
+    "forward_pe": 4.9746275,
     "div_yield": 9.6,
     "recommendation": "hold",
     "target_mean": 30.05
@@ -5480,7 +5570,7 @@
    },
    "range52": {
     "low": 20.07,
-    "high": 33.816
+    "high": 33.82
    },
    "pe": 4.7546363,
    "financials": [],
@@ -5493,6 +5583,44 @@
    },
    "earnings": {
     "next_date": "2027-03-08"
+   }
+  },
+  "LIFE": {
+   "profile": {
+    "name": "Ethos Technologies Inc.",
+    "exchange": "NMS",
+    "sector": "Financial Services",
+    "industry": "Insurance Brokers",
+    "summary": "Ethos Technologies Inc. provides third-party administrator services for insurance policies in the United States. The company offers Ethos, a three-sided technology platform that serves an ecosystem of consumers, agents, and carriers. It also provides term life insurance, whole life insurance, and indexed universal life insurance products, as well as wills and estate planning, and supplemental health insurance products. The company was formerly known as Ethos Insurance Corporation and changed its name to Ethos Technologies Inc. in August 2016. The company was incorporated in 2016 and is based in San Francisco, California.",
+    "country": "United States",
+    "employees": 614,
+    "website": "https://www.ethos.com",
+    "forward_pe": 19.087515,
+    "div_yield": 0.0,
+    "recommendation": "strong_buy",
+    "target_mean": 53.75
+   },
+   "quote": {
+    "last": 46.43,
+    "prev": 45.89,
+    "mcap_B": 3.02,
+    "volume": 306056
+   },
+   "range52": {
+    "low": 9.45,
+    "high": 49.98
+   },
+   "pe": null,
+   "financials": [],
+   "ratings": {
+    "strong_buy": 2,
+    "buy": 6,
+    "hold": 1,
+    "sell": 0,
+    "strong_sell": 0
+   },
+   "earnings": {
+    "next_date": "2027-03-01"
    }
   },
   "AMG": {
@@ -5531,114 +5659,6 @@
    },
    "earnings": {
     "next_date": "2027-02-11"
-   }
-  },
-  "BR": {
-   "profile": {
-    "name": "Broadridge Financial Solutions, Inc.",
-    "exchange": "NYQ",
-    "sector": "Technology",
-    "industry": "Information Technology Services",
-    "summary": "Broadridge Financial Solutions, Inc. provides investor communications and technology-driven solutions for the financial services industry in the United States and internationally. The company's Investor Communication Solutions segment handles the proxy materials distribution and voting processes for bank, broker-dealer, corporate issuer, and fund clients; provides fund manager; and various other regulatory communication solutions. The segment also offers ProxyEdge, an institutional voting platform that allows institutional investors to view, manage, and vote multi-custodial holdings, as well as third party vote recommendations; data-driven analytics solutions; international corporate governance solutions; fiduciary-focused learning and development, software and technology, and data and analytics services, as well as automated mutual fund and exchange-traded funds trade processing; content management and omni-channel distribution platform; corporate solutions that revolve around shareholder meetings and proxy, corporate governance, regulatory filings and disclosure, and stock transfer services; corporate issuer solutions; and customer communications solutions. The Global Technology and Operations segment provides solutions that automate the front-to-back transaction lifecycle of equity, mutual fund, fixed income, foreign exchange and exchange-traded derivatives, order capture and execution, trade confirmation, margin, cash management, clearing and settlement, reference data management, reconciliations, securities financing and collateral management, asset servicing, compliance and regulatory reporting, portfolio accounting, and custody-related services. This segment also offers business process outsourcing services; technology solutions, such portfolio management, compliance, fee billing, and operational support solutions; and capital market and wealth and investment management solutions. The company was founded in 1962 and is headquartered in New York, New York.",
-    "country": "United States",
-    "employees": 16000,
-    "website": "https://www.broadridge.com",
-    "forward_pe": 16.923435,
-    "div_yield": 2.2,
-    "recommendation": "buy",
-    "target_mean": 213.7
-   },
-   "quote": {
-    "last": 198.3,
-    "prev": 196.99,
-    "mcap_B": 22.43,
-    "volume": 307223
-   },
-   "range52": {
-    "low": 133.83,
-    "high": 229.77
-   },
-   "pe": 21.960135,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 4,
-    "buy": 2,
-    "hold": 5,
-    "sell": 0,
-    "strong_sell": 0
-   },
-   "earnings": {
-    "next_date": "2027-02-02"
-   }
-  },
-  "BWLP": {
-   "profile": {
-    "name": "BW LPG Limited",
-    "exchange": "NYQ",
-    "sector": "Energy",
-    "industry": "Oil & Gas Midstream",
-    "summary": "BW LPG Limited, an investment holding company, engages in ship owning and chartering activities worldwide. It operates through Shipping and Product Services segments. The company engages in the transportation of liquefied petroleum gas (LPG); provision of integrated LPG delivery services, as well as management services; wholesale and trade of LPG; and investment in commercial enterprises. As of December 31, 2025, it owned and operated a fleet of 54 vessels, including 28 very large gas carriers, 7 large gas carriers time chartered in by product services, and 8 VLGCs owned by BW LPG India Pte. Ltd. BW LPG Limited was formerly known as BW Gas LPG Holding Limited and changed its name to BW LPG Limited in September 2013. The company was founded in 1935 and is headquartered in Singapore.",
-    "country": "Singapore",
-    "employees": 1444,
-    "website": "https://www.bwlpg.com",
-    "forward_pe": null,
-    "div_yield": 15.0,
-    "recommendation": "none",
-    "target_mean": null
-   },
-   "quote": {
-    "last": 23.26,
-    "prev": 23.03,
-    "mcap_B": 3.53,
-    "volume": 508174
-   },
-   "range52": {
-    "low": 12.6,
-    "high": 26.71
-   },
-   "pe": 5.078603,
-   "financials": [],
-   "ratings": null,
-   "earnings": {
-    "next_date": "2027-03-02"
-   }
-  },
-  "CHD": {
-   "profile": {
-    "name": "Church & Dwight Co., Inc.",
-    "exchange": "NYQ",
-    "sector": "Consumer Defensive",
-    "industry": "Household & Personal Products",
-    "summary": "Church & Dwight Co., Inc. develops, manufactures, and markets household, personal care, and specialty products. It operates in three segments: Consumer Domestic, Consumer International, and Specialty Products Division. The company offers baking soda, cat litters, laundry detergents, carpet deodorizers, and other baking soda-based products under the ARM & HAMMER brand; stain removers, cleaning solutions, laundry detergents, and bleach alternatives under the OXICLEAN brand; dry shampoos under the BATISTE brand; water flossers under the WATERPIK brand; oral care products under the THERABREATH brand; acne treatment products under the HERO brand; hand sanitizers under the TOUCHLAND brand; and condoms, lubricants, and vibrators under the TROJAN brand. It also provides home pregnancy and ovulation test kits under the FIRST RESPONSE brand; depilatories under the NAIR; oral analgesics under the ORAJEL brand; laundry detergents under the XTRA brand; and cold shortening and relief products under the ZICAM brand. In addition, the company's specialty products include animal and food productivity products, such as ARM & HAMMER baking soda as a feed additive to help dairy cow; BIO-CHLOR and FERMENTEN used to reduce health issues associated with calving, as well as needed protein; CELMANAX refined functional carbohydrate, a yeast-based prebiotic; and CERTILLUS a probiotics products used in the poultry, dairy, beef, and swine industries. Additionally, it offers sodium bicarbonate; and cleaning and deodorizing products. The company sells its consumer products through supermarkets, mass merchandisers, wholesale clubs, drugstores, convenience stores, home stores, dollar and other discount stores, pet and other specialty stores, websites and other e-commerce channels; and specialty products to industrial customers and livestock producers through distributors. Church & Dwight Co., Inc. was founded in 1846 and is headquartered in Ewing, New Jersey.",
-    "country": "United States",
-    "employees": 5550,
-    "website": "https://www.churchdwight.com",
-    "forward_pe": 27.306372,
-    "div_yield": 1.11,
-    "recommendation": "buy",
-    "target_mean": 112.66667
-   },
-   "quote": {
-    "last": 110.75,
-    "prev": 110.19,
-    "mcap_B": 26.14,
-    "volume": 409134
-   },
-   "range52": {
-    "low": 81.57,
-    "high": 115.5
-   },
-   "pe": 33.972393,
-   "financials": [],
-   "ratings": {
-    "strong_buy": 2,
-    "buy": 7,
-    "hold": 9,
-    "sell": 1,
-    "strong_sell": 1
-   },
-   "earnings": {
-    "next_date": "2027-01-29"
    }
   },
   "AAPL": {
@@ -5841,7 +5861,7 @@
     "country": "United States",
     "employees": null,
     "website": "https://www.enterpriseproducts.com",
-    "forward_pe": 12.054965,
+    "forward_pe": 12.040933,
     "div_yield": 5.87,
     "recommendation": "buy",
     "target_mean": 41.66667
@@ -5856,7 +5876,7 @@
     "low": 31.55,
     "high": 40.17
    },
-   "pe": 12.639072,
+   "pe": 12.473856,
    "financials": [],
    "ratings": {
     "strong_buy": 3,
@@ -5932,7 +5952,7 @@
     "low": 255.825,
     "high": 404.47
    },
-   "pe": 15.093946,
+   "pe": 15.101829,
    "financials": [],
    "ratings": {
     "strong_buy": 11,
@@ -6107,10 +6127,10 @@
     "country": "Canada",
     "employees": 4000,
     "website": "https://mda.space",
-    "forward_pe": 24.549799,
+    "forward_pe": 24.753172,
     "div_yield": 0.0,
     "recommendation": "buy",
-    "target_mean": 41.7636
+    "target_mean": 41.725773
    },
    "quote": {
     "last": 32.32,
@@ -6122,7 +6142,7 @@
     "low": 23.23,
     "high": 49.37
    },
-   "pe": 56.701756,
+   "pe": 57.714287,
    "financials": [],
    "ratings": {
     "strong_buy": 8,
@@ -6145,7 +6165,7 @@
     "country": "United States",
     "employees": 5773,
     "website": "https://www.monsterbevcorp.com",
-    "forward_pe": 34.320602,
+    "forward_pe": 34.263813,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 50.4
@@ -6221,7 +6241,7 @@
     "country": "United States",
     "employees": 6366,
     "website": "https://www.okta.com",
-    "forward_pe": 52.603107,
+    "forward_pe": 51.738457,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 227.5669
@@ -6236,7 +6256,7 @@
     "low": 62.66,
     "high": 244.99
    },
-   "pe": 102.88839,
+   "pe": 125.25543,
    "financials": [],
    "ratings": {
     "strong_buy": 9,
@@ -6297,7 +6317,7 @@
     "country": "United States",
     "employees": 4634,
     "website": "https://www.palantir.com",
-    "forward_pe": 81.11763,
+    "forward_pe": 81.79497,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 224.84454
@@ -6312,7 +6332,7 @@
     "low": 106.37,
     "high": 212.94
    },
-   "pe": 136.94737,
+   "pe": 139.7047,
    "financials": [],
    "ratings": {
     "strong_buy": 4,
@@ -6499,7 +6519,7 @@
     "volume": 4008874
    },
    "range52": {
-    "low": 298.52,
+    "low": 298.65,
     "high": 487.47
    },
    "pe": 22.560595,
@@ -6525,7 +6545,7 @@
     "country": "United States",
     "employees": 1178,
     "website": "https://www.10xgenomics.com",
-    "forward_pe": 817.12244,
+    "forward_pe": 279.5563,
     "div_yield": 0.0,
     "recommendation": "buy",
     "target_mean": 65.53333

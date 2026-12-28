@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-25 06:00 UTC",
- "date": "2026-12-25",
+ "asof": "2026-12-28 05:54 UTC",
+ "date": "2026-12-28",
  "trades": 227,
  "open": 88,
  "closed_planned": 177,
@@ -372,13 +372,45 @@
    "n": 88,
    "risk": 96744.28,
    "cum": -11046.12
+  },
+  {
+   "date": "2026-12-28",
+   "mtm": -5465.0,
+   "chg": -3472.08,
+   "n": 72,
+   "risk": 80029.94,
+   "cum": -14518.2
   }
  ],
  "periods": {
   "this_week": {
    "label": "this week",
+   "from": "2026-12-28",
+   "to": "2026-12-28",
+   "mtm_change": -3472.08,
+   "days": 1,
+   "exits": 0,
+   "wins": 0,
+   "realised": 0,
+   "risk_closed": 0,
+   "best": null,
+   "worst": null,
+   "by_role": {
+    "proposed": 0,
+    "calibration": 0
+   },
+   "by_structure": {
+    "IC": 0,
+    "PCS": 0,
+    "CCS": 0
+   },
+   "open_at_end": 72,
+   "mtm_at_end": -5465.0
+  },
+  "last_week": {
+   "label": "last week",
    "from": "2026-12-21",
-   "to": "2026-12-25",
+   "to": "2026-12-27",
    "mtm_change": 15446.53,
    "days": 5,
    "exits": 35,
@@ -407,44 +439,12 @@
    "open_at_end": 88,
    "mtm_at_end": -317.31
   },
-  "last_week": {
-   "label": "last week",
-   "from": "2026-12-14",
-   "to": "2026-12-20",
-   "mtm_change": -10908.52,
-   "days": 5,
-   "exits": 3,
-   "wins": 1,
-   "realised": -870.47,
-   "risk_closed": 3401.32,
-   "best": {
-    "t": "SOFI",
-    "pnl": 23.82,
-    "exit": 25
-   },
-   "worst": {
-    "t": "MSFT",
-    "pnl": -654.11,
-    "exit": 25
-   },
-   "by_role": {
-    "proposed": 0,
-    "calibration": -870.47
-   },
-   "by_structure": {
-    "IC": -654.11,
-    "PCS": 0,
-    "CCS": -216.36
-   },
-   "open_at_end": 61,
-   "mtm_at_end": -13840.88
-  },
   "this_month": {
    "label": "December",
    "from": "2026-12-01",
-   "to": "2026-12-25",
-   "mtm_change": 3696.68,
-   "days": 19,
+   "to": "2026-12-28",
+   "mtm_change": 224.6,
+   "days": 20,
    "exits": 111,
    "wins": 62,
    "realised": -7517.56,
@@ -468,8 +468,8 @@
     "PCS": -10041.16,
     "CCS": 7068.19
    },
-   "open_at_end": 88,
-   "mtm_at_end": -317.31
+   "open_at_end": 72,
+   "mtm_at_end": -5465.0
   },
   "last_month": {
    "label": "November",
@@ -524,7 +524,7 @@
     "wins": 24,
     "pnl": -14537.08,
     "risk": 74189.6,
-    "pred": -3315.1600000000008,
+    "pred": -3315.1600000000003,
     "np": 61,
     "win_rate": 0.393,
     "avg": -238.31,
@@ -537,7 +537,7 @@
     "wins": 16,
     "pnl": -12576.74,
     "risk": 55878.58,
-    "pred": -1244.1999999999991,
+    "pred": -1244.1999999999994,
     "np": 52,
     "win_rate": 0.308,
     "avg": -241.86,
@@ -593,7 +593,7 @@
     "wins": 24,
     "pnl": -14537.08,
     "risk": 74189.6,
-    "pred": -3315.1600000000008,
+    "pred": -3315.1600000000003,
     "np": 61,
     "win_rate": 0.393,
     "avg": -238.31,
@@ -606,7 +606,7 @@
     "wins": 16,
     "pnl": -12576.74,
     "risk": 55878.58,
-    "pred": -1244.1999999999991,
+    "pred": -1244.1999999999994,
     "np": 52,
     "win_rate": 0.308,
     "avg": -241.86,
@@ -629,19 +629,6 @@
     "avg_pred": 7.45,
     "confidence": "solid"
    },
-   "\u2014": {
-    "n": 48,
-    "wins": 27,
-    "pnl": -5433.16,
-    "risk": 48797.86,
-    "pred": 1183.1299999999999,
-    "np": 48,
-    "win_rate": 0.562,
-    "avg": -113.19,
-    "ror": -0.1113,
-    "avg_pred": 24.65,
-    "confidence": "solid"
-   },
    "monthly": {
     "n": 87,
     "wins": 42,
@@ -653,6 +640,19 @@
     "avg": -83.1,
     "ror": -0.0714,
     "avg_pred": -42.86,
+    "confidence": "solid"
+   },
+   "\u2014": {
+    "n": 48,
+    "wins": 27,
+    "pnl": -5433.16,
+    "risk": 48797.86,
+    "pred": 1183.1299999999999,
+    "np": 48,
+    "win_rate": 0.562,
+    "avg": -113.19,
+    "ror": -0.1113,
+    "avg_pred": 24.65,
     "confidence": "solid"
    }
   },
@@ -675,7 +675,7 @@
     "wins": 33,
     "pnl": -6234.19,
     "risk": 77296.94,
-    "pred": -5092.55,
+    "pred": -5092.550000000001,
     "np": 68,
     "win_rate": 0.485,
     "avg": -91.68,
@@ -765,19 +765,6 @@
     "avg_pred": -12.01,
     "confidence": "solid"
    },
-   "> 60": {
-    "n": 11,
-    "wins": 4,
-    "pnl": -1149.33,
-    "risk": 13180.12,
-    "pred": -1295.67,
-    "np": 11,
-    "win_rate": 0.364,
-    "avg": -104.48,
-    "ror": -0.0872,
-    "avg_pred": -117.79,
-    "confidence": "too few"
-   },
    "36\u201360": {
     "n": 97,
     "wins": 53,
@@ -790,6 +777,19 @@
     "ror": -0.059,
     "avg_pred": -1.12,
     "confidence": "solid"
+   },
+   "> 60": {
+    "n": 11,
+    "wins": 4,
+    "pnl": -1149.33,
+    "risk": 13180.12,
+    "pred": -1295.67,
+    "np": 11,
+    "win_rate": 0.364,
+    "avg": -104.48,
+    "ror": -0.0872,
+    "avg_pred": -117.79,
+    "confidence": "too few"
    }
   },
   "market dial": {
@@ -798,7 +798,7 @@
     "wins": 31,
     "pnl": -6908.52,
     "risk": 69896.24,
-    "pred": -1489.64,
+    "pred": -1489.6399999999999,
     "np": 63,
     "win_rate": 0.492,
     "avg": -109.66,
@@ -806,17 +806,17 @@
     "avg_pred": -23.65,
     "confidence": "solid"
    },
-   "caution": {
-    "n": 32,
-    "wins": 16,
-    "pnl": -1933.28,
-    "risk": 36516.52,
-    "pred": -967.3599999999999,
-    "np": 32,
+   "stress": {
+    "n": 34,
+    "wins": 17,
+    "pnl": -2051.13,
+    "risk": 36688.1,
+    "pred": -958.7299999999999,
+    "np": 34,
     "win_rate": 0.5,
-    "avg": -60.41,
-    "ror": -0.0529,
-    "avg_pred": -30.23,
+    "avg": -60.33,
+    "ror": -0.0559,
+    "avg_pred": -28.2,
     "confidence": "some"
    },
    "\u2014": {
@@ -832,17 +832,17 @@
     "avg_pred": 24.65,
     "confidence": "solid"
    },
-   "stress": {
-    "n": 34,
-    "wins": 17,
-    "pnl": -2051.13,
-    "risk": 36688.1,
-    "pred": -958.7299999999999,
-    "np": 34,
+   "caution": {
+    "n": 32,
+    "wins": 16,
+    "pnl": -1933.28,
+    "risk": 36516.52,
+    "pred": -967.3599999999997,
+    "np": 32,
     "win_rate": 0.5,
-    "avg": -60.33,
-    "ror": -0.0559,
-    "avg_pred": -28.2,
+    "avg": -60.41,
+    "ror": -0.0529,
+    "avg_pred": -30.23,
     "confidence": "some"
    }
   },
@@ -888,19 +888,6 @@
     "avg_pred": 11.3,
     "confidence": "solid"
    },
-   "falling": {
-    "n": 44,
-    "wins": 24,
-    "pnl": -4063.22,
-    "risk": 51164.64,
-    "pred": -3310.320000000001,
-    "np": 44,
-    "win_rate": 0.545,
-    "avg": -92.35,
-    "ror": -0.0794,
-    "avg_pred": -75.23,
-    "confidence": "solid"
-   },
    "rising": {
     "n": 31,
     "wins": 18,
@@ -913,16 +900,29 @@
     "ror": 0.0011,
     "avg_pred": -2.41,
     "confidence": "some"
+   },
+   "falling": {
+    "n": 44,
+    "wins": 24,
+    "pnl": -4063.22,
+    "risk": 51164.64,
+    "pred": -3310.3200000000006,
+    "np": 44,
+    "win_rate": 0.545,
+    "avg": -92.35,
+    "ror": -0.0794,
+    "avg_pred": -75.23,
+    "confidence": "solid"
    }
   }
  },
  "exits": {
   "18": {
-   "n": 143,
-   "pnl": -12572.45,
-   "wins": 71,
-   "avg": -87.92,
-   "win_rate": 0.497
+   "n": 205,
+   "pnl": -16544.91,
+   "wins": 107,
+   "avg": -80.71,
+   "win_rate": 0.522
   },
   "10": {
    "n": 139,
@@ -947,64 +947,31 @@
    "wins": 38,
    "pnl": -2475.11,
    "risk": 64551.980000000076,
-   "mtm": 2007.52,
+   "mtm": 1822.35,
    "risk_open": 33997.62000000001,
    "all3": {
     "n": 29,
-    "net": 2007.52,
-    "no_slip": 3273.52,
-    "mid": 3436.54,
-    "avg_net": 0.0787,
-    "avg_mid": 0.1202,
+    "net": 1822.35,
+    "no_slip": 3088.35,
+    "mid": 3251.37,
+    "avg_net": 0.0727,
+    "avg_mid": 0.1142,
     "up_net": 19,
     "up_mid": 20
    },
    "unique3": {
     "n": 15,
-    "net": 1612.26,
-    "no_slip": 2334.76,
-    "mid": 2422.54,
-    "avg_net": 0.0838,
-    "avg_mid": 0.1258,
+    "net": 1509.67,
+    "no_slip": 2232.17,
+    "mid": 2319.95,
+    "avg_net": 0.0759,
+    "avg_mid": 0.118,
     "up_net": 10,
     "up_mid": 10
    },
    "win_rate": 0.623,
    "ror": -0.0383,
-   "mtm_pct": 0.059
-  },
-  "rules_b": {
-   "trades": 86,
-   "open": 34,
-   "closed": 52,
-   "wins": 29,
-   "pnl": -2725.1,
-   "risk": 62058.02000000007,
-   "mtm": 5980.09,
-   "risk_open": 43751.68000000002,
-   "all3": {
-    "n": 34,
-    "net": 5980.09,
-    "no_slip": 7702.59,
-    "mid": 7910.47,
-    "avg_net": 0.1361,
-    "avg_mid": 0.1803,
-    "up_net": 27,
-    "up_mid": 28
-   },
-   "unique3": {
-    "n": 21,
-    "net": 3885.44,
-    "no_slip": 4849.94,
-    "mid": 4979.52,
-    "avg_net": 0.1531,
-    "avg_mid": 0.1954,
-    "up_net": 17,
-    "up_mid": 17
-   },
-   "win_rate": 0.558,
-   "ror": -0.0439,
-   "mtm_pct": 0.1367
+   "mtm_pct": 0.0536
   },
   "calibration": {
    "trades": 137,
@@ -1013,31 +980,64 @@
    "wins": 53,
    "pnl": -13850.98,
    "risk": 127346.74000000021,
-   "mtm": -2468.42,
+   "mtm": -2372.38,
    "risk_open": 18888.5,
    "all3": {
     "n": 59,
-    "net": -2324.83,
-    "no_slip": 733.67,
-    "mid": 1060.73,
-    "avg_net": -0.0398,
-    "avg_mid": 0.0131,
-    "up_net": 37,
-    "up_mid": 41
+    "net": -5611.74,
+    "no_slip": -2553.24,
+    "mid": -2226.18,
+    "avg_net": -0.0852,
+    "avg_mid": -0.0323,
+    "up_net": 35,
+    "up_mid": 36
    },
    "unique3": {
     "n": 41,
-    "net": -945.95,
-    "no_slip": 1140.05,
-    "mid": 1366.79,
-    "avg_net": -0.0404,
-    "avg_mid": 0.0117,
+    "net": -2772.7,
+    "no_slip": -686.7,
+    "mid": -459.96,
+    "avg_net": -0.0718,
+    "avg_mid": -0.0198,
     "up_net": 25,
-    "up_mid": 29
+    "up_mid": 26
    },
    "win_rate": 0.457,
    "ror": -0.1088,
-   "mtm_pct": -0.1307
+   "mtm_pct": -0.1256
+  },
+  "rules_b": {
+   "trades": 86,
+   "open": 34,
+   "closed": 52,
+   "wins": 29,
+   "pnl": -2725.1,
+   "risk": 62058.02000000007,
+   "mtm": 4691.41,
+   "risk_open": 43751.680000000015,
+   "all3": {
+    "n": 34,
+    "net": 4691.41,
+    "no_slip": 6413.91,
+    "mid": 6621.79,
+    "avg_net": 0.1067,
+    "avg_mid": 0.1509,
+    "up_net": 26,
+    "up_mid": 27
+   },
+   "unique3": {
+    "n": 21,
+    "net": 3690.78,
+    "no_slip": 4655.28,
+    "mid": 4784.86,
+    "avg_net": 0.1445,
+    "avg_mid": 0.1868,
+    "up_net": 17,
+    "up_mid": 17
+   },
+   "win_rate": 0.558,
+   "ror": -0.0439,
+   "mtm_pct": 0.1072
   },
   "coach_board": {
    "trades": 18,
@@ -1045,7 +1045,7 @@
    "closed": 16,
    "wins": 10,
    "pnl": -346.55,
-   "risk": 9517.760000000002,
+   "risk": 9517.76,
    "mtm": 0.0,
    "risk_open": 0.0,
    "all3": null,
@@ -1056,36 +1056,36 @@
   },
   "coach": {
    "trades": 11,
-   "open": 6,
-   "closed": 4,
-   "wins": 2,
-   "pnl": -11.0,
-   "risk": 1208.0,
-   "mtm": 1141.25,
-   "risk_open": 8031.0,
+   "open": 4,
+   "closed": 6,
+   "wins": 3,
+   "pnl": 668.07,
+   "risk": 4027.0,
+   "mtm": 390.88,
+   "risk_open": 5212.0,
    "all3": {
-    "n": 6,
-    "net": 1141.25,
-    "no_slip": 1141.25,
-    "mid": 1141.25,
-    "avg_net": 0.0869,
-    "avg_mid": 0.0869,
-    "up_net": 4,
-    "up_mid": 4
+    "n": 4,
+    "net": 390.88,
+    "no_slip": 390.88,
+    "mid": 390.88,
+    "avg_net": 0.0317,
+    "avg_mid": 0.0317,
+    "up_net": 2,
+    "up_mid": 2
    },
    "unique3": {
-    "n": 5,
-    "net": 646.5,
-    "no_slip": 646.5,
-    "mid": 646.5,
-    "avg_net": 0.0534,
-    "avg_mid": 0.0534,
-    "up_net": 3,
-    "up_mid": 3
+    "n": 3,
+    "net": -103.87,
+    "no_slip": -103.87,
+    "mid": -103.87,
+    "avg_net": -0.0427,
+    "avg_mid": -0.0427,
+    "up_net": 1,
+    "up_mid": 1
    },
    "win_rate": 0.5,
-   "ror": -0.0091,
-   "mtm_pct": 0.1421
+   "ror": 0.1659,
+   "mtm_pct": 0.075
   },
   "mine": {
    "trades": 1,
@@ -1109,34 +1109,50 @@
    "wins": 0,
    "pnl": 0.0,
    "risk": 0.0,
-   "mtm": -390.33,
+   "mtm": -392.72,
    "risk_open": 549.96,
    "all3": {
     "n": 1,
-    "net": -390.33,
-    "no_slip": -390.33,
-    "mid": -383.37,
-    "avg_net": -0.7097,
-    "avg_mid": -0.6971,
+    "net": -392.72,
+    "no_slip": -392.72,
+    "mid": -385.76,
+    "avg_net": -0.7141,
+    "avg_mid": -0.7014,
     "up_net": 0,
     "up_mid": 0
    },
    "unique3": {
     "n": 1,
-    "net": -390.33,
-    "no_slip": -390.33,
-    "mid": -383.37,
-    "avg_net": -0.7097,
-    "avg_mid": -0.6971,
+    "net": -392.72,
+    "no_slip": -392.72,
+    "mid": -385.76,
+    "avg_net": -0.7141,
+    "avg_mid": -0.7014,
     "up_net": 0,
     "up_mid": 0
    },
    "win_rate": null,
    "ror": null,
-   "mtm_pct": -0.7097
+   "mtm_pct": -0.7141
   }
  },
  "regime": [
+  {
+   "d": "2026-12-28",
+   "vix": 14.82,
+   "dial": 100,
+   "rv10": 20.8,
+   "rv20": 21.1,
+   "label": "stress",
+   "spx_close": 7430.93,
+   "vix_curve": "normal upward curve",
+   "dial_state": "risk-on",
+   "gex_regime": "positive",
+   "macro_regime": "NO_CLEAR",
+   "rv_minus_vix": 6.0,
+   "spx_move_pct": 0.71,
+   "spx_vs_50d_pct": 0.34
+  },
   {
    "d": "2026-12-25",
    "vix": 14.82,
@@ -1600,22 +1616,6 @@
    "rv_minus_vix": 4.9,
    "spx_move_pct": -0.22,
    "spx_vs_50d_pct": -4.24
-  },
-  {
-   "d": "2026-11-17",
-   "vix": 22.91,
-   "dial": 65,
-   "rv10": 30.6,
-   "rv20": 23.0,
-   "label": "stress",
-   "spx_close": 7416.59,
-   "vix_curve": "normal upward curve",
-   "dial_state": "caution",
-   "gex_regime": "negative",
-   "macro_regime": "ENERGY_GRIND",
-   "rv_minus_vix": 7.7,
-   "spx_move_pct": -1.92,
-   "spx_vs_50d_pct": -3.2
   }
  ],
  "note": "Groups marked 'solid' have 40+ closed trades."

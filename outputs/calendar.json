@@ -1,39 +1,7 @@
 {
- "asof": "2026-12-25 05:20 UTC",
- "count": 92,
+ "asof": "2026-12-28 05:22 UTC",
+ "count": 88,
  "events": [
-  {
-   "date": "2026-12-23",
-   "type": "PCE",
-   "label": "PCE inflation",
-   "detail": "08:30 ET. The Fed's preferred inflation gauge (personal income and outlays).",
-   "importance": "high",
-   "short": "PCE"
-  },
-  {
-   "date": "2026-12-23",
-   "type": "GDP",
-   "label": "GDP Q3 (third)",
-   "detail": "08:30 ET. BEA.",
-   "importance": "medium",
-   "short": "GDP"
-  },
-  {
-   "date": "2026-12-24",
-   "type": "Early close",
-   "label": "Early close 13:00 ET \u00b7 Christmas Eve",
-   "detail": "Stocks close at 13:00 ET.",
-   "importance": "medium",
-   "short": "Early close"
-  },
-  {
-   "date": "2026-12-25",
-   "type": "Closed",
-   "label": "Market closed \u00b7 Christmas",
-   "detail": "NYSE and Nasdaq closed.",
-   "importance": "high",
-   "short": "Closed"
-  },
   {
    "date": "2026-12-30",
    "type": "Minutes",

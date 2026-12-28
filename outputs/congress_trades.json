@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-25 05:38 UTC",
+ "asof": "2026-12-28 05:36 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
  "note": "",
  "exec_export": "2026-12-18T16:03:23.055Z",
@@ -300393,12 +300393,12 @@
   ]
  },
  "status": {
-  "written": "2026-12-25",
+  "written": "2026-12-28",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
     "rows": 13164,
-    "last_30d": 131,
+    "last_30d": 86,
     "newest_tx": "2026-12-17",
     "newest_filed": "2026-12-23"
    },
@@ -300410,7 +300410,7 @@
    },
    "Senate eFD": {
     "rows": 1073,
-    "last_30d": 5,
+    "last_30d": 1,
     "newest_tx": "2026-12-01",
     "newest_filed": "2026-12-22"
    }

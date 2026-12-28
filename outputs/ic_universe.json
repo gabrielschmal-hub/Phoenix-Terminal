@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-25 05:54 UTC",
- "date": "2026-12-25",
+ "asof": "2026-12-28 05:47 UTC",
+ "date": "2026-12-28",
  "names": {
   "AAPL": {
    "group": "mme",
@@ -162,11 +162,6 @@
    "spot": 136.02,
    "file": "USO"
   },
-  "KWEB": {
-   "group": "etf",
-   "spot": 22.57,
-   "file": "KWEB"
-  },
   "PFE": {
    "group": "stock",
    "spot": 26.42,
@@ -257,6 +252,11 @@
    "spot": 87.3,
    "file": "SNDK"
   },
+  "ANT": {
+   "group": "mme",
+   "spot": 157.88,
+   "file": "ANT"
+  },
   "HYG": {
    "group": "etf",
    "spot": 76.37,
@@ -292,6 +292,11 @@
    "spot": 126.69,
    "file": "EWY"
   },
+  "KWEB": {
+   "group": "etf",
+   "spot": 22.57,
+   "file": "KWEB"
+  },
   "COIN": {
    "group": "stock",
    "spot": 100.82,
@@ -306,16 +311,6 @@
    "group": "stock",
    "spot": 156.29,
    "file": "CRM"
-  },
-  "IBM": {
-   "group": "mme",
-   "spot": 284.53,
-   "file": "IBM"
-  },
-  "TMUS": {
-   "group": "mme",
-   "spot": 172.89,
-   "file": "TMUS"
   },
   "HD": {
    "group": "stock",
@@ -756,6 +751,11 @@
    "group": "stock",
    "spot": 82.63,
    "file": "CDNA"
+  },
+  "MPLX": {
+   "group": "stock",
+   "spot": 59.34,
+   "file": "MPLX"
   },
   "ECO": {
    "group": "stock",

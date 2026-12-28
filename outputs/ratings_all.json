@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-25 06:11 UTC",
- "count": 2650,
+ "asof": "2026-12-28 06:02 UTC",
+ "count": 2738,
  "tickers": {
   "NVDA": {
    "strong_buy": 11,
@@ -8,16 +8,16 @@
    "hold": 12,
    "sell": 2,
    "strong_sell": 0,
-   "mean_target": 232.0731,
+   "mean_target": 233.3939,
    "name": "NVIDIA Corporation"
   },
   "SNOW": {
    "strong_buy": 9,
-   "buy": 35,
+   "buy": 36,
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 433.41327,
+   "mean_target": 430.04276,
    "name": "Snowflake Inc."
   },
   "AAPL": {
@@ -40,11 +40,11 @@
   },
   "GOOGL": {
    "strong_buy": 11,
-   "buy": 42,
+   "buy": 43,
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 392.16037,
+   "mean_target": 391.76465,
    "name": "Alphabet Inc."
   },
   "MSFT": {
@@ -53,7 +53,7 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 636.5469,
+   "mean_target": 635.32465,
    "name": "Microsoft Corporation"
   },
   "AMZN": {
@@ -71,25 +71,25 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 590.09296,
+   "mean_target": 592.09296,
    "name": "Taiwan Semiconductor Manufacturing Company Limited"
   },
   "SPCX": {
    "strong_buy": 8,
-   "buy": 25,
+   "buy": 26,
    "hold": 6,
    "sell": 2,
    "strong_sell": 1,
-   "mean_target": 252.41846,
+   "mean_target": 254.104,
    "name": "Space Exploration Technologies Corp."
   },
   "AVGO": {
-   "strong_buy": 8,
+   "strong_buy": 9,
    "buy": 39,
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 503.12894,
+   "mean_target": 502.06512,
    "name": "Broadcom Inc."
   },
   "TSLA": {
@@ -98,7 +98,7 @@
    "hold": 23,
    "sell": 1,
    "strong_sell": 2,
-   "mean_target": 406.72208,
+   "mean_target": 407.37326,
    "name": "Tesla, Inc."
   },
   "META": {
@@ -107,16 +107,16 @@
    "hold": 5,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 842.9173,
+   "mean_target": 840.88336,
    "name": "Meta Platforms, Inc."
   },
   "MU": {
-   "strong_buy": 8,
-   "buy": 35,
-   "hold": 5,
+   "strong_buy": 9,
+   "buy": 34,
+   "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1394.5778,
+   "mean_target": 1287.3696,
    "name": "Micron Technology, Inc."
   },
   "BRK-B": {
@@ -134,25 +134,25 @@
    "hold": 4,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 1509.5923,
+   "mean_target": 1531.4257,
    "name": "Eli Lilly and Company"
   },
   "WMT": {
    "strong_buy": 10,
-   "buy": 28,
+   "buy": 29,
    "hold": 5,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 136.80489,
+   "mean_target": 136.5238,
    "name": "Walmart Inc."
   },
   "AMD": {
-   "strong_buy": 6,
+   "strong_buy": 5,
    "buy": 42,
-   "hold": 6,
+   "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 643.1306,
+   "mean_target": 643.3347,
    "name": "Advanced Micro Devices, Inc."
   },
   "JPM": {
@@ -161,7 +161,7 @@
    "hold": 11,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 372.91666,
+   "mean_target": 369.95834,
    "name": "JPMorgan Chase & Co."
   },
   "ASML": {
@@ -170,7 +170,7 @@
    "hold": 2,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 1979.6943,
+   "mean_target": 1965.8969,
    "name": "ASML Holding N.V."
   },
   "INTC": {
@@ -179,7 +179,7 @@
    "hold": 33,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 88.2381,
+   "mean_target": 86.80952,
    "name": "Intel Corporation"
   },
   "V": {
@@ -188,25 +188,25 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 458.28842,
+   "mean_target": 462.65683,
    "name": "Visa Inc."
   },
   "XOM": {
    "strong_buy": 4,
-   "buy": 6,
-   "hold": 17,
+   "buy": 7,
+   "hold": 16,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 184.43478,
+   "mean_target": 183.56522,
    "name": "ExxonMobil Holdings Corporation"
   },
   "JNJ": {
    "strong_buy": 5,
    "buy": 11,
    "hold": 5,
-   "sell": 2,
-   "strong_sell": 0,
-   "mean_target": 285.30182,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 285.75635,
    "name": "Johnson & Johnson"
   },
   "LRCX": {
@@ -215,7 +215,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 344.4,
+   "mean_target": 327.23334,
    "name": "Lam Research Corporation"
   },
   "AMAT": {
@@ -224,7 +224,7 @@
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 549.54285,
+   "mean_target": 539.6857,
    "name": "Applied Materials, Inc."
   },
   "ORCL": {
@@ -233,7 +233,7 @@
    "hold": 5,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 222.4478,
+   "mean_target": 204.25269,
    "name": "Oracle Corporation"
   },
   "CSCO": {
@@ -246,21 +246,21 @@
    "name": "Cisco Systems, Inc."
   },
   "CAT": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 15,
-   "hold": 11,
+   "hold": 10,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 788.7604,
+   "mean_target": 774.7604,
    "name": "Caterpillar Inc."
   },
   "ARM": {
-   "strong_buy": 9,
-   "buy": 21,
+   "strong_buy": 8,
+   "buy": 22,
    "hold": 13,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 267.73,
+   "mean_target": 264.905,
    "name": "Arm Holdings plc"
   },
   "MA": {
@@ -269,7 +269,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 733.45874,
+   "mean_target": 734.78375,
    "name": "Mastercard Incorporated"
   },
   "COST": {
@@ -278,7 +278,7 @@
    "hold": 16,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 1115.7778,
+   "mean_target": 1119.4722,
    "name": "Costco Wholesale Corporation"
   },
   "BAC": {
@@ -287,7 +287,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 61.58696,
+   "mean_target": 61.19565,
    "name": "Bank of America Corporation"
   },
   "ABBV": {
@@ -296,7 +296,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 320.07407,
+   "mean_target": 318.64285,
    "name": "AbbVie Inc."
   },
   "GE": {
@@ -305,7 +305,7 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 377.36365,
+   "mean_target": 379.27274,
    "name": "GE Aerospace"
   },
   "UNH": {
@@ -314,16 +314,16 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 471.30884,
+   "mean_target": 464.69345,
    "name": "UnitedHealth Group Incorporated"
   },
   "MS": {
    "strong_buy": 2,
    "buy": 9,
-   "hold": 14,
-   "sell": 1,
+   "hold": 15,
+   "sell": 0,
    "strong_sell": 0,
-   "mean_target": 209.81818,
+   "mean_target": 208.90909,
    "name": "Morgan Stanley"
   },
   "KLAC": {
@@ -332,34 +332,34 @@
    "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 210.0,
+   "mean_target": 206.8077,
    "name": "KLA Corporation"
   },
   "CVX": {
    "strong_buy": 6,
    "buy": 15,
-   "hold": 5,
+   "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 243.16667,
+   "mean_target": 241.52,
    "name": "Chevron Corporation"
   },
   "PG": {
-   "strong_buy": 5,
+   "strong_buy": 6,
    "buy": 10,
-   "hold": 9,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 178.56522,
+   "mean_target": 181.3913,
    "name": "The Procter & Gamble Company"
   },
   "KO": {
    "strong_buy": 7,
    "buy": 13,
-   "hold": 5,
+   "hold": 6,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 100.64,
+   "mean_target": 101.04,
    "name": "The Coca-Cola Company"
   },
   "SNDK": {
@@ -368,7 +368,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 233.28125,
+   "mean_target": 220.44792,
    "name": "Sandisk Corporation"
   },
   "HSBC": {
@@ -383,10 +383,10 @@
   "GS": {
    "strong_buy": 1,
    "buy": 9,
-   "hold": 15,
-   "sell": 1,
+   "hold": 16,
+   "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1013.8571,
+   "mean_target": 1010.5238,
    "name": "The Goldman Sachs Group, Inc."
   },
   "HD": {
@@ -395,16 +395,16 @@
    "hold": 14,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 375.1875,
+   "mean_target": 375.65625,
    "name": "The Home Depot, Inc."
   },
   "PLTR": {
-   "strong_buy": 3,
-   "buy": 23,
-   "hold": 8,
+   "strong_buy": 4,
+   "buy": 24,
+   "hold": 7,
    "sell": 1,
-   "strong_sell": 1,
-   "mean_target": 223.06032,
+   "strong_sell": 2,
+   "mean_target": 224.84454,
    "name": "Palantir Technologies Inc."
   },
   "NFLX": {
@@ -413,16 +413,16 @@
    "hold": 18,
    "sell": 2,
    "strong_sell": 0,
-   "mean_target": 83.80909,
+   "mean_target": 83.24091,
    "name": "Netflix, Inc."
   },
   "GEV": {
-   "strong_buy": 6,
-   "buy": 24,
-   "hold": 7,
-   "sell": 0,
+   "strong_buy": 5,
+   "buy": 25,
+   "hold": 6,
+   "sell": 1,
    "strong_sell": 0,
-   "mean_target": 1121.4943,
+   "mean_target": 1097.464,
    "name": "GE Vernova Inc."
   },
   "TXN": {
@@ -440,16 +440,16 @@
    "hold": 9,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 161.10191,
+   "mean_target": 161.38461,
    "name": "Merck & Co., Inc."
   },
   "RY": {
-   "strong_buy": 4,
+   "strong_buy": 3,
    "buy": 6,
-   "hold": 5,
+   "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 203.7198,
+   "mean_target": 201.6496,
    "name": "Royal Bank of Canada"
   },
   "AZN": {
@@ -463,20 +463,20 @@
   },
   "NVS": {
    "strong_buy": 3,
-   "buy": 2,
-   "hold": 4,
+   "buy": 3,
+   "hold": 3,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 157.0,
+   "mean_target": 162.1,
    "name": "Novartis AG"
   },
   "DELL": {
-   "strong_buy": 6,
-   "buy": 14,
-   "hold": 9,
+   "strong_buy": 5,
+   "buy": 15,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 477.24,
+   "mean_target": 474.65384,
    "name": "Dell Technologies Inc."
   },
   "PM": {
@@ -485,7 +485,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 212.0625,
+   "mean_target": 212.5,
    "name": "Philip Morris International Inc."
   },
   "MRVL": {
@@ -498,66 +498,66 @@
    "name": "Marvell Technology, Inc."
   },
   "WFC": {
-   "strong_buy": 5,
-   "buy": 14,
-   "hold": 9,
+   "strong_buy": 6,
+   "buy": 15,
+   "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 96.8,
+   "mean_target": 96.96154,
    "name": "Wells Fargo & Company"
   },
   "WDC": {
-   "strong_buy": 5,
+   "strong_buy": 4,
    "buy": 17,
-   "hold": 4,
+   "hold": 5,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 569.5,
    "name": "Western Digital Corporation"
   },
   "BABA": {
-   "strong_buy": 8,
-   "buy": 30,
-   "hold": 1,
+   "strong_buy": 9,
+   "buy": 28,
+   "hold": 2,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 156.76361,
+   "mean_target": 154.09763,
    "name": "Alibaba Group Holding Limited"
   },
   "C": {
    "strong_buy": 6,
-   "buy": 15,
-   "hold": 4,
+   "buy": 16,
+   "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 148.84782,
+   "mean_target": 147.60417,
    "name": "Citigroup Inc."
   },
   "STX": {
-   "strong_buy": 5,
+   "strong_buy": 4,
    "buy": 17,
-   "hold": 4,
+   "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 975.875,
+   "mean_target": 957.9583,
    "name": "Seagate Technology Holdings plc"
   },
   "RTX": {
-   "strong_buy": 6,
+   "strong_buy": 5,
    "buy": 10,
-   "hold": 9,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 227.66667,
+   "mean_target": 227.83333,
    "name": "RTX Corporation"
   },
   "LIN": {
-   "strong_buy": 5,
+   "strong_buy": 6,
    "buy": 18,
-   "hold": 5,
+   "hold": 4,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 557.2,
+   "mean_target": 558.7185,
    "name": "Linde plc"
   },
   "IBM": {
@@ -575,7 +575,7 @@
    "hold": 24,
    "sell": 1,
    "strong_sell": 2,
-   "mean_target": 185.42857,
+   "mean_target": 188.86208,
    "name": "QUALCOMM Incorporated"
   },
   "AXP": {
@@ -584,22 +584,22 @@
    "hold": 14,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 364.33167,
+   "mean_target": 364.29,
    "name": "American Express Company"
   },
   "MUFG": {
-   "strong_buy": 0,
+   "strong_buy": 1,
    "buy": 1,
-   "hold": 1,
+   "hold": 0,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 23.76532,
    "name": "Mitsubishi UFJ Financial Group, Inc."
   },
   "SHEL": {
-   "strong_buy": 2,
+   "strong_buy": 1,
    "buy": 6,
-   "hold": 9,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 111.18125,
@@ -611,7 +611,7 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 249.30179,
+   "mean_target": 249.64662,
    "name": "Arista Networks, Inc."
   },
   "ADI": {
@@ -629,7 +629,7 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 76.75,
+   "mean_target": 78.07143,
    "name": "BHP Group Limited"
   },
   "APH": {
@@ -638,7 +638,7 @@
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 105.78947,
+   "mean_target": 109.68421,
    "name": "Amphenol Corporation"
   },
   "NVO": {
@@ -647,7 +647,7 @@
    "hold": 9,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 44.595867,
+   "mean_target": 44.963573,
    "name": "Novo Nordisk A/S"
   },
   "TD": {
@@ -656,7 +656,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 120.82658,
+   "mean_target": 120.09948,
    "name": "The Toronto-Dominion Bank"
   },
   "SAN": {
@@ -681,36 +681,36 @@
    "strong_buy": 9,
    "buy": 15,
    "hold": 3,
-   "sell": 1,
+   "sell": 0,
    "strong_sell": 0,
-   "mean_target": 221.2,
+   "mean_target": 222.625,
    "name": "T-Mobile US, Inc."
   },
   "PEP": {
-   "strong_buy": 3,
+   "strong_buy": 2,
    "buy": 3,
-   "hold": 17,
+   "hold": 19,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 141.36365,
+   "mean_target": 141.54546,
    "name": "PepsiCo, Inc."
   },
   "MCD": {
    "strong_buy": 3,
    "buy": 14,
-   "hold": 16,
+   "hold": 17,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 297.9655,
+   "mean_target": 298.7,
    "name": "McDonald's Corporation"
   },
   "VZ": {
    "strong_buy": 2,
    "buy": 8,
-   "hold": 13,
-   "sell": 0,
+   "hold": 11,
+   "sell": 1,
    "strong_sell": 1,
-   "mean_target": 50.0,
+   "mean_target": 50.31818,
    "name": "Verizon Communications Inc."
   },
   "AMGN": {
@@ -719,7 +719,7 @@
    "hold": 17,
    "sell": 3,
    "strong_sell": 2,
-   "mean_target": 445.0457,
+   "mean_target": 445.71234,
    "name": "Amgen Inc."
   },
   "TJX": {
@@ -741,21 +741,21 @@
    "name": "Corning Incorporated"
   },
   "UBER": {
-   "strong_buy": 9,
+   "strong_buy": 10,
    "buy": 31,
-   "hold": 9,
+   "hold": 8,
    "sell": 2,
    "strong_sell": 0,
-   "mean_target": 96.1583,
+   "mean_target": 94.67217,
    "name": "Uber Technologies, Inc."
   },
   "TTE": {
-   "strong_buy": 0,
-   "buy": 5,
+   "strong_buy": 1,
+   "buy": 4,
    "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 101.5,
+   "mean_target": 100.31818,
    "name": "TotalEnergies SE"
   },
   "NEE": {
@@ -764,7 +764,7 @@
    "hold": 7,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 94.57368,
+   "mean_target": 95.04737,
    "name": "NextEra Energy, Inc."
   },
   "DIS": {
@@ -773,7 +773,7 @@
    "hold": 4,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 135.20781,
+   "mean_target": 139.89531,
    "name": "The Walt Disney Company"
   },
   "SAP": {
@@ -782,34 +782,34 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 284.75,
+   "mean_target": 283.75,
    "name": "SAP SE"
   },
   "BA": {
    "strong_buy": 5,
    "buy": 20,
-   "hold": 3,
+   "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 233.07407,
+   "mean_target": 229.75,
    "name": "The Boeing Company"
   },
   "TMO": {
    "strong_buy": 3,
-   "buy": 21,
+   "buy": 22,
    "hold": 4,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 761.9696,
+   "mean_target": 766.0064,
    "name": "Thermo Fisher Scientific Inc."
   },
   "CRWD": {
    "strong_buy": 8,
-   "buy": 31,
+   "buy": 33,
    "hold": 9,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 256.24374,
+   "mean_target": 257.894,
    "name": "CrowdStrike Holdings, Inc."
   },
   "BLK": {
@@ -818,7 +818,7 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1377.0,
+   "mean_target": 1372.7778,
    "name": "BlackRock, Inc."
   },
   "RIO": {
@@ -827,16 +827,16 @@
    "hold": 2,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 101.79375,
+   "mean_target": 99.5,
    "name": "Rio Tinto Group"
   },
   "ETN": {
    "strong_buy": 5,
-   "buy": 16,
-   "hold": 7,
+   "buy": 15,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 455.26923,
+   "mean_target": 436.46155,
    "name": "Eaton Corporation plc"
   },
   "DE": {
@@ -845,34 +845,34 @@
    "hold": 9,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 705.9687,
+   "mean_target": 704.05334,
    "name": "Deere & Company"
   },
   "BUD": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 7,
-   "hold": 3,
+   "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 94.0,
+   "mean_target": 93.45455,
    "name": "Anheuser-Busch InBev SA/NV"
   },
   "SCCO": {
    "strong_buy": 0,
    "buy": 1,
-   "hold": 7,
+   "hold": 8,
    "sell": 4,
-   "strong_sell": 6,
-   "mean_target": 168.99487,
+   "strong_sell": 5,
+   "mean_target": 168.91342,
    "name": "Southern Copper Corporation"
   },
   "APP": {
    "strong_buy": 6,
-   "buy": 23,
+   "buy": 24,
    "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 470.22455,
+   "mean_target": 491.27676,
    "name": "AppLovin Corporation"
   },
   "SMFG": {
@@ -887,16 +887,16 @@
   "GILD": {
    "strong_buy": 6,
    "buy": 16,
-   "hold": 6,
+   "hold": 7,
    "sell": 0,
-   "strong_sell": 1,
-   "mean_target": 177.65385,
+   "strong_sell": 0,
+   "mean_target": 178.5,
    "name": "Gilead Sciences, Inc."
   },
   "UBS": {
-   "strong_buy": 0,
+   "strong_buy": 1,
    "buy": 1,
-   "hold": 2,
+   "hold": 1,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 54.3,
@@ -908,16 +908,16 @@
    "hold": 7,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 332.79166,
+   "mean_target": 332.75,
    "name": "Union Pacific Corporation"
   },
   "T": {
    "strong_buy": 3,
    "buy": 10,
-   "hold": 10,
+   "hold": 9,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 27.21739,
+   "mean_target": 27.5,
    "name": "AT&T Inc."
   },
   "ABT": {
@@ -926,25 +926,25 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 119.23741,
+   "mean_target": 119.34852,
    "name": "Abbott Laboratories"
   },
   "BX": {
-   "strong_buy": 4,
+   "strong_buy": 3,
    "buy": 10,
-   "hold": 11,
+   "hold": 12,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 139.56522,
+   "mean_target": 139.13043,
    "name": "Blackstone Inc."
   },
   "WELL": {
    "strong_buy": 6,
    "buy": 13,
-   "hold": 3,
+   "hold": 2,
    "sell": 0,
-   "strong_sell": 0,
-   "mean_target": 268.27274,
+   "strong_sell": 1,
+   "mean_target": 270.18182,
    "name": "Welltower Inc."
   },
   "HON": {
@@ -953,7 +953,7 @@
    "hold": 10,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 256.34784,
+   "mean_target": 255.3913,
    "name": "Honeywell International Inc."
   },
   "PFE": {
@@ -962,7 +962,7 @@
    "hold": 15,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 30.375,
+   "mean_target": 29.68269,
    "name": "Pfizer Inc."
   },
   "ISRG": {
@@ -971,16 +971,16 @@
    "hold": 7,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 488.47687,
+   "mean_target": 488.62375,
    "name": "Intuitive Surgical, Inc."
   },
   "SHOP": {
    "strong_buy": 11,
    "buy": 32,
-   "hold": 12,
+   "hold": 11,
    "sell": 1,
-   "strong_sell": 0,
-   "mean_target": 176.9604,
+   "strong_sell": 1,
+   "mean_target": 177.7204,
    "name": "Shopify Inc."
   },
   "BBVA": {
@@ -998,7 +998,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 318.15268,
+   "mean_target": 306.886,
    "name": "Vertiv Holdings Co"
   },
   "PLD": {
@@ -1007,7 +1007,7 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 152.5,
+   "mean_target": 151.35715,
    "name": "Prologis, Inc."
   },
   "COP": {
@@ -1016,7 +1016,7 @@
    "hold": 14,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 154.0,
+   "mean_target": 154.31033,
    "name": "ConocoPhillips"
   },
   "BKNG": {
@@ -1025,7 +1025,7 @@
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 214.4857,
+   "mean_target": 213.42857,
    "name": "Booking Holdings Inc."
   },
   "CVS": {
@@ -1056,30 +1056,30 @@
    "name": "British American Tobacco p.l.c."
   },
   "CB": {
-   "strong_buy": 2,
-   "buy": 7,
+   "strong_buy": 3,
+   "buy": 6,
    "hold": 13,
    "sell": 0,
    "strong_sell": 3,
-   "mean_target": 378.13043,
+   "mean_target": 378.0435,
    "name": "Chubb Limited"
   },
   "DHR": {
    "strong_buy": 3,
-   "buy": 18,
+   "buy": 19,
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 262.5909,
+   "mean_target": 263.56522,
    "name": "Danaher Corporation"
   },
   "UL": {
    "strong_buy": 0,
-   "buy": 3,
+   "buy": 4,
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 70.94293,
+   "mean_target": 73.183334,
    "name": "Unilever PLC"
   },
   "COF": {
@@ -1088,16 +1088,16 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 250.65273,
+   "mean_target": 247.33455,
    "name": "Capital One Financial Corporation"
   },
   "CRM": {
    "strong_buy": 7,
-   "buy": 34,
-   "hold": 13,
-   "sell": 0,
+   "buy": 33,
+   "hold": 12,
+   "sell": 1,
    "strong_sell": 1,
-   "mean_target": 249.08357,
+   "mean_target": 240.59302,
    "name": "Salesforce, Inc."
   },
   "BMO": {
@@ -1106,13 +1106,13 @@
    "hold": 8,
    "sell": 1,
    "strong_sell": 2,
-   "mean_target": 165.24554,
+   "mean_target": 162.1775,
    "name": "Bank of Montreal"
   },
   "MFG": {
-   "strong_buy": 0,
+   "strong_buy": 1,
    "buy": 1,
-   "hold": 1,
+   "hold": 0,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 11.63623,
@@ -1124,7 +1124,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 1142.9716,
+   "mean_target": 1139.8916,
    "name": "Parker-Hannifin Corporation"
   },
   "PGR": {
@@ -1133,7 +1133,7 @@
    "hold": 14,
    "sell": 2,
    "strong_sell": 1,
-   "mean_target": 234.2857,
+   "mean_target": 233.66667,
    "name": "The Progressive Corporation"
   },
   "SPGI": {
@@ -1142,16 +1142,16 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 533.1429,
+   "mean_target": 533.0952,
    "name": "S&P Global Inc."
   },
   "ENB": {
-   "strong_buy": 5,
+   "strong_buy": 4,
    "buy": 8,
-   "hold": 10,
+   "hold": 11,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 50.08841,
+   "mean_target": 50.354618,
    "name": "Enbridge Inc."
   },
   "VRTX": {
@@ -1160,7 +1160,7 @@
    "hold": 4,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 598.0,
+   "mean_target": 598.1429,
    "name": "Vertex Pharmaceuticals Incorporated"
   },
   "SYK": {
@@ -1169,7 +1169,7 @@
    "hold": 7,
    "sell": 2,
    "strong_sell": 0,
-   "mean_target": 338.55414,
+   "mean_target": 339.86447,
    "name": "Stryker Corporation"
   },
   "SONY": {
@@ -1187,7 +1187,7 @@
    "hold": 6,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 74.42857,
+   "mean_target": 74.85714,
    "name": "Altria Group, Inc."
   },
   "SBUX": {
@@ -1196,7 +1196,7 @@
    "hold": 18,
    "sell": 1,
    "strong_sell": 2,
-   "mean_target": 111.58065,
+   "mean_target": 111.48387,
    "name": "Starbucks Corporation"
   },
   "LMT": {
@@ -1205,7 +1205,7 @@
    "hold": 11,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 665.9167,
+   "mean_target": 665.25,
    "name": "Lockheed Martin Corporation"
   },
   "HWM": {
@@ -1214,25 +1214,25 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 296.7619,
+   "mean_target": 296.61905,
    "name": "Howmet Aerospace Inc."
   },
   "BMY": {
    "strong_buy": 3,
    "buy": 6,
-   "hold": 17,
+   "hold": 16,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 64.95833,
+   "mean_target": 64.125,
    "name": "Bristol-Myers Squibb Company"
   },
   "PDD": {
    "strong_buy": 3,
-   "buy": 20,
-   "hold": 11,
+   "buy": 21,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 113.1711,
+   "mean_target": 114.00618,
    "name": "PDD Holdings Inc."
   },
   "PWR": {
@@ -1241,43 +1241,43 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 763.0165,
+   "mean_target": 760.95197,
    "name": "Quanta Services, Inc."
   },
   "EQIX": {
-   "strong_buy": 6,
+   "strong_buy": 7,
    "buy": 22,
-   "hold": 5,
+   "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1229.5312,
+   "mean_target": 1230.4375,
    "name": "Equinix, Inc."
   },
   "NEM": {
    "strong_buy": 4,
    "buy": 9,
    "hold": 1,
-   "sell": 1,
-   "strong_sell": 0,
+   "sell": 0,
+   "strong_sell": 1,
    "mean_target": 131.9857,
    "name": "Newmont Corporation"
   },
   "TT": {
    "strong_buy": 3,
-   "buy": 14,
-   "hold": 9,
+   "buy": 13,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 513.2965,
+   "mean_target": 499.12262,
    "name": "Trane Technologies plc"
   },
   "CDNS": {
-   "strong_buy": 4,
+   "strong_buy": 5,
    "buy": 19,
-   "hold": 2,
+   "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 411.36792,
+   "mean_target": 409.28458,
    "name": "Cadence Design Systems, Inc."
   },
   "FTNT": {
@@ -1285,17 +1285,17 @@
    "buy": 6,
    "hold": 29,
    "sell": 4,
-   "strong_sell": 1,
-   "mean_target": 149.81812,
+   "strong_sell": 2,
+   "mean_target": 154.52081,
    "name": "Fortinet, Inc."
   },
   "CM": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 4,
-   "hold": 9,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 116.36333,
+   "mean_target": 116.99952,
    "name": "Canadian Imperial Bank of Commerce"
   },
   "SO": {
@@ -1304,7 +1304,7 @@
    "hold": 12,
    "sell": 2,
    "strong_sell": 1,
-   "mean_target": 98.45,
+   "mean_target": 98.75,
    "name": "The Southern Company"
   },
   "PBR": {
@@ -1313,7 +1313,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 21.08846,
+   "mean_target": 21.01923,
    "name": "Petr\u00f3leo Brasileiro S.A. - Petrobras"
   },
   "IBN": {
@@ -1331,7 +1331,7 @@
    "hold": 6,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 55.6125,
+   "mean_target": 54.9425,
    "name": "BP p.l.c."
   },
   "GSK": {
@@ -1349,16 +1349,16 @@
    "hold": 9,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 108.07143,
+   "mean_target": 108.0,
    "name": "Medtronic plc"
   },
   "MAR": {
    "strong_buy": 1,
    "buy": 12,
    "hold": 14,
-   "sell": 2,
-   "strong_sell": 0,
-   "mean_target": 425.76923,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 428.19232,
    "name": "Marriott International, Inc."
   },
   "BNY": {
@@ -1371,12 +1371,12 @@
    "name": "The Bank of New York Mellon Corporation"
   },
   "CMI": {
-   "strong_buy": 4,
+   "strong_buy": 3,
    "buy": 11,
-   "hold": 8,
+   "hold": 9,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 605.555,
+   "mean_target": 592.205,
    "name": "Cummins Inc."
   },
   "SNY": {
@@ -1392,18 +1392,18 @@
    "strong_buy": 7,
    "buy": 11,
    "hold": 4,
-   "sell": 1,
-   "strong_sell": 0,
-   "mean_target": 74.26818,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 73.67727,
    "name": "Freeport-McMoRan Inc."
   },
   "CEG": {
    "strong_buy": 6,
    "buy": 13,
-   "hold": 6,
+   "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 336.8626,
+   "mean_target": 334.45166,
    "name": "Constellation Energy Corporation"
   },
   "BN": {
@@ -1417,29 +1417,29 @@
   },
   "BE": {
    "strong_buy": 6,
-   "buy": 11,
-   "hold": 11,
+   "buy": 10,
+   "hold": 10,
    "sell": 1,
-   "strong_sell": 0,
-   "mean_target": 278.73077,
+   "strong_sell": 1,
+   "mean_target": 274.68,
    "name": "Bloom Energy Corporation"
   },
   "DUK": {
-   "strong_buy": 2,
+   "strong_buy": 1,
    "buy": 9,
-   "hold": 12,
+   "hold": 13,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 135.02632,
+   "mean_target": 135.5,
    "name": "Duke Energy Corporation"
   },
   "NOW": {
    "strong_buy": 10,
-   "buy": 35,
+   "buy": 34,
    "hold": 2,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 151.73695,
+   "mean_target": 147.78311,
    "name": "ServiceNow, Inc."
   },
   "HOOD": {
@@ -1447,17 +1447,17 @@
    "buy": 20,
    "hold": 7,
    "sell": 0,
-   "strong_sell": 0,
-   "mean_target": 120.26032,
+   "strong_sell": 1,
+   "mean_target": 115.81469,
    "name": "Robinhood Markets, Inc."
   },
   "SPOT": {
    "strong_buy": 11,
-   "buy": 23,
-   "hold": 9,
+   "buy": 22,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 638.37476,
+   "mean_target": 640.9491,
    "name": "Spotify Technology S.A."
   },
   "PNC": {
@@ -1466,7 +1466,7 @@
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 261.38095,
+   "mean_target": 258.09525,
    "name": "The PNC Financial Services Group, Inc."
   },
   "ASX": {
@@ -1479,12 +1479,12 @@
    "name": "ASE Technology Holding Co., Ltd."
   },
   "GD": {
-   "strong_buy": 4,
+   "strong_buy": 3,
    "buy": 10,
    "hold": 10,
-   "sell": 1,
+   "sell": 2,
    "strong_sell": 0,
-   "mean_target": 418.87183,
+   "mean_target": 413.23544,
    "name": "General Dynamics Corporation"
   },
   "BCS": {
@@ -1502,7 +1502,7 @@
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 87.20833,
+   "mean_target": 87.33333,
    "name": "The Williams Companies, Inc."
   },
   "ING": {
@@ -1520,7 +1520,7 @@
    "hold": 11,
    "sell": 1,
    "strong_sell": 3,
-   "mean_target": 115.88462,
+   "mean_target": 115.92308,
    "name": "United Parcel Service, Inc."
   },
   "USB": {
@@ -1529,25 +1529,25 @@
    "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 68.61364,
+   "mean_target": 68.13636,
    "name": "U.S. Bancorp"
   },
   "MNST": {
    "strong_buy": 3,
-   "buy": 13,
+   "buy": 14,
    "hold": 9,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 50.33333,
+   "mean_target": 50.4,
    "name": "Monster Beverage Corporation"
   },
   "JCI": {
    "strong_buy": 1,
-   "buy": 11,
-   "hold": 10,
+   "buy": 12,
+   "hold": 9,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 172.09525,
+   "mean_target": 168.5238,
    "name": "Johnson Controls International plc"
   },
   "MSTR": {
@@ -1556,22 +1556,22 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 224.26666,
+   "mean_target": 204.66667,
    "name": "Strategy Inc"
   },
   "ITUB": {
    "strong_buy": 2,
-   "buy": 3,
-   "hold": 3,
+   "buy": 4,
+   "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 8.3875,
+   "mean_target": 8.2875,
    "name": "Ita\u00fa Unibanco Holding S.A."
   },
   "SNPS": {
-   "strong_buy": 4,
+   "strong_buy": 5,
    "buy": 20,
-   "hold": 2,
+   "hold": 1,
    "sell": 0,
    "strong_sell": 0,
    "mean_target": 595.0676,
@@ -1583,7 +1583,7 @@
    "hold": 6,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 323.6875,
+   "mean_target": 323.3125,
    "name": "CME Group Inc."
   },
   "MCK": {
@@ -1592,16 +1592,16 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1174.2858,
+   "mean_target": 1174.5,
    "name": "McKesson Corporation"
   },
   "KKR": {
-   "strong_buy": 8,
+   "strong_buy": 7,
    "buy": 13,
-   "hold": 3,
+   "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 121.44727,
+   "mean_target": 120.85636,
    "name": "KKR & Co. Inc."
   },
   "CNQ": {
@@ -1610,7 +1610,7 @@
    "hold": 13,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 48.19032,
+   "mean_target": 48.4559,
    "name": "Canadian Natural Resources Limited"
   },
   "CSX": {
@@ -1619,7 +1619,7 @@
    "hold": 8,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 53.50304,
+   "mean_target": 53.45957,
    "name": "CSX Corporation"
   },
   "ADP": {
@@ -1641,12 +1641,12 @@
    "name": "Elevance Health, Inc."
   },
   "WM": {
-   "strong_buy": 3,
+   "strong_buy": 2,
    "buy": 17,
-   "hold": 9,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 260.84616,
+   "mean_target": 261.8846,
    "name": "Waste Management, Inc."
   },
   "MMM": {
@@ -1655,7 +1655,7 @@
    "hold": 9,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 194.83765,
+   "mean_target": 193.83765,
    "name": "3M Company"
   },
   "AEM": {
@@ -1678,11 +1678,11 @@
   },
   "EMR": {
    "strong_buy": 4,
-   "buy": 15,
-   "hold": 9,
+   "buy": 14,
+   "hold": 10,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 182.96259,
+   "mean_target": 182.25851,
    "name": "Emerson Electric Co."
   },
   "ABNB": {
@@ -1691,7 +1691,7 @@
    "hold": 15,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 208.3795,
+   "mean_target": 208.2545,
    "name": "Airbnb, Inc."
   },
   "HCA": {
@@ -1709,7 +1709,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 358.37036,
+   "mean_target": 359.0,
    "name": "Royal Caribbean Cruises Ltd."
   },
   "RACE": {
@@ -1718,7 +1718,7 @@
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 452.95636,
+   "mean_target": 450.02884,
    "name": "Ferrari N.V."
   },
   "AMT": {
@@ -1727,16 +1727,16 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 217.625,
+   "mean_target": 217.83333,
    "name": "American Tower Corporation"
   },
   "NXPI": {
-   "strong_buy": 5,
-   "buy": 14,
-   "hold": 9,
+   "strong_buy": 4,
+   "buy": 15,
+   "hold": 10,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 301.25,
+   "mean_target": 301.2069,
    "name": "NXP Semiconductors N.V."
   },
   "MELI": {
@@ -1767,12 +1767,12 @@
    "name": "Am\u00e9rica M\u00f3vil, S.A.B. de C.V."
   },
   "CMCSA": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 8,
-   "hold": 13,
-   "sell": 3,
+   "hold": 12,
+   "sell": 2,
    "strong_sell": 1,
-   "mean_target": 28.73913,
+   "mean_target": 29.45455,
    "name": "Comcast Corporation"
   },
   "DDOG": {
@@ -1781,7 +1781,7 @@
    "hold": 3,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 268.23645,
+   "mean_target": 267.5073,
    "name": "Datadog, Inc."
   },
   "EPD": {
@@ -1790,7 +1790,7 @@
    "hold": 12,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 41.7619,
+   "mean_target": 41.66667,
    "name": "Enterprise Products Partners L.P."
   },
   "FDX": {
@@ -1817,7 +1817,7 @@
    "hold": 15,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 374.41666,
+   "mean_target": 377.125,
    "name": "The Sherwin-Williams Company"
   },
   "MCO": {
@@ -1835,34 +1835,34 @@
    "hold": 9,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 376.37036,
+   "mean_target": 379.7037,
    "name": "Hilton Worldwide Holdings Inc."
   },
   "APO": {
-   "strong_buy": 5,
+   "strong_buy": 4,
    "buy": 11,
-   "hold": 7,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 145.66667,
+   "mean_target": 145.33333,
    "name": "Apollo Global Management, Inc."
   },
   "NET": {
-   "strong_buy": 8,
-   "buy": 18,
-   "hold": 7,
+   "strong_buy": 9,
+   "buy": 19,
+   "hold": 5,
    "sell": 1,
-   "strong_sell": 1,
-   "mean_target": 353.70312,
+   "strong_sell": 2,
+   "mean_target": 379.3088,
    "name": "Cloudflare, Inc."
   },
   "ADBE": {
    "strong_buy": 4,
-   "buy": 4,
+   "buy": 5,
    "hold": 24,
-   "sell": 6,
-   "strong_sell": 1,
-   "mean_target": 233.03091,
+   "sell": 5,
+   "strong_sell": 2,
+   "mean_target": 232.39455,
    "name": "Adobe Inc."
   },
   "MRSH": {
@@ -1871,33 +1871,33 @@
    "hold": 12,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 212.7143,
+   "mean_target": 217.09525,
    "name": "Marsh & McLennan Companies, Inc."
   },
   "MDLZ": {
    "strong_buy": 5,
-   "buy": 11,
+   "buy": 12,
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 71.0,
+   "mean_target": 71.6087,
    "name": "Mondelez International, Inc."
   },
   "ACN": {
    "strong_buy": 2,
-   "buy": 9,
-   "hold": 17,
+   "buy": 10,
+   "hold": 15,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 246.5636,
+   "mean_target": 244.7636,
    "name": "Accenture plc"
   },
   "ITW": {
    "strong_buy": 0,
    "buy": 1,
-   "hold": 9,
+   "hold": 10,
    "sell": 3,
-   "strong_sell": 3,
+   "strong_sell": 2,
    "mean_target": 287.835,
    "name": "Illinois Tool Works Inc."
   },
@@ -1907,7 +1907,7 @@
    "hold": 7,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 95.6682,
+   "mean_target": 97.05533,
    "name": "Canadian Pacific Kansas City Limited"
   },
   "ROST": {
@@ -1916,7 +1916,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 264.78946,
+   "mean_target": 264.0,
    "name": "Ross Stores, Inc."
   },
   "ECL": {
@@ -1925,7 +1925,7 @@
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 345.0,
+   "mean_target": 347.33334,
    "name": "Ecolab Inc."
   },
   "NTES": {
@@ -1934,25 +1934,25 @@
    "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 151.89027,
+   "mean_target": 151.39888,
    "name": "NetEase, Inc."
   },
   "BAM": {
    "strong_buy": 3,
-   "buy": 7,
-   "hold": 8,
+   "buy": 8,
+   "hold": 7,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 57.41789,
+   "mean_target": 57.94421,
    "name": "Brookfield Asset Management Ltd."
   },
   "ALAB": {
-   "strong_buy": 6,
-   "buy": 13,
+   "strong_buy": 7,
+   "buy": 14,
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 332.5558,
+   "mean_target": 326.30112,
    "name": "Astera Labs, Inc."
   },
   "DASH": {
@@ -1961,7 +1961,7 @@
    "hold": 6,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 248.71436,
+   "mean_target": 246.84256,
    "name": "DoorDash, Inc."
   },
   "CI": {
@@ -1988,79 +1988,79 @@
    "hold": 3,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 200.8,
+   "mean_target": 201.86667,
    "name": "Intercontinental Exchange, Inc."
   },
   "CVNA": {
    "strong_buy": 6,
    "buy": 11,
-   "hold": 7,
+   "hold": 6,
    "sell": 1,
-   "strong_sell": 0,
-   "mean_target": 82.0,
+   "strong_sell": 1,
+   "mean_target": 82.45455,
    "name": "Carvana Co."
   },
   "FIX": {
    "strong_buy": 2,
-   "buy": 9,
+   "buy": 10,
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1694.75,
+   "mean_target": 1654.6154,
    "name": "Comfort Systems USA, Inc."
   },
   "GM": {
    "strong_buy": 7,
-   "buy": 14,
-   "hold": 4,
+   "buy": 15,
+   "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 102.08333,
+   "mean_target": 103.33333,
    "name": "General Motors Company"
   },
   "TDG": {
    "strong_buy": 3,
-   "buy": 9,
+   "buy": 10,
    "hold": 11,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 1453.8,
+   "mean_target": 1460.7618,
    "name": "TransDigm Group Incorporated"
   },
   "VLO": {
-   "strong_buy": 3,
-   "buy": 5,
-   "hold": 9,
+   "strong_buy": 5,
+   "buy": 7,
+   "hold": 7,
    "sell": 2,
    "strong_sell": 1,
-   "mean_target": 403.72705,
+   "mean_target": 396.99115,
    "name": "Valero Energy Corporation"
   },
   "MPC": {
    "strong_buy": 3,
    "buy": 4,
-   "hold": 10,
+   "hold": 11,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 432.88235,
+   "mean_target": 420.16666,
    "name": "Marathon Petroleum Corporation"
   },
   "E": {
-   "strong_buy": 0,
+   "strong_buy": 1,
    "buy": 0,
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 57.8,
+   "mean_target": 59.5,
    "name": "Eni S.p.A."
   },
   "NOC": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 14,
-   "hold": 10,
+   "hold": 9,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 638.24,
+   "mean_target": 632.92,
    "name": "Northrop Grumman Corporation"
   },
   "KMI": {
@@ -2069,16 +2069,16 @@
    "hold": 12,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 37.5,
+   "mean_target": 37.45455,
    "name": "Kinder Morgan, Inc."
   },
   "SLB": {
    "strong_buy": 8,
-   "buy": 18,
+   "buy": 19,
    "hold": 2,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 61.96552,
+   "mean_target": 61.72414,
    "name": "SLB N.V."
   },
   "TER": {
@@ -2087,16 +2087,16 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 383.0625,
+   "mean_target": 376.8125,
    "name": "Teradyne, Inc."
   },
   "NBIS": {
    "strong_buy": 4,
-   "buy": 14,
-   "hold": 5,
+   "buy": 12,
+   "hold": 7,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 224.95454,
+   "mean_target": 218.27274,
    "name": "Nebius Group N.V."
   },
   "ORLY": {
@@ -2114,16 +2114,16 @@
    "hold": 6,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 102.05,
+   "mean_target": 102.35,
    "name": "Colgate-Palmolive Company"
   },
   "AEP": {
-   "strong_buy": 3,
+   "strong_buy": 4,
    "buy": 11,
-   "hold": 9,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 141.54546,
+   "mean_target": 141.86365,
    "name": "American Electric Power Company, Inc."
   },
   "EOG": {
@@ -2132,7 +2132,7 @@
    "hold": 23,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 166.2,
+   "mean_target": 164.93333,
    "name": "EOG Resources, Inc."
   },
   "STM": {
@@ -2141,7 +2141,7 @@
    "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 67.19231,
+   "mean_target": 67.26923,
    "name": "STMicroelectronics N.V."
   },
   "NWG": {
@@ -2159,7 +2159,7 @@
    "hold": 15,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 242.86842,
+   "mean_target": 243.55263,
    "name": "Simon Property Group, Inc."
   },
   "LITE": {
@@ -2177,16 +2177,16 @@
    "hold": 15,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 133.8547,
+   "mean_target": 135.28296,
    "name": "Canadian National Railway Company"
   },
   "DLR": {
-   "strong_buy": 6,
+   "strong_buy": 7,
    "buy": 24,
-   "hold": 4,
+   "hold": 3,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 222.39394,
+   "mean_target": 221.90909,
    "name": "Digital Realty Trust, Inc."
   },
   "URI": {
@@ -2195,7 +2195,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 1297.4286,
+   "mean_target": 1304.1904,
    "name": "United Rentals, Inc."
   },
   "TRP": {
@@ -2204,7 +2204,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 66.95999,
+   "mean_target": 67.31588,
    "name": "TC Energy Corporation"
   },
   "NSC": {
@@ -2213,16 +2213,16 @@
    "hold": 16,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 358.5,
+   "mean_target": 356.44443,
    "name": "Norfolk Southern Corporation"
   },
   "CTAS": {
    "strong_buy": 2,
    "buy": 8,
-   "hold": 8,
+   "hold": 9,
    "sell": 1,
-   "strong_sell": 1,
-   "mean_target": 219.5625,
+   "strong_sell": 0,
+   "mean_target": 234.8125,
    "name": "Cintas Corporation"
   },
   "DB": {
@@ -2244,12 +2244,12 @@
    "name": "Warner Bros. Discovery Inc"
   },
   "PSX": {
-   "strong_buy": 3,
-   "buy": 9,
+   "strong_buy": 4,
+   "buy": 10,
    "hold": 7,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 284.9239,
+   "mean_target": 282.21686,
    "name": "Phillips 66"
   },
   "MFC": {
@@ -2258,7 +2258,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 34.223473,
+   "mean_target": 34.406563,
    "name": "Manulife Financial Corporation"
   },
   "B": {
@@ -2276,7 +2276,7 @@
    "hold": 7,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 370.89474,
+   "mean_target": 367.8421,
    "name": "Aon plc"
   },
   "SU": {
@@ -2285,7 +2285,7 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 71.518776,
+   "mean_target": 71.91342,
    "name": "Suncor Energy Inc."
   },
   "TRV": {
@@ -2294,16 +2294,16 @@
    "hold": 16,
    "sell": 5,
    "strong_sell": 2,
-   "mean_target": 377.41666,
+   "mean_target": 377.58334,
    "name": "The Travelers Companies, Inc."
   },
   "BSX": {
-   "strong_buy": 6,
+   "strong_buy": 5,
    "buy": 14,
-   "hold": 12,
+   "hold": 13,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 49.81931,
+   "mean_target": 49.88828,
    "name": "Boston Scientific Corporation"
   },
   "VALE": {
@@ -2312,16 +2312,16 @@
    "hold": 10,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 13.83333,
+   "mean_target": 13.66667,
    "name": "Vale S.A."
   },
   "CIEN": {
    "strong_buy": 6,
-   "buy": 11,
+   "buy": 12,
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 376.3745,
+   "mean_target": 373.2138,
    "name": "Ciena Corporation"
   },
   "MSI": {
@@ -2348,34 +2348,34 @@
    "hold": 8,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 1010.69464,
+   "mean_target": 1043.9796,
    "name": "Regeneron Pharmaceuticals, Inc."
   },
   "HPE": {
-   "strong_buy": 5,
+   "strong_buy": 4,
    "buy": 10,
-   "hold": 9,
+   "hold": 10,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 64.39238,
+   "mean_target": 63.81095,
    "name": "Hewlett Packard Enterprise Company"
   },
   "NKE": {
    "strong_buy": 2,
    "buy": 8,
-   "hold": 25,
-   "sell": 6,
+   "hold": 24,
+   "sell": 7,
    "strong_sell": 3,
-   "mean_target": 36.34211,
+   "mean_target": 35.40789,
    "name": "NIKE, Inc."
   },
   "KEYS": {
-   "strong_buy": 4,
+   "strong_buy": 3,
    "buy": 7,
-   "hold": 1,
+   "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 388.16666,
+   "mean_target": 382.66666,
    "name": "Keysight Technologies, Inc."
   },
   "UMC": {
@@ -2393,25 +2393,25 @@
    "hold": 15,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 1498.4286,
+   "mean_target": 1493.5,
    "name": "W.W. Grainger, Inc."
   },
   "APD": {
-   "strong_buy": 4,
+   "strong_buy": 5,
    "buy": 11,
-   "hold": 9,
+   "hold": 8,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 345.9091,
+   "mean_target": 344.86365,
    "name": "Air Products and Chemicals, Inc."
   },
   "RSG": {
-   "strong_buy": 4,
+   "strong_buy": 5,
    "buy": 13,
-   "hold": 10,
+   "hold": 9,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 258.8,
+   "mean_target": 260.76,
    "name": "Republic Services, Inc."
   },
   "NU": {
@@ -2424,12 +2424,12 @@
    "name": "Nu Holdings Ltd."
   },
   "TEL": {
-   "strong_buy": 2,
+   "strong_buy": 0,
    "buy": 12,
-   "hold": 5,
+   "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 258.3684,
+   "mean_target": 253.94737,
    "name": "TE Connectivity plc"
   },
   "TFC": {
@@ -2438,34 +2438,34 @@
    "hold": 10,
    "sell": 2,
    "strong_sell": 2,
-   "mean_target": 52.91579,
+   "mean_target": 52.23158,
    "name": "Truist Financial Corporation"
   },
   "CRWV": {
-   "strong_buy": 9,
+   "strong_buy": 8,
    "buy": 24,
    "hold": 8,
    "sell": 2,
    "strong_sell": 1,
-   "mean_target": 108.09756,
+   "mean_target": 105.68293,
    "name": "CoreWeave, Inc."
   },
   "SRE": {
-   "strong_buy": 3,
-   "buy": 13,
+   "strong_buy": 4,
+   "buy": 12,
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 96.33368,
+   "mean_target": 96.94737,
    "name": "Sempra"
   },
   "D": {
-   "strong_buy": 1,
+   "strong_buy": 2,
    "buy": 3,
-   "hold": 12,
+   "hold": 11,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 70.83333,
+   "mean_target": 70.91667,
    "name": "Dominion Energy, Inc."
   },
   "TGT": {
@@ -2483,7 +2483,7 @@
    "hold": 4,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 68.56522,
+   "mean_target": 68.34783,
    "name": "Baker Hughes Company"
   },
   "RKLB": {
@@ -2492,25 +2492,25 @@
    "hold": 4,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 90.31818,
+   "mean_target": 89.77273,
    "name": "Rocket Lab Corporation"
   },
   "MPLX": {
-   "strong_buy": 2,
+   "strong_buy": 3,
    "buy": 4,
-   "hold": 8,
+   "hold": 7,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 62.61538,
+   "mean_target": 62.38462,
    "name": "MPLX LP"
   },
   "ALL": {
    "strong_buy": 2,
    "buy": 9,
    "hold": 10,
-   "sell": 1,
-   "strong_sell": 3,
-   "mean_target": 279.5909,
+   "sell": 2,
+   "strong_sell": 2,
+   "mean_target": 278.72726,
    "name": "The Allstate Corporation"
   },
   "FLEX": {
@@ -2519,7 +2519,7 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 144.81818,
+   "mean_target": 142.45454,
    "name": "Flex Ltd."
   },
   "TRGP": {
@@ -2528,7 +2528,7 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 342.22223,
+   "mean_target": 342.16666,
    "name": "Targa Resources Corp."
   },
   "O": {
@@ -2537,7 +2537,7 @@
    "hold": 17,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 63.82143,
+   "mean_target": 63.86905,
    "name": "Realty Income Corporation"
   },
   "DAL": {
@@ -2546,16 +2546,16 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 102.10833,
+   "mean_target": 101.9,
    "name": "Delta Air Lines, Inc."
   },
   "CRDO": {
-   "strong_buy": 5,
+   "strong_buy": 6,
    "buy": 15,
-   "hold": 1,
+   "hold": 2,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 201.113,
+   "mean_target": 197.01237,
    "name": "Credo Technology Group Holding Ltd"
   },
   "VST": {
@@ -2564,7 +2564,7 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 197.48695,
+   "mean_target": 198.92174,
    "name": "Vistra Corp."
   },
   "MET": {
@@ -2573,16 +2573,16 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 111.11765,
+   "mean_target": 110.64706,
    "name": "MetLife, Inc."
   },
   "ARGX": {
    "strong_buy": 7,
-   "buy": 15,
+   "buy": 16,
    "hold": 2,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 1259.5652,
+   "mean_target": 1270.8334,
    "name": "argenx SE"
   },
   "PSA": {
@@ -2591,7 +2591,7 @@
    "hold": 16,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 348.83334,
+   "mean_target": 349.66666,
    "name": "Public Storage"
   },
   "F": {
@@ -2609,7 +2609,7 @@
    "hold": 0,
    "sell": 1,
    "strong_sell": 0,
-   "mean_target": 305.5,
+   "mean_target": 306.1875,
    "name": "Nucor Corporation"
   },
   "MCHP": {
@@ -2618,16 +2618,16 @@
    "hold": 5,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 84.88,
+   "mean_target": 84.48,
    "name": "Microchip Technology Incorporated"
   },
   "AME": {
    "strong_buy": 2,
-   "buy": 12,
+   "buy": 13,
    "hold": 7,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 285.5263,
+   "mean_target": 284.4,
    "name": "AMETEK, Inc."
   },
   "WPM": {
@@ -2636,16 +2636,16 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 169.317,
+   "mean_target": 170.817,
    "name": "Wheaton Precious Metals Corp."
   },
   "IMO": {
    "strong_buy": 0,
    "buy": 1,
-   "hold": 8,
-   "sell": 6,
+   "hold": 9,
+   "sell": 5,
    "strong_sell": 3,
-   "mean_target": 110.17993,
+   "mean_target": 110.81179,
    "name": "Imperial Oil Limited"
   },
   "SE": {
@@ -2654,16 +2654,16 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 128.93172,
+   "mean_target": 128.48344,
    "name": "Sea Limited"
   },
   "OKE": {
    "strong_buy": 3,
-   "buy": 7,
-   "hold": 13,
+   "buy": 6,
+   "hold": 14,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 102.61905,
+   "mean_target": 101.61905,
    "name": "ONEOK, Inc."
   },
   "RELX": {
@@ -2672,16 +2672,16 @@
    "hold": 0,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 45.9,
+   "mean_target": 47.56667,
    "name": "RELX PLC"
   },
   "AJG": {
    "strong_buy": 4,
-   "buy": 9,
-   "hold": 10,
+   "buy": 8,
+   "hold": 11,
    "sell": 0,
    "strong_sell": 1,
-   "mean_target": 302.26315,
+   "mean_target": 304.05264,
    "name": "Arthur J. Gallagher & Co."
   },
   "LHX": {
@@ -2690,7 +2690,7 @@
    "hold": 9,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 329.0,
+   "mean_target": 323.2381,
    "name": "L3Harris Technologies, Inc."
   },
   "ROK": {
@@ -2699,7 +2699,7 @@
    "hold": 14,
    "sell": 0,
    "strong_sell": 2,
-   "mean_target": 444.84,
+   "mean_target": 441.4,
    "name": "Rockwell Automation, Inc."
   },
   "FAST": {
@@ -20561,7 +20561,7 @@
    "hold": 11,
    "sell": 1,
    "strong_sell": 1,
-   "mean_target": 250.39394,
+   "mean_target": 249.75758,
    "name": "Lowe's Companies, Inc."
   },
   "AFL": {
@@ -20570,7 +20570,7 @@
    "hold": 8,
    "sell": 3,
    "strong_sell": 1,
-   "mean_target": 121.73333,
+   "mean_target": 120.6,
    "name": "Aflac Incorporated"
   },
   "WAB": {
@@ -21822,7 +21822,7 @@
    "hold": 1,
    "sell": 0,
    "strong_sell": 0,
-   "mean_target": 7.470756,
+   "mean_target": 7.631844,
    "name": "Azul S.A."
   },
   "TRS": {
@@ -22311,10 +22311,10 @@
   "BNS": {
    "strong_buy": 3,
    "buy": 2,
-   "hold": 7,
+   "hold": 8,
    "sell": 1,
-   "strong_sell": 1,
-   "mean_target": 89.37345,
+   "strong_sell": 0,
+   "mean_target": 88.812874,
    "name": "The Bank of Nova Scotia"
   },
   "MCHPP": {
@@ -22639,51 +22639,843 @@
    "strong_sell": 0,
    "mean_target": 33.624233,
    "name": "Embotelladora Andina S.A."
+  },
+  "PANW": {
+   "strong_buy": 10,
+   "buy": 35,
+   "hold": 10,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 436.18463,
+   "name": "Palo Alto Networks, Inc."
+  },
+  "SCHW": {
+   "strong_buy": 6,
+   "buy": 12,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 116.09091,
+   "name": "The Charles Schwab Corporation"
+  },
+  "EQNR": {
+   "strong_buy": 0,
+   "buy": 1,
+   "hold": 5,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 41.1375,
+   "name": "Equinor ASA"
+  },
+  "INTU": {
+   "strong_buy": 5,
+   "buy": 14,
+   "hold": 14,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 355.4897,
+   "name": "Intuit Inc."
+  },
+  "MPWR": {
+   "strong_buy": 3,
+   "buy": 13,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 1831.3572,
+   "name": "Monolithic Power Systems, Inc."
+  },
+  "PCAR": {
+   "strong_buy": 3,
+   "buy": 8,
+   "hold": 8,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 125.91375,
+   "name": "PACCAR Inc"
+  },
+  "HONA": {
+   "strong_buy": 2,
+   "buy": 3,
+   "hold": 13,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 190.1875,
+   "name": "Honeywell Aerospace Inc."
+  },
+  "COHR": {
+   "strong_buy": 5,
+   "buy": 19,
+   "hold": 4,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 368.96008,
+   "name": "Coherent Corp."
+  },
+  "CHTR": {
+   "strong_buy": 1,
+   "buy": 4,
+   "hold": 10,
+   "sell": 3,
+   "strong_sell": 2,
+   "mean_target": 170.88235,
+   "name": "Charter Communications, Inc."
+  },
+  "VMRK": {
+   "strong_buy": 3,
+   "buy": 9,
+   "hold": 14,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 72.56364,
+   "name": "AvalonBay Communities, Inc."
+  },
+  "BSBR": {
+   "strong_buy": 0,
+   "buy": 0,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 5.4,
+   "name": "Banco Santander (Brasil) S.A."
+  },
+  "CARR": {
+   "strong_buy": 1,
+   "buy": 11,
+   "hold": 13,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 63.87478,
+   "name": "Carrier Global Corporation"
+  },
+  "BIDU": {
+   "strong_buy": 6,
+   "buy": 18,
+   "hold": 4,
+   "sell": 2,
+   "strong_sell": 0,
+   "mean_target": 113.52198,
+   "name": "Baidu, Inc."
+  },
+  "DLTR": {
+   "strong_buy": 3,
+   "buy": 7,
+   "hold": 15,
+   "sell": 1,
+   "strong_sell": 3,
+   "mean_target": 153.42308,
+   "name": "Dollar Tree, Inc."
+  },
+  "BSP": {
+   "strong_buy": 1,
+   "buy": 7,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 51.08333,
+   "name": "Bending Spoons S.p.A."
+  },
+  "UTHR": {
+   "strong_buy": 3,
+   "buy": 12,
+   "hold": 1,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 702.125,
+   "name": "United Therapeutics Corporation"
+  },
+  "TROW": {
+   "strong_buy": 0,
+   "buy": 0,
+   "hold": 10,
+   "sell": 2,
+   "strong_sell": 3,
+   "mean_target": 100.92857,
+   "name": "T. Rowe Price Group, Inc."
+  },
+  "AMCR": {
+   "strong_buy": 1,
+   "buy": 5,
+   "hold": 7,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 49.2325,
+   "name": "Amcor plc"
+  },
+  "CHRW": {
+   "strong_buy": 4,
+   "buy": 14,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 179.21739,
+   "name": "C.H. Robinson Worldwide, Inc."
+  },
+  "FUTU": {
+   "strong_buy": 3,
+   "buy": 14,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 147.84766,
+   "name": "Futu Holdings Limited"
+  },
+  "FSLR": {
+   "strong_buy": 11,
+   "buy": 18,
+   "hold": 6,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 239.57133,
+   "name": "First Solar, Inc."
+  },
+  "LAMR": {
+   "strong_buy": 0,
+   "buy": 0,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 162.25,
+   "name": "Lamar Advertising Company"
+  },
+  "DOCU": {
+   "strong_buy": 2,
+   "buy": 2,
+   "hold": 14,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 85.8,
+   "name": "DocuSign, Inc."
+  },
+  "KYMR": {
+   "strong_buy": 5,
+   "buy": 15,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 190.22726,
+   "name": "Kymera Therapeutics, Inc."
+  },
+  "MAIR": {
+   "strong_buy": 1,
+   "buy": 8,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 34.22222,
+   "name": "Madison Air Solutions Corporation"
+  },
+  "ICLR": {
+   "strong_buy": 2,
+   "buy": 10,
+   "hold": 6,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 232.33333,
+   "name": "ICON Public Limited Company"
+  },
+  "PCOR": {
+   "strong_buy": 4,
+   "buy": 16,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 88.0,
+   "name": "Procore Technologies, Inc."
+  },
+  "LULU": {
+   "strong_buy": 0,
+   "buy": 1,
+   "hold": 29,
+   "sell": 5,
+   "strong_sell": 1,
+   "mean_target": 94.99643,
+   "name": "lululemon athletica inc."
+  },
+  "OSCR": {
+   "strong_buy": 3,
+   "buy": 0,
+   "hold": 7,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 36.6,
+   "name": "Oscar Health, Inc."
+  },
+  "AVTR": {
+   "strong_buy": 0,
+   "buy": 2,
+   "hold": 11,
+   "sell": 1,
+   "strong_sell": 2,
+   "mean_target": 15.76667,
+   "name": "Avantor, Inc."
+  },
+  "BRKR": {
+   "strong_buy": 1,
+   "buy": 5,
+   "hold": 8,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 66.92857,
+   "name": "Bruker Corporation"
+  },
+  "SBSW": {
+   "strong_buy": 1,
+   "buy": 2,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 11.806638,
+   "name": "Sibanye Stillwater Limited"
+  },
+  "REXR": {
+   "strong_buy": 2,
+   "buy": 5,
+   "hold": 10,
+   "sell": 0,
+   "strong_sell": 2,
+   "mean_target": 40.11765,
+   "name": "Rexford Industrial Realty, Inc."
+  },
+  "AMKR": {
+   "strong_buy": 2,
+   "buy": 5,
+   "hold": 4,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 64.6,
+   "name": "Amkor Technology, Inc."
+  },
+  "MBGL": {
+   "strong_buy": 1,
+   "buy": 3,
+   "hold": 8,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 26.16667,
+   "name": "Mobility Global, Inc."
+  },
+  "LOAR": {
+   "strong_buy": 1,
+   "buy": 3,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 88.8,
+   "name": "Loar Holdings Inc."
+  },
+  "FIGR": {
+   "strong_buy": 3,
+   "buy": 7,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 43.58333,
+   "name": "Figure Technology Solutions, Inc."
+  },
+  "VCTR": {
+   "strong_buy": 1,
+   "buy": 1,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 127.16667,
+   "name": "Victory Capital Holdings, Inc."
+  },
+  "ARWR": {
+   "strong_buy": 4,
+   "buy": 9,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 104.23077,
+   "name": "Arrowhead Pharmaceuticals, Inc."
+  },
+  "SNDR": {
+   "strong_buy": 1,
+   "buy": 5,
+   "hold": 10,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 34.14286,
+   "name": "Schneider National, Inc."
+  },
+  "FTDR": {
+   "strong_buy": 0,
+   "buy": 4,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 104.6,
+   "name": "Frontdoor, Inc."
+  },
+  "MTDR": {
+   "strong_buy": 3,
+   "buy": 15,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 66.45455,
+   "name": "Matador Resources Company"
+  },
+  "INSW": {
+   "strong_buy": 1,
+   "buy": 6,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 129.2857,
+   "name": "International Seaways, Inc."
+  },
+  "XMTR": {
+   "strong_buy": 3,
+   "buy": 6,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 127.72727,
+   "name": "Xometry, Inc."
+  },
+  "SPHR": {
+   "strong_buy": 4,
+   "buy": 7,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 171.01768,
+   "name": "Sphere Entertainment Co."
+  },
+  "INGR": {
+   "strong_buy": 1,
+   "buy": 1,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 108.83333,
+   "name": "Ingredion Incorporated"
+  },
+  "BLDR": {
+   "strong_buy": 2,
+   "buy": 6,
+   "hold": 14,
+   "sell": 2,
+   "strong_sell": 0,
+   "mean_target": 67.04545,
+   "name": "Builders FirstSource, Inc."
+  },
+  "LSTR": {
+   "strong_buy": 0,
+   "buy": 5,
+   "hold": 12,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 178.6875,
+   "name": "Landstar System, Inc."
+  },
+  "KLAR": {
+   "strong_buy": 1,
+   "buy": 11,
+   "hold": 16,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 18.972,
+   "name": "Klarna Group plc"
+  },
+  "PLMR": {
+   "strong_buy": 3,
+   "buy": 4,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 174.16667,
+   "name": "Palomar Holdings, Inc."
+  },
+  "LAUR": {
+   "strong_buy": 3,
+   "buy": 3,
+   "hold": 1,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 43.9375,
+   "name": "Laureate Education, Inc."
+  },
+  "JMKE": {
+   "strong_buy": 6,
+   "buy": 15,
+   "hold": 4,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 26.12083,
+   "name": "Jersey Mike's Subs Inc."
+  },
+  "CGAU": {
+   "strong_buy": 2,
+   "buy": 4,
+   "hold": 3,
+   "sell": 1,
+   "strong_sell": 1,
+   "mean_target": 18.25,
+   "name": "Centerra Gold Inc."
+  },
+  "ACIW": {
+   "strong_buy": 0,
+   "buy": 3,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 69.75,
+   "name": "ACI Worldwide, Inc."
+  },
+  "ATMU": {
+   "strong_buy": 1,
+   "buy": 2,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 62.2,
+   "name": "Atmus Filtration Technologies Inc."
+  },
+  "EXTR": {
+   "strong_buy": 1,
+   "buy": 6,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 33.33333,
+   "name": "Extreme Networks, Inc."
+  },
+  "IPAR": {
+   "strong_buy": 0,
+   "buy": 2,
+   "hold": 3,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 131.5,
+   "name": "Interparfums, Inc."
+  },
+  "PIPR": {
+   "strong_buy": 0,
+   "buy": 3,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 74.0,
+   "name": "Piper Sandler Companies"
+  },
+  "VICR": {
+   "strong_buy": 1,
+   "buy": 2,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 353.33334,
+   "name": "Vicor Corporation"
+  },
+  "IBKR": {
+   "strong_buy": 2,
+   "buy": 10,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 101.225,
+   "name": "Interactive Brokers Group, Inc."
+  },
+  "LIFE": {
+   "strong_buy": 2,
+   "buy": 6,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 53.75,
+   "name": "Ethos Technologies Inc."
+  },
+  "PARR": {
+   "strong_buy": 2,
+   "buy": 2,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 85.33333,
+   "name": "Par Pacific Holdings, Inc."
+  },
+  "FOUR": {
+   "strong_buy": 2,
+   "buy": 10,
+   "hold": 14,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 49.36364,
+   "name": "Shift4 Payments, Inc."
+  },
+  "GPCR": {
+   "strong_buy": 3,
+   "buy": 11,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 102.69231,
+   "name": "Structure Therapeutics Inc."
+  },
+  "CIFR": {
+   "strong_buy": 4,
+   "buy": 15,
+   "hold": 4,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 21.81818,
+   "name": "Cipher Digital Inc."
+  },
+  "HAYW": {
+   "strong_buy": 1,
+   "buy": 3,
+   "hold": 6,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 17.64286,
+   "name": "Hayward Holdings, Inc."
+  },
+  "SKYW": {
+   "strong_buy": 0,
+   "buy": 3,
+   "hold": 3,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 112.33333,
+   "name": "SkyWest, Inc."
+  },
+  "BTDR": {
+   "strong_buy": 3,
+   "buy": 9,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 17.53571,
+   "name": "Bitdeer Technologies Group"
+  },
+  "OTTR": {
+   "strong_buy": 0,
+   "buy": 2,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 86.0,
+   "name": "Otter Tail Corporation"
+  },
+  "BBAR": {
+   "strong_buy": 2,
+   "buy": 2,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 19.4,
+   "name": "Banco BBVA Argentina S.A."
+  },
+  "XNDU": {
+   "strong_buy": 1,
+   "buy": 4,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 17.0,
+   "name": "Xanadu Quantum Technologies Limited"
+  },
+  "WTTR": {
+   "strong_buy": 3,
+   "buy": 4,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 25.57143,
+   "name": "Select Water Solutions, Inc."
+  },
+  "IOND": {
+   "strong_buy": 0,
+   "buy": 4,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 94.4,
+   "name": "Ionic Digital Inc."
+  },
+  "GPOR": {
+   "strong_buy": 1,
+   "buy": 5,
+   "hold": 9,
+   "sell": 0,
+   "strong_sell": 1,
+   "mean_target": 198.2857,
+   "name": "Gulfport Energy Corporation"
+  },
+  "LASR": {
+   "strong_buy": 1,
+   "buy": 8,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 57.0,
+   "name": "nLIGHT, Inc."
+  },
+  "DNOW": {
+   "strong_buy": 0,
+   "buy": 4,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 18.0,
+   "name": "DNOW Inc."
+  },
+  "INTR": {
+   "strong_buy": 2,
+   "buy": 6,
+   "hold": 2,
+   "sell": 1,
+   "strong_sell": 0,
+   "mean_target": 6.65455,
+   "name": "Inter & Co, Inc."
+  },
+  "ACHR": {
+   "strong_buy": 3,
+   "buy": 4,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 9.98333,
+   "name": "Archer Aviation Inc."
+  },
+  "ETOR": {
+   "strong_buy": 2,
+   "buy": 8,
+   "hold": 5,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 32.53333,
+   "name": "eToro Group Ltd."
+  },
+  "BANR": {
+   "strong_buy": 2,
+   "buy": 3,
+   "hold": 2,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 76.16667,
+   "name": "Banner Corporation"
+  },
+  "CDLR": {
+   "strong_buy": 0,
+   "buy": 1,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 8.5,
+   "name": "Cadeler plc"
+  },
+  "NESR": {
+   "strong_buy": 4,
+   "buy": 5,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 36.66667,
+   "name": "National Energy Services Reunited Corp."
+  },
+  "CEPU": {
+   "strong_buy": 1,
+   "buy": 3,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 27.376,
+   "name": "Central Puerto S.A."
+  },
+  "COHU": {
+   "strong_buy": 1,
+   "buy": 6,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 67.875,
+   "name": "Cohu, Inc."
+  },
+  "UUUU": {
+   "strong_buy": 1,
+   "buy": 6,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 17.375,
+   "name": "Energy Fuels Inc."
+  },
+  "SSMR": {
+   "strong_buy": 2,
+   "buy": 3,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 18.35,
+   "name": "Sunshine Silver Mining & Refining Company"
+  },
+  "KALU": {
+   "strong_buy": 1,
+   "buy": 3,
+   "hold": 1,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 140.4,
+   "name": "Kaiser Aluminum Corporation"
+  },
+  "AEHR": {
+   "strong_buy": 0,
+   "buy": 6,
+   "hold": 0,
+   "sell": 0,
+   "strong_sell": 0,
+   "mean_target": 117.0,
+   "name": "Aehr Test Systems, Inc."
   }
  },
  "_fetched": {
-  "NVDA": "2026-12-15",
-  "AAPL": "2026-12-15",
-  "GOOG": "2026-12-15",
-  "GOOGL": "2026-12-15",
+  "NVDA": "2026-12-28",
+  "AAPL": "2026-12-28",
+  "GOOG": "2026-12-28",
+  "GOOGL": "2026-12-28",
   "GOOGM": "2026-08-25",
   "GOOGN": "2026-08-25",
-  "MSFT": "2026-12-15",
-  "AMZN": "2026-12-15",
-  "TSM": "2026-12-15",
-  "SPCX": "2026-12-15",
-  "AVGO": "2026-12-15",
-  "TSLA": "2026-12-15",
-  "META": "2026-12-15",
-  "MU": "2026-12-15",
+  "MSFT": "2026-12-28",
+  "AMZN": "2026-12-28",
+  "TSM": "2026-12-28",
+  "SPCX": "2026-12-28",
+  "AVGO": "2026-12-28",
+  "TSLA": "2026-12-28",
+  "META": "2026-12-28",
+  "MU": "2026-12-28",
   "BRK.B": "2026-08-25",
   "BRK.A": "2026-08-25",
-  "BRK-B": "2026-12-15",
-  "LLY": "2026-12-15",
-  "WMT": "2026-12-15",
-  "AMD": "2026-12-15",
-  "JPM": "2026-12-15",
+  "BRK-B": "2026-12-28",
+  "LLY": "2026-12-28",
+  "WMT": "2026-12-28",
+  "AMD": "2026-12-28",
+  "JPM": "2026-12-28",
   "JPM/PC": "2026-08-25",
   "JPM/PD": "2026-08-25",
   "JPM/PJ": "2026-08-25",
   "JPM/PK": "2026-08-25",
   "JPM/PL": "2026-08-25",
   "JPM/PM": "2026-08-25",
-  "ASML": "2026-12-15",
-  "INTC": "2026-12-15",
-  "V": "2026-12-15",
-  "XOM": "2026-12-15",
-  "JNJ": "2026-12-15",
-  "LRCX": "2026-12-15",
-  "AMAT": "2026-12-15",
-  "ORCL": "2026-12-15",
+  "ASML": "2026-12-28",
+  "INTC": "2026-12-28",
+  "V": "2026-12-28",
+  "XOM": "2026-12-28",
+  "JNJ": "2026-12-28",
+  "LRCX": "2026-12-28",
+  "AMAT": "2026-12-28",
+  "ORCL": "2026-12-28",
   "ORCL/PD": "2026-08-25",
-  "CSCO": "2026-12-15",
-  "CAT": "2026-12-15",
-  "ARM": "2026-12-15",
-  "MA": "2026-12-15",
-  "COST": "2026-12-15",
-  "BAC": "2026-12-15",
+  "CSCO": "2026-12-28",
+  "CAT": "2026-12-28",
+  "ARM": "2026-12-28",
+  "MA": "2026-12-28",
+  "COST": "2026-12-28",
+  "BAC": "2026-12-28",
   "BAC/PB": "2026-08-25",
   "BAC/PE": "2026-08-25",
   "BAC/PK": "2026-08-25",
@@ -22699,10 +23491,10 @@
   "BML/PH": "2026-08-25",
   "BML/PJ": "2026-08-25",
   "BML/PL": "2026-08-25",
-  "ABBV": "2026-12-15",
-  "GE": "2026-12-15",
-  "UNH": "2026-12-15",
-  "MS": "2026-12-15",
+  "ABBV": "2026-12-28",
+  "GE": "2026-12-28",
+  "UNH": "2026-12-28",
+  "MS": "2026-12-28",
   "MS/PA": "2026-08-25",
   "MS/PE": "2026-08-25",
   "MS/PI": "2026-08-25",
@@ -22711,311 +23503,311 @@
   "MS/PO": "2026-08-25",
   "MS/PP": "2026-08-25",
   "MS/PQ": "2026-08-25",
-  "KLAC": "2026-12-15",
-  "CVX": "2026-12-15",
-  "PG": "2026-12-15",
-  "KO": "2026-12-15",
-  "SNDK": "2026-12-15",
-  "HSBC": "2026-12-15",
-  "GS": "2026-12-15",
+  "KLAC": "2026-12-28",
+  "CVX": "2026-12-28",
+  "PG": "2026-12-28",
+  "KO": "2026-12-28",
+  "SNDK": "2026-12-28",
+  "HSBC": "2026-12-28",
+  "GS": "2026-12-28",
   "GS/PA": "2026-08-25",
   "GS/PC": "2026-08-25",
   "GS/PD": "2026-08-25",
-  "HD": "2026-12-15",
-  "PLTR": "2026-12-15",
-  "NFLX": "2026-12-15",
-  "GEV": "2026-12-15",
-  "TXN": "2026-12-15",
-  "MRK": "2026-12-15",
-  "RY": "2026-12-15",
-  "AZN": "2026-12-15",
-  "NVS": "2026-12-15",
-  "DELL": "2026-12-15",
-  "PM": "2026-12-15",
-  "MRVL": "2026-12-15",
+  "HD": "2026-12-28",
+  "PLTR": "2026-12-28",
+  "NFLX": "2026-12-28",
+  "GEV": "2026-12-28",
+  "TXN": "2026-12-28",
+  "MRK": "2026-12-28",
+  "RY": "2026-12-28",
+  "AZN": "2026-12-28",
+  "NVS": "2026-12-28",
+  "DELL": "2026-12-28",
+  "PM": "2026-12-28",
+  "MRVL": "2026-12-28",
   "WFC/PA": "2026-08-25",
   "WFC/PC": "2026-08-25",
   "WFC/PD": "2026-08-25",
   "WFC/PL": "2026-08-25",
   "WFC/PY": "2026-08-25",
   "WFC/PZ": "2026-08-25",
-  "WFC": "2026-12-15",
-  "WDC": "2026-12-15",
-  "BABA": "2026-12-15",
-  "C": "2026-12-15",
-  "STX": "2026-12-15",
-  "RTX": "2026-12-15",
-  "LIN": "2026-12-15",
-  "IBM": "2026-12-15",
-  "QCOM": "2026-12-15",
-  "AXP": "2026-12-15",
-  "MUFG": "2026-12-15",
-  "SHEL": "2026-12-15",
-  "ANET": "2026-12-15",
-  "ADI": "2026-12-15",
-  "BHP": "2026-12-15",
-  "APH": "2026-12-15",
-  "NVO": "2026-12-15",
-  "TD": "2026-12-15",
-  "SAN": "2026-12-15",
-  "TM": "2026-12-15",
-  "TMUS": "2026-12-15",
-  "PEP": "2026-12-15",
-  "MCD": "2026-12-15",
-  "VZ": "2026-12-15",
-  "AMGN": "2026-12-15",
-  "TJX": "2026-12-15",
-  "GLW": "2026-12-15",
-  "UBER": "2026-12-15",
-  "TTE": "2026-12-15",
-  "NEE": "2026-12-15",
+  "WFC": "2026-12-28",
+  "WDC": "2026-12-28",
+  "BABA": "2026-12-28",
+  "C": "2026-12-28",
+  "STX": "2026-12-28",
+  "RTX": "2026-12-28",
+  "LIN": "2026-12-28",
+  "IBM": "2026-12-28",
+  "QCOM": "2026-12-28",
+  "AXP": "2026-12-28",
+  "MUFG": "2026-12-28",
+  "SHEL": "2026-12-28",
+  "ANET": "2026-12-28",
+  "ADI": "2026-12-28",
+  "BHP": "2026-12-28",
+  "APH": "2026-12-28",
+  "NVO": "2026-12-28",
+  "TD": "2026-12-28",
+  "SAN": "2026-12-28",
+  "TM": "2026-12-28",
+  "TMUS": "2026-12-28",
+  "PEP": "2026-12-28",
+  "MCD": "2026-12-28",
+  "VZ": "2026-12-28",
+  "AMGN": "2026-12-28",
+  "TJX": "2026-12-28",
+  "GLW": "2026-12-28",
+  "UBER": "2026-12-28",
+  "TTE": "2026-12-28",
+  "NEE": "2026-12-28",
   "NEE/PS": "2026-08-25",
   "NEE/PT": "2026-08-25",
   "NEE/PV": "2026-08-25",
-  "DIS": "2026-12-15",
-  "SAP": "2026-12-15",
+  "DIS": "2026-12-28",
+  "SAP": "2026-12-28",
   "BA/PA": "2026-08-25",
-  "BA": "2026-12-15",
-  "TMO": "2026-12-15",
-  "CRWD": "2026-12-15",
-  "BLK": "2026-12-15",
-  "RIO": "2026-12-15",
-  "ETN": "2026-12-15",
-  "DE": "2026-12-15",
-  "BUD": "2026-12-15",
+  "BA": "2026-12-28",
+  "TMO": "2026-12-28",
+  "CRWD": "2026-12-28",
+  "BLK": "2026-12-28",
+  "RIO": "2026-12-28",
+  "ETN": "2026-12-28",
+  "DE": "2026-12-28",
+  "BUD": "2026-12-28",
   "SCHW/PD": "2026-08-25",
   "SCHW/PJ": "2026-08-25",
-  "SCCO": "2026-12-15",
-  "APP": "2026-12-15",
-  "SMFG": "2026-12-15",
-  "GILD": "2026-12-15",
-  "UBS": "2026-12-15",
-  "UNP": "2026-12-15",
-  "T": "2026-12-15",
+  "SCCO": "2026-12-28",
+  "APP": "2026-12-28",
+  "SMFG": "2026-12-28",
+  "GILD": "2026-12-28",
+  "UBS": "2026-12-28",
+  "UNP": "2026-12-28",
+  "T": "2026-12-28",
   "T/PA": "2026-08-25",
   "T/PC": "2026-08-25",
-  "ABT": "2026-12-15",
-  "BX": "2026-12-15",
-  "WELL": "2026-12-15",
-  "HON": "2026-12-15",
-  "HONIV": "2026-12-15",
-  "PFE": "2026-12-15",
-  "ISRG": "2026-12-15",
-  "SHOP": "2026-12-15",
-  "BBVA": "2026-12-15",
-  "VRT": "2026-12-15",
-  "PLD": "2026-12-15",
+  "ABT": "2026-12-28",
+  "BX": "2026-12-28",
+  "WELL": "2026-12-28",
+  "HON": "2026-12-28",
+  "HONIV": "2026-12-28",
+  "PFE": "2026-12-28",
+  "ISRG": "2026-12-28",
+  "SHOP": "2026-12-28",
+  "BBVA": "2026-12-28",
+  "VRT": "2026-12-28",
+  "PLD": "2026-12-28",
   "PLDGP": "2026-08-25",
-  "COP": "2026-12-15",
-  "BKNG": "2026-12-15",
-  "CVS": "2026-12-15",
-  "HDB": "2026-12-15",
-  "BTI": "2026-12-15",
-  "CB": "2026-12-15",
-  "DHR": "2026-12-15",
-  "UL": "2026-12-15",
-  "COF": "2026-12-15",
+  "COP": "2026-12-28",
+  "BKNG": "2026-12-28",
+  "CVS": "2026-12-28",
+  "HDB": "2026-12-28",
+  "BTI": "2026-12-28",
+  "CB": "2026-12-28",
+  "DHR": "2026-12-28",
+  "UL": "2026-12-28",
+  "COF": "2026-12-28",
   "COF/PI": "2026-08-25",
   "COF/PJ": "2026-08-25",
   "COF/PK": "2026-08-25",
   "COF/PL": "2026-08-25",
   "COF/PN": "2026-08-25",
-  "CRM": "2026-12-15",
-  "BMO": "2026-12-15",
-  "MFG": "2026-12-15",
-  "PH": "2026-12-15",
-  "PGR": "2026-12-15",
-  "SPGI": "2026-12-15",
-  "LOW": "2026-12-15",
-  "ENB": "2026-12-15",
-  "VRTX": "2026-12-15",
-  "SYK": "2026-12-15",
-  "SONY": "2026-12-15",
-  "MO": "2026-12-15",
-  "SBUX": "2026-12-15",
-  "LMT": "2026-12-15",
-  "HWM": "2026-12-15",
-  "BMY": "2026-12-15",
-  "PDD": "2026-12-15",
-  "PWR": "2026-12-15",
-  "EQIX": "2026-12-15",
-  "NEM": "2026-12-15",
-  "TT": "2026-12-15",
-  "CDNS": "2026-12-15",
-  "BNS": "2026-12-15",
-  "FTNT": "2026-12-15",
-  "CM": "2026-12-15",
-  "SO": "2026-12-15",
-  "PBR": "2026-12-15",
+  "CRM": "2026-12-28",
+  "BMO": "2026-12-28",
+  "MFG": "2026-12-28",
+  "PH": "2026-12-28",
+  "PGR": "2026-12-28",
+  "SPGI": "2026-12-28",
+  "LOW": "2026-12-28",
+  "ENB": "2026-12-28",
+  "VRTX": "2026-12-28",
+  "SYK": "2026-12-28",
+  "SONY": "2026-12-28",
+  "MO": "2026-12-28",
+  "SBUX": "2026-12-28",
+  "LMT": "2026-12-28",
+  "HWM": "2026-12-28",
+  "BMY": "2026-12-28",
+  "PDD": "2026-12-28",
+  "PWR": "2026-12-28",
+  "EQIX": "2026-12-28",
+  "NEM": "2026-12-28",
+  "TT": "2026-12-28",
+  "CDNS": "2026-12-28",
+  "BNS": "2026-12-28",
+  "FTNT": "2026-12-28",
+  "CM": "2026-12-28",
+  "SO": "2026-12-28",
+  "PBR": "2026-12-28",
   "PBR.A": "2026-08-25",
-  "IBN": "2026-12-15",
-  "BP": "2026-12-15",
-  "GSK": "2026-12-15",
-  "MDT": "2026-12-15",
-  "MAR": "2026-12-15",
-  "BNY": "2026-12-15",
+  "IBN": "2026-12-28",
+  "BP": "2026-12-28",
+  "GSK": "2026-12-28",
+  "MDT": "2026-12-28",
+  "MAR": "2026-12-28",
+  "BNY": "2026-12-28",
   "BNY/PK": "2026-08-25",
-  "CMI": "2026-12-15",
-  "SNY": "2026-12-15",
-  "FCX": "2026-12-15",
-  "CEG": "2026-12-15",
-  "BN": "2026-12-15",
-  "BE": "2026-12-15",
+  "CMI": "2026-12-28",
+  "SNY": "2026-12-28",
+  "FCX": "2026-12-28",
+  "CEG": "2026-12-28",
+  "BN": "2026-12-28",
+  "BE": "2026-12-28",
   "DUK/PA": "2026-08-25",
-  "DUK": "2026-12-15",
-  "NOW": "2026-12-15",
-  "HOOD": "2026-12-15",
-  "SPOT": "2026-12-15",
-  "PNC": "2026-12-15",
-  "ASX": "2026-12-15",
-  "GD": "2026-12-15",
-  "BCS": "2026-12-15",
-  "WMB": "2026-12-15",
-  "ING": "2026-12-15",
-  "UPS": "2026-12-15",
-  "USB": "2026-12-15",
+  "DUK": "2026-12-28",
+  "NOW": "2026-12-28",
+  "HOOD": "2026-12-28",
+  "SPOT": "2026-12-28",
+  "PNC": "2026-12-28",
+  "ASX": "2026-12-28",
+  "GD": "2026-12-28",
+  "BCS": "2026-12-28",
+  "WMB": "2026-12-28",
+  "ING": "2026-12-28",
+  "UPS": "2026-12-28",
+  "USB": "2026-12-28",
   "USB/PA": "2026-08-25",
   "USB/PH": "2026-08-25",
   "USB/PP": "2026-08-25",
   "USB/PQ": "2026-08-25",
   "USB/PS": "2026-08-25",
-  "MNST": "2026-12-15",
-  "JCI": "2026-12-15",
-  "MSTR": "2026-12-15",
-  "ITUB": "2026-12-15",
-  "SNPS": "2026-12-15",
-  "CME": "2026-12-15",
-  "MCK": "2026-12-15",
-  "KKR": "2026-12-15",
+  "MNST": "2026-12-28",
+  "JCI": "2026-12-28",
+  "MSTR": "2026-12-28",
+  "ITUB": "2026-12-28",
+  "SNPS": "2026-12-28",
+  "CME": "2026-12-28",
+  "MCK": "2026-12-28",
+  "KKR": "2026-12-28",
   "KKR/PD": "2026-08-25",
-  "CNQ": "2026-12-15",
-  "CSX": "2026-12-15",
-  "ADP": "2026-12-15",
-  "ELV": "2026-12-15",
-  "WM": "2026-12-15",
-  "MMM": "2026-12-15",
-  "AEM": "2026-12-15",
-  "LYG": "2026-12-15",
-  "EMR": "2026-12-15",
-  "ABNB": "2026-12-15",
-  "HCA": "2026-12-15",
-  "RCL": "2026-12-15",
-  "RACE": "2026-12-15",
-  "AMT": "2026-12-15",
-  "NXPI": "2026-12-15",
-  "MELI": "2026-12-15",
-  "NGG": "2026-12-15",
-  "AMX": "2026-12-15",
-  "CMCSA": "2026-12-15",
-  "DDOG": "2026-12-15",
-  "EPD": "2026-12-15",
-  "FDX": "2026-12-15",
-  "NOK": "2026-12-15",
-  "SHW": "2026-12-15",
-  "MCO": "2026-12-15",
-  "HLT": "2026-12-15",
-  "APO": "2026-12-15",
+  "CNQ": "2026-12-28",
+  "CSX": "2026-12-28",
+  "ADP": "2026-12-28",
+  "ELV": "2026-12-28",
+  "WM": "2026-12-28",
+  "MMM": "2026-12-28",
+  "AEM": "2026-12-28",
+  "LYG": "2026-12-28",
+  "EMR": "2026-12-28",
+  "ABNB": "2026-12-28",
+  "HCA": "2026-12-28",
+  "RCL": "2026-12-28",
+  "RACE": "2026-12-28",
+  "AMT": "2026-12-28",
+  "NXPI": "2026-12-28",
+  "MELI": "2026-12-28",
+  "NGG": "2026-12-28",
+  "AMX": "2026-12-28",
+  "CMCSA": "2026-12-28",
+  "DDOG": "2026-12-28",
+  "EPD": "2026-12-28",
+  "FDX": "2026-12-28",
+  "NOK": "2026-12-28",
+  "SHW": "2026-12-28",
+  "MCO": "2026-12-28",
+  "HLT": "2026-12-28",
+  "APO": "2026-12-28",
   "APO/PA": "2026-08-25",
-  "NET": "2026-12-15",
-  "ADBE": "2026-12-15",
-  "MRSH": "2026-12-15",
-  "MDLZ": "2026-12-15",
-  "ACN": "2026-12-15",
-  "ITW": "2026-12-15",
-  "CP": "2026-12-15",
-  "ROST": "2026-12-15",
-  "ECL": "2026-12-15",
-  "NTES": "2026-12-15",
-  "BAM": "2026-12-15",
-  "ALAB": "2026-12-15",
-  "SNOW": "2026-12-15",
-  "DASH": "2026-12-15",
-  "CI": "2026-12-15",
-  "CRH": "2026-12-15",
-  "ICE": "2026-12-15",
-  "CVNA": "2026-12-15",
-  "FIX": "2026-12-15",
-  "GM": "2026-12-15",
-  "TDG": "2026-12-15",
-  "VLO": "2026-12-15",
-  "MPC": "2026-12-15",
-  "E": "2026-12-15",
-  "NOC": "2026-12-15",
-  "KMI": "2026-12-15",
-  "SLB": "2026-12-15",
-  "TER": "2026-12-15",
-  "NBIS": "2026-12-15",
-  "ORLY": "2026-12-15",
-  "CL": "2026-12-15",
-  "AEP": "2026-12-15",
-  "EOG": "2026-12-15",
-  "STM": "2026-12-15",
-  "NWG": "2026-12-15",
-  "SPG": "2026-12-15",
+  "NET": "2026-12-28",
+  "ADBE": "2026-12-28",
+  "MRSH": "2026-12-28",
+  "MDLZ": "2026-12-28",
+  "ACN": "2026-12-28",
+  "ITW": "2026-12-28",
+  "CP": "2026-12-28",
+  "ROST": "2026-12-28",
+  "ECL": "2026-12-28",
+  "NTES": "2026-12-28",
+  "BAM": "2026-12-28",
+  "ALAB": "2026-12-28",
+  "SNOW": "2026-12-28",
+  "DASH": "2026-12-28",
+  "CI": "2026-12-28",
+  "CRH": "2026-12-28",
+  "ICE": "2026-12-28",
+  "CVNA": "2026-12-28",
+  "FIX": "2026-12-28",
+  "GM": "2026-12-28",
+  "TDG": "2026-12-28",
+  "VLO": "2026-12-28",
+  "MPC": "2026-12-28",
+  "E": "2026-12-28",
+  "NOC": "2026-12-28",
+  "KMI": "2026-12-28",
+  "SLB": "2026-12-28",
+  "TER": "2026-12-28",
+  "NBIS": "2026-12-28",
+  "ORLY": "2026-12-28",
+  "CL": "2026-12-28",
+  "AEP": "2026-12-28",
+  "EOG": "2026-12-28",
+  "STM": "2026-12-28",
+  "NWG": "2026-12-28",
+  "SPG": "2026-12-28",
   "SPG/PJ": "2026-08-25",
-  "LITE": "2026-12-15",
-  "CNI": "2026-12-15",
-  "DLR": "2026-12-15",
+  "LITE": "2026-12-28",
+  "CNI": "2026-12-28",
+  "DLR": "2026-12-28",
   "DLR/PJ": "2026-08-25",
   "DLR/PK": "2026-08-25",
   "DLR/PL": "2026-08-25",
-  "URI": "2026-12-15",
-  "TRP": "2026-12-15",
-  "NSC": "2026-12-15",
-  "CTAS": "2026-12-15",
-  "DB": "2026-12-15",
+  "URI": "2026-12-28",
+  "TRP": "2026-12-28",
+  "NSC": "2026-12-28",
+  "CTAS": "2026-12-28",
+  "DB": "2026-12-28",
   "WBD": "2026-12-15",
-  "PSX": "2026-12-15",
-  "MFC": "2026-12-15",
-  "B": "2026-12-15",
-  "AON": "2026-12-15",
-  "SU": "2026-12-15",
-  "TRV": "2026-12-15",
-  "BSX": "2026-12-15",
-  "VALE": "2026-12-15",
-  "CIEN": "2026-12-15",
-  "MSI": "2026-12-15",
+  "PSX": "2026-12-28",
+  "MFC": "2026-12-28",
+  "B": "2026-12-28",
+  "AON": "2026-12-28",
+  "SU": "2026-12-28",
+  "TRV": "2026-12-28",
+  "BSX": "2026-12-28",
+  "VALE": "2026-12-28",
+  "CIEN": "2026-12-28",
+  "MSI": "2026-12-28",
   "ET/PI": "2026-08-25",
-  "ET": "2026-12-15",
-  "REGN": "2026-12-15",
-  "HPE": "2026-12-15",
+  "ET": "2026-12-28",
+  "REGN": "2026-12-28",
+  "HPE": "2026-12-28",
   "HPE/PC": "2026-08-25",
-  "NKE": "2026-12-15",
-  "KEYS": "2026-12-15",
-  "UMC": "2026-12-15",
-  "GWW": "2026-12-15",
-  "APD": "2026-12-15",
-  "RSG": "2026-12-15",
-  "NU": "2026-12-15",
-  "TEL": "2026-12-15",
+  "NKE": "2026-12-28",
+  "KEYS": "2026-12-28",
+  "UMC": "2026-12-28",
+  "GWW": "2026-12-28",
+  "APD": "2026-12-28",
+  "RSG": "2026-12-28",
+  "NU": "2026-12-28",
+  "TEL": "2026-12-28",
   "TFC/PI": "2026-08-25",
   "TFC/PO": "2026-08-25",
-  "TFC": "2026-12-15",
-  "CRWV": "2026-12-15",
-  "SRE": "2026-12-15",
-  "D": "2026-12-15",
-  "AFL": "2026-12-15",
-  "TGT": "2026-12-15",
-  "BKR": "2026-12-15",
-  "RKLB": "2026-12-15",
-  "MPLX": "2026-12-15",
-  "ALL": "2026-12-15",
+  "TFC": "2026-12-28",
+  "CRWV": "2026-12-28",
+  "SRE": "2026-12-28",
+  "D": "2026-12-28",
+  "AFL": "2026-12-28",
+  "TGT": "2026-12-28",
+  "BKR": "2026-12-28",
+  "RKLB": "2026-12-28",
+  "MPLX": "2026-12-28",
+  "ALL": "2026-12-28",
   "ALL/PB": "2026-08-25",
   "ALL/PH": "2026-08-25",
   "ALL/PI": "2026-08-25",
   "ALL/PJ": "2026-08-25",
-  "FLEX": "2026-12-15",
-  "TRGP": "2026-12-15",
-  "O": "2026-12-15",
-  "DAL": "2026-12-15",
-  "CRDO": "2026-12-15",
-  "VST": "2026-12-15",
-  "MET": "2026-12-15",
+  "FLEX": "2026-12-28",
+  "TRGP": "2026-12-28",
+  "O": "2026-12-28",
+  "DAL": "2026-12-28",
+  "CRDO": "2026-12-28",
+  "VST": "2026-12-28",
+  "MET": "2026-12-28",
   "MET/PA": "2026-08-25",
   "MET/PE": "2026-08-25",
   "MET/PF": "2026-08-25",
-  "ARGX": "2026-12-15",
-  "PSA": "2026-12-15",
+  "ARGX": "2026-12-28",
+  "PSA": "2026-12-28",
   "PSA/PF": "2026-08-25",
   "PSA/PG": "2026-08-25",
   "PSA/PH": "2026-08-25",
@@ -23029,19 +23821,19 @@
   "PSA/PP": "2026-08-25",
   "PSA/PQ": "2026-08-25",
   "PSA/PS": "2026-08-25",
-  "F": "2026-12-15",
-  "NUE": "2026-12-15",
+  "F": "2026-12-28",
+  "NUE": "2026-12-28",
   "MCHPP": "2026-08-25",
-  "MCHP": "2026-12-15",
-  "AME": "2026-12-15",
-  "WPM": "2026-12-15",
-  "IMO": "2026-12-15",
-  "SE": "2026-12-15",
-  "OKE": "2026-12-15",
-  "RELX": "2026-12-15",
-  "AJG": "2026-12-15",
-  "LHX": "2026-12-15",
-  "ROK": "2026-12-15",
+  "MCHP": "2026-12-28",
+  "AME": "2026-12-28",
+  "WPM": "2026-12-28",
+  "IMO": "2026-12-28",
+  "SE": "2026-12-28",
+  "OKE": "2026-12-28",
+  "RELX": "2026-12-28",
+  "AJG": "2026-12-28",
+  "LHX": "2026-12-28",
+  "ROK": "2026-12-28",
   "FAST": "2026-12-18",
   "FANG": "2026-12-18",
   "COR": "2026-12-18",
@@ -25141,15 +25933,15 @@
   "CNOBP": "2026-08-17",
   "ULCC": "2026-12-25",
   "RMIX": "2026-12-25",
-  "MLTX": "2026-12-15",
-  "SFL": "2026-12-15",
-  "BAND": "2026-12-15",
-  "WKC": "2026-12-15",
-  "AZUL": "2026-12-15",
-  "ENHA": "2026-12-15",
-  "HLIT": "2026-12-15",
-  "HTZ": "2026-12-15",
-  "RCAT": "2026-12-15",
+  "MLTX": "2026-12-28",
+  "SFL": "2026-12-28",
+  "BAND": "2026-12-28",
+  "WKC": "2026-12-28",
+  "AZUL": "2026-12-28",
+  "ENHA": "2026-12-28",
+  "HLIT": "2026-12-28",
+  "HTZ": "2026-12-28",
+  "RCAT": "2026-12-28",
   "ADNT": "2026-12-15",
   "VIR": "2026-12-15",
   "BCAX": "2026-12-15",
@@ -25542,6 +26334,94 @@
   "SCSC": "2026-12-15",
   "MOG-A": "2026-12-21",
   "BF-B": "2026-12-21",
-  "AKO-B": "2026-12-21"
+  "AKO-B": "2026-12-21",
+  "PANW": "2026-12-28",
+  "SCHW": "2026-12-28",
+  "EQNR": "2026-12-28",
+  "INTU": "2026-12-28",
+  "MPWR": "2026-12-28",
+  "PCAR": "2026-12-28",
+  "HONA": "2026-12-28",
+  "COHR": "2026-12-28",
+  "CHTR": "2026-12-28",
+  "VMRK": "2026-12-28",
+  "BSBR": "2026-12-28",
+  "CARR": "2026-12-28",
+  "BIDU": "2026-12-28",
+  "DLTR": "2026-12-28",
+  "BSP": "2026-12-28",
+  "UTHR": "2026-12-28",
+  "TROW": "2026-12-28",
+  "AMCR": "2026-12-28",
+  "CHRW": "2026-12-28",
+  "FUTU": "2026-12-28",
+  "FSLR": "2026-12-28",
+  "LAMR": "2026-12-28",
+  "DOCU": "2026-12-28",
+  "KYMR": "2026-12-28",
+  "MAIR": "2026-12-28",
+  "ICLR": "2026-12-28",
+  "PCOR": "2026-12-28",
+  "LULU": "2026-12-28",
+  "OSCR": "2026-12-28",
+  "AVTR": "2026-12-28",
+  "BRKR": "2026-12-28",
+  "SBSW": "2026-12-28",
+  "REXR": "2026-12-28",
+  "AMKR": "2026-12-28",
+  "MBGL": "2026-12-28",
+  "LOAR": "2026-12-28",
+  "FIGR": "2026-12-28",
+  "VCTR": "2026-12-28",
+  "ARWR": "2026-12-28",
+  "SNDR": "2026-12-28",
+  "FTDR": "2026-12-28",
+  "MTDR": "2026-12-28",
+  "INSW": "2026-12-28",
+  "XMTR": "2026-12-28",
+  "SPHR": "2026-12-28",
+  "INGR": "2026-12-28",
+  "BLDR": "2026-12-28",
+  "LSTR": "2026-12-28",
+  "KLAR": "2026-12-28",
+  "PLMR": "2026-12-28",
+  "LAUR": "2026-12-28",
+  "JMKE": "2026-12-28",
+  "CGAU": "2026-12-28",
+  "ACIW": "2026-12-28",
+  "ATMU": "2026-12-28",
+  "EXTR": "2026-12-28",
+  "IPAR": "2026-12-28",
+  "PIPR": "2026-12-28",
+  "VICR": "2026-12-28",
+  "IBKR": "2026-12-28",
+  "LIFE": "2026-12-28",
+  "PARR": "2026-12-28",
+  "FOUR": "2026-12-28",
+  "GPCR": "2026-12-28",
+  "CIFR": "2026-12-28",
+  "HAYW": "2026-12-28",
+  "SKYW": "2026-12-28",
+  "BTDR": "2026-12-28",
+  "OTTR": "2026-12-28",
+  "BBAR": "2026-12-28",
+  "XNDU": "2026-12-28",
+  "WTTR": "2026-12-28",
+  "IOND": "2026-12-28",
+  "GPOR": "2026-12-28",
+  "LASR": "2026-12-28",
+  "DNOW": "2026-12-28",
+  "INTR": "2026-12-28",
+  "ACHR": "2026-12-28",
+  "ETOR": "2026-12-28",
+  "BANR": "2026-12-28",
+  "CDLR": "2026-12-28",
+  "NESR": "2026-12-28",
+  "CEPU": "2026-12-28",
+  "COHU": "2026-12-28",
+  "UUUU": "2026-12-28",
+  "SSMR": "2026-12-28",
+  "KALU": "2026-12-28",
+  "AEHR": "2026-12-28"
  }
 }
