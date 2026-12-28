@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.24 · 28 Dec 2026 · + and − on the number pad, starting budgets, Apple Pay check (built, not live yet)
+## v2.24 · 28 Dec 2026 · + and − on the number pad, starting budgets, Apple Pay check (live 28 Dec)
 - **Changing a set-aside amount**: on a phone the amount on the Budget page opens one pad with + and − keys (Gabriel, 28 Dec: no separate Add section, and small quiet keys: big coloured ones "look terrible"). Shown to him as 1; 2 is round buttons beside the amount. A number alone is the new total, + and − change what's there, several can follow each other. The sum, the result and both sides show before saving; the money comes from or goes to what's left to plan or another category. "Move money" opens the same pad. Code: `AS`, `V26.asOpen`, `asSum`, `asPaint` in `app.js`; the keypad (`padHtml`, `padKey`, `padCents`) is shared with quick add.
 - **On a computer** the amount is still a field that does sums (`typedSum`), and the sheet takes the same signs. Which one someone gets depends on the pointer (`pointer: coarse`), not the width.
 - **Starting budgets** (`OB_KINDS`, `ob-` in `app.js`), asked as "How does your money come in?" because that changes how you plan:
@@ -142,7 +142,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - New marks: on a category `day` (everyday, used until there is history, so "safe to spend" works from day one) `slow` and `year`; in the settings `kind`, `until`, `inMonth`, `room`, `share`, `pay`, `extra`, `ready`, `taxMonths`, `draw`. Nothing changes for budgets that don't have them. No database change.
 - **Apple Pay, checking without buying** (`sql/014_pay_test.sql`): the play button in Shortcuts sends the key without a purchase. That used to be an error; now it's noted (`pay_keys.test_at`, `test` in `pw_pays`) and Phoenix says "Your iPhone is connected", in the steps and in Settings, Purchases from Apple Pay. When nothing has ever arrived, that page says "Not connected yet" and offers the steps again, with a new key. The steps themselves (iOS 27, with iOS 26 folded below) were compared with other apps' guides on 28 Dec and still match. The play button hasn't been tried on a real iPhone yet.
 - Tests: `tests/start.py` (new), the v2.24 part of `tests/features.py`, `tests/people.py`, `tests/pay.py`, `tests/pay.sql`.
-- **To publish, in this order**: `014_pay_test.sql` (migration `wealth_014_pay_test`; the app that's live now works with it), then the site.
+- Published in this order: `014_pay_test.sql` (migration `wealth_014_pay_test`), then the site.
 
 ## v2.23 · 26 Dec 2026 · White app icon, sharp bird everywhere
 - **App icon** (Gabriel's choice, 26 Dec): the existing bird in Phoenix orange `#F28C28` on plain white, no word on it. `icon-512`, `icon-192`, `apple-touch-icon`, `icon-round` (new, smaller bird, for Android's circles), `favicon.svg`, `favicon-32`. `icon.svg` is gone.
