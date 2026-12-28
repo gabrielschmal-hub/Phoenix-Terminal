@@ -162,6 +162,17 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**28 Dec — new chart (Gabriel: "its seriously bad", rethink it).** `web/chart.js` rewritten; the controls live in `window.PXChartUI`.
+- *Movement*: swipe pans with roll-on and a soft end; pinch zooms; double tap resets; the price scale eases instead of jumping. A vertical swipe scrolls the page.
+- *Crosshair*: tap or hold, then drag across days and prices. It snaps to a bar, with a date tag, a price tag (% from the last price) and that day's O H L C on the line above.
+- *Earnings*: a lane along the bottom. "E" green/red by the stock's move after the report, blue for the next date. Dates come from the SEC (`tk_extra` `kind:"earn"`: 8-K item 2.02 matched to each 10-Q/10-K by `pickReports`), EPS actual/expected from Finnhub (last four). The next date is `macro/earnings.json`.
+- *Drawing tools only in full screen*: a bottom bar on the phone, a rail on the left on wide screens. Measure disappears by itself; the others are kept per stock.
+- *Settings sheet* (`#indMenu`, `IND_GROUPS`) replaces the old dropdown.
+- `chart.setData` for the same stock and time frame keeps zoom and position; before, the every-minute refresh threw you back to the end.
+- `loadChartEarn` never remembers a call made before sign-in, and retries a failed one after 6 minutes.
+- Dark mode: the "Got it" button on "Since your last visit" used a colour that didn't exist (white on white).
+- Tests: `tests/test_chart.py`.
+
 **28 Dec — option data is checked before it is used (Gabriel: "options data is always 100% correct and in").** CBOE stopped rebuilding the option files of about 95 of our ~160 names, so Phoenix reads those from Yahoo, and at 06:00 Italy Yahoo has blanked bid and ask (2-6% quoted; 98% in and just after the session). (1) Edge function `option_close` + table `option_close` (migration 20261228000100, cron `px-option-close`, from 16:20 New York) read every chain right after the close; vols come from the mids and the forward the options imply, checked against IBKR on 18 contracts. (2) `run_mme_chains` uses the closing chain first, the overnight Yahoo read only for names the close did not get, and replaces a CBOE chain that fails its check. (3) `_chain_check` tests every chain: "levels" (walls, flip, expected move, vol history) and "prices" (opening a condor, live exits). A failure is named with its reason in outputs/chain_check.json and heartbeat `option_data`, and that name is left out: Condor v1 and the screen skip it, MME gets R00 (`chain_ok`). (4) 156 wrong rows of `ic_vol_history` (mostly 18 and 21 Dec, vols like 0.8%) were emptied; copy in `mme_ft_state` key `iv_history_fixed_2026_12_28`. They had made the IV rank look high: 39 of 57 passes of Condor v1's volatility gates in those runs were false. No rule was changed. Tests: test_option_data.py, test_option_close.mjs.
 
 **28 Dec — Condor V1 on the scorecards.** It had no card because ic_recap left its role out and it has no trades yet. `ic_recap.condor_v1` now carries its last decision day (names checked, opened, what held the rest back); `compare.*` carries `avg_win`, `avg_loss`, `breakeven_wr` and `curve`, shown on every options card. The Phoenix picks curve is now its own closed trades; it used to be the whole options test, all arms. V1 stays out of the old book's totals. Test: test_ic_scorecard.py.

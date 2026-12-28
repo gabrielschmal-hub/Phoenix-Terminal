@@ -1,11 +1,17 @@
-/* Phoenix Terminal chart engine — canvas candlesticks, pan/zoom/pinch, crosshair,
-   indicators, drawing tools (saved per symbol), Phoenix levels and trade marks.
-   No external library. Exposes window.PXChart(container). */
+/* Phoenix Terminal chart engine, second version (28 Dec 2026, Gabriel: "better mechanical movements", a crosshair to drag across days and
+   prices, earnings at the bottom, drawing only in full screen).
+   Canvas candlesticks with momentum, pinch, eased price scale, crosshair, earnings, indicators, drawing tools (saved per symbol),
+   Phoenix levels and trade marks. No external library. window.PXChart(container) is the engine, window.PXChartUI(...) its controls.
+
+   Touch, in the page:  swipe sideways moves through time (and keeps rolling), swipe up/down scrolls the page, two fingers zoom,
+                        a tap or a short hold puts the crosshair down, dragging then moves it, a tap takes it away, a double tap resets.
+   Touch, full screen:  the same, plus the price axis stretches the prices and the drawing tools work with one drag. */
 (function(){
 "use strict";
-const FIB=[0,0.236,0.382,0.5,0.618,0.786,1];
+const FIB=[0,0.236,0.382,0.5,0.618,0.786,1], DAY=864e5, FONT="-apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif";
 const css=(el,n)=>getComputedStyle(el).getPropertyValue(n).trim()||"#888";
 const fmt=(v,d)=>v==null||!isFinite(v)?"--":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), RMQ=matchMedia("(prefers-reduced-motion:reduce)");
 
 /* ---------- indicators ---------- */
 function sma(c,n){const o=new Array(c.length).fill(null);let s=0;for(let i=0;i<c.length;i++){s+=c[i];if(i>=n)s-=c[i-n];if(i>=n-1)o[i]=s/n;}return o;}
@@ -19,58 +25,79 @@ window.PXIndicators={sma,ema,boll,rsi,vwap,atrWilder};
 
 window.PXChart=function(wrap){
   const cv=document.createElement("canvas"); cv.className="pxc"; cv.tabIndex=0; cv.setAttribute("aria-label","Price chart");
-  cv.style.cssText="position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:crosshair";
+  cv.style.cssText="position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;outline:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent";
   wrap.appendChild(cv);
   const ctx=cv.getContext("2d");
-  const textBox=document.createElement("input"); textBox.type="text"; textBox.placeholder="Note, then Enter";
-  textBox.style.cssText="position:absolute;display:none;z-index:3;width:200px";
+  const textBox=document.createElement("input"); textBox.type="text"; textBox.placeholder="Note, then Enter"; textBox.enterKeyHint="done";
+  textBox.style.cssText="position:absolute;display:none;z-index:3;width:200px;font-size:16px";
   wrap.appendChild(textBox);
-  const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#D37736",drawings:[],sel:-1,pending:null,hover:null,
-    gex:null,
-    ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true},
-    magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1};
-  const L={l:6,r:66,t:8,b:22};
+  const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#3B8BFF",drawings:[],sel:-1,pending:null,measure:null,cross:null,full:false,
+    gex:null,events:[],
+    ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true,opts:true,earn:true},
+    magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1,vx:0,anim:null};
+  const L={l:0,r:56,t:6}, TB=24;                                   // TB: the time axis
+  const narrow=()=>st.W<600, lane=()=>st.ind.earn&&st.events.length?24:0;
 
   /* ---------- persistence ---------- */
   const key=()=>"pxt_draw_"+st.sym;
-  function load(){ try{ st.drawings=JSON.parse(localStorage.getItem(key())||"[]"); }catch(e){ st.drawings=[]; } st.sel=-1; }
+  function load(){ try{ st.drawings=JSON.parse(localStorage.getItem(key())||"[]").filter(d=>d&&d.a&&d.type!=="measure"); }catch(e){ st.drawings=[]; } pick(-1); }
   function save(){ try{ localStorage.setItem(key(),JSON.stringify(st.drawings)); }catch(e){} st.onChange&&st.onChange(); }
+  function pick(k){ st.sel=k; st.onSelect&&st.onSelect(k>=0?st.drawings[k]:null); }
 
   /* ---------- geometry ---------- */
-  const mainH=()=>st.ind.rsi?Math.round((st.H-L.b)*0.76):st.H-L.b;
-  const plotW=()=>st.W-L.l-L.r;
+  const floorY=()=>st.H-TB-lane();
+  const mainH=()=>st.ind.rsi?Math.round(floorY()*0.76):floorY();
+  const plotW=()=>Math.max(40,st.W-L.l-L.r);
   const bw=()=>plotW()/st.n;
   const xOf=i=>L.l+(i-st.start+0.5)*bw();
   const iOf=x=>st.start+(x-L.l)/bw()-0.5;
-  function avgDt(){ const b=st.bars; if(b.length<2) return 864e5; return (b[b.length-1].t-b[0].t)/(b.length-1); }
+  function avgDt(){ const b=st.bars; if(b.length<2) return DAY; return (b[b.length-1].t-b[0].t)/(b.length-1); }
+  const intra=()=>avgDt()<DAY*0.9;
   function tIdx(t){ const b=st.bars; if(!b.length) return 0; if(t<=b[0].t) return (t-b[0].t)/avgDt(); const n=b.length-1; if(t>=b[n].t) return n+(t-b[n].t)/avgDt();
     let lo=0,hi=n; while(hi-lo>1){ const m=(lo+hi)>>1; b[m].t<=t?lo=m:hi=m; } return lo+(t-b[lo].t)/((b[hi].t-b[lo].t)||1); }
   function iTime(i){ const b=st.bars; if(!b.length) return Date.now(); if(i<=0) return b[0].t+i*avgDt(); const n=b.length-1; if(i>=n) return b[n].t+(i-n)*avgDt();
     const f=Math.floor(i); return b[f].t+(i-f)*(b[f+1].t-b[f].t); }
+  /* the price range the bars on screen ask for; the scale glides there (see frame) instead of jumping */
   function range(){
     if(st.yMode==="manual") return [st.yLo,st.yHi];
-    const a=Math.max(0,Math.floor(st.start)),z=Math.min(st.bars.length-1,Math.ceil(st.start+st.n));
+    const a=Math.max(0,Math.floor(st.start)),z=Math.min(st.bars.length-1,Math.ceil(st.start+st.n)-1);
     let lo=Infinity,hi=-Infinity; for(let i=a;i<=z;i++){ const x=st.bars[i]; if(!x) continue; lo=Math.min(lo,x.l); hi=Math.max(hi,x.h); }
-    if(!isFinite(lo)){ lo=0; hi=1; }
-    const lc=st.bars[st.bars.length-1]?.c; if(lc){ const near=[...(st.ind.opts?st.opts.flatMap(o=>[...(o.be||[]),o.lo,o.hi]):[]),...(st.ind.levels?st.levels.map(x=>x.p):[]),...(st.ind.trades?st.marks.filter(m=>m.kind==="line").map(m=>m.p):[])].filter(v=>isFinite(v)&&Math.abs(v/lc-1)<0.15); for(const v of near){ lo=Math.min(lo,v); hi=Math.max(hi,v); } }
-    const p=(hi-lo)*0.07||hi*0.02||1; return [lo-p,hi+p];
+    if(!isFinite(lo)){ const c=st.bars.length?st.bars[clamp(Math.round(st.start),0,st.bars.length-1)].c:1; lo=c*.95; hi=c*1.05; }
+    if(z>=st.bars.length-1){ const m=(hi-lo)*0.18, near=[...(st.ind.opts?st.opts.flatMap(o=>[...(o.be||[]),o.lo,o.hi]):[]),...(st.ind.levels?st.levels.map(x=>x.p):[]),...(st.ind.trades?st.marks.filter(k=>k.kind==="line").map(k=>k.p):[])].filter(v=>isFinite(v)&&v>=lo-m&&v<=hi+m); for(const v of near){ lo=Math.min(lo,v); hi=Math.max(hi,v); } }
+    const p=(hi-lo)||hi*0.02||1; return [lo-p*(st.ind.vol?0.16:0.07),hi+p*0.07];
   }
-  let R=[0,1];
+  let R=[0,1], ySnap=true;
   const yOf=p=>L.t+(R[1]-p)/(R[1]-R[0])*(mainH()-L.t);
   const pOf=y=>R[1]-(y-L.t)/(mainH()-L.t)*(R[1]-R[0]);
-  const dec=()=>{ const v=R[1]; return v>=1000?1:v>=10?2:3; };
+  const dec=()=>{ const v=st.bars.length?st.bars[st.bars.length-1].c:R[1]; return v>=1000?1:v>=10?2:3; };
+  const span=()=>[-st.n*0.12,st.bars.length-st.n*0.32];            // how far the view may go
 
   function snap(i,p){
     if(!st.magnet) return {t:iTime(i),p};
-    const k=Math.round(i), b=st.bars[k]; if(!b) return {t:iTime(i),p};
-    const cand=[b.o,b.h,b.l,b.c]; let best=p,bd=Infinity; for(const c of cand){ const d=Math.abs(yOf(c)-yOf(p)); if(d<bd){ bd=d; best=c; } }
+    const k=Math.round(i), b=st.bars[k]; if(!b) return {t:iTime(k),p};
+    let best=p,bd=Infinity; for(const c of [b.o,b.h,b.l,b.c]){ const d=Math.abs(yOf(c)-yOf(p)); if(d<bd){ bd=d; best=c; } }
     return {t:b.t,p:bd<14?best:p};
   }
 
+  /* ---------- the clock: everything that moves is moved here, once per screen frame ---------- */
+  let raf=0, lastT=0;
+  function draw(){ if(!raf) raf=requestAnimationFrame(frame); }
+  function frame(now){
+    raf=0; const dt=lastT?Math.min(40,now-lastT):16; lastT=now; let more=false;
+    if(st.anim){ const A=st.anim, k=Math.min(1,(now-(A.t0||(A.t0=now)))/A.ms), e=1-Math.pow(1-k,3); st.n=A.n0+(A.n1-A.n0)*e; st.start=A.s0+(A.s1-A.s0)*e; if(k<1) more=true; else st.anim=null; }
+    if(st.vx){ const [a,z]=span(); st.start-=st.vx*dt/bw(); st.vx*=Math.pow(st.start<a||st.start>z?.985:.9972,dt); if(Math.abs(st.vx)<0.015) st.vx=0; more=true; }      // rolls on after a swipe
+    if(!st.drag&&!st.pinch&&!st.anim&&!st.vx&&st.bars.length){ const [a,z]=span(), t=clamp(st.start,a,z), d=t-st.start; if(Math.abs(d)*bw()>0.3){ st.start+=d*(1-Math.pow(.986,dt)); more=true; } else if(d) st.start=t; }      // and springs back at the ends
+    const T=range(); if(ySnap||st.yMode==="manual"||RMQ.matches){ R=T.slice(); ySnap=false; }
+    else { const k=1-Math.pow(.984,dt), s=T[1]-T[0]; for(const j of [0,1]) R[j]+=(T[j]-R[j])*k; if(Math.abs(T[0]-R[0])+Math.abs(T[1]-R[1])>s*0.0015) more=true; else R=T.slice(); }
+    paint(); if(more) draw(); else lastT=0;
+  }
+  function glide(n,start,ms){ st.vx=0; if(RMQ.matches){ st.n=n; st.start=start; draw(); return; } st.anim={n0:st.n,n1:n,s0:st.start,s1:start,ms:ms||320,t0:0}; draw(); }
+
   /* ---------- drawing ---------- */
   function line(x1,y1,x2,y2,c,w,dash){ ctx.beginPath(); ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.setLineDash(dash||[]); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); }
-  function label(txt,x,y,bg,fg,align){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const w=ctx.measureText(txt).width+8; const lx=align==="right"?x-w:x; ctx.fillStyle=bg; ctx.fillRect(lx,y-8,w,16); ctx.fillStyle=fg; ctx.fillText(txt,lx+4,y+4); }
-  function axisTag(p,txt,bg){ const y=yOf(p); if(y<L.t||y>mainH()) return; label(txt||fmt(p,dec()),st.W-L.r+2,y,bg,"#fff"); }
+  const px=v=>(Math.round(v*st.dpr)+.5)/st.dpr;                   // a one-pixel line that stays sharp
+  function box(x,y,w,h,r){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); }
+  function label(txt,x,y,bg,fg,align){ ctx.font="500 11px "+FONT; const w=ctx.measureText(txt).width+10, lx=clamp(align==="right"?x-w:align==="center"?x-w/2:x,1,st.W-w-1); ctx.fillStyle=bg; box(lx,y-8.5,w,17,4); ctx.fill(); ctx.fillStyle=fg; ctx.fillText(txt,lx+5,y+4); return w; }
   /* labels that would sit on top of each other are spread apart; one too far from its line is dropped */
   function spread(items,gap,top,bot,maxOff){ items=items.filter(o=>o.y>=top-2&&o.y<=bot+2).map(o=>({...o,y0:o.y})).sort((a,b)=>a.y-b.y||(b.pr||0)-(a.pr||0));
     for(let i=1;i<items.length;i++) if(items[i].y<items[i-1].y+gap) items[i].y=items[i-1].y+gap;
@@ -112,50 +139,67 @@ window.PXChart=function(wrap){
     if(g.total!=null&&gw>=110){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=gw<110?"":net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
-  function draw(){
-    const W=st.W,H=st.H; if(!W||!H) return; L.r=66+gexW();
-    ctx.setTransform(st.dpr,0,0,st.dpr,0,0); ctx.clearRect(0,0,W,H);
-    const C={bg:css(wrap,"--card"),line:css(wrap,"--line"),ink:css(wrap,"--ink"),fade:css(wrap,"--inkFade"),up:css(wrap,"--green"),dn:css(wrap,"--red"),gold:css(wrap,"--gold"),light:css(wrap,"--inkLight")};
-    ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
-    const b=st.bars; if(!b.length){ ctx.fillStyle=C.fade; ctx.font="13px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillText(st.msg||"Loading…",20,40); return; }
-    R=range(); const mh=mainH(), w=bw();
-    // grid + price axis
-    ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const steps=Math.max(3,Math.floor(mh/60)), span=R[1]-R[0];
-    const raw=span/steps, mag=10**Math.floor(Math.log10(raw)), nice=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw)||raw;
-    const GL=[]; for(let p=Math.ceil(R[0]/nice)*nice;p<=R[1];p+=nice){ const y=yOf(p); line(L.l,y,W-L.r,y,C.line,1); GL.push({y,t:fmt(p,dec())}); }
-    // time axis
-    const a=Math.max(0,Math.floor(st.start)), z=Math.min(b.length-1,Math.ceil(st.start+st.n));
-    const every=Math.max(1,Math.round(90/w)); const intra=avgDt()<864e5*0.9;
-    for(let i=a;i<=z;i++){ if(i%every) continue; const x=xOf(i); line(x,L.t,x,mh,C.line,1); const d=new Date(b[i].t);
-      const t=intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"});
-      ctx.fillStyle=C.fade; ctx.fillText(t,Math.min(x-20,W-L.r-90),H-6); }
-    ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,W-L.l-L.r,mh); ctx.clip();
+  /* ---------- the time axis: years and months first, days and hours when there is room; the same dates stay put while the chart moves ---------- */
+  const NY=(t,o)=>new Date(t).toLocaleString("en-GB",{...o,timeZone:"America/New_York"});
+  function ticks(a,z){ const b=st.bars, w=bw(), out=[]; if(!b.length) return out;
+    if(intra()){ const D=st.cache.nyd||(st.cache.nyd=b.map(x=>{ const s=NY(x.t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).split(", "); const h=s[1]||"0:0"; return {d:s[0],m:+h.slice(0,2)%24*60+ +h.slice(3,5)}; }));
+      const mins=Math.max(1,Math.round(Math.min(...b.slice(-40).map((x,i,q)=>i?x.t-q[i-1].t:1e12))/6e4)), step=[15,30,60,120,240].find(s=>s/mins*w>=54)||1e9; let prev=-1e9;
+      for(let i=a;i<=z;i++){ const n=!i||D[i].d!==D[i-1].d; if(n&&xOf(i)-prev>=58){ out.push({i,t:D[i].d,s:1}); prev=xOf(i); } }
+      for(let i=a;i<=z;i++) if(D[i].m%step===0&&!out.some(o=>Math.abs(xOf(o.i)-xOf(i))<50)) out.push({i,t:String(Math.floor(D[i].m/60)).padStart(2,"0")+":"+String(D[i].m%60).padStart(2,"0")});
+      return out; }
+    const M=st.cache.mon||(st.cache.mon=b.map(x=>{ const d=new Date(x.t); return d.getUTCFullYear()*12+d.getUTCMonth(); })), perM=30.4*DAY/avgDt(), sm=[1,2,3,6,12,24].find(s=>s*perM*w>=(narrow()?46:62))||60, sd=perM*w>=150?[1,2,3,5,10].find(s=>s*w>=40)||0:0;
+    let ms=a; while(ms>0&&M[ms-1]===M[a]) ms--;
+    for(let i=a;i<=z;i++){ if(i&&M[i]!==M[i-1]||!i) ms=i; if(i===ms&&i>0&&M[i]%12%sm===0&&(sm<=12||Math.floor(M[i]/12)%(sm/12)===0)) out.push({i,t:M[i]%12===0?String(M[i]/12):new Date(b[i].t).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"}),s:M[i]%12===0?2:1});
+      else if(sd&&i>ms&&(i-ms)%sd===0&&!(function(){ for(let k=i+1;k<=i+Math.ceil(30/w);k++) if(b[k]&&M[k]!==M[i]) return true; return false; })()) out.push({i,t:String(new Date(b[i].t).getUTCDate())}); }
+    return out; }
+
+  /* earnings: the bar each report belongs to */
+  function evIdx(e){ if(!intra()&&avgDt()>3*DAY) return Math.floor(tIdx(e.t+36e5)); return tIdx(e.t); }
+  function evLayout(){ if(!lane()) return []; const y=st.H-TB-lane()/2, W=st.W-L.r, out=[]; let next=null;
+    for(const e of st.events){ const x=xOf(evIdx(e)); if(e.next) next={e,x}; if(x>=8&&x<=W-8) out.push({e,x,y}); }
+    if(next&&next.x>W-8){ out.push({e:next.e,x:W-34,y,pill:true}); return out.filter(o=>o.pill||o.x<W-76); } return out; }
+
+  function colours(){ const t=performance.now(); if(!st._C||t-st._Ct>400){ st._Ct=t; st._C={bg:css(wrap,"--card"),line:css(wrap,"--line"),ink:css(wrap,"--ink"),fade:css(wrap,"--inkFade"),up:css(wrap,"--green"),dn:css(wrap,"--red"),gold:css(wrap,"--gold"),light:css(wrap,"--inkLight"),fill:css(wrap,"--card2")}; } return st._C; }
+  const SHORT={Support:"S",Resistance:"R",Flip:"Flip"};
+
+  function paint(){
+    const W=st.W,H=st.H; if(!W||!H) return; const C=colours(), b=st.bars;
+    ctx.setTransform(st.dpr,0,0,st.dpr,0,0); ctx.fillStyle=C.bg; ctx.fillRect(0,0,W,H);
+    if(!b.length){ ctx.fillStyle=C.fade; ctx.font="13px "+FONT; const words=String(st.msg||"Loading…").split(" "); let ln="", y=40; for(const q of words){ if(ctx.measureText(ln+q).width>W-40){ ctx.fillText(ln,20,y); y+=19; ln=""; } ln+=q+" "; } ctx.fillText(ln,20,y); read(null); return; }
+    const mh=mainH(), w=bw(), X1=W-L.r, fy=floorY(), nar=narrow();
+    const a=Math.max(0,Math.floor(st.start)), z=Math.min(b.length-1,Math.ceil(st.start+st.n)), last=b[b.length-1], pc=b.length>1?b[b.length-2].c:last.o, dayUp=last.c>=pc;
+    // grid
+    const sp=R[1]-R[0], raw=sp/Math.max(3,Math.floor(mh/(nar?64:58))), mag=10**Math.floor(Math.log10(raw)), nice=[1,2,2.5,5,10].map(m=>m*mag).find(m=>m>=raw)||raw, GL=[];
+    ctx.globalAlpha=.6; for(let p=Math.ceil(R[0]/nice)*nice;p<=R[1];p+=nice){ const y=yOf(p); if(y<L.t||y>mh) continue; line(L.l,px(y),X1,px(y),C.line,1/st.dpr); GL.push({y,t:fmt(p,nice>=1&&dec()>1&&p>=100?0:dec())}); }
+    const TK=ticks(a,z); for(const t of TK) line(px(xOf(t.i)),L.t,px(xOf(t.i)),fy,C.line,1/st.dpr); ctx.globalAlpha=1;
+    ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,X1-L.l,mh); ctx.clip();
     // volume profile: shares traded at each price over the bars on screen, at the right edge of the candles.
     // Rows use the option strike spacing when GEX is shown, so each row lines up with a GEX strike.
-    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null;
-      let step=gb?gb.bin:null;
-      const span=R[1]-R[0]; if(!step||span/step>90||span/step<12){ const raw=span/45, mg=10**Math.floor(Math.log10(raw)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=raw)||raw; }
+    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null; let step=gb?gb.bin:null;
+      if(!step||sp/step>90||sp/step<12){ const r2=sp/45, mg=10**Math.floor(Math.log10(r2)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=r2)||r2; }
       const vp={}, base=Math.floor(R[0]/step);
-      for(let i=Math.max(0,a);i<=Math.min(z,b.length-1);i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue;
-        const k0=Math.round(x.l/step), k1=Math.round(x.h/step), n=k1-k0+1; for(let k=k0;k<=k1;k++) vp[k]=(vp[k]||0)+v/n; }
-      const ks=Object.keys(vp).map(Number).filter(k=>k>=base-1&&k*step<=R[1]+step); const mx=Math.max(0,...ks.map(k=>vp[k]));
-      if(mx>0){ const maxW=Math.min(220,(W-L.l-L.r)*0.24), xr=W-L.r, poc=ks.reduce((p,k)=>vp[k]>vp[p]?k:p,ks[0]);
-        const hpx=Math.max(1.5,Math.abs(yOf(0)-yOf(step))*0.82);
-        for(const k of ks){ const y=yOf(k*step), wv=vp[k]/mx*maxW; ctx.globalAlpha=k===poc?0.55:0.28; ctx.fillStyle=k===poc?C.gold:C.light||C.fade; ctx.fillRect(xr-wv,y-hpx/2,wv,hpx); }
-        ctx.globalAlpha=1; st._poc=poc*step; } else st._poc=null; }
+      for(let i=a;i<=z;i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue; const k0=Math.round(x.l/step), k1=Math.round(x.h/step), n=k1-k0+1; for(let k=k0;k<=k1;k++) vp[k]=(vp[k]||0)+v/n; }
+      const ks=Object.keys(vp).map(Number).filter(k=>k>=base-1&&k*step<=R[1]+step), mx=Math.max(0,...ks.map(k=>vp[k]));
+      if(mx>0){ const maxW=Math.min(220,plotW()*(nar?0.16:0.22)), poc=ks.reduce((p,k)=>vp[k]>vp[p]?k:p,ks[0]), hpx=Math.max(1.5,Math.abs(yOf(0)-yOf(step))*0.82);
+        for(const k of ks){ const wv=vp[k]/mx*maxW; ctx.globalAlpha=k===poc?0.42:0.17; ctx.fillStyle=k===poc?C.gold:C.light; ctx.fillRect(X1-wv,yOf(k*step)-hpx/2,wv,hpx); }
+        ctx.globalAlpha=1; } }
     // volume
-    if(st.ind.vol){ let mv=0; for(let i=a;i<=z;i++) mv=Math.max(mv,b[i].v||0); if(mv>0) for(let i=a;i<=z;i++){ const h=(b[i].v||0)/mv*mh*0.18; ctx.fillStyle=b[i].c>=b[i].o?C.up:C.dn; ctx.globalAlpha=0.22; ctx.fillRect(xOf(i)-w*0.35,mh-h,Math.max(1,w*0.7),h); } ctx.globalAlpha=1; }
+    if(st.ind.vol){ let mv=0; for(let i=a;i<=z;i++) mv=Math.max(mv,b[i].v||0); if(mv>0){ ctx.globalAlpha=0.28; for(let i=a;i<=z;i++){ const h=(b[i].v||0)/mv*mh*0.13; ctx.fillStyle=b[i].c>=b[i].o?C.up:C.dn; ctx.fillRect(xOf(i)-w*0.35,mh-h,Math.max(1,w*0.7),h); } ctx.globalAlpha=1; } }
+    // the day under the crosshair, and earnings days
+    const CR=crossAt();
+    if(CR&&b[CR.k]){ ctx.globalAlpha=.09; ctx.fillStyle=C.ink; ctx.fillRect(xOf(CR.k)-Math.max(w,3)/2,0,Math.max(w,3),mh); ctx.globalAlpha=1; }
+    if(lane()) for(const o of evLayout()) if(!o.pill){ ctx.globalAlpha=st.ev===o.e?.9:.35; line(px(o.x),L.t,px(o.x),mh,st.ev===o.e?C.gold:C.fade,1,[2,4]); ctx.globalAlpha=1; }
     // indicators
-    const c=b.map(x=>x.c), sc=st.cache; const cached=(k,f)=>sc[k]||(sc[k]=f());
-    const path=(arr,col,wd,dash)=>{ ctx.beginPath(); let on=false; for(let i=a;i<=z;i++){ const v=arr[i]; if(v==null){on=false;continue;} const x=xOf(i),y=yOf(v); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle=col; ctx.lineWidth=wd||1.3; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
+    const c=st.cache.c||(st.cache.c=b.map(x=>x.c)), sc=st.cache, cached=(k,f)=>sc[k]||(sc[k]=f());
+    const path=(arr,col,wd,dash)=>{ ctx.beginPath(); let on=false; for(let i=Math.max(0,a-1);i<=Math.min(b.length-1,z+1);i++){ const v=arr[i]; if(v==null){on=false;continue;} const x=xOf(i),y=yOf(v); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle=col; ctx.lineWidth=wd||1.4; ctx.lineJoin="round"; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
     if(st.ind.bb){ const bb=cached("bb",()=>boll(c,20,2)); path(bb.up,C.light,1,[3,3]); path(bb.lo,C.light,1,[3,3]); path(bb.mid,C.light,1); }
     if(st.ind.sma20) path(cached("s20",()=>sma(c,20)),"#4FA3E0");
-    if(st.ind.sma50) path(cached("s50",()=>sma(c,50)),C.gold);
+    if(st.ind.sma50) path(cached("s50",()=>sma(c,50)),"#E08A3C");
     if(st.ind.sma200) path(cached("s200",()=>sma(c,200)),"#B07CE8");
     if(st.ind.ema21) path(cached("e21",()=>ema(c,21)),"#3FBFB0");
-    if(st.ind.vwap&&intra) path(cached("vw",()=>vwap(b)),"#E0C04F",1.6);
+    if(st.ind.vwap&&intra()) path(cached("vw",()=>vwap(b)),"#E0C04F",1.6);
     // planned-trade zones (order ticket): shaded from ~25 bars back to the right edge
-    if(st.zones.length){ const x0=xOf(Math.max(a,b.length-26)); for(const zn of st.zones){ const y1=yOf(zn.p1), y2=yOf(zn.p2), top=Math.max(L.t,Math.min(y1,y2)), bot=Math.min(mh,Math.max(y1,y2)); if(bot>top){ ctx.fillStyle=zn.c; ctx.fillRect(x0,top,W-L.r-x0,bot-top); } } }
+    if(st.zones.length){ const x0=xOf(Math.max(a,b.length-26)); for(const zn of st.zones){ const y1=yOf(zn.p1), y2=yOf(zn.p2), top=Math.max(L.t,Math.min(y1,y2)), bot=Math.min(mh,Math.max(y1,y2)); if(bot>top){ ctx.fillStyle=zn.c; ctx.fillRect(x0,top,X1-x0,bot-top); } } }
     // option trades (Phoenix): max-profit zone from today to expiry, break-evens dashed, expiry marked
     st._optTags=[]; const titleYs=[];
     if(st.ind.opts&&st.opts.length){ const n=b.length-1, xNow=xOf(n)+w*0.6;
@@ -168,142 +212,251 @@ window.PXChart=function(wrap){
         if(oi!=null&&oi<=n){ line(x0,yA,x0,yB,`rgba(${g},.9)`,2); }
         if(o.title&&yB>yA&&st.W>=600){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; let t=o.title; const room=x1-x0-10; while(t.length>4&&ctx.measureText(t).width>room) t=t.slice(0,-2); if(t!==o.title) t=t.replace(/.$/,"…");
           let ty=yB-yA>34?Math.max(yA+12,L.t+30):Math.max(L.t+30,yA-10); while(titleYs.some(v=>Math.abs(v-ty)<13)) ty+=14; titleYs.push(ty); ctx.fillStyle=`rgba(${g},1)`; ctx.fillText(t,x0+5,ty+4); } } }
-    // candles
-    for(let i=a;i<=z;i++){ const x=xOf(i), k=b[i], up=k.c>=k.o, col=up?C.up:C.dn; line(x,yOf(k.h),x,yOf(k.l),col,1); const y1=yOf(Math.max(k.o,k.c)), y2=yOf(Math.min(k.o,k.c)); ctx.fillStyle=col; ctx.fillRect(x-w*0.36,y1,Math.max(1,w*0.72),Math.max(1,y2-y1)); }
+    // candles, on whole pixels so they stay sharp while the chart moves
+    { const q=st.dpr, bodyW=Math.max(1/q,Math.floor(w*0.72*q)/q), wick=Math.max(1,Math.round(Math.min(1.4,w*0.2)*q))/q; for(const up of [true,false]){ ctx.fillStyle=up?C.up:C.dn; ctx.beginPath(); for(let i=a;i<=z;i++){ const k=b[i]; if((k.c>=k.o)!==up) continue; const x=xOf(i), yh=yOf(k.h), yl=yOf(k.l), y1=yOf(Math.max(k.o,k.c)), y2=yOf(Math.min(k.o,k.c)); ctx.rect(Math.round((x-wick/2)*q)/q,yh,wick,Math.max(1/q,yl-yh)); if(bodyW>wick) ctx.rect(Math.round((x-bodyW/2)*q)/q,Math.round(y1*q)/q,bodyW,Math.max(1/q,Math.round((y2-y1)*q)/q)); } ctx.fill(); } }
     // Phoenix levels
-    const LL=[];
-    if(st.ind.levels) for(const lv of st.levels){ const y=yOf(lv.p); if(y<L.t||y>mh) continue; line(L.l,y,W-L.r,y,lv.c,lv.w||1.2,lv.dash); if(lv.label) LL.push({y:y-9<L.t+26?y+11:y-9,x:L.l+4,txt:lv.label,c:lv.c,pr:lv.w||1}); }
+    const LL=[], AT=[];
+    if(st.ind.levels) for(const lv of st.levels){ const y=yOf(lv.p), w0=String(lv.label||"").split(" ")[0], sh=nar&&SHORT[w0]; AT.push({y,txt:(sh?sh+" ":"")+fmt(lv.p,dec()),bg:lv.c,pr:sh?2:1}); if(y<L.t||y>mh) continue; ctx.globalAlpha=nar?.75:1; line(L.l,px(y),X1,px(y),lv.c,nar?1.2:lv.w||1.2,lv.dash); ctx.globalAlpha=1; if(lv.label&&!sh) LL.push({y:y-9<L.t+8?y+11:y-9,x:L.l+4,txt:lv.label,c:lv.c,pr:lv.w||1}); }
+    // the last price runs to the axis
+    { const y=yOf(last.c), x0=Math.max(L.l,xOf(b.length-1)); if(y>=L.t&&y<=mh&&x0<X1) line(x0,px(y),X1,px(y),dayUp?C.up:C.dn,1,[2,3]); }
     // trade marks
     if(st.ind.trades) for(const m of st.marks){
       const i=tIdx(m.t), x=xOf(i);
-      if(m.kind==="line"){ const x0=Math.max(L.l,x), y=yOf(m.p); if(y>=L.t&&y<=mh){ line(x0,y,W-L.r,y,m.c,1.4,m.dash); if(m.label) LL.push({y:y-9<L.t+26?y+11:y-9,x:x0+4,txt:m.label,c:m.c,pr:3}); } continue; }
-      const y=yOf(m.p); if(x<L.l||x>W-L.r) continue;
+      if(m.kind==="line"){ const x0=Math.max(L.l,x), y=yOf(m.p); if(y>=L.t&&y<=mh){ line(x0,y,X1,y,m.c,1.4,m.dash); if(m.label) LL.push({y:y-9<L.t+8?y+11:y-9,x:x0+4,txt:m.label,c:m.c,pr:3}); } continue; }
+      const y=yOf(m.p); if(x<L.l||x>X1) continue;
       ctx.fillStyle=m.c; ctx.beginPath(); if(m.kind==="buy"){ ctx.moveTo(x,y+4); ctx.lineTo(x-7,y+16); ctx.lineTo(x+7,y+16); } else { ctx.moveTo(x,y-4); ctx.lineTo(x-7,y-16); ctx.lineTo(x+7,y-16); } ctx.closePath(); ctx.fill();
       label(m.label,x+9,m.kind==="buy"?y+12:y-12,"rgba(0,0,0,.55)","#fff");
     }
     // left-hand line labels, spread so they never overlap; each sits on a soft background
-    for(const g of [LL.filter(o=>o.x<=L.l+6),LL.filter(o=>o.x>L.l+6)]) for(const o of spread(g,14,L.t+8,mh-8,46)){ ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const tw=ctx.measureText(o.txt).width+8; ctx.globalAlpha=.82; ctx.fillStyle=C.bg; ctx.fillRect(o.x,o.y-8,tw,15); ctx.globalAlpha=1; ctx.fillStyle=o.c; ctx.fillText(o.txt,o.x+4,o.y+3); }
+    for(const g of [LL.filter(o=>o.x<=L.l+6),LL.filter(o=>o.x>L.l+6)]) for(const o of spread(g,14,L.t+8,mh-8,46)){ ctx.font="11px "+FONT; const tw=ctx.measureText(o.txt).width+8; ctx.globalAlpha=.82; ctx.fillStyle=C.bg; ctx.fillRect(o.x,o.y-8,tw,15); ctx.globalAlpha=1; ctx.fillStyle=o.c; ctx.fillText(o.txt,o.x+4,o.y+3); }
     // user drawings
     st.drawings.forEach((d,ix)=>drawShape(d,ix===st.sel,C));
-    if(st.pending&&st.hover) drawShape({...st.pending,b:st.hover.pt},true,C,true);
+    if(st.measure) drawShape(st.measure,false,C);
+    if(st.pending&&(st.pending.b||ONE.includes(st.pending.type))) drawShape(st.pending,true,C,true);
     ctx.restore();
+    // the strip under the candles
+    if(lane()){ const es=evLayout(); line(L.l,px(fy),X1,px(fy),C.line,1/st.dpr);
+      for(const o of es){ const e=o.e, on=st.ev===e, col=e.next?C.gold:e.move==null?C.fade:e.move>=0?C.up:C.dn;
+        if(o.pill){ ctx.font="600 11px "+FONT; const t=new Date(e.t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})+" ›", tw=ctx.measureText(t).width+26; o.x0=X1-tw-2; ctx.strokeStyle=col; ctx.lineWidth=1.2; box(o.x0,o.y-9,tw,18,9); ctx.stroke(); ctx.fillStyle=col; ctx.fillText("E",o.x0+8,o.y+4); ctx.fillText(t,o.x0+20,o.y+4); continue; }
+        const s=on?20:17; ctx.lineWidth=1.4; box(o.x-s/2,o.y-s/2,s,s,5.5); if(e.next){ ctx.fillStyle=C.bg; ctx.fill(); ctx.strokeStyle=col; ctx.stroke(); } else { ctx.fillStyle=col; ctx.fill(); }
+        ctx.font="700 11px "+FONT; ctx.fillStyle=e.next?col:"#fff"; ctx.textAlign="center"; ctx.fillText("E",o.x,o.y+4); ctx.textAlign="left"; } }
+    // time axis
+    ctx.textAlign="center"; for(const t of TK){ const x=xOf(t.i); if(x<16||x>X1-12) continue; ctx.font=(t.s?"600 ":"")+"11px "+FONT; ctx.fillStyle=t.s?C.light:C.fade; ctx.fillText(t.t,x,H-8); } ctx.textAlign="left";
     // axis tags
-    const last=b[b.length-1], AT=[];
-    if(st.ind.levels) for(const lv of st.levels) AT.push({y:yOf(lv.p),txt:fmt(lv.p,dec()),bg:lv.c,pr:1});
     for(const t of (st._optTags||[])) AT.push({y:yOf(t.p),txt:t.txt,bg:t.bg,pr:2});
-    AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:last.c>=last.o?C.up:C.dn,pr:9});
-    const ATs=spread(AT,17,L.t+8,mh-8); ctx.font="11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.fade;
-    for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<14)) ctx.fillText(g.t,W-L.r+6,g.y+4);
-    for(const o of ATs) label(o.txt,st.W-L.r+2,o.y,o.bg,"#fff");
+    AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:dayUp?C.up:C.dn,pr:9});
+    const ATs=spread(AT,18,L.t+9,mh-9); ctx.font="11px "+FONT; ctx.fillStyle=C.fade;
+    for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<15)) ctx.fillText(g.t,X1+6,g.y+4);
+    const AX=W-gexW()-1; for(const o of ATs) label(o.txt,AX,o.y,o.bg,"#fff","right");
     drawGexPanel(C);
     // RSI pane
-    if(st.ind.rsi){ const top=mh+6, bot=H-L.b, ry=v=>top+(100-v)/100*(bot-top); line(L.l,top-3,W-L.r,top-3,C.line,1);
-      for(const v of [30,70]){ line(L.l,ry(v),W-L.r,ry(v),C.line,1,[3,3]); ctx.fillStyle=C.fade; ctx.fillText(String(v),W-L.r+6,ry(v)+4); }
-      const r=cached("rsi",()=>rsi(c,14)); ctx.save(); ctx.beginPath(); ctx.rect(L.l,top,W-L.l-L.r,bot-top); ctx.clip(); ctx.beginPath(); let on=false; for(let i=a;i<=z;i++){ if(r[i]==null) continue; const x=xOf(i),y=ry(r[i]); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle="#B07CE8"; ctx.lineWidth=1.3; ctx.stroke(); ctx.restore();
-      const lr=r[Math.min(z,b.length-1)]; ctx.fillStyle=C.fade; ctx.fillText("RSI 14 "+fmt(lr,1),L.l+4,top+12); }
-    // crosshair + legend
-    const hv=st.hover, hi=hv?Math.round(hv.i):b.length-1, k=b[Math.max(0,Math.min(b.length-1,hi))];
-    if(hv&&hv.x>=L.l&&hv.x<=W-L.r){ line(hv.x,L.t,hv.x,H-L.b,C.fade,1,[4,4]); if(hv.y<mh){ line(L.l,hv.y,W-L.r,hv.y,C.fade,1,[4,4]); label(fmt(pOf(hv.y),dec()),W-L.r+2,hv.y,C.ink,C.bg); } }
-    if(k){ const prev=b[Math.max(0,b.indexOf(k)-1)], ch=(k.c/prev.c-1)*100; ctx.font="12px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.ink;
-      const d=new Date(k.t), ds=intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"})+" NY":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
-      const room=W-L.r-L.l-14, pc=`${ch>=0?"+":""}${fmt(ch,2)}%`; let txt=`${st.sym} ${st.tf}  ${ds}  O ${fmt(k.o,dec())} H ${fmt(k.h,dec())} L ${fmt(k.l,dec())} C ${fmt(k.c,dec())}  ${pc}`;
-      if(ctx.measureText(txt).width>room) txt=`${st.sym} ${st.tf}  ${ds}  C ${fmt(k.c,dec())}  ${pc}`; if(ctx.measureText(txt).width>room) txt=`C ${fmt(k.c,dec())}  ${pc}`;
-      ctx.fillStyle=C.bg; ctx.globalAlpha=.8; ctx.fillRect(L.l,L.t,Math.min(W-L.r-L.l,ctx.measureText(txt).width+10),18); ctx.globalAlpha=1; ctx.fillStyle=ch>=0?C.up:C.dn; ctx.fillText(txt,L.l+4,L.t+13); }
+    if(st.ind.rsi){ const top=mh+8, bot=fy-4, ry=v=>top+(100-v)/100*(bot-top); line(L.l,px(top-4),X1,px(top-4),C.line,1);
+      for(const v of [30,70]){ line(L.l,ry(v),X1,ry(v),C.line,1,[3,3]); ctx.fillStyle=C.fade; ctx.font="11px "+FONT; ctx.fillText(String(v),X1+6,ry(v)+4); }
+      const r=cached("rsi",()=>rsi(c,14)); ctx.save(); ctx.beginPath(); ctx.rect(L.l,top,X1-L.l,bot-top); ctx.clip(); ctx.beginPath(); let on=false; for(let i=a;i<=z;i++){ if(r[i]==null) continue; const x=xOf(i),y=ry(r[i]); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle="#B07CE8"; ctx.lineWidth=1.4; ctx.stroke(); ctx.restore();
+      const lr=r[CR&&b[CR.k]?CR.k:Math.min(z,b.length-1)]; ctx.fillStyle=C.fade; ctx.fillText("RSI 14  "+fmt(lr,1),L.l+6,top+12); }
+    // crosshair: the day on the time axis, the price and its distance from now on the price axis
+    if(CR){ const x=xOf(CR.k), y=CR.y; line(px(x),L.t,px(x),H-TB,C.light,1,[4,3]);
+      if(y<=mh){ line(L.l,px(y),X1,px(y),C.light,1,[4,3]); const p=pOf(y), d=(p/last.c-1)*100, t1=fmt(p,dec()), t2=`${d>=0?"+":"−"}${fmt(Math.abs(d),1)}%`; ctx.font="600 11.5px "+FONT; const tw=Math.max(ctx.measureText(t1).width+12,L.r-gexW()-2), ty=clamp(y-16,0,mh-32); ctx.fillStyle=C.ink; box(AX-tw,ty,tw,32,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.textAlign="center"; ctx.fillText(t1,AX-tw/2,ty+13); ctx.font="500 10.5px "+FONT; ctx.globalAlpha=.75; ctx.fillText(t2,AX-tw/2,ty+26); ctx.globalAlpha=1; ctx.textAlign="left"; }
+      const t=iTime(CR.k), D=new Date(t), ds=intra()?NY(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):D.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}); ctx.font="600 11.5px "+FONT; const tw=ctx.measureText(ds).width+16, tx=clamp(x-tw/2,2,X1-tw-2); ctx.fillStyle=C.ink; box(tx,H-TB+2,tw,20,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.fillText(ds,tx+8,H-TB+16); }
+    read(CR);
   }
-
+  /* where the crosshair stands: always on a bar, free in price */
+  function crossAt(){ const c=st.cross; if(!c||!st.bars.length) return null; return {k:clamp(Math.round(iOf(c.x)),Math.ceil(st.start-.5),Math.floor(st.start+st.n-.5)),y:clamp(c.y,L.t,st.H-TB)}; }
+  function read(CR){ if(!st.onRead) return; const b=st.bars; if(!b.length){ st._rk=null; st.onRead(null); return; }
+    const k=CR?clamp(CR.k,0,b.length-1):b.length-1, x=b[k], id=[st.sym,st.tf,k,!!CR,x.c,x.h,x.l,x.v,b.length].join("|"); if(id===st._rk) return; st._rk=id;
+    st.onRead({bar:x,prev:k?b[k-1]:null,on:!!CR,intra:intra(),dec:dec()});
+    if(CR){ const e=st.events.find(q=>!q.next&&Math.round(evIdx(q))===CR.k)||null; if(e||st._evc){ st._evc=!!e; pickEvent(e); } } }
+  function pickEvent(e){ if(st.ev===e) return; st.ev=e; st.onEvent&&st.onEvent(e); draw(); }
   function drawShape(d,sel,C,ghost){
-    const col=d.c||st.color, A=d.a&&{x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)};
-    ctx.globalAlpha=ghost?0.7:1;
-    if(d.type==="hline"){ line(L.l,A.y,st.W-L.r,A.y,col,1.5); label(fmt(d.a.p,dec()),st.W-L.r-70,A.y-10,"rgba(0,0,0,0)",col); }
-    else if(d.type==="trend"||d.type==="ray"){ if(!B){ctx.globalAlpha=1;return;} let x2=B.x,y2=B.y; if(d.type==="ray"&&B.x!==A.x){ const m=(B.y-A.y)/(B.x-A.x), dir=B.x>A.x?1:-1; x2=dir>0?st.W:0; y2=A.y+m*(x2-A.x); } line(A.x,A.y,x2,y2,col,1.8); }
-    else if(d.type==="rect"&&B){ ctx.fillStyle=col; ctx.globalAlpha=(ghost?0.7:1)*0.14; ctx.fillRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); ctx.globalAlpha=ghost?0.7:1; ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.strokeRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); }
-    else if(d.type==="fib"&&B){ const x1=Math.min(A.x,B.x), x2=Math.max(A.x,B.x,st.W-L.r); for(const f of FIB){ const p=d.b.p+(d.a.p-d.b.p)*f, y=yOf(p); line(x1,y,x2,y,col,1,f===0||f===1?[]:[4,3]); label(`${f} · ${fmt(p,dec())}`,x1+2,y-9,"rgba(0,0,0,0)",col); } line(A.x,A.y,B.x,B.y,col,1,[2,3]); }
-    else if(d.type==="measure"&&B){ const dp=d.b.p-d.a.p, pc=dp/d.a.p*100, bars=Math.round(tIdx(d.b.t)-tIdx(d.a.t)); const c2=dp>=0?C.up:C.dn; ctx.fillStyle=c2; ctx.globalAlpha=0.15; ctx.fillRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); ctx.globalAlpha=1; line(A.x,A.y,B.x,B.y,c2,1.4); label(`${dp>=0?"+":""}${fmt(dp,dec())} (${pc>=0?"+":""}${fmt(pc,2)}%) · ${bars} bars`,B.x+6,B.y,"rgba(0,0,0,.6)","#fff"); }
-    else if(d.type==="long"&&B){ const e=d.a.p, s=d.b.p, r=e-s, tp=e+2*r, x1=A.x, x2=Math.max(B.x,A.x+60); ctx.globalAlpha=0.16; ctx.fillStyle=C.up; ctx.fillRect(x1,yOf(tp),x2-x1,yOf(e)-yOf(tp)); ctx.fillStyle=C.dn; ctx.fillRect(x1,yOf(e),x2-x1,yOf(s)-yOf(e)); ctx.globalAlpha=1;
-      line(x1,yOf(e),x2,yOf(e),C.ink,1.2); line(x1,yOf(s),x2,yOf(s),C.dn,1.2); line(x1,yOf(tp),x2,yOf(tp),C.up,1.2);
-      label(`2R ${fmt(tp,dec())} (+${fmt(r*2/e*100,1)}%)`,x1+2,yOf(tp)-10,"rgba(0,0,0,.6)","#fff"); label(`Entry ${fmt(e,dec())}`,x1+2,yOf(e)-10,"rgba(0,0,0,.6)","#fff"); label(`Stop ${fmt(s,dec())} · 1R ${fmt(r,dec())}`,x1+2,yOf(s)+10,"rgba(0,0,0,.6)","#fff"); }
-    else if(d.type==="text"){ ctx.font="13px Georgia,serif"; ctx.fillStyle=col; ctx.fillText(d.text||"",A.x+4,A.y-4); ctx.beginPath(); ctx.arc(A.x,A.y,2.5,0,7); ctx.fill(); }
-    if(sel&&!ghost){ ctx.fillStyle=C.bg; ctx.strokeStyle=col; ctx.lineWidth=1.5; for(const P of [A,B]) if(P){ ctx.beginPath(); ctx.arc(P.x,P.y,5,0,7); ctx.fill(); ctx.stroke(); } }
+    const col=d.c||st.color, A=d.a&&{x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)}, X1=st.W-L.r, dim="rgba(20,20,22,.78)";
+    ctx.globalAlpha=ghost?0.8:1;
+    if(d.type==="hline"){ line(L.l,px(A.y),X1,px(A.y),col,1.6); label(fmt(d.a.p,dec()),X1-4,A.y-11,col,"#fff","right"); }
+    else if(d.type==="trend"||d.type==="ray"){ if(!B){ctx.globalAlpha=1;return;} let x2=B.x,y2=B.y; if(d.type==="ray"&&B.x!==A.x){ const m=(B.y-A.y)/(B.x-A.x), dir=B.x>A.x?1:-1; x2=dir>0?st.W:0; y2=A.y+m*(x2-A.x); } line(A.x,A.y,x2,y2,col,2); }
+    else if(d.type==="rect"&&B){ ctx.fillStyle=col; ctx.globalAlpha=(ghost?0.8:1)*0.15; ctx.fillRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); ctx.globalAlpha=ghost?0.8:1; ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.strokeRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); }
+    else if(d.type==="fib"&&B){ const x1=Math.min(A.x,B.x), x2=Math.max(A.x,B.x,X1); for(const f of FIB){ const p=d.b.p+(d.a.p-d.b.p)*f, y=yOf(p); line(x1,px(y),x2,px(y),col,1,f===0||f===1?[]:[4,3]); ctx.font="11px "+FONT; ctx.fillStyle=col; ctx.fillText(`${f*100}%  ${fmt(p,dec())}`,Math.max(x1,L.l)+4,y-4); } line(A.x,A.y,B.x,B.y,col,1,[2,3]); }
+    else if(d.type==="measure"&&B){ const dp=d.b.p-d.a.p, pc=dp/d.a.p*100, n=Math.round(tIdx(d.b.t)-tIdx(d.a.t)), c2=dp>=0?C.up:C.dn, x0=Math.min(A.x,B.x), y0=Math.min(A.y,B.y), bw_=Math.abs(B.x-A.x), bh=Math.abs(B.y-A.y);
+      ctx.fillStyle=c2; ctx.globalAlpha=0.14; ctx.fillRect(x0,y0,bw_,bh); ctx.globalAlpha=1; const mx=x0+bw_/2; line(mx,A.y,mx,B.y,c2,1.4); const h=B.y>A.y?-5:5; if(bh>12){ line(mx-4,B.y+h,mx,B.y,c2,1.4); line(mx+4,B.y+h,mx,B.y,c2,1.4); } line(x0,px(A.y),x0+bw_,px(A.y),c2,1); line(x0,px(B.y),x0+bw_,px(B.y),c2,1);
+      const t1=`${dp>=0?"+":"−"}${fmt(Math.abs(pc),2)}%`, unit=intra()?"bars":avgDt()>3*DAY?"weeks":"trading days", t2=`${dp>=0?"+":"−"}$${fmt(Math.abs(dp),dec())} in ${Math.abs(n)} ${unit}`; ctx.font="500 12px "+FONT; const tw=ctx.measureText(t2).width+20, up=B.y<A.y, ty=clamp(up?B.y-46:B.y+8,L.t+2,mainH()-42), tx=clamp(mx-tw/2,4,X1-tw-4);
+      ctx.fillStyle=c2; box(tx,ty,tw,38,8); ctx.fill(); ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t2,tx+tw/2,ty+31); ctx.font="700 14px "+FONT; ctx.fillText(t1,tx+tw/2,ty+16); ctx.textAlign="left"; }
+    else if(d.type==="long"&&B){ const e=d.a.p, s=d.b.p, r=e-s, tp=e+2*r, x1=Math.min(A.x,B.x), x2=Math.max(B.x,A.x,x1+90); ctx.globalAlpha=0.16; ctx.fillStyle=C.up; ctx.fillRect(x1,Math.min(yOf(tp),yOf(e)),x2-x1,Math.abs(yOf(e)-yOf(tp))); ctx.fillStyle=C.dn; ctx.fillRect(x1,Math.min(yOf(e),yOf(s)),x2-x1,Math.abs(yOf(s)-yOf(e))); ctx.globalAlpha=1;
+      line(x1,yOf(e),x2,yOf(e),C.ink,1.2); line(x1,yOf(s),x2,yOf(s),C.dn,1.4); line(x1,yOf(tp),x2,yOf(tp),C.up,1.4); const o=r>=0?-1:1;
+      label(`2R  ${fmt(tp,dec())}  ${r>=0?"+":"−"}${fmt(Math.abs(r*2/e*100),1)}%`,x1+3,yOf(tp)+o*11,dim,"#fff"); label(`${r>=0?"Entry":"Short entry"} ${fmt(e,dec())}`,x1+3,yOf(e)+o*11,dim,"#fff"); label(`Stop ${fmt(s,dec())}  1R ${fmt(Math.abs(r),dec())}`,x1+3,yOf(s)-o*11,dim,"#fff"); }
+    else if(d.type==="text"){ if(d.text){ ctx.font="600 13px "+FONT; ctx.fillStyle=col; ctx.fillText(d.text,A.x+7,A.y-6); } ctx.fillStyle=col; ctx.beginPath(); ctx.arc(A.x,A.y,3,0,7); ctx.fill(); }
+    if(sel&&!ghost||ghost&&st.drag){ ctx.fillStyle=C.bg; ctx.strokeStyle=col; ctx.lineWidth=2; for(const P of [d.type==="hline"?{x:L.l+plotW()/2,y:A.y}:A,B]) if(P){ ctx.beginPath(); ctx.arc(P.x,P.y,st.coarse?8:5.5,0,7); ctx.fill(); ctx.stroke(); } }
     ctx.globalAlpha=1;
   }
 
   /* ---------- hit testing ---------- */
-  function segDist(px,py,x1,y1,x2,y2){ const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy; let t=l?((px-x1)*dx+(py-y1)*dy)/l:0; t=Math.max(0,Math.min(1,t)); return Math.hypot(px-x1-t*dx,py-y1-t*dy); }
-  function hit(x,y){
-    for(let k=st.drawings.length-1;k>=0;k--){ const d=st.drawings[k], A={x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)};
-      if(Math.hypot(x-A.x,y-A.y)<9) return {k,h:"a"}; if(B&&Math.hypot(x-B.x,y-B.y)<9) return {k,h:"b"};
-      if(d.type==="hline"&&Math.abs(y-A.y)<6) return {k,h:"body"};
-      if(d.type==="text"&&x>=A.x-4&&x<=A.x+160&&y>=A.y-18&&y<=A.y+4) return {k,h:"body"};
-      if(B&&(d.type==="trend"||d.type==="ray"||d.type==="fib"||d.type==="measure")&&segDist(x,y,A.x,A.y,B.x,B.y)<6) return {k,h:"body"};
-      if(B&&(d.type==="rect"||d.type==="measure"||d.type==="long")&&x>=Math.min(A.x,B.x)-4&&x<=Math.max(A.x,B.x,A.x+60)+4&&y>=Math.min(A.y,B.y,d.type==="long"?yOf(d.a.p+2*(d.a.p-d.b.p)):1e9)-4&&y<=Math.max(A.y,B.y)+4) return {k,h:"body"};
+  function segDist(px_,py,x1,y1,x2,y2){ const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy; let t=l?((px_-x1)*dx+(py-y1)*dy)/l:0; t=clamp(t,0,1); return Math.hypot(px_-x1-t*dx,py-y1-t*dy); }
+  function hit(x,y,T){ const h=T?24:9, s=T?16:6;
+    const order=st.drawings.map((_,k)=>k).reverse(); if(st.sel>=0) order.unshift(st.sel);                     // the selected one first, so its handles are never covered
+    for(const k of order){ const d=st.drawings[k], A={x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)};
+      if(B&&Math.hypot(x-B.x,y-B.y)<h) return {k,h:"b"}; if(d.type!=="hline"&&Math.hypot(x-A.x,y-A.y)<h) return {k,h:"a"};
+      if(d.type==="hline"&&Math.abs(y-A.y)<s&&x<st.W-L.r) return {k,h:"body"};
+      if(d.type==="text"&&x>=A.x-6&&x<=A.x+160&&y>=A.y-24&&y<=A.y+8) return {k,h:"body"};
+      if(B&&(d.type==="trend"||d.type==="ray"||d.type==="fib")&&segDist(x,y,A.x,A.y,B.x,B.y)<s) return {k,h:"body"};
+      if(B&&(d.type==="rect"||d.type==="long")){ const ys=[A.y,B.y].concat(d.type==="long"?[yOf(3*d.a.p-2*d.b.p)]:[]); if(x>=Math.min(A.x,B.x)-4&&x<=Math.max(A.x,B.x,d.type==="long"?Math.min(A.x,B.x)+90:-1e9)+4&&y>=Math.min(...ys)-4&&y<=Math.max(...ys)+4) return {k,h:"body"}; }
     }
-    return null;
-  }
+    return null; }
 
   /* ---------- interaction ---------- */
   const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
-  const ptAt=(x,y)=>{ const i=iOf(x); return snap(i,pOf(y)); };
-  const ONE=["hline","text"];
-  function finish(d){ st.drawings.push(d); st.sel=st.drawings.length-1; st.pending=null; save(); if(!st.sticky) setTool("cursor"); draw(); }
+  const ptAt=(x,y)=>snap(iOf(x),pOf(y));
+  const ONE=["hline","text"], HINT={trend:"Drag from the start of the line to its end",ray:"Drag along the direction of the ray",hline:"Drag to the price, then let go",rect:"Drag from one corner to the other",fib:"Drag from the start of the move to its end",measure:"Drag from one point to another",long:"Drag from the entry to the stop",text:"Tap where the note goes"};
+  function finish(d){ if(d.type==="measure"){ st.measure=d; st.pending=null; setTool("cursor"); return; } st.drawings.push(d); st.pending=null; pick(st.drawings.length-1); save(); if(!st.sticky) setTool("cursor"); draw(); }
+  const clearCross=()=>{ if(st.cross){ st.cross=null; touchMode(); draw(); } if(st.ev&&!st._evTap){ st._evc=false; pickEvent(null); } };
+  function touchMode(){ cv.style.touchAction=st.full||(st.cross&&st.cross.pin)||st.tool!=="cursor"?"none":"pan-y"; }
+  let hold=0, moved=false, P0=null, vs=[], tap={t:0,x:0,y:0};
+  const pinchBase=()=>{ const [p,q]=[...st.pointers.values()]; st.pinch={d:Math.max(30,Math.hypot(p.x-q.x,p.y-q.y)),n:st.n,i:st.start+((p.x+q.x)/2-L.l)/bw()}; };
+  function showCross(x,y){ st.cross={x:clamp(x,L.l,st.W-L.r-1),y,pin:true}; touchMode(); draw(); }
+
   cv.addEventListener("pointerdown",e=>{
-    cv.focus(); cv.setPointerCapture(e.pointerId); const P=pos(e); st.pointers.set(e.pointerId,P);
-    if(st.pointers.size===2){ const [p1,p2]=[...st.pointers.values()]; st.pinch={d:Math.abs(p1.x-p2.x)||1,n:st.n,start:st.start,cx:(p1.x+p2.x)/2}; st.drag=null; return; }
-    if(P.x>st.W-gexW()) return;
-    if(P.x>st.W-L.r){ st.drag={mode:"yscale",y:P.y,R:[...R]}; st.yMode="manual"; return; }
-    if(st.tool!=="cursor"){
-      const pt=ptAt(P.x,P.y);
-      if(st.tool==="text"){ showText(P,pt); return; }
-      if(ONE.includes(st.tool)){ finish({type:st.tool,a:pt,c:st.color}); return; }
-      if(!st.pending){ st.pending={type:st.tool,a:pt,c:st.color}; st.hover={x:P.x,y:P.y,i:iOf(P.x),pt}; draw(); return; }
-      finish({...st.pending,b:pt}); return;
-    }
-    const h=hit(P.x,P.y);
-    if(h){ st.sel=h.k; const d=st.drawings[h.k]; st.drag={mode:h.h,k:h.k,x:P.x,y:P.y,orig:JSON.parse(JSON.stringify(d))}; draw(); return; }
-    st.sel=-1; st.drag={mode:"pan",x:P.x,y:P.y,start:st.start,R:[...R]}; draw();
-  });
-  cv.addEventListener("pointermove",e=>{
-    const P=pos(e); if(st.pointers.has(e.pointerId)) st.pointers.set(e.pointerId,P);
-    if(st.pinch&&st.pointers.size===2){ const [p1,p2]=[...st.pointers.values()], d=Math.abs(p1.x-p2.x)||1; zoomTo(st.pinch.n*st.pinch.d/d,st.pinch.cx,st.pinch); return; }
-    st.hover={x:P.x,y:P.y,i:iOf(P.x),pt:st.tool!=="cursor"?ptAt(P.x,P.y):null};
-    const g=st.drag;
-    if(g){
-      if(g.mode==="pan"){ st.start=g.start-(P.x-g.x)/bw(); clampStart(); if(st.yMode==="manual"){ const dp=(P.y-g.y)/(mainH()-L.t)*(g.R[1]-g.R[0]); st.yLo=g.R[0]+dp; st.yHi=g.R[1]+dp; } }
-      else if(g.mode==="yscale"){ const f=Math.exp((P.y-g.y)/200), mid=(g.R[0]+g.R[1])/2, half=(g.R[1]-g.R[0])/2*f; st.yLo=mid-half; st.yHi=mid+half; }
-      else { const d=st.drawings[g.k], o=g.orig, pt=ptAt(P.x,P.y);
-        if(g.mode==="a"||g.mode==="b"){ d[g.mode]=pt; }
-        else { const di=iOf(P.x)-iOf(g.x), dp=pOf(P.y)-pOf(g.y); d.a={t:iTime(tIdx(o.a.t)+di),p:o.a.p+dp}; if(o.b) d.b={t:iTime(tIdx(o.b.t)+di),p:o.b.p+dp}; } }
-    }
+    if(e.button>0) return; const T=e.pointerType!=="mouse", P=pos(e); if(st.coarse!==T) st.coarse=T; try{ cv.focus({preventScroll:true}); cv.setPointerCapture(e.pointerId); }catch(x){}
+    st.pointers.set(e.pointerId,P); st.vx=0; st.anim=null; clearTimeout(hold);
+    if(st.pointers.size===2){ st.drag=null; st.pending=null; moved=true; pinchBase(); return; } if(st.pointers.size>2) return;
+    moved=false; P0={...P,t:e.timeStamp}; vs=[[e.timeStamp,P.x]]; if(!st.bars.length||P.x>st.W-gexW()&&gexW()) return;
+    if(lane()&&P.y>=floorY()&&P.y<st.H-TB){ st.drag={mode:"lane"}; return; }
+    if(P.x>st.W-L.r&&(st.full||!T)){ st.drag={mode:"yscale",y:P.y,R:[...R]}; return; }
+    if(P.y>=st.H-TB&&(st.full||!T)){ st.drag={mode:"xscale",x:P.x,n:st.n,end:st.start+st.n}; return; }
+    st.measure=null;
+    if(st.tool!=="cursor"){ const pt=ptAt(P.x,P.y); if(st.pending&&st.pending.wait){ st.pending.b=pt; st.pending.wait=false; st.drag={mode:"draw",second:true}; } else { st.pending={type:st.tool,a:pt,c:st.color}; st.drag={mode:"draw"}; } draw(); return; }
+    if(st.full||!T){ const h=hit(P.x,P.y,T); if(h){ pick(h.k); const d=st.drawings[h.k]; st.drag={mode:h.h,k:h.k,x:P.x,y:P.y,orig:JSON.parse(JSON.stringify(d))}; st.cross=null; draw(); return; } }
+    if(st.sel>=0) pick(-1);
+    if(T&&st.cross&&st.cross.pin){ st.drag={mode:"cross",x:P.x,y:P.y,cx:st.cross.x,cy:st.cross.y}; return; }
+    st.drag={mode:"pan",x:P.x,y:P.y,start:st.start,R:[...R]};
+    if(T) hold=setTimeout(()=>{ if(!moved&&st.drag&&st.drag.mode==="pan"){ showCross(P.x,P.y); st.drag={mode:"cross",x:P.x,y:P.y,cx:P.x,cy:P.y,held:true}; } },240);
     draw();
   });
-  const up=e=>{ st.pointers.delete(e.pointerId); if(st.pointers.size<2) st.pinch=null; if(st.drag&&st.drag.mode!=="pan"&&st.drag.mode!=="yscale") save(); st.drag=null; };
-  cv.addEventListener("pointerup",up); cv.addEventListener("pointercancel",up);
-  cv.addEventListener("pointerleave",()=>{ if(!st.drag){ st.hover=null; draw(); } });
-  cv.addEventListener("dblclick",e=>{ const P=pos(e); if(P.x>st.W-L.r){ st.yMode="auto"; draw(); return; } const h=hit(P.x,P.y); if(h&&st.drawings[h.k].type==="text"){ st.sel=h.k; showText({x:xOf(tIdx(st.drawings[h.k].a.t)),y:yOf(st.drawings[h.k].a.p)},st.drawings[h.k].a,h.k); return; } fit(); });
-  cv.addEventListener("wheel",e=>{ e.preventDefault(); const P=pos(e); if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){ st.start+=(e.deltaX||e.deltaY)/bw()/2; clampStart(); draw(); return; } zoomTo(st.n*Math.exp(e.deltaY*0.0015),P.x); },{passive:false});
-  cv.addEventListener("keydown",e=>{ if((e.key==="Delete"||e.key==="Backspace")&&st.sel>=0){ st.drawings.splice(st.sel,1); st.sel=-1; save(); draw(); e.preventDefault(); } if(e.key==="Escape"){ st.pending=null; setTool("cursor"); draw(); } if(e.key==="ArrowLeft"){ st.start-=st.n*0.1; clampStart(); draw(); } if(e.key==="ArrowRight"){ st.start+=st.n*0.1; clampStart(); draw(); } if(e.key==="+"||e.key==="="){ zoomTo(st.n*0.8,st.W/2); } if(e.key==="-"){ zoomTo(st.n*1.25,st.W/2); } });
-  function showText(P,pt,editK){ textBox.style.left=Math.min(P.x,st.W-220)+"px"; textBox.style.top=Math.max(0,P.y-34)+"px"; textBox.style.display="block"; textBox.value=editK!=null?(st.drawings[editK].text||""):""; textBox.focus();
-    textBox.onkeydown=ev=>{ if(ev.key==="Enter"){ const v=textBox.value.trim(); textBox.style.display="none"; if(editK!=null){ if(v) st.drawings[editK].text=v; else st.drawings.splice(editK,1); save(); draw(); } else if(v) finish({type:"text",a:pt,text:v,c:st.color}); } if(ev.key==="Escape"){ textBox.style.display="none"; } };
-    textBox.onblur=()=>{ textBox.style.display="none"; }; }
-  function clampStart(){ const n=st.bars.length; st.start=Math.max(-st.n*0.8,Math.min(n-st.n*0.2,st.start)); }
-  function zoomTo(n,cx,base){ const b=base||{n:st.n,start:st.start}; const nn=Math.max(15,Math.min(Math.max(30,st.bars.length*1.3),n)); const anchor=b.start+(cx-L.l)/(plotW()/b.n); st.n=nn; st.start=anchor-(cx-L.l)/(plotW()/nn); clampStart(); draw(); }
-  function futurePad(){ if(!st.ind.opts||!st.opts.length||!st.bars.length) return 3; const n=st.bars.length-1, far=Math.max(...st.opts.map(o=>tIdx(o.expT)-n)); return Math.max(3,Math.min(st.W<600?10:90,Math.ceil(far)+4)); }
-  function fit(){ st.n=Math.min(Math.max(30,st.bars.length),st.tf==="1D"?130:st.tf==="1W"?156:160); const pad=futurePad(); st.n=Math.max(st.n,Math.min(st.bars.length,40)+pad); st.start=st.bars.length-st.n+pad; st.yMode="auto"; draw(); }
+  cv.addEventListener("pointermove",e=>{
+    const P=pos(e), T=e.pointerType!=="mouse"; if(st.pointers.has(e.pointerId)) st.pointers.set(e.pointerId,P);
+    if(st.pinch&&st.pointers.size>=2){ const [p,q]=[...st.pointers.values()], d=Math.max(30,Math.hypot(p.x-q.x,p.y-q.y)); st.n=lim(st.pinch.n*st.pinch.d/d); st.start=st.pinch.i-((p.x+q.x)/2-L.l)/bw(); const [a,z]=span(); st.start=clamp(st.start,a,z); draw(); return; }
+    if(!T){ st.cross=st.drag&&st.drag.mode!=="draw"&&st.drag.mode!=="pan"||P.x>st.W-L.r||P.y>st.H-TB?null:{x:P.x,y:P.y}; if(st.pending&&st.pending.wait) st.pending.b=ptAt(P.x,P.y); }
+    const g=st.drag; if(!g){ if(!T) draw(); return; }
+    if(P0&&!moved&&Math.hypot(P.x-P0.x,P.y-P0.y)>(T?6:3)){ moved=true; clearTimeout(hold); if(T&&!st.full&&g.mode==="pan"&&Math.abs(P.y-P0.y)>Math.abs(P.x-P0.x)){ st.drag=null; draw(); return; }   // up or down: that is the page scrolling
+      if(g.mode==="pan"){ g.x=P.x; g.y=P.y; } else if(g.mode==="cross"){ g.x=P.x; g.y=P.y; } }
+    if(!moved&&g.mode!=="draw") return;
+    if(g.mode==="pan"){ let s=g.start-(P.x-g.x)/bw(); const [a,z]=span(), rub=o=>o*0.32; s=s<a?a+rub(s-a):s>z?z+rub(s-z):s; st.start=s; vs.push([e.timeStamp,P.x]); while(vs.length>2&&e.timeStamp-vs[0][0]>90) vs.shift();
+      if(st.yMode==="manual"){ const dp=(P.y-g.y)/(mainH()-L.t)*(g.R[1]-g.R[0]); st.yLo=g.R[0]+dp; st.yHi=g.R[1]+dp; } }
+    else if(g.mode==="cross"){ let x=g.cx+(P.x-g.x); const X=st.W-L.r-2, o=x<L.l+2?x-L.l-2:x>X?x-X:0; if(o){ const [a,z]=span(); st.start=clamp(st.start+o/bw(),a,z); g.x+=o; x-=o; }          // at the edge the days keep coming
+      st.cross.x=x; st.cross.y=clamp(g.cy+(P.y-g.y),L.t,mainH()); }
+    else if(g.mode==="yscale"){ st.yMode="manual"; const f=Math.exp((P.y-g.y)/180), mid=(g.R[0]+g.R[1])/2, half=(g.R[1]-g.R[0])/2*f; st.yLo=mid-half; st.yHi=mid+half; st.onScale&&st.onScale(true); }
+    else if(g.mode==="xscale"){ st.n=lim(g.n*Math.exp((P.x-g.x)/200)); st.start=g.end-st.n; }
+    else if(g.mode==="draw"){ const q=st.pending; if(q){ const pt=ptAt(P.x,P.y); if(ONE.includes(q.type)) q.a=pt; else q.b=pt; } }
+    else if(g.mode!=="lane"){ const d=st.drawings[g.k], o=g.orig, dx=iOf(P.x)-iOf(g.x), dp=pOf(P.y)-pOf(g.y), mv=(p)=>({t:iTime(tIdx(p.t)+dx),p:p.p+dp});
+      if(g.mode==="a"||g.mode==="b"){ const q=mv(o[g.mode]); d[g.mode]=snap(tIdx(q.t),q.p); } else { d.a=mv(o.a); if(o.b) d.b=mv(o.b); } }
+    draw();
+  });
+  function up(e){
+    const T=e.pointerType!=="mouse", P=pos(e), g=st.drag, was=st.pointers.has(e.pointerId); st.pointers.delete(e.pointerId); clearTimeout(hold); if(!was) return;
+    if(st.pinch){ if(st.pointers.size<2){ st.pinch=null; const r=[...st.pointers.values()][0]; if(r){ st.drag={mode:"pan",x:r.x,y:r.y,start:st.start,R:[...R]}; vs=[[e.timeStamp,r.x]]; } } draw(); return; }
+    st.drag=null; if(!g){ draw(); return; }
+    if(g.mode==="lane"){ if(!moved){ const es=evLayout(), o=es.map(q=>({q,d:q.pill?(P.x>=q.x-50?0:99):Math.abs(q.x-P.x)})).sort((a,b)=>a.d-b.d)[0]; st._evTap=true; pickEvent(o&&o.d<24&&st.ev!==o.q.e?o.q.e:null); if(st.ev&&o.q.pill){ const i=evIdx(st.ev), s=Math.min(i-st.n*0.88,span()[1]); if(s>st.start) glide(st.n,s,420); } st.cross=null; touchMode(); st._evTap=!!st.ev; } }
+    else if(g.mode==="draw"){ const q=st.pending; if(q){ if(q.type==="text"){ st.pending=null; showText(P,q.a); } else if(ONE.includes(q.type)) finish(q); else { const far=q.b&&Math.hypot(xOf(tIdx(q.a.t))-xOf(tIdx(q.b.t)),yOf(q.a.p)-yOf(q.b.p))>12; if(far) finish({type:q.type,a:q.a,b:q.b,c:q.c}); else { q.b=null; q.wait=true; } } } }
+    else if(g.mode==="pan"){ const quick=!moved&&e.timeStamp-P0.t<320;
+      if(quick&&T){ const dbl=e.timeStamp-tap.t<320&&Math.hypot(P.x-tap.x,P.y-tap.y)<36; tap={t:dbl?0:e.timeStamp,x:P.x,y:P.y}; if(dbl){ clearCross(); fit(true); } else if(P.y<floorY()&&P.x<st.W-L.r) { st._evTap=false; showCross(P.x,P.y); } }
+      else if(moved&&vs.length>1){ const [t0,x0]=vs[0], [t1,x1]=vs[vs.length-1], v=(x1-x0)/Math.max(1,t1-t0); if(e.timeStamp-t1<60&&Math.abs(v)>0.12) st.vx=clamp(v,-4,4); } }
+    else if(g.mode==="cross"){ if(!moved&&!g.held){ const dbl=e.timeStamp-tap.t<320; tap={t:0,x:0,y:0}; clearCross(); if(dbl) fit(true); } }
+    else if(["a","b","body"].includes(g.mode)&&moved) save();
+    draw(); }
+  cv.addEventListener("pointerup",up);
+  cv.addEventListener("pointercancel",e=>{ st.pointers.delete(e.pointerId); clearTimeout(hold); if(st.pointers.size<2) st.pinch=null; if(st.drag&&st.drag.mode==="draw") st.pending=null; st.drag=null; draw(); });
+  cv.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse"&&!st.drag){ st.cross=null; if(st._evc){ st._evc=false; pickEvent(null); } draw(); } });
+  /* once a gesture is the chart's, the page must not scroll or zoom under it (iPhone decides on the first move) */
+  cv.addEventListener("touchmove",e=>{ const m=st.drag&&st.drag.mode; if(e.cancelable&&(e.touches.length>1||st.full||(m&&(m!=="pan"||moved)))) e.preventDefault(); },{passive:false});
+  for(const t of ["gesturestart","gesturechange","contextmenu"]) cv.addEventListener(t,e=>e.preventDefault());
+  cv.addEventListener("dblclick",e=>{ if(st.coarse) return; const P=pos(e); if(P.x>st.W-L.r){ auto(); return; } const h=hit(P.x,P.y); if(h&&st.drawings[h.k].type==="text"){ pick(h.k); const d=st.drawings[h.k]; showText({x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)},d.a,h.k); return; } fit(true); });
+  cv.addEventListener("wheel",e=>{ e.preventDefault(); st.anim=null; st.vx=0; const P=pos(e); if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)){ const [a,z]=span(); st.start=clamp(st.start+(e.deltaX||e.deltaY)/bw()/2,a,z); draw(); return; } zoomTo(st.n*Math.exp(e.deltaY*0.0015),P.x); },{passive:false});
+  cv.addEventListener("keydown",e=>{ if((e.key==="Delete"||e.key==="Backspace")&&st.sel>=0){ remove(); e.preventDefault(); } if(e.key==="Escape"&&(st.pending||st.tool!=="cursor")){ st.pending=null; setTool("cursor"); draw(); e.stopPropagation(); } const m={ArrowLeft:-.12,ArrowRight:.12}[e.key]; if(m){ const [a,z]=span(); glide(st.n,clamp(st.start+st.n*m,a,z),180); e.preventDefault(); } if(e.key==="+"||e.key==="=") zoomTo(st.n*0.8,st.W/2,true); if(e.key==="-") zoomTo(st.n*1.25,st.W/2,true); });
 
-  function resize(){ const r=wrap.getBoundingClientRect(); st.W=r.width; st.H=r.height; st.dpr=window.devicePixelRatio||1; cv.width=Math.round(st.W*st.dpr); cv.height=Math.round(st.H*st.dpr); draw(); }
+  function showText(P,pt,editK){ textBox.style.left=clamp(P.x,4,Math.max(4,st.W-210))+"px"; textBox.style.top=clamp(P.y-40,4,Math.max(4,st.H-60))+"px"; textBox.style.display="block"; textBox.value=editK!=null?(st.drawings[editK].text||""):""; let done=false;
+    const put=()=>{ if(done) return; done=true; const v=textBox.value.trim(); textBox.style.display="none"; if(editK!=null){ if(v) st.drawings[editK].text=v; else st.drawings.splice(editK,1); save(); draw(); } else if(v) finish({type:"text",a:pt,text:v,c:st.color}); else { setTool("cursor"); draw(); } };
+    textBox.onkeydown=ev=>{ ev.stopPropagation(); if(ev.key==="Enter") put(); if(ev.key==="Escape"){ done=true; textBox.style.display="none"; setTool("cursor"); draw(); } }; textBox.onblur=put; textBox.focus(); }
+  function remove(){ if(st.sel>=0){ st.drawings.splice(st.sel,1); pick(-1); save(); draw(); } }
+  const lim=n=>clamp(n,12,Math.max(30,st.bars.length*1.25));
+  function zoomTo(n,cx,smooth){ const nn=lim(n), anchor=st.start+(cx-L.l)/bw(), [a,z]=[-nn*0.12,st.bars.length-nn*0.32], s=clamp(anchor-(cx-L.l)/(plotW()/nn),a,z); if(smooth) glide(nn,s,220); else { st.n=nn; st.start=s; draw(); } }
+  function auto(){ st.yMode="auto"; st.onScale&&st.onScale(false); draw(); }
+  /* the opening view: about as many bars as stay readable, with room for what is coming (option expiries, a near earnings date) */
+  function home(){ const N=st.bars.length, w=plotW(); let n=Math.min(N,Math.round(w/(narrow()?4.6:7.5))); n=clamp(n,Math.min(N,30),st.tf==="1W"?160:190); let pad=Math.max(2,n*0.03);
+    const far=[]; if(st.ind.opts) for(const o of st.opts) far.push(tIdx(o.expT)-N+1); if(lane()) for(const e of st.events) if(e.next) far.push(evIdx(e)-N+1);
+    for(const f of far) if(f>0) pad=Math.max(pad,Math.min(f+2,n*(narrow()?0.16:0.28))); return {n:n+pad,start:N-n}; }
+  function fit(smooth){ if(!st.bars.length){ draw(); return; } const h=home(); st.yMode="auto"; st.onScale&&st.onScale(false); if(smooth===true) glide(h.n,h.start,360); else { st.n=h.n; st.start=h.start; st.vx=0; st.anim=null; ySnap=true; draw(); } }
+  function axisW(){ ctx.font="500 11px "+FONT; const hi=st.bars.length?Math.max(...st.bars.slice(-400).map(x=>x.h)):100; L.r=Math.ceil(Math.max(46,ctx.measureText(fmt(hi,dec())).width+16))+gexW(); }
+
+  function resize(){ const r=wrap.getBoundingClientRect(); if(!r.width||!r.height){ st.W=st.H=0; return; } const n0=st.W; st.W=r.width; st.H=r.height; st.dpr=Math.min(3,window.devicePixelRatio||1); cv.width=Math.round(st.W*st.dpr); cv.height=Math.round(st.H*st.dpr); axisW();
+    if(st.bars.length&&(!n0||Math.abs(n0-st.W)>40)&&st._home) { const h=home(); st.n=h.n; st.start=h.start; } ySnap=true; if(raf){ cancelAnimationFrame(raf); raf=0; } frame(performance.now()); }
   const ro=new ResizeObserver(resize); ro.observe(wrap);
-  function setTool(t){ st.tool=t; st.pending=null; cv.style.cursor=t==="cursor"?"crosshair":"copy"; st.onTool&&st.onTool(t); }
+  function setTool(t){ st.tool=t; if(t!==(st.pending&&st.pending.type)) st.pending=null; if(t!=="cursor"){ st.cross=null; st.measure=null; pick(-1); } touchMode(); cv.style.cursor=t==="cursor"?"crosshair":"copy"; st.onTool&&st.onTool(t,HINT[t]||""); draw(); }
+  const atHome=()=>st.bars.length&&st.start+st.n>=st.bars.length-1;
 
   return {
-    setData(sym,tf,bars,msg){ const symChanged=sym!==st.sym; st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(symChanged) load(); fit(); resize(); },
-    setMsg(m){ st.msg=m; st.bars=[]; draw(); },
-    setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot,g.flip,g.regime]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; draw(); }, setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; fit(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
-    setInd(k,v){ st.ind[k]=v; if(k==="opts") fit(); else draw(); }, ind:()=>({...st.ind}),
+    /* new prices for the same chart keep the view where it is; a new stock or time frame opens at the default view */
+    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.measure=null; touchMode(); if(!same) pickEvent(null); }
+      axisW(); if(same){ if(end&&!st.drag&&!st.pinch) st.start+=st.bars.length-n0; draw(); return; } st.cross=null; fit(); st._home=true; if(!st.W) resize(); },
+    setMsg(m){ st.msg=m; st.bars=[]; st.cross=null; draw(); },
+    setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot,g.flip,g.regime]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; axisW(); draw(); },
+    setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; if(atHome()) fit(); else draw(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
+    /* earnings: [{t, d, when, next, move, ...}] oldest first; move = the stock's day after the report, in % */
+    setEvents(ev){ const k=JSON.stringify(ev||[]); if(k===st._evKey) return; const near=atHome()&&!st.drag; st._evKey=k; st.events=ev||[]; pickEvent(null); if(near&&st.bars.length) fit(); else draw(); }, events:()=>st.events,
+    setInd(k,v){ st.ind[k]=v; if(k==="gexbars") axisW(); if(k==="opts"&&atHome()) fit(); else draw(); }, ind:()=>({...st.ind}),
+    setFull(v){ st.full=!!v; if(!v){ if(st.tool!=="cursor") setTool("cursor"); pick(-1); st.measure=null; auto(); } touchMode(); }, auto,
     setTool, tool:()=>st.tool, setColor(c){ st.color=c; if(st.sel>=0){ st.drawings[st.sel].c=c; save(); draw(); } },
-    setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; },
-    deleteSelected(){ if(st.sel>=0){ st.drawings.splice(st.sel,1); st.sel=-1; save(); draw(); } },
-    clearDrawings(){ st.drawings=[]; st.sel=-1; save(); draw(); }, count:()=>st.drawings.length,
-    undo(){ if(st.drawings.length){ st.drawings.pop(); st.sel=-1; save(); draw(); } },
-    fit, redraw:draw, resize, onTool(f){ st.onTool=f; }, onChange(f){ st.onChange=f; }, zoom(f){ zoomTo(st.n*f,st.W/2); }
+    setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; }, deselect(){ pick(-1); draw(); },
+    deleteSelected:remove, clearDrawings(){ st.drawings=[]; pick(-1); st.measure=null; save(); draw(); }, count:()=>st.drawings.length,
+    undo(){ if(st.measure){ st.measure=null; draw(); } else if(st.drawings.length){ st.drawings.pop(); pick(-1); save(); draw(); } },
+    crossOff:clearCross, closeEvent(){ st._evTap=false; st._evc=false; pickEvent(null); },
+    fit(){ fit(true); }, redraw(){ st._C=null; draw(); }, resize, onTool(f){ st.onTool=f; }, onChange(f){ st.onChange=f; }, onRead(f){ st.onRead=f; st._rk=null; }, onEvent(f){ st.onEvent=f; }, onSelect(f){ st.onSelect=f; }, onScale(f){ st.onScale=f; },
+    zoom(f){ zoomTo(st.n*f,st.W/2,true); }, _st:st, _geo:{xOf,yOf,iOf,pOf,mainH,floorY,evLayout,R:()=>R}
   };
+};
+
+/* the stock's move on a report: after the close it shows the next day, before the open the same day */
+window.PXChart.earnMove=function(daily,e){ if(!daily||daily.length<3) return null; const day=x=>new Date(x.t).toISOString().slice(0,10); let k=daily.findIndex(x=>day(x)>=e.d); if(k<0) return null; const on=day(daily[k])===e.d;
+  if(e.when==="bmo"||!on) { const p=daily[k-1]; return p?(daily[k].c/p.c-1)*100:null; } const q=daily[k+1]; return q?(q.c/daily[k].c-1)*100:null; };
+
+/* ================= the chart's controls: the price line on top, the settings sheet, full screen with its drawing dock, the earnings card =================
+   o: {chart, box, groups:[[title,[[key,label,note]]]], state:{key:bool}, extra: HTML for the bottom of the sheet, head:()=>HTML of the title in full screen} */
+window.PXChartUI=function(o){
+  const chart=o.chart, box=o.box, q=s=>box.querySelector(s), wrap=q(".cwrap"), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const svg=(d,x)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${x||""}</svg>`, dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.9"/>`;
+  const IC={cursor:svg('<path d="M12 3v18M3 12h18M12 3l-2.4 2.6M12 3l2.4 2.6M12 21l-2.4-2.6M12 21l2.4-2.6M3 12l2.6-2.4M3 12l2.6 2.4M21 12l-2.6-2.4M21 12l-2.6 2.4"/>'),measure:svg('<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M12 16.5v-9M9 10.2l3-3 3 3"/>'),
+    trend:svg('<path d="M6.4 17.6L17.6 6.4"/>',dot(5,19)+dot(19,5)),ray:svg('<path d="M6.4 17.7L21 4.5"/>',dot(5,19)+dot(12.4,12.2)),hline:svg('<path d="M3 12h7M14 12h7"/>',dot(12,12)),rect:svg('<rect x="5" y="7" width="14" height="10" rx="1"/>',dot(5,17)+dot(19,7)),
+    fib:svg('<path d="M4 5h16M4 10h16M4 14h16M4 19h16"/>'),long:svg('<path d="M4 12h16M4 4.5h16v7.5H4z"/><path d="M4 12h16v6H4z" stroke-dasharray="2.5 2.5"/>'),text:svg('<path d="M5 6V5h14v1M12 5v14M9.5 19h5"/>'),undo:svg('<path d="M8 5L4 9l4 4"/><path d="M4 9h9.5a5.5 5.5 0 010 11H9"/>'),
+    trash:svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5"/>'),magnet:svg('<path d="M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4"/>'),reset:svg('<path d="M4 12a8 8 0 108-8 8.6 8.6 0 00-6 2.5L4 8.5"/><path d="M4 4v4.5h4.5"/>')};
+  const TOOLS=[["cursor","Move"],["measure","Measure"],["trend","Line"],["hline","Level"],["rect","Zone"],["fib","Fibonacci"],["long","Risk"],["ray","Ray"],["text","Note"]], COLS=["#3B8BFF","#E08A3C","#30B862","#E5483D","#A86BE0","#8E8E93"];
+  const read=q(".cread"), dock=q(".cdock"), num=(v,d)=>v==null||!isFinite(v)?"--":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}), big=v=>v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(Math.round(v||0));
+  const hint=document.createElement("div"); hint.className="chint"; hint.hidden=true; const card=document.createElement("div"); card.className="cevt"; card.hidden=true; const autoB=document.createElement("button"); autoB.className="cauto"; autoB.textContent="Auto"; autoB.hidden=true; autoB.title="Fit the prices again"; wrap.append(hint,card,autoB);
+
+  /* the line above the chart: the bar under the crosshair, or the latest one */
+  chart.onRead(r=>{ if(!r){ read.innerHTML=""; return; } const b=r.bar, ch=r.prev?(b.c/r.prev.c-1)*100:0, d=new Date(b.t), y=d.getUTCFullYear(), z=r.dec>1&&b.c>=1000?1:r.dec, up=ch>=0;
+    const ds=r.intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:y===new Date().getFullYear()?undefined:"2-digit",timeZone:"UTC"});
+    read.innerHTML=`<b>${esc(ds)}</b>${[["O",b.o],["H",b.h],["L",b.l],["C",b.c]].map(([k,v])=>`<span>${k}<i>${num(v,z)}</i></span>`).join("")}${b.v?`<span class="cv">Vol<i>${big(b.v)}</i></span>`:""}<b class="${up?"up":"dn"}">${up?"+":"−"}${num(Math.abs(ch),2)}%</b>`; read.classList.toggle("on",r.on); });
+
+  /* earnings card */
+  const WHEN={amc:"after the close",bmo:"before the open"}, long=t=>new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:new Date(t).getUTCFullYear()===new Date().getFullYear()?undefined:"numeric",timeZone:"UTC"});
+  chart.onEvent(e=>{ card.hidden=!e; if(!e) return; const pc=(v,n=1)=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(n)}%`, rows=[], past=chart.events().filter(x=>!x.next&&x.move!=null).slice(-8);
+    if(e.next){ const n=Math.max(0,Math.round((e.t-Date.now())/864e5)); rows.push(["In",n===0?"today":n===1?"1 day":n+" days"]); if(past.length>1) rows.push([`Average move, last ${past.length}`,"±"+(past.reduce((a,x)=>a+Math.abs(x.move),0)/past.length).toFixed(1)+"%"]); }
+    else { rows.push(["Stock after it",e.move==null?"not known yet":`<b class="${e.move>=0?"up":"dn"}">${pc(e.move)}</b>`]); if(e.eps!=null) rows.push(["Earnings a share",`$${(+e.eps).toFixed(2)}${e.est!=null?`, expected $${(+e.est).toFixed(2)}`:""}`]); if(e.rev!=null) rows.push(["Revenue",`$${e.rev>=10?(+e.rev).toFixed(1):(+e.rev).toFixed(2)}B${e.yoy!=null?`, ${pc(e.yoy)} on the year`:""}`]); }
+    card.innerHTML=`<div class="ceh"><b>${e.next?"Next earnings":"Earnings"}</b><span>${esc(long(e.t))}${WHEN[e.when]?", "+WHEN[e.when]:""}</span><button aria-label="Close">×</button></div>${rows.map(r=>`<div class="cer"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}`; });
+  card.addEventListener("click",e=>{ if(e.target.closest("button")){ chart.closeEvent(); chart.crossOff(); } });
+
+  /* the drawing dock (full screen only); a selected drawing swaps the tools for its own colours and delete */
+  let sel=null, clr=0;
+  function paintDock(){ const t=chart.tool();
+    dock.innerHTML=sel?`<div class="cselb">${COLS.map(c=>`<button class="csw${(sel.c||"")===c?" on":""}" data-c="${c}" style="--c:${c}" aria-label="Colour"></button>`).join("")}<button class="cdel" data-act="del">${IC.trash}<small>Delete</small></button><button data-act="done" class="cok"><small>Done</small></button></div>`
+      :TOOLS.map(([k,n])=>`<button data-tool="${k}" class="${k===t?"on":""}" title="${n}">${IC[k]}<small>${n}</small></button>`).join("")+`<i class="cdv"></i><button data-act="mag" class="${chart._st.magnet?"on":""}" title="Snap to open, high, low and close">${IC.magnet}<small>Magnet</small></button><button data-act="undo">${IC.undo}<small>Undo</small></button><button data-act="clear">${IC.trash}<small>${clr?"Sure?":"Clear"}</small></button><button data-act="fit">${IC.reset}<small>Reset</small></button>`; }
+  dock.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const a=b.dataset.act, x=dock.scrollLeft; if(b.dataset.tool) chart.setTool(b.dataset.tool); if(b.dataset.c){ chart.setColor(b.dataset.c); if(sel) sel.c=b.dataset.c; }
+    if(a==="del") chart.deleteSelected(); if(a==="done") chart.deselect(); if(a==="mag") chart.setMagnet(!chart._st.magnet); if(a==="undo") chart.undo(); if(a==="fit") chart.fit(); if(a==="clear"){ if(clr){ clearTimeout(clr); clr=0; chart.clearDrawings(); } else if(chart.count()) clr=setTimeout(()=>{ clr=0; paintDock(); },2500); } paintDock(); dock.scrollLeft=x; });
+  chart.onTool((t,h)=>{ hint.textContent=h; hint.hidden=t==="cursor"; const x=dock.scrollLeft; paintDock(); dock.scrollLeft=x; }); chart.onSelect(d=>{ if(!!d===!!sel&&d===sel) return; sel=d; paintDock(); }); chart.onScale(m=>{ autoB.hidden=!m; }); autoB.addEventListener("click",()=>chart.auto()); paintDock();
+
+  /* settings sheet */
+  const sheet=o.sheet, veil=document.createElement("div"); veil.className="cveil"; veil.hidden=true;
+  sheet.innerHTML=`<div class="csg"></div><div class="csh"><b>Chart settings</b><button data-close>Done</button></div>`+o.groups.map(([t,L])=>`<h4>${esc(t)}</h4><div class="csl">${L.map(([k,n,s])=>`<label><span>${esc(n)}${s?`<small>${esc(s)}</small>`:""}</span><input type="checkbox" role="switch" data-ind="${k}" ${o.state[k]?"checked":""}></label>`).join("")}</div>`).join("")+(o.extra||"");
+  const close=()=>{ sheet.classList.remove("show"); veil.classList.remove("show"); setTimeout(()=>{ if(!sheet.classList.contains("show")){ sheet.hidden=true; veil.hidden=true; } },240); };
+  const open=()=>{ const host=document.fullscreenElement?box:document.body; host.append(veil,sheet); sheet.hidden=false; veil.hidden=false; void sheet.offsetWidth; const r=q("#indBtn").getBoundingClientRect(); sheet.style.setProperty("--r",Math.max(12,innerWidth-r.right)+"px"); sheet.style.setProperty("--t",Math.min(r.bottom+8,innerHeight-340)+"px"); sheet.classList.add("show"); veil.classList.add("show"); };
+  q("#indBtn").addEventListener("click",()=>sheet.classList.contains("show")?close():open()); veil.addEventListener("click",close); sheet.addEventListener("click",e=>{ if(e.target.closest("[data-close]")) close(); });
+  { let y0=null; sheet.addEventListener("touchstart",e=>{ y0=sheet.scrollTop<=0&&e.target.closest(".csg,.csh")?e.touches[0].clientY:null; },{passive:true}); sheet.addEventListener("touchend",e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>50) close(); y0=null; },{passive:true}); }
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.contains("show")){ close(); e.stopPropagation(); } },true);
+
+  return { full(on){ box.classList.toggle("isfull",on); chart.setFull(on); if(on&&o.head) q(".cttl").innerHTML=o.head(); close(); setTimeout(()=>chart.resize(),60); }, head(){ if(box.classList.contains("isfull")&&o.head) q(".cttl").innerHTML=o.head(); }, close };
 };
 })();

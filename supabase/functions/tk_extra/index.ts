@@ -3,6 +3,8 @@
 // shape of the engine's /charts/<TICKER>.json files (d, o, h, l, c, v arrays), from Yahoo: 1 year of daily bars and
 // 5 years of weekly. The page asks for bars only when the engine's chart file is missing or more than two sessions old
 // (the daily run refreshes chart files in rotation; AXP's had stopped at 9 Nov).
+// POST {symbol, kind:"earn"} -> {rows:[{d, at, when, eps, est}]}: past earnings reports for the chart, newest last (28 Dec 2026). The date and minute
+// come from the company's own filings at the SEC (8-K, item 2.02), earnings per share and what was expected from Finnhub (the last four reports).
 // Phoenix's news.json only covers the names its engine follows, so a stock page for anything else (AXP, DELL, ALAB...)
 // had no headlines. This asks Finnhub's company-news endpoint (same key as the 5-minute quote lane) for the last
 // 3 days and returns them in the shape of the web/news/<TICKER>.json files: {asof, ticker, items:[{h, src, url, t, tags}]}.
@@ -40,6 +42,35 @@ async function bars(sym: string) {
   } catch (e) { return { error: String((e as Error).message) }; }
 }
 
+/* Which 8-K was the earnings report? Item 2.02 also covers other results, such as Tesla's delivery numbers two days after the quarter. So each report is
+   matched to its quarter: the last one filed at least a week after the quarter ended and no later than the 10-Q or 10-K for it. */
+const SEC_UA = { "User-Agent": Deno.env.get("SEC_IDENTITY") || "Phoenix Research gabriel@example.com" };
+const plus = (d: string, n: number) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+export function pickReports(f: { form: string[]; items: string[]; filingDate: string[]; reportDate: string[]; acceptanceDateTime: string[] }) {
+  const k8: { d: string; at: string }[] = [], per: { end: string; filed: string }[] = [];
+  f.form.forEach((form, i) => {
+    if (form === "8-K" && /(^|,)2\.02(,|$)/.test(f.items[i] || "")) k8.push({ d: f.filingDate[i], at: f.acceptanceDateTime[i] });
+    if ((form === "10-Q" || form === "10-K") && f.reportDate[i]) per.push({ end: f.reportDate[i], filed: f.filingDate[i] });
+  });
+  k8.sort((a, b) => a.at.localeCompare(b.at)); per.sort((a, b) => a.end.localeCompare(b.end)); if (!per.length) return [];
+  const out: { d: string; at: string; end: string }[] = [];
+  for (const p of per) { const c = k8.filter((x) => x.d >= plus(p.end, 7) && x.d <= plus(p.filed, 1)).pop(); if (c) out.push({ ...c, end: p.end }); }
+  const last = per[per.length - 1], next = plus(last.end, 91), c = k8.find((x) => x.d > last.filed && x.d >= plus(next, 5)); if (c) out.push({ ...c, end: next });       // reported, but the 10-Q isn't filed yet
+  return out.filter((x, i) => !i || x.at !== out[i - 1].at);
+}
+const hourNY = (at: string) => { const [h, m] = new Date(at).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).split(":").map(Number), t = h * 60 + m; return t < 570 ? "bmo" : t >= 960 ? "amc" : ""; };
+const earnCache = new Map<string, { at: number; v: unknown }>();
+async function earn(sym: string, db: ReturnType<typeof createClient>) {
+  const hit = earnCache.get(sym); if (hit && Date.now() - hit.at < 12 * 3600e3) return hit.v;
+  const tk = sym.replace(".", "-"), { data } = await db.from("sec_cik").select("cik").in("ticker", [tk, sym]).limit(1), cik = data?.[0]?.cik; if (!cik) return { rows: [], note: "no SEC number for " + sym };
+  const r = await fetch(`https://data.sec.gov/submissions/CIK${String(cik).padStart(10, "0")}.json`, { headers: SEC_UA }); if (!r.ok) return { rows: [], error: "SEC HTTP " + r.status };
+  const rows: Record<string, unknown>[] = pickReports((await r.json()).filings.recent).slice(-24).map((x) => ({ d: x.d, at: Date.parse(x.at), when: hourNY(x.at), end: x.end }));
+  try { const key = Deno.env.get("FINNHUB_API_KEY"), q = key ? await fetch(`https://finnhub.io/api/v1/stock/earnings?symbol=${encodeURIComponent(sym.replace("-", "."))}&token=${key}`) : null;
+    if (q?.ok) for (const e of (await q.json()) as { actual: number | null; estimate: number | null; period: string }[]) { const m = rows.map((x) => ({ x, gap: Math.abs(Date.parse(String(x.end)) - Date.parse(e.period)) / 864e5 })).sort((a, b) => a.gap - b.gap)[0]; if (m && m.gap <= 40) { m.x.eps = e.actual; m.x.est = e.estimate; } }
+  } catch { /* the dates matter more than the estimate */ }
+  const v = { asof: new Date().toISOString(), ticker: sym, rows, source: "SEC filings; EPS from Finnhub" }; if (rows.length) earnCache.set(sym, { at: Date.now(), v }); return v;
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   const auth = req.headers.get("Authorization") || "";
@@ -56,6 +87,7 @@ Deno.serve(async (req) => {
   const sym = String(body.symbol || "").toUpperCase().replace(/[^A-Z.\-]/g, "").slice(0, 12);
   if (!sym) return out({ error: "symbol missing" }, 400);
   if (body.kind === "bars") return out(await bars(sym));
+  if (body.kind === "earn") try { return out(await earn(sym, createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } }))); } catch (e) { return out({ rows: [], error: String((e as Error).message) }); }
   const hit = cache.get(sym); if (hit && Date.now() - hit.at < 15 * 60e3) return out(hit.v);
 
   const key = Deno.env.get("FINNHUB_API_KEY"); if (!key) return out({ error: "news source not configured" }, 500);

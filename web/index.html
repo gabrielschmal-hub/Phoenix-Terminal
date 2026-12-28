@@ -119,19 +119,10 @@ input[type=range]{width:100%;accent-color:var(--gold);padding:0;border:0;backgro
 .checks div{font:12px var(--sans);padding:3px 0}
 /* chart */
 .chartbox{display:flex;flex-direction:column}
-.ctools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border-bottom:1px solid var(--line)}
-.ctools .seg button{min-height:32px;padding:0 9px}
-.ctools .sw{width:22px;height:22px;min-height:22px;border-radius:50%;padding:0;border:2px solid transparent}
-.ctools .sw.on{border-color:var(--ink)}
 .cwrap{position:relative;height:clamp(380px,62vh,760px)}
 .chartbox.max{position:fixed;inset:0;z-index:60;border-radius:0;padding-top:env(safe-area-inset-top)}
 .chartbox.max .cwrap,.chartbox:fullscreen .cwrap{flex:1;height:auto}
 .chartbox:fullscreen{background:var(--card);border-radius:0}
-.indMenu[hidden]{display:none}
-.indMenu{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;border-bottom:1px solid var(--line);font:12.5px var(--mono)}
-.indMenu label{display:flex;gap:6px;align-items:center;min-height:30px}
-.indMenu input{min-height:0;width:16px;height:16px;accent-color:var(--gold)}
-/* phoenix tab */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;padding:12px}
 .tcard{border:1px solid var(--line2);border-radius:12px;padding:12px;background:var(--card2)}
 .tcard h4{margin:0 0 6px;font:700 17px var(--serif);display:flex;justify-content:space-between;gap:8px}
@@ -150,11 +141,9 @@ input[type=range]{width:100%;accent-color:var(--gold);padding:0;border:0;backgro
 .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .gtable td{text-align:left;font-size:12.5px}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr)}.rail{border-right:0;border-bottom:1px solid var(--line)}.wl{flex-direction:row;overflow-x:auto}.wl button{grid-template-columns:auto auto;min-width:118px}.wl button .chg{display:none}.ana{border-left:0;border-top:1px solid var(--line)}.recent{display:none}}
-@media(max-width:700px){.ctools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.ctools>*{flex:none}}
 @media(max-width:600px){main{padding:10px}.quote h1{font-size:28px}.qf b{font-size:14px}.chain{max-height:460px}td{font-size:12px;padding:5px 4px}.hide-s{display:none}}
 @media(prefers-reduced-motion:no-preference){.panel{transition:border-color .2s}}
 
-.ctools[hidden]{display:none}
 .ana .kv,.fsAna .kv{gap:2px 8px;align-items:baseline;flex-wrap:wrap;line-height:1.35}.ana .kv>:first-child,.fsAna .kv>:first-child{flex:1 1 auto}.ana .kv>:last-child:not(:first-child),.fsAna .kv>:last-child:not(:first-child){margin-left:auto;text-align:right;white-space:normal}
 .ana .lbl,.fsAna .lbl{line-height:1.4;white-space:normal;overflow-wrap:anywhere}
 /* ===== layout v4 (overrides) ===== */
@@ -199,9 +188,6 @@ h1 .tlogo{width:26px;height:26px;border-radius:6px;vertical-align:-4px;margin-ri
 main{padding:12px 14px;gap:10px}
 .quote h1{font-size:30px}.qf b{font-size:15px}
 .tabsec{display:flex;flex-direction:column;gap:10px}
-.ctools{padding:6px 8px;gap:5px}
-.ctools .sp{flex:1}
-.ctools .icons button{min-width:34px;padding:0 6px;font-size:14px}
 .cbody{position:relative;display:flex;min-height:0}
 .cwrap{flex:1}
 .fsAna{width:280px;flex:none;overflow-y:auto;border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
@@ -448,7 +434,7 @@ details.ordmore{margin-top:6px}details.ordmore>summary{cursor:pointer;font:12.5p
   main{padding:8px 10px}
   .topnav{gap:6px}.topnav #anaBtn{display:none}.topnav .badge{font-size:11px;padding:2px 7px}
   .quote{gap:6px 14px}.quote h1{font-size:26px;width:100%}.qf b{font-size:14px}.qf span{font-size:11.5px}
-  .cwrap{height:clamp(300px,56vh,520px)}
+  .cwrap{height:clamp(340px,56vh,540px)}
   .ordg{grid-template-columns:repeat(2,minmax(0,1fr))}.steps>div{flex:1 1 auto}
   .pxv{padding:8px 10px}.pxv>span{font-size:13.5px}
   .panel{border-radius:12px}.brief h2{font-size:21px}
@@ -511,7 +497,7 @@ select,input{background:var(--card);border:1px solid var(--line2);border-radius:
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accentT);outline-offset:1px}
 /* the one filled control: the primary action */
 .review,#buildBtn,.revsend{background:var(--accent);color:#fff;font-weight:600}
-.qb.buy,.qb.sell,#fsBtn,.send{background:var(--fill);color:var(--ink);border:0}.qb.buy{color:var(--green)}.qb.sell{color:var(--red)}
+.qb.buy,.qb.sell,.send{background:var(--fill);color:var(--ink);border:0}.qb.buy{color:var(--green)}.qb.sell{color:var(--red)}
 .qb{border-radius:var(--r-ctl);min-height:36px;padding:0 18px}
 /* surfaces: white cards on a warm page, no borders */
 .panel,.card,.tcard,.rcard,.fcard2,.mme-graph,.tile,.ordp,.ocard,.pf-cm,.pf-m,.pf-per>div,.lock,.sheet{background:var(--card);border:0;border-radius:var(--r-card);box-shadow:var(--shadow)}
@@ -788,7 +774,6 @@ main i.tlogo:not(h1 i.tlogo){font-size:9.5px;line-height:20px}
 .pfacct>p.mut{margin:10px 0 4px!important}
 html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
 .chartbox.max{z-index:95!important;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:var(--card)}
-.chartbox.max .ctools{flex-wrap:wrap;padding:8px 10px!important}
 @media(max-width:700px){ .sm-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px} .sm-stat{border-left:0!important;padding:0 8px 0 0!important} }
 /* ===== v21 · Quiet status, one-row chart toolbar, readable Mission Control ===== */
 .badge{display:inline-flex!important;align-items:center;gap:7px;border:0!important;background:var(--fill)!important;color:var(--ink)!important;font:500 13px var(--sans)!important;letter-spacing:0!important;text-transform:none!important;padding:6px 12px!important;border-radius:999px;white-space:nowrap}
@@ -797,23 +782,6 @@ html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
 .badge.b-live::before{background:var(--green);box-shadow:0 0 0 3px rgba(31,143,78,.16)}
 .badge.b-warn::before{background:#E8A33D}
 .badge.b-bad::before{background:var(--red)}
-.drawWrap{position:relative;display:inline-flex}
-#drawBtn{display:none;align-items:center;gap:6px}
-#drawBtn #drawIc{min-width:14px;text-align:center}
-#drawBtn.act{color:var(--accent)}
-#toolSeg .tl2{display:none}
-@media(max-width:1500px){
-  #drawBtn{display:inline-flex}
-  .drawWrap>#toolSeg{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:40;flex-direction:column;align-items:stretch;gap:1px;background:var(--card)!important;border:0!important;box-shadow:0 10px 32px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.08);border-radius:14px;padding:6px;min-width:210px}
-  .drawWrap.open>#toolSeg{display:flex;animation:pxPop .2s var(--eOut)}
-  #toolSeg>button{display:flex!important;align-items:center;gap:12px;justify-content:flex-start;border:0!important;border-radius:9px!important;height:36px;padding:0 10px!important;font:500 14px var(--sans);background:transparent}
-  #toolSeg>button .ti{width:20px;text-align:center;color:var(--inkLight)}
-  #toolSeg>button .tl2{display:inline}
-  #toolSeg>button.on{background:var(--accentT)!important;color:var(--accent)}
-  #toolSeg>button.on .ti{color:var(--accent)}
-  #fsBtn .hide-s{display:none}
-}
-@media(hover:hover){#toolSeg>button:not(.on):hover{background:var(--fill)}}
 .today{margin:14px 0 2px;border-top:1px solid var(--line);padding-top:10px}
 .today .kick{margin:0 0 4px!important}
 .today ul{list-style:none;margin:0;padding:0}
@@ -1247,6 +1215,38 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .erel .ed .tlogo{width:18px!important;height:18px!important;border-radius:5px!important;flex:none;font-size:8px!important;line-height:18px!important}
 @media(hover:hover){ .erel.etk:hover .ed{color:var(--accent)} }
 .kv b.amber{color:var(--amber)}
+/* ===== the chart, second version (28 Dec 2026): one bar, one price line, the canvas, and a drawing dock that only exists in full screen ===== */
+.chbar{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}.cfs{display:none!important}
+.ctf{flex:1 1 auto;max-width:330px;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:0!important;background:var(--fill);border-radius:11px!important;padding:2px;overflow:visible!important;margin-right:auto}
+.ctf button{min-height:32px;padding:0;border-radius:9px!important;font:600 13px var(--sans);color:var(--inkLight);background:none}:root[data-theme=dark] .ctf button.on,:root[data-theme=dark] .cdock button.on:not(.csw){background:#636366!important}
+.cib{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;display:grid;place-items:center;background:var(--fill)}.cib svg{width:19px;height:19px}
+.cread{display:flex;align-items:baseline;gap:4px 14px;padding:0 14px 6px;min-height:24px;font:500 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}.cread b{font-weight:600}.cread span{color:var(--inkFade)}.cread i{font-style:normal;color:var(--ink);margin-left:4px}.cread b:last-child{margin-left:2px}
+.cwrap{overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.chartbox .fsAna{overflow:auto}
+.chint{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font:500 13px/1.2 var(--sans);white-space:nowrap}
+.cauto{position:absolute;right:6px;bottom:54px;z-index:2;min-height:28px;padding:0 11px;font:600 12px var(--sans);background:var(--ink);color:var(--bg)}
+.cevt{position:absolute;left:10px;bottom:56px;z-index:3;width:min(300px,calc(100% - 84px));box-sizing:border-box;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--card2) 88%,transparent);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 6px 24px rgba(0,0,0,.18);font-size:13.5px}.cevt[hidden],.chint[hidden],.cauto[hidden]{display:none}
+.ceh{position:relative;padding-right:30px;margin-bottom:6px}.ceh b{display:block;font:600 15px/1.3 var(--sans)}.ceh span{color:var(--inkLight)}.ceh button{position:absolute;right:-8px;top:-8px;width:34px;height:34px;min-height:34px;padding:0;background:none;font:400 21px/1 var(--sans);color:var(--inkLight)}
+.cer{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line)}.cer span:first-child{color:var(--inkLight)}.cer span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cdock{display:none}
+.chartbox.isfull .cfs{display:grid!important}.chartbox.isfull #fsBtn{display:none}.chartbox.isfull .cttl{display:flex!important;align-items:baseline;gap:8px;font:500 15px var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}.chartbox.isfull .cttl b{font:700 17px var(--disp)}
+.chartbox.isfull .chbar{gap:10px}.chartbox.isfull .ctf{margin-left:8px}
+.chartbox.isfull .cdock{display:flex;flex-direction:column;gap:2px;flex:none;width:64px;padding:4px 4px 10px 8px;overflow:auto;scrollbar-width:none;touch-action:pan-y}.cdock::-webkit-scrollbar{display:none}
+.cdock button{flex:none;display:grid;justify-items:center;align-content:center;gap:3px;min-height:50px;padding:0 4px;border-radius:11px;background:none;color:var(--inkMed)}.cdock button svg{width:21px;height:21px}.cdock small{font:500 10.5px/1.1 var(--sans);color:inherit}.cdock button.on{background:var(--fill)!important;box-shadow:none!important}.cdock .cdv{flex:none;height:1px;margin:5px 10px;background:var(--line)}
+.cselb{display:contents}.cdock .csw{min-height:40px}.cdock .csw::before{content:"";width:24px;height:24px;border-radius:50%;background:var(--c)}.cdock .csw.on{background:none!important}.cdock .csw.on::before{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--c)}.cdock .cdel{color:var(--red)}.cdock .cok small{font:600 14px var(--sans);color:var(--accent)}
+@media(max-width:700px){
+  .ctf{max-width:none}.cread{justify-content:space-between;gap:4px 6px;font-size:12px;padding:0 13px 6px;letter-spacing:-.01em}.cread .cv{display:none}.cread i{margin-left:3px}
+  .chartbox.isfull .chbar{flex-wrap:wrap;gap:8px 6px;padding:8px 10px}.chartbox.isfull .fstrade{gap:6px}.chartbox.isfull .fstrade .qb{padding:0 13px}.chartbox.isfull .cttl{flex:1 1 0;min-width:0;overflow:hidden;gap:6px;font-size:14px}.chartbox.isfull .cttl b{font-size:16px}.chartbox.isfull .cttl{margin-right:auto}.chartbox.isfull .ctf{order:9;flex-basis:100%;margin:0}.chartbox.isfull #fsAnaBtn{display:none!important}
+  .chartbox.isfull .cbody{flex-direction:column}.chartbox.isfull .cdock{order:2;flex-direction:row;width:auto;padding:6px 8px;border-top:1px solid var(--line);touch-action:pan-x}.cdock button{min-width:60px}.cdock .cdv{width:1px;height:auto;margin:10px 4px}
+  .cselb{display:flex;align-items:center;justify-content:space-between;width:100%}.cdock .csw{min-width:44px}
+}
+.cveil{position:fixed;inset:0;z-index:198;background:rgba(0,0,0,.32);opacity:0;transition:opacity .22s}.cveil.show{opacity:1}
+.csheet{position:fixed;z-index:199;right:var(--r,16px);top:var(--t,80px);width:340px;max-height:min(640px,calc(100dvh - var(--t,80px) - 16px));overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;box-sizing:border-box;border-radius:18px;background:var(--bg);box-shadow:0 14px 48px rgba(0,0,0,.28);opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.3,1)}:root[data-theme=dark] .csheet{background:#161618}.csheet.show{opacity:1;transform:none}.csheet[hidden],.cveil[hidden]{display:none}
+.csg{display:none}.csh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -16px;padding:14px 16px 8px;background:inherit;font:600 17px var(--disp)}.csh button{background:none;padding:0 2px;color:var(--accent);font:600 15px var(--sans)}
+.csheet h4{margin:14px 0 6px 4px;font:600 13px var(--sans);color:var(--inkLight)}.csl{border-radius:14px;background:var(--card);padding:0 14px}.csl>*{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px;border-top:1px solid var(--line);font-size:14.5px}.csl>*:first-child{border-top:0}.csl small{display:block;font-size:12.5px;color:var(--inkLight)}.csl select{max-width:170px;min-height:34px;font-size:14px}
+.csl input[role=switch]{appearance:none;-webkit-appearance:none;flex:none;width:46px;height:28px;min-height:28px;margin:0;padding:0;border:0;border-radius:999px;background:var(--line2);position:relative;transition:background .2s;cursor:pointer}.csl input[role=switch]::after{content:"";position:absolute;left:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.2,.8,.3,1)}.csl input[role=switch]:checked{background:var(--green)}.csl input[role=switch]:checked::after{transform:translateX(18px)}
+@media(max-width:700px){.csheet{left:0;right:0;top:auto;bottom:0;width:auto;max-height:82dvh;border-radius:22px 22px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));transform:translateY(100%);opacity:1;transition:transform .32s cubic-bezier(.2,.8,.3,1)}.csg{display:block;width:38px;height:5px;border-radius:3px;margin:8px auto 0;background:var(--line2)}.csh{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){.csheet,.cveil{transition:none}}
+/*--/chart css--*/
 /* v38 · tracker, scorecards, since-you-looked, motion */
 .panel.trkp{padding:16px 18px!important}
 .trkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
@@ -1288,9 +1288,9 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .scp{height:5px;border-radius:3px;background:rgba(127,127,127,.18);overflow:hidden}.scp i{display:block;height:100%;background:var(--blue,#0A66E4);border-radius:3px}
 .scvd{font-size:13px;font-weight:600;margin:8px 0 0}
 .mc .panel.since,.panel.since{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;text-align:left;gap:6px 8px;padding:10px 96px 10px 16px!important;position:relative;font-size:13.5px}
-.sinceI{padding:4px 10px;border-radius:999px;background:rgba(127,127,127,.1)}.sinceK{margin-right:4px}
-.sinceK{font-weight:700;color:var(--acc,#F28C28)}.sinceI a{cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-.sinceOk{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;border-radius:999px;padding:6px 14px;font:600 13px var(--sans);background:var(--ink,#1d1d1f);color:var(--panel,#fff);cursor:pointer}
+.sinceI{padding:4px 11px;border-radius:999px;background:var(--fill)}.sinceK{margin-right:4px}
+.sinceK{font-weight:600;color:var(--ink)}.sinceI a{cursor:pointer;color:var(--accent);font-weight:500;text-decoration:none}
+.sinceOk{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;border-radius:999px;padding:0 16px;font:600 13.5px var(--sans);background:var(--fill);color:var(--ink);cursor:pointer}
 .since.gone{opacity:0;transition:opacity .25s}
 @media (max-width:700px){.mc .panel.since,.panel.since{padding-right:16px!important}.sinceOk{position:static;transform:none;margin-left:auto}}
 .sinceX{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:20px;color:var(--mut);cursor:pointer;width:30px;height:30px}
@@ -1724,34 +1724,21 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
   <section id="chartTab" class="tabsec">
     <div id="ordPanel"></div>
     <div id="pxView"></div>
-    <div class="panel chartbox" id="chartBox">
+    <div class="panel chartbox" id="chartBox"><!--chart-->
       <div id="fsOrd" class="fsord"></div>
-      <div class="ctools">
-        <div class="seg" id="tfSeg"><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button></div>
-        <span class="drawWrap" id="drawWrap"><button id="drawBtn" aria-haspopup="true" aria-expanded="false" title="Drawing tools"><span id="drawIc">&#8598;</span><span class="hide-s">Draw</span> &#9662;</button>
-          <div class="seg icons" id="toolSeg"><button data-tool="cursor" class="on" title="Select, pan and zoom" aria-label="Cursor"><span class="ti">&#8598;</span><span class="tl2">Cursor</span></button><button data-tool="trend" title="Trend line" aria-label="Trend line"><span class="ti">&#9585;</span><span class="tl2">Trend line</span></button><button data-tool="ray" title="Ray" aria-label="Ray"><span class="ti">&#10140;</span><span class="tl2">Ray</span></button><button data-tool="hline" title="Horizontal level" aria-label="Level"><span class="ti">&#8213;</span><span class="tl2">Level</span></button><button data-tool="rect" title="Zone" aria-label="Zone"><span class="ti">&#9645;</span><span class="tl2">Zone</span></button><button data-tool="fib" title="Fibonacci retracement" aria-label="Fibonacci"><span class="ti">Fib</span><span class="tl2">Fibonacci</span></button><button data-tool="measure" title="Measure" aria-label="Measure"><span class="ti">&#8597;&#xFE0E;</span><span class="tl2">Measure</span></button><button data-tool="long" title="Long position: entry, stop, 2R" aria-label="Long position"><span class="ti">R</span><span class="tl2">Long position</span></button><button data-tool="text" title="Text note" aria-label="Note"><span class="ti">T</span><span class="tl2">Note</span></button></div>
-        </span>
-        <button id="indBtn">Indicators &#9662;</button>
-        <select id="gexSel" style="max-width:150px" title="Dealer gamma by strike, shown right of the price axis">
-          <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>
-          <option value="d0">GEX · 0DTE</option><option value="d7">GEX · ≤7d</option><option value="d30">GEX · ≤30d</option><option value="m1">GEX · monthly</option></select>
-        <button id="gexMode" class="mini" title="Puts | Calls: puts red on the left, calls green on the right. Net: calls minus puts per strike">Puts | Calls</button>
-        <button id="moreBtn" title="Colours, magnet, undo, zoom">&#8943;</button>
-        <span class="sp"></span>
+      <div class="chbar">
+        <button class="cib cfs" id="fsClose" aria-label="Close full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="cttl cfs"></div>
+        <div class="seg ctf" id="tfSeg"><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button></div>
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
         <button id="fsAnaBtn" class="mini" style="display:none">Analysis</button>
-        <button id="fsBtn" class="review" title="Full screen">&#10530;<span class="hide-s"> Full screen</span></button>
+        <button class="cib" id="indBtn" aria-label="Chart settings" title="Indicators, levels and gamma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
+        <button class="cib" id="fsBtn" aria-label="Full screen and drawing tools" title="Full screen, with the drawing tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
       </div>
-      <div class="ctools more" id="moreRow" hidden>
-        <div class="seg" id="colSeg" style="border:0;gap:4px;padding:0 4px;align-items:center"><button class="sw on" data-col="#D37736" style="background:#D37736" aria-label="Gold"></button><button class="sw" data-col="#3FBF77" style="background:#3FBF77" aria-label="Green"></button><button class="sw" data-col="#D9534F" style="background:#D9534F" aria-label="Red"></button><button class="sw" data-col="#4FA3E0" style="background:#4FA3E0" aria-label="Blue"></button><button class="sw" data-col="#B07CE8" style="background:#B07CE8" aria-label="Purple"></button></div>
-        <button id="magBtn" class="on" title="Snap drawing points to open/high/low/close">Magnet</button>
-        <button id="stickyBtn" title="Keep the drawing tool after each drawing">Keep tool</button>
-        <button id="undoBtn">Undo</button><button id="delBtn">Delete</button><button id="clrDrawBtn">Clear all</button>
-        <button id="zinBtn" aria-label="Zoom in">+</button><button id="zoutBtn" aria-label="Zoom out">&minus;</button><button id="fitBtn">Fit</button>
-      </div>
-      <div class="indMenu" id="indMenu" hidden></div>
-      <div class="cbody"><div class="cwrap" id="cwrap"></div><aside class="fsAna" id="fsAna" hidden></aside></div>
-    </div>
+      <div class="cread"></div>
+      <div class="cbody"><div class="cdock" role="toolbar" aria-label="Drawing tools"></div><div class="cwrap" id="cwrap"></div><aside class="fsAna" id="fsAna" hidden></aside></div>
+    <!--/chart--></div>
+    <div class="csheet" id="indMenu" role="dialog" aria-label="Chart settings" hidden></div>
     <details class="panel sec" id="smSec" open><summary><span>Smart money</span><span class="mut num" id="smNote"></span></summary><div id="smBody" class="secbody"></div></details>
     <details class="panel sec" id="finSec" open><summary><span>Financials</span><span class="mut num" id="finNote"></span></summary><div id="finBody" class="secbody"></div></details>
     <details class="panel sec" id="tktSec"><summary><span>Trade ticket · sizing</span><span class="mut num">2.5 × ATR stop · preview only</span></summary><div id="stkStats"></div><div id="stkTicket"></div></details>
@@ -2539,14 +2526,17 @@ setInterval(()=>{ $("clock").textContent=new Date().toLocaleString("en-GB",{day:
 /* ================= CHART WORKSPACE ================= */
 const TF = {"5m":{step:"FIVE_MINS",periods:["ONE_WEEK","THREE_DAYS","ONE_DAY"],ms:3e5},"15m":{step:"FIFTEEN_MINS",periods:["ONE_MONTH","TWO_WEEKS","ONE_WEEK"],ms:9e5},"1h":{step:"ONE_HOUR",periods:["THREE_MONTHS","ONE_MONTH"],ms:36e5},"1D":{step:"ONE_DAY",periods:["ONE_YEAR","SIX_MONTHS"],ms:864e5},"1W":{step:"ONE_WEEK",periods:["FIVE_YEARS","TWO_YEARS"],ms:6048e5}};
 const chart = window.PXChart($("cwrap"));
-const IND_LABELS = {vp:"Volume profile (by price)",gexbars:"GEX by strike (side panel)",gexwalls:"Extra GEX walls and ±1 EM lines",opts:"My options trades",optsAll:"Phoenix picks and test trades",sma20:"SMA 20",sma50:"SMA 50",sma200:"SMA 200",ema21:"EMA 21",bb:"Bollinger 20,2",vwap:"VWAP (intraday)",vol:"Volume",rsi:"RSI 14",gex:"GEX levels (MME map)",levels:"MME test levels",trades:"Phoenix trades",ticket:"My ticket lines"};
-let indState = {vp:true,gexbars:true,gexwalls:false,optsAll:false,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false};
+/* the settings sheet's rows: key, name, a word of explanation */
+const IND_GROUPS=[["On the price",[["sma20","20-day average"],["sma50","50-day average"],["sma200","200-day average"],["ema21","21-day exponential average"],["bb","Bollinger bands","20 days, 2 deviations"],["vwap","VWAP","5m, 15m and 1h only"]]],
+  ["Below the price",[["earn","Earnings","Past reports and the next date"],["vol","Volume"],["rsi","RSI","14 days"]]],
+  ["Levels",[["gex","Support, resistance and flip"],["gexwalls","More walls and the expected move"],["vp","Volume by price"],["levels","MME test levels"]]],
+  ["Trades",[["trades","Phoenix trades"],["opts","My option trades"],["optsAll","Phoenix picks and test trades"],["ticket","My ticket lines"]]]];
+let indState = {vp:true,gexbars:true,gexwalls:false,optsAll:false,opts:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,gex:true,levels:false,trades:true,ticket:false,earn:true};
 try{ Object.assign(indState, JSON.parse(localStorage.getItem("pxt_ind")||"{}")); }catch(e){}
 for(const k in indState) if(k!=="ticket"&&k!=="gex"&&k!=="levels"&&k!=="gexwalls"&&k!=="optsAll") chart.setInd(k, indState[k]); chart.setInd("levels",true);
-$("indMenu").innerHTML = Object.keys(IND_LABELS).map(k=>`<label><input type="checkbox" data-ind="${k}" ${indState[k]?"checked":""}> ${IND_LABELS[k]}</label>`).join("");
-chart.onTool(t=>{ for(const b of $("toolSeg").children) b.classList.toggle("on", b.dataset.tool===t); const on=$("toolSeg").querySelector("button.on .ti"); if(on) $("drawIc").innerHTML=on.innerHTML; $("drawBtn").classList.toggle("act",t!=="cursor"); });
-$("drawBtn").addEventListener("click",e=>{ e.stopPropagation(); const w=$("drawWrap"), o=!w.classList.contains("open"); w.classList.toggle("open",o); $("drawBtn").setAttribute("aria-expanded",String(o)); });
-document.addEventListener("click",e=>{ const w=$("drawWrap"); if(w&&w.classList.contains("open")&&!w.contains(e.target)){ w.classList.remove("open"); $("drawBtn").setAttribute("aria-expanded","false"); } });
+const chartUI=window.PXChartUI({chart,box:$("chartBox"),sheet:$("indMenu"),groups:IND_GROUPS,state:indState,
+  extra:`<h4>Dealer gamma by strike</h4><div class="csl"><label><span>Show it</span><input type="checkbox" role="switch" data-ind="gexbars" ${indState.gexbars?"checked":""}></label><label><span>Expiries</span><select id="gexSel" title="Dealer gamma by strike, shown right of the price axis">          <option value="off">GEX off</option><option value="auto">GEX · auto</option><option value="phx">GEX · Phoenix</option>          <option value="d0">GEX · 0DTE</option><option value="d7">GEX · ≤7d</option><option value="d30">GEX · ≤30d</option><option value="m1">GEX · monthly</option></select></label><div class="csr"><span>Bars</span><button id="gexMode" class="mini">Puts | Calls</button></div></div>`,
+  head:()=>{ const w=S.wl[S.sym]||{}, p=S.spot||w.last, c=w.pct; return `<b>${esc(S.sym)}</b><span>${p?f2(+p):""}</span>${c!=null&&isFinite(c)?`<span class="${cls(c)}">${c>=0?"+":"−"}${f2(Math.abs(c),2)}%</span>`:""}`; }});
 
 function toBars(h){ if(!h||!h.close) return []; return h.close.map((c,i)=>({t:Date.parse(h.time[i]),o:h.open[i],h:h.high[i],l:h.low[i],c,v:h.volume?.[i]||0})).filter(b=>isFinite(b.t)&&b.c!=null).sort((a,b)=>a.t-b.t); }
 function sampleBars(tf){
@@ -2650,6 +2640,15 @@ async function loadChart(){
   if(!bars.length){ chart.setMsg(err?errText(err):"IBKR returned no bars for "+sym+" "+tf+"."); return; }
   chart.setData(sym,tf,bars); updateChart();
 }
+/* Earnings along the bottom of the chart: past reports with their exact time (SEC filings, through the terminal's tk_extra function), revenue from
+   the financials on file, and the next date from the calendar. The coloured E shows how the stock did on the day after. */
+S.ern={};
+function loadChartEarn(sym){ loadEarn(); const c=S.ern[sym]; if(c&&(c.wait||Date.now()-c.at<6*3600e3)) return; if(!(window.PXS&&window.PXS.fn&&window.PX_STANDALONE)) return;
+  S.ern[sym]={wait:true,at:Date.now(),rows:(c&&c.rows)||[]}; window.PXS.fn("tk_extra",{symbol:sym,kind:"earn"}).then(j=>{ S.ern[sym]={at:Date.now(),rows:(j&&j.rows)||[]}; }).catch(e=>{ if(e&&e.code==="signed_out") delete S.ern[sym]; else S.ern[sym]={at:Date.now()-5.9*3600e3,rows:[]}; }).finally(()=>{ if(S.sym===sym) chartEarn(sym); }); }
+function chartEarn(sym){ if(sym!==S.sym) return; const D=S.daily&&S.daily.length?S.daily:[], F=S.fin&&S.fin[sym], Q=((F&&F.quarters)||[]).filter(q=>q.q), first=D.length?new Date(D[0].t).toISOString().slice(0,10):"0", seen=new Set();
+  const ev=((S.ern[sym]||{}).rows||[]).filter(e=>/^\d{4}-/.test(e.d)&&!seen.has(e.d)&&seen.add(e.d)).map(e=>{ const q=Q.filter(x=>x.q<e.d&&Date.parse(e.d)-Date.parse(x.q)<100*864e5).pop()||{}, t=S.tf==="1D"||S.tf==="1W"?Date.parse(e.d+"T21:00:00Z"):(e.at||Date.parse(e.d+"T21:00:00Z"));
+    return {t,d:e.d,when:e.when,eps:e.eps,est:e.est,rev:q.revenue_B??null,yoy:q.rev_yoy??null,move:e.d>=first?window.PXChart.earnMove(D,e):null}; }).sort((a,b)=>a.t-b.t);
+  const n=nextEarn(sym); if(n&&n.d) ev.push({t:Date.parse(n.d+"T21:00:00Z"),d:n.d,when:(S.earn&&S.earn.next_hour||{})[sym]||"",next:true}); chart.setEvents(ev); }
 function funnelRow(sym){ const f=S.px.funnel; return f&&Array.isArray(f.data?.funnel) ? f.data.funnel.find(x=>x&&x.ticker===sym) : null; }
 function s5Calc(sym){
   const r=funnelRow(sym); if(!r) return null;
@@ -2721,7 +2720,7 @@ setInterval(paintRailSum,1500); setTimeout(paintRailSum,300);
 document.addEventListener("click",e=>{ if(e.target.closest("#sumBtn")){ const c=$("chkBtn"); if(c) c.click(); }
   if(e.target.closest("#thToggle")){ const off=document.querySelector('#themeSeg button:not(.on)'); if(off) off.click(); } });
 function updateChart(){
-  loadGex();
+  loadGex(); loadChartEarn(S.sym); chartEarn(S.sym); chartUI.head();
   const lv=[], marks=[], sym=S.sym, r=indState.levels?funnelRow(sym):null, g=indState.gex?lvOf(sym):null;
   if(g){ if(g.support!=null) lv.push({p:+g.support,c:"#2D8A55",w:1.8,label:"Support "+f2(+g.support)}); if(g.resist!=null) lv.push({p:+g.resist,c:"#B03030",w:1.8,label:"Resistance "+f2(+g.resist)}); if(g.flip!=null) lv.push({p:+g.flip,c:"#0A66E4",w:1.6,dash:[8,5],label:"Flip "+f2(+g.flip)});
     if(indState.gexwalls) for(const v of (g.support_tiered||[])) if(+v!==+g.support) lv.push({p:+v,c:"rgba(45,138,85,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)}); if(indState.gexwalls) for(const v of (g.resist_tiered||[])) if(+v!==+g.resist) lv.push({p:+v,c:"rgba(176,48,48,.55)",w:1,dash:[2,4],label:"wall "+f2(+v)});
@@ -2744,27 +2743,14 @@ function updateChart(){
   chart.setLevels(lv); chart.setMarks(marks); if(chart.setZones) chart.setZones(zones); if(chart.setOpts) chart.setOpts(sym===S.sym?optOverlays(sym):[]);
 }
 $("tfSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; S.tf=b.dataset.tf; loadChart(); });
-$("toolSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(b){ chart.setTool(b.dataset.tool); $("drawWrap").classList.remove("open"); $("drawBtn").setAttribute("aria-expanded","false"); } });
-$("colSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; chart.setColor(b.dataset.col); for(const x of $("colSeg").children) x.classList.toggle("on",x===b); });
-$("indBtn").addEventListener("click",()=>{ $("indMenu").hidden=!$("indMenu").hidden; });
 $("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k) return; indState[k]=e.target.checked; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} if(k==="ticket"||k==="gex"||k==="levels"||k==="gexwalls"||k==="optsAll") updateChart(); else { chart.setInd(k,e.target.checked); if(k==="gexbars") updateGex(); } });
-$("magBtn").addEventListener("click",e=>{ const on=!e.currentTarget.classList.contains("on"); e.currentTarget.classList.toggle("on",on); chart.setMagnet(on); });
-$("stickyBtn").addEventListener("click",e=>{ const on=!e.currentTarget.classList.contains("on"); e.currentTarget.classList.toggle("on",on); chart.setSticky(on); });
-$("undoBtn").addEventListener("click",()=>chart.undo());
-$("delBtn").addEventListener("click",()=>chart.deleteSelected());
-$("clrDrawBtn").addEventListener("click",e=>{ const b=e.currentTarget; if(b.dataset.arm){ chart.clearDrawings(); b.textContent="Clear all"; delete b.dataset.arm; } else { b.dataset.arm="1"; b.textContent="Tap again to clear"; setTimeout(()=>{ b.textContent="Clear all"; delete b.dataset.arm; },2500); } });
-$("zinBtn").addEventListener("click",()=>chart.zoom(0.8)); $("zoutBtn").addEventListener("click",()=>chart.zoom(1.25)); $("fitBtn").addEventListener("click",()=>chart.fit());
-$("fsBtn").addEventListener("click",async()=>{
-  const box=$("chartBox");
-  if(document.fullscreenElement){ try{ await document.exitFullscreen(); }catch(e){} return; }
-  if(box.classList.contains("max")){ fsOff(); return; }
-  const touch=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1;
-  try{ if(!touch&&box.requestFullscreen){ await box.requestFullscreen(); return; } }catch(e){}
-  box.classList.add("max"); document.documentElement.classList.add("fsOn"); $("fsBtn").innerHTML="Exit"; setTimeout(()=>chart.resize(),60);
-});
-function fsOff(){ const box=$("chartBox"); box.classList.remove("max"); document.documentElement.classList.remove("fsOn"); $("fsBtn").innerHTML="&#10530;<span class=\"hide-s\"> Full screen</span>"; setTimeout(()=>{ chart.resize(); if(typeof fsState==="function") fsState(); },60); }
+/* full screen: the browser's own on a computer, a fixed layer on iPhone and iPad (Safari has none for a page part) */
+function fsIs(){ return !!document.fullscreenElement||$("chartBox").classList.contains("max"); }
+function fsOff(){ if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); return; } $("chartBox").classList.remove("max"); document.documentElement.classList.remove("fsOn"); fsState(); }
+$("fsBtn").addEventListener("click",async()=>{ const box=$("chartBox"); if(fsIs()){ fsOff(); return; } const touch=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1;
+  try{ if(!touch&&box.requestFullscreen){ await box.requestFullscreen(); return; } }catch(e){} box.classList.add("max"); document.documentElement.classList.add("fsOn"); fsState(); });
+$("fsClose").addEventListener("click",()=>fsOff());
 document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("chartBox").classList.contains("max")&&!$("modal").classList.contains("show")) fsOff(); });
-document.addEventListener("fullscreenchange",()=>{ $("fsBtn").innerHTML=document.fullscreenElement?"Exit":"&#10530;<span class=\"hide-s\"> Full screen</span>"; setTimeout(()=>chart.resize(),50); });
 
 /* ================= PHOENIX (Supabase, read-only) =================
    The page may only send the four SELECT statements below, written here in code.
@@ -4029,9 +4015,8 @@ function setAna(o){ anaOpen=o; $("app").classList.toggle("anaOpen",o); $("anaBtn
 setAna(anaOpen);
 $("anaBtn").addEventListener("click",()=>setAna(!anaOpen));
 $("fsAnaBtn").addEventListener("click",()=>{ const fa=$("fsAna"); fa.hidden=!fa.hidden; $("fsAnaBtn").classList.toggle("on",!fa.hidden); renderAna(); setTimeout(()=>chart.resize(),30); });
-$("moreBtn").addEventListener("click",()=>{ $("moreRow").hidden=!$("moreRow").hidden; $("moreBtn").classList.toggle("on",!$("moreRow").hidden); });
-function fsState(){ const on=!!document.fullscreenElement||$("chartBox").classList.contains("max"); $("fsAnaBtn").style.display=on?"":"none"; if(!on){ $("fsAna").hidden=true; $("fsAnaBtn").classList.remove("on"); } setTimeout(()=>chart.resize(),50); }
-document.addEventListener("fullscreenchange",fsState); $("fsBtn").addEventListener("click",()=>setTimeout(fsState,80));
+function fsState(){ const on=fsIs(); $("fsAnaBtn").style.display=on?"":"none"; if(!on){ $("fsAna").hidden=true; $("fsAnaBtn").classList.remove("on"); } chartUI.full(on); }
+document.addEventListener("fullscreenchange",fsState);
 document.addEventListener("input",e=>{ if(e.target.id==="mmeQ"){ S.mme.q=e.target.value; const pos=e.target.selectionStart; renderMme(); const q=$("mmeQ"); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(x){} } } });
 document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.smf; if(k){ S.smF[k]=e.target.checked; renderSmart(); } });
 document.addEventListener("input",e=>{ if(e.target.id==="rsQ"){ S.rsQ=e.target.value; const pos=e.target.selectionStart; renderResearch(); const q=$("rsQ"); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos);}catch(x){} } } });
@@ -4098,7 +4083,7 @@ getMcp().then(mcp=>{
 
 /* ===================== v34 · company news, earnings dates, FRED rows ===================== */
 S.news={}; S.earn=undefined; S.fred=undefined;
-function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; renderQuote&&renderQuote(); if(S.tab==="markets") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
+function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; chartEarn(S.sym); renderQuote&&renderQuote(); if(S.tab==="markets") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
 function nextEarn(t){ const e=S.earn; if(!e||!e.next_dates) return null; const d=e.next_dates[t]; if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const today=new Date().toLocaleDateString("en-CA"); if(d<today) return null;
   const days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/864e5), h=(e.next_hour||{})[t]||"";
   return {d,days,h,hl:h==="bmo"?"before the open":h==="amc"?"after the close":"",dl:new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})}; }
