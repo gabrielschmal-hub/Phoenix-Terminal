@@ -172,28 +172,32 @@ def at(F, h, m=5, rules=R0, day=10): return W.check(rules, F, now=datetime(2026,
 
 
 def morning(**kw):
-    F = Fake({"AAA": series([1.0], **kw)}, flip=4000); play(F, "2026-06-09"); F.low = 1e9; r = F.st["prep"]["rows"]; assert F.st["prep"]["d"] == "2026-06-09" and [x["ticker"] for x in r] == ["AAA"]
+    F = Fake({"AAA": series([1.0], **kw)}, flip=4000); play(F, "2026-06-09"); F.low = 1e9; r = F.st["prep"]["rows"]; F.pushed.clear(); assert F.st["prep"]["d"] == "2026-06-09" and [x["ticker"] for x in r] == ["AAA"]
     return F, min(b[1] for b in r[0]["boxes"]), r[0]
 
 
-def test_hourly_buys_above_the_box_on_pace_volume_and_tells_once():
-    F, top, r = morning(); part = W.usual(7)
-    F.tape = tape(top * 0.99, 5e5 * part, 605); c = at(F, 10); assert c["new"] == [] and c["check"]["at"] == "10:05"
-    title, lines = F.pushed.pop(); assert title == "WSP test · gamma positive" and "new buys allowed" in lines[0] and any(l.startswith(f"Closest to a buy: AAA above {top:.2f}") for l in lines) and lines[-1] == "0 open, account $10,000 (+0.0%)."
-    F.tape = tape(top * 1.005, 0.8e6 * W.usual(19), 665); at(F, 11); title, lines = F.pushed.pop(); assert title == "WSP test · AAA waiting to be filled" and "0.8x normal" in lines[0]          # above the box, too little volume
-    F.tape = tape(top * 1.006, 0.9e6 * W.usual(31), 725); at(F, 12); assert F.pushed == []                                                                                                       # told once a day
-    F.tape = tape(top * 1.007, 1.5e6 * W.usual(43), 785); c = at(F, 13); t = [x for x in F.wsp_trades() if x["arm"] == "hourly"][0]
-    assert t["fill"] == pytest.approx(top * 1.007 * 1.0005, abs=1e-3) and t["entry"]["at"] == "13:05" and t["entry"]["min"] == 785 and t["stop"] == pytest.approx(next(b for b in r["boxes"] if top * 1.007 > b[1])[2] - 0.1 * r["atr"], abs=1e-3) and F.pushed.pop()[0] == "WSP test · bought AAA"
-    F.tape = tape(top * 1.008, 1.5e6 * W.usual(55), 845); at(F, 14); assert F.pushed == [] and len([x for x in F.wsp_trades() if x["arm"] == "hourly"]) == 1
+def test_hourly_buys_above_the_box_on_pace_volume_with_the_mme_messages():
+    F, top, r = morning(); q = lambda *k: tape(top * k[0], k[1] * W.usual(k[2]), k[3])
+    F.tape = q(0.99, 5e5, 7, 605); c = at(F, 10); assert c["new"] == [] and c["check"]["at"] == "10:05" and F.pushed.pop() == ("WSP test", ["No orders today"])              # quiet: MME's one line
+    F.tape = q(1.005, 0.8e6, 19, 665); c = at(F, 11); assert [w["ticker"] for w in c["check"]["wait"]] == ["AAA"] and c["check"]["wait"][0]["relvol"] == pytest.approx(0.8, abs=0.02) and F.pushed == []      # on the page, no push
+    F.tape = q(1.007, 1.5e6, 43, 785); c = at(F, 13); t = [x for x in F.wsp_trades() if x["arm"] == "hourly"][0]
+    assert t["fill"] == pytest.approx(top * 1.007 * 1.0005, abs=1e-3) and t["entry"]["at"] == "13:05" and t["entry"]["min"] == 785 and t["stop"] == pytest.approx(next(b for b in r["boxes"] if top * 1.007 > b[1])[2] - 0.1 * r["atr"], abs=1e-3)
+    title, lines = F.pushed.pop(); assert title == "WSP 13:00 ET \u00b7 1 new order" and lines[0].startswith(f"AAA \u00b7 entry {t['fill']:.2f} \u00b7 SL {t['stop']:.2f} \u00b7 stop trails from") and "above its gamma flip" in lines[1]
+    F.tape = q(1.008, 1.5e6, 55, 845); at(F, 14); assert F.pushed == [] and len([x for x in F.wsp_trades() if x["arm"] == "hourly"]) == 1
+    F.tape = tape(top * 1.008, 1e6, 905, spx=3900); at(F, 15); title, lines = F.pushed.pop(); assert title == "WSP 15:00 ET \u00b7 gamma negative warning" and "orders today AAA" in lines[0]
     F.now = date(2026, 6, 10); W.run(R0, F, Rc=R0, now=datetime(2026, 6, 10, 21, 40, tzinfo=timezone.utc)); d = F.days["2026-06-10"]
-    assert [(e["ticker"], e["at"]) for e in d["log"]["entries"]] == [("AAA", "13:05")] and d["open"] == 1 and len(d["checks"]) == 5 and d["close"]["entries"][0]["at"] == "close" and F.pushed == []         # evenings are silent
+    assert [(e["ticker"], e["at"]) for e in d["log"]["entries"]] == [("AAA", "13:05")] and d["open"] == 1 and len(d["checks"]) == 5 and d["close"]["entries"][0]["at"] == "close" and F.pushed.pop() == ("WSP test", ["No stops or exits"])
     assert [t["entry"]["ref"] for t in F.wsp_trades()] == [pytest.approx(F.m["close"]["AAA"].iloc[B], abs=1e-5)] * 2
 
 
 def test_hourly_waits_out_negative_gamma_and_runs_once_an_hour():
-    F, top, r = morning(); F.tape = tape(top * 1.005, 2e6 * W.usual(7), 605, spx=3900); c = at(F, 10); assert c["new"] == [] and c["check"]["no"][0]["why"] == "SPX gamma negative"
-    title, lines = F.pushed.pop(); assert title == "WSP test · gamma negative" and "only if SPX gets back above it" in lines[0] and not any("Closest" in l for l in lines)
+    F, top, r = morning(); F.tape = tape(top * 1.005, 2e6 * W.usual(7), 605, spx=3900); c = at(F, 10); assert c["new"] == [] and c["check"]["no"][0]["why"] == "SPX gamma negative" and F.pushed.pop() == ("WSP test", ["No orders today"])
     assert "is done" in at(F, 10, 40)["skipped"]; F.tape = tape(top * 1.005, 2e6 * W.usual(19), 665); assert [t["ticker"] for t in at(F, 11)["new"]] == ["AAA"]        # SPX back above the flip
+
+
+def test_same_check_hours_as_the_mme_test():
+    m = W.M.load_rules(s5=False); w = m["entry_window_et"]; F, top, r = morning(); F.tape = tape(top * 0.99, 1e5, 925)
+    assert w["checks_et"] == [10, 11, 12, 13, 14, 15] and "check" in at(F, 15, w["last_check_minute_max"]) and "outside" in at(F, 15, w["last_check_minute_max"] + 1)["skipped"]
 
 
 def test_hourly_does_nothing_outside_hours_or_without_prices():
@@ -208,7 +212,7 @@ def test_hourly_does_nothing_outside_hours_or_without_prices():
 
 
 def test_hourly_needs_last_evenings_list():
-    F, top, r = morning(); F.st["prep"]["d"] = "2026-06-08"; F.tape = tape(top * 1.005, 2e6 * W.usual(7), 605); c = at(F, 10); assert c["new"] == [] and c["check"]["stale"] and any("no list" in l for l in F.pushed[0][1])
+    F, top, r = morning(); F.st["prep"]["d"] = "2026-06-08"; F.tape = tape(top * 1.005, 2e6 * W.usual(7), 605); c = at(F, 10); assert c["new"] == [] and c["check"]["stale"] and "no list" in F.pushed[0][1][0]
 
 
 def test_a_buy_stopped_the_same_day():
@@ -217,7 +221,7 @@ def test_a_buy_stopped_the_same_day():
     F.tape = b; c = at(F, 11); assert c["new"] == [] and F.pushed == []                                                                                                                             # not bought twice in a day
     F.m["low"].iloc[B, 0] = t["stop"] * 0.99; F.low = t["stop"] * 0.99; F.now = date(2026, 6, 10); W.run(R0, F, Rc=R0, now=datetime(2026, 6, 10, 21, 40, tzinfo=timezone.utc))
     x = [x for x in F.wsp_trades() if x["arm"] == "hourly"][0]; assert x["exit_reason"] == "stop" and x["d_close"] == "2026-06-10" and -1.1 < x["r"] < -1.0
-    F.st["prep"]["d"] = "2026-06-10"; F.tape = tape(top, 1e5, 605, day="2026-06-11"); at(F, 10, day=11); assert any(l.startswith("Sold AAA on Wed: stop, -1.0R") for l in F.pushed.pop()[1])
+    title, lines = F.pushed.pop(); assert title == "WSP test \u00b7 1 closed" and lines[0].startswith("AAA \u00b7 stop ") and "R (\u2212$" in lines[0]
 
 
 def test_volume_profile():
@@ -227,9 +231,10 @@ def test_volume_profile():
     b = {"m": list(range(570, 610, 5)), "v": [20] * 7 + [3]}; assert W.pace_of(b, 607, s) == pytest.approx(2000) and W.usual(12) == pytest.approx(0.181) and W.usual(78) == pytest.approx(0.885)        # the bar still running is left out
 
 
-def test_push_topic_is_on_by_default():
-    sql = open(os.path.join(ROOT, "supabase", "migrations", "20261223000300_notifications.sql")).read(); assert "no trade|no new order|nothing" in sql
-    for t in ("WSP test · gamma positive", "WSP practice · gamma negative", "WSP test · bought AAA", "WSP test · 2 orders waiting"): assert not re.search("no trade|no new order|nothing", t, re.I)
+def test_quiet_lines_go_to_the_inbox_and_orders_to_the_phone():
+    sql = open(os.path.join(ROOT, "supabase", "migrations", "20261228000300_wsp_hourly.sql")).read(); rx, quiet = re.search(r"p_title ~\* '(no trade[^']+)' or p_title in \(([^)]+)\)", sql).groups()
+    topic = lambda t: "summary" if re.search(rx, t, re.I) or f"'{t}'" in quiet else "trades"
+    assert [topic(t) for t in ("MME test", "WSP test", "WSP practice", "WSP test \u00b7 1 new order", "WSP 12:00 ET \u00b7 practice \u00b7 2 new orders", "WSP 14:00 ET \u00b7 gamma negative warning", "WSP test \u00b7 JNJ stopped", "WSP practice \u00b7 1 closed")] == ["summary"] * 3 + ["trades"] * 5
 
 
 def test_it_cannot_place_an_order():

@@ -704,6 +704,8 @@ def run(R=None, D=None, now=None, write=True, Rc=None):
             sh = D.shapes([r["ticker"] for r in rows], X["v"]); state["prep"] = {"d": D_, "spy_ok": C["aplus_spy"](d), "rows": [dict(r, shape=sh.get(r["ticker"])) for r in rows]}
         if write:
             D.save(keep + ended, day, dry, state)
+            if d == todo[-1]:
+                D.push(*evening_message([e for x in out + [day] if x["dry"] == dry for e in x["log"]["exits"]], dry))
         out.append(day)
     return {"sessions": [x["d"] for x in out], "days": out, "trades": trades}
 
@@ -793,14 +795,15 @@ REASON = {"stop": "stop", "stop (gap)": "opened below the stop", "trail": "trail
 
 
 def check(R=None, D=None, now=None, write=True):
-    """One hourly check: buy what is above its box on enough volume, list what still waits for volume, and send the notifications Gabriel
-    asked for (28 Dec 2026): one at the first check of the day, then only for a buy or an order that starts waiting."""
+    """One hourly check: buy what is above its box on enough volume and list what still waits for volume. Same hours and same notifications
+    as the MME test (Gabriel, 28 Dec 2026): 10:00 New York time, then every hour to 15:00; a push for new orders, one line on a quiet first
+    check, and a warning when the gamma turns negative after an order went out today."""
     R = R or load_rules(); D = D or Data(); mm = M.load_rules(s5=False); et = (now or datetime.now(timezone.utc)).astimezone(M.ET); d = et.date(); mins = et.hour * 60 + et.minute
-    if not M.is_trading_day(d, mm) or d < date.fromisoformat(R["dry_run_from"]) or not 600 <= mins < 955:
-        return {"skipped": "outside the hourly checks (10:00 to 15:55 New York time)"}
+    if not M.is_trading_day(d, mm) or d < date.fromisoformat(R["dry_run_from"]) or not 600 <= mins <= 930:
+        return {"skipped": "outside the hourly checks (10:00 to 15:30 New York time)"}
     st = D.wsp_state(); today = st.get("today") or {}
     if today.get("d") != d.isoformat():
-        today = {"d": d.isoformat(), "checks": [], "told": []}
+        today = {"d": d.isoformat(), "checks": [], "orders": [], "warned": False}
     if any(c["at"].split(":")[0] == str(et.hour) for c in today["checks"]):
         return {"skipped": f"the {et.hour}:00 check is done"}
     prep = st.get("prep") or {}; dry = not is_live(d, R); label = f"{et.hour}:{et.minute:02d}"; prev = M.prev_trading_day(d, mm)
@@ -822,9 +825,9 @@ def check(R=None, D=None, now=None, write=True):
     miss = [r["ticker"] for r in rows if r["ticker"] not in bars]
     ch = {"at": label, "light": light, "spx": rnd(spx["px"]), "flip": rnd(flip), "looked": len(quotes), "missing": miss, "wait": wait, "no": no,
           "new": [{"ticker": t["ticker"], "px": t["fill"], "stop": t["stop"], "qty": t["qty"]} for t in new], "stale": not rows and prep.get("d") != prev.isoformat()}
-    first = not today["checks"]; fresh = [w for w in wait if w["ticker"] not in today["told"]]
-    msg = first_message(ch, rows, quotes, book, prev, eq, sum(1 for t in now_ if t["status"] == "open") + len(new), dry, R) if first else later_message(ch["new"], fresh, dry, R)
-    today["checks"].append(ch); today["told"] += [w["ticker"] for w in fresh]; today["eq"] = round(eq, 2); today["dry"] = dry
+    first = not today["checks"]; warn = light == "NEGATIVE" and bool(today["orders"]) and not today["warned"]
+    msg = check_message(new, today["orders"] if warn else [], ch, f"{et.hour:02d}:00 ET", first, dry, R)
+    today["checks"].append(ch); today["orders"] += [t["ticker"] for t in new]; today["warned"] = light == "NEGATIVE" and (warn or today["warned"]); today["eq"] = round(eq, 2); today["dry"] = dry
     if write:
         D.save_check(new, today)
         if msg:
@@ -836,42 +839,27 @@ def _tag(dry):
     return "WSP practice" if dry else "WSP test"
 
 
-def _buys(new):
-    return [f"Bought {t['ticker']} at {t['px']:.2f}, stop {t['stop']:.2f}." for t in new]
+def check_message(new, warned, ch, label, first, dry, R):
+    """What the MME test sends at a check. warned: today's orders, when the gamma has just turned negative."""
+    n = len(new); tag = _tag(dry); up = ch["light"] == "POSITIVE"
+    where = f"SPX {ch['spx']:,.0f}, {abs(ch['spx'] / ch['flip'] - 1) * 100:.1f}% {'above' if up else 'below'} its gamma flip" if ch["light"] else "no gamma flip this morning"
+    lines = [f"{t['ticker']} \u00b7 entry {t['fill']:.2f} \u00b7 SL {t['stop']:.2f} \u00b7 stop trails from {t['entry']['target']:.2f} (+{R['stop']['trail_from_r']:g}R) \u00b7 {t['entry']['risk_pct']:g}% risk" for t in new]
+    if warned:
+        lines.append(f"SPX fell below its gamma flip: orders today {', '.join(warned)} \u00b7 if your order is still unfilled, review or cancel it")
+    if n:
+        lines.append(f"{label} check \u00b7 {where}")
+        return (f"{tag} \u00b7 " if first else f"{tag.split()[0]} {label} \u00b7 " + ("practice \u00b7 " if dry else "")) + f"{n} new order{'s' if n != 1 else ''}", lines
+    if warned:
+        return f"WSP {label} \u00b7 " + ("practice \u00b7 " if dry else "") + "gamma negative warning", lines
+    return (tag, ["Last evening's run is missing, so there is no list of stocks to check" if ch["stale"] else "No orders today"]) if first else None
 
 
-def _waits(wait, R):
-    return [f"{w['ticker']} is waiting to be filled: {w['px']:.2f}, above its box at {w['box_hi']:.2f}, but volume is {w['relvol'] or 0:.1f}x normal and it needs {R['entry']['vol_min_x']}x." for w in wait]
-
-
-def _title(new, wait):
-    a = f"bought {new[0]['ticker']}" if len(new) == 1 else f"{len(new)} bought" if new else ""
-    b = f"{wait[0]['ticker']} waiting to be filled" if len(wait) == 1 else f"{len(wait)} orders waiting" if wait else ""
-    return ", ".join(x for x in (a, b) if x)
-
-
-def first_message(ch, rows, quotes, book, prev, eq, n_open, dry, R):
-    """The one message of every trading day."""
-    g = {"POSITIVE": "gamma positive", "NEGATIVE": "gamma negative"}.get(ch["light"], "no gamma reading"); L = []
-    if ch["light"]:
-        L.append(f"SPX {ch['spx']:,.0f} is {'above' if ch['light'] == 'POSITIVE' else 'below'} the flip at {ch['flip']:,.0f}: " + ("new buys allowed." if ch["light"] == "POSITIVE" else "it buys only if SPX gets back above it."))
-    else:
-        L.append("This morning's gamma flip is missing, so it buys nothing new today.")
-    if ch["stale"]:
-        L.append("Last evening's run is missing, so there is no list of stocks to check today.")
-    L += _buys(ch["new"]) + _waits(ch["wait"], R)
-    if ch["light"] == "POSITIVE":
-        busy = {t["ticker"] for t in book if t["status"] == "open"} | {x["ticker"] for k in ("new", "wait", "no") for x in ch[k]}
-        near = sorted(((min(b[1] for b in r["boxes"]) / quotes[r["ticker"]][0] - 1, r["ticker"], min(b[1] for b in r["boxes"])) for r in rows if r["ticker"] in quotes and r["ticker"] not in busy))[:3]
-        if near:
-            L.append("Closest to a buy: " + ", ".join(f"{t} above {h:.2f} ({a * 100:.1f}% away)" for a, t, h in near) + ".")
-    L += [f"Sold {t['ticker']} on {prev.strftime('%a')}: {REASON.get(t['exit_reason'], t['exit_reason'])}, {float(t['r']):+.1f}R." for t in book if t["status"] == "closed" and t.get("d_close") == prev.isoformat()]
-    ret = (eq / float(R["account"]["start_usd"]) - 1) * 100; L.append(f"{n_open} open, account ${eq:,.0f} ({ret:+.1f}%).")
-    more = _title(ch["new"], ch["wait"]); return f"{_tag(dry)} · {g}" + (f", {more}" if more else ""), L
-
-
-def later_message(new, wait, dry, R):
-    return (f"{_tag(dry)} · {_title(new, wait)}", _buys(new) + _waits(wait, R)) if new or wait else None
+def evening_message(exits, dry):
+    """The exact results after the close (MME sends them after its 06:00 review)."""
+    if not exits:
+        return _tag(dry), ["No stops or exits"]
+    usd = lambda v: ("+" if v >= 0 else "\u2212") + f"${abs(v):.2f}"
+    return f"{_tag(dry)} \u00b7 {len(exits)} closed", [f"{e['ticker']} \u00b7 {REASON.get(e['reason'], e['reason'])} {e['px']:.2f} \u00b7 {e['r']:+.2f}R ({usd(e['pnl'])} on $10,000)" for e in exits]
 
 
 def main():
