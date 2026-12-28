@@ -1539,14 +1539,15 @@ function ppMonth(){ // money that lands late in the month is for the next one, o
 function ppPlan(m){
   const B = budgetFor(m), ev = new Set(everydayCats().map(c => c.id)), ms = fullMonths(3), avg = {};
   for (const x of ms){ const o = spendByCatBetween(x + "-01", x + "-31"); for (const k in o) avg[k] = (avg[k] || 0) + o[k] / ms.length; }
-  const G = { tax: ["Da parte per prime", []], bills: ["Bollette ed essenziali", []], every: ["Quotidiano", []], goals: ["Obiettivi", []], extra: ["Il resto", []], slow: ["Per i mesi magri", []] };
+  const G = { tax: ["Da parte per prime", []], bills: ["Bollette ed essenziali", []], every: ["Quotidiano", []], goals: ["Obiettivi", []], extra: ["Il resto", []], yearly: ["Dalle mensilità extra", []], slow: ["Per i mesi magri", []] };
   let left = Math.max(0, B.rta); const total = left;
-  const want = c => { const r = B.rows[c.id]; if (c.owed) return 0; if (r.available < 0) return -r.available + (r.need || 0); if (c.target) return r.need; const a = Math.round((avg[c.id] || 0) / 100) * 100; return a < 500 ? 0 : Math.max(0, a - Math.max(0, r.carryIn) - r.assigned); };
+  const st = S.meta.settings, bonus = st.extra && st.pay && incomeOf(curMonth()) >= st.pay * 1.5;                 // a 13th salary landed: it fills the yearly costs
+  const want = c => { const r = B.rows[c.id]; if (c.owed) return 0; if (bonus && c.year) return Math.max(r.need || 0, c.year - Math.max(0, r.available)); if (r.available < 0) return -r.available + (r.need || 0); if (c.target) return r.need; const a = Math.round((avg[c.id] || 0) / 100) * 100; return a < 500 ? 0 : Math.max(0, a - Math.max(0, r.carryIn) - r.assigned); };
   for (const c of cats()){ if (c.hidden && B.rows[c.id].available >= 0) continue; const w = want(c); if (w <= 0) continue;
-    const isGoal = c.target && (c.target.type === "bydate" || c.target.type === "balance"), k = c.target?.type === "share" ? "tax" : c.slow ? "slow" : isGoal ? "goals" : ev.has(c.id) ? "every" : c.ccAccount || isEss(c) || B.rows[c.id].available < 0 ? "bills" : "extra";
+    const isGoal = c.target && (c.target.type === "bydate" || c.target.type === "balance"), k = c.target?.type === "share" ? "tax" : bonus && c.year ? "yearly" : c.slow ? "slow" : isGoal ? "goals" : ev.has(c.id) ? "every" : c.ccAccount || isEss(c) || B.rows[c.id].available < 0 ? "bills" : "extra";
     G[k][1].push({ c, want: w }); }
   G.goals[1].sort((a, b) => (a.c.target.due || "9").localeCompare(b.c.target.due || "9"));
-  const out = []; for (const k of ["tax", "bills", "every", "goals", "extra", "slow"]){ const l = []; for (const x of G[k][1]){ const give = Math.min(x.want, left); left -= give; l.push({ ...x, give }); } if (l.length) out.push({ k, label: G[k][0], l, give: l.reduce((s, x) => s + x.give, 0), want: l.reduce((s, x) => s + x.want, 0) }); }
+  const out = []; for (const k of ["tax", "bills", "every", "yearly", "goals", "extra", "slow"]){ const l = []; for (const x of G[k][1]){ const give = Math.min(x.want, left); left -= give; l.push({ ...x, give }); } if (l.length) out.push({ k, label: G[k][0], l, give: l.reduce((s, x) => s + x.give, 0), want: l.reduce((s, x) => s + x.want, 0) }); }
   return { m, total, out, left };
 }
 function ppReady(){ // pay landed in the last 10 days and there is money without a job
@@ -1559,7 +1560,7 @@ V26.ppOpen = () => { PP = { m: ppMonth(), off: new Set() }; ppPaint(); };
 V26.ppMonth = (id, v) => { PP.m = v; ppPaint(); };
 V26.ppOff = id => { PP.off.has(id) ? PP.off.delete(id) : PP.off.add(id); ppPaint(); };
 function ppPaint(){
-  const P = ppPlan(PP.m), on = P.out.filter(b => !PP.off.has(b.k)), used = on.reduce((s, b) => s + b.give, 0), t = ppReady(), col = { tax: "--c5", bills: "--c1", every: "--c2", goals: "--c3", extra: "--c4", slow: "--c6" }, scroll = document.querySelector(".sheet")?.scrollTop || 0;
+  const P = ppPlan(PP.m), on = P.out.filter(b => !PP.off.has(b.k)), used = on.reduce((s, b) => s + b.give, 0), t = ppReady(), col = { tax: "--c5", bills: "--c1", every: "--c2", goals: "--c3", extra: "--c4", slow: "--c6", yearly: "--c7" }, scroll = document.querySelector(".sheet")?.scrollTop || 0;
   const cm = curMonth(), nm = addMonths(cm, 1);
   openSheet(`<h2>${t ? `Accredito arrivato: ${esc(t.payee || "Stipendio")}` : "Distribuisci i tuoi soldi"}</h2>
     <p class="muted" style="margin-top:-6px">${money(P.total)} da distribuire. ${P.out[0]?.k === "tax" ? "Prima la parte per le tasse, poi bollette, quotidiano e obiettivi." : "Prima le bollette, poi il quotidiano, poi gli obiettivi."}</p>
@@ -1676,7 +1677,9 @@ function todoList(){
   const risk = atRisk()[0]; if (risk && !B.overspent.includes(risk.c)) out.push({ i: "⏳", t: `${risk.c.name} finisce verso ${ART("il", dShort(risk.runOut))}`, s: `Restano ${money(Math.max(0, risk.av))}, a circa ${money(Math.round(risk.perDay))} al giorno`, b: "Aggiungi soldi", a: "ctxMove", id: risk.c.id });
   if (!pay && ed && B.rta >= 2000 && !ahead()) out.push({ i: "💶", t: `${money(B.rta)} ancora da pianificare`, s: "Dividili tra bollette, quotidiano e obiettivi", b: "Pianifica", a: "ppOpen" });
   const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && !hid.has(r.key) && daysBetween(r.last, today()) <= 35)[0]; if (rise) out.push({ i: "🔺", t: `${rise.name} costa ${money(rise.rise)} in più`, s: `Ora ${money(rise.yearly)} all’anno`, b: "Vedi", a: "openSubs" });
-  const st = S.meta.settings; if (ed && st.kind === "last" && !(st.until > today())) out.push({ i: "🎓", t: "Quando arrivano i prossimi soldi?", s: "Phoenix calcola poi quanto puoi spendere a settimana", b: "Imposta", a: "unOpen" });
+  const st = S.meta.settings, m0 = curMonth(); if (ed && st.kind === "last" && !(st.until > today())) out.push({ i: "🎓", t: "Quando arrivano i prossimi soldi?", s: "Phoenix calcola poi quanto puoi spendere a settimana", b: "Imposta", a: "unOpen" });
+  if (ed && st.taxMonths){ const mo = Number(m0.slice(5)), T = cats().filter(c => c.target?.type === "share"), have = T.reduce((t, c) => t + Math.max(0, B.rows[c.id].available), 0), paid = T.some(c => B.rows[c.id].activity < 0), now = st.taxMonths.includes(mo) && !paid, next = st.taxMonths.includes(mo % 12 + 1);
+    if (T.length && (now || next)) out.push({ i: "🏛️", t: now ? "Questo mese si pagano le tasse" : "Il mese prossimo si pagano le tasse", s: `${money(have)} sono già da parte`, b: "Vedi", a: "tab", v: "budget", hot: now ? 1 : 0 }); }
   if (ed && st.share && !(S.members?.length > 1)) out.push({ i: "👥", t: typeof st.share === "string" ? `Invita ${st.share} in questo budget` : "Invita la persona con cui lo condividi", s: "Accede con la sua e-mail e vede lo stesso budget", b: "Invita", a: "obShare" });
   if (window.Pay) Pay.todo(out);
   return out;
@@ -1704,14 +1707,14 @@ function overviewView(){
   const spent = spendingByCat([m]), spentTotal = spent.reduce((t, x) => t + x.v, 0); S.spMonths = [m];
   const nw = accts().reduce((t, a) => t + (E.bal[a.id] || 0), 0), nwD = nw - netWorthAt(addMonths(m, -1));
   const recent = allTx().sort((x, y) => y.date.localeCompare(x.date) || (y.ts || 0) - (x.ts || 0)).slice(0, 5), have = R.accts.reduce((t, a) => t + (E.bal[a.id] || 0), 0);
-  const pd = R.nextPay ? daysBetween(today(), R.nextPay.d) : null, lw = lastWeek();
+  const pd = R.nextPay ? daysBetween(today(), R.nextPay.d) : null, lw = lastWeek(), rw = runway(), dy = drawLasts();
   const own = splitMine(), goals = goalRows(), g = goals.filter(x => x.left)[0], gj = g && g.due ? { ok: "in linea", tight: "tight", no: "serve più tempo" }[goalJudge(g.per, g.left, g.c.id).k] : "";
   const by = S.members?.length > 1 ? allTx().filter(t => t.by && t.by !== myUid() && !t.start && t.date >= addDays(today(), -14)) : [], who = [...new Set(by.map(t => memberName(t.by)))], last = recent[0];
   const row = (a, t, sub, v = "", c = "") => `<button class="mr${c}" ${a}><span class="grow1"><b>${t}</b><span>${sub}</span></span>${v ? `<b class="mr-v">${v}</b>` : ""}<i aria-hidden="true">›</i></button>`;
   const delta = `<em class="${nwD >= 0 ? "up" : "down"}">${nwD >= 0 ? "▲" : "▼"} ${money(Math.abs(nwD))}</em> da ${esc(monthLabel(addMonths(m, -1), true))}`;
   return pageHead(ovHeadline(), esc(cap(dt))) + `
   <div class="ov-now${Math.max(money(have).length, money(B.rta).length) > 10 ? " ov-long" : ""}">
-    <div class="ov-m"><span class="ov-l">Nei tuoi conti</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${lw ? `<button class="lnk" data-act="unOpen">${moneyR(lw.week)} a settimana fino al ${esc(dShort(lw.until))}</button>` : pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "Oggi arriva lo stipendio" : `${pd} ${pd === 1 ? `giorno` : `giorni`} allo stipendio`}</span></div>
+    <div class="ov-m"><span class="ov-l">Nei tuoi conti</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${lw ? `<button class="lnk" data-act="unOpen">${moneyR(lw.week)} a settimana fino al ${esc(dShort(lw.until))}</button>` : rw && rw.now >= .1 ? `<button class="lnk" data-act="rwOpen">Copre ${esc(howLong(rw.now))} senza lavoro</button>` : dy ? `I tuoi risparmi durano ${esc(howLong(dy))}` : pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "Oggi arriva lo stipendio" : `${pd} ${pd === 1 ? `giorno` : `giorni`} allo stipendio`}</span></div>
     <div class="ov-m"><span class="ov-l">${B.rta < 0 ? "Pianificato troppo" : "Da pianificare"}</span><b class="ov-b ${B.rta < 0 ? "down" : ""}">${money(B.rta)}</b>${B.rta > 0 && lw && ahead() ? `<span class="ov-s">Per i prossimi mesi</span>` : B.rta > 0 && canEdit() ? `<button class="lnk" data-act="ppOpen">Pianifica</button>` : B.rta < 0 && canEdit() ? `<a class="lnk" href="#budget">Sistema</a>` : `<span class="ov-s">${B.rta < 0 ? "Abbassa qualche importo" : B.rta > 0 ? "Ancora senza categoria" : "Tutto ha un suo posto"}</span>`}</div>
     <div class="ov-m ov-w"><span class="ov-l">Spese di ${esc(monthLabel(m, true))}</span><b class="ov-b">${money(spentTotal)}</b><span class="ov-s">su ${money(b.incomeReal)} guadagnati</span></div>
     <div class="ov-m ov-w"><span class="ov-l">Patrimonio netto</span><b class="ov-b">${money(nw)}</b><span class="ov-s">${delta}</span></div>
@@ -1952,61 +1955,121 @@ V26.adLink = async (id, code) => { const url = location.origin + location.pathna
   if (navigator.share && innerWidth < 900) try { await navigator.share({ text }); return; } catch (e){ if (e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); toast("Messaggio copiato. Incollalo e invialo."); } catch(_) { openSheet(`<h2>Invia questo</h2><p style="user-select:text">${esc(text)}</p><div class="actions"><button class="btn primary" data-act="cancel">Chiudi</button></div>`); } };
 
-/* ================= first run (ob-): three ways to start a budget, or none =================
+/* ================= first run (ob-): four ways to start a budget, or none =================
    Which one fits depends on how money comes in, because that changes how you plan:
      steady  the same pay every month: bills first, yearly costs split over 12 months
-     varies  up and down: a share for tax is set aside first, planned on a slow month, the rest builds up for slow ones
+     varies  up and down: a share for tax first, planned on a slow month, good months build up for slow ones
      last    an amount that has to last: what can be spent each week until more arrives
-   Every line: [name, emoji, thousandths of a month's money, marks]. The amounts are only a first guess to change.
-   Marks: d everyday, e essential, y yearly (guessed and typed per year), o off to begin with, p a share of what comes in, b one month's budget kept back. */
+     pension a pension every month: health and home first, and savings that last
+   Every line: [name, emoji, thousandths of a month's money, marks, key]. The amounts are only a first guess to change.
+   Marks: d everyday, e essential, y yearly (guessed and typed per year), o off to begin with, p a share of what comes in, b kept back for slow months.
+   The key lets an answer (OB_ASK) switch a line on, or say it can go first. */
 let OB = null;
-const OB_BILLS = [["Affitto o mutuo", "🏠", 300, "e"], ["Luce e gas", "⚡", 40, "e"], ["Internet", "🌐", 12, "e"], ["Telefono", "📱", 8, "e"], ["Abbonamenti", "🔁", 12, ""], ["Assicurazione", "🛡️", 20, "eo"], ["Rata del prestito", "🏦", 80, "eo"]];
-const OB_EVERY = [["Spesa", "🛒", 140, "de"], ["Ristoranti", "🍽️", 60, "d"], ["Trasporti", "🚇", 50, "de"], ["Shopping", "🛍️", 40, "d"], ["Salute", "💊", 15, "e"], ["Cura personale", "💇", 15, "o"]];
+const OB_BILLS = [["Affitto o mutuo", "🏠", 300, "e"], ["Luce e gas", "⚡", 40, "e"], ["Internet", "🌐", 12, "e"], ["Telefono", "📱", 8, "e"], ["Abbonamenti", "🔁", 12, "", "subs"], ["Assicurazione", "🛡️", 20, "eo"], ["Rata del prestito", "🏦", 80, "eo", "loan"]];
+const OB_EVERY = [["Spesa", "🛒", 140, "de"], ["Ristoranti", "🍽️", 60, "d", "eat"], ["Trasporti", "🚇", 50, "de"], ["Benzina e parcheggi", "⛽", 50, "deo", "car"], ["Animale domestico", "🐕", 30, "eo", "pet"], ["Shopping", "🛍️", 40, "d", "shop"], ["Salute", "💊", 15, "e"], ["Cura personale", "💇", 15, "o"]];
+const OB_KIDS = [["Asilo o scuola", "🧸", 100, "eo", "kids"], ["Attività dei bambini", "⚽", 30, "o", "kids"], ["Vestiti dei bambini", "👟", 20, "eo", "kids"]];
+const OB_CAR = ["Assicurazione e bollo auto", "🚙", 30, "yeo", "car"], OB_XMAS = ["Natale e compleanni", "🎁", 25, "y"];
 const OB_KINDS = {
-  steady: { e: "💼", t: "Dipendente", s: "Lo stesso stipendio ogni mese. Prima le bollette, e le spese annuali divise in 12 mesi.", h: "Stipendio",
+  steady: { e: "💼", t: "Dipendente", s: "Lo stesso stipendio ogni mese. Prima le bollette, spese annuali divise in 12 mesi.", h: "Stipendio", q: "Fai rendere di più lo stipendio",
     g: () => [["Bollette", OB_BILLS], ["Quotidiano", OB_EVERY],
-      ["Una volta l’anno", [["Vacanze", "✈️", 60, "y"], ["Natale e compleanni", "🎁", 25, "y"], ["Assicurazione e bollo auto", "🚙", 30, "yeo"], ["Riparazioni in casa", "🔧", 20, "yo"]], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese. Se hai la tredicesima, mettila prima qui."],
-      ["Obiettivi", [["Emergenze", "🛟", 90, ""], ["Qualcosa che desidero", "🎯", 30, "o"]]]] },
-  varies: { e: "🧾", t: "Freelance", s: "Va su e giù. Prima si mettono da parte le tasse, e i mesi buoni coprono quelli magri.", h: "Quanto entra",
+      ["Una volta l’anno", [["Vacanze", "✈️", 60, "y", "vac"], OB_XMAS, OB_CAR, ["Riparazioni in casa", "🔧", 20, "yo"]], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese."],
+      ["Obiettivi", [["Emergenze", "🛟", 90, "", "emerg"], ["Un mese in anticipo", "📅", 0, "o", "ahead"], ["Extra per i miei debiti", "🏦", 0, "o", "debt"], ["Qualcosa che desidero", "🎯", 0, "o", "goal"]]]] },
+  varies: { e: "🧾", t: "Freelance", s: "Va su e giù. Prima le tasse, e i mesi buoni coprono quelli magri.", h: "Quanto entra", q: "Farli durare tra un lavoro e l’altro",
     g: () => [["Lavoro", [["Tasse e contributi", "🏛️", 0, "pe"], ["Commercialista", "🧮", 30, "e"], ["Programmi e strumenti", "💻", 25, "e"], ["Viaggi di lavoro", "🚆", 20, "o"], ["Nuova attrezzatura", "🖥️", 20, "yo"]]],
       ["Bollette", OB_BILLS], ["Quotidiano", OB_EVERY],
-      ["Una volta l’anno", [["Vacanze", "✈️", 50, "y"], ["Natale e compleanni", "🎁", 20, "y"], ["Assicurazione e bollo auto", "🚙", 30, "yeo"]], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese."],
-      ["Mesi magri", [["Mesi magri", "🌧️", 0, "b"]], "Qui va quello che avanza nei mesi buoni, finché copre un mese del tuo budget."]] },
-  last: { e: "🎓", t: "Studente", s: "Una somma che deve durare. Vedi quanto puoi spendere ogni settimana.", h: "Quanto deve durare?",
-    g: () => [["Bollette", [["Affitto o stanza", "🛏️", 350, "e"], ["Telefono", "📱", 20, "e"], ["Abbonamenti", "🔁", 15, ""], ["Luce e gas", "⚡", 40, "eo"]]],
-      ["Quotidiano", [["Spesa", "🛒", 230, "de"], ["Uscite", "🍻", 100, "d"], ["Trasporti", "🚇", 50, "de"], ["Shopping", "🛍️", 40, "d"]]],
+      ["Una volta l’anno", [["Vacanze", "✈️", 50, "y", "vac"], OB_XMAS, OB_CAR], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese."],
+      ["Mesi magri", [["Mesi magri", "🌧️", 0, "b"]], "Qui va quello che avanza nei mesi buoni, finché copre i mesi che vuoi avere al sicuro."]] },
+  last: { e: "🎓", t: "Studente", s: "Una somma che deve durare. Vedi quanto puoi spendere ogni settimana.", h: "Quanto deve durare?", q: "Farli durare di più",
+    g: () => [["Bollette", [["Affitto o stanza", "🛏️", 350, "e", "rent"], ["Telefono", "📱", 20, "e"], ["Abbonamenti", "🔁", 15, "", "subs"], ["Luce e gas", "⚡", 40, "eo", "own"], ["Internet", "🌐", 25, "eo", "own"]]],
+      ["Quotidiano", [["Spesa", "🛒", 230, "de", "food"], ["Uscite", "🍻", 100, "d", "out"], ["Trasporti", "🚇", 50, "de"], ["Shopping", "🛍️", 40, "d", "shop"]]],
       ["Studi", [["Libri e corsi", "📚", 40, "e"], ["Tasse universitarie", "🎓", 80, "yeo"]]],
-      ["Obiettivi", [["Viaggi con gli amici", "🎒", 60, ""], ["Cuscinetto", "🛟", 40, ""]]]] } };
+      ["Obiettivi", [["Viaggi con gli amici", "🎒", 60, "", "trips"], ["Cuscinetto", "🛟", 40, "e"]]]] },
+  pension: { e: "☀️", t: "In pensione", s: "Una pensione ogni mese. Prima salute e casa, e risparmi che durano.", h: "La tua pensione", q: "Vivere con tranquillità",
+    g: () => [["Bollette", [["Affitto o mutuo", "🏠", 250, "eo"], ["Luce e gas", "⚡", 80, "e"], ["Telefono e internet", "☎️", 25, "e"], ["Spese di casa", "🏘️", 50, "e"], ["Assicurazione", "🛡️", 20, "eo"], ["Abbonamenti", "🔁", 10, "o", "subs"]]],
+      ["Quotidiano", [["Spesa", "🛒", 220, "de"], ["Ristoranti", "🍽️", 40, "d", "eat"], ["Trasporti", "🚇", 30, "de"], ["Benzina e parcheggi", "⛽", 50, "deo", "car"], ["Animale domestico", "🐕", 30, "eo", "pet"], ["Shopping", "🛍️", 30, "d", "shop"]]],
+      ["Salute", [["Medicine", "💊", 40, "e"], ["Visite e dentista", "🩺", 30, "ye"], ["Aiuto in casa", "🧹", 150, "eo", "help"]], "Per le visite scrivi quanto spendi all’anno."],
+      ["Famiglia e tempo libero", [["Figli e nipoti", "🧒", 50, "o", "fam"], ["Hobby e uscite", "🎨", 30, "", "fun"]]],
+      ["Una volta l’anno", [["Vacanze", "✈️", 50, "y", "vac"], OB_XMAS, OB_CAR], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese."],
+      ["Obiettivi", [["Per gli imprevisti", "🛟", 60, "e", "sur"]]]] } };
+/* Three or four questions for each, all optional. Every answer changes the budget: fx says how. */
+const OB_EXTRA = "Paga vacanze, Natale e le altre spese annuali, così i mesi normali sono più leggeri.", OB_AIM = "Quello che avanza ogni mese va lì.";
+const OB_ASK = {
+  steady: [
+    { k: "life", q: "Cosa fa parte della tua vita?", many: 1, o: [["car", "🚗 Auto"], ["kids", "🧸 Bambini"], ["pet", "🐕 Animale domestico"], ["loan", "🏦 Prestito"]] },
+    { k: "extra", q: "Hai mensilità extra durante l’anno?", o: [["0", "No"], ["1", "Tredicesima"], ["2", "Tredicesima e quattordicesima"]], fx: a => a === "0" ? "Allora le spese annuali si dividono in 12 mesi." : OB_EXTRA },
+    { k: "safe", q: "Se lo stipendio si fermasse, per quanto ce la faresti?", o: [["a", "Meno di un mese"], ["b", "Da 1 a 3 mesi"], ["c", "Di più"]], fx: a => a === "a" ? "Allora ogni mese va di più alle emergenze." : a === "b" ? "Il fondo emergenze continua a crescere." : "Allora il fondo emergenze può aspettare e quei soldi sono liberi per altro." },
+    { k: "aim", q: "Cosa vuoi soprattutto dai tuoi soldi?", o: [["ahead", "Avere un mese di anticipo"], ["debt", "Meno debiti"], ["goal", "Risparmiare per qualcosa"], ["see", "Vedere dove vanno"]], fx: a => a === "see" ? "Allora non si decide niente al posto tuo: quello che avanza resta libero." : OB_AIM } ],
+  varies: [
+    { k: "life", q: "Cosa fa parte della tua vita?", many: 1, o: [["car", "🚗 Auto"], ["kids", "🧸 Bambini"], ["pet", "🐕 Animale domestico"], ["loan", "🏦 Prestito"]] },
+    { k: "ready", q: "Per quanto tempo vuoi essere al sicuro senza lavoro?", o: [["1", "1 mese"], ["3", "3 mesi"], ["6", "6 mesi"]], fx: () => "Quello che avanza nei mesi buoni si accumula finché li copre." },
+    { k: "cut", q: "Cosa taglieresti per primo in un mese magro?", many: 1, o: [["eat", "🍽️ Ristoranti"], ["shop", "🛍️ Shopping"], ["subs", "🔁 Abbonamenti"], ["vac", "✈️ Vacanze"]], fx: () => obStretch() },
+    { k: "tax", q: "In quali mesi paghi le tasse?", many: 1, months: 1, fx: () => "Phoenix te lo ricorda il mese prima e mostra quanto c’è da parte." } ],
+  last: [
+    { k: "home", q: "Dove vivi?", o: [["fam", "Con la mia famiglia"], ["shared", "Appartamento condiviso o studentato"], ["own", "Per conto mio"]], fx: a => a === "fam" ? "Allora niente affitto e meno per la spesa." : a === "own" ? "Allora paghi anche luce e internet." : "" },
+    { k: "cut", q: "A cosa rinunceresti per primo se i soldi scarseggiano?", many: 1, o: [["out", "🍻 Uscite"], ["shop", "🛍️ Shopping"], ["trips", "🎒 Viaggi"], ["subs", "🔁 Abbonamenti"]], fx: () => obStretch() },
+    { k: "room", q: "Quanto margine vuoi alla fine?", o: [["0", "Non serve"], ["14", "Due settimane"], ["30", "Un mese"]], fx: a => a === "0" ? "" : "Così non è un problema se i prossimi soldi arrivano tardi." } ],
+  pension: [
+    { k: "life", q: "Per cosa spendi regolarmente?", many: 1, o: [["help", "🧹 Aiuto in casa"], ["fam", "🧒 Figli e nipoti"], ["car", "🚗 Auto"], ["pet", "🐕 Animale domestico"]] },
+    { k: "save", q: "Vivi in parte dei tuoi risparmi?", o: [["n", "No"], ["y", "Sì"]], fx: a => a !== "y" ? "" : obCents(OB.sav) && obCents(OB.draw) ? `A questo ritmo durano ${howLong(obCents(OB.sav) / obCents(OB.draw))}.` : "Phoenix mostra quanto durano." },
+    { k: "extra", q: "A dicembre ricevi la tredicesima?", o: [["0", "No"], ["1", "Sì"]], fx: a => a === "0" ? "Allora le spese annuali si dividono in 12 mesi." : OB_EXTRA },
+    { k: "aim", q: "Cosa conta di più per te?", o: [["sur", "Non restare mai senza"], ["fam", "Aiutare la mia famiglia"], ["fun", "Uscite e hobby"]], fx: () => OB_AIM } ] };
 const obCents = v => Math.abs(parseAmount(v || "")), obRound = c => c >= 20000 ? Math.round(c / 1000) * 1000 : c >= 1000 ? Math.round(c / 500) * 500 : c > 0 ? Math.max(100, Math.round(c / 100) * 100) : 0;
 /* What there is to plan with in a month, from what was typed. Nothing typed: no guesses. */
 function obBase(){
-  if (OB.kind === "last"){ if (!(OB.until > today())) return obCents(OB.bal) || obCents(OB.in); const l = laterMonths(OB.until); return Math.round((obCents(OB.bal) + obCents(OB.in) * l) / Math.max(1, l + (lateStart() ? 0 : 1))); }
-  return OB.kind === "varies" ? Math.round(obCents(OB.in) * (1 - obPct() / 100)) : obCents(OB.in);
+  const i = obCents(OB.in), end = OB.until > today() ? addDays(OB.until, Number(OB.a.room || 0)) : null;
+  if (OB.kind === "last"){ if (!end) return obCents(OB.bal) || i; const l = laterMonths(end); return Math.round((obCents(OB.bal) + i * l) / Math.max(1, l + (lateStart() ? 0 : 1))); }
+  return OB.kind === "varies" ? Math.round(i * (1 - obPct() / 100)) : i + (OB.kind === "pension" && OB.a.save === "y" ? obCents(OB.draw) : 0);
 }
-const obPct = () => Math.min(90, pctOf(OB.pct || ""));
+const obPct = () => Math.min(90, pctOf(OB.pct || "")), obSig = () => [OB.kind, obBase(), OB.pct, OB.share, OB.with, JSON.stringify(OB.a)].join("|");
 function obFill(){
-  const base = obBase(), sig = [OB.kind, base, OB.pct, OB.share, OB.with].join("|"); if (OB.sig === sig) return; OB.sig = sig;
-  const L = OB_KINDS[OB.kind].g(); if (OB.share){ const who = OB.with || "", me = OB.name || S.me?.name || "";
-    L.splice(2, 0, ["Soldi personali", [[me ? `Soldi personali di ${me}` : "I miei soldi personali", "👛", 40, "d"], [who ? `Soldi personali di ${who}` : "I suoi soldi personali", "👛", 40, "d"]], "Ognuno li spende senza chiedere."], ["Bambini", [["Asilo o scuola", "🧸", 100, "eo"], ["Attività dei bambini", "⚽", 30, "o"], ["Vestiti dei bambini", "👟", 20, "o"]]]); }
-  let n = 0; OB.groups = L.map(([name, l, note]) => ({ name, note, l: l.map(([t, e, w, f]) => ({ id: "o" + n++, n: t, e, on: !f.includes("o"), d: f.includes("d"), ess: f.includes("e"), y: f.includes("y"), p: f.includes("p"), b: f.includes("b"), amt: obRound(base * w * (f.includes("y") ? 12 : 1) / 1000) })) }));
+  const base = obBase(), sig = obSig(), A = OB.a; if (OB.sig === sig) return; OB.sig = sig;
+  const L = OB_KINDS[OB.kind].g(), life = A.life || [], own = OB.share && OB.kind !== "pension";
+  if (own){ const who = OB.with || "", me = OB.name || S.me?.name || ""; L.splice(2, 0, ["Soldi personali", [[me ? `Soldi personali di ${me}` : "I miei soldi personali", "👛", 40, "d"], [who ? `Soldi personali di ${who}` : "I suoi soldi personali", "👛", 40, "d"]], "Ognuno li spende senza chiedere."]); }
+  if (OB.kind !== "last" && OB.kind !== "pension" && (own || life.includes("kids"))) L.splice(L.findIndex(g => g[0] === "Once a year"), 0, ["Bambini", OB_KIDS]);
+  let n = 0; OB.groups = L.map(([name, l, note]) => ({ name, note, l: l.map(([t, e, w, f, k]) => {
+    if (k === "emerg" && A.safe === "a") w *= 1.5; if (k === "food" && A.home === "fam") w *= .4;
+    const on = k === "rent" ? A.home !== "fam" : k === "own" ? A.home === "own" : k === "emerg" ? A.safe !== "c" : !f.includes("o") || life.includes(k);
+    return { id: "o" + n++, n: t, e, k, on, d: f.includes("d"), ess: f.includes("e"), y: f.includes("y"), p: f.includes("p"), b: f.includes("b"), amt: obRound(base * w * (f.includes("y") ? 12 : 1) / 1000) }; }) }));
+  const aim = A.aim && A.aim !== "see" && obAll().find(x => x.k === A.aim), left = Math.floor((base - obMonth()) / 500) * 500;
+  if (aim && left > 0){ aim.amt = (aim.on ? aim.amt : 0) + left; aim.on = true; }
 }
-const obAll = () => OB.groups.flatMap(g => g.l), obMonth = () => obAll().filter(x => x.on && !x.p && !x.b).reduce((s, x) => s + (x.y ? Math.round(x.amt / 12) : x.amt), 0);
+const obAll = () => OB.groups.flatMap(g => g.l), obCuts = () => (OB_ASK[OB.kind].find(q => q.k === "cut")?.o || []).map(o => o[0]);
+/* A 13th or 14th salary pays for yearly costs, in order, as far as it goes: { line: cents paid from it }. */
+function obCov(){ let left = obCents(OB.in) * Number(OB.a.extra || 0); const out = {}; if (left) for (const x of obAll()) if (x.on && x.y && x.amt){ out[x.id] = left >= x.amt * .9 ? x.amt : left; left = Math.max(0, left - x.amt); } return out; }
+const obMonth = skip => { const c = obCov(); return obAll().filter(x => x.on && !x.p && !x.b && !(skip && skip.includes(x.k))).reduce((s, x) => s + (x.y ? Math.round((x.amt - (c[x.id] || 0)) / 12) : x.amt), 0); };
+const obYear = x => { const c = obCov()[x.id] || 0, m = (x.amt - c) / 12; return !x.amt ? say("All’anno") : m < 50 ? say("Dalle mensilità extra") : c ? `${moneyR(m)} al mese, il resto dalle mensilità extra` : `${moneyR(m)} al mese`; };
+/* How long a number of months is, in words. */
+const howLong = n => n >= 24 ? `circa ${Math.floor(n / 12)} anni` : n >= 10 ? `circa ${Math.round(n)} mesi` : n > .95 && n < 1.05 ? "circa un mese" : `circa ${n.toLocaleString(locale(), { maximumFractionDigits: 1 })} mesi`;
+/* What cutting back does: more months for a freelancer, a later day for a student. */
+function obStretch(){
+  const cut = OB.a.cut || []; if (!cut.length) return ""; obFill(); const m = obMonth(), l = obMonth(cut), bal = obCents(OB.bal); if (!m || l >= m || !bal) return "Phoenix mostra quanto durano in più i tuoi soldi senza.";
+  if (OB.kind === "varies") return `Quello che hai ora copre ${howLong(bal / m)} senza lavoro. Senza queste spese, ${howLong(bal / l)}.`;
+  return OB.until > today() ? `Senza, i soldi durano fino al ${dShort(addDays(OB.until, Math.round(daysBetween(today(), OB.until) * (m / l - 1))))} circa.` : "Phoenix mostra quanto durano in più i tuoi soldi senza.";
+}
+function obQ(q){
+  const a = OB.a[q.k], has = v => q.many ? (a || []).includes(v) : a === v, o = q.months ? Array.from({ length: 12 }, (_, i) => [String(i + 1), cap(monthLabel(`2027-${pad(i + 1)}`, true))]) : q.o, fx = q.fx && (q.many ? a?.length : a) ? q.fx(a) : "";
+  return `<section class="ob-q"><h2>${q.q}</h2><div class="ob-t${q.months ? " ob-mo" : ""}" role="group" aria-label="${esc(q.q)}">${o.map(([v, l]) => `<button data-act="obPick" data-id="${q.k}" data-v="${v}" aria-pressed="${has(v)}">${esc(l)}</button>`).join("")}</div>
+    ${q.k === "save" && a === "y" ? `<div class="f2"><label class="f">I tuoi risparmi<input id="ob-sv" inputmode="decimal" autocomplete="off" value="${esc(OB.sav || "")}" placeholder="0,00" data-obs></label><label class="f">Quanto prelevi ogni mese<input id="ob-dr" inputmode="decimal" autocomplete="off" value="${esc(OB.draw || "")}" placeholder="0,00" data-obs></label></div>` : ""}<p class="ob-fx" ${fx ? "" : "hidden"} data-obfx="${q.k}">${esc(fx)}</p></section>`;
+}
+document.addEventListener("input", e => { if (!OB || !e.target.matches("[data-obs]")) return; obKeep(); const p = document.querySelector('[data-obfx="save"]'); p.hidden = false; p.textContent = OB_ASK.pension.find(q => q.k === "save").fx("y"); });
 function obSum(){
-  const base = obBase(), m = obMonth(), left = base - m, day = obAll().filter(x => x.on && x.d).reduce((s, x) => s + x.amt, 0), last = OB.kind === "last" && base > 0, wk = !last ? 0 : OB.until > today() ? weekFor(OB.until, obCents(OB.bal), obCents(OB.in), m - day, lateStart() ? 0 : m - day) : (left + day) * 7 / 30.4;
-  const more = [];
+  const base = obBase(), m = obMonth(), left = base - m, day = obAll().filter(x => x.on && x.d).reduce((s, x) => s + x.amt, 0), last = OB.kind === "last" && base > 0, end = OB.until > today() ? addDays(OB.until, Number(OB.a.room || 0)) : null, wk = !last ? 0 : end ? weekFor(end, obCents(OB.bal), obCents(OB.in), m - day, lateStart() ? 0 : m - day) : (left + day) * 7 / 30.4;
+  const more = [], bal = obCents(OB.bal), slow = obAll().some(x => x.on && x.b);
   if (OB.kind === "varies" && base) more.push(obPct() ? `Calcolato su un mese magro, tolto il ${obPct()}% per le tasse.` : "Calcolato su un mese magro.");
+  if (OB.kind === "varies" && bal && m) more.push(`Quello che hai ora copre ${howLong(bal / m)} senza lavoro.`);
   if (last && left >= 0 && wk > 0) more.push(OB.until > today() ? `Tolte bollette e obiettivi, restano ${moneyR(wk)} a settimana fino al ${dShort(OB.until)}.` : `Tolte bollette e obiettivi, restano ${moneyR(wk)} a settimana.`);
-  if (base && left < 0) more.push(`${moneyR(-left)} in più di quello che c’è. Abbassa qualche importo.`); else if (base && !last) more.push(left >= 100 ? `${moneyR(left)} non hanno ancora un posto. Possono aspettare o andare a un obiettivo.` : "Tutto ha un suo posto.");
+  if (OB.kind === "pension" && OB.a.save === "y" && obCents(OB.sav) && obCents(OB.draw)) more.push(`I tuoi risparmi durano ${howLong(obCents(OB.sav) / obCents(OB.draw))}.`);
+  if (base && left < 0) more.push(`${moneyR(-left)} in più di quello che c’è. Abbassa qualche importo.`); else if (base && !last && !(slow && left >= 100)) more.push(left >= 500 ? `${moneyR(left)} non hanno ancora un posto. Possono aspettare o andare a un obiettivo.` : "Tutto ha un suo posto.");
   return `<b class="ob-t1${base && left < 0 ? " down" : ""}">${moneyR(m)}</b> <span class="muted">${base ? `su ${moneyR(base)} al mese` : "al mese"}</span>${base ? `<span class="bar" aria-hidden="true"><i style="width:${Math.min(100, m / base * 100).toFixed(0)}%;background:var(${left < 0 ? "--red" : "--accent"})"></i></span>` : ""}<span class="ob-t2">${more.map(esc).join(" ")}</span>`;
 }
 function obRow(x){
   const v = x.p ? (obPct() || "") : x.b ? "" : x.amt ? plain(x.amt) : "";
-  return `<div class="ob-r" data-ob="${x.id}"><span class="emo" aria-hidden="true">${esc(x.e)}</span><span class="grow1"><b>${esc(x.n)}</b>${x.y ? `<span class="muted small" data-oby>${x.amt ? `${moneyR(x.amt / 12)} al mese` : "All’anno"}</span>` : x.p ? `<span class="muted small">Di tutto quello che entra</span>` : x.b ? `<span class="muted small">Si riempie con quello che avanza</span>` : ""}</span>
+  return `<div class="ob-r" data-ob="${x.id}"><span class="emo" aria-hidden="true">${esc(x.e)}</span><span class="grow1"><b>${esc(x.n)}</b>${x.y ? `<span class="muted small" data-oby="${x.id}">${obYear(x)}</span>` : x.p ? `<span class="muted small">Di tutto quello che entra</span>` : x.b ? `<span class="muted small">Si riempie con quello che avanza</span>` : ""}</span>
     ${x.b ? "" : `<span class="ob-n"><input inputmode="decimal" data-obv="${x.id}" value="${v}" placeholder="0" aria-label="${esc(x.n)}">${x.p ? "<i>%</i>" : ""}</span>`}<button class="ob-x" data-act="obOff" data-id="${x.id}" aria-label="Togli ${esc(x.n)}">✕</button></div>`;
 }
 function welcomeView(){
-  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, pay: 1, how: "fresh", kind: "", acc: say("Conto corrente") };
-  const n = 4, bar = `<div class="ob-p" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${OB.step + 1}">${Array.from({ length: n }, (_, i) => `<i class="${i <= OB.step ? "on" : ""}"></i>`).join("")}</div>`;
+  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, pay: 1, how: "fresh", kind: "", a: {}, acc: say("Conto corrente") };
+  const n = 5, bar = `<div class="ob-p" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${OB.step + 1}">${Array.from({ length: n }, (_, i) => `<i class="${i <= OB.step ? "on" : ""}"></i>`).join("")}</div>`;
   const K = OB_KINDS[OB.kind], skip = `<p class="ob-skip"><button class="lnk" data-act="obSkip">${OB.again ? "Non ora" : "Salta, lo preparo io"}</button></p>`;
   const nav = (act, label) => `<div class="actions"><button class="btn" data-act="obBack" style="margin-right:auto">Indietro</button><button class="btn primary" data-act="${act}">${label}</button></div>${skip}`;
   const num = (id, l, v, ph = "0.00") => `<label class="f">${l}<input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(v || "")}" placeholder="${ph}"></label>`;
@@ -2017,12 +2080,13 @@ function welcomeView(){
     () => `<h1>Come arrivano i tuoi soldi?</h1><p class="muted">Phoenix ti prepara un budget di partenza adatto. Puoi cambiare tutto.</p><div class="ob-c">${Object.entries(OB_KINDS).map(([k, x]) => `<button class="ob-o ob-k" data-act="obKind" data-v="${k}"><span class="ob-e" aria-hidden="true">${x.e}</span><span><b>${x.t}</b><span>${x.s}</span></span></button>`).join("")}</div>
       ${OB.again ? `<div class="actions"><button class="btn" data-act="obSkip" style="margin-right:auto">Non ora</button></div>` : `<div class="ob-own"><button class="btn" data-act="obSkip">Salta, lo preparo io</button>${OB.how === "bank" ? "" : `<button class="lnk" data-act="obHist">Ho il mio storico in YNAB o in banca</button>`}</div><div class="actions"><button class="btn ghost" data-act="obBack" style="margin-right:auto">Indietro</button></div>`}`,
     () => `<h1>${K.h}</h1><p class="muted">Lascia vuoto quello che non sai.</p>
-      ${OB.kind === "steady" ? `<div class="f2">${num("ob-i", "Arriva sul conto ogni mese", OB.in)}<label class="f">Giorno dello stipendio<select id="ob-d">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === OB.pay ? "selected" : ""}>${d === 1 ? "Il primo del mese, o varia" : "Il giorno " + ordinal(d)}</option>`).join("")}</select></label></div>`
+      ${OB.kind === "steady" || OB.kind === "pension" ? `<div class="f2">${num("ob-i", OB.kind === "pension" ? "La tua pensione al mese" : "Arriva sul conto ogni mese", OB.in)}<label class="f">${OB.kind === "pension" ? "Quando arriva" : "Giorno dello stipendio"}<select id="ob-d">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === OB.pay ? "selected" : ""}>${d === 1 ? "Il primo del mese, o varia" : "Il giorno " + ordinal(d)}</option>`).join("")}</select></label></div>`
       : OB.kind === "varies" ? `<div class="f2">${num("ob-i", "In un mese magro, circa", OB.in)}${num("ob-t", "Da parte per le tasse, in %", OB.pct, "0")}</div><p class="muted small ob-note">Se parti da un mese magro, quello brutto non fa male. Non sai quanto per le tasse? Chiedi al commercialista e aggiungilo dopo.</p>`
       : `<div class="f2">${num("ob-b", "Sul conto oggi", OB.bal)}<label class="f">Quando ne arrivano altri?<input id="ob-u" type="date" min="${addDays(today(), 1)}" value="${esc(OB.until || "")}"></label></div>${num("ob-i", "Entra ogni mese, se c’è qualcosa", OB.in)}`}
       ${acct1}
-      <div class="ob-sh"><span class="grow1"><b>Condivido questo budget</b><span class="muted small">Con partner, famiglia o coinquilini</span></span>${stSwitch(!!OB.share, "obShareOn", "Condivido questo budget")}</div>
+      <div class="ob-sh"><span class="grow1">${OB.kind === "pension" ? `<b>Qualcuno mi aiuta con i soldi</b><span class="muted small">Può vedere questo budget o gestirlo con te</span>` : `<b>Condivido questo budget</b><span class="muted small">Con partner, famiglia o coinquilini</span>`}</span>${stSwitch(!!OB.share, "obShareOn", "Condivido questo budget")}</div>
       ${OB.share ? `<label class="f">Il suo nome<input id="ob-w" value="${esc(OB.with || "")}" autocomplete="off" maxlength="40"></label>` : ""}${nav("obNums", "Continua")}`,
+    () => `<h1>${K.q}</h1><p class="muted">Salta quelle che vuoi. Ogni risposta cambia il tuo budget.</p>${OB_ASK[OB.kind].map(obQ).join("")}${nav("obAsk", "Vedi il mio budget")}`,
     () => `<h1>Il tuo budget di partenza</h1><p class="muted">${obBase() ? "Questi importi sono solo una prima stima. Cambiali e togli quello che non ti serve." : "Scrivi quanto pensi di spendere. Puoi anche lasciare vuoto."}</p>
       <div class="ob-sum" id="ob-sum" aria-live="polite">${obSum()}</div>
       ${OB.groups.map((g, i) => `<section class="ob-s"><h2>${esc(g.name)}</h2>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ""}${g.l.some(x => x.on) ? `<div class="ob-l">${g.l.filter(x => x.on).map(obRow).join("")}</div>` : ""}
@@ -2030,36 +2094,39 @@ function welcomeView(){
       ${nav("obDone", OB.how === "bank" ? "Scegli il file" : OB.again ? "Aggiungi al mio budget" : "Crea il mio budget")}` ][OB.step];
   return `<section class="welcome ob">${bar}${step()}</section>`;
 }
-const obGo = n => { OB.step = n; render(); scrollTo(0, 0); }, obKeep = () => { const v = i => $(i)?.value.trim(); for (const [k, i] of [["name", "#ob-n"], ["cur", "#ob-c"], ["in", "#ob-i"], ["pct", "#ob-t"], ["bal", "#ob-b"], ["until", "#ob-u"], ["acc", "#ob-a"], ["with", "#ob-w"]]) if ($(i)) OB[k] = v(i); if ($("#ob-d")) OB.pay = Number(v("#ob-d")) || 1; };
+const obGo = n => { OB.step = n; render(); scrollTo(0, 0); }, obKeep = () => { const v = i => $(i)?.value.trim(); for (const [k, i] of [["name", "#ob-n"], ["cur", "#ob-c"], ["in", "#ob-i"], ["pct", "#ob-t"], ["bal", "#ob-b"], ["until", "#ob-u"], ["acc", "#ob-a"], ["with", "#ob-w"], ["sav", "#ob-sv"], ["draw", "#ob-dr"]]) if ($(i)) OB[k] = v(i); if ($("#ob-d")) OB.pay = Number(v("#ob-d")) || 1; };
 V26.obNext = () => { obKeep(); if (!OB.name){ toast("Scrivi il tuo nome"); $("#ob-n").focus(); return; } obGo(1); };
 V26.obBack = () => { obKeep(); if (OB.hist){ OB.hist = false; return obGo(1); } obGo(Math.max(0, OB.step - 1)); };
 V26.obHist = () => { OB.hist = true; obGo(1); };
 V26.obHow = (id, v) => { OB.hist = false; if (v === "ynab"){ obCreate(true); setTimeout(() => openImport(null), 80); return; } OB.how = v; obGo(1); };
-V26.obKind = (id, v) => { OB.kind = v; obGo(2); };
+V26.obKind = (id, v) => { if (OB.kind !== v) OB.a = {}; OB.kind = v; obGo(2); };
 V26.obShareOn = () => { obKeep(); OB.share = !OB.share; const y = scrollY; render(); scrollTo(0, y); if (OB.share) $("#ob-w")?.focus(); };
-V26.obNums = () => { obKeep(); if (OB.until && OB.until <= today()){ toast("Scegli un giorno dopo oggi"); return; } obFill(); obGo(3); };
+V26.obNums = () => { obKeep(); if (OB.until && OB.until <= today()){ toast("Scegli un giorno dopo oggi"); return; } obGo(3); };
+V26.obAsk = () => { obKeep(); obFill(); obGo(4); };
+V26.obPick = (id, v) => { obKeep(); const q = OB_ASK[OB.kind].find(x => x.k === id), a = OB.a[id]; OB.a[id] = q.many ? (a || []).includes(v) ? a.filter(x => x !== v) : [...(a || []), v] : a === v ? undefined : v; obStay(); };
 const obStay = () => { const y = scrollY; render(); scrollTo(0, y); }, obItem = id => obAll().find(x => x.id === id);
 V26.obOff = id => { const x = obItem(id); if (x.own){ const g = OB.groups.find(g => g.l.includes(x)); g.l.splice(g.l.indexOf(x), 1); } else x.on = false; obStay(); };
 V26.obOn = id => { obItem(id).on = true; obStay(); };
 V26.obNew = (id, v) => promptSheet("Nuova categoria", "Nome", "", n => { const g = OB.groups[Number(v)]; g.l.push({ id: "n" + Date.now(), n, e: guessEmoji(n), on: true, own: true, amt: 0, d: g.l.some(x => x.d), y: g.l.every(x => x.y) }); obStay(); });
 document.addEventListener("input", e => { const id = e.target.dataset?.obv; if (!id || !OB) return; const x = obItem(id); if (x.p) OB.pct = e.target.value; else x.amt = obCents(e.target.value);
-  if (x.p) OB.sig = [OB.kind, obBase(), OB.pct, OB.share, OB.with].join("|"); $("#ob-sum").innerHTML = obSum(); const y = e.target.closest(".ob-r").querySelector("[data-oby]"); if (y) y.textContent = x.amt ? `${moneyR(x.amt / 12)} al mese` : say("All’anno"); });
+  if (x.p) OB.sig = obSig(); $("#ob-sum").innerHTML = obSum(); document.querySelectorAll("[data-oby]").forEach(y => { y.textContent = obYear(obItem(y.dataset.oby)); }); });
 V26.obSkip = () => { obKeep(); if (OB.again){ OB = null; render(); return; } obCreate(true); };
-V26.obAgain = () => { const s = S.meta.settings; OB = { step: 1, again: true, name: S.userName || S.me?.name || "", cur: s.currency, pay: payday(), how: "fresh", kind: "", acc: say("Conto corrente") }; render(); scrollTo(0, 0); };
+V26.obAgain = () => { const s = S.meta.settings; OB = { step: 1, again: true, name: S.userName || S.me?.name || "", cur: s.currency, pay: payday(), how: "fresh", kind: "", a: {}, acc: say("Conto corrente") }; render(); scrollTo(0, 0); };
 V26.obDone = () => {
-  const file = OB.how === "bank", add = !file && !(OB.again && accts().length), nm = OB.acc || say("Conto corrente"), bal = add ? parseAmount(OB.bal || "") : 0; obCreate(false);
-  if (add){ const a = { id: newId(), name: nm, type: "checking", onBudget: true }; S.meta.accounts.push(a); save("meta"); if (bal) putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: bal, payee: "Saldo iniziale", cat: "rta", start: true, cleared: true }); render(); }
-  if (file) setTimeout(() => openImport(null), 80);
+  const file = OB.how === "bank", add = !file && !(OB.again && accts().length), nm = OB.acc || say("Conto corrente"), bal = add ? parseAmount(OB.bal || "") : 0, sav = OB.kind === "pension" && OB.a.save === "y" ? obCents(OB.sav) : 0, draw = obCents(OB.draw); obCreate(false);
+  if (add){ const a = { id: newId(), name: nm, type: "checking", onBudget: true }; S.meta.accounts.push(a); save("meta"); if (bal) putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: bal, payee: "Saldo iniziale", cat: "rta", start: true, cleared: true }); }
+  if (sav){ const a = { id: newId(), name: say("Risparmi"), type: "asset", onBudget: false }; S.meta.accounts.push(a); if (draw) S.meta.settings.draw = { acc: a.id, month: draw }; save("meta"); putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: sav, payee: "Saldo iniziale", cat: null, start: true, cleared: true }); }
+  invalidate(); render(); if (file) setTimeout(() => openImport(null), 80);
   else if (budgetFor(curMonth()).rta > 0) setTimeout(V26.ppOpen, 200);
 };
 function obCreate(blank){
   const gs = [], cs = [], kind = blank ? null : OB.kind;
-  if (!blank){ const m = obMonth(); for (const g of OB.groups){ const on = g.l.filter(x => x.on); if (!on.length) continue; const gid = newId(); gs.push({ id: gid, name: g.name });
-    for (const x of on){ const pct = x.p ? obPct() : 0, target = x.p ? pct ? { type: "share", pct } : null : x.b ? m ? { type: "balance", amount: m } : null : !x.amt ? null : x.y ? { type: "setaside", amount: Math.round(x.amt / 12) } : g.l.some(q => q.d) || x.ess ? { type: "monthly", amount: x.amt } : { type: "setaside", amount: x.amt };
-      cs.push({ id: newId(), group: gid, name: x.n, emoji: x.e, ess: !!x.ess, ...(x.d ? { day: true } : {}), ...(x.b ? { slow: true } : {}), ...(target ? { target } : {}) }); } } }
-  const extra = { ...(kind ? { kind } : {}), ...(kind === "last" && OB.until ? { until: OB.until } : {}), ...(kind === "last" && obCents(OB.in) ? { inMonth: obCents(OB.in) } : {}), ...(kind && OB.share ? { share: OB.with || true } : {}) };
-  if (OB.again){ Object.assign(S.meta.settings, extra, kind === "steady" ? { payday: OB.pay } : {}); S.meta.groups.push(...gs); S.meta.cats.push(...cs); }
-  else S.meta = { settings: { currency: OB.cur, payday: kind === "steady" ? OB.pay : 1, created: today(), app: PHX.app, schema: PHX.schema, ...extra }, accounts: [], groups: gs, cats: cs };
+  if (!blank){ const m = obMonth(), cov = obCov(), cut = OB.a.cut; for (const g of OB.groups){ const on = g.l.filter(x => x.on); if (!on.length) continue; const gid = newId(); gs.push({ id: gid, name: g.name });
+    for (const x of on){ const pct = x.p ? obPct() : 0, c = cov[x.id] || 0, y = x.y ? Math.round((x.amt - c) / 12) : 0, target = x.p ? pct ? { type: "share", pct } : null : x.b ? m ? { type: "balance", amount: m * Number(OB.a.ready || 1) } : null : x.y ? y ? { type: "setaside", amount: y } : null : !x.amt ? null : g.l.some(q => q.d) || x.ess ? { type: "monthly", amount: x.amt } : { type: "setaside", amount: x.amt };
+      cs.push({ id: newId(), group: gid, name: x.n, emoji: x.e, ess: cut?.length && obCuts().includes(x.k) ? !cut.includes(x.k) : !!x.ess, ...(x.d ? { day: true } : {}), ...(x.b ? { slow: true } : {}), ...(c ? { year: x.amt } : {}), ...(target ? { target } : {}) }); } } }
+  const A = OB.a || {}, last = kind === "last", inc = obCents(OB.in), extra = { ...(kind ? { kind } : {}), ...(last && OB.until ? { until: OB.until } : {}), ...(last && inc ? { inMonth: inc } : {}), ...(last && Number(A.room) ? { room: Number(A.room) } : {}), ...(Number(A.extra) && inc ? { pay: inc, extra: Number(A.extra) } : {}), ...(A.tax?.length ? { taxMonths: A.tax.map(Number) } : {}), ...(kind === "varies" ? { ready: Number(A.ready || 1) } : {}), ...(kind && OB.share ? { share: OB.with || true } : {}) }, paid = kind === "steady" || kind === "pension";
+  if (OB.again){ Object.assign(S.meta.settings, extra, paid ? { payday: OB.pay } : {}); S.meta.groups.push(...gs); S.meta.cats.push(...cs); }
+  else S.meta = { settings: { currency: OB.cur, payday: paid ? OB.pay : 1, created: today(), app: PHX.app, schema: PHX.schema, ...extra }, accounts: [], groups: gs, cats: cs };
   const nm = OB.name, first = !OB.again; save("meta"); invalidate(); if (first) S.userName = nm;
   if (first && canRpc()){ rpc("pw_set_name", { p_name: nm }).catch(() => {}); if (S.plan && ["Il mio piano", say("Il mio piano")].includes(S.plan.name) && S.plan.role === "owner"){ const n = `Piano di ${nm}`; rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }).then(() => { S.plan.name = n; }).catch(() => {}); } }
   OB = null; go("overview"); render();
@@ -2074,13 +2141,33 @@ function lastWeek(){
   const s = S.meta.settings; if (s.kind !== "last" || !(s.until > today())) return null;
   const E = engine(), m = curMonth(), B = budgetFor(m), ev = new Set(everydayCats().map(c => c.id)), cash = flowAccts().reduce((t, a) => t + (E.bal[a.id] || 0), 0), past = lateStart() && mk(s.created || "") === m;
   let now = 0, per = 0; for (const c of cats()){ if (c.ccAccount || c.hidden || ev.has(c.id)) continue; const r = B.rows[c.id], t = c.target; now += Math.max(0, r.available) + (past ? 0 : r.need || 0); if (t && (t.type === "monthly" || t.type === "setaside")) per += t.amount; }
-  return { until: s.until, week: weekFor(s.until, cash, s.inMonth || 0, per, now) };
+  return { until: s.until, week: weekFor(addDays(s.until, s.room || 0), cash, s.inMonth || 0, per, now) };
 }
-V26.unOpen = () => { const s = S.meta.settings, w = lastWeek();
-  openSheet(`<h2>Farli durare</h2>${w ? `<p style="margin-top:-6px">Puoi spendere circa <b>${money(w.week)} a settimana</b> fino al ${esc(dShort(w.until))}. Bollette e obiettivi fino ad allora sono già tolti.</p>` : `<p style="margin-top:-6px">Di’ quando arrivano altri soldi e Phoenix calcola quanto puoi spendere ogni settimana.</p>`}
-    <div class="f2"><label class="f">Quando ne arrivano altri?<input id="un-d" type="date" min="${addDays(today(), 1)}" value="${s.until > today() ? esc(s.until) : ""}"></label><label class="f">Entra ogni mese, se c’è qualcosa<input id="un-i" inputmode="decimal" value="${s.inMonth ? plain(s.inMonth) : ""}" placeholder="0,00"></label></div>
+/* One month of the budget, and the same with only what's essential. */
+function monthCost(){ let all = 0, lean = 0; const cut = []; for (const c of cats()){ if (c.ccAccount || c.hidden || c.slow || !["monthly", "setaside"].includes(c.target?.type)) continue; all += c.target.amount; if (isEss(c)) lean += c.target.amount; else cut.push(c); } return { all, lean, cut }; }
+const cutNames = l => l.sort((a, b) => b.target.amount - a.target.amount).map(c => c.name).join(", ");
+V26.unOpen = () => { const s = S.meta.settings, w = lastWeek(), M = monthCost(), more = w && M.lean && M.lean < M.all ? Math.round(daysBetween(today(), w.until) * (M.all / M.lean - 1)) : 0;
+  openSheet(`<h2>Farli durare</h2>${w ? `<p style="margin-top:-6px">Puoi spendere circa <b>${moneyR(w.week)} a settimana</b> fino al ${esc(dShort(w.until))}. Bollette e obiettivi fino ad allora sono già tolti.</p>${more > 2 ? `<p>Se i soldi scarseggiano, senza ${esc(cutNames(M.cut))} durano fino al ${esc(dShort(addDays(w.until, more)))} circa.</p>` : ""}` : `<p style="margin-top:-6px">Di’ quando arrivano altri soldi e Phoenix calcola quanto puoi spendere ogni settimana.</p>`}
+    <div class="f2"><label class="f">Quando ne arrivano altri?<input id="un-d" type="date" min="${addDays(today(), 1)}" value="${s.until > today() ? esc(s.until) : ""}"></label><label class="f">Margine alla fine<select id="un-r">${[["0", "Non serve"], ["14", "Due settimane"], ["30", "Un mese"]].map(([v, l]) => `<option value="${v}" ${v === String(s.room || 0) ? "selected" : ""}>${l}</option>`).join("")}</select></label></div>
+    <label class="f">Entra ogni mese, se c’è qualcosa<input id="un-i" inputmode="decimal" value="${s.inMonth ? plain(s.inMonth) : ""}" placeholder="0,00"></label>
     <div class="actions"><button class="btn" data-act="cancel">Annulla</button><button class="btn primary" data-act="unSave">Salva</button></div>`); };
-V26.unSave = () => { const d = $("#un-d").value; if (!(d > today())){ toast("Scegli un giorno dopo oggi"); return; } const s = S.meta.settings; s.until = d; s.inMonth = obCents($("#un-i").value); save("meta"); invalidate(); closeSheet(); render(); const w = lastWeek(); commit(`Circa ${money(w.week)} a settimana`); };
+V26.unSave = () => { const d = $("#un-d").value; if (!(d > today())){ toast("Scegli un giorno dopo oggi"); return; } const s = S.meta.settings; s.until = d; s.room = Number($("#un-r").value); s.inMonth = obCents($("#un-i").value); save("meta"); invalidate(); closeSheet(); render(); const w = lastWeek(); commit(`Circa ${moneyR(w.week)} a settimana`); };
+
+/* A freelancer's money, without what belongs to the tax office: how many months it covers if no work comes in. */
+function runway(){
+  if (S.meta.settings.kind !== "varies") return null; const E = engine(), B = budgetFor(curMonth()), M = monthCost(); if (!M.all) return null;
+  const cash = accts().filter(a => a.onBudget && !a.closed && a.type !== "credit").reduce((t, a) => t + (E.bal[a.id] || 0), 0) - cats().filter(c => c.target?.type === "share").reduce((t, c) => t + Math.max(0, B.rows[c.id].available) + (B.rows[c.id].need || 0), 0);
+  return cash > 0 ? { now: cash / M.all, less: M.lean ? cash / M.lean : 0, cash, all: M.all, cut: M.cut } : null;
+}
+V26.rwOpen = () => { const R = runway(), want = S.meta.settings.ready || 1; if (!R) return; const miss = Math.max(0, R.all * want - R.cash);
+  openSheet(`<h2>Se il lavoro si fermasse</h2><p style="margin-top:-6px">Quello che hai copre <b>${esc(howLong(R.now))}</b> del tuo budget. La parte per le tasse è già tolta.</p>
+    ${R.cut.length && R.less - R.now >= .1 ? `<p>Senza ${esc(cutNames(R.cut))} diventano <b>${esc(howLong(R.less))}</b>.</p>` : ""}
+    <label class="f">Voglio essere al sicuro per<select id="rw-n">${[["1", "1 mese"], ["2", "2 mesi"], ["3", "3 mesi"], ["6", "6 mesi"], ["12", "12 mesi"]].map(([v, l]) => `<option value="${v}" ${v === String(want) ? "selected" : ""}>${l}</option>`).join("")}</select></label>
+    <p class="muted small">${miss ? `Mancano ${moneyR(miss)}. Si accumulano in “Mesi magri” quando distribuisci un mese buono.` : "Ci sei."}</p>
+    <div class="actions"><button class="btn" data-act="cancel">Chiudi</button><button class="btn primary" data-act="rwSave">Salva</button></div>`); };
+V26.rwSave = () => { const n = Number($("#rw-n").value), c = cats().find(c => c.slow); S.meta.settings.ready = n; if (c) c.target = { type: "balance", amount: monthCost().all * n }; save("meta"); invalidate(); closeSheet(); render(); commit("Salvato"); };
+/* A pensioner's savings outside the budget, at the amount taken out each month: in months. */
+function drawLasts(){ const d = S.meta.settings.draw, a = d && acct(d.acc); return a && !a.closed && d.month > 0 && (engine().bal[a.id] || 0) > 0 ? engine().bal[a.id] / d.month : 0; }
 
 /* The product page shows this app, with sample data, in a phone (?demo&embed) and opens screens in it. */
 const EMBED = /[?&]embed\b/.test(location.search);
@@ -3589,6 +3676,7 @@ function targetLine(c, r){
   }
   const spentTxt = r.activity < 0 ? ` · spesi ${money(-r.activity)}` : "";
   if (r.available < 0){ const had = r.assigned + Math.max(0, r.carryIn); return {text: had > 0 ? `Oltre di ${money(-r.available)} · spesi ${money(-r.activity)} su ${money(had)}` : `${money(-r.available)} oltre il budget`, cls:"neg", pct:1, over:true}; }
+  if (!t && c.year) return { text: r.available >= c.year ? `${money(c.year)} per l’anno ci sono già${spentTxt}` : `${money(c.year)} l’anno, dalle mensilità extra${spentTxt}`, cls: r.available >= c.year ? "pos" : "zero", pct: Math.min(1, Math.max(0, r.available) / c.year) };
   if (t?.type === "share") return !r.base ? { text: `${t.pct}% di quello che entra${spentTxt}`, cls: "zero", pct: null } : r.need > 0 ? { text: `Mancano ${money(r.need)} · ${t.pct}% di ${money(r.base)}${spentTxt}`, cls: "warn", pct: Math.min(1, r.assigned / (r.assigned + r.need)) } : { text: `Coperta · ${t.pct}% di ${money(r.base)}${spentTxt}`, cls: "pos", pct: 1 };
   if (!t || !t.amount){
     if (r.activity < 0 && r.available === 0) return {text:"Speso tutto", cls:"zero", pct:1};
@@ -3693,8 +3781,9 @@ let AS = null;
 const asTouch = () => matchMedia("(pointer:coarse)").matches;
 const padKey = (d, k) => k === "⌫" ? d.slice(0, -1) : k === "," ? (d.includes(",") ? d : (d || "0") + ",") : d.includes(",") && d.split(",")[1].length >= 2 || d.replace(",", "").length >= 9 ? d : (d === "0" ? "" : d) + k;
 const padCents = d => { const [i, f = ""] = d.split(","); return Number(i || 0) * 100 + Number((f + "00").slice(0, 2)); };
-const padHtml = (act, signs) => { const key = (k, c = "", l = "") => `<button class="qa-key${c}" data-act="${act}" data-v="${k}" aria-label="${l || (k === "⌫" ? "Elimina" : k === "," ? "Virgola dei decimali" : k)}">${k === "-" ? "−" : k}</button>`;
-  return `<div class="qa-pad${signs ? " pm" : ""}">${["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => key(k)).join("")}${signs ? key("+", " pm-k", "Aggiungi") + key("-", " pm-k", "Togli") : ""}</div>`; };
+const PAD_IC = { "+": "M9 3.5v11M3.5 9h11", "-": "M3.5 9h11", "⌫": "M6.2 4h8.3v10H6.2L2 9zM8.4 7.2l3.6 3.6M12 7.2l-3.6 3.6" };
+const padHtml = (act, signs) => { const key = k => `<button class="qa-key${signs && /[-+⌫,]/.test(k) ? " pm-k" : signs && k === "0" ? " pm-0" : ""}" data-act="${act}" data-v="${k}" aria-label="${k === "⌫" ? "Elimina" : k === "," ? "Virgola dei decimali" : k === "+" ? "Aggiungi" : k === "-" ? "Togli" : k}">${signs && PAD_IC[k] ? `<svg viewBox="0 0 18 18" aria-hidden="true"><path d="${PAD_IC[k]}"/></svg>` : k}</button>`;
+  return `<div class="qa-pad${signs ? " pm" : ""}">${(signs ? ["1","2","3","⌫","4","5","6","+","7","8","9","-","0",","] : ["1","2","3","4","5","6","7","8","9",",","0","⌫"]).map(key).join("")}</div>`; };
 function openMoveSheet(cid){ const r = budgetFor(S.view === "budget" ? S.month : curMonth()).rows[cid]; V26.asOpen(cid, r.available > 0 ? "-" : "+"); }
 V26.asOpen = (id, v) => {
   const c = cat(id); if (!c) return; if (!canEdit()){ toast("Puoi vedere questo piano ma non modificarlo"); return; }
