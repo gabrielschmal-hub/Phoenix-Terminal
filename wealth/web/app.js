@@ -680,7 +680,7 @@ function openQuickAdd(){
     <div class="qa-cats" id="qa-cats"></div>
     <div class="qa-row"><select id="qa-acc" aria-label="Account">${accts().filter(a => !a.closed).map(a => `<option value="${a.id}" ${a.id === QA.account ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
       <input id="qa-date" type="date" value="${QA.date}" aria-label="Date">${splitOn() ? `<select id="qa-paid" aria-label="Paid by">${S.members.map(m => `<option value="${esc(m.user_id)}" ${m.user_id === myUid() ? "selected" : ""}>Paid by ${esc(m.name)}</option>`).join("")}</select>` : ""}</div>
-    <div class="qa-pad">${["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => `<button class="qa-key" data-act="qaKey" data-v="${k}" aria-label="${k === "⌫" ? "Delete" : k === "," ? "Decimal comma" : k}">${k}</button>`).join("")}</div>
+    ${padHtml("qaKey")}
     <button class="btn primary qa-save" data-act="qaSave">Save</button></div>`, el => {
     el.querySelector("#qa-payee").addEventListener("input", e => { QA.payee = e.target.value; const c = learnedCat(QA.payee); if (c && !QA.catTouched){ QA.cat = c === "rta" ? null : c; if (c === "rta") QA.kind = "in"; qaPaint(); } });
     el.querySelector("#qa-acc").addEventListener("change", e => { QA.account = e.target.value; });
@@ -688,7 +688,7 @@ function openQuickAdd(){
     qaPaint();
   });
 }
-function qaCents(){ const s = QA.digits; if (!s) return 0; const [i, f = ""] = s.split(","); return Number(i || 0) * 100 + Number((f + "00").slice(0, 2)); }
+function qaCents(){ return padCents(QA.digits); }
 function qaPaint(){
   const el = $("#qa-amt"); if (!el) return;
   el.textContent = (QA.kind === "out" ? "−" : "+") + money(qaCents()).replace("-", ""); el.classList.toggle("qa-in", QA.kind === "in");
@@ -2538,7 +2538,7 @@ function catBars(items, total){
 }
 /* ---- budget ---- */
 function budgetView(){
-  const m = S.month, B = budgetFor(m);
+  const m = S.month, B = budgetFor(m), touch = asTouch();
   const ordered = groups().map(g => ({g, cs: cats().filter(c => c.group === g.id && (!c.hidden || S.editCats))}));
   const hiddenCount = cats().filter(c => c.hidden).length;
   const sw = `<div class="monthsw">
@@ -2552,7 +2552,7 @@ function budgetView(){
   ${B.overspent.length ? `<div class="overbar" role="alert"><span class="cnt">${B.overspent.length}</span><span class="grow1"><b>Overspent ${B.overspent.length === 1 ? "category" : "categories"}</b><span class="muted small"> · ${B.overspent.slice(0,3).map(c => esc(catEmoji(c) + " " + c.name) + " " + money(B.rows[c.id].available)).join(", ")}${B.overspent.length > 3 ? "…" : ""}</span></span><button class="btn sm primary" data-act="cover">Cover</button></div>` : ""}
   ${B.prevOver ? `<div class="banner">${money(B.prevOver)} was overspent in ${esc(monthLabel(addMonths(m,-1)))}. It's been taken out of what's left to plan this month.</div>` : ""}
   <div class="row between" style="margin:0 4px 14px;flex-wrap:wrap;gap:8px">
-    <span class="muted small">Set aside ${money(B.assignedT)} · Activity ${money(B.activityT)} · Left ${money(B.availableT)} · <span class="hint">press and hold a category for more</span></span>
+    <span class="muted small">Set aside ${money(B.assignedT)} · Activity ${money(B.activityT)} · Left ${money(B.availableT)} · <span class="hint">${touch ? "tap an amount to add or take away" : "type +50 or −20 to add or take away"}, press and hold a category for more</span></span>
     <span class="row" style="gap:6px">${S.editCats ? `<button class="btn sm" data-act="addGroup">+ Group</button>` : `<button class="btn sm" data-act="autoOpen">⚡ Fill in</button>`}<button class="btn sm ${S.editCats ? "primary" : ""}" data-act="toggleEdit">${S.editCats ? "Done" : "Edit categories"}</button></span>
   </div>`;
   if (!groups().length) return html + `<div class="panel empty"><p>No categories yet. Create a group, then add the categories you spend on.</p><button class="btn primary" data-act="addGroup">Add a group</button></div>`;
@@ -2570,7 +2570,7 @@ function budgetView(){
         <div class="cname">${emo(c)}<div class="ctext"><button class="cn" data-act="catSheet" data-id="${c.id}"><span class="mobemo" aria-hidden="true">${iconStyle() === "line" ? `<svg class="ic-mob" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${lineIcon(c)}</svg>` : esc(catEmoji(c))} </span>${esc(c.name)}${c.hidden ? " (hidden)" : ""}</button>
           ${tl.pct !== null ? `<div class="bar"><i style="width:${(tl.pct*100).toFixed(0)}%;background:${barc}"></i></div>` : ""}
           ${tl.text ? `<div class="meta">${esc(tl.text)}</div>` : ""}</div></div>
-        <span class="num"><input class="assign-in" inputmode="decimal" aria-label="Set aside for ${esc(c.name)}" data-assign="${c.id}" value="${plain(r.assigned)}"></span>
+        <span class="num">${touch ? `<button class="assign-in" data-act="asOpen" data-id="${c.id}" aria-label="Change what's set aside for ${esc(c.name)}, now ${money(r.assigned)}">${plain(r.assigned)}</button>` : `<input class="assign-in" inputmode="decimal" aria-label="Set aside for ${esc(c.name)}" data-assign="${c.id}" value="${plain(r.assigned)}">`}</span>
         <span class="num col-act muted">${money(r.activity)}</span>
         <span class="num"><span class="chip ${chipCls(c, r)}">${money(r.available)}</span></span>
       </div>`;
@@ -3421,6 +3421,13 @@ function logMove(entries){
   if (L.length > 600) L.splice(0, L.length - 600);
   save("moves");
 }
+/* What was typed in an amount that's already set aside: 200 replaces it, +50 and −20 change it, 200+50 is worked out.
+   An amount below zero is edited as it stands, so there −25 replaces −20. */
+function typedSum(text, cur){
+  const s = String(text ?? "").replace(/[−–]/g, "-").replace(/[^\d.,+\-=]/g, ""), abs = s[0] === "=", parts = s.replace("=", "").match(/[+-]?[^+-]+/g) || [];
+  const v = parts.reduce((a, p) => a + (p[0] === "-" ? -1 : 1) * parseAmount(p.replace(/^[+-]/, "")), 0), rel = !abs && (s[0] === "+" || s[0] === "-" && cur > 0);
+  return { v: rel ? cur + v : v, sum: rel || parts.length > 1 };
+}
 /* setAssigned with a reason, so every change to an assigned amount is traceable */
 function setAssigned(m, cid, cents, why, other){
   const mm = S.assign[m] = S.assign[m] || {};
@@ -3576,25 +3583,56 @@ function moveBetween(m, src, dst, amt, why){
   if (src !== "rta") setAssigned(m, src, (a[src] || 0) - amt, why || "move", dst);
   setAssigned(m, dst, ((S.assign[m] || {})[dst] || 0) + amt, why || "move", src);
 }
-function moveMoney(cid, m){
-  const amt = Math.abs(parseAmount($("#mv-amt").value)); if (!amt){ toast("Enter an amount to move"); return; }
-  const other = $("#mv-cat").value, dir = $("#mv-dir").value;
-  const [src, dst] = dir === "out" ? [cid, other] : [other, cid];
-  if (dst === "rta"){ const a = S.assign[m] || {}; setAssigned(m, src, (a[src] || 0) - amt, "move", "rta"); }
-  else moveBetween(m, src, dst, amt);
-  closeSheet(); render(); commit(`Moved ${money(amt)}`);
+/* Add to a category, take some away, or set its total. The money comes from (or goes to) what's left to plan or another category. */
+let AS = null;
+const asTouch = () => matchMedia("(pointer:coarse)").matches;
+const padKey = (d, k) => k === "⌫" ? d.slice(0, -1) : k === "," ? (d.includes(",") ? d : (d || "0") + ",") : d.includes(",") && d.split(",")[1].length >= 2 || d.replace(",", "").length >= 9 ? d : (d === "0" ? "" : d) + k;
+const padCents = d => { const [i, f = ""] = d.split(","); return Number(i || 0) * 100 + Number((f + "00").slice(0, 2)); };
+const padHtml = act => `<div class="qa-pad">${["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => `<button class="qa-key" data-act="${act}" data-v="${k}" aria-label="${k === "⌫" ? "Delete" : k === "," ? "Decimal comma" : k}">${k}</button>`).join("")}</div>`;
+function openMoveSheet(cid){ const r = budgetFor(S.view === "budget" ? S.month : curMonth()).rows[cid]; V26.asOpen(cid, r.available > 0 ? "take" : "add"); }
+V26.asOpen = (id, v) => {
+  const c = cat(id); if (!c) return; if (!canEdit()){ toast("You can view this plan but not change it"); return; }
+  AS = { cid: id, m: S.view === "budget" ? S.month : curMonth(), mode: v || "add", d: "", other: "rta" };
+  openSheet(`<div class="qa as"><div class="qa-top"><h2 class="row">${emo(c)}<span>${esc(c.name)}</span></h2><span class="muted small">${esc(monthLabel(AS.m))}</span></div>
+    <div class="seg" role="group" aria-label="What to do"><button data-act="asMode" data-v="add">Add</button><button data-act="asMode" data-v="take">Take away</button><button data-act="asMode" data-v="set">New total</button></div>
+    ${asTouch() ? `<div class="qa-amt" id="as-amt" aria-live="polite"></div>` : `<input class="qa-amt as-in" id="as-in" inputmode="decimal" autocomplete="off" placeholder="${plain(0)}" aria-label="Amount">`}
+    <div id="as-more"></div>${asTouch() ? padHtml("asKey") : ""}
+    <button class="btn primary qa-save" id="as-go" data-act="asSave"></button></div>`, el => {
+    const i = el.querySelector("#as-in"); if (i){ i.oninput = () => { AS.d = i.value; asPaint(); }; i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); V26.asSave(); } }; }
+    el.addEventListener("change", e => { if (e.target.id === "as-o"){ AS.other = e.target.value; asPaint(); } });
+    asPaint();
+  });
+};
+function asSum(){
+  const B = budgetFor(AS.m), r = B.rows[AS.cid], typed = /\d/.test(AS.d), amt = !typed ? 0 : asTouch() ? padCents(AS.d) : Math.abs(parseAmount(AS.d));
+  const d = AS.mode === "add" ? amt : AS.mode === "take" ? -amt : typed ? amt - r.assigned : 0, o = AS.other === "rta" ? B.rta : B.rows[AS.other].available;
+  return { B, r, amt, d, o, ok: AS.mode === "set" ? typed && d !== 0 : amt > 0 };
 }
-function openMoveSheet(cid){
-  const c = cat(cid), m = S.view === "budget" ? S.month : curMonth(), B = budgetFor(m), r = B.rows[c.id];
-  const others = cats().filter(x => x.id !== c.id && !x.hidden);
-  openSheet(`<h2 class="row" style="gap:12px">${emo(c)}<span>Move money</span></h2>
-    <p class="muted small" style="margin-top:-6px">${esc(c.name)} has <b>${money(r.available)}</b> available in ${esc(monthLabel(m))}.</p>
-    <div class="seg" role="group"><button data-act="mvDir" data-v="in" aria-pressed="${r.available < 0}">Take money from</button><button data-act="mvDir" data-v="out" aria-pressed="${r.available >= 0}">Move money to</button></div>
-    <input type="hidden" id="mv-dir" value="${r.available < 0 ? "in" : "out"}">
-    <label class="f">Other category<select id="mv-cat">${B.rta > 0 ? `<option value="rta">💶 Left to plan (${money(B.rta)})</option>` : ""}${others.map(o => `<option value="${o.id}">${esc(catEmoji(o))} ${esc(o.name)} (${money(B.rows[o.id].available)})</option>`).join("")}</select></label>
-    <label class="f">Amount<input id="mv-amt" inputmode="decimal" value="${r.available < 0 ? plain(-r.available) : r.available > 0 ? plain(r.available) : ""}"></label>
-    <div class="actions"><button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="moveMoney" data-id="${c.id}" data-v="${m}">Move and save</button></div>`);
+function asPaint(){
+  const { B, r, amt, d, o } = asSum(), c = cat(AS.cid), M = AS.mode, box = $("#as-amt"), oc = AS.other === "rta" ? null : cat(AS.other), go = $("#as-go");
+  document.querySelectorAll('[data-act="asMode"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === M));
+  if (box){ box.textContent = (M === "add" ? "+" : M === "take" ? "−" : "") + money(amt); box.classList.toggle("as-0", !AS.d); }
+  const row = (l, a, b) => `<div class="as-r"><span>${l}</span><span>${a === b ? "" : `<s>${money(a)}</s> → `}<b${b < 0 ? ` class="down"` : ""}>${money(b)}</b></span></div>`;
+  const quick = M === "add" ? (r.available < 0 ? [-r.available, "What's overspent"] : r.need > 0 ? [r.need, "Reach the target"] : 0) : M === "take" && r.available > 0 ? [r.available, "Everything left"] : 0;
+  const list = cats().filter(x => x.id !== AS.cid && !x.hidden && (M === "take" || B.rows[x.id].available > 0 || x.id === AS.other));
+  const warn = d > 0 && o - d < 0 ? (oc ? `That's more than ${esc(oc.name)} has left.` : `You have ${money(Math.max(0, o))} left to plan. You can take it from another category instead.`) : d < 0 && r.available + d < 0 ? `That's more than ${esc(c.name)} has left.` : "";
+  $("#as-more").innerHTML = `${quick ? `<div class="as-q"><button class="qa-combo" data-act="asQuick" data-v="${quick[0]}">${quick[1]} · ${money(quick[0])}</button></div>` : ""}
+    ${M === "set" ? "" : `<label class="as-o"><span>${M === "add" ? "Comes from" : "Goes to"}</span><select id="as-o"><option value="rta">💶 Left to plan (${money(B.rta)})</option>${list.map(x => `<option value="${x.id}"${x.id === AS.other ? " selected" : ""}>${esc(catEmoji(x))} ${esc(x.name)} (${money(B.rows[x.id].available)})</option>`).join("")}</select></label>`}
+    <div class="as-t">${row("Set aside", r.assigned, r.assigned + d)}${row(`${esc(c.name)} has left`, r.available, r.available + d)}${row(oc ? `${esc(oc.name)} has left` : "Left to plan", o, o - d)}</div>
+    ${warn ? `<p class="as-w" role="status">${warn}</p>` : ""}`;
+  go.textContent = M === "add" ? `Add ${money(amt)}` : M === "take" ? `Take away ${money(amt)}` : `Set to ${money(amt)}`; go.disabled = !asSum().ok;
 }
+V26.asMode = (id, v) => { AS.mode = v; AS.other = "rta"; asPaint(); $("#as-in")?.focus(); };
+V26.asKey = (id, v) => { AS.d = padKey(AS.d, v); asPaint(); };
+V26.asQuick = (id, v) => { const i = $("#as-in"); if (i) AS.d = i.value = plain(Number(v)); else AS.d = (Number(v) / 100).toFixed(2).replace(".", ",").replace(/,00$/, ""); asPaint(); };
+V26.asSave = () => {
+  const { r, amt, d, ok } = asSum(), { m, cid, other, mode } = AS, n = cat(cid).name; if (!ok){ toast("Type the amount"); return; }
+  if (mode === "set") setAssigned(m, cid, r.assigned + d);
+  else if (other === "rta") setAssigned(m, cid, r.assigned + d, "move", "rta");
+  else moveBetween(m, d > 0 ? other : cid, d > 0 ? cid : other, amt);
+  closeSheet(); render();
+  commit(mode === "set" ? `${n}: ${money(r.assigned + d)} set aside` : other !== "rta" ? `Moved ${money(amt)} from ${d > 0 ? cat(other).name : n} to ${d > 0 ? n : cat(other).name}` : d > 0 ? `Added ${money(amt)} to ${n}` : `Took ${money(amt)} from ${n}`);
+};
 function openCoverSheet(cid){
   const m = S.month, B = budgetFor(m);
   const over = B.overspent; if (!over.length){ toast("Nothing is overspent"); return; }
@@ -3713,7 +3751,7 @@ document.addEventListener("click", e => {
     case "closeAcct": S.account = null; render(); break;
     case "newTx": if (!accts().length){ openAccountSheet(); break; } openQuickAdd(); break;
     case "qaKind": QA.kind = v; if (v === "in") QA.cat = null; qaPaint(); break;
-    case "qaKey": { if (v === "⌫") QA.digits = QA.digits.slice(0, -1); else if (v === ","){ if (!QA.digits.includes(",")) QA.digits = (QA.digits || "0") + ","; } else if (!(QA.digits.includes(",") && QA.digits.split(",")[1].length >= 2) && QA.digits.replace(",", "").length < 9) QA.digits = (QA.digits === "0" ? "" : QA.digits) + v; qaPaint(); break; }
+    case "qaKey": QA.digits = padKey(QA.digits, v); qaPaint(); break;
     case "qaCat": QA.cat = v; QA.catTouched = true; qaPaint(); break;
     case "qaCombo": { const o = recentCombos()[Number(v)]; if (!o) break; QA.digits = (o.amount / 100).toFixed(2).replace(".", ",").replace(/,00$/, ""); QA.cat = o.cat; QA.catTouched = true; if (o.payee){ $("#qa-payee").value = o.payee; QA.payee = o.payee; } if (acct(o.account)){ QA.account = o.account; $("#qa-acc").value = o.account; } qaPaint(); break; }
     case "qaSave": qaSave(); break;
@@ -3739,7 +3777,6 @@ document.addEventListener("click", e => {
     case "clear": { const f = findTx(id); if (f){ f.t.cleared = !f.t.cleared; save("tx-" + f.m); invalidate(); render(); } break; }
     case "catSheet": openCatSheet(id); break;
     case "saveCat": saveCat(id); break;
-    case "moveMoney": moveMoney(id, v); break;
     case "saveNow": if (S.mode === "cloud") commit(); else toast("Preview mode: nothing is saved here"); break;
     case "autoOpen": openAutoSheet("targets"); break;
     case "autoKind": openAutoSheet(el.value); break;
@@ -3755,7 +3792,6 @@ document.addEventListener("click", e => {
     case "ctxDetails": closeCtxMenu(); openCatSheet(id); break;
     case "saveTarget": saveTarget(id); break;
     case "clearTarget": { const c = cat(id); c.target = null; save("meta"); invalidate(); closeSheet(); render(); commit("Target removed"); break; }
-    case "mvDir": $("#mv-dir").value = v; document.querySelectorAll('[data-act="mvDir"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === v)); break;
     case "hideCat": { const c = cat(id); c.hidden = !c.hidden; save("meta"); invalidate(); closeSheet(); render(); break; }
     case "deleteCat": deleteCat(id); break;
     case "moveCat": { const c = cat(id); if (moveInArray(S.meta.cats, c, Number(v), x => x.group === c.group)){ save("meta"); render(); } break; }
@@ -3819,8 +3855,8 @@ document.addEventListener("click", e => {
 document.addEventListener("change", e => {
   const el = e.target;
   if (el.dataset.assign){
-    const cid = el.dataset.assign, cents = parseAmount(el.value);
-    setAssigned(S.month, cid, cents); render();
+    const cid = el.dataset.assign, cur = (S.assign[S.month] || {})[cid] || 0, x = typedSum(el.value, cur);
+    setAssigned(S.month, cid, x.v); render(); if (x.sum) toast(`${cat(cid)?.name}: ${money(cur)} → ${money(x.v)}`);
     return;
   }
   const act = el.dataset.act;

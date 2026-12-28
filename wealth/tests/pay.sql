@@ -18,7 +18,7 @@ set role anon;
 select pg_temp.t('a purchase arrives from the phone', format('select public.pw_pay(%L, ''€12.50'', ''Esselunga  Milano'', ''Visa'')', :'k'), 'Esselunga Milano €12.50 is in Phoenix');
 select pg_temp.t('the same one twice in a minute counts once', format('select public.pw_pay(%L, ''€12.50'', ''Esselunga Milano'', ''Visa'')', :'k'), 'Already in%');
 select pg_temp.t('without an amount it still arrives', format('select public.pw_pay(%L, '''', ''Bar Luce'')', :'k'), 'Bar Luce is in%');
-select pg_temp.t('empty is refused, and says why', format('select public.pw_pay(%L, '''', '' '')', :'k'), 'ERR Nothing arrived%');
+select pg_temp.t('the play button: no purchase, but it says it is connected', format('select public.pw_pay(%L, '''', '' '')', :'k'), 'Phoenix is connected%');
 select pg_temp.t('a wrong key is refused', 'select public.pw_pay(''0123456789abcdef0123456789abcdef'', ''€1'', ''X'')', 'ERR This key%');
 select pg_temp.t('no key is refused', 'select public.pw_pay(null, ''€1'', ''X'')', 'ERR This key%');
 select pg_temp.t('the phone can''t read what is waiting', 'select public.pw_pays()', 'ERR permission denied%');
@@ -26,6 +26,7 @@ select pg_temp.t('nor the table', 'select count(*) from wealth.pays', 'ERR permi
 select pg_temp.t('nor make keys', format('select public.pw_pay_key(%L)', :'p'), 'ERR permission denied%');
 reset role;
 select pg_temp.be(:A);
+select pg_temp.t('and I see when it was checked', 'select (public.pw_pays()->>''test'' is not null)::text', 'true');
 select pg_temp.t('I see mine, newest first', 'select (r->>''on'') || jsonb_array_length(r->''list'') || (r->''list''->0->>''shop'') from public.pw_pays() r', 'true2Bar Luce%');
 select id as one from wealth.pays where shop = 'Esselunga Milano' \gset
 select pg_temp.be(:B);
@@ -38,6 +39,7 @@ select pg_temp.be(:A);
 select pg_temp.t('added to the budget: gone from the list', format('select (public.pw_pay_done(array[%L]::uuid[]) is not null)::text', :'one'), '%');
 select pg_temp.t('one left', 'select jsonb_array_length(public.pw_pays()->''list'')', '1');
 select public.pw_pay_key(:'p') as k2 \gset
+select pg_temp.t('a new key starts unchecked', 'select (public.pw_pays()->>''test'' is null and public.pw_pays()->>''last'' is null)::text', 'true');
 select pg_temp.t('a new key stops the old one', format('select public.pw_pay(%L, ''€1'', ''X'')', :'k'), 'ERR This key%');
 select pg_temp.t('and works', format('select public.pw_pay(%L, ''€1'', ''X'')', :'k2'), 'X €1 is in%');
 select pg_temp.t('a stolen key can''t flood', format('select count(public.pw_pay(%L, ''€'' || g, ''Y'')) from generate_series(1, 100) g', :'k2'), 'ERR Too many purchases in one hour');

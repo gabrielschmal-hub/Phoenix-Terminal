@@ -126,6 +126,16 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.24 · 28 Dec 2026 · Add to a category or take some away, Apple Pay check (built, not live yet)
+- **On a phone** the "Set aside" amount on the Budget page is a button. It opens a sheet with **Add**, **Take away** and **New total**, the app's own keypad, and where the money comes from or goes to: what's left to plan, or another category. The result for both sides shows before saving. "Move money" (press and hold, or a category's own sheet) opens the same sheet; the old one, which came filled with the whole amount, is gone. Code: `AS`, `V26.asOpen`, `asPaint` in `app.js`; the keypad (`padHtml`, `padKey`, `padCents`) is shared with quick add.
+- **On a computer** the amount is still a field and does sums (`typedSum`): `200` replaces, `+50` and `-20` change what's there, `200+50` is worked out, `=-20` sets an amount below zero. An amount already below zero is edited as it stands.
+- Which of the two someone gets depends on the pointer (`pointer: coarse`), not the width.
+- More than there is gets a warning, not a refusal, as before.
+- Tests: the v2.24 part of `tests/features.py`. The "90 days warns" check no longer depends on the day it runs.
+- **Apple Pay, checking without buying** (`sql/014_pay_test.sql`): the play button in Shortcuts sends the key without a purchase. That used to be an error; now it's noted (`pay_keys.test_at`, `test` in `pw_pays`) and Phoenix says "Your iPhone is connected", in the steps and in Settings, Purchases from Apple Pay. When nothing has ever arrived, that page says "Not connected yet" and offers the steps again, with a new key. The steps themselves (iOS 27, with iOS 26 folded below) were compared with other apps' guides on 28 Dec and still match. The play button hasn't been tried on a real iPhone yet.
+- **To publish, in this order**: `014_pay_test.sql` (migration `wealth_014_pay_test`; the app that's live now works with it), then the site.
+- Next idea, being discussed: starting budgets by how money comes in (employed, freelancer, student) with "shared with someone" as a switch on any of them.
+
 ## v2.23 · 26 Dec 2026 · White app icon, sharp bird everywhere
 - **App icon** (Gabriel's choice, 26 Dec): the existing bird in Phoenix orange `#F28C28` on plain white, no word on it. `icon-512`, `icon-192`, `apple-touch-icon`, `icon-round` (new, smaller bird, for Android's circles), `favicon.svg`, `favicon-32`. `icon.svg` is gone.
 - **The bird**: the clean drawing replaces the rough one in `web/index.html`, and from there in every page of the website (`site/build.py` reads it from there). Its colour still comes from the page: orange, black or white, whatever suits the background. Gabriel likes that and wants it kept.
