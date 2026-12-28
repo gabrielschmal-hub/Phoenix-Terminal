@@ -126,15 +126,21 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.24 · 28 Dec 2026 · Add to a category or take some away, Apple Pay check (built, not live yet)
-- **On a phone** the "Set aside" amount on the Budget page is a button. It opens a sheet with **Add**, **Take away** and **New total**, the app's own keypad, and where the money comes from or goes to: what's left to plan, or another category. The result for both sides shows before saving. "Move money" (press and hold, or a category's own sheet) opens the same sheet; the old one, which came filled with the whole amount, is gone. Code: `AS`, `V26.asOpen`, `asPaint` in `app.js`; the keypad (`padHtml`, `padKey`, `padCents`) is shared with quick add.
-- **On a computer** the amount is still a field and does sums (`typedSum`): `200` replaces, `+50` and `-20` change what's there, `200+50` is worked out, `=-20` sets an amount below zero. An amount already below zero is edited as it stands.
-- Which of the two someone gets depends on the pointer (`pointer: coarse`), not the width.
-- More than there is gets a warning, not a refusal, as before.
-- Tests: the v2.24 part of `tests/features.py`. The "90 days warns" check no longer depends on the day it runs.
+## v2.24 · 28 Dec 2026 · + and − on the number pad, starting budgets, Apple Pay check (built, not live yet)
+- **Changing a set-aside amount**: on a phone the amount on the Budget page opens one pad with + and − keys (Gabriel, 28 Dec: no separate Add section). A number alone is the new total, + and − change what's there, several can follow each other. The sum, the result and both sides show before saving; the money comes from or goes to what's left to plan or another category. "Move money" opens the same pad. Code: `AS`, `V26.asOpen`, `asSum`, `asPaint` in `app.js`; the keypad (`padHtml`, `padKey`, `padCents`) is shared with quick add.
+- **On a computer** the amount is still a field that does sums (`typedSum`), and the sheet takes the same signs. Which one someone gets depends on the pointer (`pointer: coarse`), not the width.
+- **Starting budgets** (`OB_KINDS`, `ob-` in `app.js`), asked as "How does your money come in?" because that changes how you plan:
+  - Employed (`steady`): payday, bills first, yearly costs typed per year and set aside monthly.
+  - Freelancer (`varies`): planned on a slow month; a share of all income is set aside for tax first; what a good month leaves goes to "Slow months" until it holds one month of the budget.
+  - Student (`last`): money until a date; the overview shows what can be spent each week (`lastWeek`, `weekFor`). Bills are counted per whole month, so paying a planned bill doesn't change the week.
+  - "I share this budget" is a switch on any of them: own money for each, children to add, and a reminder on the overview to invite the other person.
+  - The amounts are our own first guesses, thousandths of a month's money next to each line in `OB_KINDS`. No statistics behind them; the screen says they are guesses.
+  - **Skip** on every step gives an empty budget. The empty Budget page offers "Use a starting budget" again (`obAgain`). YNAB and bank history are behind "I have my history in YNAB or at my bank".
+- New kind of target, `{type: "share", pct}`: a share of the income of that month, starting balances not counted. Anyone can use it on any category. The payday planner has "Set aside first" at the top and "For slow months" at the end.
+- New marks: on a category `day` (everyday, used until there is history, so "safe to spend" works from day one) and `slow`; in the settings `kind`, `until`, `inMonth`, `share`. Nothing changes for budgets that don't have them. No database change.
 - **Apple Pay, checking without buying** (`sql/014_pay_test.sql`): the play button in Shortcuts sends the key without a purchase. That used to be an error; now it's noted (`pay_keys.test_at`, `test` in `pw_pays`) and Phoenix says "Your iPhone is connected", in the steps and in Settings, Purchases from Apple Pay. When nothing has ever arrived, that page says "Not connected yet" and offers the steps again, with a new key. The steps themselves (iOS 27, with iOS 26 folded below) were compared with other apps' guides on 28 Dec and still match. The play button hasn't been tried on a real iPhone yet.
+- Tests: `tests/start.py` (new), the v2.24 part of `tests/features.py`, `tests/people.py`, `tests/pay.py`, `tests/pay.sql`.
 - **To publish, in this order**: `014_pay_test.sql` (migration `wealth_014_pay_test`; the app that's live now works with it), then the site.
-- Next idea, being discussed: starting budgets by how money comes in (employed, freelancer, student) with "shared with someone" as a switch on any of them.
 
 ## v2.23 · 26 Dec 2026 · White app icon, sharp bird everywhere
 - **App icon** (Gabriel's choice, 26 Dec): the existing bird in Phoenix orange `#F28C28` on plain white, no word on it. `icon-512`, `icon-192`, `apple-touch-icon`, `icon-round` (new, smaller bird, for Android's circles), `favicon.svg`, `favicon-32`. `icon.svg` is gone.

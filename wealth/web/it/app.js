@@ -19,7 +19,7 @@ const cap = s => s ? s[0].toUpperCase() + s.slice(1) : s;                       
 const PT_DOT = LANG === "pt" ? /\.|,| de(?= )/g : /$^/;       // "dom., 31 de jan." is too long for a list, and gives a sentence two full stops
 function monthLabel(m, short){ const [y, mo] = m.split("-").map(Number); return new Date(y, mo-1, 1).toLocaleDateString(locale(), short ? {month:"short"} : {month:"long", year:"numeric"}).replace(short ? PT_DOT : "", ""); }
 function dateLabel(d){ const [y, m, dd] = d.split("-").map(Number); return new Date(y, m-1, dd).toLocaleDateString(locale(), {day:"numeric", month:"short", year: y === new Date().getFullYear() ? undefined : "numeric"}).replace(PT_DOT, ""); }
-function money(c){ const cur = S.meta?.settings?.currency || "EUR"; const f = new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always"}).format((c||0)/100);
+function money(c){ const cur = S.meta?.settings?.currency || OB?.cur || "EUR"; const f = new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always"}).format((c||0)/100);
   return S.hideNow ? f.replace(/[\d.,\s\u00a0\u202f]+/g, m => /\d/.test(m) ? "••••" : m) : f; }
 function plain(c){ return ((c||0)/100).toLocaleString(locale(), {minimumFractionDigits:2, maximumFractionDigits:2, useGrouping:"always"}); }
 function parseAmount(s){
@@ -44,12 +44,6 @@ const S = {
   view: "overview", month: curMonth(), account: null, collapsed: {}, editCats: false,
   report: "spending", period: "1", mode: "loading", userName: ""
 };
-const TEMPLATE = [
-  ["Bollette", [["Affitto o mutuo","🏠"], ["Luce","⚡"], ["Internet","🌐"], ["Telefono","📱"], ["Abbonamenti","🔁"]]],
-  ["Quotidiano", [["Spesa","🛒"], ["Ristoranti","🍽️"], ["Trasporti","🚇"], ["Shopping","🛍️"], ["Cura personale","💇"]]],
-  ["Obiettivi", [["Emergenze","🛟"], ["Vacanze","✈️"], ["Regali","🎁"]]]
-];
-
 /* ---------------- persistence: one storage adapter, two homes ----------------
    Inside claude.ai → the artifact's private per-person store (data/users/<id>/…).
    Anywhere else (the Vercel site) → the Phoenix Supabase project, schema
@@ -464,7 +458,8 @@ function expectedBetween(from, to){ return expectedAll(from, to); }
 function everydayCats(){
   const from = addMonths(curMonth(), -3) + "-01", to = addDays(curMonth() + "-01", -1), days = {};
   for (const t of spendTx()) if (t.date >= from && t.date <= to && t.amount < 0) (days[t.cat] = days[t.cat] || new Set()).add(t.date);
-  return cats().filter(c => !c.ccAccount && days[c.id] && days[c.id].size / 3 >= 2.5);   // used on 2–3+ days a month
+  const seen = cats().filter(c => !c.ccAccount && days[c.id] && days[c.id].size / 3 >= 2.5);   // used on 2–3+ days a month
+  return seen.length ? seen : cats().filter(c => c.day && !c.hidden);                           // someone new: as marked in their starting budget
 }
 function safeToSpend(){
   const m = curMonth(), B = budgetFor(m), ev = everydayCats();
@@ -1538,19 +1533,20 @@ V26.goSave = id => {
 /* ---------- payday plan ---------- */
 function ppMonth(){ // money that lands late in the month is for the next one, once this month is covered
   const m = curMonth(), d = Number(today().slice(8)); if (d < 20) return m;
+  if (lateStart() && mk(S.meta.settings.created || "") === m && S.meta.settings.kind) return addMonths(m, 1);      // started in the last days of a month: plan the next one
   const B = budgetFor(m); return B.underfunded > 0 || B.overspent.length ? m : addMonths(m, 1);
 }
 function ppPlan(m){
   const B = budgetFor(m), ev = new Set(everydayCats().map(c => c.id)), ms = fullMonths(3), avg = {};
   for (const x of ms){ const o = spendByCatBetween(x + "-01", x + "-31"); for (const k in o) avg[k] = (avg[k] || 0) + o[k] / ms.length; }
-  const G = { bills: ["Bollette ed essenziali", []], every: ["Quotidiano", []], goals: ["Obiettivi", []], extra: ["Il resto", []] };
+  const G = { tax: ["Da parte per prime", []], bills: ["Bollette ed essenziali", []], every: ["Quotidiano", []], goals: ["Obiettivi", []], extra: ["Il resto", []], slow: ["Per i mesi magri", []] };
   let left = Math.max(0, B.rta); const total = left;
   const want = c => { const r = B.rows[c.id]; if (c.owed) return 0; if (r.available < 0) return -r.available + (r.need || 0); if (c.target) return r.need; const a = Math.round((avg[c.id] || 0) / 100) * 100; return a < 500 ? 0 : Math.max(0, a - Math.max(0, r.carryIn) - r.assigned); };
   for (const c of cats()){ if (c.hidden && B.rows[c.id].available >= 0) continue; const w = want(c); if (w <= 0) continue;
-    const isGoal = c.target && (c.target.type === "bydate" || c.target.type === "balance"), k = isGoal ? "goals" : ev.has(c.id) ? "every" : c.ccAccount || isEss(c) || B.rows[c.id].available < 0 ? "bills" : "extra";
+    const isGoal = c.target && (c.target.type === "bydate" || c.target.type === "balance"), k = c.target?.type === "share" ? "tax" : c.slow ? "slow" : isGoal ? "goals" : ev.has(c.id) ? "every" : c.ccAccount || isEss(c) || B.rows[c.id].available < 0 ? "bills" : "extra";
     G[k][1].push({ c, want: w }); }
   G.goals[1].sort((a, b) => (a.c.target.due || "9").localeCompare(b.c.target.due || "9"));
-  const out = []; for (const k of ["bills", "every", "goals", "extra"]){ const l = []; for (const x of G[k][1]){ const give = Math.min(x.want, left); left -= give; l.push({ ...x, give }); } if (l.length) out.push({ k, label: G[k][0], l, give: l.reduce((s, x) => s + x.give, 0), want: l.reduce((s, x) => s + x.want, 0) }); }
+  const out = []; for (const k of ["tax", "bills", "every", "goals", "extra", "slow"]){ const l = []; for (const x of G[k][1]){ const give = Math.min(x.want, left); left -= give; l.push({ ...x, give }); } if (l.length) out.push({ k, label: G[k][0], l, give: l.reduce((s, x) => s + x.give, 0), want: l.reduce((s, x) => s + x.want, 0) }); }
   return { m, total, out, left };
 }
 function ppReady(){ // pay landed in the last 10 days and there is money without a job
@@ -1563,10 +1559,10 @@ V26.ppOpen = () => { PP = { m: ppMonth(), off: new Set() }; ppPaint(); };
 V26.ppMonth = (id, v) => { PP.m = v; ppPaint(); };
 V26.ppOff = id => { PP.off.has(id) ? PP.off.delete(id) : PP.off.add(id); ppPaint(); };
 function ppPaint(){
-  const P = ppPlan(PP.m), on = P.out.filter(b => !PP.off.has(b.k)), used = on.reduce((s, b) => s + b.give, 0), t = ppReady(), col = { bills: "--c1", every: "--c2", goals: "--c3", extra: "--c4" }, scroll = document.querySelector(".sheet")?.scrollTop || 0;
+  const P = ppPlan(PP.m), on = P.out.filter(b => !PP.off.has(b.k)), used = on.reduce((s, b) => s + b.give, 0), t = ppReady(), col = { tax: "--c5", bills: "--c1", every: "--c2", goals: "--c3", extra: "--c4", slow: "--c6" }, scroll = document.querySelector(".sheet")?.scrollTop || 0;
   const cm = curMonth(), nm = addMonths(cm, 1);
   openSheet(`<h2>${t ? `Accredito arrivato: ${esc(t.payee || "Stipendio")}` : "Distribuisci i tuoi soldi"}</h2>
-    <p class="muted" style="margin-top:-6px">${money(P.total)} da distribuire. Prima le bollette, poi il quotidiano, poi gli obiettivi.</p>
+    <p class="muted" style="margin-top:-6px">${money(P.total)} da distribuire. ${P.out[0]?.k === "tax" ? "Prima la parte per le tasse, poi bollette, quotidiano e obiettivi." : "Prima le bollette, poi il quotidiano, poi gli obiettivi."}</p>
     <div class="seg" role="group" aria-label="Per quale mese"><button data-act="ppMonth" data-v="${cm}" aria-pressed="${PP.m === cm}">${esc(monthLabel(cm))}</button><button data-act="ppMonth" data-v="${nm}" aria-pressed="${PP.m === nm}">${esc(monthLabel(nm))}</button></div>
     ${P.out.length ? `<div class="pp-bar" aria-hidden="true">${on.map(b => `<i style="flex:${b.give};background:var(${col[b.k]})"></i>`).join("")}<i style="flex:${Math.max(0, P.total - used)};background:var(--fill)"></i></div>
     ${P.out.map(b => `<details class="pp-b"${PP.off.has(b.k) ? " data-off" : ""}><summary><i style="background:var(${col[b.k]})"></i><span class="grow1">${b.label}<span class="muted small">${b.l.length} ${b.l.length === 1 ? `categoria` : `categorie`}${b.give < b.want ? `, mancano ${money(b.want - b.give)}` : ""}</span></span><b>${money(b.give)}</b><button class="es-t" data-act="ppOff" data-id="${b.k}" aria-pressed="${!PP.off.has(b.k)}">${PP.off.has(b.k) ? "Saltato" : "Incluso"}</button></summary>
@@ -1660,6 +1656,8 @@ V26.leSave = (id, v) => {
   save("meta"); closeSheet(); S.report = "fc"; if (S.view !== "reports") go("reports"); else render(); toast(`${LE[v].t}: aggiunto alla previsione`);
 };
 
+/* A student's money for the months ahead isn't waiting for a plan: this month (or the next) is covered, the rest lasts until more arrives. */
+const ahead = () => !!lastWeek() && !ppPlan(ppMonth()).out.length;
 /* ---------- what to do now: at most four things, most urgent first ---------- */
 function todoList(){
   const out = [], B = budgetFor(curMonth()), R = radar90(), unc = uncategorized().length, ed = canEdit();
@@ -1676,8 +1674,10 @@ function todoList(){
   for (const x of rnDue()) out.push({ i: "📄", t: `${x.r.name} si rinnova ${ART("il", dShort(x.d))}`, s: x.act === x.d ? "Decidi prima di quel giorno" : `Ultimo giorno per disdire: ${dShort(x.act)}`, b: "Fatto", a: "rnSeen", id: x.r.id });
   const td = ed ? tidyList() : []; if (td.length){ const f = td[0], n = f.t.payee || f.t.memo || catLabel(f.t); out.push({ i: "🔍", t: td.length > 1 ? `${td.length} transazioni da controllare` : f.k === "refund" ? `${n} ${money(f.t.amount)} sembra un rimborso` : `${n} ${money(Math.abs(f.t.amount))} compare due volte`, s: "Rimborsi e possibili doppioni", b: "Controlla", a: "tdOpen" }); }
   const risk = atRisk()[0]; if (risk && !B.overspent.includes(risk.c)) out.push({ i: "⏳", t: `${risk.c.name} finisce verso ${ART("il", dShort(risk.runOut))}`, s: `Restano ${money(Math.max(0, risk.av))}, a circa ${money(Math.round(risk.perDay))} al giorno`, b: "Aggiungi soldi", a: "ctxMove", id: risk.c.id });
-  if (!pay && ed && B.rta >= 2000) out.push({ i: "💶", t: `${money(B.rta)} ancora da pianificare`, s: "Dividili tra bollette, quotidiano e obiettivi", b: "Pianifica", a: "ppOpen" });
+  if (!pay && ed && B.rta >= 2000 && !ahead()) out.push({ i: "💶", t: `${money(B.rta)} ancora da pianificare`, s: "Dividili tra bollette, quotidiano e obiettivi", b: "Pianifica", a: "ppOpen" });
   const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && !hid.has(r.key) && daysBetween(r.last, today()) <= 35)[0]; if (rise) out.push({ i: "🔺", t: `${rise.name} costa ${money(rise.rise)} in più`, s: `Ora ${money(rise.yearly)} all’anno`, b: "Vedi", a: "openSubs" });
+  const st = S.meta.settings; if (ed && st.kind === "last" && !(st.until > today())) out.push({ i: "🎓", t: "Quando arrivano i prossimi soldi?", s: "Phoenix calcola poi quanto puoi spendere a settimana", b: "Imposta", a: "unOpen" });
+  if (ed && st.share && !(S.members?.length > 1)) out.push({ i: "👥", t: typeof st.share === "string" ? `Invita ${st.share} in questo budget` : "Invita la persona con cui lo condividi", s: "Accede con la sua e-mail e vede lo stesso budget", b: "Invita", a: "obShare" });
   if (window.Pay) Pay.todo(out);
   return out;
 }
@@ -1704,15 +1704,15 @@ function overviewView(){
   const spent = spendingByCat([m]), spentTotal = spent.reduce((t, x) => t + x.v, 0); S.spMonths = [m];
   const nw = accts().reduce((t, a) => t + (E.bal[a.id] || 0), 0), nwD = nw - netWorthAt(addMonths(m, -1));
   const recent = allTx().sort((x, y) => y.date.localeCompare(x.date) || (y.ts || 0) - (x.ts || 0)).slice(0, 5), have = R.accts.reduce((t, a) => t + (E.bal[a.id] || 0), 0);
-  const pd = R.nextPay ? daysBetween(today(), R.nextPay.d) : null;
+  const pd = R.nextPay ? daysBetween(today(), R.nextPay.d) : null, lw = lastWeek();
   const own = splitMine(), goals = goalRows(), g = goals.filter(x => x.left)[0], gj = g && g.due ? { ok: "in linea", tight: "tight", no: "serve più tempo" }[goalJudge(g.per, g.left, g.c.id).k] : "";
   const by = S.members?.length > 1 ? allTx().filter(t => t.by && t.by !== myUid() && !t.start && t.date >= addDays(today(), -14)) : [], who = [...new Set(by.map(t => memberName(t.by)))], last = recent[0];
   const row = (a, t, sub, v = "", c = "") => `<button class="mr${c}" ${a}><span class="grow1"><b>${t}</b><span>${sub}</span></span>${v ? `<b class="mr-v">${v}</b>` : ""}<i aria-hidden="true">›</i></button>`;
   const delta = `<em class="${nwD >= 0 ? "up" : "down"}">${nwD >= 0 ? "▲" : "▼"} ${money(Math.abs(nwD))}</em> da ${esc(monthLabel(addMonths(m, -1), true))}`;
   return pageHead(ovHeadline(), esc(cap(dt))) + `
   <div class="ov-now${Math.max(money(have).length, money(B.rta).length) > 10 ? " ov-long" : ""}">
-    <div class="ov-m"><span class="ov-l">Nei tuoi conti</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "Oggi arriva lo stipendio" : `${pd} ${pd === 1 ? `giorno` : `giorni`} allo stipendio`}</span></div>
-    <div class="ov-m"><span class="ov-l">${B.rta < 0 ? "Pianificato troppo" : "Da pianificare"}</span><b class="ov-b ${B.rta < 0 ? "down" : ""}">${money(B.rta)}</b>${B.rta > 0 && canEdit() ? `<button class="lnk" data-act="ppOpen">Pianifica</button>` : B.rta < 0 && canEdit() ? `<a class="lnk" href="#budget">Sistema</a>` : `<span class="ov-s">${B.rta < 0 ? "Abbassa qualche importo" : B.rta > 0 ? "Ancora senza categoria" : "Tutto ha un suo posto"}</span>`}</div>
+    <div class="ov-m"><span class="ov-l">Nei tuoi conti</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${lw ? `<button class="lnk" data-act="unOpen">${moneyR(lw.week)} a settimana fino al ${esc(dShort(lw.until))}</button>` : pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "Oggi arriva lo stipendio" : `${pd} ${pd === 1 ? `giorno` : `giorni`} allo stipendio`}</span></div>
+    <div class="ov-m"><span class="ov-l">${B.rta < 0 ? "Pianificato troppo" : "Da pianificare"}</span><b class="ov-b ${B.rta < 0 ? "down" : ""}">${money(B.rta)}</b>${B.rta > 0 && lw && ahead() ? `<span class="ov-s">Per i prossimi mesi</span>` : B.rta > 0 && canEdit() ? `<button class="lnk" data-act="ppOpen">Pianifica</button>` : B.rta < 0 && canEdit() ? `<a class="lnk" href="#budget">Sistema</a>` : `<span class="ov-s">${B.rta < 0 ? "Abbassa qualche importo" : B.rta > 0 ? "Ancora senza categoria" : "Tutto ha un suo posto"}</span>`}</div>
     <div class="ov-m ov-w"><span class="ov-l">Spese di ${esc(monthLabel(m, true))}</span><b class="ov-b">${money(spentTotal)}</b><span class="ov-s">su ${money(b.incomeReal)} guadagnati</span></div>
     <div class="ov-m ov-w"><span class="ov-l">Patrimonio netto</span><b class="ov-b">${money(nw)}</b><span class="ov-s">${delta}</span></div>
   </div>
@@ -1952,38 +1952,135 @@ V26.adLink = async (id, code) => { const url = location.origin + location.pathna
   if (navigator.share && innerWidth < 900) try { await navigator.share({ text }); return; } catch (e){ if (e.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(text); toast("Messaggio copiato. Incollalo e invialo."); } catch(_) { openSheet(`<h2>Invia questo</h2><p style="user-select:text">${esc(text)}</p><div class="actions"><button class="btn primary" data-act="cancel">Chiudi</button></div>`); } };
 
-/* ================= v2.6: first run (ob-) ================= */
+/* ================= first run (ob-): three ways to start a budget, or none =================
+   Which one fits depends on how money comes in, because that changes how you plan:
+     steady  the same pay every month: bills first, yearly costs split over 12 months
+     varies  up and down: a share for tax is set aside first, planned on a slow month, the rest builds up for slow ones
+     last    an amount that has to last: what can be spent each week until more arrives
+   Every line: [name, emoji, thousandths of a month's money, marks]. The amounts are only a first guess to change.
+   Marks: d everyday, e essential, y yearly (guessed and typed per year), o off to begin with, p a share of what comes in, b one month's budget kept back. */
 let OB = null;
-const OB_DEF = new Set(["Affitto o mutuo", "Luce", "Internet", "Telefono", "Spesa", "Ristoranti", "Trasporti", "Emergenze", "Vacanze"]);
-function welcomeView(){
-  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, pay: 1, how: "", cats: new Set(OB_DEF) };
-  const n = 3, bar = `<div class="ob-p" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${OB.step + 1}">${Array.from({ length: n }, (_, i) => `<i class="${i <= OB.step ? "on" : ""}"></i>`).join("")}</div>`;
-  const nav = (next, label, back = true) => `<div class="actions">${back && OB.step ? `<button class="btn" data-act="obBack" style="margin-right:auto">Indietro</button>` : ""}<button class="btn primary" data-act="${next}">${label}</button></div>`;
-  const step = [
-    () => `<h1>Ciao. Per chi è Phoenix?</h1><p class="muted">Il tuo nome lo vedono solo le persone con cui scegli di condividere un piano.</p><label class="f">Il tuo nome<input id="ob-n" value="${esc(OB.name)}" autocomplete="given-name" maxlength="40"></label>
-      <div class="f2"><label class="f">Valuta<select id="ob-c">${["EUR","USD","GBP","CHF","BRL","CAD","AUD","JPY","SEK","NOK","DKK","PLN"].map(c => `<option ${c === OB.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label>
-      <label class="f">Quando arriva lo stipendio?<select id="ob-d">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === OB.pay ? "selected" : ""}>${d === 1 ? "Il primo del mese, o varia" : "Il giorno " + ordinal(d)}</option>`).join("")}</select></label></div>${nav("obNext", "Continua")}`,
-    () => `<h1>Dov’è oggi lo storico dei tuoi soldi?</h1><p class="muted">Puoi aggiungere altro più avanti dalle Impostazioni.</p><div class="ob-c">${[["ynab", "In YNAB", "Esporta il piano da lì, poi scegli il file. Conti, categorie e storico arrivano qui."], ["bank", "Nella mia banca", "Scarica un estratto conto in CSV, Excel o OFX e scegli il file."], ["fresh", "Parto da zero", "Scrivi quanto c’è oggi sul conto e si parte da lì."]].map(([k, t, d]) => `<button class="ob-o" data-act="obHow" data-v="${k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>${nav("obBack", "Indietro", false).replace("primary", "")}`,
-    () => `<h1>Per cosa spendi?</h1><p class="muted">Tocca quello che ti riguarda. Puoi rinominare o aggiungere categorie quando vuoi.</p>${TEMPLATE.map(([g, l]) => `<h3 class="ob-g">${g}</h3><div class="ob-t">${l.map(([c, e]) => `<button data-act="obCat" data-v="${esc(c)}" aria-pressed="${OB.cats.has(c)}">${e} ${esc(c)}</button>`).join("")}</div>`).join("")}
-      ${OB.how === "fresh" ? `<div class="f2" style="margin-top:22px"><label class="f">Il tuo conto principale<input id="ob-a" value="${esc(OB.acc || "Conto corrente")}" autocomplete="off"></label><label class="f">Quanto c’è oggi<input id="ob-b" inputmode="decimal" value="${esc(OB.bal || "")}" placeholder="0,00"></label></div>` : ""}${nav("obDone", OB.how === "fresh" ? "Crea il mio piano" : "Scegli il file")}` ];
-  return `<section class="welcome ob">${bar}${step[OB.step]()}</section>`;
+const OB_BILLS = [["Affitto o mutuo", "🏠", 300, "e"], ["Luce e gas", "⚡", 40, "e"], ["Internet", "🌐", 12, "e"], ["Telefono", "📱", 8, "e"], ["Abbonamenti", "🔁", 12, ""], ["Assicurazione", "🛡️", 20, "eo"], ["Rata del prestito", "🏦", 80, "eo"]];
+const OB_EVERY = [["Spesa", "🛒", 140, "de"], ["Ristoranti", "🍽️", 60, "d"], ["Trasporti", "🚇", 50, "de"], ["Shopping", "🛍️", 40, "d"], ["Salute", "💊", 15, "e"], ["Cura personale", "💇", 15, "o"]];
+const OB_KINDS = {
+  steady: { e: "💼", t: "Dipendente", s: "Lo stesso stipendio ogni mese. Prima le bollette, e le spese annuali divise in 12 mesi.", h: "Stipendio",
+    g: () => [["Bollette", OB_BILLS], ["Quotidiano", OB_EVERY],
+      ["Una volta l’anno", [["Vacanze", "✈️", 60, "y"], ["Natale e compleanni", "🎁", 25, "y"], ["Assicurazione e bollo auto", "🚙", 30, "yeo"], ["Riparazioni in casa", "🔧", 20, "yo"]], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese. Se hai la tredicesima, mettila prima qui."],
+      ["Obiettivi", [["Emergenze", "🛟", 90, ""], ["Qualcosa che desidero", "🎯", 30, "o"]]]] },
+  varies: { e: "🧾", t: "Freelance", s: "Va su e giù. Prima si mettono da parte le tasse, e i mesi buoni coprono quelli magri.", h: "Quanto entra",
+    g: () => [["Lavoro", [["Tasse e contributi", "🏛️", 0, "pe"], ["Commercialista", "🧮", 30, "e"], ["Programmi e strumenti", "💻", 25, "e"], ["Viaggi di lavoro", "🚆", 20, "o"], ["Nuova attrezzatura", "🖥️", 20, "yo"]]],
+      ["Bollette", OB_BILLS], ["Quotidiano", OB_EVERY],
+      ["Una volta l’anno", [["Vacanze", "✈️", 50, "y"], ["Natale e compleanni", "🎁", 20, "y"], ["Assicurazione e bollo auto", "🚙", 30, "yeo"]], "Scrivi quanto spendi all’anno: metti da parte un po’ ogni mese."],
+      ["Mesi magri", [["Mesi magri", "🌧️", 0, "b"]], "Qui va quello che avanza nei mesi buoni, finché copre un mese del tuo budget."]] },
+  last: { e: "🎓", t: "Studente", s: "Una somma che deve durare. Vedi quanto puoi spendere ogni settimana.", h: "Quanto deve durare?",
+    g: () => [["Bollette", [["Affitto o stanza", "🛏️", 350, "e"], ["Telefono", "📱", 20, "e"], ["Abbonamenti", "🔁", 15, ""], ["Luce e gas", "⚡", 40, "eo"]]],
+      ["Quotidiano", [["Spesa", "🛒", 230, "de"], ["Uscite", "🍻", 100, "d"], ["Trasporti", "🚇", 50, "de"], ["Shopping", "🛍️", 40, "d"]]],
+      ["Studi", [["Libri e corsi", "📚", 40, "e"], ["Tasse universitarie", "🎓", 80, "yeo"]]],
+      ["Obiettivi", [["Viaggi con gli amici", "🎒", 60, ""], ["Cuscinetto", "🛟", 40, ""]]]] } };
+const obCents = v => Math.abs(parseAmount(v || "")), obRound = c => c >= 20000 ? Math.round(c / 1000) * 1000 : c >= 1000 ? Math.round(c / 500) * 500 : c > 0 ? Math.max(100, Math.round(c / 100) * 100) : 0;
+/* What there is to plan with in a month, from what was typed. Nothing typed: no guesses. */
+function obBase(){
+  if (OB.kind === "last"){ if (!(OB.until > today())) return obCents(OB.bal) || obCents(OB.in); const l = laterMonths(OB.until); return Math.round((obCents(OB.bal) + obCents(OB.in) * l) / Math.max(1, l + (lateStart() ? 0 : 1))); }
+  return OB.kind === "varies" ? Math.round(obCents(OB.in) * (1 - obPct() / 100)) : obCents(OB.in);
 }
-V26.obNext = () => { OB.name = $("#ob-n").value.trim(); OB.cur = $("#ob-c").value; OB.pay = Number($("#ob-d").value) || 1; if (!OB.name){ toast("Scrivi il tuo nome"); $("#ob-n").focus(); return; } OB.step = 1; render(); };
-V26.obBack = () => { OB.step = Math.max(0, OB.step - 1); render(); };
-V26.obHow = (id, v) => { OB.how = v; if (v === "ynab"){ obCreate(true); setTimeout(() => openImport(null), 80); return; } OB.step = 2; render(); };
-V26.obCat = (id, v, e, el) => { OB.cats.has(v) ? OB.cats.delete(v) : OB.cats.add(v); el.setAttribute("aria-pressed", OB.cats.has(v)); };
+const obPct = () => Math.min(90, pctOf(OB.pct || ""));
+function obFill(){
+  const base = obBase(), sig = [OB.kind, base, OB.pct, OB.share, OB.with].join("|"); if (OB.sig === sig) return; OB.sig = sig;
+  const L = OB_KINDS[OB.kind].g(); if (OB.share){ const who = OB.with || "", me = OB.name || S.me?.name || "";
+    L.splice(2, 0, ["Soldi personali", [[me ? `Soldi personali di ${me}` : "I miei soldi personali", "👛", 40, "d"], [who ? `Soldi personali di ${who}` : "I suoi soldi personali", "👛", 40, "d"]], "Ognuno li spende senza chiedere."], ["Bambini", [["Asilo o scuola", "🧸", 100, "eo"], ["Attività dei bambini", "⚽", 30, "o"], ["Vestiti dei bambini", "👟", 20, "o"]]]); }
+  let n = 0; OB.groups = L.map(([name, l, note]) => ({ name, note, l: l.map(([t, e, w, f]) => ({ id: "o" + n++, n: t, e, on: !f.includes("o"), d: f.includes("d"), ess: f.includes("e"), y: f.includes("y"), p: f.includes("p"), b: f.includes("b"), amt: obRound(base * w * (f.includes("y") ? 12 : 1) / 1000) })) }));
+}
+const obAll = () => OB.groups.flatMap(g => g.l), obMonth = () => obAll().filter(x => x.on && !x.p && !x.b).reduce((s, x) => s + (x.y ? Math.round(x.amt / 12) : x.amt), 0);
+function obSum(){
+  const base = obBase(), m = obMonth(), left = base - m, day = obAll().filter(x => x.on && x.d).reduce((s, x) => s + x.amt, 0), last = OB.kind === "last" && base > 0, wk = !last ? 0 : OB.until > today() ? weekFor(OB.until, obCents(OB.bal), obCents(OB.in), m - day, lateStart() ? 0 : m - day) : (left + day) * 7 / 30.4;
+  const more = [];
+  if (OB.kind === "varies" && base) more.push(obPct() ? `Calcolato su un mese magro, tolto il ${obPct()}% per le tasse.` : "Calcolato su un mese magro.");
+  if (last && left >= 0 && wk > 0) more.push(OB.until > today() ? `Tolte bollette e obiettivi, restano ${moneyR(wk)} a settimana fino al ${dShort(OB.until)}.` : `Tolte bollette e obiettivi, restano ${moneyR(wk)} a settimana.`);
+  if (base && left < 0) more.push(`${moneyR(-left)} in più di quello che c’è. Abbassa qualche importo.`); else if (base && !last) more.push(left >= 100 ? `${moneyR(left)} non hanno ancora un posto. Possono aspettare o andare a un obiettivo.` : "Tutto ha un suo posto.");
+  return `<b class="ob-t1${base && left < 0 ? " down" : ""}">${moneyR(m)}</b> <span class="muted">${base ? `su ${moneyR(base)} al mese` : "al mese"}</span>${base ? `<span class="bar" aria-hidden="true"><i style="width:${Math.min(100, m / base * 100).toFixed(0)}%;background:var(${left < 0 ? "--red" : "--accent"})"></i></span>` : ""}<span class="ob-t2">${more.map(esc).join(" ")}</span>`;
+}
+function obRow(x){
+  const v = x.p ? (obPct() || "") : x.b ? "" : x.amt ? plain(x.amt) : "";
+  return `<div class="ob-r" data-ob="${x.id}"><span class="emo" aria-hidden="true">${esc(x.e)}</span><span class="grow1"><b>${esc(x.n)}</b>${x.y ? `<span class="muted small" data-oby>${x.amt ? `${moneyR(x.amt / 12)} al mese` : "All’anno"}</span>` : x.p ? `<span class="muted small">Di tutto quello che entra</span>` : x.b ? `<span class="muted small">Si riempie con quello che avanza</span>` : ""}</span>
+    ${x.b ? "" : `<span class="ob-n"><input inputmode="decimal" data-obv="${x.id}" value="${v}" placeholder="0" aria-label="${esc(x.n)}">${x.p ? "<i>%</i>" : ""}</span>`}<button class="ob-x" data-act="obOff" data-id="${x.id}" aria-label="Togli ${esc(x.n)}">✕</button></div>`;
+}
+function welcomeView(){
+  if (!OB) OB = { step: 0, name: S.me?.name || "", cur: CUR0, pay: 1, how: "fresh", kind: "", acc: say("Conto corrente") };
+  const n = 4, bar = `<div class="ob-p" role="progressbar" aria-valuemin="1" aria-valuemax="${n}" aria-valuenow="${OB.step + 1}">${Array.from({ length: n }, (_, i) => `<i class="${i <= OB.step ? "on" : ""}"></i>`).join("")}</div>`;
+  const K = OB_KINDS[OB.kind], skip = `<p class="ob-skip"><button class="lnk" data-act="obSkip">${OB.again ? "Non ora" : "Salta, lo preparo io"}</button></p>`;
+  const nav = (act, label) => `<div class="actions"><button class="btn" data-act="obBack" style="margin-right:auto">Indietro</button><button class="btn primary" data-act="${act}">${label}</button></div>${skip}`;
+  const num = (id, l, v, ph = "0.00") => `<label class="f">${l}<input id="${id}" inputmode="decimal" autocomplete="off" value="${esc(v || "")}" placeholder="${ph}"></label>`;
+  const has = OB.again && accts().length, acct1 = has || OB.how === "bank" ? "" : `<div class="f2"><label class="f">Il tuo conto principale<input id="ob-a" value="${esc(OB.acc)}" autocomplete="off"></label>${OB.kind === "last" ? "" : num("ob-b", "Quanto c’è oggi", OB.bal)}</div>`;
+  const step = OB.hist ? () => `<h1>Porta il tuo storico</h1><p class="muted">Puoi farlo anche più avanti, dalle Impostazioni.</p><div class="ob-c">${[["ynab", "Da YNAB", "Esporta il piano da lì, poi scegli il file. Conti, categorie e storico arrivano qui."], ["bank", "Dalla mia banca", "Prima scegli un budget di partenza, poi un estratto conto CSV, Excel o OFX."]].map(([k, t, d]) => `<button class="ob-o" data-act="obHow" data-v="${k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div><div class="actions"><button class="btn" data-act="obBack" style="margin-right:auto">Indietro</button></div>` : [
+    () => `<h1>Ciao. Per chi è Phoenix?</h1><p class="muted">Il tuo nome lo vedono solo le persone con cui scegli di condividere un piano.</p><label class="f">Il tuo nome<input id="ob-n" value="${esc(OB.name)}" autocomplete="given-name" maxlength="40"></label>
+      <label class="f">Valuta<select id="ob-c">${["EUR","USD","GBP","CHF","BRL","CAD","AUD","JPY","SEK","NOK","DKK","PLN"].map(c => `<option ${c === OB.cur ? "selected" : ""}>${c}</option>`).join("")}</select></label><div class="actions"><button class="btn primary" data-act="obNext">Continua</button></div>`,
+    () => `<h1>Come arrivano i tuoi soldi?</h1><p class="muted">Phoenix ti prepara un budget di partenza adatto. Puoi cambiare tutto.</p><div class="ob-c">${Object.entries(OB_KINDS).map(([k, x]) => `<button class="ob-o ob-k" data-act="obKind" data-v="${k}"><span class="ob-e" aria-hidden="true">${x.e}</span><span><b>${x.t}</b><span>${x.s}</span></span></button>`).join("")}</div>
+      ${OB.again ? `<div class="actions"><button class="btn" data-act="obSkip" style="margin-right:auto">Non ora</button></div>` : `<div class="ob-own"><button class="btn" data-act="obSkip">Salta, lo preparo io</button>${OB.how === "bank" ? "" : `<button class="lnk" data-act="obHist">Ho il mio storico in YNAB o in banca</button>`}</div><div class="actions"><button class="btn ghost" data-act="obBack" style="margin-right:auto">Indietro</button></div>`}`,
+    () => `<h1>${K.h}</h1><p class="muted">Lascia vuoto quello che non sai.</p>
+      ${OB.kind === "steady" ? `<div class="f2">${num("ob-i", "Arriva sul conto ogni mese", OB.in)}<label class="f">Giorno dello stipendio<select id="ob-d">${Array.from({ length: 28 }, (_, i) => i + 1).map(d => `<option value="${d}" ${d === OB.pay ? "selected" : ""}>${d === 1 ? "Il primo del mese, o varia" : "Il giorno " + ordinal(d)}</option>`).join("")}</select></label></div>`
+      : OB.kind === "varies" ? `<div class="f2">${num("ob-i", "In un mese magro, circa", OB.in)}${num("ob-t", "Da parte per le tasse, in %", OB.pct, "0")}</div><p class="muted small ob-note">Se parti da un mese magro, quello brutto non fa male. Non sai quanto per le tasse? Chiedi al commercialista e aggiungilo dopo.</p>`
+      : `<div class="f2">${num("ob-b", "Sul conto oggi", OB.bal)}<label class="f">Quando ne arrivano altri?<input id="ob-u" type="date" min="${addDays(today(), 1)}" value="${esc(OB.until || "")}"></label></div>${num("ob-i", "Entra ogni mese, se c’è qualcosa", OB.in)}`}
+      ${acct1}
+      <div class="ob-sh"><span class="grow1"><b>Condivido questo budget</b><span class="muted small">Con partner, famiglia o coinquilini</span></span>${stSwitch(!!OB.share, "obShareOn", "Condivido questo budget")}</div>
+      ${OB.share ? `<label class="f">Il suo nome<input id="ob-w" value="${esc(OB.with || "")}" autocomplete="off" maxlength="40"></label>` : ""}${nav("obNums", "Continua")}`,
+    () => `<h1>Il tuo budget di partenza</h1><p class="muted">${obBase() ? "Questi importi sono solo una prima stima. Cambiali e togli quello che non ti serve." : "Scrivi quanto pensi di spendere. Puoi anche lasciare vuoto."}</p>
+      <div class="ob-sum" id="ob-sum" aria-live="polite">${obSum()}</div>
+      ${OB.groups.map((g, i) => `<section class="ob-s"><h2>${esc(g.name)}</h2>${g.note ? `<p class="muted small">${esc(g.note)}</p>` : ""}${g.l.some(x => x.on) ? `<div class="ob-l">${g.l.filter(x => x.on).map(obRow).join("")}</div>` : ""}
+        <div class="ob-t">${g.l.filter(x => !x.on).map(x => `<button data-act="obOn" data-id="${x.id}">+ ${esc(x.n)}</button>`).join("")}<button class="ob-new" data-act="obNew" data-v="${i}">+ Altro</button></div></section>`).join("")}
+      ${nav("obDone", OB.how === "bank" ? "Scegli il file" : OB.again ? "Aggiungi al mio budget" : "Crea il mio budget")}` ][OB.step];
+  return `<section class="welcome ob">${bar}${step()}</section>`;
+}
+const obGo = n => { OB.step = n; render(); scrollTo(0, 0); }, obKeep = () => { const v = i => $(i)?.value.trim(); for (const [k, i] of [["name", "#ob-n"], ["cur", "#ob-c"], ["in", "#ob-i"], ["pct", "#ob-t"], ["bal", "#ob-b"], ["until", "#ob-u"], ["acc", "#ob-a"], ["with", "#ob-w"]]) if ($(i)) OB[k] = v(i); if ($("#ob-d")) OB.pay = Number(v("#ob-d")) || 1; };
+V26.obNext = () => { obKeep(); if (!OB.name){ toast("Scrivi il tuo nome"); $("#ob-n").focus(); return; } obGo(1); };
+V26.obBack = () => { obKeep(); if (OB.hist){ OB.hist = false; return obGo(1); } obGo(Math.max(0, OB.step - 1)); };
+V26.obHist = () => { OB.hist = true; obGo(1); };
+V26.obHow = (id, v) => { OB.hist = false; if (v === "ynab"){ obCreate(true); setTimeout(() => openImport(null), 80); return; } OB.how = v; obGo(1); };
+V26.obKind = (id, v) => { OB.kind = v; obGo(2); };
+V26.obShareOn = () => { obKeep(); OB.share = !OB.share; const y = scrollY; render(); scrollTo(0, y); if (OB.share) $("#ob-w")?.focus(); };
+V26.obNums = () => { obKeep(); if (OB.until && OB.until <= today()){ toast("Scegli un giorno dopo oggi"); return; } obFill(); obGo(3); };
+const obStay = () => { const y = scrollY; render(); scrollTo(0, y); }, obItem = id => obAll().find(x => x.id === id);
+V26.obOff = id => { const x = obItem(id); if (x.own){ const g = OB.groups.find(g => g.l.includes(x)); g.l.splice(g.l.indexOf(x), 1); } else x.on = false; obStay(); };
+V26.obOn = id => { obItem(id).on = true; obStay(); };
+V26.obNew = (id, v) => promptSheet("Nuova categoria", "Nome", "", n => { const g = OB.groups[Number(v)]; g.l.push({ id: "n" + Date.now(), n, e: guessEmoji(n), on: true, own: true, amt: 0, d: g.l.some(x => x.d), y: g.l.every(x => x.y) }); obStay(); });
+document.addEventListener("input", e => { const id = e.target.dataset?.obv; if (!id || !OB) return; const x = obItem(id); if (x.p) OB.pct = e.target.value; else x.amt = obCents(e.target.value);
+  if (x.p) OB.sig = [OB.kind, obBase(), OB.pct, OB.share, OB.with].join("|"); $("#ob-sum").innerHTML = obSum(); const y = e.target.closest(".ob-r").querySelector("[data-oby]"); if (y) y.textContent = x.amt ? `${moneyR(x.amt / 12)} al mese` : say("All’anno"); });
+V26.obSkip = () => { obKeep(); if (OB.again){ OB = null; render(); return; } obCreate(true); };
+V26.obAgain = () => { const s = S.meta.settings; OB = { step: 1, again: true, name: S.userName || S.me?.name || "", cur: s.currency, pay: payday(), how: "fresh", kind: "", acc: say("Conto corrente") }; render(); scrollTo(0, 0); };
 V26.obDone = () => {
-  const fresh = OB.how === "fresh", nm = fresh ? ($("#ob-a").value.trim() || "Conto corrente") : "", bal = fresh ? parseAmount($("#ob-b").value) : 0; obCreate(false);
-  if (fresh){ const a = { id: newId(), name: nm, type: "checking", onBudget: true }; S.meta.accounts.push(a); save("meta"); if (bal) putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: bal, payee: "Saldo iniziale", cat: "rta", start: true, cleared: true }); render(); if (bal > 0) setTimeout(() => V26.ppOpen(), 200); }
-  else setTimeout(() => openImport(null), 80);
+  const file = OB.how === "bank", add = !file && !(OB.again && accts().length), nm = OB.acc || say("Conto corrente"), bal = add ? parseAmount(OB.bal || "") : 0; obCreate(false);
+  if (add){ const a = { id: newId(), name: nm, type: "checking", onBudget: true }; S.meta.accounts.push(a); save("meta"); if (bal) putTx({ id: newId(), ts: Date.now(), date: today(), account: a.id, amount: bal, payee: "Saldo iniziale", cat: "rta", start: true, cleared: true }); render(); }
+  if (file) setTimeout(() => openImport(null), 80);
+  else if (budgetFor(curMonth()).rta > 0) setTimeout(V26.ppOpen, 200);
 };
 function obCreate(blank){
-  const gs = [], cs = [];
-  if (!blank) for (const [g, l] of TEMPLATE){ const on = l.filter(([c]) => OB.cats.has(c)); if (!on.length) continue; const gid = newId(); gs.push({ id: gid, name: g }); on.forEach(([n, e]) => cs.push({ id: newId(), group: gid, name: n, emoji: e })); }
-  S.meta = { settings: { currency: OB.cur, payday: OB.pay, created: today(), app: PHX.app, schema: PHX.schema }, accounts: [], groups: gs, cats: cs }; save("meta"); invalidate(); S.userName = OB.name;
-  if (canRpc()){ rpc("pw_set_name", { p_name: OB.name }).catch(() => {}); if (S.plan && ["Il mio piano", say("Il mio piano")].includes(S.plan.name) && S.plan.role === "owner"){ const n = `Piano di ${OB.name}`; rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }).then(() => { S.plan.name = n; }).catch(() => {}); } }
+  const gs = [], cs = [], kind = blank ? null : OB.kind;
+  if (!blank){ const m = obMonth(); for (const g of OB.groups){ const on = g.l.filter(x => x.on); if (!on.length) continue; const gid = newId(); gs.push({ id: gid, name: g.name });
+    for (const x of on){ const pct = x.p ? obPct() : 0, target = x.p ? pct ? { type: "share", pct } : null : x.b ? m ? { type: "balance", amount: m } : null : !x.amt ? null : x.y ? { type: "setaside", amount: Math.round(x.amt / 12) } : g.l.some(q => q.d) || x.ess ? { type: "monthly", amount: x.amt } : { type: "setaside", amount: x.amt };
+      cs.push({ id: newId(), group: gid, name: x.n, emoji: x.e, ess: !!x.ess, ...(x.d ? { day: true } : {}), ...(x.b ? { slow: true } : {}), ...(target ? { target } : {}) }); } } }
+  const extra = { ...(kind ? { kind } : {}), ...(kind === "last" && OB.until ? { until: OB.until } : {}), ...(kind === "last" && obCents(OB.in) ? { inMonth: obCents(OB.in) } : {}), ...(kind && OB.share ? { share: OB.with || true } : {}) };
+  if (OB.again){ Object.assign(S.meta.settings, extra, kind === "steady" ? { payday: OB.pay } : {}); S.meta.groups.push(...gs); S.meta.cats.push(...cs); }
+  else S.meta = { settings: { currency: OB.cur, payday: kind === "steady" ? OB.pay : 1, created: today(), app: PHX.app, schema: PHX.schema, ...extra }, accounts: [], groups: gs, cats: cs };
+  const nm = OB.name, first = !OB.again; save("meta"); invalidate(); if (first) S.userName = nm;
+  if (first && canRpc()){ rpc("pw_set_name", { p_name: nm }).catch(() => {}); if (S.plan && ["Il mio piano", say("Il mio piano")].includes(S.plan.name) && S.plan.role === "owner"){ const n = `Piano di ${nm}`; rpc("pw_rename_plan", { p_plan: S.plan.plan_id, p_name: n }).then(() => { S.plan.name = n; }).catch(() => {}); } }
   OB = null; go("overview"); render();
 }
+V26.obShare = () => { delete S.meta.settings.share; save("meta"); invalidate(); render(); V26.plOpen(); };
+
+/* Money that has to last: what's in the accounts and still to come, less the bills and goals until then, per week. Months are counted
+   whole, because rent is due whole: paying a bill you planned changes nothing, only everyday spending does. */
+const laterMonths = until => monthsBetween(curMonth(), mk(until)).length - 1, lateStart = () => Number(today().slice(8)) >= 24;
+const weekFor = (until, cash, inMonth, perMonth, now) => { const l = laterMonths(until); return Math.max(0, Math.round((cash + (inMonth - perMonth) * l - now) / Math.max(1, daysBetween(today(), until) / 7))); };
+function lastWeek(){
+  const s = S.meta.settings; if (s.kind !== "last" || !(s.until > today())) return null;
+  const E = engine(), m = curMonth(), B = budgetFor(m), ev = new Set(everydayCats().map(c => c.id)), cash = flowAccts().reduce((t, a) => t + (E.bal[a.id] || 0), 0), past = lateStart() && mk(s.created || "") === m;
+  let now = 0, per = 0; for (const c of cats()){ if (c.ccAccount || c.hidden || ev.has(c.id)) continue; const r = B.rows[c.id], t = c.target; now += Math.max(0, r.available) + (past ? 0 : r.need || 0); if (t && (t.type === "monthly" || t.type === "setaside")) per += t.amount; }
+  return { until: s.until, week: weekFor(s.until, cash, s.inMonth || 0, per, now) };
+}
+V26.unOpen = () => { const s = S.meta.settings, w = lastWeek();
+  openSheet(`<h2>Farli durare</h2>${w ? `<p style="margin-top:-6px">Puoi spendere circa <b>${money(w.week)} a settimana</b> fino al ${esc(dShort(w.until))}. Bollette e obiettivi fino ad allora sono già tolti.</p>` : `<p style="margin-top:-6px">Di’ quando arrivano altri soldi e Phoenix calcola quanto puoi spendere ogni settimana.</p>`}
+    <div class="f2"><label class="f">Quando ne arrivano altri?<input id="un-d" type="date" min="${addDays(today(), 1)}" value="${s.until > today() ? esc(s.until) : ""}"></label><label class="f">Entra ogni mese, se c’è qualcosa<input id="un-i" inputmode="decimal" value="${s.inMonth ? plain(s.inMonth) : ""}" placeholder="0,00"></label></div>
+    <div class="actions"><button class="btn" data-act="cancel">Annulla</button><button class="btn primary" data-act="unSave">Salva</button></div>`); };
+V26.unSave = () => { const d = $("#un-d").value; if (!(d > today())){ toast("Scegli un giorno dopo oggi"); return; } const s = S.meta.settings; s.until = d; s.inMonth = obCents($("#un-i").value); save("meta"); invalidate(); closeSheet(); render(); const w = lastWeek(); commit(`Circa ${money(w.week)} a settimana`); };
 
 /* The product page shows this app, with sample data, in a phone (?demo&embed) and opens screens in it. */
 const EMBED = /[?&]embed\b/.test(location.search);
@@ -2418,7 +2515,7 @@ function render(){
   if (S.mode === "auth"){ renderNav(false); app.innerHTML = authView(); if (land) loadLanding(); return; }
   if (S.mode === "loading"){ renderNav(false); app.innerHTML = `<div class="empty"><p>Carico il tuo budget…</p></div>`; return; }
   if (S.mode === "unreachable" && (!ready || S.old)){ renderNav(false); app.innerHTML = `<div class="empty"><h2>Per ora il tuo budget non è raggiungibile</h2><p>${S.old ? "Qui Phoenix non si collega da più di un mese, quindi serve una connessione prima di mostrarti i numeri." : "Non c’è connessione, e questo dispositivo non ha ancora una copia del tuo budget."} Phoenix continua a provare.</p><button class="btn" onclick="location.reload()">Riprova</button></div>`; return; }
-  if (!ready){ renderNav(false); app.innerHTML = welcomeView(); return; }
+  if (!ready || OB?.again){ renderNav(false); if (OB?.again) fab.hidden = true; app.innerHTML = welcomeView(); return; }
   renderNav(true);
   const banner = EMBED ? "" : S.mode === "local" ? `<div class="banner" style="margin-top:18px"><b>Dati di esempio.</b> Una famiglia inventata; le modifiche che fai qui non vengono salvate. <a href="./#signin" style="color:var(--accent);font-weight:600">Accedi</a></div>` : "";
   const v = { overview: overviewView, budget: budgetView, accounts: accountsView, reports: reportsView, goals: goalsView, latest: latestView }[S.view] || overviewView;
@@ -2552,10 +2649,10 @@ function budgetView(){
   ${B.overspent.length ? `<div class="overbar" role="alert"><span class="cnt">${B.overspent.length}</span><span class="grow1"><b>${B.overspent.length === 1 ? `Oltre il budget` : `Oltre il budget`}</b><span class="muted small"> · ${B.overspent.slice(0,3).map(c => esc(catEmoji(c) + " " + c.name) + " " + money(B.rows[c.id].available)).join(", ")}${B.overspent.length > 3 ? "…" : ""}</span></span><button class="btn sm primary" data-act="cover">Copri</button></div>` : ""}
   ${B.prevOver ? `<div class="banner">${money(B.prevOver)} oltre il budget ${ART("a", esc(monthLabel(addMonths(m,-1))))}. Sono stati tolti dai soldi da pianificare di questo mese.</div>` : ""}
   <div class="row between" style="margin:0 4px 14px;flex-wrap:wrap;gap:8px">
-    <span class="muted small">Da parte ${money(B.assignedT)} · Movimenti ${money(B.activityT)} · Restano ${money(B.availableT)} · <span class="hint">${touch ? "tocca un importo per aggiungere o togliere" : "scrivi +50 o −20 per aggiungere o togliere"}, tieni premuta una categoria per altre opzioni</span></span>
+    <span class="muted small">Da parte ${money(B.assignedT)} · Movimenti ${money(B.activityT)} · Restano ${money(B.availableT)} · <span class="hint">${touch ? "tocca un importo per cambiarlo" : "scrivi +50 o −20 per aggiungere o togliere"}, tieni premuta una categoria per altre opzioni</span></span>
     <span class="row" style="gap:6px">${S.editCats ? `<button class="btn sm" data-act="addGroup">+ Gruppo</button>` : `<button class="btn sm" data-act="autoOpen">⚡ Compila</button>`}<button class="btn sm ${S.editCats ? "primary" : ""}" data-act="toggleEdit">${S.editCats ? "Fatto" : "Modifica categorie"}</button></span>
   </div>`;
-  if (!groups().length) return html + `<div class="panel empty"><p>Ancora nessuna categoria. Crea un gruppo, poi aggiungi le categorie per cui spendi.</p><button class="btn primary" data-act="addGroup">Aggiungi un gruppo</button></div>`;
+  if (!groups().length) return html + `<div class="panel empty"><p>Ancora nessuna categoria. Crea un gruppo, poi aggiungi le categorie per cui spendi.</p><div class="row" style="justify-content:center;flex-wrap:wrap"><button class="btn" data-act="addGroup">Aggiungi un gruppo</button><button class="btn primary" data-act="obAgain">Usa un budget di partenza</button></div></div>`;
   html += `<div class="bcols"><span class="clabel">Categoria</span><span class="clabel">Da parte</span><span class="clabel col-act">Movimenti</span><span class="clabel">Restano</span></div>`;
   for (const {g, cs} of ordered){
     if (!cs.length && !S.editCats && g.sys) continue;
@@ -2660,7 +2757,7 @@ function spendingByCat(months){
   return Object.entries(sums).map(([k, v]) => ({id: k, name: cat(k).name, v: -v})).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
 }
 /* ---------------- forecast: "if you carry on like this" ---------------- */
-function moneyR(c){ const cur = S.meta?.settings?.currency || "EUR"; return new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always", maximumFractionDigits:0}).format(Math.round((c||0)/100)); }
+function moneyR(c){ const cur = S.meta?.settings?.currency || OB?.cur || "EUR"; return new Intl.NumberFormat(locale(), {style:"currency", currency:cur, useGrouping: "always", maximumFractionDigits:0}).format(Math.round((c||0)/100)); }
 S.fc = S.fc || { look: 3, adj: 0, extra: 0 };
 function monthFlows(m){
   // real money in and out of budget accounts in month m: no starting balances, no moves between your own budget accounts
@@ -2908,7 +3005,7 @@ function openCatSheet(cid){
       <button class="btn sm" data-act="ctxAddTx" data-id="${c.id}">+ Transazione</button><button class="btn sm" data-act="ctxMove" data-id="${c.id}">Sposta soldi</button>
       <button class="btn sm" data-act="ctxActivity" data-id="${c.id}">Movimenti</button><button class="btn sm" data-act="ctxMoves" data-id="${c.id}">Spostamenti</button>
     </div>
-    ${c.ccAccount ? "" : `<div class="panel row between" style="gap:10px;flex-wrap:wrap;margin-top:12px"><span><span class="clabel">Quanto serve</span><br><b>${c.target ? esc(TTYPES[c.target.type]?.[0] || "Quanto serve") + " · " + money(c.target.amount) + (c.target.type === "bydate" ? " entro " + esc(monthLabel(c.target.due)) : "") : "Non hai ancora detto quanto serve"}</b></span><button class="btn sm primary" data-act="ctxTarget" data-id="${c.id}">${c.target ? "Modifica quanto serve" : "Scrivi quanto serve"}</button></div>`}
+    ${c.ccAccount ? "" : `<div class="panel row between" style="gap:10px;flex-wrap:wrap;margin-top:12px"><span><span class="clabel">Quanto serve</span><br><b>${c.target ? esc(TTYPES[c.target.type]?.[0] || "Quanto serve") + " · " + (c.target.type === "share" ? c.target.pct + "%" : money(c.target.amount)) + (c.target.type === "bydate" ? " entro " + esc(monthLabel(c.target.due)) : "") : "Non hai ancora detto quanto serve"}</b></span><button class="btn sm primary" data-act="ctxTarget" data-id="${c.id}">${c.target ? "Modifica quanto serve" : "Scrivi quanto serve"}</button></div>`}
     ${c.ccAccount ? `<p class="muted small">Questa categoria contiene i soldi messi da parte per pagare ${esc(c.name)}. Quando spendi con la carta, i soldi arrivano qui da soli dalla categoria in cui hai speso.</p>` : `
     <div class="f2"><label class="f">Nome<input id="c-name" value="${esc(c.name)}"></label>
     <label class="f">Emoji<input id="c-emoji" value="${esc(cur)}" maxlength="8" style="font-size:20px"></label></div>
@@ -3422,10 +3519,10 @@ function logMove(entries){
   save("moves");
 }
 /* What was typed in an amount that's already set aside: 200 replaces it, +50 and −20 change it, 200+50 is worked out.
-   An amount below zero is edited as it stands, so there −25 replaces −20. */
-function typedSum(text, cur){
+   An amount below zero is edited as it stands, so there −25 replaces −20 (always: a sign is a change, as on the number pad). */
+function typedSum(text, cur, always){
   const s = String(text ?? "").replace(/[−–]/g, "-").replace(/[^\d.,+\-=]/g, ""), abs = s[0] === "=", parts = s.replace("=", "").match(/[+-]?[^+-]+/g) || [];
-  const v = parts.reduce((a, p) => a + (p[0] === "-" ? -1 : 1) * parseAmount(p.replace(/^[+-]/, "")), 0), rel = !abs && (s[0] === "+" || s[0] === "-" && cur > 0);
+  const v = parts.reduce((a, p) => a + (p[0] === "-" ? -1 : 1) * parseAmount(p.replace(/^[+-]/, "")), 0), rel = !abs && (s[0] === "+" || s[0] === "-" && (always || cur > 0));
   return { v: rel ? cur + v : v, sum: rel || parts.length > 1 };
 }
 /* setAssigned with a reason, so every change to an assigned amount is traceable */
@@ -3461,10 +3558,14 @@ const TTYPES = {
   setaside: ["Metti da parte ogni mese", "Metti da parte questa cifra ogni mese, qualunque cosa resti."],
   monthly:  ["Riporta a questa cifra ogni mese", "Ogni mese la categoria torna a questa cifra."],
   balance:  ["Raggiungi un saldo", "Arriva a un totale e tienilo lì."],
-  bydate:   ["Raggiungi un saldo entro una data", "Dividi la cifra nei mesi che mancano alla data."]
+  bydate:   ["Raggiungi un saldo entro una data", "Dividi la cifra nei mesi che mancano alla data."],
+  share:    ["Una parte di quello che entra", "Ogni volta che arrivano soldi, questa parte si mette da parte per prima. Utile per le tasse."]
 };
+/* money that came in that month, without starting balances */
+const incomeOf = m => Math.max(0, engine().byMonth[m]?.incomeReal || 0);
 function needFor(c, r, m){
-  const t = c.target; if (!t || !t.amount) return 0;
+  const t = c.target; if (t?.type === "share"){ r.base = incomeOf(m || S.month); return Math.max(0, Math.round(r.base * t.pct / 100) - r.assigned); }
+  if (!t || !t.amount) return 0;
   const carry = Math.max(0, r.carryIn);
   if (t.type === "setaside") return Math.max(0, t.amount - r.assigned);
   if (t.type === "monthly")  return Math.max(0, t.amount - r.assigned - carry);
@@ -3488,6 +3589,7 @@ function targetLine(c, r){
   }
   const spentTxt = r.activity < 0 ? ` · spesi ${money(-r.activity)}` : "";
   if (r.available < 0){ const had = r.assigned + Math.max(0, r.carryIn); return {text: had > 0 ? `Oltre di ${money(-r.available)} · spesi ${money(-r.activity)} su ${money(had)}` : `${money(-r.available)} oltre il budget`, cls:"neg", pct:1, over:true}; }
+  if (t?.type === "share") return !r.base ? { text: `${t.pct}% di quello che entra${spentTxt}`, cls: "zero", pct: null } : r.need > 0 ? { text: `Mancano ${money(r.need)} · ${t.pct}% di ${money(r.base)}${spentTxt}`, cls: "warn", pct: Math.min(1, r.assigned / (r.assigned + r.need)) } : { text: `Coperta · ${t.pct}% di ${money(r.base)}${spentTxt}`, cls: "pos", pct: 1 };
   if (!t || !t.amount){
     if (r.activity < 0 && r.available === 0) return {text:"Speso tutto", cls:"zero", pct:1};
     return {text: r.activity < 0 ? `Spesi ${money(-r.activity)}` : "", cls:"zero", pct: null};
@@ -3510,14 +3612,15 @@ function openTargetSheet(cid){
   const defDue = t.due || addMonths(curMonth(), 11);
   openSheet(`<h2 class="row" style="gap:12px">${emo(c)}<span>Quanto serve per ${esc(c.name)}</span></h2>
     <div class="tchoices">${Object.entries(TTYPES).map(([k, [l, d]]) => `<label class="tchoice"><input type="radio" name="tt" value="${k}" ${t.type === k || (!c.target && k === "setaside") ? "checked" : ""}><span><b>${l}</b><span class="muted small">${d}</span></span></label>`).join("")}</div>
-    <div class="f2"><label class="f">Importo<input id="t-amount" inputmode="decimal" value="${t.amount ? plain(t.amount) : ""}" placeholder="0,00"></label>
+    <div class="f2"><label class="f"><span id="t-amt-l">Importo</span><input id="t-amount" inputmode="decimal" value="${t.type === "share" ? t.pct : t.amount ? plain(t.amount) : ""}" placeholder="0,00"></label>
     <label class="f" id="t-due-w">Entro<input id="t-due" type="month" value="${defDue}" min="${curMonth()}"></label></div>
     <p class="muted small" id="t-hint"></p>
     <div class="actions">${c.target ? `<button class="btn danger" data-act="clearTarget" data-id="${c.id}" style="margin-right:auto">Togli importo</button>` : ""}<button class="btn" data-act="cancel">Annulla</button><button class="btn primary" data-act="saveTarget" data-id="${c.id}">Salva importo</button></div>`, el => {
     const upd = () => {
       const type = el.querySelector("input[name=tt]:checked").value, amt = Math.abs(parseAmount($("#t-amount").value));
-      $("#t-due-w").style.visibility = type === "bydate" ? "visible" : "hidden";
+      $("#t-due-w").style.visibility = type === "bydate" ? "visible" : "hidden"; $("#t-amt-l").textContent = type === "share" ? "Percentuale" : "Importo";
       let h = "";
+      if (amt && type === "share"){ $("#t-hint").textContent = `Quando entrano ${money(100000)}, ${money(Math.round(100000 * pctOf($("#t-amount").value) / 100))} vanno da parte.`; return; }
       if (amt && type === "bydate"){ const due = $("#t-due").value || defDue; const n = due >= S.month ? monthsBetween(S.month, due).length : 1; h = `Circa ${money(Math.ceil(amt / n))} al mese per ${n} ${n === 1 ? `mese` : `mesi`}.`; }
       else if (amt && type === "setaside") h = `${money(amt)} da parte ogni mese, ${money(amt * 12)} all’anno.`;
       else if (amt && type === "monthly") h = `Ogni mese la categoria torna a ${money(amt)}.`;
@@ -3527,10 +3630,11 @@ function openTargetSheet(cid){
     el.addEventListener("input", upd); el.addEventListener("change", upd); upd();
   });
 }
+const pctOf = v => Math.min(100, Math.abs(parseAmount(String(v).replace("%", ""))) / 100);
 function saveTarget(cid){
   const c = cat(cid), type = document.querySelector("input[name=tt]:checked").value, amt = Math.abs(parseAmount($("#t-amount").value));
   if (!amt){ toast("Inserisci l’importo che serve"); return; }
-  c.target = { type, amount: amt }; if (type === "bydate") c.target.due = $("#t-due").value || addMonths(curMonth(), 11);
+  c.target = type === "share" ? { type, pct: pctOf($("#t-amount").value) } : { type, amount: amt }; if (type === "bydate") c.target.due = $("#t-due").value || addMonths(curMonth(), 11);
   save("meta"); invalidate(); closeSheet(); render(); commit("Importo salvato");
 }
 
@@ -3583,55 +3687,63 @@ function moveBetween(m, src, dst, amt, why){
   if (src !== "rta") setAssigned(m, src, (a[src] || 0) - amt, why || "move", dst);
   setAssigned(m, dst, ((S.assign[m] || {})[dst] || 0) + amt, why || "move", src);
 }
-/* Add to a category, take some away, or set its total. The money comes from (or goes to) what's left to plan or another category. */
+/* Change what's set aside in a category. A number alone is the new total, + and − change what's there: the same rule as typing in the
+   field on a computer (typedSum). The money comes from, or goes to, what's left to plan or another category. */
 let AS = null;
 const asTouch = () => matchMedia("(pointer:coarse)").matches;
 const padKey = (d, k) => k === "⌫" ? d.slice(0, -1) : k === "," ? (d.includes(",") ? d : (d || "0") + ",") : d.includes(",") && d.split(",")[1].length >= 2 || d.replace(",", "").length >= 9 ? d : (d === "0" ? "" : d) + k;
 const padCents = d => { const [i, f = ""] = d.split(","); return Number(i || 0) * 100 + Number((f + "00").slice(0, 2)); };
-const padHtml = act => `<div class="qa-pad">${["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => `<button class="qa-key" data-act="${act}" data-v="${k}" aria-label="${k === "⌫" ? "Elimina" : k === "," ? "Virgola dei decimali" : k}">${k}</button>`).join("")}</div>`;
-function openMoveSheet(cid){ const r = budgetFor(S.view === "budget" ? S.month : curMonth()).rows[cid]; V26.asOpen(cid, r.available > 0 ? "take" : "add"); }
+const padHtml = (act, signs) => { const key = (k, c = "", l = "") => `<button class="qa-key${c}" data-act="${act}" data-v="${k}" aria-label="${l || (k === "⌫" ? "Elimina" : k === "," ? "Virgola dei decimali" : k)}">${k === "-" ? "−" : k}</button>`;
+  return `<div class="qa-pad${signs ? " pm" : ""}">${["1","2","3","4","5","6","7","8","9",",","0","⌫"].map(k => key(k)).join("")}${signs ? key("+", " pm-k", "Aggiungi") + key("-", " pm-k", "Togli") : ""}</div>`; };
+function openMoveSheet(cid){ const r = budgetFor(S.view === "budget" ? S.month : curMonth()).rows[cid]; V26.asOpen(cid, r.available > 0 ? "-" : "+"); }
 V26.asOpen = (id, v) => {
   const c = cat(id); if (!c) return; if (!canEdit()){ toast("Puoi vedere questo piano ma non modificarlo"); return; }
-  AS = { cid: id, m: S.view === "budget" ? S.month : curMonth(), mode: v || "add", d: "", other: "rta" };
+  AS = { cid: id, m: S.view === "budget" ? S.month : curMonth(), d: v || "", other: "rta" };
   openSheet(`<div class="qa as"><div class="qa-top"><h2 class="row">${emo(c)}<span>${esc(c.name)}</span></h2><span class="muted small">${esc(monthLabel(AS.m))}</span></div>
-    <div class="seg" role="group" aria-label="Cosa fare"><button data-act="asMode" data-v="add">Aggiungi</button><button data-act="asMode" data-v="take">Togli</button><button data-act="asMode" data-v="set">Nuovo totale</button></div>
-    ${asTouch() ? `<div class="qa-amt" id="as-amt" aria-live="polite"></div>` : `<input class="qa-amt as-in" id="as-in" inputmode="decimal" autocomplete="off" placeholder="${plain(0)}" aria-label="Importo">`}
-    <div id="as-more"></div>${asTouch() ? padHtml("asKey") : ""}
+    ${asTouch() ? `<div class="as-x" id="as-x"></div><div class="qa-amt" id="as-amt" aria-live="polite"></div>` : `<label class="as-f"><span id="as-x"></span><input class="qa-amt as-in" id="as-in" inputmode="text" autocomplete="off" value="${esc(AS.d === "-" ? "−" : AS.d)}" aria-label="Nuovo totale, oppure + e − per cambiarlo"></label>`}
+    <div id="as-more"></div>${asTouch() ? padHtml("asKey", true) : ""}
     <button class="btn primary qa-save" id="as-go" data-act="asSave"></button></div>`, el => {
     const i = el.querySelector("#as-in"); if (i){ i.oninput = () => { AS.d = i.value; asPaint(); }; i.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); V26.asSave(); } }; }
     el.addEventListener("change", e => { if (e.target.id === "as-o"){ AS.other = e.target.value; asPaint(); } });
     asPaint();
   });
 };
+/* on the pad: digits with a comma, cut at the signs */
+const asParts = d => d.replace(/−/g, "-").match(/[+-]?[^+-]*/g).filter(Boolean);
 function asSum(){
-  const B = budgetFor(AS.m), r = B.rows[AS.cid], typed = /\d/.test(AS.d), amt = !typed ? 0 : asTouch() ? padCents(AS.d) : Math.abs(parseAmount(AS.d));
-  const d = AS.mode === "add" ? amt : AS.mode === "take" ? -amt : typed ? amt - r.assigned : 0, o = AS.other === "rta" ? B.rta : B.rows[AS.other].available;
-  return { B, r, amt, d, o, ok: AS.mode === "set" ? typed && d !== 0 : amt > 0 };
+  const B = budgetFor(AS.m), r = B.rows[AS.cid], typed = /\d/.test(AS.d), d0 = asTouch() ? asParts(AS.d).map(p => (p.match(/^[+-]/) || [""])[0] + (padCents(p.replace(/^[+-]/, "")) / 100).toFixed(2)).join("") : AS.d;
+  const x = typed ? typedSum(d0, r.assigned, true) : { v: r.assigned }, d = x.v - r.assigned, o = AS.other === "rta" ? B.rta : B.rows[AS.other].available;
+  return { B, r, typed, d, o, v: x.v, dir: d ? Math.sign(d) : /^\s*[-−]/.test(AS.d) ? -1 : /^\s*\+/.test(AS.d) ? 1 : 0 };
 }
 function asPaint(){
-  const { B, r, amt, d, o } = asSum(), c = cat(AS.cid), M = AS.mode, box = $("#as-amt"), oc = AS.other === "rta" ? null : cat(AS.other), go = $("#as-go");
-  document.querySelectorAll('[data-act="asMode"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === M));
-  if (box){ box.textContent = (M === "add" ? "+" : M === "take" ? "−" : "") + money(amt); box.classList.toggle("as-0", !AS.d); }
+  const { B, r, typed, d, o, v, dir } = asSum(), c = cat(AS.cid), box = $("#as-amt"), oc = AS.other === "rta" ? null : cat(AS.other), go = $("#as-go"), signed = /^\s*[+\-−]/.test(AS.d);
+  if (box){ box.textContent = money(v); box.classList.toggle("as-0", !typed); box.classList.toggle("as-l", money(v).length > 11); }
+  const sum = asTouch() && AS.d ? (signed ? money(r.assigned) : "") + asParts(AS.d).map((p, i) => { const g = (p.match(/^[+-]/) || [""])[0], n = p.replace(/^[+-]/, ""); return (g ? ` ${g === "-" ? "−" : "+"} ` : "") + (n ? money(padCents(n)) : ""); }).join("") : "";
+  $("#as-x").textContent = box ? (AS.d ? signed || asParts(AS.d).length > 1 ? sum : "Nuovo totale" : "Da parte ora") : `${money(r.assigned)} da parte ora`;
   const row = (l, a, b) => `<div class="as-r"><span>${l}</span><span>${a === b ? "" : `<s>${money(a)}</s> → `}<b${b < 0 ? ` class="down"` : ""}>${money(b)}</b></span></div>`;
-  const quick = M === "add" ? (r.available < 0 ? [-r.available, "Quanto è oltre il budget"] : r.need > 0 ? [r.need, "Quanto manca"] : 0) : M === "take" && r.available > 0 ? [r.available, "Tutto quello che resta"] : 0;
-  const list = cats().filter(x => x.id !== AS.cid && !x.hidden && (M === "take" || B.rows[x.id].available > 0 || x.id === AS.other));
+  const quick = [r.available < 0 ? ["+", -r.available, "oltre il budget"] : r.need > 0 ? ["+", r.need, "quanto manca"] : 0, r.available > 0 ? ["-", r.available, "tutto quello che resta"] : 0].filter(Boolean);
+  const list = cats().filter(x => x.id !== AS.cid && !x.hidden && (dir < 0 || B.rows[x.id].available > 0 || x.id === AS.other));
   const warn = d > 0 && o - d < 0 ? (oc ? `È più di quanto resta in ${esc(oc.name)}.` : `Hai ${money(Math.max(0, o))} da pianificare. Puoi prenderli da un’altra categoria.`) : d < 0 && r.available + d < 0 ? `È più di quanto resta in ${esc(c.name)}.` : "";
-  $("#as-more").innerHTML = `${quick ? `<div class="as-q"><button class="qa-combo" data-act="asQuick" data-v="${quick[0]}">${quick[1]} · ${money(quick[0])}</button></div>` : ""}
-    ${M === "set" ? "" : `<label class="as-o"><span>${M === "add" ? "Prendi da" : "Metti in"}</span><select id="as-o"><option value="rta">💶 Da pianificare (${money(B.rta)})</option>${list.map(x => `<option value="${x.id}"${x.id === AS.other ? " selected" : ""}>${esc(catEmoji(x))} ${esc(x.name)} (${money(B.rows[x.id].available)})</option>`).join("")}</select></label>`}
-    <div class="as-t">${row("Da parte", r.assigned, r.assigned + d)}${row(`Restano in ${esc(c.name)}`, r.available, r.available + d)}${row(oc ? `Restano in ${esc(oc.name)}` : "Da pianificare", o, o - d)}</div>
+  $("#as-more").innerHTML = `${dir ? `<label class="as-o"><span>${dir > 0 ? "Prendi da" : "Metti in"}</span><select id="as-o"><option value="rta">💶 Da pianificare (${money(B.rta)})</option>${list.map(x => `<option value="${x.id}"${x.id === AS.other ? " selected" : ""}>${esc(catEmoji(x))} ${esc(x.name)} (${money(B.rows[x.id].available)})</option>`).join("")}</select></label>`
+      : `<div class="as-q">${quick.length ? quick.map(q => `<button class="qa-combo" data-act="asQuick" data-v="${q[0]}${q[1]}">${q[0] === "-" ? "−" : "+"} ${money(q[1])} ${q[2]}</button>`).join("") : `<span class="muted small">Scrivi un nuovo totale, oppure usa + e −</span>`}</div>`}
+    <div class="as-t">${box ? "" : row("Da parte", r.assigned, v)}${row(`Restano in ${esc(c.name)}`, r.available, r.available + d)}${row(oc ? `Restano in ${esc(oc.name)}` : "Da pianificare", o, o - d)}</div>
     ${warn ? `<p class="as-w" role="status">${warn}</p>` : ""}`;
-  go.textContent = M === "add" ? `Aggiungi ${money(amt)}` : M === "take" ? `Togli ${money(amt)}` : `Imposta a ${money(amt)}`; go.disabled = !asSum().ok;
+  go.textContent = !d ? "Salva" : signed ? d > 0 ? `Aggiungi ${money(d)}` : `Togli ${money(-d)}` : `Imposta a ${money(v)}`; go.disabled = !d;
 }
-V26.asMode = (id, v) => { AS.mode = v; AS.other = "rta"; asPaint(); $("#as-in")?.focus(); };
-V26.asKey = (id, v) => { AS.d = padKey(AS.d, v); asPaint(); };
-V26.asQuick = (id, v) => { const i = $("#as-in"); if (i) AS.d = i.value = plain(Number(v)); else AS.d = (Number(v) / 100).toFixed(2).replace(".", ",").replace(/,00$/, ""); asPaint(); };
+V26.asKey = (id, k) => {
+  const P = asParts(AS.d), last = P[P.length - 1] || "", g = (last.match(/^[+-]/) || [""])[0], n = last.replace(/^[+-]/, "");
+  if (k === "+" || k === "-") AS.d = g && !n ? AS.d.slice(0, -1) + k : P.length < 6 ? AS.d + k : AS.d;
+  else if (k === "⌫") AS.d = AS.d.slice(0, -1);
+  else AS.d = AS.d.slice(0, AS.d.length - n.length) + padKey(n, k);
+  asPaint();
+};
+V26.asQuick = (id, v) => { const n = Math.abs(Number(v)), i = $("#as-in"); AS.d = v[0] + (i ? plain(n) : (n / 100).toFixed(2).replace(".", ",").replace(/,00$/, "")); if (i){ i.value = AS.d.replace("-", "−"); i.focus(); } asPaint(); };
 V26.asSave = () => {
-  const { r, amt, d, ok } = asSum(), { m, cid, other, mode } = AS, n = cat(cid).name; if (!ok){ toast("Scrivi l’importo"); return; }
-  if (mode === "set") setAssigned(m, cid, r.assigned + d);
-  else if (other === "rta") setAssigned(m, cid, r.assigned + d, "move", "rta");
-  else moveBetween(m, d > 0 ? other : cid, d > 0 ? cid : other, amt);
+  const { r, d, v } = asSum(), { m, cid, other } = AS, n = cat(cid).name, amt = Math.abs(d), signed = /^\s*[+\-−]/.test(AS.d); if (!d){ toast("Scrivi l’importo"); return; }
+  if (other !== "rta") moveBetween(m, d > 0 ? other : cid, d > 0 ? cid : other, amt);
+  else if (signed) setAssigned(m, cid, v, "move", "rta"); else setAssigned(m, cid, v);
   closeSheet(); render();
-  commit(mode === "set" ? `${n}: ${money(r.assigned + d)} da parte` : other !== "rta" ? `Spostati ${money(amt)} da ${d > 0 ? cat(other).name : n} a ${d > 0 ? n : cat(other).name}` : d > 0 ? `Aggiunti ${money(amt)} a ${n}` : `Tolti ${money(amt)} da ${n}`);
+  commit(other !== "rta" ? `Spostati ${money(amt)} da ${d > 0 ? cat(other).name : n} a ${d > 0 ? n : cat(other).name}` : !signed ? `${n}: ${money(v)} da parte` : d > 0 ? `Aggiunti ${money(amt)} a ${n}` : `Tolti ${money(amt)} da ${n}`);
 };
 function openCoverSheet(cid){
   const m = S.month, B = budgetFor(m);
