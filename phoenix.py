@@ -11361,6 +11361,7 @@ def _mme_compute_from_chains(ch):
         roll_o = sum(dgex(c) for c in contracts if c["expiry"] == opex) / 1e9 if opex else None
         out[tk] = {"spot": spot, "flip": flip, "net_gex_B": net_B, "em": em, "flip_side": flip_side, "flip_bound": flip_bound,
                    "flip_wide": flip_wide, "chain_src": "yahoo" if v.get("source") == "yahoo" else "cboe",
+                   "chain_ok": (v.get("check") or {}).get("levels"), "chain_why": (v.get("check") or {}).get("why"),
                    "resist": walls.get("call_wall"), "support": walls.get("put_wall"),
                    "resist_tiered": [x.get("strike") if isinstance(x, dict) else x for x in (walls.get("call_tiered") or [])][:3],
                    "support_tiered": [x.get("strike") if isinstance(x, dict) else x for x in (walls.get("put_tiered") or [])][:3],
@@ -11639,6 +11640,8 @@ def run_mme_map():
                 "flip_side": c.get("flip_side"), "flip_bound": c.get("flip_bound"),
                 "em": round(em, 2), "dist_flip_em": -99.0 if neg else 99.0, "regime": "red" if neg else "green",
                 "status": "NO FLIP \u00b7 " + ("NEGATIVE GAMMA ACROSS" if neg else "POSITIVE GAMMA ACROSS"), "level": None, "stale_days": 0}
+            if c.get("chain_ok") is False:                       # 28 Dec 2026: option data that failed its check; the MME test does not buy on it (R00)
+                r.update({"chain_ok": False, "chain_why": c.get("chain_why")})
             r.update({"src": "phoenix", "chain_src": c.get("chain_src") or "cboe",
                       "em_src": "atm_iv" if c["em"] else "1.5% stand-in", "net_gex_B": c["net_gex_B"],
                       "support_tiered": c["support_tiered"], "resist_tiered": c["resist_tiered"],
@@ -11888,7 +11891,7 @@ def _mme_archive(map_date, rows, when=None):
 # ============================================================
 def run_mme_chains(max_dte=180, band=0.35):
     import os, json, time, re
-    from datetime import datetime, timezone, date
+    from datetime import datetime, timedelta, timezone, date
     names = []
     try:
         names += list(GEX_UNIVERSE.get("seed") or [])
@@ -11990,6 +11993,18 @@ def run_mme_chains(max_dte=180, band=0.35):
     # screens, Condor v1 and the forward-test marks are not left blind. Yahoo has no vendor gamma, so gamma is the
     # Black-Scholes value from Yahoo's own IV. MME map names stay CBOE-only unless CHAIN_YAHOO_FOR_MME is on.
     yahoo_names = []
+    def _from_close(tk, c):
+        rr = [r for r in c["rows"] if 0 < (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days <= max_dte and abs(r[2] / c["spot"] - 1) <= band]
+        return {"spot": c["spot"], "contracts": len(rr), "skipped": 0, "source": "yahoo", "read_at": c["asof"],
+                "expiries": sorted({r[0] for r in rr}), "rows": rr}
+    # THE CLOSE FIRST (28 Dec 2026): the chains the option_close function read right after the US close, with their closing
+    # bid and ask. The overnight read below has none on trading days; it is only for a name the close did not get.
+    at_close = _option_close_rows(fail_note) if CHAIN_YAHOO_FALLBACK and fail_note else {}
+    for tk, c in at_close.items():
+        if tk in mme_set and not CHAIN_YAHOO_FOR_MME and tk not in set(fwd):
+            continue
+        out[tk] = _from_close(tk, c); yahoo_names.append(tk); fail_note.pop(tk, None)
+    n_close = len(yahoo_names)
     if CHAIN_YAHOO_FALLBACK and fail_note:
         for tk in list(fail_note):
             if tk in mme_set and not CHAIN_YAHOO_FOR_MME and tk not in set(fwd):
@@ -12006,15 +12021,44 @@ def run_mme_chains(max_dte=180, band=0.35):
                 fail_note.pop(tk, None)
             else:
                 fail_note[tk] += "; Yahoo had no chain"
+    # EVERY CHAIN CHECKED (28 Dec 2026): see _chain_check. A CBOE chain that fails is replaced by the closing Yahoo chain when
+    # that one passes.
+    ivb = {}
+    try:
+        for r in _sb_get("ic_vol_history", {"select": "d,ticker,iv30", "iv30": "not.is.null", "order": "d.asc",
+                                            "and": f"(d.gte.{today - timedelta(days=12)},d.lt.{today})"}, limit=20000) or []:
+            ivb[r["ticker"]] = float(r["iv30"])
+    except Exception as e:
+        print(f"[chains] yesterday's vols not read ({e}); the overnight-jump check is skipped")
+    def _close_of(tk):
+        rec = _SPOT_CLOSE.get(tk)
+        return (rec[0] if rec and rec[0] and rec[1] != "current_price" else None) or cboe_spot(tk.replace(".", "-"), {"current_price": out[tk]["spot"]})[0]
+    def _check(tk):
+        c = out[tk]; c["close"] = _close_of(tk)
+        c["check"] = _chain_check(c["rows"], c["close"], today, ivb.get(tk))
+        return c["check"]
+    for tk in list(out):
+        _check(tk)
+    again = [t for t, c in out.items() if not c["check"]["prices"] and c.get("source") != "yahoo"]
+    for tk, c in (_option_close_rows(again) if again else {}).items():
+        was = out[tk]; out[tk] = _from_close(tk, c)
+        if _check(tk)["prices"] or (out[tk]["check"]["levels"] and not was["check"]["levels"]):
+            yahoo_names.append(tk); n_close += 1; wide.pop(tk, None)
+        else:
+            out[tk] = was
     fails = [f"{t}: {n}" for t, n in fail_note.items()]
     groups = {t: ("etf" if t in IC.get("extra", []) else uni.get(t, "mme")) for t in out}
+    chk = _chain_check_report(out, names, fail_note, set(fwd), n_close, len(yahoo_names) - n_close, today)
     # 1. the full set for the options screen, record and dealer map — this run only, not committed
     try:
         os.makedirs("_work", exist_ok=True)
         with open(os.path.join("_work", "ic_chains_full.json"), "w") as f:
             json.dump({"asof": _now(), "date": str(today), "close_of": str(today), "groups": groups,
                        "row": ["expiry", "cp", "strike", "open_interest", "iv", "gamma_vendor", "bid", "ask"],
-                       "names": out, "failed": fails}, f, separators=(",", ":"))
+                       # the options engines price against the CLOSE the quotes belong to; CBOE's own price is an overnight print by
+                       # now (18 Dec: MU 803 overnight against options priced off 862). The MME map keeps the live price.
+                       "names": {t: dict(c, spot=c.get("close") or c["spot"], spot_live=c["spot"]) for t, c in out.items()},
+                       "failed": fails}, f, separators=(",", ":"))
     except Exception as e:
         print(f"[chains] full chain file not written: {e}")
     # 2. one small file per name for the app's options lab: the screen's window only (20-100 days)
@@ -12026,12 +12070,13 @@ def run_mme_chains(max_dte=180, band=0.35):
         idx = {}
         for t, c in out.items():
             rows = [r for r in c["rows"] if 20 <= (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days <= 100
-                    and r[7] > 0 and abs(r[2] / c["spot"] - 1) <= 0.30]
+                    and r[7] > 0 and abs(r[2] / (c.get("close") or c["spot"]) - 1) <= 0.30]
             safe = t.replace("/", "-").replace(".", "-")
             with open(os.path.join(lab_dir, safe + ".json"), "w") as f:
-                json.dump({"ticker": t, "spot": c["spot"], "date": str(today), "rows": rows}, f, separators=(",", ":"))
-            idx[t] = {"group": groups[t], "spot": c["spot"], "file": safe}
-        write_json("ic_universe", {"asof": _now(), "date": str(today), "names": idx})
+                json.dump({"ticker": t, "spot": c.get("close") or c["spot"], "date": str(today), "rows": rows}, f, separators=(",", ":"))
+            idx[t] = {"group": groups[t], "spot": c.get("close") or c["spot"], "file": safe}
+        # "wanted": every name this run asked for, so tonight's close reads the ones that failed today too (px_option_names)
+        write_json("ic_universe", {"asof": _now(), "date": str(today), "names": idx, "wanted": sorted(names)})
     except Exception as e:
         print(f"[chains] lab chain files not written: {e}")
     out_all = out
@@ -12060,7 +12105,8 @@ def run_mme_chains(max_dte=180, band=0.35):
           + f" · file dates {_CBOE_STATE.get('dates')}"
           + (f" · forward-test names still missing: {','.join(miss_fwd)}" if miss_fwd else " · every forward-test name fetched"))
     share = n_ok / max(1, len(names))        # 22 Dec 2026: Yahoo counts, it is the accepted stand-in; the note says how many
-    healthy = share >= CHAIN_ALERT_MIN_SHARE and not miss_fwd
+    # 28 Dec 2026: a chain on file is not enough, it has to have passed the check (prices for the options engines)
+    healthy = share >= CHAIN_ALERT_MIN_SHARE and not miss_fwd and chk["share"] >= CHAIN_ALERT_MIN_SHARE
     sb_heartbeat("mme_chains", healthy,
                  f"{n_ok}/{len(names)} names · {n_rows} contracts · failed {len(fails)} · 429s {_CBOE_STATE['n429']}"
                  f" · hosts {_CBOE_STATE['hosts']} · from Yahoo {len(yahoo_names)}"
@@ -12076,11 +12122,140 @@ def run_mme_chains(max_dte=180, band=0.35):
                 top[k] = top.get(k, 0) + 1
             why = ", ".join(f"{k} ({v})" for k, v in sorted(top.items(), key=lambda kv: -kv[1])[:3]) or "unknown"
             _cv1_push("Phoenix · option data incomplete",
-                      f"Fresh option chains for {n_ok} of {len(names)} names ({round(share * 100)}%). Main causes: {why}."
+                      f"Checked option prices for {chk['prices_ok']} of {chk['tradable']} names ({round(chk['share'] * 100)}%). "
+                      f"The others are left out of today's option trades. Main causes: {why if fail_note else chk['why']}."
                       + (f" Forward-test names missing: {', '.join(miss_fwd[:12])}." if miss_fwd else "")
                       + f" From Yahoo: {len(yahoo_names)}.", priority="high", tags="warning", source="data_health")
         except Exception as e:
             print(f"[chains] alert failed: {e}")
+    return out
+
+
+# OPTION DATA, CHECKED BEFORE IT IS USED (28 Dec 2026, Gabriel: "options data always correct and in").
+# What went wrong: CBOE no longer rebuilds the files of ~95 of our ~160 names, so they are read from Yahoo, and at 06:00 Italy
+# on a trading day Yahoo has blanked the bid and ask of almost every contract (2-6% quoted; 98% until midnight New York). On
+# 21, 23 and 28 Dec that left Condor v1 without prices for more than half its names, and on 18 and 21 Dec placeholder vols
+# went into the vol history (CVX 0.8%), which spoiled the IV rank and the "shock" test for weeks after. Two changes:
+#   1. the option_close function (Supabase) reads those chains right after the US close; this run uses them;
+#   2. every chain, whatever its source, is checked here. "levels" (vols, open interest) must hold for walls, flip, EM and
+#      the vol history; "prices" must hold too before a trade is opened. What fails is named with its reason, never used.
+CHAIN_CHECK = {"near_quoted": 0.80, "forward": (0.96, 1.04), "iv": (0.015, 4.0), "iv_vs_mid": (0.6, 1.7), "iv_jump": (0.4, 2.5), "min_rows": 20}
+
+
+def _chain_forward(rows, S):
+    """The forward price an expiry's own options imply: K + call mid - put mid (put-call parity), median of the 7 strikes
+    nearest the price that quote on both sides. (forward, pairs) or (None, pairs)."""
+    by = {}
+    for r in rows:
+        if r[6] and r[7] and r[7] >= r[6] > 0 and abs(r[2] / S - 1) <= 0.08:
+            by.setdefault(float(r[2]), {})[r[1]] = (r[6] + r[7]) / 2.0
+    f = sorted((abs(k - S), k + v["C"] - v["P"]) for k, v in by.items() if len(v) == 2)[:7]
+    x = sorted(v for _, v in f)
+    if len(x) < 2:
+        return None, len(x)
+    return (x[len(x) // 2] if len(x) % 2 else (x[len(x) // 2 - 1] + x[len(x) // 2]) / 2), len(x)
+
+
+def _chain_check(rows, close, today, iv_before=None):
+    """One name's chain against itself and the stock's official close. Returns {"levels": bool, "prices": bool, "why": str|None,
+    "near": share of usable contracts with a price, "forward": implied forward / close, "iv30": ...}."""
+    from datetime import datetime
+    P = CHAIN_CHECK
+    out = {"levels": False, "prices": False, "why": None, "near": 0.0, "forward": None, "iv30": None}
+    rows = [r for r in rows or [] if len(r) >= 8]
+    if not close or len(rows) < P["min_rows"]:
+        out["why"] = "no official close" if not close else f"only {len(rows)} contracts"
+        return out
+    S = float(close)
+    dte = {}
+    for r in rows:
+        if r[0] not in dte:
+            dte[r[0]] = (datetime.strptime(r[0], "%Y-%m-%d").date() - today).days
+    iv30 = _ic_iv30(rows, S, today)
+    out["iv30"] = iv30
+    # quotes: contracts a trade could use: monthly expiries 10-100 days out (the only ones the options engines trade; every
+    # expiry when there is no monthly), at or out of the money, strike within 10% of the price
+    mon = {e for e in dte if 10 <= dte[e] <= 100 and _ic_monthly(datetime.strptime(e, "%Y-%m-%d").date())} or set(dte)
+    use = [r for r in rows if r[0] in mon and 10 <= dte[r[0]] <= 100 and abs(r[2] / S - 1) <= 0.10 and (r[2] / S - 1 >= -0.02 if r[1] == "C" else r[2] / S - 1 <= 0.02)]
+    good = [r for r in use if r[7] and r[7] >= (r[6] or 0) and r[7] > 0]
+    out["near"] = round(len(good) / len(use), 3) if use else 0.0
+    # the vols: possible at all, and in line with the prices they came with
+    if not iv30 or not (P["iv"][0] <= iv30 <= P["iv"][1]):
+        out["why"] = f"impossible volatility ({round((iv30 or 0) * 100, 1)}%)"; return out
+    fwd = []
+    for e in sorted(dte):
+        if 10 <= dte[e] <= 100:
+            er = [r for r in rows if r[0] == e]
+            f, n = _chain_forward(er, S)
+            if f:
+                fwd.append(f / S)
+                atm = sorted((r for r in er if r[6] and r[7] and r[4] and (r[2] >= f if r[1] == "C" else r[2] < f)), key=lambda r: abs(r[2] - f))[:2]
+                for r in atm:
+                    own = _iv_from_price(f, float(r[2]), dte[e] / 365.0, (r[6] + r[7]) / 2.0, r[1])
+                    if own and not (P["iv_vs_mid"][0] <= r[4] / own <= P["iv_vs_mid"][1]):
+                        out["why"] = f"volatility {round(r[4] * 100)}% does not match the price ({round(own * 100)}%) on {e} {r[2]:g}{r[1]}"; return out
+    if fwd:
+        x = sorted(fwd); m = x[len(x) // 2]; out["forward"] = round(m, 4)
+        if not (P["forward"][0] <= m <= P["forward"][1]):
+            out["why"] = f"options are priced off {m * S:,.2f}, the stock closed at {S:,.2f}"; return out
+    elif iv_before and not (P["iv_jump"][0] <= iv30 / iv_before <= P["iv_jump"][1]):
+        # no two-sided quotes to confirm it: a vol that more than doubled or halved overnight is not believed
+        out["why"] = f"volatility {round(iv30 * 100)}% against {round(iv_before * 100)}% the day before, with no prices to confirm it"; return out
+    out["levels"] = True
+    if out["near"] < P["near_quoted"]:
+        out["why"] = f"prices for only {round(out['near'] * 100)}% of the contracts near the price"; return out
+    if not fwd:
+        out["why"] = "no strike quotes both a call and a put"; return out
+    out["prices"] = True
+    return out
+
+
+def _chain_check_report(out, names, fail_note, fwd, n_close, n_night, today):
+    """outputs/chain_check.json: what every name's option data is worth today, and why when it is not used. Also a heartbeat."""
+    thin = sorted(t for t, c in out.items() if len(c["rows"]) < CHAIN_CHECK["min_rows"])       # few options exist: nothing is wrong
+    bad = {t: c["check"]["why"] for t, c in out.items() if not c["check"]["prices"] and t not in thin}
+    bad.update({t: n for t, n in fail_note.items() if not n.startswith(("HTTP 404", "HTTP 403")) or t in fwd})
+    ok = sum(1 for c in out.values() if c["check"]["prices"])
+    n = max(1, ok + len(bad)); top = {}
+    for w in bad.values():
+        k = __import__("re").sub(r"\s*\(.*?\)|[\d.,]+%?", "", str(w)).strip()[:60]; top[k] = top.get(k, 0) + 1
+    rep = {"asof": _now(), "date": str(today), "session": _closed_cutoff(), "asked": len(names), "tradable": n, "prices_ok": ok, "share": round(ok / n, 4),
+           "levels_ok": sum(1 for c in out.values() if c["check"]["levels"]), "thin": thin, "bad": bad,
+           "bad_forward": sorted(set(bad) & fwd), "why": ", ".join(f"{k} ({v})" for k, v in sorted(top.items(), key=lambda kv: -kv[1])[:3]) or "none",
+           "sources": {"cboe": sum(1 for c in out.values() if c.get("source") != "yahoo"), "yahoo_close": n_close, "yahoo_overnight": n_night},
+           "names": {t: {"src": ("yahoo close" if c.get("read_at") else "yahoo overnight") if c.get("source") == "yahoo" else "cboe", "prices": c["check"]["prices"],
+                         "levels": c["check"]["levels"], "near": c["check"]["near"], "forward": c["check"]["forward"], "iv30": c["check"]["iv30"], "why": c["check"]["why"]}
+                     for t, c in sorted(out.items())},
+           "note": "prices: bid and ask are there for the monthly contracts near the price, and calls, puts and the stock's close agree (put-call parity). "
+                   "levels: the volatilities are possible, match the prices they came with, and the open interest is there. A name without prices opens no "
+                   "option trade; one without levels gives no MME level and no volatility history."}
+    try:
+        write_json("chain_check", rep)
+    except Exception as e:
+        print(f"[chains] check file not written: {e}")
+    print(f"[chains] checked: prices {ok}/{n} ok, levels {rep['levels_ok']}/{len(out)} ok, {len(thin)} thin · cboe {rep['sources']['cboe']}, "
+          f"yahoo at the close {n_close}, yahoo overnight {n_night}" + (f" · not used: {'; '.join(f'{t} {w}' for t, w in list(bad.items())[:6])}" if bad else ""))
+    sb_heartbeat("option_data", rep["share"] >= CHAIN_ALERT_MIN_SHARE and not rep["bad_forward"],
+                 f"{ok}/{n} names with checked prices · yahoo at the close {n_close}, overnight {n_night} · {len(thin)} thin"
+                 + (f" · not used: {', '.join(list(bad)[:12])}" if bad else ""))
+    return rep
+
+
+def _option_close_rows(names, day=None):
+    """{ticker: chain} read by the option_close function right after the last US close. Only that session's; {} when the table
+    is not there. A failure here is not fatal: the names then read Yahoo as before and the check says what is missing."""
+    day = day or _closed_cutoff()
+    out, names = {}, sorted(set(names))
+    for i in range(0, len(names), 20):
+        try:
+            part = _sb_get("option_close", {"select": "ticker,spot,asof,source,near,status,rows", "d": f"eq.{day}",
+                                            "status": "in.(ok,partial)", "ticker": "in.(" + ",".join(names[i:i + 20]) + ")"}) or []
+        except Exception as e:
+            print(f"[chains] closing chains not read: {e}"); return out
+        for r in part:
+            if r.get("rows") and float(r.get("spot") or 0) > 0:
+                out[r["ticker"]] = {"spot": round(float(r["spot"]), 2), "asof": r.get("asof"), "near": float(r.get("near") or 0),
+                                    "rows": [[x[0], x[1], float(x[2]), int(x[3]), float(x[4]), float(x[5]), float(x[6]), float(x[7])] for x in r["rows"]]}
     return out
 
 
@@ -13030,7 +13205,8 @@ def run_ic_screen(variant=None):
         hv_cons = h.get("hv_cons") or hv                    # the higher of the 30- and 60-day stripped vols, shown beside, not ranked on
         chart = h.get("chart") or {}
         bias = chart.get("bias")
-        iv30 = _ic_iv30(c.get("rows"), S, today)
+        ck = c.get("check") or {}
+        iv30 = _ic_iv30(c.get("rows"), S, today) if ck.get("levels", True) else None
         hx = sorted(ivh.get(tk) or [])
         wk = [v for d_, v in hx if d_ <= str(today - timedelta(days=7))]
         iv30_wk = wk[-1] if wk else None
@@ -13049,6 +13225,8 @@ def run_ic_screen(variant=None):
                    "pattern_view": h.get("pattern_view"),
                    "support": chart.get("support"), "resistance": chart.get("resistance"),
                    "regime": mr.get("regime"), "flip": mr.get("flip"), "earnings": earn, "earnings_src": (e_info or {}).get("src")}
+        if not ck.get("prices", True):
+            skipped[tk] = f"option data not verified: {ck.get('why')}"; continue
         if IC.get("flip_gate_em"):
             # softer gate: blocked only beyond flip_gate_em expected moves below the flip
             red = bool(mr) and (mr.get("dist_flip_em") is not None and mr["dist_flip_em"] < -IC["flip_gate_em"])
@@ -13606,6 +13784,11 @@ def run_health():
     want = len(_ic_universe())
     add("chains.coverage", "data", "pass" if n_u >= 0.9 * want else ("warn" if n_u >= 0.6 * want else "fail"),
         f"{n_u} of {want} names have an option chain on file", "step mme_chains (CBOE)")
+    cc = rd("chain_check") or {}
+    if cc:
+        add("chains.checked", "data", "pass" if cc.get("share", 0) >= 0.95 and not cc.get("bad_forward") else ("warn" if cc.get("share", 0) >= CHAIN_ALERT_MIN_SHARE else "fail"),
+            f"{cc.get('prices_ok')} of {cc.get('tradable')} names have checked option prices" + (f"; not used: {', '.join(list(cc.get('bad') or {})[:10])}" if cc.get("bad") else ""),
+            "outputs/chain_check.json (option_close function, then _chain_check in mme_chains)")
     add("bars.coverage", "data", "pass" if n_h >= 0.9 * max(n_u, 1) else ("warn" if n_h >= 0.6 * max(n_u, 1) else "fail"),
         f"{n_h} of {n_u} names have Yahoo bars (chart read, patterns, realised vol)", "step ic_screen (_ic_hist, Yahoo)")
     no_read = [t for t, v in (hist.get("names") or {}).items() if not (v.get("chart") or {}).get("bias")]
@@ -14477,6 +14660,38 @@ def _ic_regime_today():
                       ("calm" if (vix and float(vix) < 18 and dial.get("state") == "risk-on") else "normal"))}
 
 
+def _ic_win_loss(pnl):
+    """Average win, average loss and the win rate those two need to break even."""
+    w = [x for x in pnl if x > 0]; l = [-x for x in pnl if x <= 0]
+    aw = sum(w) / len(w) if w else None; al = sum(l) / len(l) if l else None
+    return {"avg_win": round(aw, 2) if w else None, "avg_loss": round(al, 2) if l else None,
+            "breakeven_wr": round(al / (aw + al), 3) if w and l and aw + al > 0 else None}
+
+
+CV1_GATES = (("IV history", "volatility history too short"), ("IV rank", "volatility not high for the name"), ("IV ", "volatility at or above 50%"), ("no shock", "no recent shock"),
+             ("shock not calming", "shock not calming yet"), ("no 40/50", "no 40/50 average cross"), ("no monthly", "no monthly expiry 35-60 days out"), ("no strikes", "no strikes fit"),
+             ("options price", "options too cheap for the move"), ("earnings", "earnings in the way"), ("option data", "option data not verified"), ("no chain", "no option data"), ("no implied", "no option data"))
+
+
+def _cv1_last_decision():
+    """Condor v1's last decision day for its scorecard: names checked, opened, and what held the others back."""
+    try:
+        last = _sb_get("decisions", {"select": "d", "engine": "eq.condor_v1", "order": "d.desc"}, limit=1) or []
+        if not last:
+            return None
+        d = str(last[0]["d"])[:10]
+        rs = _sb_get("decisions", {"select": "ticker,action,detail", "engine": "eq.condor_v1", "d": f"eq.{d}"}, limit=2000) or []
+        why = {}
+        for r in rs:
+            if r.get("action") != "opened":
+                x = str((r.get("detail") or {}).get("reason") or "other"); k = next((v for p, v in CV1_GATES if x.startswith(p)), x.split(" (")[0])
+                why[k] = why.get(k, 0) + 1
+        return {"d": d, "since": CONDOR_V1["start"], "checked": len({r["ticker"] for r in rs}), "opened": sorted(r["ticker"] for r in rs if r.get("action") == "opened"),
+                "blocked": sorted(([k, v] for k, v in why.items()), key=lambda kv: -kv[1])}
+    except Exception as e:
+        print(f"[icrecap] condor v1 decisions not read ({e})"); return None
+
+
 def run_ic_recap():
     """
     THE FORWARD TEST, ADDED UP (31 Oct 2026). Every morning, from every trade's daily marks:
@@ -14494,7 +14709,7 @@ def run_ic_recap():
         rows = _sb_get("ic_forward", {"select": "id,opened,ticker,expiry,credit,max_loss_1,fees_1,entry_quotes,model,result,marks,status,role,structure,grp,iv_atm,hv"}, limit=20000) or []
     except Exception as e:
         print(f"[icrecap] cannot read ic_forward ({e})"); sb_heartbeat("ic_recap", False, str(e)); return None
-    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board")]
+    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board", "condor_v1")]
     rows = [r for r in all_rows if r.get("role") in ("proposed", "calibration")]
     # the daily regime row, stored beside the P&L (10 Nov 2026)
     regime_rows = []
@@ -14634,7 +14849,14 @@ def run_ic_recap():
     for g in compare.values():
         g.update({"win_rate": round(g["wins"] / g["closed"], 3) if g["closed"] else None, "ror": round(g["pnl"] / g["risk"], 4) if g["risk"] else None,
                   "mtm_pct": round(g["mtm"] / g["risk_open"], 4) if g["risk_open"] else None, "pnl": round(g["pnl"], 2), "mtm": round(g["mtm"], 2)})
+    # the scorecards (28 Dec 2026, Gabriel: 62% winners and still a loss): a win rate means nothing without the size of the wins and the losses
+    for role_, g in compare.items():
+        rs = sorted(((next((str(m["date"]) for m in r.get("marks") or [] if m.get("pnl_1") is not None and m.get("dte") is not None and m["dte"] <= pe), ""), r.get("id") or 0, float(v))
+                     for r in all_rows if r.get("role") == role_ for pe in [_ic_planned_exit(r)] if pe is not None
+                     for v in [(r.get("result") or {}).get(str(pe))] if v is not None))
+        g.update(_ic_win_loss([x[2] for x in rs])); cum_ = 0.0; g["curve"] = [round(cum_ := cum_ + x[2], 2) for x in rs]
     out = {"asof": _now(), "date": str(today), "trades": len(rows), "open": sum(1 for r in rows if r.get("status") == "open"),
+           "condor_v1": _cv1_last_decision(),
            "closed_planned": closed_n, "daily": daily[-120:], "periods": periods, "edge": edge, "exits": exits_cmp, "compare": compare,
            "regime": regime_rows[:30],
            "note": ("Edge groups need about 15 closed trades each before they mean anything, 40 to lean on."
@@ -15396,6 +15618,9 @@ def _cv1_run(d, ch, ctx, notes):
             dec.append({"ticker": tk, "action": "skipped", "detail": dict(det or {}, reason=why), "context": ctx, "ref": None})
         if not c or not c.get("spot"):
             no("no chain today"); continue
+        ck = c.get("check") or {}
+        if not ck.get("prices", True):
+            no(f"option data not verified ({ck.get('why')})"); continue
         vv = volm.get(tk) or {}
         iv30 = vv.get("iv30") or _ic_iv30(c.get("rows"), c["spot"], today)
         if not iv30:
@@ -15547,11 +15772,12 @@ def run_ic_record():
         rows = []
         for tk, c in (ch.get("names") or {}).items():
             S = c.get("spot"); atm = {}
-            for r in c.get("rows") or []:
+            lv_ok = (c.get("check") or {}).get("levels", True)      # 28 Dec 2026: a vol that failed its check is not history
+            for r in (c.get("rows") or []) if lv_ok else []:
                 if r[4] and (r[0] not in atm or abs(float(r[2]) - S) < abs(atm[r[0]][0] - S)):
                     atm[r[0]] = (float(r[2]), float(r[4]))
             vv = (scr.get("vol") or {}).get(tk) or {}
-            iv30 = vv.get("iv30") or _ic_iv30(c.get("rows"), S, today)
+            iv30 = (vv.get("iv30") or _ic_iv30(c.get("rows"), S, today)) if lv_ok else None
             rows.append({"d": d, "ticker": tk, "spot": S, "hv30": (ivem.get(tk) or {}).get("rv30_pct"),
                          "iv_atm": {e: round(v[1] * 100, 2) for e, v in sorted(atm.items())},
                          "iv30": round(iv30, 4) if iv30 else None, "hv30s": vv.get("hv30s"),
@@ -15650,7 +15876,7 @@ def run_ic_record():
                 # LIVE EXITS (Condor v1, 6 Dec 2026): rows that carry live_exits close for real at the take profit
                 # (a quarter of the credit) or the stop (two thirds of the max loss), on the daily closing mark
                 _mdl = row.get("model") or {}
-                if _mdl.get("live_exits") and "exit" not in res:
+                if _mdl.get("live_exits") and "exit" not in res and not n_est and (c.get("check") or {}).get("prices", True):
                     _tp = _mdl.get("take_profit"); _sf = _mdl.get("stop_loss_frac")
                     _why = ("take profit" if _tp is not None and pnl >= float(_tp) else
                             ("stop" if _sf and row.get("max_loss_1") and pnl <= -float(_sf) * float(row["max_loss_1"]) else None))

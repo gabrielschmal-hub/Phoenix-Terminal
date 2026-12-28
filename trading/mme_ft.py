@@ -668,7 +668,8 @@ def evaluate(tk, row, price, chain_rows, spx, R, earn, today, data_ok):
     em = row.get("em")
     em_ok = bool(em) and row.get("em_src") == "atm_iv"
     flip = row.get("flip")
-    chk["R00"] = data_ok and (row.get("stale_days") or 0) <= 1
+    # chain_ok False (28 Dec 2026): the name's option data failed its check this morning, so its walls, flip and EM are not used
+    chk["R00"] = data_ok and (row.get("stale_days") or 0) <= 1 and row.get("chain_ok") is not False
     dist = (price - flip) / em if (flip is not None and em and price) else None
     chk["R03"] = bool(em_ok and dist is not None and dist > ent["r03_min_em"])
     chk["R03c"] = bool(em_ok and dist is not None and dist > 0)                       # arm C
