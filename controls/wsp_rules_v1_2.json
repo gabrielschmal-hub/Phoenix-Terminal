@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "rule_set": "wsp",
+  "version": "1.2",
+  "source": "WSP Trading Rules v1.2, frozen 18 Dec 2026. Backtest version U4.",
+  "approved": true,
+  "approved_note": "Gabriel asked on 28 Dec 2026 to run WSP v1.2 as a forward test in Terminal, with the SPX gamma Terminal computes as the market light.",
+  "start": "2027-01-04",
+  "dry_run_from": "2026-12-28",
+  "universe": { "top_n": 60, "min_price": 10, "min_dollar_volume": 20000000, "min_market_cap": 5000000000, "atr_n": 14, "max_atr_pct": 3.0,
+                "never": ["GOOGL", "BRK.A", "SPY", "QQQ"] },
+  "trend": { "sma50_rising_days": 10, "sma200_rising_days": 20, "max_stretch_atr": 4.5 },
+  "box": { "lengths": [20, 15, 10, 7, 5], "atr_n": 50, "max_height_atr": 3.0, "max_mean_range_atr": 1.0, "max_bar_atr": 2.0 },
+  "entry": { "max_above_box_pct": 3.0, "vol_min_x": 1.1, "vol_max_x": 3.0, "rs_days": [63, 126, 252] },
+  "stop": { "below_box_atr": 0.1, "max_pct": 8.0, "trail_from_r": 2.0, "trail_atr": 2.0 },
+  "earnings": { "no_entry_days": 15, "unknown_blocks": true },
+  "light": { "source": "SPX dealer gamma: SPX at the US close against that morning's gamma flip (outputs/gex.json), as on the SPX card in Mission Control",
+             "size": { "POSITIVE": "full", "NEGATIVE": "none" } },
+  "risk": { "pct": 1.0, "aplus_pct": 2.0, "aplus_vol_x": 2.0 },
+  "account": { "start_usd": 10000, "step_usd": 1000, "max_positions": 8, "max_per_sector": 2, "max_position_pct": 25, "max_open_risk_pct": 5, "qty_step": 0.1, "min_share_of_plan": 0.5 },
+  "costs": { "buy": 1.0, "sell": 1.02, "per_share_above_200": 0.005, "slip": 0.0005, "slip_gap": 0.001 }
+}

@@ -1,0 +1,42 @@
+name: WSP Forward Test (after the US close)
+
+# WSP Trading Rules v1.2 as a paper test. Supabase starts this at 21:40 UTC, after the US close. It pulls the day's bars for the 200
+# largest US stocks from Yahoo, plays the session (exits, then entries at the close) and writes the result to Terminal's own database.
+# It places no orders anywhere and commits nothing. A missed evening is played by the next one.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: wsp-test
+  cancel-in-progress: false
+
+jobs:
+  session:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            /trading/
+            /controls/
+            /outputs/history/gex_spec_daily.jsonl
+            /outputs/universe_ledger.json
+            /outputs/sector_perf.json
+            /outputs/industry.json
+            /outputs/earnings_state.json
+            /outputs/financials_all.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -q requests pandas yfinance
+      - name: Play the session
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python -m trading.wsp_ft

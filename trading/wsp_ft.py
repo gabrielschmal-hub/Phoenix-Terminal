@@ -1,0 +1,618 @@
+"""
+WSP forward test (WSP Trading Rules v1.2): tight-box breakouts in the 60 largest US stocks. Paper only.
+
+This file simulates trades and writes them to Terminal's own database. It has no connection to a broker and cannot
+place an order anywhere.
+
+One function, step(), plays one session from the daily bars: exits first (earnings, gap, stop), then the entries at that
+day's close, then the trailing stops. tests/test_wsp_ft.py and the check against the locked backtest's 381 trades run the
+same function, so the live test cannot drift from what was tested.
+
+The rules are in controls/wsp_rules_v1_2.json. The one thing that differs from the backtest is the market light: the
+backtest used SPY's 50/200-day averages; here it is the SPX dealer gamma Terminal computes every morning (Gabriel,
+28 Dec 2026). Positive gamma = SPX at or above that morning's gamma flip, the same sum as the SPX card in Mission
+Control. Positive: full size. Negative: no new trades; open positions keep their stops and exits.
+
+Runs once a day after the US close (.github/workflows/wsp-test.yaml).
+"""
+import json, math, os, sys, time
+from datetime import date, datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
+sys.path.insert(0, ROOT)
+from trading import mme_ft as M                       # calendar, Supabase access and pushes are shared with the MME test
+
+OUT = os.environ.get("PHOENIX_OUTPUTS", os.path.join(ROOT, "outputs"))
+RULES = os.path.join(ROOT, "controls", "wsp_rules_v1_2.json")
+
+
+def load_rules(path=None):
+    return json.load(open(path or RULES))
+
+
+# ============================================================ indicators (every number is known at that day's close)
+
+def atr_avg(tr, n):
+    """ATR as the locked backtest works it out: the plain average of the last n true ranges (all 381 recorded stops match)."""
+    return tr.rolling(n).mean()
+
+
+def indicators(m, R):
+    """m: DataFrames date x ticker (open, high, low, close, volume: split- and dividend-adjusted; close_raw: split-adjusted),
+    spy (Series of closes), shares (Series). Returns every column step() needs."""
+    o, h, l, c, v = (m[k] for k in ("open", "high", "low", "close", "volume")); raw = m.get("close_raw", c)
+    U, T, B, E, S = R["universe"], R["trend"], R["box"], R["entry"], R["stop"]
+    pc = c.shift(1); tr = np.maximum(h - l, np.maximum((h - pc).abs(), (l - pc).abs()))
+    atr = atr_avg(tr, U["atr_n"])
+    s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+    mcap = c * m["shares"].reindex(c.columns).values          # latest share count x adjusted close, as in the locked backtest
+    adv = (raw * v).rolling(50).mean(); vol50 = v.rolling(50).mean()
+    floors = (raw >= U["min_price"]) & (adv >= U["min_dollar_volume"]) & (mcap >= U["min_market_cap"])
+    rank = mcap.where(floors).rank(axis=1, ascending=False, method="first")          # the 60 largest of those that pass the floors
+    if R.get("vol_avg_excludes_today", True):
+        vol50 = vol50.shift(1)
+    checks = {
+        "top60": rank <= U["top_n"],
+        "floors": floors,
+        "calm": atr / c * 100 <= U["max_atr_pct"],
+        "sma50": (c > s50) & (s50 > s50.shift(T["sma50_rising_days"])),
+        "sma200": (c > s200) & (s200 > s200.shift(T["sma200_rising_days"])),
+        "stretch": c <= s50 + T["max_stretch_atr"] * atr}
+    rng = h - l
+    hi = pd.DataFrame(np.nan, index=c.index, columns=c.columns); lo = hi.copy(); n_ = hi.copy()
+
+    def boxes(shift, broken):
+        """The longest box that passes the three tests. broken: only boxes today's close is above (that is how the locked backtest
+        looks for a breakout: when the longest box still holds but a shorter one inside it is broken, the shorter one counts)."""
+        bh, bl, bn = hi.copy(), hi.copy(), hi.copy()
+        a = atr_avg(tr, B["atr_n"]).shift(shift)            # shift 0: the box as it stands after today, i.e. tomorrow's
+        for n in B["lengths"]:
+            H = h.rolling(n).max().shift(shift); L = l.rolling(n).min().shift(shift)
+            ok = ((H - L) <= B["max_height_atr"] * a) & (rng.rolling(n).mean().shift(shift) <= B["max_mean_range_atr"] * a) \
+                & (rng.rolling(n).max().shift(shift) <= B["max_bar_atr"] * a) & bh.isna()
+            if broken:
+                ok = ok & (c > H)
+            bh = bh.where(~ok, H); bl = bl.where(~ok, L); bn = bn.where(~ok, float(n))
+        return bh, bl, bn
+    bh, bl, bn = boxes(1, True); ah, al, an = boxes(1, False); nh, nl, nn = boxes(0, False)
+    checks["box"] = ah.notna()
+    checks["breakout"] = bh.notna()
+    bh, bl, bn = bh.where(bh.notna(), ah), bl.where(bh.notna(), al), bn.where(bh.notna(), an)     # not broken: show the longest box
+    checks["chase"] = c <= bh * (1 + E["max_above_box_pct"] / 100)
+    rel = v / vol50
+    checks["volume"] = (rel >= E["vol_min_x"]) & (rel <= E["vol_max_x"]) & (v > v.shift(1))
+    stop = bl - S["below_box_atr"] * atr
+    checks["stop_width"] = (c - stop) / c * 100 <= S["max_pct"]
+    spy = m["spy"].reindex(c.index)
+    rs = sum((c / c.shift(k)).div(spy / spy.shift(k), axis=0) - 1 for k in E["rs_days"]) / len(E["rs_days"])
+    return {"o": o, "h": h, "l": l, "c": c, "v": v, "atr": atr, "vol50": v.rolling(50).mean(), "s50": s50, "s200": s200, "rank": rank, "mcap": mcap, "relvol": rel,
+            "box_hi": bh, "box_lo": bl, "box_n": bn, "next_hi": nh, "next_lo": nl, "next_n": nn, "stop": stop, "rs": rs, "checks": checks,
+            "spy": spy, "spy50": spy.rolling(50).mean(), "spy200": spy.rolling(200).mean(), "shares": m["shares"]}
+
+
+def spy_light(X, d):
+    """The backtest's market light, kept beside the live one so the two can be compared."""
+    s, a, b = X["spy"].loc[d], X["spy50"].loc[d], X["spy200"].loc[d]
+    return None if not (s == s and a == a and b == b) else "GREEN" if s > b else "AMBER" if s > a else "RED"
+
+
+def gamma_light(spx, flip):
+    """Positive gamma = SPX at or above the morning's gamma flip (index.html idxGamma: pos = px >= flip)."""
+    if not spx or not flip:
+        return None
+    return "POSITIVE" if float(spx) >= float(flip) else "NEGATIVE"
+
+
+# ============================================================ one session
+
+ORDER = ["floors", "top60", "calm", "sma50", "sma200", "stretch", "box", "breakout", "chase", "volume", "stop_width"]
+
+
+def floor_step(x, s):
+    return math.floor(x / s + 1e-9) * s
+
+
+def commission(q, side, R):
+    c = R["costs"]
+    return c[side] + max(0.0, q - 200) * c["per_share_above_200"]
+
+
+def close_trade(t, px, d, reason, R, gap=False):
+    xp = round(px * (1 - R["costs"]["slip_gap" if gap else "slip"]), 4); q = float(t["qty"])
+    pnl = q * (xp - float(t["fill"])) - commission(q, "buy", R) - commission(q, "sell", R) - R["costs"].get("extra", 0) * q * (xp + float(t["fill"]))
+    risk = q * (float(t["fill"]) - float(t["entry"]["stop0"]))
+    t.update(status="closed", d_close=d.isoformat(), exit_px=xp, exit_reason=reason, pnl=round(pnl, 2), r=round(pnl / risk, 3) if risk > 0 else None)
+    return t
+
+
+def account(trades, X, i, R):
+    """Cash and equity at the close of row i, from the trades alone (start + realised + open at the last close)."""
+    cash = float(R["account"]["start_usd"]); eq = cash
+    for t in trades:
+        q, f = float(t["qty"]), float(t["fill"])
+        if t["status"] == "closed":
+            cash += float(t["pnl"]); eq += float(t["pnl"])
+        elif t["status"] == "open":
+            cash -= q * f + commission(q, "buy", R)
+            eq += q * (last_close(X, t["ticker"], i) - f) - commission(q, "buy", R)
+    return cash, eq
+
+
+def last_close(X, tk, i):
+    s = X["c"][tk].values[:i + 1]; ok = np.flatnonzero(np.isfinite(s))
+    return float(s[ok[-1]]) if len(ok) else float("nan")
+
+
+def step(d, X, trades, R, light, ctx):
+    """Play session d (a date in X's index). trades: list of dicts (mutated; new ones appended). light: full, half or none
+    as R['light'] maps the colour. ctx: earn(tk, d) -> next report date on or after d+1 (or None), exempt(tk), sessions_to(d, e),
+    sector(tk), sector_up(tk, d), aplus_spy(d). Returns the day's log."""
+    ts = pd.Timestamp(d); i = X["c"].index.get_loc(ts); log = {"exits": [], "entries": [], "raised": [], "skipped": []}
+    o, h, l, c, atr = (X[k] for k in ("o", "h", "l", "c", "atr"))
+    # 1. open positions: earnings exit at the open, then a gap through the stop, then the stop
+    for t in [t for t in trades if t["status"] == "open" and t["d_open"] < d.isoformat()]:
+        tk = t["ticker"]; op, lo = float(o.at[ts, tk]), float(l.at[ts, tk]); st = float(t["stop"])
+        if not np.isfinite(op):
+            continue
+        trail = "trail" if st > float(t["entry"]["stop0"]) + 1e-9 else "stop"
+        if t["entry"].get("sell_open") and t["entry"]["sell_open"] <= d.isoformat():
+            close_trade(t, op, d, "earnings", R)
+        elif op <= st:
+            close_trade(t, op, d, trail + " (gap)", R, gap=True)
+        elif lo <= st:
+            close_trade(t, st, d, trail, R)
+        if t["status"] == "closed":
+            log["exits"].append({"ticker": tk, "px": t["exit_px"], "reason": t["exit_reason"], "r": t["r"], "pnl": t["pnl"]})
+    # 2. the trail and the earnings date, for what is still open (known at this close, used from tomorrow)
+    for t in [t for t in trades if t["status"] == "open"]:
+        after_close(t, d, ts, X, R, ctx, log)
+    # 3. the funnel and the entries at this close
+    cand, near = [], []
+    ck = {k: X["checks"][k].loc[ts] for k in ORDER}
+    for tk in X["c"].columns:
+        if tk in ctx["never"] or not bool(ck["top60"].get(tk, False)):
+            continue
+        first = next((k for k in ORDER if not bool(ck[k][tk])), None)
+        row = {"ticker": tk, "close": rnd(c.at[ts, tk]), "rank": int(X["rank"].at[ts, tk]), "blocked": first, "atr_pct": rnd(atr.at[ts, tk] / c.at[ts, tk] * 100, 2),
+               "box_hi": rnd(X["box_hi"].at[ts, tk]), "box_lo": rnd(X["box_lo"].at[ts, tk]), "box_n": rnd(X["box_n"].at[ts, tk], 0), "relvol": rnd(X["relvol"].at[ts, tk], 2),
+               "stop": rnd(X["stop"].at[ts, tk]), "rs": rnd(X["rs"].at[ts, tk] * 100, 1), "next_hi": rnd(X["next_hi"].at[ts, tk]), "next_lo": rnd(X["next_lo"].at[ts, tk]), "next_n": rnd(X["next_n"].at[ts, tk], 0), "vol50": rnd(X["vol50"].at[ts, tk], 0),
+               "trend_ok": all(bool(ck[k][tk]) for k in ("floors", "calm", "sma50", "sma200", "stretch"))}
+        near.append(row)
+        if first is None:
+            cand.append(row)
+    cand.sort(key=lambda r: -(r["rs"] if r["rs"] is not None else -999))
+    size = {"full": 1.0, "half": 0.5}.get(R["light"]["size"].get(light or "", "none"), 0.0)
+    cash, eq = account(trades, X, i, R); A = R["account"]; base = floor_step(eq, A["step_usd"])
+    for r in cand:
+        tk = r["ticker"]; held = [t for t in trades if t["status"] == "open"]; e = ctx["earn"](tk, d); why = None
+        if not size: why = "SPX gamma negative" if light == "NEGATIVE" else "no light"
+        elif any(t["ticker"] == tk for t in held): why = "already held"
+        elif len(held) >= A["max_positions"]: why = "8 positions open"
+        elif sum(1 for t in held if t["entry"].get("sector") == ctx["sector"](tk)) >= A["max_per_sector"]: why = "2 in this sector already"
+        elif e is None and R["earnings"].get("unknown_blocks", False): why = "earnings date unknown"
+        elif e is not None and (e - d).days <= R["earnings"]["no_entry_days"]: why = f"earnings on {e.isoformat()}"
+        if why:
+            r["blocked"] = why; log["skipped"].append({"ticker": tk, "why": why}); continue
+        px = round(float(c.at[ts, tk]) * (1 + R["costs"]["slip"]), 4); st = round(float(X["stop"].at[ts, tk]), 4)
+        aplus = bool(X["relvol"].at[ts, tk] >= R["risk"]["aplus_vol_x"] and ctx["aplus_spy"](d) and ctx["sector_up"](tk, d))
+        pct = (R["risk"]["aplus_pct"] if aplus else R["risk"]["pct"]) * size; budget = base * pct / 100
+        open_risk = sum(max(0.0, float(t["fill"]) - float(t["stop"])) * float(t["qty"]) for t in held)
+        want = min(budget / (px - st), A["max_position_pct"] / 100 * eq / px)          # planned size: the risk, at most 25% of the account
+        q = round(floor_step(min(want, (cash - 2) / px), A["qty_step"]), 1)
+        if open_risk + want * (px - st) > A["max_open_risk_pct"] / 100 * eq + 1e-6:
+            why = "open risk would pass 5%"                        # the locked backtest skips the trade, it does not shrink it
+        elif q < A["qty_step"] or q < A["min_share_of_plan"] * want:
+            why = "not enough cash left"                            # cash for less than half the planned size: no trade
+        if why:
+            r["blocked"] = why; log["skipped"].append({"ticker": tk, "why": why}); continue
+        t = {"ticker": tk, "d_open": d.isoformat(), "status": "open", "fill": px, "qty": q, "stop": st, "stop_hist": [], "marks": [], "d_close": None, "exit_px": None,
+             "exit_reason": None, "pnl": None, "r": None,
+             "entry": {"close": rnd(c.at[ts, tk]), "stop0": st, "box_hi": r["box_hi"], "box_lo": r["box_lo"], "box_n": r["box_n"], "relvol": r["relvol"], "atr": rnd(atr.at[ts, tk], 4), "rs": r["rs"], "aplus": aplus,
+                       "risk_pct": pct, "risk_usd": round(q * (px - st), 2), "acct": base, "sector": ctx["sector"](tk), "light": light, "spy_light": spy_light(X, ts), "target": round(px + R["stop"]["trail_from_r"] * (px - st), 4),
+                       "hh": None, "hc": rnd(c.at[ts, tk], 4), "earnings": e.isoformat() if e else None}}
+        cash -= q * px + commission(q, "buy", R); trades.append(t); r["blocked"] = None; r["bought"] = True
+        after_close(t, d, ts, X, R, ctx, log, entry_day=True)
+        log["entries"].append({"ticker": tk, "px": px, "stop": st, "qty": q, "risk_usd": t["entry"]["risk_usd"], "aplus": aplus})
+    cash, eq = account(trades, X, i, R)
+    return {"d": d.isoformat(), "light": light, "log": log, "funnel": near, "equity": round(eq, 2), "cash": round(cash, 2), "open": sum(1 for t in trades if t["status"] == "open")}
+
+
+def after_close(t, d, ts, X, R, ctx, log, entry_day=False):
+    tk = t["ticker"]; e = t["entry"]; cl = float(X["c"].at[ts, tk])
+    if np.isfinite(cl):
+        e["hc"] = round(max(float(e.get("hc") or 0), cl), 4)
+        if not entry_day:
+            e["hh"] = round(max(float(e.get("hh") or 0), float(X["h"].at[ts, tk])), 4)
+            if e["hh"] >= float(e["target"]) - 1e-9:
+                new = round(e["hc"] - R["stop"]["trail_atr"] * float(X["atr"].at[ts, tk]), 4)
+                if new > float(t["stop"]) + 1e-9:
+                    t["stop_hist"].append({"d": d.isoformat(), "from": t["stop"], "to": new}); log["raised"].append({"ticker": tk, "from": t["stop"], "to": new}); t["stop"] = new
+        t["marks"] = [x for x in t["marks"] if x["d"] != d.isoformat()] + [{"d": d.isoformat(), "close": rnd(cl, 4), "stop": t["stop"]}]
+    x = ctx["earn"](tk, d); e["earnings"] = x.isoformat() if x else e.get("earnings")
+    e["sell_open"] = None
+    if x is not None and ctx["sessions_to"](d, x) <= 2:           # the next session is the one before the report (or the report day itself)
+        e["sell_open"] = (d + timedelta(days=1)).isoformat()
+
+
+def rnd(x, n=2):
+    try:
+        x = float(x)
+        return round(x, n) if math.isfinite(x) else None
+    except Exception:
+        return None
+
+
+# ============================================================ the live test: data
+
+def dot(t):
+    return t.replace("-", ".")                 # Terminal writes BRK.B
+
+
+def ysym(t):
+    return t.replace(".", "-")                 # Yahoo writes BRK-B
+
+
+def _j(name):
+    try:
+        return json.load(open(os.path.join(OUT, name)))
+    except Exception:
+        return None
+
+
+class Data(M.Data):
+    """Prices from Yahoo after the close; everything else from Terminal's own files and database."""
+
+    # ---- files the morning run writes
+    def ledger(self):
+        return ((_j("universe_ledger.json") or {}).get("rows") or {})
+
+    def names(self, R, n=200):
+        """The largest US stocks by the ledger's market cap: far more than 60, so the ranking below decides, not this list."""
+        never = set(R["universe"]["never"])
+        us = [(float(v.get("mc") or 0), dot(k)) for k, v in self.ledger().items() if v.get("mk") == "US" and v.get("at") == "stock"]
+        return [t for _, t in sorted(us, reverse=True) if t not in never][:n]
+
+    def sectors(self):
+        return {dot(k): (v.get("sec") or "?", v.get("ind") or "?", v.get("nm") or dot(k)) for k, v in self.ledger().items()}
+
+    def up(self):
+        """Sectors and industries up over the last month (Terminal's own tables, from the morning run)."""
+        s = {r["sector"]: r.get("m1") for r in (_j("sector_perf.json") or {}).get("sectors") or []}
+        i = {r["industry"]: r.get("m1") for r in (_j("industry.json") or {}).get("industries") or []}
+        return s, i
+
+    def flips(self):
+        """{date: {flip, net}} from the morning run's own log; the first line of a day is the morning's."""
+        out = {}
+        try:
+            for ln in open(os.path.join(OUT, "history", "gex_spec_daily.jsonl")):
+                try:
+                    r = json.loads(ln); out.setdefault(r["date"], {"flip": r.get("flip"), "net_B": r.get("net_B")})
+                except Exception:
+                    pass
+        except Exception:
+            pass
+        return out
+
+    def next_dates(self):
+        st = (_j("earnings_state.json") or {}).get("next_dates") or {}
+        fin = (_j("financials_all.json") or {}).get("tickers") or {}
+        out = {dot(k): v for k, v in st.items()}
+        for k, v in fin.items():
+            e = (v or {}).get("earnings") or {}
+            if dot(k) not in out and e.get("next_date"):
+                out[dot(k)] = e["next_date"]
+        return out
+
+    # ---- Yahoo
+    def bars(self, names, start):
+        import yfinance as yf
+        frames, splits = [], {}
+        want = [ysym(t) for t in names] + ["SPY", "^GSPC"]
+        for k in range(0, len(want), 60):
+            chunk, df = want[k:k + 60], None
+            for a in range(4):
+                try:
+                    df = yf.download(chunk, start=start.isoformat(), interval="1d", auto_adjust=False, actions=True, group_by="ticker", threads=True, progress=False)
+                    if df is not None and not df.empty:
+                        break
+                except Exception as e:
+                    print("[wsp] retry", a + 1, type(e).__name__, e)
+                time.sleep(20 * (a + 1))
+            if df is None or df.empty:
+                continue
+            for t in chunk:
+                try:
+                    d = df[t].dropna(subset=["Close"])
+                except Exception:
+                    continue
+                if d.empty:
+                    continue
+                f = (d["Adj Close"] / d["Close"]) if "Adj Close" in d else 1.0
+                x = pd.DataFrame({"open": d["Open"] * f, "high": d["High"] * f, "low": d["Low"] * f, "close": d["Close"] * f, "close_raw": d["Close"], "volume": d["Volume"]})
+                x.index = pd.to_datetime([i.date() for i in d.index]); frames.append((dot(t), x))
+                if "Stock Splits" in d:
+                    s = d["Stock Splits"]; s = s[s > 0]
+                    if len(s):
+                        splits[dot(t)] = {i.date().isoformat(): float(v) for i, v in s.items()}
+            time.sleep(1)
+        if not frames:
+            return None, {}
+        m = {k: pd.DataFrame({t: x[k] for t, x in frames}).sort_index() for k in ("open", "high", "low", "close", "close_raw", "volume")}
+        return m, splits
+
+    def shares_now(self, tk):
+        import yfinance as yf
+        s = yf.Ticker(ysym(tk)).get_shares_full(start=(date.today() - timedelta(days=400)).isoformat())
+        return float(s.iloc[-1]) if s is not None and len(s) else None
+
+    def earnings_now(self, tk, d):
+        """The backtest's own source, asked only for a stock that is about to be bought or is held and has no date on file."""
+        import yfinance as yf
+        try:
+            e = yf.Ticker(ysym(tk)).get_earnings_dates(limit=12)
+            ds = sorted(x.date() for x in e.index if x.date() > d)
+            return ds[0] if ds else None
+        except Exception:
+            return None
+
+    # ---- database
+    def _post(self, table, body, conflict):
+        import requests
+        r = requests.post(f"{self.url}/rest/v1/{table}", headers=self._h({"Prefer": "resolution=merge-duplicates,return=minimal"}),
+                          params={"on_conflict": conflict}, data=json.dumps(body, default=str), timeout=60)
+        if r.status_code >= 300:
+            raise RuntimeError(f"{table} HTTP {r.status_code}: {r.text[:200]}")
+
+    def wsp_trades(self):
+        rows = self.get("wsp_trades", {"select": "*", "order": "d_open.asc,ticker.asc"})
+        for r in rows:
+            r["d_open"] = str(r["d_open"])[:10]; r["d_close"] = str(r["d_close"])[:10] if r.get("d_close") else None
+        return rows
+
+    def save(self, trades, day, dry, state):
+        cols = ("ticker", "d_open", "dry", "status", "fill", "qty", "stop", "stop_hist", "marks", "entry", "d_close", "exit_px", "exit_reason", "pnl", "r")
+        now = datetime.now(timezone.utc).isoformat()
+        if trades:
+            self._post("wsp_trades", [dict({k: t.get(k) for k in cols}, updated_at=now) for t in trades], "ticker,d_open,dry")
+        self._post("wsp_days", {"d": day["d"], "dry": dry, "light": day["light"], "data": day, "updated_at": now}, "d")
+        self._post("wsp_state", [{"k": k, "v": v, "updated_at": now} for k, v in state.items()], "k")
+
+    def wsp_state(self):
+        return {r["k"]: r["v"] for r in self.get("wsp_state", {"select": "k,v"})}
+
+
+# ============================================================ the live test: one evening
+
+def rescale(t, X, splits):
+    """Yahoo's adjusted prices move back when a stock pays a dividend or splits. An open trade's levels move with them, so
+    a dividend counts as return (as in the backtest) and a split changes the share count, not the result."""
+    e = t["entry"]; now = X["c"][t["ticker"]].get(pd.Timestamp(t["d_open"]))
+    if now is None or not np.isfinite(now) or not e.get("ref"):
+        return
+    k = float(now) / float(e["ref"])
+    if abs(k - 1) < 1e-5:
+        return
+    sf = 1.0
+    for d, v in (splits.get(t["ticker"]) or {}).items():
+        if d > t["d_open"] and d not in (e.get("splits") or []):
+            sf *= v; e.setdefault("splits", []).append(d)
+    for f in ("fill", "stop"):
+        t[f] = round(float(t[f]) * k, 4)
+    for f in ("stop0", "target", "hh", "hc", "box_hi", "box_lo", "close"):
+        if e.get(f) is not None:
+            e[f] = round(float(e[f]) * k, 4)
+    for r in t.get("stop_hist") or []:
+        r["from"], r["to"] = round(float(r["from"]) * k, 4), round(float(r["to"]) * k, 4)
+    for r in t.get("marks") or []:
+        r["close"], r["stop"] = round(float(r["close"]) * k, 4), round(float(r["stop"]) * k, 4)
+    t["qty"] = round(float(t["qty"]) * sf, 4); e["ref"] = round(float(now), 6)
+
+
+def is_live(d, R):
+    return bool(R.get("approved")) and d >= date.fromisoformat(R["start"])
+
+
+def context(R, X, D, mm, extra):
+    """What step() asks for beyond prices."""
+    sec, (sup, iup), nd = D.sectors(), D.up(), D.next_dates()
+
+    def earn(tk, d):
+        for s in (extra["dates"].get(tk), nd.get(tk)):
+            try:
+                e = date.fromisoformat(str(s)[:10])
+            except Exception:
+                continue
+            if e > d:
+                return e
+        if extra.get("ask") and tk in extra["ask"] and tk not in extra["asked"]:
+            extra["asked"].add(tk); e = D.earnings_now(tk, d)
+            if e:
+                extra["dates"][tk] = e.isoformat(); return e
+        return None
+
+    def sessions_to(d, e):
+        n, x = 0, d
+        while x < e and n < 40:
+            x += timedelta(days=1)
+            if M.is_trading_day(x, mm):
+                n += 1
+        return n if M.is_trading_day(e, mm) else n + 1      # a report on a closed day: count the session after it
+
+    def aplus_spy(d):
+        t = pd.Timestamp(d); s = X["spy"]
+        return bool(s[t] > X["spy50"][t] and s[t] > s.shift(21)[t])
+    return {"never": set(R["universe"]["never"]), "earn": earn, "sessions_to": sessions_to, "sector": lambda t: sec.get(t, ("?",))[0],
+            "sector_up": lambda t, d: (sup.get(sec.get(t, ("?", "?"))[0]) or 0) > 0 and (iup.get(sec.get(t, ("?", "?"))[1]) or 0) > 0, "aplus_spy": aplus_spy, "names": {k: v[2] for k, v in sec.items()}}
+
+
+def run(R=None, D=None, now=None, write=True):
+    """Play every session since the last one stored, up to the latest complete one."""
+    R = R or load_rules(); D = D or Data(); mm = M.load_rules(s5=False); now = now or datetime.now(timezone.utc)
+    et = now.astimezone(M.ET); today = et.date()
+    if (et.hour, et.minute) < (16, 15):
+        today -= timedelta(days=1)                         # before the close there is no new session to play
+    st = D.wsp_state(); first = date.fromisoformat(R["dry_run_from"]); last = date.fromisoformat(st["last"]) if st.get("last") else first - timedelta(days=1)
+    todo = [d for d in (last + timedelta(days=i) for i in range(1, (today - last).days + 1)) if M.is_trading_day(d, mm)]
+    if not todo:
+        return {"skipped": f"nothing new since {last}"}
+    trades = D.wsp_trades(); held = {t["ticker"] for t in trades if t["status"] == "open"}
+    names = D.names(R); names += sorted(held - set(names))
+    m = None
+    for a in range(4):                                       # Yahoo's last bar can lag the close by some minutes
+        m, splits = D.bars(names, todo[-1] - timedelta(days=470))
+        ok, why = complete(m, names, held, todo[-1])
+        if ok:
+            break
+        print("[wsp] prices not complete:", why)
+        if a < 3 and write:
+            time.sleep(240)
+    if not ok:
+        raise RuntimeError(f"prices for {todo[-1]} not complete: {why}")
+    shares, sh_at = share_counts(D, [t for t in m["close"].columns if t not in ("SPY", "^GSPC")], m, splits, st, today)
+    cols = [t for t in m["close"].columns if t in shares and t not in ("SPY", "^GSPC")]
+    spx = m["close_raw"]["^GSPC"]
+    X = indicators(dict({k: m[k][cols] for k in ("open", "high", "low", "close", "close_raw", "volume")}, spy=m["close"]["SPY"], shares=pd.Series(shares)), R)
+    flips = D.flips(); extra = {"dates": dict(st.get("dates") or {}), "asked": set(), "ask": None}; C = context(R, X, D, mm, extra); out = []
+    for d in todo:
+        ts = pd.Timestamp(d)
+        if ts not in X["c"].index or not np.isfinite(X["spy"].get(ts, np.nan)):
+            print(f"[wsp] {d}: SPY did not trade, a closed day the calendar does not know"); continue       # todo[-1] itself was checked by complete()
+        dry = not is_live(d, R); g = flips.get(d.isoformat()) or {}
+        px = float(spx.get(ts)) if ts in spx.index and np.isfinite(spx.get(ts)) else None
+        light = gamma_light(px, g.get("flip"))
+        ended = []
+        if not dry:
+            for t in trades:
+                if t["dry"] and t["status"] == "open":       # the practice account ends the day the real count starts
+                    t.update(status="cancelled", d_close=d.isoformat(), exit_reason="practice ended"); ended.append(t)
+        mine = [t for t in trades if bool(t["dry"]) == dry and t["status"] in ("open", "closed")]
+        for t in mine:
+            if t["status"] == "open":
+                rescale(t, X, splits)
+        # earnings: ask Yahoo only for what is held or would be bought today and has no date on file
+        extra["ask"] = {t["ticker"] for t in mine if t["status"] == "open"} | {k for k in cols if all(bool(X["checks"][q].at[ts, k]) for q in ORDER)}
+        n0 = len(mine); day = step(d, X, mine, R, light, C)
+        for t in mine[n0:]:
+            t["dry"] = dry; t["entry"]["ref"] = round(float(X["c"].at[ts, t["ticker"]]), 6); t["entry"]["paid"] = t["fill"]; t["entry"]["name"] = C["names"].get(t["ticker"], t["ticker"])
+            trades.append(t)
+        for r in day["funnel"]:
+            e = C["earn"](r["ticker"], d); r["earnings"] = e.isoformat() if e else None; r["name"] = C["names"].get(r["ticker"]); r["sector"] = C["sector"](r["ticker"])
+        day.update(dry=dry, rules=R["version"], spx=rnd(px), flip=rnd(g.get("flip")), net_B=rnd(g.get("net_B")), spy_light=spy_light(X, ts), start=R["start"],
+                   spy=rnd(X["spy"][ts], 4), shares_asof=sh_at)
+        day["setups"] = setups(day["funnel"], light); day["counts"] = counts(day["funnel"]); day["funnel"] = [slim(r) for r in day["funnel"]]
+        if write:
+            D.save([t for t in mine if t["status"] == "open" or t.get("d_close") == d.isoformat() or t["d_open"] == d.isoformat()] + ended, day, dry,
+                   {"last": d.isoformat(), "dates": {k: v for k, v in extra["dates"].items() if v >= d.isoformat()}, "shares": st.get("shares") or {}})
+            msg = None if dry else message(day)
+            if msg:
+                M.notify(*msg)
+        out.append(day)
+    return {"sessions": [x["d"] for x in out], "days": out, "trades": trades}
+
+
+def complete(m, names, held, d):
+    """Is the session of d fully in? At least 97% of the names, every held one, SPY and the S&P 500, with volume."""
+    if m is None:
+        return False, "Yahoo sent nothing"
+    ts = pd.Timestamp(d)
+    if ts not in m["close"].index:
+        return False, f"no bars for {d} yet"
+    c, v = m["close"].loc[ts], m["volume"].loc[ts]
+    miss = [t for t in names if not (np.isfinite(c.get(t, np.nan)) and float(v.get(t, 0) or 0) > 0)]
+    if not all(np.isfinite(c.get(t, np.nan)) for t in ("SPY", "^GSPC")):
+        return False, "SPY or the S&P 500 missing"
+    if [t for t in held if t in miss]:
+        return False, "held but missing: " + ", ".join(t for t in held if t in miss)
+    if len(miss) > 0.03 * len(names) + 1:
+        return False, f"{len(miss)} of {len(names)} names missing, e.g. " + ", ".join(miss[:5])
+    return True, ""
+
+
+SHARES = os.path.join(ROOT, "controls", "wsp_shares.json")
+
+
+def share_counts(D, cols, m, splits, st, today, per_run=12):
+    """Latest share count per name: the counts the backtest used (17 Dec 2026), refreshed from Yahoo a dozen a day, oldest
+    first. A split after the count's date is applied to it. A name without one gets the ledger's market cap / price."""
+    seed = json.load(open(SHARES)) if os.path.exists(SHARES) else {"asof": "2026-12-17", "shares": {}}
+    known = dict(st.get("shares") or {})
+    for t in cols:
+        if t not in known and t in seed["shares"]:
+            known[t] = [seed["shares"][t], seed["asof"]]
+    led = {dot(k): v for k, v in D.ledger().items()}
+    order = sorted(cols, key=lambda t: (known.get(t) or [0, ""])[1])
+    for t in [t for t in order if t not in known][:40] + [t for t in order if t in known and known[t][1] < (today - timedelta(days=12)).isoformat()][:per_run]:
+        try:
+            n = D.shares_now(t)
+        except Exception:
+            n = None
+        old = known.get(t)
+        if n and n > 0 and not (old and not 0.5 < n / old[0] < 2 and not splits.get(t)):       # a jump without a split is a bad answer
+            known[t] = [n, today.isoformat()]
+    out = {}
+    for t in cols:
+        if t in known:
+            n, at = known[t]
+            for d, v in (splits.get(t) or {}).items():
+                if d > at:
+                    n *= v
+            out[t] = n
+        else:
+            mc, px = float((led.get(t) or {}).get("mc") or 0), float((led.get(t) or {}).get("last") or 0)
+            if mc and px:
+                out[t] = mc * 1e9 / px
+    st["shares"] = {t: v for t, v in known.items() if t in cols}
+    return out, min((v[1] for v in known.values()), default=None)
+
+
+def setups(funnel, light):
+    """Names in a valid box whose trend passes: tomorrow's possible breakouts, nearest first."""
+    out = [r for r in funnel if r["trend_ok"] and r["next_n"] and not r.get("bought") and r["close"] and r["next_hi"] and r["next_hi"] >= r["close"]]
+    out.sort(key=lambda r: r["next_hi"] / r["close"])
+    return [{"ticker": r["ticker"], "name": r.get("name"), "close": r["close"], "trigger": r["next_hi"], "max": rnd(r["next_hi"] * 1.03), "low": r["next_lo"], "days": int(r["next_n"]),
+             "away": rnd((r["next_hi"] / r["close"] - 1) * 100), "vol50": r.get("vol50"), "earnings": r.get("earnings"), "sector": r.get("sector")} for r in out[:15]]
+
+
+def counts(funnel):
+    n = {"universe": len(funnel), "trend": sum(1 for r in funnel if r["trend_ok"]), "box": sum(1 for r in funnel if r["trend_ok"] and r["next_n"]),
+         "breakout": sum(1 for r in funnel if r["blocked"] not in ORDER)}
+    return n
+
+
+def slim(r):
+    return {k: r.get(k) for k in ("ticker", "close", "rank", "blocked", "bought", "relvol", "rs", "trend_ok") if r.get(k) is not None}
+
+
+def message(day):
+    """One push an evening, only when something was bought or sold."""
+    L = day["log"]; lines = []
+    for e in L["exits"]:
+        lines.append(f"Sold {e['ticker']} {e['px']:.2f} · {REASON.get(e['reason'], e['reason'])} · {e['r']:+.2f}R")
+    for e in L["entries"]:
+        lines.append(f"Bought {e['ticker']} {e['px']:.2f} · stop {e['stop']:.2f}")
+    if not lines:
+        return None
+    return (f"WSP test · {len(L['entries'])} bought, {len(L['exits'])} sold", lines, "default", "chart_with_upwards_trend")
+
+
+REASON = {"stop": "stop", "stop (gap)": "opened below the stop", "trail": "trailing stop", "trail (gap)": "opened below the trailing stop", "earnings": "sold before earnings"}
+
+
+def main():
+    D = Data(); R = load_rules()
+    if not D.ok():
+        print("[wsp] no Supabase credentials: skipped"); return
+    try:
+        r = run(R, D)
+    except Exception as e:
+        D.heartbeat("wsp_test", False, f"{type(e).__name__}: {e}"); raise
+    note = r.get("skipped") or " · ".join(f"{x['d']} {x['light'] or 'no light'}: {len(x['log']['entries'])} in, {len(x['log']['exits'])} out, {x['open']} open, ${x['equity']:,.0f}" for x in r["days"])
+    D.heartbeat("wsp_test", all(x["light"] for x in r.get("days", [])), note); print("[wsp]", note)
+
+
+if __name__ == "__main__":
+    main()

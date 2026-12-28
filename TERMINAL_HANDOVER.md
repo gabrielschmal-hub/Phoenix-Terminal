@@ -369,3 +369,10 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 - Test with mocks before publishing.
 - Screenshot every visual change.
 - Check the effect on Phoenix whenever a terminal job touches a shared outside service. The two projects once shared a Finnhub key and pushed each other over its limit.
+
+## 28 Dec 2026 · WSP forward test
+- `trading/wsp_ft.py` (engine), `controls/wsp_rules_v1_2.json` (rules), `controls/wsp_shares.json` (share counts of the backtest, refreshed a dozen a day), `.github/workflows/wsp-test.yaml` (21:40 UTC, started by pg_cron `phoenix-sched-wsp`; `phoenix-sched-wsp-again` at 22:45 only if the day is missing), tables `wsp_trades`, `wsp_days`, `wsp_state`, view `wsp`, Tests → WSP. Paper only.
+- Market light (Gabriel, 28 Dec 2026): SPX at the US close against that morning's gamma flip (first line of the day in `outputs/history/gex_spec_daily.jsonl`). At or above = positive = full size; below = no new trades. The backtest used SPY's 50/200-day averages. The SPY light is stored beside it every day.
+- `step()` was held to the 381 trades on the v1.2 results page: with the recorded portfolio fixed each day, 375 of 381 buys match and 6 are missed (all 2016-2017); free-running, 2018, 2020, 2025 and 2026 contain every recorded trade.
+- Where the locked code says more than the written rules, the code was followed: ATR is a plain average; when the longest box still holds but a shorter one inside it is broken, the shorter one counts; ranking uses adjusted close x latest shares, after the floors; a trade is skipped, not shrunk, when planned open risk would pass 5% of the account; it is also skipped when cash covers less than half the planned size; an unknown earnings date blocks.
+- Practice from 28 Dec 2026, the real count from 4 Jan 2027 with a fresh $10,000. No pushes during practice; afterwards one an evening, only when something was bought or sold.

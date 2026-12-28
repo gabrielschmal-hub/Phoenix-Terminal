@@ -15,6 +15,7 @@ const REPO = Deno.env.get("GH_REPO") || "";
 const ALLOWED: Record<string, Record<string, string>> = {
   "daily.yaml": { scheduled: "true" },   // the morning run: opens the options forward test (18 Nov 2026)
   "mme-test.yaml": { force: "false" },
+  "wsp-test.yaml": {},                    // the WSP paper test, after the US close (28 Dec 2026)
 };
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
