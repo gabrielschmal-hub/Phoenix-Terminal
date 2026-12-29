@@ -6,7 +6,7 @@
 // like something to read: it has a capital first letter or a space, and isn't code, a selector or an address. A small word inside a template's
 // text, such as ${n === 1 ? "purchase" : "purchases"}, counts because of where it stands.
 const acorn = require("internal/deps/acorn/acorn/dist/acorn"), fs = require("fs"), path = require("path");
-const [,, mode = "", web = "web", dictFile, outDir] = process.argv, FILES = ["app.js", "trips.js", "account.js", "pay.js", "offline.js", "landing.js", "site.js", "film.js"];
+const [,, mode = "", web = "web", dictFile, outDir] = process.argv, FILES = ["app.js", "trips.js", "account.js", "pay.js", "guide.js", "offline.js", "landing.js", "site.js", "film.js"];
 const ATTR = new Set(["aria-label", "title", "placeholder", "alt", "aria-description", "aria-roledescription", "label"]);
 const INLINE = new Set(["b", "strong", "em", "i", "br", "a", "code", "u"]), inline = g => INLINE.has(g.name) || g.name === "button" && (g.close ? g.link : /class="lnk"/.test(g.raw));   // a link-like button is part of its sentence
 const SKIP_CALL = /^(querySelector|querySelectorAll|closest|matches|getElementById|addEventListener|removeEventListener|setItem|getItem|removeItem|createElement|createElementNS|setProperty|getPropertyValue|matchMedia|dispatchEvent|hasAttribute|getAttribute|removeAttribute|toggleAttribute|rpc|tpCall|supaAuth|importKey|deriveKey|deriveBits|encrypt|decrypt|digest|generateKey|exportKey|split|RegExp|register|postMessage|getContext|insertAdjacentHTML_|\$)$/;

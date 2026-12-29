@@ -1198,7 +1198,7 @@ function qsItemsW(q){
   q = q.trim(); const Q = q.toLowerCase(), out = [];
   const pages = [["Overview", () => go("overview")], ["Budget", () => go("budget")], ["Accounts", () => go("accounts")], ["Spending report", () => { S.report = "spending"; go("reports"); }], ["Calendar", () => { S.report = "cal"; go("reports"); }],
     ["Subscriptions and scheduled", () => { S.report = "subs"; go("reports"); }], ["Letters", () => { S.report = "letters"; go("reports"); }], ["Forecast and what-ifs", () => { S.report = "fc"; go("reports"); }], ["Net worth", () => { S.report = "nw"; go("reports"); }]];
-  const acts = [["Add a transaction", () => openQuickAdd()], ["Schedule a payment", () => openScheduleSheet()], ["Can I afford it?", () => openAfford()], ["Import a file", () => openImport()], ["Settings", () => openSettings("")], [hideOn() ? "Show amounts" : "Hide amounts", () => toggleHide()]];
+  const acts = [["Add a transaction", () => openQuickAdd()], ["Schedule a payment", () => openScheduleSheet()], ["Can I afford it?", () => openAfford()], ["Import a file", () => openImport()], ["Settings", () => openSettings("")], ["How Phoenix works", () => V26.gdOpen()], [hideOn() ? "Show amounts" : "Hide amounts", () => toggleHide()]];
   for (const [l, f] of pages) if (!Q || l.toLowerCase().includes(Q)) out.push({ g: "Go to", h: `<span>${esc(l)}</span>`, run: f });
   if (!S.meta || !S.meta.settings) return out;
   for (const [l, f] of acts) if (Q && l.toLowerCase().includes(Q)) out.push({ g: "Actions", h: `<span>${esc(l)}</span>`, run: f });
@@ -1886,7 +1886,7 @@ function overviewView(){
   const by = S.members?.length > 1 ? allTx().filter(t => t.by && t.by !== myUid() && !t.start && t.date >= addDays(today(), -14)) : [], who = [...new Set(by.map(t => memberName(t.by)))], last = recent[0];
   const row = (a, t, sub, v = "", c = "") => `<button class="mr${c}" ${a}><span class="grow1"><b>${t}</b><span>${sub}</span></span>${v ? `<b class="mr-v">${v}</b>` : ""}<i aria-hidden="true">›</i></button>`;
   const delta = `<em class="${nwD >= 0 ? "up" : "down"}">${nwD >= 0 ? "▲" : "▼"} ${money(Math.abs(nwD))}</em> since ${esc(monthLabel(addMonths(m, -1), true))}`;
-  return pageHead(ovHeadline(), esc(cap(dt))) + `
+  return pageHead(ovHeadline(), esc(cap(dt))) + `${window.Guide ? Guide.card() : ""}
   <div class="ov-now${Math.max(money(have).length, money(B.rta).length) > 10 ? " ov-long" : ""}">
     <div class="ov-m"><span class="ov-l">In your accounts</span><b class="ov-b" data-count="${have}">${money(have)}</b><span class="ov-s">${lw ? `<button class="lnk" data-act="unOpen">${moneyR(lw.week)} a week until ${esc(dShort(lw.until))}</button>` : rw && rw.now >= .1 ? `<button class="lnk" data-act="rwOpen">Covers ${esc(howLong(rw.now))} without work</button>` : dy ? `Your savings last ${esc(howLong(dy))}` : pd == null ? esc(R.accts.map(a => a.name).join(", ")) : pd === 0 ? "Payday is today" : `${pd} day${pd === 1 ? "" : "s"} to payday`}</span></div>
     <div class="ov-m"><span class="ov-l">${B.rta < 0 ? "Planned too much" : "Left to plan"}</span><b class="ov-b ${B.rta < 0 ? "down" : ""}">${money(B.rta)}</b>${B.rta > 0 && lw && ahead() ? `<span class="ov-s">For the months ahead</span>` : B.rta > 0 && canEdit() ? `<button class="lnk" data-act="ppOpen">Plan it</button>` : B.rta < 0 && canEdit() ? `<a class="lnk" href="#budget">Fix it</a>` : `<span class="ov-s">${B.rta < 0 ? "Lower a few amounts" : B.rta > 0 ? "Not in a category yet" : "Everything has a place"}</span>`}</div>
@@ -3408,6 +3408,7 @@ const ST_I = {
   pay: '<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.8"/><path d="M10.5 18.300h3"/>',
   data: '<path d="M12 3.500v11m0 0 4-4m-4 4-4-4M4.5 16v2.500a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V16"/>',
   users: '<circle cx="10" cy="8.2" r="3.7"/><path d="M3 20c.600-3.9 3.3-6 7-6 1.3 0 2.5.300 3.5.800M18 14v6m-3-3h6"/>',
+  guide: '<circle cx="12" cy="12" r="8.5"/><path d="M9.600 9.700a2.5 2.5 0 1 1 3.700 2.200c-.800.450-1.300.900-1.300 1.800"/><path d="M12 16.600v.1"/>',
   service: '<path d="M4 17a8.5 8.5 0 1 1 16 0"/><path d="m12 15 3.5-5"/>' };
 const ordDay = d => LANG !== "en" ? String(d) : d + (d % 10 === 1 && d !== 11 ? "st" : d % 10 === 2 && d !== 12 ? "nd" : d % 10 === 3 && d !== 13 ? "rd" : "th");
 const CUR_N = { EUR: "Euro", USD: "US dollar", GBP: "British pound", CHF: "Swiss franc", BRL: "Brazilian real", CAD: "Canadian dollar", AUD: "Australian dollar", JPY: "Japanese yen", SEK: "Swedish krona", NOK: "Norwegian krone", DKK: "Danish krone", PLN: "Polish zloty" };
@@ -3423,6 +3424,7 @@ function stList(){
     + group([own ? line("me", esc(S.userName || S.me?.name || "Your account"), esc(session?.email || "Name, password, delete account"), "meOpen") : "", own ? line("people", "Budgets and people", `${esc(S.plan.name)}, ${S.plan.members > 1 ? `shared with ${S.plan.members - 1} ${S.plan.members === 2 ? "person" : "people"}` : "only you"}`) : S.meta && S.members?.length > 1 ? line("people", "Budgets and people", `Shared with ${S.members.length - 1} ${S.members.length === 2 ? "person" : "people"}`) : ""].filter(Boolean))
     + (S.meta ? group([line("budget", "Your budget", `${CUR_N[set.currency || "EUR"] || esc(set.currency)}, ${payLine()}`), own ? line("pay", "Purchases from Apple Pay", window.Pay && Pay.on() ? "On" : "Not set up", "pyOpen") : "", line("letters", "Letters and notifications", `${on.length ? cap(on.length > 1 ? on.slice(0, -1).join(", ") + say(" and ") + on.at(-1) : on[0]) : "No letters"}, notifications ${pushIsOn() ? "on" : "off"}`)].filter(Boolean)) : "")
     + group([line("look", "Look", cap([th ? th : "matches your device", ...extra].join(", "))), line("privacy", "Privacy and lock", `Face ID ${lockCfg() ? "on" : "off"}, amounts ${hideOn() ? "hidden" : "shown"}`), S.meta ? line("data", "Your data", "Import, download or delete") : ""].filter(Boolean))
+    + (S.meta ? group([line("guide", "How Phoenix works", "A short tour, a routine and tips", "gdOpen")]) : "")
     + (own && S.me?.admin ? `<h3 class="pf-h">Running Phoenix</h3>` + group([line("users", "Who can use Phoenix", S.adminWaiting ? "People are waiting" : "Let people in", "adOpen", S.adminWaiting), line("service", "Service", "How full it is, messages, backups", "svOpen", S.me.messages)]) : "")
     + `<div class="actions">${BACKEND === "supabase" ? `<button class="btn ghost" data-act="signout" style="margin-right:auto">Sign out</button>` : ""}<button class="btn" data-act="cancel">Close</button></div>`;
 }

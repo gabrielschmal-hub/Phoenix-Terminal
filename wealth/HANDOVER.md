@@ -126,6 +126,16 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.27 · 29 Dec 2026 · How Phoenix works: a tour, a routine, tips (NOT live, waiting for Gabriel's yes)
+Gabriel, 29 Dec: a small walkthrough of the sections, with tips and tricks on how to use the app best.
+- **`web/guide.js`** (new script, `gd-`; loaded with the others, translated and kept offline like them: `i18n/tool.js` FILES, `tests/stamp.py` counts 18).
+- **The page** (`gdOpen`): the idea in three lines, a tour per screen, a routine (when paid, before buying, once a week, on the 1st), tips with "Try it". In Settings, "How Phoenix works", and in the search.
+- **The tour** (`gdStart`, stops in `GD_S`): five screens, 3 to 6 stops each, on the person's own figures. A window around the real thing with the text beside it, and a dot that taps, holds, drags or swipes. A stop whose target isn't on the screen is left out. After each screen: go on, or enough. It never changes anything; the open report and month are put back.
+- **Offered once** at the top of the overview (`gdCard`), to everyone who has an account in their budget, until it's taken or turned down. What was seen stays on the device (`phoenix.wealth.guide`).
+- **A new feature worth knowing** gets a stop in `GD_S` or a line in `GD_T`; `tests/guide.py` walks through all of it in three languages and on seven screen sizes and fails when a target has moved.
+- The Portuguese letter named the "One-off" button differently from the button itself; corrected.
+- No database change.
+
 ## v2.26 · 29 Dec 2026 · Letters that say what to do, a realistic 90 days (live 29 Dec)
 Gabriel, 29 Dec: the letter should change with the results, with concrete actions for the next month, name one-offs and teach new users to read their finances; the next 90 days should show what usually happens (food, takeout, gym), from the last 3, 6 or 12 months, in a pop-up.
 - **What's usual** (block "hb-" in `app.js`), from full months only. Purchases are split into four: regular charges and scheduled payments (`isRegular`, on their own day), charges that stopped (an old rent, `radar().gone`, not counted), one-offs (`onces`), and the rest: usual spending per category (`habits`). Often bought: spread over the week the way it was; about once a month (gym): on its day; now and then: evenly. A weekly shop at a steady price is usual spending, not a subscription.

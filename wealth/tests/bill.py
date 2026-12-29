@@ -10,6 +10,9 @@ A, B = T.A, T.B
 def photo(w=3024, h=4032, fmt="JPEG"):
     im = Image.effect_noise((w // 8, h // 8), 40).convert("RGB").resize((w, h)); d = ImageDraw.Draw(im); d.rectangle((400, 300, w - 400, h - 300), fill="white"); d.text((600, 600), "BILL", fill="black"); b = io.BytesIO(); ex = Image.Exif(); ex[0x010F] = "SECRETCAMERA"; im.save(b, fmt, exif=ex.tobytes()) if fmt == "JPEG" else im.save(b, fmt); return b.getvalue()
 READ = {"title": "Da Vittorio", "day": "2026-12-20", "currency": "EUR", "total": 8800, "lines": [{"n": "Coperto", "a": 900, "q": 3, "k": "cover"}, {"n": "Pizza <b>Margherita</b>", "a": 1000, "q": 1}, {"n": "Bistecca", "a": 3500, "q": 1}, {"n": "Birra", "a": 1500, "q": 3}, {"n": "Tiramisù", "a": 1100, "q": 1}]}
+async def toast(g, say):
+    try: await g.wait_for_function("t => document.querySelector('.toast')?.textContent.includes(t)", arg=say, timeout=4000); return True
+    except Exception: return False
 async def main():
     pg = T.Pg(); pg.q("truncate wealth.plans, wealth.trips, wealth.follows, wealth.reminders, wealth.trip_reads cascade; delete from wealth.push_subs; truncate net.q;")
     async with async_playwright() as p:
@@ -67,7 +70,7 @@ async def main():
         check("a new price and a new tap at once: both kept", w["Biste"][0] == 4000 and w["Tiram"][1] == 2 and i["amount"] == 8800, w)
         await a.evaluate("tpLoad(TP.id, true)"); await a.wait_for_timeout(300); await a.click('.tp-e [data-act=tpEdit]'); await c.click('.tp-e [data-act=tpEdit]'); await a.wait_for_selector(".bl-n"); await c.click("[data-act=blTab][data-v=all]")
         for z, v in ((a, "41"), (c, "42")): await z.locator(".bl-n").nth(2).click(); await z.fill("[data-bl=a]", v); await z.click("[data-act=blSave]"); await z.wait_for_selector(".sheet", state="detached")
-        check("both changed the same price: the first stays and the second is told", "Someone changed this" in await c.inner_text(".toast") and item()["weights"]["l"][2][1] == 4100, item()["weights"]["l"][2])
+        said = await toast(c, "Someone changed this"); check("both changed the same price: the first stays and the second is told", said and item()["weights"]["l"][2][1] == 4100, item()["weights"]["l"][2])
         # ---- by hand, changing things, someone who wasn't there
         await a.click("#fab"); await a.wait_for_selector("#tx-t"); await a.fill("#tx-t", "Bar"); await a.click("[data-act=tpMode][data-v=items]"); await a.wait_for_selector("[data-act=blAdd]"); check("by item without a photo", await a.locator("#bl-f").count() == 1); await a.click("[data-act=blSave]"); check("an empty bill isn't saved", "Add at least one item" in await a.inner_text(".toast"))
         await a.click("[data-act=blAdd]"); await a.fill("[data-bl=n]", "Spritz"); await a.fill("[data-bl=a]", "10"); await a.click("[data-act=blAdd]"); await a.fill("[data-bl=n]", "Crisps"); await a.fill("[data-bl=a]", "0,05"); await a.click("[data-act=blAdd]"); await a.click("[data-act=blEd]:has-text('Done')"); check("an empty line disappears", await a.locator(".bl-i").count() == 2); check("the total follows the items", "You paid €10.05" in await a.inner_text("#bl-top"), await a.inner_text("#bl-top"))
@@ -77,7 +80,7 @@ async def main():
         # ---- when reading fails
         async def snap(reply, hold=0): a.reply = reply; a.hold = hold; await a.click("#fab"); await a.wait_for_selector("#bl-f"); await a.fill("#tx-t", "Kept"); await a.set_input_files("#bl-f", {"name": "b.png", "mimeType": "image/png", "buffer": photo(900, 1200, "PNG")})
         for l, rep, say in (("can't be read", (422, {"error": "unreadable"}), "sharper photo"), ("switched off", (503, {"error": "off"}), "isn't available"), ("over the limit", (429, {"error": "no", "message": "No more bills can be read today. You can still add the items yourself."}), "No more bills"), ("server down", (502, {"error": "x"}), "couldn't be read"), ("no connection", None, "couldn't be read")):
-            await snap(rep); await a.wait_for_selector("#tx-t"); await a.wait_for_selector(".toast"); check(l + ": says so, and what was typed is still there", say in await a.inner_text(".toast") and await a.input_value("#tx-t") == "Kept", await a.inner_text(".toast")); await shut(a)
+            await snap(rep); await a.wait_for_selector("#tx-t"); said = await toast(a, say); check(l + ": says so, and what was typed is still there", said and await a.input_value("#tx-t") == "Kept", await a.inner_text(".toast")); await shut(a)
         await snap((200, READ), 3); await a.wait_for_selector("#bl-stop"); await a.click("#bl-stop"); await a.wait_for_selector("#tx-t"); await a.wait_for_timeout(3300); check("stopped: a late answer changes nothing", await a.locator(".bl-p").count() == 0 and await a.input_value("#tx-t") == "Kept"); await shut(a)
         a.reply, a.hold = (200, {**READ, "currency": "USD", "day": "2031-01-01", "total": 0}), 0; await a.click("#fab"); await a.wait_for_selector("#bl-f"); await a.set_input_files("#bl-f", {"name": "x.txt", "mimeType": "image/png", "buffer": b"nope"}); await a.wait_for_selector(".toast"); check("not a photo", "can't be opened" in await a.inner_text(".toast"))
         await a.set_input_files("#bl-f", {"name": "b.png", "mimeType": "image/png", "buffer": photo(900, 1200, "PNG")}); await a.wait_for_selector(".bl-p"); t = await a.inner_text(".sheet"); check("another currency is pointed out, a date in the future ignored, a missing total added up", "in USD and the trip is in EUR" in t and "2031" not in t and "€80.00" in t, t); await shut(a)
