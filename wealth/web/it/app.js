@@ -65,7 +65,7 @@ function docBody(id){
 }
 function save(...ids){
   if (!canEdit()){ toast("Puoi vedere questo piano ma non modificarlo"); return; }
-  ids.forEach(id => dirty.add(id)); Copy.mark(...ids);
+  ids.forEach(id => dirty.add(id)); Copy.mark(...ids); if (ids.includes("meta")) invalidate();      // a payment, a payday or an account changed: work everything out again
   renderSaveState();
   if (S.mode !== "cloud") return;
   clearTimeout(flushTimer); flushTimer = setTimeout(flush, 2500);
@@ -398,13 +398,12 @@ async function wipeAll(){
 
 /* ---- money that counts as spending: categorised outflows on budget accounts (and categorised
    transfers to tracking accounts, e.g. investing), never transfers between budget accounts ---- */
-function spendTx(){
-  return allLegs().filter(t => {
+function spendTx(){ return cached("stx", () =>
+  allLegs().filter(t => {
     const a = acct(t.account); if (!a || !a.onBudget || !t.cat || t.cat === "rta" || t.cat === "start") return false;
     if (t.xfer && acct(t.xfer)?.onBudget) return false;
     const c = cat(t.cat); return !!c && !c.ccAccount && !c.owed;
-  });
-}
+  })); }
 const dayKey = d => d;                                    // dates are already YYYY-MM-DD
 function addDays(d, n){ const [y, m, dd] = d.split("-").map(Number); const x = new Date(Date.UTC(y, m - 1, dd + n)); return x.toISOString().slice(0, 10); }
 function daysBetween(a, b){ return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000); }
@@ -431,7 +430,7 @@ function radar(){
     (groups[k] = groups[k] || []).push(t);
   }
   const CAD = [["week", 6, 8, 7], ["month", 26, 35, 30.44], ["quarter", 84, 98, 91.3], ["year", 350, 380, 365.25]];
-  const out = [];
+  const out = [], gone = new Set();
   for (const k in groups){
     const l = groups[k].sort((a, b) => a.date.localeCompare(b.date));
     if (l.length < 3 || new Set(l.map(t => mk(t.date))).size < 3 && l.length < 6) continue;
@@ -441,14 +440,14 @@ function radar(){
     const amts = l.map(t => -t.amount), ma = median(amts);
     if (amts.filter(a => Math.abs(a - ma) <= ma * .2).length / amts.length < .7) continue;
     const last = l[l.length - 1], lastAmt = -last.amount, before = median(amts.slice(0, -1));
-    if (daysBetween(last.date, today()) > g * 1.6) continue;                 // stopped: no longer a subscription
+    if (daysBetween(last.date, today()) > g * 1.6){ gone.add(k); continue; }       // stopped: no longer a subscription
     const next = cad[0] === "month" ? (() => { let d = addMonths(mk(last.date), 1) + last.date.slice(7); while (d < today()) d = addMonths(mk(d), 1) + d.slice(7); return d; })() : (() => { let d = addDays(last.date, Math.round(cad[3])); while (d < today()) d = addDays(d, Math.round(cad[3])); return d; })();
     const named = last.payee || (k[0] !== "~" ? last.memo : "");
     out.push({ key: k, name: named || `${cat(last.cat)?.name || "Addebito"} · ${money(-last.amount)}`, unnamed: !named, cat: last.cat, cadence: cad[0], amount: lastAmt, yearly: Math.round(lastAmt * 365.25 / cad[3]),
       last: last.date, next, count: l.length, rise: lastAmt > before * 1.03 && lastAmt - before >= 50 ? lastAmt - before : 0 });
   }
   out.sort((a, b) => b.yearly - a.yearly);
-  S._radar = { k: CACHE, v: out };
+  S._radar = { k: CACHE, v: out, gone };
   return out;
 }
 function expectedOn(d){ return expectedAll(d, d); }
@@ -572,12 +571,16 @@ function buildLetter(kind, back = 0){
   const byCat = only(spendByCatBetween(P.from, P.to)), spent = sum(byCat);
   const prevObjs = prevP.map(p => only(spendByCatBetween(p.from, p.to))), usual = Math.round(median(prevObjs.map(sum)));
   const prevCat = {}; prevObjs.forEach(o => { for (const k in o) prevCat[k] = (prevCat[k] || 0) + o[k] / prevObjs.length; });
-  const moves = Object.keys(byCat).map(k => ({ c: cat(k), now: byCat[k], usual: prevCat[k] || 0 })).filter(x => x.c).map(x => ({ ...x, d: x.now - x.usual })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
-  const diff = spent - usual, pct = usual ? Math.round(diff / usual * 100) : null;
+  // a month or a quarter is compared without its one-offs: a new fridge says nothing about how the month went
+  const lone = kind === "weekly" ? [] : oncesIn(P.from, P.to), once = lone.reduce((s, t) => s - t.amount, 0), base = spent - once, bases = kind === "weekly" ? [] : prevP.map(p => usualBy(p.from, p.to)), baseUsual = Math.round(median(bases.map(sumV)));
+  const mine = kind === "weekly" ? byCat : {}; if (kind !== "weekly"){ const u = usualBy(P.from, P.to); for (const k in u) mine[k] = u[k].v; for (const k in prevCat) delete prevCat[k]; bases.forEach(o => { for (const k in o) prevCat[k] = (prevCat[k] || 0) + o[k].v / bases.length; }); }
+  const moves = Object.keys(mine).map(k => ({ c: cat(k), now: mine[k], usual: prevCat[k] || 0 })).filter(x => x.c).map(x => ({ ...x, d: x.now - x.usual })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  const big = once >= Math.max(5000, spent * .1) && baseUsual > 0, diff = big ? base - baseUsual : spent - usual, pct = (big ? baseUsual : usual) ? Math.round(diff / (big ? baseUsual : usual) * 100) : null;
   const W = PW[kind];
   const what = kind === "weekly" ? " per le cose di tutti i giorni" : "";
   const head = !spent && !income ? `${W.quiet}: dal tuo budget non è uscito niente.`
     : !prevObjs.length || !usual ? `Hai speso ${money(spent)}${what} ${W.now}.`
+    : big ? `Hai speso ${money(spent)}, di cui ${money(once)} una tantum. ${Math.abs(pct) <= 8 ? `Senza, è stato come ${W.usual}.` : diff > 0 ? `Senza, sono comunque ${money(diff)} in più di ${W.usual}.` : `Senza, sono ${money(-diff)} in meno di ${W.usual}.`}`
     : Math.abs(pct) <= 8 ? `Hai speso ${money(spent)}${what}: in linea con ${W.usual}.`
     : diff > 0 ? `Hai speso ${money(spent)}${what}, ${money(diff)} in più rispetto a ${W.usual}.`
     : `Hai speso ${money(spent)}${what}, ${money(-diff)} in meno rispetto a ${W.usual}.`;
@@ -598,7 +601,7 @@ function buildLetter(kind, back = 0){
     if (kind === "monthly" && P.m){ const B = budgetFor(P.m), over = B.overspent; if (over.length) para.push(`Oltre il budget a fine mese: ${over.map(c => `${esc(c.name)} ${money(-B.rows[c.id].available)}`).join(", ")}.`); }
     if (kind === "quarterly" && P.from >= firstDay){ const nw0 = netWorthAt(addMonths(mk(P.from), -1)), nw1 = netWorthAt(mk(P.to)); para.push(`Il patrimonio netto è passato da ${money(nw0)} a ${money(nw1)} (${nw1 >= nw0 ? "+" : "−"}${money(Math.abs(nw1 - nw0))}). Mese per mese hai speso ${P.months.map(m => money(spendBetween(m + "-01", m + "-31"))).join(", ")}.`); }
   }
-  return { kind, id: P.id, label: P.label, head, para, spent, usual, pct, moves, income, P };
+  return { kind, id: P.id, label: P.label, head, para, spent, usual, pct, moves, income, P, once: big ? once : 0, lone, base, baseUsual, back };
 }
 function activeLetters(){
   if (!accts().length) return [];
@@ -608,10 +611,10 @@ function letterCard(){
   const unread = activeLetters().filter(L => !isLetterRead(L.id)).sort((a, b) => b.P.to.localeCompare(a.P.to) || b.P.from.localeCompare(a.P.from)).slice(0, 1); if (!unread.length) return "";   // one at a time
   const KL = { weekly: "La tua settimana", monthly: "Il tuo mese", quarterly: "Il tuo trimestre" };
   return unread.map(L => `<button class="ltr-card" data-act="stOpen" data-v="${L.kind}">
-    <span class="ov-l">${KL[L.kind]}, ${esc(L.label)}</span><span class="ltr-head">${esc(L.head)}</span><span class="ltr-more" aria-hidden="true">Guarda ›</span></button>`).join("");
+    <span class="ov-l">${KL[L.kind]}, ${esc(L.label)}</span><span class="ltr-head">${esc(L.head)}</span>${(x => x ? `<span class="ltr-step">${x.i} ${esc(x.t)}</span>` : "")(letterSteps(L.kind, L.P)[0])}<span class="ltr-more" aria-hidden="true">Guarda ›</span></button>`).join("");
 }
 function openLetter(kind, back = 0){
-  const L = buildLetter(kind, back);
+  const L = buildLetter(kind, back); LR = { kind, back };
   openSheet(letterReport(kind, back) + `<div class="actions"><button class="btn primary" data-act="letterDone" data-v="${L.id}">Ho capito</button></div>`, null, { wide: true });
 }
 function lettersView(){
@@ -1256,28 +1259,32 @@ function letterReport(kind, back = 0){
   if (kind === "weekly"){ for (let i = 0; i < 7; i++){ const d = addDays(P.from, i); labels.push(new Date(d + "T12:00:00").toLocaleDateString(locale(), { weekday: "short" })); vals.push(spendBetween(d, d)); } }
   else if (kind === "monthly"){ let d = P.from, w = 1; while (d <= P.to){ const e = addDays(d, 6) > P.to ? P.to : addDays(d, 6); labels.push(`${Number(d.slice(8))}–${Number(e.slice(8))}`); vals.push(spendBetween(d, e)); d = addDays(e, 1); w++; } }
   else for (const m of P.months){ labels.push(monthLabel(m, true)); vals.push(spendBetween(m + "-01", m + "-31")); }
+  const ed = canEdit(), steps = back ? [] : letterSteps(kind, P), nm = stepMonth(), come = kind === "weekly" || back ? [] : comingIn(nm), well = wentWell(L, steps), lesson = letterLesson(L), teach = Object.keys(letterRead()).filter(k => /\|m/.test(k)).length < 3;
   const big = spendTx().filter(t => t.date >= P.from && t.date <= P.to && t.amount < 0).sort((a, b) => a.amount - b.amount).slice(0, 5);
-  const vsU = L.usual ? `${L.spent >= L.usual ? "▲" : "▼"} ${money(Math.abs(L.spent - L.usual))} rispetto a ${PW[kind].usual}` : "";
+  const vsU = L.once ? `${money(L.base)} senza le una tantum` : L.usual ? `${L.spent >= L.usual ? "▲" : "▼"} ${money(Math.abs(L.spent - L.usual))} rispetto a ${PW[kind].usual}` : "";
   const tiles = kind === "weekly" ? [["Spese quotidiane", money(L.spent), vsU], ["Tutte le spese", money(allSpent), "bollette incluse"]] : [["Speso", money(allSpent), vsU]];
   if (kind !== "weekly") tiles.push(["Entrate", money(income), ""], ["Messi da parte", money(kept), income ? `${ART("il", Math.round(kept / income * 100))}% delle entrate` : ""]);
   else { const s = safeToSpend(); tiles.push(["Puoi spendere ora", s.perDay == null ? "—" : money(s.perDay) + say("/giorno"), `${s.left} giorni ${payEnds() ? `a fine mese` : `allo stipendio`}`]); }
   if (kind === "quarterly" && P.from >= firstDay){ const a = netWorthAt(addMonths(mk(P.from), -1)), b = netWorthAt(mk(P.to)); tiles.push(["Patrimonio netto", money(b), `${b >= a ? "▲" : "▼"} ${money(Math.abs(b - a))}`]); }
   const sec = (t, body) => body ? `<section class="rp-sec"><h3>${t}</h3>${body}</section>` : "";
-  const risk = kind === "weekly" ? atRisk() : [], up = kind === "weekly" ? expectedAll(today(), addDays(today(), 6)) : [];
+  const up = kind === "weekly" ? expectedAll(today(), addDays(today(), 6)) : [];
   const B = kind === "monthly" && P.m ? budgetFor(P.m) : null, R = radar();
   const goals = kind !== "weekly" ? goalCats().map(c => ({ c, e: goalEta(c) })).filter(x => x.e && !x.e.done) : [];
   return `<div class="rp">
     <span class="clabel">${KL[kind]} · ${esc(L.label)}</span><h2 class="rp-h">${esc(L.head)}</h2>
     <div class="rp-tiles">${tiles.map(([l, v, s]) => `<div class="rp-tile"><span class="clabel">${l}</span><b>${v}</b>${s ? `<span class="muted small">${s}</span>` : ""}</div>`).join("")}</div>
+    ${well || lesson ? `<div class="lr-n">${well ? `<p><b>${esc(well)}</b></p>` : ""}${lesson ? `<p>${esc(lesson)}</p>` : ""}</div>` : ""}
+    ${back ? "" : sec(kind === "weekly" ? "Cosa fare questa settimana" : `Cosa fare per ${esc(monthOnly(nm))}`, steps.length ? `<div class="lr-l">${steps.map(x => stepRow(x, ed)).join("")}</div>` : `<p class="ltr-p" style="margin:0">Niente da cambiare. Continua così.</p>`)}
+    ${come.length ? `<div class="lr-c">${sec(`In arrivo ${ART("a", esc(monthOnly(nm)))}, oltre al solito`, comingList(come, ed))}</div>` : ""}
     ${sec(kind === "weekly" ? "Giorno per giorno" : kind === "monthly" ? "Settimana per settimana" : "Mese per mese", rpBars(labels, vals, vals.indexOf(Math.max(...vals))))}
     ${sec("Dove sono andati", rowsC.length ? `<table class="ptable rp-t"><thead><tr><th>Categoria</th><th style="text-align:right">${kind === "weekly" ? "Questa settimana" : kind === "monthly" ? "Questo mese" : "Questo trimestre"}</th><th style="text-align:right">Di solito</th><th style="text-align:right">Variazione</th></tr></thead><tbody>${rowsC.map(r => `<tr${ev && !ev.has(r.c.id) ? ' class="rp-dim"' : ""}><td>${emo(r.c, true)}${esc(r.c.name)}</td><td style="text-align:right">${money(r.now)}</td><td style="text-align:right" class="muted">${r.usual ? money(r.usual) : "—"}</td><td style="text-align:right">${ev && !ev.has(r.c.id) ? '<span class="rp-flat">—</span>' : rpPill(r.now - r.usual, r.usual)}</td></tr>`).join("")}</tbody></table>${ev ? `<p class="muted small" style="margin:6px 0 0">Le settimane si confrontano solo sulle categorie quotidiane; le righe più chiare sono bollette e altri costi che non arrivano ogni settimana.</p>` : ""}` : `<p class="muted">Nessuna spesa in questo periodo.</p>`)}
-    ${sec("Gli acquisti più grandi", big.length ? `<div class="list">${big.map(t => txRow(t, null)).join("")}</div>` : "")}
-    ${kind === "weekly" ? sec("Occhio", risk.length ? risk.slice(0, 4).map(x => `<p class="ltr-p" style="margin:0 0 8px">⚠︎ <b>${esc(x.c.name)}</b> ha ancora ${money(Math.max(0, x.av))}; ai soliti ${money(Math.round(x.perDay))} al giorno finisce verso <b>${ART("il", esc(dateLabel(x.runOut)))}</b>.</p>`).join("") + `<p class="muted small" style="margin:0">Sposta ora dei soldi da un’altra categoria per evitare una settimana corta più avanti.</p>` : `<p class="ltr-p" style="margin:0">Nessuna categoria quotidiana rischia di finire prima ${payEnds() ? `della fine del mese` : `dello stipendio`}.</p>`) : ""}
+    ${sec("Gli acquisti più grandi", big.length ? kind === "weekly" ? `<div class="list">${big.map(t => txRow(t, null)).join("")}</div>` : `<div class="list hb-l">${big.map(t => `<div class="li"><span class="grow1"><span class="t">${esc(t.payee || t.memo || catLabel(t))}</span><span class="s">${esc(dShort(t.date))}, ${esc(catLabel(t))}</span></span><b>${money(-t.amount)}</b><button class="lr-o" data-act="lrOnce" data-id="${esc(onceKey(t))}" aria-pressed="${isOnce(t)}" ${ed ? "" : "disabled"}>Una tantum</button></div>`).join("")}</div><p class="muted small" style="margin:8px 0 0">Tocca “Una tantum” su ciò che non torna ogni mese. Phoenix lo esclude quando dice quanto spendi di solito, qui e nei prossimi 90 giorni.</p>` : "")}
     ${kind === "weekly" ? sec("In arrivo nei prossimi 7 giorni", up.length ? `<div class="list">${up.map(x => `<div class="li"><span class="grow1"><span class="t">${esc(x.name)}</span><span class="s">${esc(dateLabel(x.next))}${x.sched ? " · programmato" : " · previsto"}</span></span><b class="${x.inflow ? "up" : ""}">${x.inflow ? "+" : ""}${money(x.amount)}</b></div>`).join("")}</div>` : `<p class="muted" style="margin:0">Niente di programmato o previsto.</p>`) : ""}
     ${B ? sec("Fine del mese", `<p class="ltr-p" style="margin:0 0 6px">${B.overspent.length ? `Oltre il budget: ${B.overspent.map(c => `<b>${esc(c.name)}</b> ${money(-B.rows[c.id].available)}`).join(", ")}.` : "Nessuna categoria oltre il budget."} ${B.underfunded ? `Alle categorie mancano ancora <b>${money(B.underfunded)}</b>.` : "Ogni categoria ha avuto quanto serviva."}</p>`) : ""}
     ${kind !== "weekly" ? sec("Abbonamenti e bollette ricorrenti", R.length || scList().length ? `<p class="ltr-p" style="margin:0">Trovati circa <b>${money(Math.round((R.reduce((s, x) => s + x.yearly, 0)) / 12))}</b> al mese di spese ricorrenti${scList().length ? `, più ${scList().length} ${scList().length === 1 ? `pagamento programmato` : `pagamenti programmati`}` : ""}.${R.filter(x => x.rise).length ? ` Aumenti di prezzo: ${R.filter(x => x.rise).map(x => `${esc(x.name)} +${money(x.rise)}`).join(", ")}.` : ""}</p>` : "") : ""}
     ${goals.length ? sec("Obiettivi", goals.map(x => `<p class="ltr-p" style="margin:0 0 6px"><b>${esc(x.c.name)}</b>${x.e.perMonth ? ` : con ${money(x.e.perMonth)} al mese, ci arrivi verso <b>${esc(monthLabel(x.e.month))}</b>` : " : ultimamente niente da parte"}.</p>`).join("")) : ""}
-    ${L.para.length ? sec("In breve", L.para.map(p => `<p class="ltr-p">${p}</p>`).join("")) : ""}
+    ${kind === "quarterly" && L.para.length ? sec("In breve", L.para.map(p => `<p class="ltr-p">${p}</p>`).join("")) : ""}
+    ${kind === "weekly" ? "" : `<details class="hb-d" ${teach ? "open" : ""}><summary>Come leggere questi numeri</summary><dl class="lr-d"><dt>Di solito</dt><dd>Il valore centrale dei periodi precedenti. Un mese strano non lo cambia.</dd><dt>Una tantum</dt><dd>Spese grosse, diverse dal resto della categoria, come una riparazione o un volo. Sono soldi veri, ma non dicono nulla delle tue abitudini.</dd><dt>Messi da parte</dt><dd>Entrate meno uscite. Sopra lo zero hai fatto un passo avanti. Sotto, hai usato una parte dei risparmi.</dd><dt>Da parte in una categoria</dt><dd>Soldi che hanno già uno scopo. Se una categoria sfora, prende soldi da un’altra: decidi quale, prima che succeda.</dd></dl></details>`}
     <p class="muted small">Scritta su questo dispositivo con i numeri del tuo piano. Non viene inviato niente.</p></div>`;
 }
 
@@ -1388,31 +1395,91 @@ V26.pdDel = () => { const s = S.meta.settings; s.pays = s.pays.filter(p => p.id 
 function radarRepeats(from, to){
   const hide = new Set(S.meta?.radarHide || []), names = new Set(scList().map(s => normPayee(s.name))), out = [];
   for (const r of radar()){
-    if (hide.has(r.key) || names.has(normPayee(r.name))) continue;
+    if (hide.has(r.key) || names.has(normPayee(r.name)) || scList().some(s => scSame(s, r))) continue;
     const day = Number(r.next.slice(8)); let d = r.next, n = 0;
     while (d <= to && n++ < 60){
-      if (d >= from) out.push({ name: r.name, amount: r.amount, cat: r.cat, next: d });
+      if (d >= from) out.push({ name: r.name, amount: r.amount, cat: r.cat, next: d, cadence: r.cadence });
       const step = { month: 1, quarter: 3, year: 12 }[r.cadence];
       if (step){ const m = addMonths(mk(d), step); d = `${m}-${pad(Math.min(day, dimOf(m)))}`; } else d = addDays(d, 7);
     }
   }
   return out;
 }
+/* ---------- what you usually spend (hb-): the realistic part of the next 90 days ----------
+   From full months only. Kept apart, because each says something different about the months to come:
+   · regular charges and scheduled payments: placed on their own day
+   · what you usually spend in each category: spread over the days you usually spend it, or on its day if it comes about once a month (gym)
+   · one-offs: big and unlike anything else in their category. Left out of what's usual; what they cost in a normal quarter is counted as "one-offs"
+   · charges that stopped (an old rent): not counted at all */
+const radKey = t => normPayee(t.payee) || normPayee(t.memo) || "~" + t.cat + "|" + Math.round(-t.amount / 100);
+const scSame = (s, t) => s.amount < 0 && s.freq !== "once" && s.cat === t.cat && Math.abs(-s.amount - Math.abs(t.amount)) <= Math.abs(t.amount) * (Math.abs(t.amount) >= 10000 ? .15 : .02);
+/* What comes back every week at the same price is mostly the weekly shop, so it counts as usual spending, on its weekday.
+   1: placed by the radar or the schedule, 2: a regular charge that stopped, 0: anything else */
+function isRegular(t){
+  const R = cached("regs", () => { radar(); const hide = new Set(S.meta?.radarHide || []); return { on: new Map(radar().filter(r => r.cadence !== "week" && !hide.has(r.key)).map(r => [r.key, r.amount])), off: S._radar.gone, names: new Set(scList().filter(s => s.freq !== "once").map(s => normPayee(s.name))) }; });
+  const k = radKey(t), a = -t.amount; if (t.amount >= 0) return 0;
+  if (t.sched || R.names.has(normPayee(t.payee)) && t.payee || scList().some(s => scSame(s, t))) return 1;
+  return R.on.has(k) && Math.abs(a - R.on.get(k)) <= R.on.get(k) * .5 ? 1 : R.off.has(k) ? 2 : 0;
+}
+const onceKey = t => t.id + "|" + (t.leg || 0);
+/* One-offs of the last 13 months. t.once is the person's own word: 1 it was, 0 it wasn't. */
+function onces(){ return cached("once", () => {
+  const since = addDays(today(), -400), all = spendTx().filter(t => t.date >= since && t.amount < 0), out = new Set(all.filter(t => t.once === 1).map(onceKey));
+  const ms = fullMonths(12); if (ms.length < 3) return out;                                    // too early to know what's usual
+  const mid = median(ms.map(m => spendBetween(m + "-01", m + "-31"))), min = Math.max(5000, Math.round(mid * .04)), by = {};
+  for (const t of all) (by[t.cat] = by[t.cat] || []).push(t);
+  for (const k in by){
+    const l = by[k], c = cat(k), plan = ["monthly", "setaside"].includes(c.target?.type) ? c.target.amount : 0, one = median(l.map(t => -t.amount)), per = {}; l.forEach(t => per[mk(t.date)] = (per[mk(t.date)] || 0) - t.amount);
+    const month = median(ms.map(m => per[m] || 0)), often = new Set(l.filter(t => -t.amount <= mid).map(t => mk(t.date))).size >= ms.length * .6;             // a category that's used most months, or one that's only there for the odd thing
+    for (const t of l){ const a = -t.amount; if (t.once != null || a < min || plan >= a * .8 || c.target?.type === "setaside" && a <= plan * 13 || a < month * 1.5 || often && l.length >= 5 && a < one * 3 || isRegular(t)) continue;
+      const alike = l.filter(x => x !== t && Math.abs(-x.amount - a) <= a * .35), p = normPayee(t.payee);
+      if ((often || !p) && alike.length >= 2 || p && alike.some(x => normPayee(x.payee) === p && Math.abs(daysBetween(x.date, t.date)) < 200)) continue;
+      out.add(onceKey(t)); }
+  }
+  return out; }); }
+const isOnce = t => onces().has(onceKey(t));
+/* The full months, newest first: what each category cost without regular charges and one-offs, and the one-offs themselves. */
+function pastMonths(){ return cached("past", () => { const ms = fullMonths(15), V = Object.fromEntries(ms.map(m => [m, { m, by: {}, sum: 0, once: 0 }])), mid = median(ms.map(m => spendBetween(m + "-01", m + "-31")));
+  for (const t of spendTx()){ const v = V[mk(t.date)]; if (!v || isRegular(t)) continue; if (isOnce(t)){ if (-t.amount <= mid) v.once -= t.amount; continue; }      // more than a whole month's spending (a deposit, a car): no guide to the next 90 days
+    (v.by[t.cat] = v.by[t.cat] || []).push(t); v.sum -= t.amount; }
+  return ms.map(m => V[m]); }); }
+/* How far back to look: what the person picked, or the length that would have been closest for the last three months. */
+function lookBack(){ return cached("look", () => { const V = pastMonths(), have = V.length, avg = l => l.reduce((s, v) => s + v.sum, 0) / l.length, opts = [3, 6, 12].filter(n => n === 3 || have >= n);
+  const off = n => have >= n + 3 ? Math.round([0, 1, 2].reduce((s, i) => s + Math.abs(avg(V.slice(i + 1, i + 1 + n)) - V[i].sum), 0) / 3) : null;
+  const t = opts.map(n => ({ n, off: off(n) })), best = t.filter(x => x.off != null).sort((a, b) => a.off - b.off || b.n - a.n)[0], set = opts.includes(S.meta?.settings?.look) ? S.meta.settings.look : 0;
+  const n = set || (t.filter(x => x.off != null).length > 1 ? best.n : have >= 6 ? 6 : 3); return { n, set, opts, have, best: t.filter(x => x.off != null).length > 1 ? best.n : 0, off: t.find(x => x.n === n)?.off ?? null }; }); }
+/* Any three months in a row in the last year, one-offs included: the cheapest, the dearest, and what one-offs usually come to. */
+function quarters(){ return cached("qrt", () => { const V = pastMonths().slice(0, 12), out = []; for (let i = 0; i + 3 <= V.length; i++) out.push(V.slice(i, i + 3)); if (out.length < 4) return null;
+  const s = out.map(q => q.reduce((t, v) => t + v.sum + v.once, 0)); return { lo: Math.min(...s), hi: Math.max(...s), once: Math.round(median(out.map(q => q.reduce((t, v) => t + v.once, 0))) / 3) }; }); }
+function habits(n){ return cached("hb" + n, () => {
+  const V = pastMonths().slice(0, n), N = V.length || 1, ids = [...new Set(V.flatMap(v => Object.keys(v.by)))], rows = [];
+  for (const id of ids){ const l = V.flatMap(v => v.by[id] || []), c = cat(id), sum = l.reduce((s, t) => s - t.amount, 0), out = l.filter(t => t.amount < 0); if (!c || sum < 100 * N || !out.length) continue;
+    const days = new Set(out.map(t => t.date)).size / N, used = V.filter(v => (v.by[id] || []).some(t => t.amount < 0)).length, d = out.map(t => Number(t.date.slice(8))), day = Math.round(median(d)), near = median(d.map(x => Math.abs(x - day)));
+    const r = { c, per: sum / N, times: out.length / N, used, N, k: days >= 2.5 ? "often" : N >= 3 && used / N >= .6 && out.length / N <= 1.7 && near <= 4 ? "monthly" : "some", day };
+    if (r.k === "often"){ const w = Array(7).fill(0), tot = out.reduce((s, t) => s - t.amount, 0); out.forEach(t => w[new Date(t.date + "T12:00:00").getDay()] -= t.amount); r.w = w.map(x => (x / tot * 7 * out.length + 8) / (out.length + 8)); }   // few purchases: closer to every day the same
+    rows.push(r); }
+  const q = quarters(), once = S.meta?.settings?.noOnce || !q ? 0 : q.once;
+  rows.sort((a, b) => b.per - a.per); return { rows, once, per: rows.reduce((s, r) => s + r.per, 0), n: V.length, q }; }); }
+/* Costs from a year ago that could come back: one-offs of the same days last year that aren't planned yet. */
+function yearAgo(from, to){ const names = new Set([...scList(), ...rnList()].map(s => normPayee(s.name))), n = 365, y = d => { const m = addMonths(mk(d), 12); return `${m}-${pad(Math.min(Number(d.slice(8)), dimOf(m)))}`; };
+  return spendTx().filter(t => t.amount < 0 && t.again == null && isOnce(t) && t.date >= addDays(from, -n) && y(t.date) >= from && y(t.date) <= to && !names.has(normPayee(t.payee))).map(t => ({ t, d: y(t.date), name: t.payee || t.memo || cat(t.cat).name, amount: -t.amount, cat: t.cat })).sort((a, b) => a.d.localeCompare(b.d)); }
 function radar90(){ return cached("r90", () => {
   const F = flowAccts(), ids = new Set(F.map(a => a.id)), E = engine(), td = today(), N = 90, end = addDays(td, N);
   const start = F.reduce((s, a) => s + (E.bal[a.id] || 0), 0), ev = {};
   const add = (d, e) => (ev[d] = ev[d] || []).push(e);
   for (const s of scList()) for (const d of scOccurrences(s, td, end)) if (ids.has(s.account) && !(d === td && (s.done || "") >= d)) add(d, { name: s.name, amount: s.amount, sched: s.id });
-  for (const r of radarRepeats(td, end)) add(r.next, { name: r.name, amount: -r.amount });
+  const reps = radarRepeats(td, end).filter(r => r.cadence !== "week"); for (const r of reps) add(r.next, { name: r.name, amount: -r.amount });
+  // contracts that renew, when you said what they cost
+  const known = new Set([...scList().map(s => normPayee(s.name)), ...reps.map(r => normPayee(r.name))]);
+  for (const r of rnList()) if (r.amount && r.every !== 1 && rnNext(r) >= td && rnNext(r) <= end && !known.has(normPayee(r.name))) add(rnNext(r), { name: r.name, amount: -r.amount, renew: r.id });
   // pay: scheduled if you scheduled it, otherwise the paydays you set, or the steady income found in your history
   const schedPay = scList().some(s => s.amount > 0 && s.freq !== "once"), P0 = pays().find(p => payAmt(p)), sal = P0 ? { amount: payAmt(P0), day: P0.days?.[0] || 1, name: P0.name } : null;
   if (!schedPay) for (const e of payEvents(end)) add(e.d, { name: e.p.name, amount: e.a, pay: e.p.id });
-  // everything else you usually spend, spread evenly: average month, minus the regular charges placed above
-  const ms = fullMonths(3), n = ms.length || 1;
-  const spend = ms.reduce((s, m) => s + spendBetween(m + "-01", m + "-31"), 0) / n;
-  const hide = new Set(S.meta?.radarHide || []);
-  const reg = radar().filter(r => !hide.has(r.key)).reduce((s, r) => s + r.yearly / 12, 0) + scList().filter(s => s.amount < 0 && s.freq !== "once" && !radar().some(r => normPayee(r.name) === normPayee(s.name))).reduce((t, s) => t + Math.abs(s.amount) * (s.freq === "week" ? 52 / 12 : 1 / (SC_FREQ[s.freq][1] || 1)), 0);
-  const pace = Math.max(0, Math.round((spend - reg) / 30.4));
+  // everything else, as you usually spend it: about once a month on its day, the rest spread over the week the way you do
+  const ms = fullMonths(3), n = ms.length || 1, H = habits(lookBack().n), flat = H.rows.filter(r => r.k !== "monthly"), M = 365.25 / 12;
+  for (const r of H.rows.filter(r => r.k === "monthly")) for (let m = curMonth(); m <= mk(end); m = addMonths(m, 1)){ const d = `${m}-${pad(Math.min(r.day, dimOf(m)))}`;
+    if (d <= td || d > end || m === curMonth() && (S.tx[m] || []).flatMap(legs).some(t => t.cat === r.c.id && -t.amount >= r.per * .5)) continue; add(d, { name: r.c.name, amount: -Math.round(r.per), usual: r.c.id }); }
+  const useOn = d => { const wd = new Date(d + "T12:00:00").getDay(); return flat.reduce((s, r) => s + r.per / M * (r.w ? r.w[wd] : 1), H.once / M); }, pace = Math.round((flat.reduce((s, r) => s + r.per, 0) + H.once) / M);
   // money you usually move from these accounts into savings kept out of this view
   let away = 0; for (const m of ms) for (const t of S.tx[m] || []) if (t.xfer && acct(t.xfer)?.onBudget && acct(t.account)?.onBudget){ if (ids.has(t.account) && !ids.has(t.xfer)) away -= t.amount; else if (!ids.has(t.account) && ids.has(t.xfer)) away += t.amount; }
   away = Math.round(away / n);
@@ -1421,16 +1488,16 @@ function radar90(){ return cached("r90", () => {
     const days = ms.flatMap(x => (S.tx[x] || []).filter(t => t.xfer && ids.has(t.account) && !ids.has(t.xfer) && acct(t.xfer)?.onBudget).map(t => Number(t.date.slice(8)))), dd = Math.round(median(days)) || 25;
     const d = `${m}-${pad(Math.min(dd, dimOf(m)))}`; if (d > td && d <= end) add(d, { name: "Verso i risparmi", amount: -away, move: true });
   }
-  const days = [{ d: td, bal: start, ev: [] }]; let bal = start;
+  const days = [], norm = (H.per + H.once) * 3, more = H.q ? Math.max(0, H.q.hi - norm) : 0, less = H.q ? Math.max(0, norm - H.q.lo) : 0; let bal = start, all = 0;
   for (let i = 0; i <= N; i++){
-    const d = addDays(td, i), l = (ev[d] || []).sort((a, b) => b.amount - a.amount);
-    bal += l.reduce((s, e) => s + e.amount, 0) - (i ? pace : 0);
-    if (i) days.push({ d, bal, ev: l }); else { days[0].bal = bal; days[0].ev = l; }
+    const d = addDays(td, i), l = (ev[d] || []).sort((a, b) => b.amount - a.amount), was = Math.round(all); if (i) all += useOn(d);
+    const use = Math.round(all) - was; bal += l.reduce((s, e) => s + e.amount, 0) - use;
+    days.push({ d, bal, ev: l, use, lo: Math.round(bal - more * i / N), hi: Math.round(bal + less * i / N) });
   }
-  const low = days.reduce((a, x) => x.bal < a.bal ? x : a), floor = flowFloor(), below = days.find(x => x.bal < floor) || null;
+  const low = days.reduce((a, x) => x.bal < a.bal ? x : a), floor = flowFloor(), below = days.find(x => x.bal < floor) || null, dear = !below && more ? days.find(x => x.lo < floor) || null : null;
   const nextPay = days.find(x => x.ev.some(e => e.pay || (e.sched && e.amount > 0))) || null;
   const beforePay = nextPay ? days.filter(x => x.d < nextPay.d).reduce((a, x) => x.bal < a.bal ? x : a, days[0]) : low;
-  return { days, start, low, below, floor, pace, sal, known: !!ms.length, income: !!sal || schedPay, nextPay, beforePay, accts: F };
+  return { days, start, low, below, dear, floor, pace, H, band: !!(more || less), sal, known: !!ms.length, income: !!sal || schedPay, nextPay, beforePay, accts: F };
 }); }
 /* where the missing money could come from: savings outside this view */
 function r9Fix(R){
@@ -1443,16 +1510,17 @@ function r9Fix(R){
 }
 function r9Chart(R, H = 190){
   const phone = innerWidth < 700, W = phone ? 340 : 700, L = 4, Rr = 4, T = 14, Bm = 22, n = R.days.length;
-  const vs = R.days.map(x => x.bal), lo0 = Math.min(...vs, 0, R.floor), hi0 = Math.max(...vs, R.floor), padY = (hi0 - lo0) * .06 || 100, lo = lo0 - (lo0 < 0 ? padY : 0), hi = hi0 + padY;
+  const vs = R.days.flatMap(x => R.band ? [x.bal, x.lo, x.hi] : [x.bal]), lo0 = Math.min(...vs, 0, R.floor), hi0 = Math.max(...vs, R.floor), padY = (hi0 - lo0) * .06 || 100, lo = lo0 - (lo0 < 0 ? padY : 0), hi = hi0 + padY;
   const x = i => L + i / (n - 1) * (W - L - Rr), y = v => T + (hi - v) / (hi - lo) * (H - T - Bm);
   const line = R.days.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d.bal).toFixed(1)}`).join("");
+  const cone = R.band ? R.days.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d.hi).toFixed(1)}`).join("") + R.days.map((d, i) => `L${x(i).toFixed(1)},${y(d.lo).toFixed(1)}`).reverse().join("") + "Z" : "";
   const li = R.days.indexOf(R.low), fy = y(R.floor);
   const months = R.days.map((d, i) => [d, i]).filter(([d, i]) => d.d.endsWith("-01") && i > 4 && i < n - 6);
   const evs = R.days.map((d, i) => { const big = d.ev.filter(e => Math.abs(e.amount) >= 10000); if (!big.length) return ""; const up = big.reduce((s, e) => s + e.amount, 0) > 0; return `<circle cx="${x(i).toFixed(1)}" cy="${y(d.bal).toFixed(1)}" r="3" fill="var(--${up ? "green" : "inkLight"})"/>`; }).join("");
   return `<div class="r9-w"><svg class="r9-svg" viewBox="0 0 ${W} ${H}" data-n="${n}" data-w="${W}" data-h="${H}" tabindex="0" role="img" aria-label="Saldo previsto per i prossimi 90 giorni. Punto più basso ${esc(dayLong(R.low.d))}: ${esc(money(R.low.bal))}. Usa le frecce per leggere ogni giorno.">
     <defs><clipPath id="r9a"><rect x="0" y="0" width="${W}" height="${Math.max(0, fy).toFixed(1)}"/></clipPath><clipPath id="r9b"><rect x="0" y="${fy.toFixed(1)}" width="${W}" height="${H}"/></clipPath></defs>
     ${months.map(([d, i]) => `<line x1="${x(i)}" x2="${x(i)}" y1="${T}" y2="${H - Bm}" stroke="var(--hair)"/>${x(i) - L < 46 ? "" : `<text x="${x(i) + 4}" y="${H - 7}">${esc(monthLabel(mk(d.d), true))}</text>`}`).join("")}
-    <text x="${L}" y="${H - 7}">Oggi</text>
+    <text x="${L}" y="${H - 7}">Oggi</text>${cone ? `<path class="r9-cone" d="${cone}" fill="var(--accent)" opacity=".13"/>` : ""}
     <path d="${line}L${x(n - 1)},${H - Bm}L${x(0)},${H - Bm}Z" fill="var(--accent)" opacity=".09" clip-path="url(#r9a)"/>
     <line x1="${L}" x2="${W - Rr}" y1="${fy}" y2="${fy}" stroke="var(--amber)" stroke-dasharray="3 4"/><text x="${W - Rr}" y="${fy - 5}" text-anchor="end">minimo ${esc(money(R.floor).replace(/[.,]00/, ""))}</text>
     <path class="r9-line" pathLength="1" d="${line}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round" clip-path="url(#r9a)"/>
@@ -1461,7 +1529,7 @@ function r9Chart(R, H = 190){
     <g class="r9-cur" hidden><line y1="${T}" y2="${H - Bm}" stroke="var(--ink)" stroke-width="1"/><circle r="4.5" fill="var(--ink)"/></g></svg>
     <div class="r9-read" aria-live="polite">${r9Read(R, li, "Più basso: ")}</div></div>`;
 }
-function r9Read(R, i, pre = ""){ const x = R.days[i]; return `<span>${pre}<b>${esc(dayLong(x.d))}</b></span><b class="${x.bal < R.floor ? "down" : ""}">${money(x.bal)}</b><span class="muted r9-e">${x.ev.length ? x.ev.map(e => `${esc(e.name)} ${e.amount > 0 ? "+" : "−"}${money(Math.abs(e.amount))}`).join(", ") : i ? "spese quotidiane" : "adesso"}</span>`; }
+function r9Read(R, i, pre = ""){ const x = R.days[i]; return `<span>${pre}<b>${esc(dayLong(x.d))}</b></span><b class="${x.bal < R.floor ? "down" : ""}">${money(x.bal)}</b><span class="muted r9-e">${x.ev.length ? x.ev.map(e => `${esc(e.name)} ${e.amount > 0 ? "+" : "−"}${(e.usual || e.pay ? moneyR : money)(Math.abs(e.amount))}`).join(", ") : i ? `spesa abituale, circa ${moneyR(x.use)}` : "adesso"}</span>`; }
 function r9Move(svg, i){
   const R = radar90(), n = R.days.length; i = Math.max(0, Math.min(n - 1, i)); svg.dataset.i = i;
   const W = Number(svg.dataset.w), g = svg.querySelector(".r9-cur"), x = 4 + i / (n - 1) * (W - 8), path = svg.querySelector(".r9-line").getAttribute("d").slice(1).split("L")[i].split(",")[1];
@@ -1475,30 +1543,66 @@ document.addEventListener("keydown", e => { const s = e.target.classList && e.ta
 function r9Verdict(R){
   if (!R.known) return "Registra un mese di spese e qui vedrai dove sta andando il saldo.";
   if (R.below) return R.below.d === today() ? `Sei già sotto ${money(R.floor)}.` : `Potresti scendere sotto ${money(R.floor)} verso ${ART("il", dShort(R.below.d))}.`;
+  if (R.dear) return `Resti sopra ${money(R.floor)}, a meno di spendere come nei mesi più cari: in quel caso scenderesti sotto intorno al ${dShort(R.dear.d)}.`;
   return `Resti sopra ${money(R.floor)} per i prossimi 90 giorni.`;
 }
+const r9End = R => R.days[R.days.length - 1];
+const r9What = R => { const l = R.H.rows.filter(r => r.k !== "monthly").map(r => r.c.name), n = l.length - 3; return n > 1 ? `${l.slice(0, 3).join(", ")} e altri ${n}` : l.slice(0, 4).join(", "); };
 function r9Card(){
   const R = radar90(); if (!R.known) return "";
   const next = R.days.slice(0, 32).flatMap(x => x.ev.map(e => ({ ...e, d: x.d }))), soon = next.slice(0, 3), pay = next.find(e => e.amount > 0);
   if (pay && !soon.includes(pay)) soon[2] = pay;                                       // the next pay is always there, after the bills that come first
-  return `<section class="panel r9" aria-label="Prossimi 90 giorni"><div class="row between" style="align-items:flex-start"><h2 class="ov-h">Prossimi 90 giorni</h2><button class="btn ghost sm" data-act="r9Open">Ogni giorno</button></div>
-    <p class="ov-lead">${esc(r9Verdict(R))} ${R.below ? r9Fix(R) : ""}</p>
+  return `<section class="panel r9" aria-label="Prossimi 90 giorni"><div class="row between" style="align-items:flex-start"><h2 class="ov-h">Prossimi 90 giorni</h2><button class="btn ghost sm" data-act="r9Open">Dettagli</button></div>
+    <p class="ov-lead">${esc(r9Verdict(R))} ${R.below ? r9Fix(R) : `Circa ${moneyR(r9End(R).bal)} il ${esc(dShort(r9End(R).d))}.`}</p>
     ${!R.income ? `<div class="banner" style="margin:0 0 10px">Non trovo ancora uno stipendio regolare, quindi la linea scende soltanto. <button class="lnk" data-act="r9Pay">Aggiungi il tuo stipendio</button></div>` : ""}
     ${r9Chart(R)}
-    ${soon.length ? `<ul class="r9-soon">${soon.map(e => `<li><span class="r9-d">${esc(dShort(e.d))}</span><span class="r9-n">${e.pay ? `<button class="lnk" data-act="pdOpen">${esc(e.name)}</button>` : esc(e.name)}</span><b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : ""}${e.pay ? `${moneyR(e.amount)}` : money(e.amount > 0 ? e.amount : -e.amount)}</b></li>`).join("")}</ul>` : ""}</section>`;
+    <ul class="r9-soon">${soon.map(e => `<li><span class="r9-d">${esc(dShort(e.d))}</span><span class="r9-n">${e.pay ? `<button class="lnk" data-act="pdOpen">${esc(e.name)}</button>` : esc(e.name)}</span><b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : ""}${(e.pay || e.usual ? moneyR : money)(Math.abs(e.amount))}</b></li>`).join("")}
+    ${R.pace ? `<li class="r9-u"><button data-act="r9Open"><span class="r9-d">Al giorno</span><span class="r9-n">${esc(r9What(R) || say("Una tantum"))}</span><b>circa ${moneyR(R.pace)}</b></button></li>` : ""}</ul></section>`;
 }
-V26.r9Open = () => {
-  const R = radar90(); let mo = "", rows = "";
+/* The whole picture: where the balance ends up, month by month, and what "usual" is made of. */
+const wdName = i => new Date(2027, 1, 7 + i, 12).toLocaleDateString(locale(), { weekday: "long" });      // 7 February 2027 is a Sunday
+function hbSub(r){
+  if (r.k === "monthly") return `una volta al mese, verso ${payOrd(r.day)}`;
+  if (r.k === "some") return r.N < 2 ? `${Math.round(r.times)} volte il mese scorso` : `in ${r.used} degli ultimi ${r.N} mesi`;
+  const top = r.w.map((w, i) => ({ w, i })).filter(x => x.w >= 1.45).sort((a, b) => b.w - a.w).slice(0, 2).sort((a, b) => (a.i + 6) % 7 - (b.i + 6) % 7), t = `${Math.round(r.times)} volte al mese`;
+  return top.length === 2 ? `${t}, soprattutto ${wdName(top[0].i)} e ${wdName(top[1].i)}` : top.length ? `${t}, soprattutto ${wdName(top[0].i)}` : t;
+}
+function r9Months(R){
+  const o = {}; R.days.forEach((x, i) => { const k = mk(x.d), r = o[k] = o[k] || { m: k, inn: 0, fix: 0, use: 0 }; for (const e of x.ev) if (e.amount > 0) r.inn += e.amount; else if (e.usual) r.use -= e.amount; else r.fix -= e.amount; r.use += x.use; r.bal = x.bal; r.d = x.d; });
+  const l = Object.values(o), end = r9End(R).d; return l.map((r, i) => ({ ...r, note: !i && !today().endsWith("-01") ? "da oggi" : r.d === end && Number(end.slice(8)) < dimOf(r.m) ? `fino al ${dShort(end)}` : "" }));
+}
+let R9S = {};
+function r9Sheet(){
+  const R = radar90(), H = R.H, L = lookBack(), end = r9End(R), y = document.querySelector(".sheet")?.scrollTop || 0; let mo = "", rows = "";
   R.days.forEach((x, i) => { if (!x.ev.length && i) return; if (mk(x.d) !== mo){ mo = mk(x.d); rows += `<tr class="r9-m"><th colspan="3">${esc(monthLabel(mo))}</th></tr>`; }
-    rows += `<tr><td>${esc(dayLong(x.d))}</td><td>${x.ev.length ? x.ev.map(e => `${esc(e.name)} <b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : "−"}${money(Math.abs(e.amount))}</b>`).join("<br>") : "Saldo adesso"}</td><td class="n ${x.bal < R.floor ? "down" : ""}">${money(x.bal)}</td></tr>`; });
+    rows += `<tr><td>${esc(dayLong(x.d))}</td><td>${x.ev.length ? x.ev.map(e => `${esc(e.name)} <b class="${e.amount > 0 ? "up" : ""}">${e.amount > 0 ? "+" : "−"}${(e.usual || e.pay ? moneyR : money)(Math.abs(e.amount))}</b>`).join("<br>") : "Saldo adesso"}</td><td class="n ${x.bal < R.floor ? "down" : ""}">${money(x.bal)}</td></tr>`; });
+  const shown = R9S.all ? H.rows : H.rows.slice(0, 6), ago = yearAgo(addDays(today(), 1), end.d).slice(0, 5), ed = canEdit();
   openSheet(`<h2>Prossimi 90 giorni</h2><p class="muted" style="margin-top:-6px">${esc(r9Verdict(R))} ${R.below ? r9Fix(R) : ""}</p>${r9Chart(R, 210)}
-    <p class="muted small">Calcolato con ${R.sal ? `le tue entrate (${esc(pays().filter(payAmt).map(p => `${p.name}, circa ${moneyR(payAmt(p))}`).join("; "))}), ` : ""}i pagamenti programmati, le spese che si ripetono nel tuo storico e circa ${money(R.pace)} al giorno per tutto il resto, la tua media degli ultimi mesi.</p>
-    <table class="ptable r9-t"><colgroup><col><col><col></colgroup><tbody>${rows}</tbody></table>
-    <h3 style="margin-top:18px">Impostazioni</h3>
+    <div class="hb-e"><span>Probabile il ${esc(dShort(end.d))}</span><b class="${end.bal < R.floor ? "down" : ""}">circa ${moneyR(end.bal)}</b>${R.band ? `<p>${esc(moneyR(end.lo))} se spendi come nei tre mesi più cari dell’ultimo anno, ${esc(moneyR(end.hi))} come nei tre più economici.</p>` : ""}</div>
+    <h3 class="hb-h">Mese per mese</h3><table class="ptable hb-m"><thead><tr><th>Mese</th><th>Entrate</th><th>Fisse</th><th>Di solito</th><th>Restano</th></tr></thead><tbody>${r9Months(R).map(r => `<tr><td><b>${esc(monthLabel(r.m, true))}</b>${r.note ? `<span>${esc(r.note)}</span>` : ""}</td><td class="up">${r.inn ? moneyR(r.inn) : "–"}</td><td>${r.fix ? moneyR(r.fix) : "–"}</td><td>${r.use ? moneyR(r.use) : "–"}</td><td class="n ${r.bal < R.floor ? "down" : ""}">${moneyR(r.bal)}</td></tr>`).join("")}</tbody></table>
+    <h3 class="hb-h">Quanto spendi di solito</h3><div class="seg" role="group" aria-label="Quanto indietro guardare">${[3, 6, 12].map(n => `<button data-act="hbLook" data-v="${n}" aria-pressed="${n === L.n}" ${L.opts.includes(n) ? "" : "disabled"}>${n} mesi</button>`).join("")}</div>
+    <p class="muted small hb-n">${L.off == null ? `La media ${H.n === 1 ? `dell’ultimo mese` : `degli ultimi ${H.n} mesi`}. Migliora con ogni mese che registri.` : `${L.best === L.n ? "Il più preciso per te" : `${L.best} mesi sarebbero stati più precisi`}: negli ultimi tre mesi avrebbe sbagliato di circa ${moneyR(L.off)} al mese.`}</p>
+    <div class="list hb-l">${shown.map(r => `<button class="li" data-act="hbSee" data-id="${r.c.id}"><span class="grow1"><span class="t">${emo(r.c, true)}${esc(r.c.name)}</span><span class="s">${esc(hbSub(r))}</span></span><b>${moneyR(r.per)}</b></button>`).join("") || `<div class="li muted">Per ora nient’altro oltre agli addebiti ricorrenti.</div>`}
+      ${H.rows.length > 6 ? `<button class="li hb-a" data-act="hbAll">${R9S.all ? "Mostra meno" : `altre ${H.rows.length - 6}`}</button>` : ""}
+      ${H.q && H.q.once ? `<div class="li"><span class="grow1"><span class="t">Una tantum</span><span class="s">Spese grosse e insolite. Quanto pesano di solito, divise sui mesi.</span></span><b class="${H.once ? "" : "hb-off"}">${moneyR(H.q.once)}</b>${ed ? stSwitch(H.once, "hbOnce", "Conta le una tantum") : ""}</div>` : ""}
+      <div class="li hb-s"><span class="grow1"><span class="t">Al mese, oltre alle spese fisse</span></span><b>circa ${moneyR(H.per + H.once)}</b></div></div>
+    ${ago.length ? `<h3 class="hb-h">Un anno fa, di questi tempi</h3><p class="muted small hb-n">Non ancora conteggiate. Pianifica quelle che tornano, così non ti sorprendono.</p><div class="list hb-l">${ago.map(x => `<div class="li"><span class="grow1"><span class="t">${esc(x.name)}</span><span class="s">${esc(dateLabel(x.t.date))}, ${money(x.amount)}</span></span>${ed ? `<button class="btn sm" data-act="hbPlan" data-id="${esc(x.t.id)}">Pianifica</button><button class="btn sm ghost" data-act="hbNo" data-id="${esc(x.t.id)}">Non torna</button>` : ""}</div>`).join("")}</div>` : ""}
+    <details class="hb-d" data-k="day" ${R9S.day ? "open" : ""}><summary>Giorno per giorno</summary><table class="ptable r9-t"><colgroup><col><col><col></colgroup><tbody>${rows}</tbody></table><p class="muted small">Negli altri giorni, circa ${moneyR(R.pace)} al giorno di spesa abituale.</p></details>
+    <details class="hb-d" data-k="set" ${R9S.set ? "open" : ""}><summary>Conti e avviso</summary>
     <label class="f">Avvisami sotto<input id="r9-floor" inputmode="decimal" value="${plain(R.floor)}"></label>
-    <fieldset class="es-f"><legend>Conti da seguire</legend>${accts().filter(a => a.onBudget && !a.closed).map(a => `<label class="ck"><input type="checkbox" data-r9a="${a.id}" ${R.accts.includes(a) ? "checked" : ""}>${esc(a.name)}</label>`).join("")}</fieldset>
-    <div class="actions"><button class="btn" data-act="scAdd">Programma un pagamento</button><button class="btn primary" data-act="r9Save">Salva</button></div>`, null, { wide: true });
-};
+    <fieldset class="es-f"><legend>Conti da seguire</legend>${accts().filter(a => a.onBudget && !a.closed).map(a => `<label class="ck"><input type="checkbox" data-r9a="${a.id}" ${R.accts.includes(a) ? "checked" : ""}>${esc(a.name)}</label>`).join("")}</fieldset><button class="btn sm primary" data-act="r9Save">Salva</button></details>
+    <p class="muted small">Calcolato da ${R.sal ? `le tue entrate (${esc(pays().filter(payAmt).map(p => `${p.name}, circa ${moneyR(payAmt(p))}`).join("; "))}), ` : ""}pagamenti programmati, addebiti ricorrenti e quanto spendi di solito. È una stima, non una promessa.</p>
+    <div class="actions"><button class="btn" data-act="scAdd">Programma un pagamento</button><button class="btn primary" data-act="cancel">Fatto</button></div>`, el => { el.querySelectorAll("details.hb-d").forEach(d => d.addEventListener("toggle", () => { R9S[d.dataset.k] = d.open; })); }, { wide: true });
+  const sh = document.querySelector(".sheet"); if (sh && R9S.keep) sh.scrollTop = y; R9S.keep = 0;
+}
+V26.r9Open = () => { R9S = {}; r9Sheet(); };
+const hbAgain = () => { invalidate(); render(); R9S.keep = 1; r9Sheet(); };
+V26.hbLook = (id, v) => { S.meta.settings.look = Number(v); if (canEdit()) save("meta"); hbAgain(); };
+V26.hbOnce = () => { const s = S.meta.settings; if (s.noOnce) delete s.noOnce; else s.noOnce = true; save("meta"); hbAgain(); };
+V26.hbAll = () => { R9S.all = !R9S.all; R9S.keep = 1; r9Sheet(); };
+V26.hbSee = (id, v) => openCatTx(id, v ? [v] : pastMonths().slice(0, lookBack().n).map(x => x.m));
+V26.hbPlan = id => { const t = findTx(id)?.t, x = t && yearAgo(addDays(today(), 1), addDays(today(), 366)).find(q => q.t.id === id); if (x) openScheduleSheet(null, { name: x.name, amount: x.amount, cat: x.cat, freq: "year", date: x.d }); };
+V26.hbNo = id => { const f = findTx(id); if (!f) return; f.t.again = 0; save("tx-" + f.m); if (document.querySelector(".rp")) lrAgain(); else hbAgain(); };
 V26.r9Save = () => { const ids = [...document.querySelectorAll("[data-r9a]:checked")].map(x => x.dataset.r9a); if (!ids.length){ toast("Scegli almeno un conto"); return; } S.meta.settings.floor = Math.abs(parseAmount($("#r9-floor").value)); S.meta.settings.flowAcc = ids; save("meta"); invalidate(); closeSheet(); render(); toast("Salvato"); };
 V26.r9Pay = () => V26.pdOpen();
 
@@ -1746,7 +1850,7 @@ function todoList(){
   const risk = atRisk()[0]; if (risk && !B.overspent.includes(risk.c)) out.push({ i: "⏳", t: `${risk.c.name} finisce verso ${ART("il", dShort(risk.runOut))}`, s: `Restano ${money(Math.max(0, risk.av))}, a circa ${money(Math.round(risk.perDay))} al giorno`, b: "Aggiungi soldi", a: "ctxMove", id: risk.c.id });
   if (ed && !S.meta.settings.pays && !["varies", "last"].includes(S.meta.settings.kind) && R.known && pays().length) out.push({ i: "🗓️", t: "Quando arriva lo stipendio, e quanto?", s: `Phoenix stima: ${moneyR(payAmt(pays()[0]))}, ${payOrd(pays()[0].days[0])}`, b: "Imposta", a: "pdEdit", id: "guess" });
   if (!pay && ed && B.rta >= 2000 && !ahead()) out.push({ i: "💶", t: `${money(B.rta)} ancora da pianificare`, s: "Dividili tra bollette, quotidiano e obiettivi", b: "Pianifica", a: "ppOpen" });
-  const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && !hid.has(r.key) && daysBetween(r.last, today()) <= 35)[0]; if (rise) out.push({ i: "🔺", t: `${rise.name} costa ${money(rise.rise)} in più`, s: `Ora ${money(rise.yearly)} all’anno`, b: "Vedi", a: "openSubs" });
+  const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && r.cadence !== "week" && !hid.has(r.key) && daysBetween(r.last, today()) <= 35)[0]; if (rise) out.push({ i: "🔺", t: `${rise.name} costa ${money(rise.rise)} in più`, s: `Ora ${money(rise.yearly)} all’anno`, b: "Vedi", a: "openSubs" });
   const st = S.meta.settings, m0 = curMonth(); if (ed && st.kind === "last" && !(st.until > today())) out.push({ i: "🎓", t: "Quando arrivano i prossimi soldi?", s: "Phoenix calcola poi quanto puoi spendere a settimana", b: "Imposta", a: "unOpen" });
   if (ed && st.taxMonths){ const mo = Number(m0.slice(5)), T = cats().filter(c => c.target?.type === "share"), have = T.reduce((t, c) => t + Math.max(0, B.rows[c.id].available), 0), paid = T.some(c => B.rows[c.id].activity < 0), now = st.taxMonths.includes(mo) && !paid, next = st.taxMonths.includes(mo % 12 + 1);
     if (T.length && (now || next)) out.push({ i: "🏛️", t: now ? "Questo mese si pagano le tasse" : "Il mese prossimo si pagano le tasse", s: `${money(have)} sono già da parte`, b: "Vedi", a: "tab", v: "budget", hot: now ? 1 : 0 }); }
@@ -1829,14 +1933,102 @@ function spendingBy(months){
   return Object.entries(o).map(([k, v]) => ({ id: k, name: cat(k).name, v })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
 }
 
+/* ================= reading a month (lr-): one-offs, what comes next, and what to do about it =================
+   The steps follow from this budget's own numbers: every one names an amount and what it's based on, and most can be done with one tap.
+   They're worked out new each time, so a step that's done disappears and the next one takes its place. */
+const PUT_ASIDE = /sav|invest|risparm|poupan/i;
+const putAside = c => PUT_ASIDE.test(c.name) || c.slow || c.once || ["balance", "bydate", "share"].includes(c.target?.type);
+const niceUp = c => { const s = c < 20000 ? 500 : 1000; return Math.ceil(c / s) * s; };
+const stepMonth = () => Number(today().slice(8)) < 20 ? curMonth() : addMonths(curMonth(), 1);            // late in the month, the next one is what can still be planned
+const plainMonths = () => cached("tracked", () => new Set(fullMonths(36)));
+/* what each category cost in a stretch of days, without one-offs: { cat: { v, n } } */
+function usualBy(from, to){ return cached("ub" + from + to, () => { const o = {}; for (const t of spendTx()) if (t.date >= from && t.date <= to && !isOnce(t)){ const r = o[t.cat] = o[t.cat] || { v: 0, n: 0 }; r.v -= t.amount; if (t.amount < 0) r.n++; } return o; }); }
+const usualOf = m => usualBy(m + "-01", m + "-31"), sumV = o => Object.values(o).reduce((s, r) => s + r.v, 0);
+const oncesIn = (from, to) => spendTx().filter(t => t.date >= from && t.date <= to && t.amount < 0 && isOnce(t)).sort((a, b) => a.amount - b.amount);
+/* Costs of a month that aren't there every month: planned ones, and what happened a year ago. */
+function comingIn(m){ return cached("cm" + m, () => {
+  const a = m + "-01" < today() ? today() : m + "-01", b = `${m}-${pad(dimOf(m))}`, out = [], names = new Set(), B = budgetFor(m), put = x => { const k = normPayee(x.name); if (names.has(k)) return; names.add(k); out.push({ ...x, have: x.cat && B.rows[x.cat] ? Math.max(0, B.rows[x.cat].available) >= x.amount : false }); };
+  if (b < today()) return out;
+  for (const s of scList()) if (s.amount < 0 && !["week", "2w", "month"].includes(s.freq)) for (const d of scOccurrences(s, a, b)) put({ name: s.name, amount: -s.amount, cat: s.cat, d });
+  for (const r of rnList()) if (r.amount && r.every !== 1 && rnNext(r) >= a && rnNext(r) <= b) put({ name: r.name, amount: r.amount, d: rnNext(r) });
+  const hide = new Set(S.meta?.radarHide || []); for (const r of radar()) if (["quarter", "year"].includes(r.cadence) && !hide.has(r.key) && r.next >= a && r.next <= b) put({ name: r.name, amount: r.amount, cat: r.cat, d: r.next });
+  for (const x of yearAgo(a, b)) put({ name: x.name, amount: x.amount, cat: x.cat, d: x.d, ago: x.t.id, was: x.t.date });
+  return out.sort((x, y) => x.d.localeCompare(y.d)); }); }
+function monthSteps(m){ return cached("steps" + m, () => {
+  const nm = stepMonth(), have = plainMonths(), l4 = [0, 1, 2, 3].map(i => addMonths(m, -i)).filter(x => have.has(x)), prev = l4.slice(1), now = usualOf(m), out = [], done = new Set(), B = budgetFor(curMonth());
+  if (!l4.length || l4[0] !== m) return out;
+  const add = (w, x) => out.push({ w, ...x });
+  // 1. a usual month costs more than what comes in
+  if (l4.length >= 3){ const l3 = l4.slice(0, 3), inn = l3.reduce((s, x) => s + incomeBetween(x + "-01", x + "-31"), 0) / 3, cost = l3.reduce((s, x) => s + sumV(usualOf(x)), 0) / 3;
+    if (inn > 0 && cost > inn * 1.03 && cost - inn >= 2000){ const by = {}; l3.forEach(x => { for (const k in usualOf(x)) by[k] = (by[k] || 0) + usualOf(x)[k].v / 3; }); const cut = Object.keys(by).map(cat).filter(c => c && !isEss(c) && !putAside(c)).sort((a, b) => by[b.id] - by[a.id]).slice(0, 2);
+      add(100, { i: "⚖️", t: `Un mese normale costa ${moneyR(cost - inn)} più di quanto guadagni`, s: `Escono circa ${moneyR(cost)} ed entrano ${moneyR(inn)}, senza le una tantum.${cut.length ? ` C’è più margine in ${cut.map(c => `${c.name} (${moneyR(by[c.id])})`).join(say(" e "))}.` : ""}`, why: "Una volta va bene, se i soldi erano da parte. Ogni mese vuol dire che il piano è più grande delle entrate.", b: "Provalo", a: "lrCut", id: cut[0]?.id || "" }); } }
+  // 2. an amount that is always missed, and 3. one that is never used up
+  for (const c of cats()){ if (c.hidden || c.ccAccount || c.owed || c.year || putAside(c)) continue;
+    const set = ["monthly", "setaside"].includes(c.target?.type) ? c.target.amount : 0, l = l4.filter(x => S.assign[x]).map(x => ({ sp: usualOf(x)[c.id]?.v || 0, as: S.assign[x][c.id] || 0 })); if (l.length < 3 || !l[0].sp) continue;
+    const plan = set || Math.round(median(l.map(y => y.as))), over = l.filter(y => y.sp > (set || y.as) + 200).length, need = l.slice(0, 3).reduce((s, y) => s + y.sp, 0) / 3; if (!plan) continue;
+    if (over >= 2 && l[0].sp > plan + 200 && need >= plan * 1.08){ const v = niceUp(need), times = Math.round(l4.slice(0, 3).reduce((s, x) => s + (usualOf(x)[c.id]?.n || 0), 0) / Math.min(3, l4.length)), n0 = Math.floor(plan / (need / Math.max(1, times))), fit = !isEss(c) && times >= 3 && n0 >= 1 && n0 < times ? n0 : 0; done.add(c.id); add(80 + Math.min(9, (v - plan) / 5000), { i: "🎚️", up: v - plan, t: `${c.name}: metti ${moneyR(v)}, non ${moneyR(plan)}`, s: `${over === l.length ? `Ha sforato in tutti gli ultimi ${l.length} mesi` : `Ha sforato in ${over} degli ultimi ${l.length} mesi`} e costa circa ${moneyR(need)}.${fit ? ` ${moneyR(plan)} sono circa ${fit} ${fit === 1 ? `acquisto` : `acquisti`} al mese, e ne fai ${times}.` : ""}`, why: fit ? "Vanno bene entrambe le strade, basta scegliere: metti quanto serve davvero e abbassa qualcos’altro, oppure compra meno spesso. Un importo che sfori ogni mese non aiuta in nessun caso." : "Un importo che sfori ogni mese non ti aiuta a decidere. Metti quanto serve davvero e abbassa qualcos’altro.", b: `Metti ${moneyR(v)}`, a: "lrSet", id: c.id, v: String(v) }); }
+    else { const top = Math.max(...l.slice(0, 3).map(y => y.sp)), v = niceUp(top); if (l.slice(0, 3).every(y => y.sp > 0 && y.sp <= plan * .85) && plan - v >= 1000){ done.add(c.id); add(40, { i: "🪙", free: plan - v, t: `${c.name}: bastano ${moneyR(v)}`, s: `Metti da parte ${moneyR(plan)} e in tre mesi non hai mai usato più di ${moneyR(top)}. Così liberi ${moneyR(plan - v)} al mese.`, why: "I soldi che avanzano sempre servono di più altrove.", b: `Metti ${moneyR(v)}`, a: "lrSet", id: c.id, v: String(v) }); } }
+  }
+  const free = out.filter(x => x.free).sort((a, b) => b.free - a.free)[0]; if (free && out.some(x => x.up)) free.w = 79;           // where the raise can come from, right after it
+  // 4. extra costs on their way
+  const come = comingIn(nm).filter(x => !x.have), sure = come.filter(x => !x.ago); if (come.length){ const l = sure.length ? sure : come, sum = l.reduce((s, x) => s + x.amount, 0);
+    if (sum >= 2000) add(sure.length ? 90 : 60, { i: "📅", t: sure.length ? `Tieni da parte ${moneyR(sum)} per ${monthOnly(nm)}` : `${cap(monthOnly(nm))} può portare ${moneyR(sum)} di spese extra`, s: l.slice(0, 3).map(x => `${x.name} ${moneyR(x.amount)}${x.ago ? "" : `, ${dShort(x.d)}`}`).join("; ") + (sure.length ? "." : say(", come un anno fa.")), why: "Le spese che arrivano una volta l’anno sono quelle che rompono un piano. Metti via i soldi prima di distribuire il resto.", b: l.length === 1 ? "Vedi" : "Vedi", a: "lrComing", v: nm }); }
+  // 5. one thing that cost clearly more than usual
+  if (prev.length >= 2){ const u = {}; prev.forEach(x => { for (const k in usualOf(x)){ const r = u[k] = u[k] || { v: 0, n: 0 }; r.v += usualOf(x)[k].v / prev.length; r.n += usualOf(x)[k].n / prev.length; } });
+    const x = Object.keys(now).map(k => ({ c: cat(k), v: now[k].v, n: now[k].n, u: u[k]?.v || 0, un: u[k]?.n || 0 })).filter(x => x.c && !putAside(x.c) && !done.has(x.c.id) && !x.c.year && !(x.c.target?.at > m + "-31") && x.u > 0 && x.un >= 1.5 && x.v - x.u >= Math.max(2000, x.u * .25)).sort((a, b) => (b.v - b.u) - (a.v - a.u))[0];
+    if (x){ const n0 = Math.round(x.un), often = x.n - n0 >= 2 && x.n >= x.un * 1.3, each = x.v / x.n; add(70, { i: "🔎", t: often ? `${x.c.name}: ${x.n} volte invece di ${n0}` : `${x.c.name}: ${moneyR(x.v - x.u)} in più del solito`,
+      s: often ? `Sono ${moneyR(x.v - x.u)} in più del solito. Tornando a ${n0} volte, a circa ${moneyR(each)} l’una, costa di nuovo ${moneyR(each * n0)}.` : `Circa ${moneyR(each)} ogni volta invece di ${moneyR(x.u / x.un)}. Con un limite di ${moneyR(x.u / 4.35)} a settimana torna normale.`,
+      why: often ? "È più facile cambiare quante volte che quanto: scegli in quali giorni farlo e salta gli altri." : "Guarda i due o tre più grossi. Di solito la differenza è tutta lì.", b: "Vedi", a: "hbSee", id: x.c.id, v: m }); } }
+  // 6. one-offs keep coming: a pot for them
+  const q = quarters(), jar = cats().find(c => c.once && !c.hidden), l12 = oncesIn(addDays(today(), -365), today()).length; if (q && q.once >= 1000 && !(jar && (jar.target?.amount || 0) >= q.once * .8)){ const v = niceUp(q.once);
+    add(oncesIn(m + "-01", m + "-31").length ? 75 : 50, { i: "🧰", t: `Metti da parte ${moneyR(v)} al mese per le una tantum`, s: `Nell’ultimo anno ne hai avute ${l12}. Sono circa ${moneyR(q.once)} al mese.`, why: "Non puoi sapere quale sarà la prossima, solo che ci sarà. Con dei soldi pronti, un telefono rotto è una seccatura e non un problema.", b: `Metti da parte ${moneyR(v)}`, a: "lrPot", v: String(v) }); }
+  // 7. a price that went up, 8. money without a job
+  const hid = new Set(S.meta?.radarHide || []), rise = radar().filter(r => r.rise && r.cadence !== "week" && !hid.has(r.key) && mk(r.last) >= m).sort((a, b) => b.rise - a.rise)[0]; if (rise) add(35, { i: "🔺", t: `${rise.name} costa ${money(rise.rise)} in più`, s: `Ora sono ${moneyR(rise.yearly)} l’anno. Tienilo, cambia piano o disdici.`, why: "I piccoli aumenti su cose che quasi non noti si sommano.", b: "Vedi", a: "openSubs" });
+  if (B.rta >= 2000 && !ahead()) add(30, { i: "💶", t: `${money(B.rta)} senza uno scopo`, s: "Dividili tra bollette, vita quotidiana e obiettivi.", why: "I soldi senza uno scopo si spendono senza accorgersene.", b: "Pianifica", a: "ppOpen" });
+  return out.sort((a, b) => b.w - a.w); }); }
+/* For a week: what runs out first, and where the money can come from. */
+function weekSteps(){ return cached("wsteps", () => {
+  const td = today(), end = `${curMonth()}-${pad(dimOf(curMonth()))}`, left = daysBetween(td, end) + 1, B = budgetFor(curMonth()), risk = atRisk(), span = daysBetween(addMonths(curMonth(), -3) + "-01", curMonth() + "-01"), pace = spendByCatBetween(addMonths(curMonth(), -3) + "-01", addDays(curMonth() + "-01", -1));
+  const spare = everydayCats().filter(c => !risk.some(r => r.c === c)).map(c => ({ c, v: (B.rows[c.id]?.available || 0) - (pace[c.id] || 0) / span * left })).filter(x => x.v >= 500).sort((a, b) => b.v - a.v);
+  let used = 0; return risk.slice(0, 2).map(r => { const need = r.perDay * left - r.av, from = spare.find(x => x.v >= Math.min(need, 1000)) || (B.rta - used >= need ? { c: { id: "rta" }, v: B.rta - used } : null), v = from ? Math.min(Math.ceil(need / 500) * 500, Math.floor(from.v / 100) * 100) : 0; if (from?.c.id === "rta") used += v; else if (from) from.v -= v;
+    return { i: "⏳", t: r.av <= 0 ? `${r.c.name}: soldi finiti` : `${r.c.name} finisce verso ${ART("il", dShort(r.runOut))}`, s: `${r.av > 0 ? `${money(r.av)} per ${left} ${left === 1 ? `giorno` : `giorni`} fanno ${money(Math.floor(r.av / left))} al giorno; di solito ne spendi ${money(Math.round(r.perDay))}.` : `Di solito spendi ${money(Math.round(r.perDay))} al giorno, e ${left === 1 ? `manca` : `mancano`} ${left} ${left === 1 ? `giorno` : `giorni`}.`}${!from ? "" : from.c.id === "rta" ? ` ${money(B.rta)} ancora da pianificare.` : ` ${from.c.name} può cedere ${moneyR(v)}.`}`,
+      why: from ? "Spostare soldi di proposito non è sforare. Scoprirlo a fine mese sì." : "Nessun’altra categoria ha soldi da cedere: questi devono bastare.", ...(from ? { b: from.c.id === "rta" ? `Aggiungi ${moneyR(v)}` : `Sposta ${moneyR(v)}`, a: "lrMove", id: r.c.id, v: `${from.c.id}|${v}` } : { b: "Vedi", a: "hbSee", id: r.c.id, v: curMonth() }) }; }); }); }
+const letterSteps = (kind, P) => kind === "weekly" ? weekSteps() : monthSteps(mk(P.to)).slice(0, 3);
+/* One thing that went well: the biggest drop against usual that isn't savings, or money kept. */
+function wentWell(L, steps){ const d = L.moves.filter(x => !steps.some(s => s.id === x.c.id) && x.d <= -1500 && x.usual > 0 && !putAside(x.c)).sort((a, b) => a.d - b.d)[0];
+  return d ? `${d.c.name}: ${moneyR(-d.d)} in meno del solito.` : L.kind !== "weekly" && L.income > L.spent ? `Hai tenuto ${moneyR(L.income - L.spent)} di quello che è entrato.` : ""; }
+/* What the numbers of this letter teach, in one or two sentences. Always about what happened here. */
+function letterLesson(L){
+  if (L.kind === "weekly") return L.usual && L.pct > 8 ? "Una settimana cara dice poco. Se lo sono tre di fila, l’importo del mese è troppo basso o qualcosa è cambiato." : "";
+  const kept = L.income - L.spent;
+  if (L.once && L.baseUsual) return L.base <= L.baseUsual * 1.08 ? "Non è stato un brutto mese. È arrivata una spesa grossa, il resto era come sempre. Giudicati sul numero senza una tantum, e metti via qualcosa ogni mese per la prossima." : "Due cose insieme: una spesa una tantum e un mese già più caro. La una tantum è passata. Il resto è ciò che puoi cambiare.";
+  if (L.income && kept < 0) return "È uscito più di quanto è entrato, e non per una spesa una tantum. Una volta va bene, se i soldi erano da parte. Se il prossimo mese è uguale, il piano è più grande delle entrate.";
+  if (L.usual && L.pct > 8) return "Un mese caro è normale. Guarda quale categoria l’ha fatto salire, non il totale: il totale non ti dice cosa cambiare.";
+  if (L.income && kept > 0) return "Il numero da guardare è quanto tieni, più di quanto spendi. Decidi a cosa serve prima che inizi il nuovo mese, o se ne va da solo.";
+  return "Dopo tre mesi Phoenix sa cosa è normale per te, e questa lettera diventa più precisa.";
+}
+const stepRow = (x, ed) => `<div class="lr-i"><span class="nx-e" aria-hidden="true">${x.i}</span><div class="lr-t"><b>${esc(x.t)}</b><span>${esc(x.s)}</span><em>${esc(x.why)}</em>${x.b && (ed || ["hbSee", "openSubs", "lrComing", "lrCut"].includes(x.a)) ? `<button class="btn sm" data-act="${x.a}"${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.v ? ` data-v="${esc(x.v)}"` : ""}>${esc(x.b)}</button>` : ""}</div></div>`;
+let LR = null;                                                                          // the letter that's open, to draw it again after a step
+function lrAgain(){ invalidate(); render(); if (!LR) return; const y = document.querySelector(".sheet")?.scrollTop || 0; openLetter(LR.kind, LR.back); const s = document.querySelector(".sheet"); if (s) s.scrollTop = y; }
+V26.lrSet = (id, v) => { const c = cat(id); if (!c || !canEdit()) return; c.target = { ...(["monthly", "setaside"].includes(c.target?.type) ? c.target : { type: "monthly" }), amount: Number(v), at: today() }; save("meta"); lrAgain(); commit(`${c.name}: ${moneyR(Number(v))} al mese`); };
+V26.lrMove = (id, v) => { const [from, a] = v.split("|"); if (!cat(id) || from !== "rta" && !cat(from) || !canEdit()) return; moveBetween(curMonth(), from, id, Number(a), "cover"); lrAgain(); commit(`Spostati ${moneyR(Number(a))} in ${cat(id).name}`); };
+V26.lrPot = (id, v) => { if (!canEdit()) return; let c = cats().find(c => c.once && !c.hidden);
+  if (!c){ let g = groups().find(x => !x.sys && /goal|saving|obiettiv|risparm|meta/i.test(x.name)) || groups().find(x => !x.sys); if (!g){ g = { id: newId(), name: say("Obiettivi") }; S.meta.groups.push(g); } c = { id: newId(), group: g.id, name: say("Una tantum"), emoji: "🧰", once: 1 }; S.meta.cats.push(c); }
+  c.target = { type: "setaside", amount: Number(v) }; save("meta"); lrAgain(); commit("Le una tantum ora hanno il loro posto nel budget"); };
+V26.lrOnce = id => { const [i, leg] = id.split("|"), f = findTx(i), t = f && legs(f.t).find(x => (x.leg || 0) === Number(leg)); if (!t || !canEdit()) return; f.t.once = isOnce(t) ? 0 : 1; save("tx-" + f.m); lrAgain(); };
+V26.lrCut = id => { closeSheet(); S.report = "fc"; go("reports"); setTimeout(() => wiSheet({ type: "spend", from: addMonths(curMonth(), 1), months: null, unit: "pct", pct: -15, cat: id }), 260); };
+V26.lrComing = (id, v) => { const l = comingIn(v), ed = canEdit(), e = document.querySelector(".lr-c"); if (e){ e.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+  openSheet(`<h2>In arrivo ${ART("a", esc(monthOnly(v)))}</h2>${comingList(l, ed)}<div class="actions"><button class="btn primary" data-act="cancel">Chiudi</button></div>`); };
+const comingList = (l, ed) => `<div class="list hb-l">${l.map(x => `<div class="li"><span class="grow1"><span class="t">${esc(x.name)}</span><span class="s">${x.ago ? `Un anno fa, il ${esc(dShort(x.was))}` : esc(dayLong(x.d))}${x.have ? ", i soldi ci sono" : ""}</span></span><b>${moneyR(x.amount)}</b>${x.ago && ed ? `<span class="hb-b"><button class="btn sm" data-act="hbPlan" data-id="${esc(x.ago)}">Pianifica</button><button class="btn sm ghost" data-act="hbNo" data-id="${esc(x.ago)}">Non torna</button></span>` : ""}</div>`).join("")}</div>`;
+
 /* ================= v2.6: the letter as a 20-second story (st-) ================= */
 let ST = null;
 const safeTxt = (s, pre) => s.perDay == null ? "" : s.perDay < 100 ? `<p>Fino ${payEnds() ? `a fine mese` : `allo stipendio`} non restano soldi per le spese quotidiane.</p>` : `<p>${pre} <b>${money(s.perDay)}</b> al giorno.</p>`;
 function storySlides(kind, back = 0){
   const L = buildLetter(kind, back), P = L.P, N = PW[kind], out = [], ab = Math.abs(L.pct ?? 0);
-  const word = L.pct == null || !L.usual ? N.your : ab <= 8 ? N.normal : L.pct > 0 ? (ab > 40 ? N.dear : N.more) : ab > 40 ? N.least : N.less;
-  const d = L.spent - L.usual, mx = Math.max(L.spent, L.usual, 1);
-  out.push(`<p class="st-k">${esc(L.label)}</p><h2>${word}</h2><div class="st-n" data-to="${L.spent}">${money(L.spent)}</div><p>${kind === "weekly" ? "per le cose di tutti i giorni" : "spesi in tutto"}${L.usual ? `, ${ab <= 8 ? "circa quanto spendi di solito" : `<b>${money(Math.abs(d))} ${d > 0 ? `in più` : `in meno`}</b> del solito`}` : ""}.</p>
+  const steps = back ? [] : letterSteps(kind, P), nm = stepMonth(), word = L.pct == null || !L.usual ? N.your : ab <= 8 ? N.normal : L.pct > 0 ? (ab > 40 ? N.dear : N.more) : ab > 40 ? N.least : N.less;
+  const d = L.once ? L.base - L.baseUsual : L.spent - L.usual, mx = Math.max(L.spent, L.usual, 1);
+  out.push(`<p class="st-k">${esc(L.label)}</p><h2>${word}</h2><div class="st-n" data-to="${L.spent}">${money(L.spent)}</div><p>${kind === "weekly" ? "per le cose di tutti i giorni" : "spesi in tutto"}${L.once ? `. <b>${money(L.once)}</b> erano una tantum. Senza, ${ab <= 8 ? "è quanto spendi di solito" : `sono <b>${money(Math.abs(d))} ${d > 0 ? "più" : "meno"}</b> del solito`}` : L.usual ? `, ${ab <= 8 ? "circa quanto spendi di solito" : `<b>${money(Math.abs(d))} ${d > 0 ? `in più` : `in meno`}</b> del solito`}` : ""}.</p>
     ${L.usual ? `<div class="st-bars"><div><i style="--w:${(L.spent / mx * 100).toFixed(0)}%"></i><span>${N.This}</span></div><div class="dim"><i style="--w:${(L.usual / mx * 100).toFixed(0)}%"></i><span>Di solito</span></div></div>` : ""}`);
   const put = /sav|invest|risparm|poupan/i, mv = L.moves.filter(x => x.usual > 0 && !put.test(x.c.name) && Math.abs(x.d) >= 800)[0];
   if (mv){ const p = Math.round(mv.d / mv.usual * 100), m2 = Math.max(mv.now, mv.usual);
@@ -1847,12 +2039,13 @@ function storySlides(kind, back = 0){
     if (kind === "weekly"){
       const v = Array.from({ length: 7 }, (_, i) => { const x = addDays(P.from, i); return { d: x, v: Math.max(0, spendBetween(x, x)) }; }), top = v.reduce((a, b) => b.v > a.v ? b : a), big = l.filter(t => t.date === top.d).sort((a, b) => a.amount - b.amount)[0], free = v.filter(x => !x.v).length;
       if (top.v) out.push(`<h2>Il giorno più caro: ${new Date(top.d + "T12:00:00").toLocaleDateString(locale(), { weekday: "long" })}.</h2><div class="st-days">${v.map(x => `<div class="${x === top ? "on" : ""}"><i style="--h:${(x.v / top.v * 100).toFixed(0)}%"></i><span>${new Date(x.d + "T12:00:00").toLocaleDateString(locale(), { weekday: "narrow" })}</span></div>`).join("")}</div><p>${money(top.v)} in quel giorno${big ? `, soprattutto ${esc(big.payee || cat(big.cat)?.name || "")}` : ""}.${free ? ` ${free} ${free === 1 ? `giorno` : `giorni`} senza spendere niente.` : ""}</p>`);
-    } else { const big = l.sort((a, b) => a.amount - b.amount).slice(0, 3); out.push(`<h2>I tre più grandi.</h2><ol class="st-l">${big.map(t => `<li><span>${esc(t.payee || cat(t.cat)?.name || "")}</span><b>${money(-t.amount)}</b></li>`).join("")}</ol>`); }
+    } else { const big = L.once ? L.lone.slice(0, 4) : l.sort((a, b) => a.amount - b.amount).slice(0, 3); out.push(`<h2>${L.once ? big.length === 1 ? "La una tantum." : "Le una tantum." : "I tre più grandi."}</h2><ol class="st-l">${big.map(t => `<li><span>${esc(t.payee || cat(t.cat)?.name || "")}</span><b>${money(-t.amount)}</b></li>`).join("")}</ol>${L.once ? `<p>${big.length === 1 ? "Non dice come vivi." : "Non dicono come vivi."} Il resto sì.</p>` : ""}`); }
   }
   if (kind === "weekly" && !back){ const up = expectedAll(today(), addDays(today(), 6)).filter(x => !x.inflow), s = safeToSpend();
     out.push(up.length ? `<h2>${up.length === 1 ? "Un pagamento" : `${up.length} pagamenti`} questa settimana.</h2><ol class="st-l">${up.slice(0, 5).map(x => `<li><span>${esc(x.name)}<small>${esc(dayLong(x.next))}</small></span><b>${money(x.amount)}</b></li>`).join("")}</ol>${safeTxt(s, "Seguendo il piano, puoi spendere circa")}` : `<h2>Una settimana tranquilla in arrivo.</h2><p>Nessun pagamento regolare nei prossimi sette giorni.</p>${safeTxt(s, "Puoi spendere circa")}`); }
   else if (kind !== "weekly" && L.income){ const k = L.income - L.spent; out.push(`<h2>${k >= 0 ? `Hai messo da parte` : `Hai usato in più`}</h2><div class="st-n" data-to="${Math.abs(k)}">${money(Math.abs(k))}</div><p>Entrati ${money(L.income)}, usciti ${money(L.spent)}.${k > 0 ? ` È ${ART("il", Math.round(k / L.income * 100))}% di quello che hai guadagnato.` : ""}</p>`); }
-  if (!back){ const t = todoList().filter(x => x.a !== "adOpen")[0];
+  if (!back && steps.length) out.push(`<h2>${kind === "weekly" ? "Cosa fare." : `Per ${esc(monthOnly(nm))}.`}</h2><ol class="st-l st-s">${steps.map(x => `<li><span>${esc(x.t)}<small>${esc(x.s)}</small></span></li>`).join("")}</ol><button class="btn st-go" data-act="stReport">Fallo ora</button>`);
+  else if (!back){ const t = todoList().filter(x => x.a !== "adOpen")[0];
     out.push(t ? `<h2>Una cosa da fare.</h2><p class="st-big">${esc(t.t)}.</p><p>${esc(t.s)}.</p><button class="btn st-go" data-act="stDo" data-v="${t.a}|${esc(t.id || "")}|${t.v || ""}">${t.b}</button>` : `<h2>Niente da fare.</h2><p class="st-big">Le bollette sono coperte, nessuna categoria è oltre il budget.</p><p>${N.bye}</p>`); }
   return { L, out };
 }

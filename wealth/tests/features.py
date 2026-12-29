@@ -161,7 +161,7 @@ async def main():
         check("a refund goes back to its category and stops being income", await pg.evaluate("budgetFor(curMonth()).income") == inc0 - 4990 and await pg.evaluate("cat(allTx().find(t => t.payee === 'Decathlon' && t.amount > 0).cat).name") == "Shopping")
         n0 = await pg.evaluate("allTx().length"); await pg.click('[data-act="tdDel"]'); await pg.wait_for_timeout(200); check("the duplicate can be deleted", await pg.evaluate("allTx().length") == n0 - 1 and await pg.evaluate("tidyList().length") == 0)
         # 90 days
-        r = await pg.evaluate("(() => { const R = radar90(); return [R.days.length, R.days[0].bal === R.start + R.days[0].ev.reduce((s, e) => s + e.amount, 0), R.sal.amount, R.sal.day, R.days.filter(d => d.ev.some(e => e.pay)).length, R.days.every((d, i) => !i || d.bal === R.days[i-1].bal + d.ev.reduce((s, e) => s + e.amount, 0) - R.pace), !!R.below] })()")
+        r = await pg.evaluate("(() => { const R = radar90(); return [R.days.length, R.days[0].bal === R.start + R.days[0].ev.reduce((s, e) => s + e.amount, 0), R.sal.amount, R.sal.day, R.days.filter(d => d.ev.some(e => e.pay)).length, R.days.every((d, i) => !i || d.bal === R.days[i-1].bal + d.ev.reduce((s, e) => s + e.amount, 0) - d.use), !!R.below] })()")
         check("90 days: starts from today's balance, finds the salary, adds up day by day", r[0] == 91 and r[1] and r[2] == 285000 and r[3] == 1 and r[4] == 3 and r[5] and not r[6], str(r))
         r = await pg.evaluate("(() => { S.meta.scheduled = [{ id: 'big', name: 'Roof', amount: -radar90().days.find(d => d.d === addDays(today(), 5)).bal - 100000, cat: cats()[1].id, account: accts()[0].id, freq: 'once', start: addDays(today(), 5), auto: false }]; invalidate(); render(); const R = radar90(); return [R.below && R.below.d === addDays(today(), 5), document.querySelector('.r9').innerText.includes('You may drop below'), document.querySelector('.r9').innerText.includes('from Savings'), todoList()[0].a] })()")
         check("90 days warns, says when, and where the money could come from", r == [True, True, True, "r9Open"], str(r))
@@ -186,7 +186,7 @@ async def main():
         # the story
         await pg.evaluate("go('overview'); openStory('weekly')"); await pg.wait_for_timeout(300); n = await pg.locator(".st-p i").count(); check("the letter opens as a story", 4 <= n <= 6, str(n))
         for _ in range(n - 1): await pg.click(".st-next")
-        check("it ends with one thing to do", "One thing to do" in await pg.inner_text(".st-c") or "Nothing to do" in await pg.inner_text(".st-c")); await pg.keyboard.press("Escape"); check("Escape closes it", await pg.locator(".st").count() == 0)
+        t9 = await pg.inner_text(".st-c"); check("it ends with what to do", any(x in t9 for x in ("What to do.", "One thing to do", "Nothing to do"))); await pg.keyboard.press("Escape"); check("Escape closes it", await pg.locator(".st").count() == 0)
         for k in ["monthly", "quarterly"]: await pg.evaluate(f"openStory('{k}')"); await pg.wait_for_timeout(100); await pg.keyboard.press("Escape")
         await pg.evaluate("location.hash = 'story-weekly'"); await pg.reload(); await pg.wait_for_timeout(700); check("a tapped notice opens the story", await pg.locator(".st").count() == 1); await pg.keyboard.press("Escape")
         # 8-9 shared plan: feed and split
