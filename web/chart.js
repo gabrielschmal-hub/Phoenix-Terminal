@@ -25,10 +25,10 @@ function atrWilder(b,n){if(b.length<n+1)return null;let a=0;for(let i=1;i<=n;i++
 /* strikes gathered on round prices. One that lies exactly between two rows counts half in each, so a row never leans to one side */
 const niceStep=m=>[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2500,5000].find(s=>s>=m*.999)||m;
 function binStrikes(rows,step){ const by={}, add=(k,r,w)=>{ const o=by[k]=by[k]||{K:+(k*step).toFixed(2),c:0,p:0}; o.c+=r.c*w; o.p+=r.p*w; }; for(const r of rows){ const q=r.K/step, l=Math.floor(q+1e-9), d=q-l; if(Math.abs(d-.5)<1e-6){ add(l,r,.5); add(l+1,r,.5); } else add(d<.5?l:l+1,r,1); } return Object.values(by).sort((a,b)=>a.K-b.K); }
-/* the one step per stock, for every place that draws gamma by strike: about 19 rows over four expected moves (at least 6%) either side of the price */
+/* the one step per stock, for every place that draws gamma by strike: about 20 rows over four expected moves (at least 6%) either side of the price */
 const midGap=rows=>{ const ks=rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b); return d.length?d[d.length>>1]:1; };
 const gexSpan=(spot,em)=>Math.max((+em||spot*.02)*4,spot*.06);
-function gexStep(rows,spot,em){ const h=gexSpan(spot,em); return niceStep(Math.max(2*h/19,midGap(rows.filter(r=>r.K>=spot-h&&r.K<=spot+h)),spot>=40?1:.5)); }
+function gexStep(rows,spot,em){ const h=gexSpan(spot,em); return niceStep(Math.max(2*h/21,midGap(rows.filter(r=>r.K>=spot-h&&r.K<=spot+h)),spot>=40?1:.5)); }
 window.PXStrikes={niceStep,binStrikes,gexSpan,gexStep};
 window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
 

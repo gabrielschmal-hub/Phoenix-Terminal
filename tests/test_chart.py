@@ -122,7 +122,14 @@ def test_gamma_rows_stand_on_round_prices_and_lose_nothing():
 def test_every_gamma_view_uses_the_same_step():
     i = CHART.index("const niceStep="); src = CHART[i:CHART.index("window.PXStrikes", i)]
     out = node(src + """const S=(a,z,g)=>{ const r=[]; for(let k=a;k<=z;k+=g) r.push({K:k,c:1,p:-1}); return r; };
-      console.log(JSON.stringify([gexStep(S(6600,8200,5),7400,44.5),gexStep(S(300,385,2.5),343.4,3.3),gexStep(S(925,1175,5),1051,14.3),gexStep(S(10,16,.5),12.98,.35),gexStep(S(500,900,5),729,10)]))""")
-    assert out == [50, 5, 10, 0.5, 5]
+      console.log(JSON.stringify([gexStep(S(6600,8200,5),7400,44.5),gexStep(S(300,385,2.5),343.4,3.3),gexStep(S(925,1175,5),1051,14.3),gexStep(S(10,16,.5),12.98,.35),gexStep(S(500,900,5),729,10),gexStep(S(655,795,2.5),727.25,11.99),gexStep(S(80,96,.5),87.7,4.44)]))""")
+    assert out == [50, 5, 10, 0.5, 5, 5, 2]
     html = (ROOT / "web/index.html").read_text(encoding="utf-8")
     assert html.count("PXStrikes.gexStep(") == 2 and "gexStep(g.rows" in CHART        # phone card, MME graph, panel beside the chart
+
+
+def test_a_stock_never_borrows_another_price():
+    """29 Dec 2026: META was drawn around a sample price of 612 and AXP around the stock before it."""
+    html = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert "S.spot = S.wl[sym]?.last || (OWN()?+(own().q[sym]||{}).last||0:" in html
+    assert "spot:+r0.spot||S.spot,label:" in html and "spot:S.spot||(S.wl[sym]||{}).last||d.spot" in html

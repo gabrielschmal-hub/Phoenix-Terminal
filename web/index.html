@@ -1917,7 +1917,9 @@ function sampleChain(){
 const TK_ALIAS={GOOGL:"GOOG",BK:"BNY"};   /* Google is always GOOG (22 Dec 2026); Bank of New York Mellon trades as BNY, filings still say BK */
 async function loadSymbol(sym){ sym=TK_ALIAS[sym]||sym;
   S.sym=sym; S.legs=[]; S.chain=[]; S.daily=[]; S.dayAll=[]; S.q={}; S.loading=true; S.chainNote="";
-  S.spot = S.wl[sym]?.last || SAMPLE[sym] || S.spot;
+  /* 29 Dec 2026: until this stock's own price is in, there is none (0). It used to be a sample price (META 612, SNDK 1300) or the price of the stock
+     you came from, and the gamma card, the flip message and the alerts took it for real: META showed one odd row and AXP no card at all */
+  S.spot = S.wl[sym]?.last || (OWN()?+(own().q[sym]||{}).last||0:SAMPLE[sym]||S.spot);
   renderAll(); renderFin(); renderSmart(); loadSymPx(sym); loadOptOne(sym); if(S.tab==="mme") renderMme(); if(S.tab==="research") renderResearch();
   if(!S.live&&OWN()){ S.exps=[]; S.chain=[]; S.daily=[]; S.loading=false; S.conid=null; setStockDefaults(); renderAll(); loadChart(); ownQuote(sym).then(()=>{ if(S.sym===sym){ renderAll(); loadGex(); } }); ownExps(sym); return; }
   if(!S.live){ S.exps=sampleExps(); pickExp(); S.chain=sampleChain(); S.daily=[]; S.loading=false; setStockDefaults(); buildStrategy(); renderAll(); loadChart(); return; }
@@ -2596,7 +2598,7 @@ async function ownFileLoad(sym){ let f=null;
 function prevWeekdayNY(){ const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})); for(let i=1;i<6;i++){ const t=new Date(n-i*864e5), w=t.getDay(); if(w&&w<6) return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); } return ""; }
 function barQuote(sym,f){ const d=f&&f.chart&&f.chart.daily, n=d&&d.c?d.c.length:0; if(n<2||!(+d.c[n-1]>0)) return null;
   return {ticker:sym,last:+d.c[n-1],prev_close:+d.c[n-2],chg_pct:+d.c[n-2]>0?(d.c[n-1]/d.c[n-2]-1)*100:null,quote_ts:d.d[n-1]+"T21:00:00Z",eod:true}; }
-async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=(r&&r[0])||barQuote(sym,await ownFile(sym)); if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts,every:q.every,eod:!!q.eod}; } } return q; }catch(e){ return null; } }
+async function ownQuote(sym,fresh){ try{ const r=await PXCore.get("quotes",[sym],{fresh:!!fresh}); const q=(r&&r[0])||barQuote(sym,await ownFile(sym)); if(q){ own().q[sym]=q; if(S.sym===sym&&+q.last>0){ S.spot=+q.last; S.wl[sym]={...(S.wl[sym]||{}),last:+q.last,pct:q.chg_pct!=null?+q.chg_pct:null,phx:true,at:q.quote_ts,every:q.every,eod:!!q.eod}; if(S.stock&&!(S.stock.lim>0)) setStockDefaults(); } } return q; }catch(e){ return null; } }
 function ownSeries(f,key){ const c=f&&f.chart&&f.chart[key]; if(!c||!c.d) return []; return c.d.map((d,i)=>({t:Date.parse(d+"T21:00:00Z"),o:+c.o[i],h:+c.h[i],l:+c.l[i],c:+c.c[i],v:+(c.v&&c.v[i])||0})).filter(b=>isFinite(b.t)&&isFinite(b.c)); }
 function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars; const qd=String(q.quote_ts||"").slice(0,10), last=bars[bars.length-1], ld=new Date(last.t).toISOString().slice(0,10), p=+q.last;
   if(weekly){ const sameWk=Date.parse(qd)-last.t<7*864e5; if(sameWk){ bars[bars.length-1]={...last,c:p,h:Math.max(last.h,p),l:Math.min(last.l,p)}; return bars; } }
@@ -2749,7 +2751,7 @@ async function gexLive(sym,src){
   return {rows,total,spot,label:"IBKR · "+exL,at:Date.now()}; }
 function gexPhx(sym,src){ const c=S.lv.calc[sym]||{}, prof=src==="calc"?c.profile:S.mme.prof[sym]; if(!prof||!prof.length) return null; const r0=(src==="calc"?c:lvOf(sym))||{};
   const rows=prof.map(p=>({K:+p.strike,c:(+p.call_gex_B||0)*1000,p:-Math.abs((+p.put_gex_B||0)*1000)})).filter(r=>isFinite(r.K)).sort((a,b)=>a.K-b.K);
-  return {rows,total:rows.reduce((a,r)=>a+r.c+r.p,0),spot:S.spot||+r0.spot,label:"All expiries · "+(src==="calc"?dShort(String(c.at||"").slice(0,10)):dShort(String(r0.asof||S.mme.date||"").slice(0,10))),at:Date.now()}; }
+  return {rows,total:rows.reduce((a,r)=>a+r.c+r.p,0),spot:+r0.spot||S.spot,label:"All expiries · "+(src==="calc"?dShort(String(c.at||"").slice(0,10)):dShort(String(r0.asof||S.mme.date||"").slice(0,10))),at:Date.now()}; }
 function loadGex(){ const sym=S.sym, src=gexSrcFor(sym), key=sym+":"+src, d=S.gex.data[key];
   loadLv(sym);
   if(src==="off"||!indState.gexbars) return updateGex();
@@ -3011,8 +3013,8 @@ function renderMme(){
   if(!base.length){ host.innerHTML=`<div class="panel"><div class="empty">${S.px.loading?"Reading the MME map…":"No MME map on file."}</div></div>`; return; }
   S.mme.sel=S.sym; const r=S.mme.rows[S.sym]?mmeRow(S.sym):null, n2=v=>v==null?"—":f2(+v), lv=v=>v==null?"—":(+v).toLocaleString("en-US",{maximumFractionDigits:+v>=1000?0:2});
   const note=r?S.mme.notes[r.ticker]:null;
-  const noteHTML=note&&note.text?`<div class="mm-note"><div><b class="h">What to know</b>${note.held?'<span class="nt-chip" style="color:var(--gold);border-color:var(--gold)">held</span>':""}${note.tag?`<span class="nt-chip">${esc(note.tag)}</span>`:""}</div>${esc(note.text)}${(note.events||[]).length||(note.news||[]).length?`<details class="nt-more"><summary>Events and news</summary><ul>${(note.events||[]).map(e=>`<li><b>${esc(e.date)}</b> ${esc(e.what)}</li>`).join("")}${(note.news||[]).map(n=>`<li><b>${esc(n.date)}</b> ${esc(n.fact)} <i class="mut">${esc(n.source||"")}</i></li>`).join("")}</ul></details>`:""}</div>`:`<div class="mm-note dim"><b class="h">What to know</b>No note for ${esc(r.ticker)} in this morning's brief.</div>`;
-  const graph=!r?`<div class="panel" style="padding:14px 16px"><b style="font:700 20px var(--serif)">${esc(S.sym)}</b><p class="mut" style="margin:6px 0 0;font-size:13.5px">${esc(S.sym)} isn't one of the ${base.length} names on Phoenix's MME map, so there are no dealer levels for it. Pick a name on the map below, or choose one from the list on the left.</p></div>`:`<div class="mme-graph"><div class="gh"><span class="tk" data-go="${esc(r.ticker)}">${esc(r.ticker)} <i class="mut" style="font-style:normal;font-size:13px">↗ chart</i></span>${r.live?`<span class="lv">live ${n2(r.spot)}</span>`:""}<span class="mm-badge ${esc(r.regime)}">${r.regime==="red"?"NEGATIVE":"POSITIVE"} GAMMA</span>${r.status?`<span class="st">${esc(r.status)}</span>`:""}</div>
+  const noteHTML=note&&note.text?`<div class="mm-note"><div><b class="h">What to know</b>${note.held?'<span class="nt-chip" style="color:var(--gold);border-color:var(--gold)">held</span>':""}${note.tag?`<span class="nt-chip">${esc(note.tag)}</span>`:""}</div>${esc(note.text)}${(note.events||[]).length||(note.news||[]).length?`<details class="nt-more"><summary>Events and news</summary><ul>${(note.events||[]).map(e=>`<li><b>${esc(e.date)}</b> ${esc(e.what)}</li>`).join("")}${(note.news||[]).map(n=>`<li><b>${esc(n.date)}</b> ${esc(n.fact)} <i class="mut">${esc(n.source||"")}</i></li>`).join("")}</ul></details>`:""}</div>`:`<div class="mm-note dim"><b class="h">What to know</b>No note for ${esc(S.sym)} in this morning's brief.</div>`;
+  const graph=!r?`<div class="panel" style="padding:14px 16px"><b style="font:700 20px var(--serif)">${esc(S.sym)}</b><p class="mut" style="margin:6px 0 0;font-size:13.5px">${esc(S.sym)} isn't one of the ${base.length} names on the MME map. Its dealer gamma is on the Stocks page. Pick a name on the map below to see it here.</p></div>`:`<div class="mme-graph"><div class="gh"><span class="tk" data-go="${esc(r.ticker)}">${esc(r.ticker)} <i class="mut" style="font-style:normal;font-size:13px">↗ chart</i></span>${r.live?`<span class="lv">live ${n2(r.spot)}</span>`:""}<span class="mm-badge ${esc(r.regime)}">${r.regime==="red"?"NEGATIVE":"POSITIVE"} GAMMA</span>${r.status?`<span class="st">${esc(r.status)}</span>`:""}</div>
     <div class="mm-strip"><div><i>expected move</i><b>±${n2(r.em)}</b></div><div><i>one move down</i><b>${n2(r.spot-r.em)}</b></div><div><i>one move up</i><b>${n2(+r.spot+ +r.em)}</b></div><div><i>to the flip</i><b>${r.dist_flip_em>=0?"+":""}${f2(+r.dist_flip_em,1)} EM</b></div><div><i>net GEX</i><b>${r.net_gex_B!=null?(r.net_gex_B>=0?"+":"")+f2(+r.net_gex_B,2)+"B":"—"}</b></div></div>
     <div class="mme-plot"><svg id="mmeSvg"></svg></div><div class="mme-key" id="mmeKey"></div><div class="mme-gnote"><span id="mmeStep"></span>. Dealer gamma per 1% move, all expiries, ${esc(dShort(S.mme.date)||S.mme.date)}. Calls up, puts down.</div>
     ${r.read?`<div class="mm-read${r.regime==="red"||r.status==="ON FLIP"?" warn":""}"><b>The read</b>${esc(r.read)}</div>`:""}${noteHTML}</div>`;
@@ -4587,11 +4589,11 @@ renderQuote=(function(orig){ return function(){ orig(); try{ const q=$("quote");
 const PHONE_GEX="(max-width:700px)";
 chart.setGex=(function(orig){ return function(g){ S._gexLast=g; orig.call(chart,matchMedia(PHONE_GEX).matches?null:g); }; })(chart.setGex);
 updateGex=(function(orig){ return function(){ orig(); try{ const ph=matchMedia(PHONE_GEX).matches, sym=S.sym, src=gexSrcFor(sym), d=S.gex.data[sym+":"+src], gs=gammaState(sym);
-  gexCard(ph&&src!=="off"&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.live&&S.spot?S.spot:(d.spot||(S.wl[sym]||{}).last||S.spot),flip:gs?gs.flip:null,regime:gs?(gs.pos?"pos":"neg"):null}:null); }catch(e){} }; })(updateGex);
+  gexCard(ph&&src!=="off"&&d&&d.rows&&d.rows.length?{...d,mode:S.gex.mode,spot:S.spot||(S.wl[sym]||{}).last||d.spot,em:+(lvOf(sym)||{}).em||null,flip:gs?gs.flip:null,regime:gs?(gs.pos?"pos":"neg"):null}:null); }catch(e){} }; })(updateGex);
 function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closest(".panel"); if(!host) return;
   if(!g||!g.rows||!g.rows.length){ if(el) el.remove(); return; }
   if(!el){ host.insertAdjacentHTML("afterend",`<div class="panel" id="gexPh"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Dealer gamma</b><span class="mut" id="gexPhNote" style="font-size:12px"></span><span style="flex:1"></span><span id="gexPhReg"></span></div><svg id="gexPhSvg"></svg><div class="mut" id="gexPhLeg" style="font-size:12px;margin-top:6px"></div></div>`); el=$("gexPh"); }
-  const net=g.mode!=="gross", spot=+g.spot||S.spot||0, m=lvOf(S.sym)||{}, em=+m.em||spot*0.02;
+  const net=g.mode!=="gross", spot=+g.spot||0, m=lvOf(S.sym)||{}, em=+m.em||spot*0.02;
   const span=PXStrikes.gexSpan(spot,em), lo=spot-span, hi=spot+span;
   /* 29 Dec 2026 (Gabriel: "hard to understand with all the .5"): about 18 rows on round prices, evenly spaced, empty ones included */
   const step=PXStrikes.gexStep(g.rows,spot,em);
