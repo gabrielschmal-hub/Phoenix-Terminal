@@ -4588,23 +4588,29 @@ function gexCard(g){ let el=$("gexPh"); const host=$("cwrap")&&$("cwrap").closes
   if(!el){ host.insertAdjacentHTML("afterend",`<div class="panel" id="gexPh"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Dealer gamma</b><span class="mut" id="gexPhNote" style="font-size:12px"></span><span style="flex:1"></span><span id="gexPhReg"></span></div><svg id="gexPhSvg"></svg><div class="mut" id="gexPhLeg" style="font-size:12px;margin-top:6px"></div></div>`); el=$("gexPh"); }
   const net=g.mode!=="gross", spot=+g.spot||S.spot||0, m=lvOf(S.sym)||{}, em=+m.em||spot*0.02;
   const lo=spot-Math.max(em*4,spot*0.06), hi=spot+Math.max(em*4,spot*0.06);
-  let rows=g.rows.filter(r=>r.K>=lo&&r.K<=hi).sort((a,b)=>b.K-a.K); if(rows.length>34){ const f=Math.ceil(rows.length/34), by={}; for(const r of rows){ const k=Math.floor(rows.indexOf(r)/f); const o=by[k]=by[k]||{K:0,c:0,p:0,n:0}; o.K+=r.K; o.c+=r.c; o.p+=r.p; o.n++; } rows=Object.values(by).map(o=>({K:o.K/o.n,c:o.c,p:o.p})); }
+  /* 29 Dec 2026 (Gabriel: "hard to understand with all the .5"): about 18 rows on round prices, evenly spaced, empty ones included */
+  const ks=g.rows.map(r=>r.K).filter(k=>k>=lo&&k<=hi).sort((a,b)=>a-b), gaps=ks.slice(1).map((k,i)=>k-ks[i]).filter(x=>x>0).sort((a,b)=>a-b), step=PXStrikes.niceStep(Math.max((hi-lo)/19,gaps.length?gaps[gaps.length>>1]:1,spot>=40?1:.5));
+  const k0=Math.ceil(lo/step), k1=Math.floor(hi/step), cov=/^(SPX|NDX|RUT|VIX|DJI)$/.test(S.sym)?`${step} points`:`$${step%1?step.toFixed(2):step}`;       // whole rows only
+  let rows=PXStrikes.binStrikes(g.rows.filter(r=>r.K>=(k0-.5)*step&&r.K<=(k1+.5)*step),step).filter(r=>r.K>=k0*step-1e-6&&r.K<=k1*step+1e-6); if(rows.length>1){ const by=new Map(rows.map(r=>[Math.round(r.K/step),r])), a=Math.round(rows[0].K/step), z=Math.round(rows[rows.length-1].K/step); rows=[]; for(let k=z;k>=a;k--) rows.push(by.get(k)||{K:+(k*step).toFixed(2),c:0,p:0}); }
   if(!rows.length){ el.remove(); return; }
   $("gexPhNote").textContent=(g.label||"")+(net?" · net":" · puts | calls");
   $("gexPhReg").innerHTML=g.regime?`<span class="pill ${g.regime==="pos"?"up":"dn"}">${g.regime==="pos"?"Positive gamma":"Negative gamma"}</span>`:"";
-  const svg=$("gexPhSvg"), W=svg.clientWidth||340, rh=16, H=rows.length*rh+12, lab=52, cx=net?lab+(W-lab)/2:lab+(W-lab)/2, half=(W-lab)/2-8;
+  const svg=$("gexPhSvg"), W=svg.clientWidth||340, rh=20, H=rows.length*rh+12, lab=spot>=1000?48:42, cx=net?lab+(W-lab)/2:lab+(W-lab)/2, half=(W-lab)/2-8;
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px";
   const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p))), y=i=>6+i*rh+rh/2;
   const yK=k=>{ for(let i=0;i<rows.length-1;i++){ if(k<=rows[i].K&&k>=rows[i+1].K) return y(i)+(rows[i].K-k)/((rows[i].K-rows[i+1].K)||1)*rh; } return k>rows[0].K?y(0):y(rows.length-1); };
   const big=[...rows].sort((a,b)=>(net?Math.abs(b.c+b.p)-Math.abs(a.c+a.p):Math.max(b.c,-b.p)-Math.max(a.c,-a.p))).slice(0,3).map(r=>r.K);
   let o=`<line x1="${cx}" x2="${cx}" y1="0" y2="${H}" stroke="var(--line)"/>`;
-  rows.forEach((r,i)=>{ const yy=y(i), strong=big.includes(r.K); o+=`<text x="${lab-6}" y="${yy+4}" text-anchor="end" font-size="11" fill="${strong?"var(--ink)":"var(--inkFade)"}" font-weight="${strong?600:400}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(r.K,r.K%1?1:0)}</text>`;
-    if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; o+=`<rect x="${v>=0?cx:cx-len}" y="${yy-5}" width="${len}" height="10" rx="2" fill="${v>=0?"var(--green)":"var(--red)"}" opacity=".85"/>`; }
-    else { const lc=r.c/mx*half, lp=-r.p/mx*half; o+=`<rect x="${cx}" y="${yy-5}" width="${Math.max(0,lc)}" height="10" rx="2" fill="var(--green)" opacity=".85"/><rect x="${cx-Math.max(0,lp)}" y="${yy-5}" width="${Math.max(0,lp)}" height="10" rx="2" fill="var(--red)" opacity=".85"/>`; } });
-  const mark=(k,col,t,dash)=>{ if(k==null||!(k>=rows[rows.length-1].K&&k<=rows[0].K)) return; const yy=yK(k); o+=`<line x1="${lab}" x2="${W}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1.4"${dash?` stroke-dasharray="${dash}"`:""}/><text x="${W-4}" y="${yy-4}" text-anchor="end" font-size="11" font-weight="600" fill="${col}" font-family="var(--sans)">${t} ${f2(k)}</text>`; };
-  mark(g.flip!=null?+g.flip:null,"#B07A1E","Flip","5 3"); mark(spot||null,"var(--ink)","Price","2 3");
+  rows.forEach((r,i)=>{ const yy=y(i), strong=big.includes(r.K); o+=`<text x="${lab-6}" y="${yy+4.5}" text-anchor="end" font-size="12.5" fill="${strong?"var(--ink)":"var(--inkLight)"}" font-weight="${strong?700:400}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${f2(r.K,step%1?1:0)}</text>`;
+    if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; o+=`<rect x="${v>=0?cx:cx-len}" y="${yy-6}" width="${len}" height="12" rx="2.5" fill="${v>=0?"var(--green)":"var(--red)"}" opacity=".85"/>`; }
+    else { const lc=r.c/mx*half, lp=-r.p/mx*half; o+=`<rect x="${cx}" y="${yy-6}" width="${Math.max(0,lc)}" height="12" rx="2.5" fill="var(--green)" opacity=".85"/><rect x="${cx-Math.max(0,lp)}" y="${yy-6}" width="${Math.max(0,lp)}" height="12" rx="2.5" fill="var(--red)" opacity=".85"/>`; } });
+  /* price and flip on solid tags; when they are close together one sits above its line and the other below */
+  const tags=[[spot||null,"var(--ink)","var(--bg)","Price","2 3"],[g.flip!=null?+g.flip:null,"#B07A1E","#fff","Flip","5 3"]].filter(t=>t[0]!=null&&t[0]>=rows[rows.length-1].K&&t[0]<=rows[0].K).map(t=>({k:t[0],col:t[1],ink:t[2],n:t[3],dash:t[4],y:yK(t[0])})).sort((a,b)=>b.k-a.k);
+  const cy=tags.map(t=>t.y); if(tags.length===2&&cy[1]-cy[0]<22){ const m=(cy[0]+cy[1])/2; cy[0]=m-11; cy[1]=m+11; } const sh=Math.max(0,11-(cy[0]??11)), dn=Math.max(0,(cy[cy.length-1]??0)+11-H);
+  tags.forEach(t=>{ o+=`<line x1="${lab}" x2="${W}" y1="${t.y}" y2="${t.y}" stroke="${t.col}" stroke-width="1.4" stroke-dasharray="${t.dash}"/>`; });
+  tags.forEach((t,i)=>{ const x=`${t.n} ${f2(t.k,spot>=1000?0:2)}`, w=x.length*6.9+14, y0=cy[i]+sh-dn; o+=`<rect x="${W-w}" y="${y0-9.5}" width="${w}" height="19" rx="6" fill="${t.col}"/><text x="${W-w/2}" y="${y0+4.2}" text-anchor="middle" font-size="12" font-weight="600" fill="${t.ink}" font-family="var(--sans)" style="font-variant-numeric:tabular-nums">${x}</text>`; });
   svg.innerHTML=o;
-  $("gexPhLeg").textContent=net?"Green: dealers long gamma at that strike (they damp moves). Red: short gamma (they amplify them). The three biggest strikes are in bold.":"Green: call gamma. Red: put gamma. The three biggest strikes are in bold.";
+  $("gexPhLeg").textContent=net?`Green: dealers long gamma there (they damp moves). Red: short gamma (they amplify them). Each row covers ${cov}. The three biggest are in bold.`:`Green is call gamma, red is put gamma. Each row covers ${cov}. The three biggest are in bold.`;
 }
 addEventListener("resize",()=>{ if(S._gexLast!==undefined) chart.setGex(S._gexLast); try{ updateGex(); }catch(e){} });
 /* ================= v40 · collapsible sidebar, Analysis only on Stocks and Options, watchlist taps open the stock page ================= */

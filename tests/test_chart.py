@@ -106,3 +106,14 @@ def test_drawings_are_kept_and_no_file_from_a_filing_runs():
 
 def test_foreign_currency_and_a_shares_never_show_as_dollars_per_share():
     assert "/^(20|40)-F/" in FN and '"BRK.B": 1500' in FN
+
+
+def test_gamma_rows_stand_on_round_prices_and_lose_nothing():
+    i = CHART.index("const niceStep="); src = CHART[i:CHART.index("window.PXStrikes", i)]
+    out = node(src + """const R=[]; for(let k=7375;k<=7425;k+=5) R.push({K:k,c:1,p:-2}); const b=binStrikes(R,50);
+      console.log(JSON.stringify({b,steps:[46.7,5.6,2.2,.17,1.2].map(niceStep),half:binStrikes([{K:142.5,c:4,p:-2}],5)}))""")
+    assert [r["K"] for r in out["b"]] == [7350, 7400, 7450]
+    assert sum(r["c"] for r in out["b"]) == 11 and sum(r["p"] for r in out["b"]) == -22
+    assert out["b"][0]["c"] == out["b"][2]["c"] == 0.5            # 7,375 and 7,425 lie halfway and count half on either side
+    assert out["steps"] == [50, 10, 5, 0.5, 2]
+    assert [(r["K"], r["c"]) for r in out["half"]] == [(140, 2), (145, 2)]

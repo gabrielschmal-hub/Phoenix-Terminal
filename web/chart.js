@@ -22,6 +22,10 @@ function macd(c){const a=ema(c,12),b=ema(c,26),m=c.map((_,i)=>a[i]==null||b[i]==
 function vwap(b){const o=[];let pv=0,v=0,day=-1;for(const x of b){const d=Math.floor(x.t/864e5);if(d!==day){day=d;pv=0;v=0;}const tp=(x.h+x.l+x.c)/3;pv+=tp*(x.v||0);v+=(x.v||0);o.push(v>0?pv/v:null);}return o;}
 function atrWilder(b,n){if(b.length<n+1)return null;let a=0;for(let i=1;i<=n;i++)a+=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a/=n;for(let i=n+1;i<b.length;i++){const tr=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a=(a*(n-1)+tr)/n;}return a;}
 
+/* strikes gathered on round prices. One that lies exactly between two rows counts half in each, so a row never leans to one side */
+const niceStep=m=>[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2500,5000].find(s=>s>=m*.999)||m;
+function binStrikes(rows,step){ const by={}, add=(k,r,w)=>{ const o=by[k]=by[k]||{K:+(k*step).toFixed(2),c:0,p:0}; o.c+=r.c*w; o.p+=r.p*w; }; for(const r of rows){ const q=r.K/step, l=Math.floor(q+1e-9), d=q-l; if(Math.abs(d-.5)<1e-6){ add(l,r,.5); add(l+1,r,.5); } else add(d<.5?l:l+1,r,1); } return Object.values(by).sort((a,b)=>a.K-b.K); }
+window.PXStrikes={niceStep,binStrikes};
 window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
 
 window.PXChart=function(wrap){
@@ -111,10 +115,10 @@ window.PXChart=function(wrap){
   /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
   const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(64,st.W*0.17):Math.max(150,Math.min(280,st.W*0.24))):0;
   function gexBins(){ const g=st.gex; if(!g||!g.rows||!g.rows.length) return null;
+    // rows on round prices (5, 10, 25, 50), the same as in the card on the phone
     const ks=g.rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b), stp=d.length?d[Math.floor(d.length/2)]:1;
-    const px=Math.abs(yOf(R[0])-yOf(R[0]+stp)), f=px>=9?1:Math.ceil(9/Math.max(px,0.01)); const bin=stp*f;
-    const by={}; for(const r of g.rows){ if(r.K<R[0]-bin||r.K>R[1]+bin) continue; const k=Math.round(r.K/bin); const o=by[k]=by[k]||{K:k*bin,c:0,p:0,n:0}; o.c+=r.c; o.p+=r.p; o.n++; }
-    return {bin,f,rows:Object.values(by).sort((a,b)=>a.K-b.K)}; }
+    const px=Math.abs(yOf(R[0])-yOf(R[0]+stp)), bin=px>=9&&stp%1===0?stp:niceStep(Math.max(stp,(g.spot||R[1])>=40?1:0,stp*9/Math.max(px,0.01)));
+    return {bin,f:bin/stp,rows:binStrikes(g.rows.filter(r=>r.K>=R[0]-bin&&r.K<=R[1]+bin),bin)}; }
   function drawGexPanel(C){
     const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
     ctx.fillStyle=C.bg; ctx.fillRect(x0,0,gw,st.H); line(x0+.5,L.t,x0+.5,mh,C.line,1);
@@ -138,7 +142,7 @@ window.PXChart=function(wrap){
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,gw<110?18:g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
     ctx.font="600 11px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.ink; ctx.fillText(gw<110?"GEX":net?"Net GEX":"GEX  puts | calls",x0+5,L.t+12);
     if(g.regime){ const t=g.regime==="pos"?"+γ":"−γ"; ctx.font="700 12px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; const tw=ctx.measureText(t).width; ctx.fillStyle=g.regime==="pos"?C.up:C.dn; ctx.fillText(t,W-tw-6,L.t+12); }
-    ctx.font="10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.fade; if(gw>=110) ctx.fillText((String(g.label||"")+(gb&&gb.f>1?" · rows of "+fmt(gb.bin,gb.bin<1?2:gb.bin<10?1:0):"")).slice(0,Math.floor(gw/6.4)),x0+5,L.t+25);
+    ctx.font="10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif"; ctx.fillStyle=C.fade; if(gw>=110){ const lb=String(g.label||""), all=lb+(gb&&gb.f>1?" · "+fmt(gb.bin,gb.bin%1?2:0)+" a row":""); ctx.fillText(ctx.measureText(all).width<=gw-10?all:lb.slice(0,Math.floor(gw/6.4)),x0+5,L.t+25); }
     if(g.total!=null&&gw>=110){ ctx.fillStyle=g.total>=0?C.up:C.dn; ctx.fillText((g.total>=0?"+":"−")+"$"+fmt(Math.abs(g.total),Math.abs(g.total)>=100?0:1)+"M /1%",x0+5,L.t+38); }
     ctx.fillStyle=C.fade; const ft=gw<110?"":net?"green call-heavy · red put-heavy":"◀ puts · calls ▶"; ctx.fillText(ft,x0+5,mh-6);
   }
