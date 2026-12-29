@@ -7,6 +7,8 @@ create table if not exists public.option_close (
   note text, rows jsonb, at timestamptz, primary key (d, ticker));
 alter table public.option_close enable row level security;
 revoke all on public.option_close from anon, authenticated;
+-- new tables here give service_role no read or write by themselves: without this the first night (28 Dec) read all 169 names and saved none
+grant select, insert, update on public.option_close to service_role;
 
 -- the session whose close can be read now: today from 16:20 New York time (Yahoo's option quotes run 15 minutes late), else none
 create or replace function public.px_option_day() returns date language sql stable set search_path = public as $f$

@@ -97,26 +97,32 @@ Deno.serve(async (req) => {
 
   const { data: claim, error } = await SB.rpc("px_option_claim", { p_n: PER_CALL });
   if (error) return json({ error: error.message }, 500);
-  let good = 0, bad = 0, refused = "";
+  let good = 0, bad = 0, refused = "", unsaved = "";
+  // a write the database turns down is said out loud: on 28 Dec every read succeeded and nothing was saved, and the heartbeat still said ok
+  const save = async (d: string, ticker: string, v: Record<string, unknown>) => {
+    const { error } = await SB.from("option_close").update(v).eq("d", d).eq("ticker", ticker);
+    if (error) unsaved = ("not saved: " + error.message).slice(0, 160);
+    return !error;
+  };
   for (const { d, ticker } of (claim || []) as { d: string; ticker: string }[]) {
-    if (refused || Date.now() - t0 > BUDGET) { await SB.from("option_close").update({ status: "todo", tries: 0, claimed_at: null }).eq("d", d).eq("ticker", ticker); continue; }
+    if (refused || unsaved || Date.now() - t0 > BUDGET) { await save(d, ticker, { status: "todo", tries: 0, claimed_at: null }); continue; }
     try {
       const c = await read(ticker);
       // a price of another session is not this session's close; an expiry that would not load, or few quotes near the price,
       // is worth another try later (px_option_claim gives a name three tries)
       const day = nyDay(c.ts), why = day !== d ? `price is of ${day}` : c.lost.length ? `not loaded: ${c.lost.join(", ")}` : c.near < 0.85 ? `only ${Math.round(c.near * 100)}% quoted near the price` : "";
-      await SB.from("option_close").update({ status: why ? "partial" : "ok", note: why || null, source: "yahoo", spot: c.spot, asof: new Date(c.ts * 1000).toISOString(),
-        n: c.rows.length, quoted: c.rows.filter((r) => r[6] > 0 && r[7] > 0).length, near: c.near, exps: c.exps, rows: c.rows, at: new Date().toISOString() }).eq("d", d).eq("ticker", ticker);
-      if (why) bad++; else good++;
+      const kept = await save(d, ticker, { status: why ? "partial" : "ok", note: why || null, source: "yahoo", spot: c.spot, asof: new Date(c.ts * 1000).toISOString(),
+        n: c.rows.length, quoted: c.rows.filter((r) => r[6] > 0 && r[7] > 0).length, near: c.near, exps: c.exps, rows: c.rows, at: new Date().toISOString() });
+      if (why || !kept) bad++; else good++;
     } catch (e) {
       const m = String((e as Error).message || e).slice(0, 200);
-      if (e instanceof Refused) { refused = m; await SB.from("option_close").update({ status: "todo", tries: 0, claimed_at: null, note: m }).eq("d", d).eq("ticker", ticker); }
-      else { bad++; await SB.from("option_close").update({ status: "failed", note: m, at: new Date().toISOString() }).eq("d", d).eq("ticker", ticker); }
+      if (e instanceof Refused) { refused = m; await save(d, ticker, { status: "todo", tries: 0, claimed_at: null, note: m }); }
+      else { bad++; await save(d, ticker, { status: "failed", note: m, at: new Date().toISOString() }); }
     }
   }
   const { data: sum } = await SB.rpc("px_option_close_summary");
   const s = (sum || {}) as Record<string, unknown>;
-  await SB.from("heartbeats").upsert({ lane: "option_close", ts: new Date().toISOString(), ok: !refused,
-    note: `${s.d}: ${s.ok} of ${s.names} names read at the close · ${s.partial} partial · ${s.failed} failed · ${s.left} to go${refused ? " · " + refused : ""}`.slice(0, 300) });
-  return json({ ok: !refused, claimed: (claim || []).length, good, bad, refused: refused || undefined, seconds: (Date.now() - t0) / 1000, ...s });
+  await SB.from("heartbeats").upsert({ lane: "option_close", ts: new Date().toISOString(), ok: !refused && !unsaved,
+    note: `${s.d}: ${s.ok} of ${s.names} names read at the close · ${s.partial} partial · ${s.failed} failed · ${s.left} to go${refused ? " · " + refused : ""}${unsaved ? " · " + unsaved : ""}`.slice(0, 300) });
+  return json({ done: !refused && !unsaved, unsaved: unsaved || undefined, claimed: (claim || []).length, good, bad, refused: refused || undefined, seconds: (Date.now() - t0) / 1000, ...s });
 });
