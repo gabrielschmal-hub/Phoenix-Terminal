@@ -37,8 +37,12 @@ export function enc(b: string, m: string, adj: string, bars: Bar[], sp: string[]
 export function dec(p: Pack): Bar[] { let t = 0, pc = 0; return p.t.map((d, i) => { t += d; const o = pc + p.o[i], c = pc + p.c[i], h = Math.max(o, c) + p.h[i], l = Math.min(o, c) - p.l[i]; pc = c; return { t: t * MIN, o: o / p.s, h: h / p.s, l: l / p.s, c: c / p.s, v: p.v[i] * 100 }; }); }
 /* A share split after the file was written: older prices are brought to today's shares, as Yahoo does with what it sends now. The file says which splits
    it has in it (sp). One it doesn't name counts only if it is newer than the file, give or take the days Yahoo may need to report it. */
-export function split(p: Pack, splits: Split[]): Bar[] { const from = iso(Date.parse(p.adj) - 5 * DAY), S = splits.filter((x) => x.r > 0 && x.d > from && !(p.sp ?? []).includes(x.d)), B = dec(p); if (S.length) for (const b of B) for (const x of S) if (iso(b.t) < x.d) { b.o /= x.r; b.h /= x.r; b.l /= x.r; b.c /= x.r; b.v *= x.r; } return B; }
+export function split(p: Pack, splits: Split[]): Bar[] { const from = iso(Date.parse(p.adj) - 5 * DAY), S = splits.filter((x) => x.r > 0 && x.d > from && !(p.sp ?? []).includes(x.d)), B = tidy(dec(p), p.b); if (S.length) for (const b of B) for (const x of S) if (iso(b.t) < x.d) { b.o /= x.r; b.h /= x.r; b.l /= x.r; b.c /= x.r; b.v *= x.r; } return B; }
 export const known = (...L: Split[][]): Split[] => [...new Map(L.flat().map((x) => [x.d, x])).values()].sort((a, b) => a.d.localeCompare(b.d));
+/* Yahoo closes a session with an extra bar at the bell, without volume (on half days with a few later prints in it). It opens at the official close,
+   which belongs to the bar before it. */
+export function tidy(b: Bar[], base: string): Bar[] { if (base === "1d") return b; const step = SER[base].step * MIN, o: Bar[] = [];
+  b.forEach((x, i) => { const p = o[o.length - 1], n = b[i + 1]; if (p && !x.v && x.t - p.t === step && (!n || n.t - x.t > 6 * 60 * MIN) && p.v > 0) { p.c = x.o; p.h = Math.max(p.h, x.o); p.l = Math.min(p.l, x.o); } else o.push({ ...x }); }); return o; }
 export function merge(a: Bar[], b: Bar[]): Bar[] { if (!b.length) return a; const m = new Map(a.map((x) => [x.t, x])); for (const x of b) m.set(x.t, x); return [...m.values()].sort((x, y) => x.t - y.t); }
 export const months = (bars: Bar[]) => { const M = new Map<string, Bar[]>(); for (const x of bars) { const k = iso(x.t).slice(0, 7); (M.get(k) ?? M.set(k, []).get(k)!).push(x); } return M; };
 
@@ -54,8 +58,9 @@ export function parse(j: any, base: string): { bars: Bar[]; splits: Split[] } {
     const b = { t: base === "1h" && x?.meta?.instrumentType === "CRYPTOCURRENCY" ? Math.floor(s * 1000 / step) * step : t, o: v("open"), h: v("high"), l: v("low"), c: c * k, v: q.volume?.[i] || 0 }; b.h = Math.max(b.h, b.o, b.c); b.l = Math.min(b.l, b.o, b.c);
     const p = bars[bars.length - 1]; if (p && p.t === b.t) { p.h = Math.max(p.h, b.h); p.l = Math.min(p.l, b.l); p.c = b.c; p.v = Math.max(p.v, b.v); } else bars.push(b);
   });
+  const crypto = x?.meta?.instrumentType === "CRYPTOCURRENCY";
   const splits = Object.values(x?.events?.splits ?? {}).map((e: any) => ({ d: iso((e.date + off) * 1000), r: e.numerator / e.denominator })).filter((e) => e.r > 0 && isFinite(e.r)).sort((a, b) => a.d.localeCompare(b.d));
-  return { bars, splits };
+  return { bars: crypto ? bars : tidy(bars, base), splits };
 }
 async function yahoo(sym: string, base: string, from: number, to = Date.now()): Promise<{ bars: Bar[]; splits: Split[] }> {
   let err = ""; for (const host of ["query1", "query2"]) {
