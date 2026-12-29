@@ -83,11 +83,26 @@ export function line(L: Close[], session: string) { const U = L.filter((x) => x.
 export type Label = "LEADING" | "GROWING" | "BASE" | "DOWNHILL";
 export function slope(a: number[], perMonth = 21): number { const n = a.length, m = (n - 1) / 2, y = a.map(Math.log), my = y.reduce((q, v) => q + v, 0) / n; let xy = 0, xx = 0; y.forEach((v, i) => { xy += (i - m) * (v - my); xx += (i - m) ** 2; }); return (Math.exp(xy / xx * perMonth) - 1) * 100; }
 export function label(s: number, above: boolean, ahead: boolean): Label { return s > 1 && above ? (ahead ? "LEADING" : "GROWING") : s < -1 && !above ? "DOWNHILL" : "BASE"; }
-export function trend(f: number[], mkt: number[], dates: string[], look = 130): { l: Label; since: string | null; was: Label | null; s: number } | null {
-  const n = f.length; if (n < 70) return null; let st: Label | null = null, was: Label | null = null, since: string | null = null, cand: Label | null = null, k = 0, s = 0;
-  for (let i = Math.max(63, n - look); i < n; i++) { const w = f.slice(i - 49, i + 1), avg = w.reduce((a, v) => a + v, 0) / 50, ahead = (b: number) => f[i] / f[i - b] > mkt[i] / mkt[i - b]; s = slope(w); const g = label(s, f[i] > avg, ahead(21) && ahead(63));
-    if (st === null) st = g; else if (g !== st) { k = g === cand ? k + 1 : 1; cand = g; if (k >= 3) { was = st; st = g; since = dates[i]; k = 0; cand = null; } } else { k = 0; cand = null; } }
-  return { l: st!, since, was, s: +s.toFixed(1) };
+export type State = { l: Label; since: string | null; was: Label | null; s: number };
+/* the state on every session from `from` on; the first one starts the story without a date */
+export function states(f: number[], mkt: number[], dates: string[], from: number): State[] {
+  const out: State[] = []; let st: Label | null = null, was: Label | null = null, since: string | null = null, cand: Label | null = null, k = 0;
+  for (let i = from; i < f.length; i++) { const w = f.slice(i - 49, i + 1), avg = w.reduce((a, v) => a + v, 0) / 50, ahead = (b: number) => f[i] / f[i - b] > mkt[i] / mkt[i - b], s = slope(w), g = label(s, f[i] > avg, ahead(21) && ahead(63));
+    if (st === null) st = g; else if (g !== st) { k = g === cand ? k + 1 : 1; cand = g; if (k >= 3) { was = st; st = g; since = dates[i]; k = 0; cand = null; } } else { k = 0; cand = null; }
+    out.push({ l: st, since, was, s: +s.toFixed(1) }); }
+  return out;
+}
+export function trend(f: number[], mkt: number[], dates: string[]): State | null { return f.length < 70 ? null : states(f, mkt, dates, 63).pop()!; }
+
+/* ---- week by week (29 Dec 2026, Gabriel: "make sure we keep track week after week on how the sectors are performing") ----
+   One line per sector and week: the trend at the week's last close, the move of the week, the S&P 500's, and the two holdings that did most of it. */
+export const monday = (d: string) => { const t = Date.parse(d + "T12:00:00Z"); return new Date(t - (new Date(t).getUTCDay() + 6) % 7 * 864e5).toISOString().slice(0, 10); };
+export type Week = { w: string; d: string; label: Label; ret: number; mkt: number; mv: [string, number][] };
+export function weeks(f: number[], mkt: number[], dates: string[], top: { t: string; w: number; c: number[] }[], keep = 52): Week[] {
+  if (f.length < 70) return []; const S = states(f, mkt, dates, 63), last: number[] = []; for (let i = 63; i < f.length; i++) if (i === f.length - 1 || monday(dates[i + 1]) !== monday(dates[i])) last.push(i);
+  const mv = (c: number[], a: number, b: number) => c[a] > 0 ? (c[b] / c[a] - 1) * 100 : 0;
+  return last.slice(1).map((i, k) => { const a = last[k], ret = mv(f, a, i), H = top.map((h) => ({ t: h.t, r: mv(h.c, a, i), x: h.w * mv(h.c, a, i) / 100 })).filter((h) => h.x * ret > 0).sort((p, q) => Math.abs(q.x) - Math.abs(p.x)).slice(0, 2);
+    return { w: monday(dates[i]), d: dates[i], label: S[i - 63].l, ret: +ret.toFixed(2), mkt: +mv(mkt, a, i).toFixed(2), mv: H.map((h) => [h.t, +h.r.toFixed(1)] as [string, number]) }; }).slice(-keep);
 }
 /* Phoenix's industries come as 60 weekly points with their one- and three-month returns: the same rule over 10 weeks */
 export type Ind = [string, string, Label, number, number, number, number, number];           // name, sector, label, move per month, 1 week, 1 month, 3 months, $B

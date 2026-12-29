@@ -44,3 +44,13 @@ def test_the_card_stays_simple():
     assert "S.sx.all||ends.includes(r.t)||pick.includes(r.t)" in card
     assert "sxTag(" not in card                                     # trends live in the deep dive and the briefs
     assert "T.slice(0,5)" in HTML and "data-sxten" in HTML           # five holdings, ten on request
+
+
+def test_the_weekly_log_is_kept_and_the_reasons_are_the_briefs_own():
+    """Gabriel, 29 Dec 2026: "make sure we keep track week after week on how the sectors are performing"."""
+    assert "delete from public.sector_weeks" not in SQL and "delete from public.sector_notes" not in SQL        # never pruned
+    for t in ("sector_weeks", "sector_notes"):
+        assert f"alter table public.{t} enable row level security; revoke all on public.{t} from anon, authenticated" in SQL
+    seed = (ROOT / "supabase/migrations/20261229000300_sector_notes_seed.sql").read_text()
+    assert "on conflict do nothing" in seed and not re.search(r"\b(book|MME|managed|holding|stop)\b", "\n".join(x for x in seed.splitlines() if x.startswith("  (")), re.I)
+    assert "data-sxweeks" in HTML and "function weekSheet(){" in HTML and "Reasons are sentences from your briefs." in HTML

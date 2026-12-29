@@ -3,11 +3,22 @@ create table if not exists public.sector_etfs (d date primary key, payload jsonb
 alter table public.sector_etfs enable row level security; revoke all on public.sector_etfs from anon, authenticated;
 grant select, insert, update, delete on public.sector_etfs to service_role;
 
+-- the weekly log, kept for good (nothing prunes it): per sector (and SPY) the trend at the week's end, what it was the week before, the week's move, the two holdings
+-- that did most of it, and the reason in the words of the briefs. done = a finished week, never rewritten; later = worked out afterwards from closes, not on the day
+create table if not exists public.sector_weeks (w date not null, sector text not null, d date not null, label text not null, was text, ret numeric not null, mkt numeric not null, mv jsonb not null default '[]',
+  why text, why_d date, why_kind text, done boolean not null default false, later boolean not null default false, updated_at timestamptz, primary key (w, sector));
+-- what the daily and weekly briefs said about a sector: per brief the best sentence for up and for down
+create table if not exists public.sector_notes (w date not null, sector text not null, dir int not null, d date not null, kind text not null, txt text not null, score numeric not null default 0, primary key (w, sector, dir, d, kind));
+alter table public.sector_weeks enable row level security; revoke all on public.sector_weeks from anon, authenticated; grant select, insert, update, delete on public.sector_weeks to service_role;
+alter table public.sector_notes enable row level security; revoke all on public.sector_notes from anon, authenticated; grant select, insert, update, delete on public.sector_notes to service_role;
+
 -- after the close: until the session is stored with all eleven holdings files, at most eight times, 20 minutes apart. Then twice more the next morning: when Phoenix's
 -- new industry file is in (before 10:00 in Milan, so the brief has it) and from 07:00 New York time, because State Street publishes a day's holdings overnight.
 create or replace function public.px_sectors_tick() returns text language plpgsql security definer set search_path = public as $f$
 declare s date := px_last_session(); et timestamp := now() at time zone 'America/New_York'; r sector_etfs; again boolean;
 begin
+  -- a new brief: read it for reasons (the function stamps the lane when it is done, no outside requests)
+  if exists (select 1 from sector_weeks) and (select max(created_at) from snapshots where name = 'wire.json') > coalesce((select ts from heartbeats where lane = 'sector_why'), '-infinity') then perform px_call_fn('sectors', '{"why":true}'::jsonb); end if;
   select * into r from sector_etfs where d = s;
   if r.d is not null and r.tried_at > now() - interval '19 minutes' then return 'waiting'; end if;
   again := et::time < time '09:25' and (et::date > s and et::time >= time '07:00' and r.updated_at < (et::date + time '07:00') at time zone 'America/New_York'
