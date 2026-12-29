@@ -19,7 +19,7 @@ function ema(c,n){const o=new Array(c.length).fill(null),k=2/(n+1);let e=null;fo
 function boll(c,n,m){const mid=sma(c,n),up=[],lo=[];for(let i=0;i<c.length;i++){if(mid[i]==null){up.push(null);lo.push(null);continue;}let v=0;for(let j=i-n+1;j<=i;j++)v+=(c[j]-mid[i])**2;const sd=Math.sqrt(v/n);up.push(mid[i]+m*sd);lo.push(mid[i]-m*sd);}return{mid,up,lo};}
 function rsi(c,n){const o=new Array(c.length).fill(null);let g=0,l=0;for(let i=1;i<c.length;i++){const d=c[i]-c[i-1];if(i<=n){g+=Math.max(d,0);l+=Math.max(-d,0);if(i===n){g/=n;l/=n;o[i]=l===0?100:100-100/(1+g/l);}}else{g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o[i]=l===0?100:100-100/(1+g/l);}}return o;}
 function macd(c){const a=ema(c,12),b=ema(c,26),m=c.map((_,i)=>a[i]==null||b[i]==null?null:a[i]-b[i]),k=m.findIndex(v=>v!=null),s=new Array(c.length).fill(null);if(k>=0){const e=ema(m.slice(k),9);e.forEach((v,i)=>{s[k+i]=v;});}return{m,s};}
-function vwap(b){const o=[];let pv=0,v=0,day="";for(const x of b){const d=new Date(x.t).toISOString().slice(0,10);if(d!==day){day=d;pv=0;v=0;}const tp=(x.h+x.l+x.c)/3;pv+=tp*(x.v||0);v+=(x.v||0);o.push(v>0?pv/v:null);}return o;}
+function vwap(b){const o=[];let pv=0,v=0,day=-1;for(const x of b){const d=Math.floor(x.t/864e5);if(d!==day){day=d;pv=0;v=0;}const tp=(x.h+x.l+x.c)/3;pv+=tp*(x.v||0);v+=(x.v||0);o.push(v>0?pv/v:null);}return o;}
 function atrWilder(b,n){if(b.length<n+1)return null;let a=0;for(let i=1;i<=n;i++)a+=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a/=n;for(let i=n+1;i<b.length;i++){const tr=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a=(a*(n-1)+tr)/n;}return a;}
 
 window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
@@ -92,7 +92,7 @@ window.PXChart=function(wrap){
     if(!st.drag&&!st.pinch&&!st.anim&&!st.vx&&st.bars.length){ const [a,z]=span(), t=clamp(st.start,a,z), d=t-st.start; if(Math.abs(d)*bw()>0.3){ st.start+=d*(1-Math.pow(.986,dt)); more=true; } else if(d) st.start=t; }      // and springs back at the ends
     const T=range(); if(ySnap||st.yMode==="manual"||RMQ.matches){ R=T.slice(); ySnap=false; }
     else { const k=1-Math.pow(.984,dt), s=T[1]-T[0]; for(const j of [0,1]) R[j]+=(T[j]-R[j])*k; if(Math.abs(T[0]-R[0])+Math.abs(T[1]-R[1])>s*0.0015) more=true; else R=T.slice(); }
-    paint(); if(more) draw(); else lastT=0;
+    paint(); if(st.onNeed&&st.bars.length&&st.start<st.n*0.8) st.onNeed(); if(more) draw(); else lastT=0;
   }
   function glide(n,start,ms){ st.vx=0; if(RMQ.matches){ st.n=n; st.start=start; draw(); return; } st.anim={n0:st.n,n1:n,s0:st.start,s1:start,ms:ms||320,t0:0}; draw(); }
 
@@ -144,13 +144,16 @@ window.PXChart=function(wrap){
   }
   /* ---------- the time axis: years and months first, days and hours when there is room; the same dates stay put while the chart moves ---------- */
   const NY=(t,o)=>new Date(t).toLocaleString("en-GB",{...o,timeZone:"America/New_York"});
-  function ticks(a,z){ const b=st.bars, w=bw(), out=[]; if(!b.length) return out;
-    if(intra()){ const D=st.cache.nyd||(st.cache.nyd=b.map(x=>{ const s=NY(x.t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",hour12:false}).split(", "); const h=s[1]||"0:0"; return {d:s[0],m:+h.slice(0,2)%24*60+ +h.slice(3,5)}; }));
-      const mins=Math.max(1,Math.round(Math.min(...b.slice(-40).map((x,i,q)=>i?x.t-q[i-1].t:1e12))/6e4)), step=[15,30,60,120,240].find(s=>s/mins*w>=54)||1e9; let prev=-1e9;
-      for(let i=a;i<=z;i++){ const n=!i||D[i].d!==D[i-1].d; if(n&&xOf(i)-prev>=58){ out.push({i,t:D[i].d,s:1}); prev=xOf(i); } }
-      for(let i=a;i<=z;i++) if(D[i].m%step===0&&!out.some(o=>Math.abs(xOf(o.i)-xOf(i))<50)) out.push({i,t:String(Math.floor(D[i].m/60)).padStart(2,"0")+":"+String(D[i].m%60).padStart(2,"0")});
-      return out; }
-    const M=st.cache.mon||(st.cache.mon=b.map(x=>{ const d=new Date(x.t); return d.getUTCFullYear()*12+d.getUTCMonth(); })), perM=30.4*DAY/avgDt(), sm=[1,2,3,6,12,24].find(s=>s*perM*w>=(narrow()?46:62))||60, sd=perM*w>=150?[1,2,3,5,10].find(s=>s*w>=40)||0:0;
+  const OFF={}, nyMin=t=>{ const k=Math.floor(t/DAY); let o=OFF[k]; if(o==null){ const p=new Intl.DateTimeFormat("en-GB",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",day:"2-digit",hour12:false}).formatToParts(k*DAY+15*36e5), g=n=>+p.find(q=>q.type===n).value; o=OFF[k]=(g("hour")%24)*60+g("minute")-900; } return t/6e4+o; };   // minutes on a New York clock
+  function ticks(a,z){ const b=st.bars, w=bw(), out=[]; if(!b.length) return out; let D=null;
+    if(intra()){ D=st.cache.nyd; if(!D){ const N=b.length, d=new Int32Array(N), m=new Int16Array(N), k=new Int32Array(N), f=[]; let n=-1; for(let i=0;i<N;i++){ const q=nyMin(b[i].t); d[i]=Math.floor(q/1440); m[i]=q-d[i]*1440; if(!i||d[i]!==d[i-1]){ n++; f.push(i); } k[i]=n; } D=st.cache.nyd={d,m,k,f}; }
+      const perD=b.length/D.f.length*w, day=i=>{ const x=new Date(D.d[i]*DAY); return x.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"}); }, first=i=>D.f[D.k[i]]===i;
+      if(perD>=58){ const mins=Math.max(1,Math.round(Math.min(...b.slice(-40).map((x,i,q)=>i?x.t-q[i-1].t:1e12))/6e4)), step=[5,10,15,30,60,120,240].find(s=>s>=mins&&s/mins*w>=54)||1e9; for(let k=D.k[a];k<=D.k[z];k++){ const i=D.f[k]; if(i>=a) out.push({i,t:day(i),s:1}); }
+        for(let i=a;i<=z;i++) if(D.m[i]%step===0&&!first(i)&&(i-D.f[D.k[i]])*w>=50&&((D.f[D.k[i]+1]??1e9)-i)*w>=44) out.push({i,t:String(Math.floor(D.m[i]/60)).padStart(2,"0")+":"+String(D.m[i]%60).padStart(2,"0")}); return out; }
+      if(perD>=2.6){ const sd=[1,2,5,10].find(s=>s*perD>=30)||10, mo=k=>{ const x=new Date(D.d[D.f[k]]*DAY); return x.getUTCFullYear()*12+x.getUTCMonth(); }; let k0=D.k[a]; while(k0>0&&mo(k0-1)===mo(D.k[a])) k0--; let ms=k0;
+        for(let k=k0;k<=D.k[z];k++){ const m=mo(k), i=D.f[k]; if(k&&m!==mo(k-1)) ms=k; if(k===ms&&k>0&&m!==mo(k-1)){ if(i>=a) out.push({i,t:m%12===0?String(m/12):new Date(D.d[i]*DAY).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"}),s:m%12===0?2:1}); }
+          else if(k>ms&&(k-ms)%sd===0&&i>=a&&!(function(){ for(let q=k+1;q<=k+Math.ceil(26/perD);q++) if(D.f[q]!=null&&mo(q)!==m) return true; return false; })()) out.push({i,t:String(new Date(D.d[i]*DAY).getUTCDate())}); } return out; } }
+    const M=st.cache.mon||(st.cache.mon=b.map(x=>{ const d=new Date(x.t); return d.getUTCFullYear()*12+d.getUTCMonth(); })), perM=st.cache.pm||(st.cache.pm=Math.max(.9,b.length/Math.max(1,M[M.length-1]-M[0]+1))), sm=[1,2,3,6,12,24].find(s=>s*perM*w>=(narrow()?46:62))||60, sd=!D&&perM*w>=150?[1,2,3,5,10].find(s=>s*w>=40)||0:0;
     let ms=a; while(ms>0&&M[ms-1]===M[a]) ms--;
     for(let i=a;i<=z;i++){ if(i&&M[i]!==M[i-1]||!i) ms=i; if(i===ms&&i>0&&M[i]%12%sm===0&&(sm<=12||Math.floor(M[i]/12)%(sm/12)===0)) out.push({i,t:M[i]%12===0?String(M[i]/12):new Date(b[i].t).toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"}),s:M[i]%12===0?2:1});
       else if(sd&&i>ms&&(i-ms)%sd===0&&!(function(){ for(let k=i+1;k<=i+Math.ceil(30/w);k++) if(b[k]&&M[k]!==M[i]) return true; return false; })()) out.push({i,t:String(new Date(b[i].t).getUTCDate())}); }
@@ -160,7 +163,7 @@ window.PXChart=function(wrap){
   function evIdx(e){ if(!intra()&&avgDt()>3*DAY) return Math.floor(tIdx(e.t+36e5)); return tIdx(e.t); }
   function evLayout(){ if(!lane()) return []; const y=st.H-TB-lane()/2, W=st.W-L.r, out=[]; let next=null;
     for(const e of st.events){ const x=xOf(evIdx(e)); if(e.next) next={e,x}; if(x>=8&&x<=W-8) out.push({e,x,y}); }
-    if(next&&next.x>W-8){ out.push({e:next.e,x:W-34,y,pill:true}); return out.filter(o=>o.pill||o.x<W-76); } return out; }
+    let tight=false; for(let i=1;i<out.length;i++) if(out[i].x-out[i-1].x<19) tight=true; for(const o of out) o.dot=tight; if(next&&next.x>W-8){ out.push({e:next.e,x:W-34,y,pill:true}); return out.filter(o=>o.pill||o.x<W-76); } return out; }
 
   function colours(){ const t=performance.now(); if(!st._C||t-st._Ct>400){ st._Ct=t; st._C={bg:css(wrap,"--card"),line:css(wrap,"--line"),ink:css(wrap,"--ink"),fade:css(wrap,"--inkFade"),up:css(wrap,"--green"),dn:css(wrap,"--red"),gold:css(wrap,"--gold"),light:css(wrap,"--inkLight"),fill:css(wrap,"--card2")}; } return st._C; }
   const SHORT={Support:"S",Resistance:"R",Flip:"Flip"};
@@ -191,7 +194,7 @@ window.PXChart=function(wrap){
     // the day under the crosshair, and earnings days
     const CR=crossAt();
     if(CR&&b[CR.k]){ ctx.globalAlpha=.09; ctx.fillStyle=C.ink; ctx.fillRect(xOf(CR.k)-Math.max(w,3)/2,0,Math.max(w,3),mh); ctx.globalAlpha=1; }
-    if(lane()) for(const o of evLayout()) if(!o.pill){ ctx.globalAlpha=st.ev===o.e?.9:.35; line(px(o.x),L.t,px(o.x),mh,st.ev===o.e?C.gold:C.fade,1,[2,4]); ctx.globalAlpha=1; }
+    if(lane()) for(const o of evLayout()) if(!o.pill&&(!o.dot||st.ev===o.e)){ ctx.globalAlpha=st.ev===o.e?.9:.35; line(px(o.x),L.t,px(o.x),mh,st.ev===o.e?C.gold:C.fade,1,[2,4]); ctx.globalAlpha=1; }
     // indicators
     const c=st.cache.c||(st.cache.c=b.map(x=>x.c)), sc=st.cache, cached=(k,f)=>sc[k]||(sc[k]=f());
     const path=(arr,col,wd,dash)=>{ ctx.beginPath(); let on=false; for(let i=Math.max(0,a-1);i<=Math.min(b.length-1,z+1);i++){ const v=arr[i]; if(v==null){on=false;continue;} const x=xOf(i),y=yOf(v); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle=col; ctx.lineWidth=wd||1.4; ctx.lineJoin="round"; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
@@ -240,8 +243,10 @@ window.PXChart=function(wrap){
     if(lane()){ const es=evLayout(); line(L.l,px(fy),X1,px(fy),C.line,1/st.dpr);
       for(const o of es){ const e=o.e, on=st.ev===e, col=e.next?C.gold:e.move==null?C.fade:e.move>=0?C.up:C.dn;
         if(o.pill){ ctx.font="600 11px "+FONT; const t=new Date(e.t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})+" ›", tw=ctx.measureText(t).width+26; o.x0=X1-tw-2; ctx.strokeStyle=col; ctx.lineWidth=1.2; box(o.x0,o.y-9,tw,18,9); ctx.stroke(); ctx.fillStyle=col; ctx.fillText("E",o.x0+8,o.y+4); ctx.fillText(t,o.x0+20,o.y+4); continue; }
+        if(o.dot&&!on){ ctx.beginPath(); ctx.arc(o.x,o.y,3.6,0,7); if(e.next){ ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.stroke(); } else { ctx.fillStyle=col; ctx.fill(); } continue; }
         const s=on?20:17; ctx.lineWidth=1.4; box(o.x-s/2,o.y-s/2,s,s,5.5); if(e.next){ ctx.fillStyle=C.bg; ctx.fill(); ctx.strokeStyle=col; ctx.stroke(); } else { ctx.fillStyle=col; ctx.fill(); }
         ctx.font="700 11px "+FONT; ctx.fillStyle=e.next?col:"#fff"; ctx.textAlign="center"; ctx.fillText("E",o.x,o.y+4); ctx.textAlign="left"; } }
+    if(st.busy&&xOf(0)>L.l-plotW()*0.8){ ctx.font="500 12px "+FONT; ctx.fillStyle=C.fade; ctx.fillText("Loading older prices…",L.l+8,L.t+14); }
     // time axis
     ctx.textAlign="center"; for(const t of TK){ const x=xOf(t.i); if(x<16||x>X1-12) continue; ctx.font=(t.s?"600 ":"")+"11px "+FONT; ctx.fillStyle=t.s?C.light:C.fade; ctx.fillText(t.t,x,H-8); } ctx.textAlign="left";
     // axis tags
@@ -260,19 +265,19 @@ window.PXChart=function(wrap){
         else if(k==="macd"){ const q=cached("macd",()=>macd(c)); let mx=1e-9; for(let i=a;i<=z;i++) for(const v of [q.m[i],q.s[i],q.m[i]==null||q.s[i]==null?null:(q.m[i]-q.s[i])]) if(v!=null) mx=Math.max(mx,Math.abs(v)); const my=v=>(top+bot)/2-v/mx*(bot-top)/2;
           for(let i=a;i<=z;i++) if(q.s[i]!=null){ const h=q.m[i]-q.s[i]; ctx.globalAlpha=.45; ctx.fillStyle=h>=0?C.up:C.dn; ctx.fillRect(xOf(i)-w*.35,Math.min(my(0),my(h)),Math.max(1,w*.7),Math.max(.6,Math.abs(my(h)-my(0)))); } ctx.globalAlpha=1; line(L.l,px(my(0)),X1,px(my(0)),C.line,1); plot(q.m,my,"#3B8BFF"); plot(q.s,my,"#E08A3C",1.2); put.push([my(0),"0"]);
           const m=q.m[k0], g=q.s[k0]; ttl="MACD  "+(m==null||g==null?"--":(m>=g?"above":"below")+" its signal line"); }
-        else { const T=st.cmp&&st.cmp.tf===st.tf&&!intra()?st.cmp.by:null; if(!T) ttl=intra()?"Against SPY: 1D and 1W only":"Against SPY: loading"; else { const r=cached("rel"+st.cmp.id,()=>{ let l=null; return b.map(x=>{ const v=T[dayKey(x.t)]; if(v) l=v; return l?x.c/l:null; }); }); let lo=Infinity, hi=-Infinity, f0=null; for(let i=a;i<=z;i++) if(r[i]!=null){ if(f0==null&&xOf(i)>=L.l) f0=r[i]; lo=Math.min(lo,r[i]); hi=Math.max(hi,r[i]); } const s2=(hi-lo)||1, y=v=>bot-(v-lo)/s2*(bot-top), d=r[k0]!=null&&f0?(r[k0]/f0-1)*100:null; if(f0!=null) line(L.l,px(y(f0)),X1,px(y(f0)),C.line,1,[3,3]); plot(r,y,"#3FBFB0",1.7); ttl="Against SPY  "+(d==null?"--":(d>=0?"+":"−")+fmt(Math.abs(d),1)+"%"+(CR?" by this day":" on screen")); } }
+        else { const T=st.cmp&&st.cmp.tf===st.tf&&!intra()?st.cmp.by:null; if(!T) ttl=intra()?"Against SPY: 1D, 1W and 1M only":"Against SPY: loading"; else { const r=cached("rel"+st.cmp.id,()=>{ let l=null; return b.map(x=>{ const v=T[dayKey(x.t)]; if(v) l=v; return l?x.c/l:null; }); }); let lo=Infinity, hi=-Infinity, f0=null; for(let i=a;i<=z;i++) if(r[i]!=null){ if(f0==null&&xOf(i)>=L.l) f0=r[i]; lo=Math.min(lo,r[i]); hi=Math.max(hi,r[i]); } const s2=(hi-lo)||1, y=v=>bot-(v-lo)/s2*(bot-top), d=r[k0]!=null&&f0?(r[k0]/f0-1)*100:null; if(f0!=null) line(L.l,px(y(f0)),X1,px(y(f0)),C.line,1,[3,3]); plot(r,y,"#3FBFB0",1.7); ttl="Against SPY  "+(d==null?"--":(d>=0?"+":"−")+fmt(Math.abs(d),1)+"%"+(CR?" by this day":" on screen")); } }
         ctx.restore(); ctx.font="11px "+FONT; ctx.fillStyle=C.fade; for(const [y,t] of put) ctx.fillText(t,X1+6,y+4); ctx.font="500 11px "+FONT; ctx.fillStyle=C.light; ctx.fillText(ttl,L.l+6,y0+14); }); }
     // crosshair: the day on the time axis, the price and its distance from now on the price axis
     if(CR){ const x=xOf(CR.k), y=CR.y; line(px(x),L.t,px(x),H-TB,C.light,1,[4,3]);
       if(y<=mh){ line(L.l,px(y),X1,px(y),C.light,1,[4,3]); const p=pOf(y), d=(p/last.c-1)*100, t1=fmt(p,dec()), t2=`${d>=0?"+":"−"}${fmt(Math.abs(d),1)}%`; ctx.font="600 11.5px "+FONT; const tw=Math.max(ctx.measureText(t1).width+12,L.r-gexW()-2), ty=clamp(y-16,0,mh-32); ctx.fillStyle=C.ink; box(AX-tw,ty,tw,32,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.textAlign="center"; ctx.fillText(t1,AX-tw/2,ty+13); ctx.font="500 10.5px "+FONT; ctx.globalAlpha=.75; ctx.fillText(t2,AX-tw/2,ty+26); ctx.globalAlpha=1; ctx.textAlign="left"; }
-      const t=iTime(CR.k), D=new Date(t), ds=intra()?NY(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):D.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}); ctx.font="600 11.5px "+FONT; const tw=ctx.measureText(ds).width+16, tx=clamp(x-tw/2,2,X1-tw-2); ctx.fillStyle=C.ink; box(tx,H-TB+2,tw,20,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.fillText(ds,tx+8,H-TB+16); }
+      const t=iTime(CR.k), D=new Date(t), dl=o=>D.toLocaleDateString("en-GB",{...o,timeZone:"UTC"}), ds=intra()?NY(t,{day:"numeric",month:"short",year:"2-digit",hour:"2-digit",minute:"2-digit"}):st.tf==="1M"?dl({month:"long",year:"numeric"}):st.tf==="1W"?"Week of "+dl({day:"numeric",month:"short",year:"2-digit"}):dl({weekday:"short",day:"numeric",month:"short",year:"2-digit"}); ctx.font="600 11.5px "+FONT; const tw=ctx.measureText(ds).width+16, tx=clamp(x-tw/2,2,X1-tw-2); ctx.fillStyle=C.ink; box(tx,H-TB+2,tw,20,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.fillText(ds,tx+8,H-TB+16); }
     read(CR);
   }
   /* where the crosshair stands: always on a bar, free in price */
   function crossAt(){ const c=st.cross; if(!c||!st.bars.length) return null; return {k:clamp(Math.round(iOf(c.x)),Math.ceil(st.start-.5),Math.floor(st.start+st.n-.5)),y:clamp(c.y,L.t,st.H-TB)}; }
   function read(CR){ if(!st.onRead) return; const b=st.bars; if(!b.length){ st._rk=null; st.onRead(null); return; }
     const k=CR?clamp(CR.k,0,b.length-1):b.length-1, x=b[k], id=[st.sym,st.tf,k,!!CR,x.c,x.h,x.l,x.v,b.length].join("|"); if(id===st._rk) return; st._rk=id;
-    st.onRead({bar:x,prev:k?b[k-1]:null,on:!!CR,intra:intra(),dec:dec()});
+    st.onRead({bar:x,prev:k?b[k-1]:null,on:!!CR,intra:intra(),dec:dec(),tf:st.tf});
     if(CR){ const e=st.events.find(q=>!q.next&&Math.round(evIdx(q))===CR.k)||null; if(e||st._evc){ st._evc=!!e; pickEvent(e); } } }
   function pickEvent(e){ if(st.ev===e) return; st.ev=e; st.onEvent&&st.onEvent(e); draw(); }
   const dateOf=t=>intra()?NY(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}), volT=v=>v>=1e9?fmt(v/1e9,2)+"B":v>=1e6?fmt(v/1e6,0)+"M":v>=1e3?fmt(v/1e3,0)+"K":fmt(v,0);
@@ -303,7 +308,7 @@ window.PXChart=function(wrap){
     else if(d.type==="fib"&&B){ const x1=Math.min(A.x,B.x), x2=Math.max(A.x,B.x,X1); for(const f of FIB){ const p=d.b.p+(d.a.p-d.b.p)*f, y=yOf(p); line(x1,px(y),x2,px(y),col,1,f===0||f===1?[]:[4,3]); ctx.font="11px "+FONT; ctx.fillStyle=col; ctx.fillText(`${f*100}%  ${fmt(p,dec())}`,Math.max(x1,L.l)+4,y-4); } line(A.x,A.y,B.x,B.y,col,1,[2,3]); }
     else if(d.type==="measure"&&B){ const dp=d.b.p-d.a.p, pc=dp/d.a.p*100, n=Math.round(tIdx(d.b.t)-tIdx(d.a.t)), c2=dp>=0?C.up:C.dn, x0=Math.min(A.x,B.x), y0=Math.min(A.y,B.y), bw_=Math.abs(B.x-A.x), bh=Math.abs(B.y-A.y);
       ctx.fillStyle=c2; ctx.globalAlpha=0.14; ctx.fillRect(x0,y0,bw_,bh); ctx.globalAlpha=1; const mx=x0+bw_/2; line(mx,A.y,mx,B.y,c2,1.4); const h=B.y>A.y?-5:5; if(bh>12){ line(mx-4,B.y+h,mx,B.y,c2,1.4); line(mx+4,B.y+h,mx,B.y,c2,1.4); } line(x0,px(A.y),x0+bw_,px(A.y),c2,1); line(x0,px(B.y),x0+bw_,px(B.y),c2,1);
-      const t1=`${dp>=0?"+":"−"}${fmt(Math.abs(pc),2)}%`, unit=intra()?"bars":avgDt()>3*DAY?"weeks":"trading days", t2=`${dp>=0?"+":"−"}$${fmt(Math.abs(dp),dec())} in ${Math.abs(n)} ${unit}`; ctx.font="500 12px "+FONT; let vt=0; { const [i0,i1]=idxs(d); for(let i=i0;i<=i1;i++) vt+=st.bars[i].v||0; } const h3=vt?15:0, tw=ctx.measureText(t2).width+20, up=B.y<A.y, ty=clamp(up?B.y-46-h3:B.y+8,L.t+2,mainH()-42-h3), tx=clamp(mx-tw/2,4,X1-tw-4);
+      const t1=`${dp>=0?"+":"−"}${fmt(Math.abs(pc),2)}%`, unit=intra()?"bars":avgDt()>20*DAY?"months":avgDt()>3*DAY?"weeks":"trading days", t2=`${dp>=0?"+":"−"}$${fmt(Math.abs(dp),dec())} in ${Math.abs(n)} ${unit}`; ctx.font="500 12px "+FONT; let vt=0; { const [i0,i1]=idxs(d); for(let i=i0;i<=i1;i++) vt+=st.bars[i].v||0; } const h3=vt?15:0, tw=ctx.measureText(t2).width+20, up=B.y<A.y, ty=clamp(up?B.y-46-h3:B.y+8,L.t+2,mainH()-42-h3), tx=clamp(mx-tw/2,4,X1-tw-4);
       ctx.fillStyle=c2; box(tx,ty,tw,38+h3,8); ctx.fill(); ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t2,tx+tw/2,ty+31); if(vt) ctx.fillText(volT(vt)+" shares traded",tx+tw/2,ty+46); ctx.font="700 14px "+FONT; ctx.fillText(t1,tx+tw/2,ty+16); ctx.textAlign="left"; }
     else if(d.type==="long"&&B){ const e=d.a.p, s=d.b.p, r=e-s, tp=e+2*r, x1=Math.min(A.x,B.x), x2=Math.max(B.x,A.x,x1+90); ctx.globalAlpha=0.16; ctx.fillStyle=C.up; ctx.fillRect(x1,Math.min(yOf(tp),yOf(e)),x2-x1,Math.abs(yOf(e)-yOf(tp))); ctx.fillStyle=C.dn; ctx.fillRect(x1,Math.min(yOf(e),yOf(s)),x2-x1,Math.abs(yOf(s)-yOf(e))); ctx.globalAlpha=1;
       line(x1,yOf(e),x2,yOf(e),C.ink,1.2); line(x1,yOf(s),x2,yOf(s),C.dn,1.4); line(x1,yOf(tp),x2,yOf(tp),C.up,1.4); const o=r>=0?-1:1;
@@ -408,11 +413,11 @@ window.PXChart=function(wrap){
     const put=()=>{ if(done) return; done=true; const v=textBox.value.trim(); textBox.style.display="none"; if(editK!=null){ if(v) st.drawings[editK].text=v; else st.drawings.splice(editK,1); save(); draw(); } else if(v) finish({type:"text",a:pt,text:v,c:st.color}); else { setTool("cursor"); draw(); } };
     textBox.onkeydown=ev=>{ ev.stopPropagation(); if(ev.key==="Enter") put(); if(ev.key==="Escape"){ done=true; textBox.style.display="none"; setTool("cursor"); draw(); } }; textBox.onblur=put; textBox.focus(); }
   function remove(){ if(st.sel>=0){ st.drawings.splice(st.sel,1); pick(-1); save(); draw(); } }
-  const lim=n=>clamp(n,12,Math.max(30,st.bars.length*1.25));
+  const lim=n=>clamp(n,12,Math.max(30,Math.min(st.bars.length*1.25,plotW()*5)));
   function zoomTo(n,cx,smooth){ const nn=lim(n), anchor=st.start+(cx-L.l)/bw(), [a,z]=[-nn*0.12,st.bars.length-nn*0.32], s=clamp(anchor-(cx-L.l)/(plotW()/nn),a,z); if(smooth) glide(nn,s,220); else { st.n=nn; st.start=s; draw(); } }
   function auto(){ st.yMode="auto"; st.onScale&&st.onScale(false); draw(); }
   /* the opening view: about as many bars as stay readable, with room for what is coming (option expiries, a near earnings date) */
-  function home(){ const N=st.bars.length, w=plotW(); let n=Math.min(N,Math.round(w/(narrow()?4.6:7.5))); n=clamp(n,Math.min(N,30),st.tf==="1W"?160:190); let pad=Math.max(2,n*0.03);
+  function home(){ const N=st.bars.length, w=plotW(); let n=Math.min(N,Math.round(w/(narrow()?4.6:7.5))); n=clamp(n,Math.min(N,30),st.tf==="1W"||st.tf==="1M"?160:190); let pad=Math.max(2,n*0.03);
     const far=[]; if(st.ind.opts) for(const o of st.opts) far.push(tIdx(o.expT)-N+1); if(lane()) for(const e of st.events) if(e.next) far.push(evIdx(e)-N+1);
     for(const f of far) if(f>0) pad=Math.max(pad,Math.min(f+2,n*(narrow()?0.16:0.28))); return {n:n+pad,start:N-n}; }
   function fit(smooth){ if(!st.bars.length){ draw(); return; } const h=home(); st.yMode="auto"; st.onScale&&st.onScale(false); if(smooth===true) glide(h.n,h.start,360); else { st.n=h.n; st.start=h.start; st.vx=0; st.anim=null; ySnap=true; draw(); } }
@@ -426,8 +431,10 @@ window.PXChart=function(wrap){
 
   return {
     /* new prices for the same chart keep the view where it is; a new stock or time frame opens at the default view */
-    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.pending=null; touchMode(); if(!same) pickEvent(null); }
-      axisW(); if(same){ if(end&&!st.drag&&!st.pinch) st.start+=st.bars.length-n0; draw(); return; } st.cross=null; fit(); st._home=true; if(!st.W) resize(); },
+    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, t0=n0?st.bars[0].t:0, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.pending=null; touchMode(); if(!same) pickEvent(null); }
+      axisW(); if(same){ let k=0; if(st.bars[0].t<t0){ let lo=0, hi=st.bars.length; while(lo<hi){ const m=(lo+hi)>>1; st.bars[m].t<t0?lo=m+1:hi=m; } k=lo; } if(k){ st.start+=k; if(st.drag&&st.drag.start!=null) st.drag.start+=k; if(st.pinch) st.pinch.i+=k; if(st.anim){ st.anim.s0+=k; st.anim.s1+=k; } } if(end&&!st.drag&&!st.pinch) st.start+=st.bars.length-n0-k; draw(); return; } st.cross=null; fit(); st._home=true; if(!st.W) resize(); },
+    /* called when the view comes near the oldest bar: the page may put older ones in front with setData */
+    onNeed(f){ st.onNeed=f; }, setBusy(v){ if(st.busy!==!!v){ st.busy=!!v; draw(); } },
     setMsg(m){ st.msg=m; st.bars=[]; st.cross=null; draw(); },
     setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot,g.flip,g.regime]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; axisW(); draw(); },
     setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; if(atHome()) fit(); else draw(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
@@ -470,8 +477,8 @@ window.PXChartUI=function(o){
 
   /* the line above the chart: the bar under the crosshair, or the latest one */
   chart.onRead(r=>{ if(!r){ read.innerHTML=""; return; } const b=r.bar, ch=r.prev?(b.c/r.prev.c-1)*100:0, d=new Date(b.t), y=d.getUTCFullYear(), z=r.dec>1&&b.c>=1000?1:r.dec, up=ch>=0;
-    const ds=r.intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:y===new Date().getFullYear()?undefined:"2-digit",timeZone:"UTC"});
-    read.innerHTML=`<b>${esc(ds)}</b>${[["O",b.o],["H",b.h],["L",b.l],["C",b.c]].map(([k,v])=>`<span>${k}<i>${num(v,z)}</i></span>`).join("")}${b.v?`<span class="cv">Vol<i>${big(b.v)}</i></span>`:""}<b class="${up?"up":"dn"}">${up?"+":"−"}${num(Math.abs(ch),2)}%</b>`; read.classList.toggle("on",r.on); });
+    const ds=r.intra?d.toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"America/New_York"}):r.tf==="1M"?d.toLocaleDateString("en-GB",{month:"short",year:"numeric",timeZone:"UTC"}):d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:y===new Date().getFullYear()?undefined:"2-digit",timeZone:"UTC"});
+    read.innerHTML=`<b>${esc(ds)}</b>${[["O",b.o],["H",b.h],["L",b.l],["C",b.c]].map(([k,v])=>`<span>${k}<i>${num(v,z)}</i></span>`).join("")}${b.v?`<span class="cv">Vol<i>${big(b.v)}</i></span>`:""}<b class="${up?"up":"dn"}">${up?"+":"−"}${num(Math.abs(ch),2)}%</b>`; read.classList.toggle("on",r.on); read.classList.toggle("it",!!r.intra); });
 
   /* earnings card */
   const WHEN={amc:"after the close",bmo:"before the open"}, long=t=>new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:new Date(t).getUTCFullYear()===new Date().getFullYear()?undefined:"numeric",timeZone:"UTC"});

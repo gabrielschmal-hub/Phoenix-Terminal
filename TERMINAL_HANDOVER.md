@@ -162,6 +162,15 @@ Limits:
 
 ## 6. Features as of 10 Dec (most recent first)
 
+**29 Dec — price history that grows every day (Gabriel: "at least 2 years and every day that goes forward just adds the day", on all time frames).**
+- *Nine time frames*: 1m 5m 15m 30m 1h 4h 1D 1W 1M. Four series are stored, the rest is built in the browser (`web/bars.js`, `window.PXBars`): `1d` from 2015 (1D, 1W, 1M), `1h` two years back and growing (1h, 4h), `5m` (5m, 15m, 30m) and `1m`, both growing from the day this went live, plus the 60 and 30 days Yahoo still had.
+- *Store*: private bucket `bars`, `<series>/<TICKER>/<YYYY-MM or all>.gz`, table `bars_state` (service role only): which files exist, the splits, the last session stored. About 0.65 MB per stock per year; the free plan has 1 GB for all buckets.
+- *Server*: `supabase/functions/history`. Any stock opened for the first time is read from Yahoo on the spot and kept from then on. `px_bars_tick()` (cron `px-bars`, every 2 minutes) calls it only when something is due: from 16:25 New York time it adds the session to 6 stocks at a time. At most 300 stocks grow; 47 are pinned (MME list, index funds, sectors, SPX, VIX, BTC), the 89 biggest others start with them.
+- *Splits*: every file names the splits it includes (`sp`); one that comes later is applied when the file is read or rewritten, also when Yahoo reports it a few days late.
+- *Page*: `HIST` in index.html. The engine's one-year file shows first, the older years slide in behind it, and it stays as the way out when the function doesn't answer. `chart.setData` keeps the view on the same day when older bars arrive in front; `chart.onNeed` asks for older months as you drag back. `S.daily` is still the last 252 days (other panels count on it), `S.dayAll` is everything.
+- *Minutes from before the store began* are not at Yahoo. Free sources that have them: Massive (data only, two years, 5 calls a minute) and Alpaca (since 2016, but it is a broker's account). Neither is connected; it needs a key that Gabriel puts in Supabase himself.
+- Tests: `tests/test_history.py` runs the real function against a pretend Yahoo (`tests/history_lab.mjs`): first opening, a year of evenings, a split, refusals.
+
 **28 Dec — new chart (Gabriel: "its seriously bad", rethink it).** `web/chart.js` rewritten; the controls live in `window.PXChartUI`.
 - *Movement*: swipe pans with roll-on and a soft end; pinch zooms; double tap resets; the price scale eases instead of jumping. A vertical swipe scrolls the page.
 - *Crosshair*: tap or hold, then drag across days and prices. It snaps to a bar, with a date tag, a price tag (% from the last price) and that day's O H L C on the line above.

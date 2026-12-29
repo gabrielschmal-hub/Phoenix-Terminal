@@ -20,7 +20,7 @@ jobs:
         with: { python-version: "3.11" }
       - name: Scripts parse
         run: |
-          for f in web/chart.js web/earn.js web/px-core.js web/px-books.js web/px-standalone.js web/config.js web/sw.js; do node --check "$f"; done
+          for f in web/chart.js web/bars.js web/earn.js web/px-core.js web/px-books.js web/px-standalone.js web/config.js web/sw.js; do node --check "$f"; done
           node -e 'const s=require("fs").readFileSync("web/index.html","utf8"); const m=[...s.matchAll(/<script(?![^>]*src)[^>]*>([\s\S]*?)<\/script>/g)]; for(const x of m) new Function(x[1]); console.log(m.length+" inline scripts ok")'
       - name: Database views match px-core.js
         run: |

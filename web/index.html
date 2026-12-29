@@ -1217,7 +1217,7 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .kv b.amber{color:var(--amber)}
 /* ===== the chart, second version (28 Dec 2026): one bar, one price line, the canvas, and a drawing dock that only exists in full screen ===== */
 .chbar{display:flex;align-items:center;gap:8px;padding:12px 12px 8px}.cfs{display:none!important}
-.ctf{flex:1 1 auto;max-width:330px;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border:0!important;background:var(--fill);border-radius:11px!important;padding:2px;overflow:visible!important;margin-right:auto}
+.ctf{flex:1 1 auto;max-width:430px;display:grid!important;grid-auto-flow:column;grid-auto-columns:minmax(40px,1fr);border:0!important;background:var(--fill);border-radius:11px!important;padding:2px;overflow:auto hidden!important;overscroll-behavior-x:contain;scrollbar-width:none;margin-right:auto}.ctf::-webkit-scrollbar{display:none}
 .ctf button{min-height:32px;padding:0;border-radius:9px!important;font:600 13px var(--sans);color:var(--inkLight);background:none}:root[data-theme=dark] .ctf button.on,:root[data-theme=dark] .cdock button.on:not(.csw){background:#636366!important}
 .cib{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:11px;display:grid;place-items:center;background:var(--fill)}.cib svg{width:19px;height:19px}
 .cread{display:flex;align-items:baseline;gap:4px 14px;padding:0 14px 6px;min-height:24px;font:500 13px/1.4 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden}.cread b{font-weight:600}.cread span{color:var(--inkFade)}.cread i{font-style:normal;color:var(--ink);margin-left:4px}.cread b:last-child{margin-left:2px}
@@ -1239,7 +1239,7 @@ html.tkwDrag,html.tkwDrag body{overflow:hidden;overscroll-behavior:none}
 .cdr,.cdx{display:flex;flex-direction:column;gap:2px}.cdx{padding-top:6px;border-top:1px solid var(--line)}.cst{opacity:.5}.cst.on{opacity:1}
 .cdt.sel{position:absolute;z-index:4;top:8px;left:calc(50% + 39px);transform:translateX(-50%);display:flex;align-items:center;gap:2px;padding:4px 8px;border-radius:999px;background:var(--card2);box-shadow:0 6px 24px rgba(0,0,0,.22)}.cdt.sel button{min-height:40px;min-width:38px}.cdock .csw::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--c)}.cdock .csw.on{background:none!important}.cdock .csw.on::before{box-shadow:0 0 0 2.5px var(--card),0 0 0 4.5px var(--c)}.cdock .cdel{display:flex;align-items:center;gap:5px;padding:0 10px;color:var(--red);font:600 14px var(--sans)}.cdock .cdel svg{width:18px;height:18px}.cdock .cok{padding:0 8px;font:600 14px var(--sans);color:var(--accent)}
 @media(max-width:700px){
-  .ctf{max-width:none}.cread{justify-content:space-between;gap:4px 6px;font-size:12px;padding:0 13px 6px;letter-spacing:-.01em}.cread .cv{display:none}.cread i{margin-left:3px}
+  .ctf{max-width:none}.cread{justify-content:space-between;gap:4px 6px;font-size:12px;padding:0 13px 6px;letter-spacing:-.01em}.cread .cv,.cread.it span:first-of-type{display:none}.cread i{margin-left:3px}
   .chartbox.isfull .chbar{flex-wrap:wrap;gap:8px 6px;padding:8px 10px}.chartbox.isfull .fstrade{gap:6px}.chartbox.isfull .fstrade .qb{padding:0 13px}.chartbox.isfull .cttl{flex:1 1 0;min-width:0;overflow:hidden;gap:6px;font-size:14px}.chartbox.isfull .cttl b{font-size:16px}.chartbox.isfull .cttl{margin-right:auto}.chartbox.isfull .ctf{order:9;flex-basis:100%;margin:0}.chartbox.isfull #fsAnaBtn{display:none!important}
   .cttl .cstep{display:none}.cttl .cname{padding:0 4px;gap:6px;font-size:14px}.clist{left:10px;right:10px;width:auto}
   .chartbox.isfull .cbody{flex-direction:column}.chartbox.isfull .cdock{order:2;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 8px;width:auto;padding:7px 8px 6px;border-top:1px solid var(--line);overflow:visible;touch-action:pan-x}
@@ -1755,7 +1755,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
       <div class="chbar">
         <button class="cib cfs" id="fsClose" aria-label="Close full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         <div class="cttl cfs"></div>
-        <div class="seg ctf" id="tfSeg"><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="1h">1h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button></div>
+        <div class="seg ctf" id="tfSeg"><button data-tf="1m">1m</button><button data-tf="5m">5m</button><button data-tf="15m">15m</button><button data-tf="30m">30m</button><button data-tf="1h">1h</button><button data-tf="4h">4h</button><button data-tf="1D" class="on">1D</button><button data-tf="1W">1W</button><button data-tf="1M">1M</button></div>
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
         <button id="fsAnaBtn" class="mini" style="display:none">Analysis</button>
         <button class="cib" id="indBtn" aria-label="Chart settings" title="Indicators, levels and gamma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
@@ -1805,6 +1805,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 <script src="config.js"></script>
 <script src="px-standalone.js"></script>
 <script src="chart.js"></script>
+<script src="bars.js"></script>
 <script src="earn.js"></script>
 <script src="px-core.js"></script>
 <script src="px-books.js"></script>
@@ -1915,7 +1916,7 @@ function sampleChain(){
 /* ---------------- loading ---------------- */
 const TK_ALIAS={GOOGL:"GOOG",BK:"BNY"};   /* Google is always GOOG (22 Dec 2026); Bank of New York Mellon trades as BNY, filings still say BK */
 async function loadSymbol(sym){ sym=TK_ALIAS[sym]||sym;
-  S.sym=sym; S.legs=[]; S.chain=[]; S.daily=[]; S.q={}; S.loading=true; S.chainNote="";
+  S.sym=sym; S.legs=[]; S.chain=[]; S.daily=[]; S.dayAll=[]; S.q={}; S.loading=true; S.chainNote="";
   S.spot = S.wl[sym]?.last || SAMPLE[sym] || S.spot;
   renderAll(); renderFin(); renderSmart(); loadSymPx(sym); loadOptOne(sym); if(S.tab==="mme") renderMme(); if(S.tab==="research") renderResearch();
   if(!S.live&&OWN()){ S.exps=[]; S.chain=[]; S.daily=[]; S.loading=false; S.conid=null; setStockDefaults(); renderAll(); loadChart(); ownQuote(sym).then(()=>{ if(S.sym===sym){ renderAll(); loadGex(); } }); ownExps(sym); return; }
@@ -2601,16 +2602,33 @@ function ownToday(bars,q,weekly){ if(!q||!(+q.last>0)||!bars.length) return bars
   if(weekly){ const sameWk=Date.parse(qd)-last.t<7*864e5; if(sameWk){ bars[bars.length-1]={...last,c:p,h:Math.max(last.h,p),l:Math.min(last.l,p)}; return bars; } }
   if(qd>ld) bars.push({t:Date.parse(qd+"T21:00:00Z"),o:+q.prev_close||last.c,h:Math.max(p,+q.prev_close||p),l:Math.min(p,+q.prev_close||p),c:p,v:0}); else if(qd===ld) bars[bars.length-1]={...last,c:p,h:Math.max(last.h,p),l:Math.min(last.l,p)};
   return bars; }
+/* 29 Dec 2026: the chart's own price store (web/bars.js + the history function): 1D, 1W and 1M from 2015, 1h and 4h for two years and growing, the
+   minutes from the day the store began. The engine's chart files stay as the way out when it doesn't answer. */
+const HIST=window.PXBars.store(b=>window.PXS.fn("history",b));
+const dayBars=sym=>HIST.bars(sym,"1D",b=>ownToday(b,own().q[sym],false));
+function setDays(sym,b){ if(sym!==S.sym||!b.length) return; S.dayAll=b; S.daily=b.slice(-252); if(S.smart[sym]&&$("smBody")&&!$("smSvg")) renderSmart(); }
+/* the newest price belongs to the last bar while that bar is still open */
+function lastInto(b,q,min){ const l=b[b.length-1], t=q&&Date.parse(q.quote_ts), p=q&&+q.last; if(!l||!(p>0)||!(t>=l.t&&t<l.t+min*6e4)) return b; const c=b.slice(); c[c.length-1]={...l,c:p,h:Math.max(l.h,p),l:Math.min(l.l,p)}; return c; }
+function histBars(sym,tf){ const T=window.PXBars.TF[tf], q=own().q[sym]; return T.base==="1d"?HIST.bars(sym,tf,b=>ownToday(b,q,false)):lastInto(HIST.bars(sym,tf),q,T.min); }
 async function loadChartOwn(sym,tf){
-  chart.setMsg("Loading "+sym+" "+tf+"…"); let bars=[], src="";
-  const q=await ownQuote(sym);
-  if(tf==="1D"||tf==="1W"){ const f=await ownFile(sym); bars=ownToday(ownSeries(f,tf==="1W"?"weekly":"daily"),q,tf==="1W"); src="Engine chart file"+(f&&f.asof?" · "+f.asof:""); if(tf==="1D"&&sym===S.sym){ S.daily=bars; if(bars.length&&S.smart[sym]&&$("smBody")&&!$("smSvg")) renderSmart(); } }
-  else { const step=tf==="5m"?5:tf==="15m"?15:60; let ticks=[]; try{ ticks=await PXCore.get("intra",sym,{fresh:true}); }catch(e){}
+  const day=window.PXBars.TF[tf].base==="1d", had=HIST.bars(sym,tf).length; let bars=[], done=false; chart.setBusy(false); if(!had) chart.setMsg("Loading "+sym+" "+tf+"…");
+  /* the last year is on the site already: shown at once, the older years slide in behind it */
+  if(tf==="1D"&&!had) ownFile(sym).then(f=>{ const d=ownSeries(f,"daily"); if(done||!d.length||sym!==S.sym||tf!==S.tf) return; const b=ownToday(d,own().q[sym],false); setDays(sym,b); chart.setData(sym,tf,b); updateChart(); }).catch(()=>{});
+  const [q]=await Promise.all([ownQuote(sym),HIST.load(sym,tf).then(()=>{ bars=histBars(sym,tf); }).catch(e=>{ if(e&&e.code!=="no_bars") console.log("history",sym,tf,e.message||e); })]);
+  if(bars.length){ bars=histBars(sym,tf); if(day) setDays(sym,dayBars(sym)); else HIST.load(sym,"1D").then(()=>{ if(S.sym===sym){ setDays(sym,dayBars(sym)); chartEarn(sym); } }).catch(()=>{}); }
+  else if(day){ const f=await ownFile(sym), d=ownToday(ownSeries(f,"daily"),q,false); setDays(sym,d); bars=tf==="1D"?d:tf==="1W"?ownToday(ownSeries(f,"weekly"),q,true):window.PXBars.agg(d,"1M"); }
+  else { const step=window.PXBars.TF[tf].min; let ticks=[]; try{ ticks=await PXCore.get("intra",sym,{fresh:true}); }catch(e){}
     const by=new Map(); for(const x of ticks){ const t=+x.t, p=+x.last; if(!isFinite(t)||!(p>0)) continue; const k=Math.floor(t/(step*6e4))*step*6e4, b=by.get(k); if(!b) by.set(k,{t:k,o:p,h:p,l:p,c:p,v:0}); else { b.h=Math.max(b.h,p); b.l=Math.min(b.l,p); b.c=p; } }
-    bars=[...by.values()].sort((a,b)=>a.t-b.t); src="5-minute price lane"; }
-  if(sym!==S.sym||tf!==S.tf) return;
-  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(tf==="1D"||tf==="1W"?(S.big&&S.big.gone&&S.big.gone[sym]?sym+" no longer trades"+" (last price "+dShort(S.big.gone[sym])+").":"No price history for "+sym+"."):"No intraday prices for "+sym+": only the test and watch-list names have 5m, 15m and 1h charts. Try 1D."); return; }
+    bars=[...by.values()].sort((a,b)=>a.t-b.t); }
+  done=true; if(sym!==S.sym||tf!==S.tf) return;
+  if(!bars.length){ chart.setData(sym,tf,[]); chart.setMsg(day?(S.big&&S.big.gone&&S.big.gone[sym]?sym+" no longer trades"+" (last price "+dShort(S.big.gone[sym])+").":"No price history for "+sym+"."):"No "+tf+" prices for "+sym+" right now. Try 1D."); return; }
   chart.setData(sym,tf,bars); updateChart(); }
+/* dragging the chart back: older months are fetched as they come near */
+chart.onNeed(()=>{ const sym=S.sym, tf=S.tf; if(!OWN()||chart._st.sym!==sym||chart._st.tf!==tf||HIST.busy(sym,tf)||!HIST.more(sym,tf)) return; chart.setBusy(true);
+  HIST.older(sym,tf).then(ok=>{ chart.setBusy(false); if(ok&&S.sym===sym&&S.tf===tf&&chart._st.tf===tf) chart.setData(sym,tf,histBars(sym,tf)); }); });
+/* every minute: the last price, and during the session today's new bars */
+function chartLive(sym){ const tf=S.tf, T=window.PXBars.TF[tf]; if(!OWN()||!T||chart._st.sym!==sym||chart._st.tf!==tf||!HIST.bars(sym,tf).length) return; const put=()=>{ if(S.sym!==sym||S.tf!==tf) return; const b=histBars(sym,tf); if(!b.length) return; if(T.base==="1d") setDays(sym,dayBars(sym)); chart.setData(sym,tf,b); updateChart(); };
+  put(); const n=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"})), m=n.getHours()*60+n.getMinutes(); if(T.base!=="1d"&&n.getDay()%6&&m>=571&&m<=985) HIST.refresh(sym,tf).then(put).catch(()=>{}); }
 /* CBOE chain through the terminal's own function */
 function ymd3(d){ return ymd3_(d); }
 const ymd3_=d=>{ const y=+d.slice(0,4), m=+d.slice(4,6)-1, dd=+d.slice(6,8), dt=new Date(Date.UTC(y,m,dd)); return dt.getUTCDay()===5&&dd>=15&&dd<=21; };
@@ -2658,7 +2676,8 @@ async function loadMkOwn(){ if(!S.mk||!S.mk.macro_daily) return; const ins=S.mk.
   if(S.tab==="markets") renderMarkets(); }
 async function loadChart(){
   const tf=S.tf, sym=S.sym;
-  for(const b of $("tfSeg").children) b.classList.toggle("on", b.dataset.tf===tf);
+  for(const b of $("tfSeg").children) b.classList.toggle("on", b.dataset.tf===tf); { const g=$("tfSeg"), o=g.querySelector(".on"); if(o&&g.scrollWidth>g.clientWidth) g.scrollTo({left:o.offsetLeft-g.clientWidth/2+o.offsetWidth/2,behavior:"smooth"}); }
+  if(S.live&&!TF[tf]){ chart.setData(sym,tf,[]); chart.setMsg(tf+" is only available on the Terminal website."); return; }
   if(!S.live){ if(OWN()) return loadChartOwn(sym,tf); chart.setData(sym,tf,[]); chart.setMsg("No price history in this view. Open the terminal on claude.ai with Interactive Brokers connected."); return; }
   if(tf==="1D"&&S.daily.length){ chart.setData(sym,tf,S.daily); updateChart(); return; }
   chart.setMsg("Loading "+sym+" "+tf+" from IBKR…");
@@ -2674,9 +2693,9 @@ S.ern={};
 function loadChartEarn(sym){ loadEarn(); const c=S.ern[sym]; if(c&&(c.wait||Date.now()-c.at<6*3600e3)) return; if(!(window.PXS&&window.PXS.fn&&window.PX_STANDALONE)) return;
   S.ern[sym]={wait:true,at:Date.now(),rows:(c&&c.rows)||[],next:c&&c.next}; window.PXS.fn("tk_extra",{symbol:sym,kind:"earn"}).then(j=>{ S.ern[sym]={at:Date.now(),rows:(j&&j.rows)||[],next:j&&j.next}; }).catch(e=>{ if(e&&e.code==="signed_out") delete S.ern[sym]; else S.ern[sym]={at:Date.now()-5.9*3600e3,rows:[]}; }).finally(()=>{ if(S.sym===sym) chartEarn(sym); }); }
 S.ernQ={};
-function earnReports(sym){ return window.PXEarn.reports({rows:(S.ern[sym]||{}).rows||[],fin:((S.fin&&S.fin[sym])||{}).quarters||[],facts:S.ernQ[sym]||[],daily:S.sym===sym&&S.daily&&S.daily.length?S.daily:[]}); }
+function earnReports(sym){ return window.PXEarn.reports({rows:(S.ern[sym]||{}).rows||[],fin:((S.fin&&S.fin[sym])||{}).quarters||[],facts:S.ernQ[sym]||[],daily:S.sym!==sym?[]:S.dayAll&&S.dayAll.length?S.dayAll:S.daily||[]}); }
 function earnNext(sym){ const n=nextEarn(sym), k=(S.ern[sym]||{}).next, d=n&&n.d||k&&k.d; if(!d) return null; const same=k&&Math.abs(Date.parse(k.d)-Date.parse(d))<10*864e5; return {d,when:(S.earn&&S.earn.next_hour||{})[sym]||(same&&k.when)||"",est:same?k.est:null,revE:same?k.revE:null}; }
-function chartEarn(sym){ if(sym!==S.sym) return; const bar=S.tf==="1D"||S.tf==="1W", at=(d,t)=>bar||!t?Date.parse(d+"T21:00:00Z"):t, B=v=>v==null?null:v/1e9;
+function chartEarn(sym){ if(sym!==S.sym) return; const bar=/^1[DWM]$/.test(S.tf), at=(d,t)=>bar||!t?Date.parse(d+"T21:00:00Z"):t, B=v=>v==null?null:v/1e9;
   const ev=earnReports(sym).map(r=>({t:at(r.d,r.at),d:r.d,when:r.when,eps:r.eps??(r.x&&r.x.eps)??null,est:r.eps!=null?r.est:null,rev:B(r.x&&r.x.rev),revE:B(r.revE),yoy:r.yoy,ni:B(r.x&&r.x.ni),nm:r.x&&r.x.rev&&r.x.ni!=null?r.x.ni/r.x.rev*100:null,move:r.move}));
   const n=earnNext(sym); if(n) ev.push({t:Date.parse(n.d+"T21:00:00Z"),d:n.d,when:n.when,est:n.est,revE:B(n.revE),next:true}); chart.setEvents(ev); }
 /* the SEC's own figures for every quarter; asked for only when an E or the report is opened */
@@ -2781,7 +2800,8 @@ function updateChart(){
 $("tfSeg").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; S.tf=b.dataset.tf; loadChart(); });
 $("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k) return; indState[k]=e.target.checked; try{ localStorage.setItem("pxt_ind",JSON.stringify(indState)); }catch(x){} if(k==="ticket"||k==="gex"||k==="levels"||k==="gexwalls"||k==="optsAll") updateChart(); else { chart.setInd(k,e.target.checked); if(k==="gexbars") updateGex(); if(k==="rel") loadCmp(); } });
 /* SPY's closes for the comparison strip, from the same chart files */
-async function loadCmp(){ const tf=S.tf; if(!indState.rel||(tf!=="1D"&&tf!=="1W")) return; const f=await ownFile("SPY"), b=ownSeries(f,tf==="1W"?"weekly":"daily"), q=(S.wl.SPY||{}).last; if(tf!==S.tf||!b.length) return; const by={}; for(const x of b) by[new Date(x.t).toISOString().slice(0,10)]=x.c; if(q>0&&S.daily.length&&tf==="1D"){ const d=new Date(S.daily[S.daily.length-1].t).toISOString().slice(0,10); by[d]=+q; } chart.setCompare({tf,id:tf+b.length+(q||""),by}); }
+async function loadCmp(){ const tf=S.tf; if(!indState.rel||!/^1[DWM]$/.test(tf)) return; let b=[]; if(OWN()) try{ await HIST.load("SPY",tf); b=HIST.bars("SPY",tf,x=>ownToday(x,(S.wl.SPY||{}).last>0?{last:S.wl.SPY.last,quote_ts:S.wl.SPY.at}:null,false)); }catch(e){}
+  if(!b.length&&tf!=="1M") b=ownSeries(await ownFile("SPY"),tf==="1W"?"weekly":"daily"); if(tf!==S.tf||!b.length) return; const by={}; for(const x of b) by[new Date(x.t).toISOString().slice(0,10)]=x.c; chart.setCompare({tf,id:tf+b.length+b[b.length-1].c,by}); }
 /* full screen: the browser's own on a computer, a fixed layer on iPhone and iPad (Safari has none for a page part) */
 function fsIs(){ return !!document.fullscreenElement||$("chartBox").classList.contains("max"); }
 function fsOff(){ if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); return; } $("chartBox").classList.remove("max"); document.documentElement.classList.remove("fsOn"); fsState(); }
@@ -3841,7 +3861,7 @@ function loadPhxQuotes(){ if(!S.mcp) return; const tks=[...new Set([...WATCH,...
   for(const r of rows){ if(!S.live||!WATCH.includes(r.ticker)) S.wl[r.ticker]={...(S.wl[r.ticker]||{}),last:+r.last,pct:r.chg_pct!=null?+r.chg_pct:null,phx:true,at:r.quote_ts,every:r.every}; } renderAll(); PXCore.runCrossChecks(); }).catch(()=>{}); }
 /* 23 Dec 2026: on the website prices refresh every minute (was 2), 20 s after each collection (px-universe-top); inside claude.ai (Phoenix's 5-minute prices) every 5 */
 const PX_REFRESH_S=60;
-function pxRefresh(){ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } }); loadMkLive(true); } } }
+function pxRefresh(){ if(!document.hidden&&S.mcp){ PXCore.clear("quotes"); loadPhxQuotes(); if(OWN()){ const sym=S.sym; ownQuote(sym,true).then(()=>{ if(S.sym!==sym) return; renderAll(); if(HIST.bars(sym,S.tf).length) chartLive(sym); else { HIST.load(sym,S.tf).then(()=>chartLive(sym)).catch(()=>{}); if(S.tf==="1D"&&S.daily.length){ S.daily=ownToday(S.daily,own().q[sym],false); chart.setData(sym,"1D",S.daily); updateChart(); } } }); loadMkLive(true); } } }
 { const slot=()=>Math.floor((Date.now()-20e3)/((window.PX_STANDALONE?PX_REFRESH_S:300)*1e3)); let last=slot(); setInterval(()=>{ const n=slot(); if(n===last||document.hidden) return; last=n; pxRefresh(); },5000); }
 function renderPxView(){ const el=$("pxView"); if(!el) return; if(!S.mcp||S.tab!=="chart"){ el.innerHTML=""; return; }
   const sym=S.sym, m=mmeRow(sym); if(S.smart[sym]===undefined) loadSmart(sym);
