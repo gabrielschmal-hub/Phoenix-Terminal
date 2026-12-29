@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.27 · 29 Dec 2026 · How Phoenix works: a tour, a routine, tips (NOT live, waiting for Gabriel's yes)
+## v2.27 · 29 Dec 2026 · How Phoenix works: a tour, a routine, tips (live 29 Dec)
 Gabriel, 29 Dec: a small walkthrough of the sections, with tips and tricks on how to use the app best.
 - **`web/guide.js`** (new script, `gd-`; loaded with the others, translated and kept offline like them: `i18n/tool.js` FILES, `tests/stamp.py` counts 18).
 - **The page** (`gdOpen`): the idea in three lines, a tour per screen, a routine (when paid, before buying, once a week, on the 1st), tips with "Try it". In Settings, "How Phoenix works", and in the search.
