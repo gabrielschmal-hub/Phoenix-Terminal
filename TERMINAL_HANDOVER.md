@@ -410,3 +410,4 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 ## 29 Dec 2026 · Dealer gamma on round prices
 - Gabriel: "hard to understand with all the .5". The phone card used to average groups of six strikes, which gave labels like 7,832.5. `PXStrikes.niceStep` / `binStrikes` in `web/chart.js` now gather strikes on round prices (50 points for SPX, $5 for AAPL, $10 for COST, $0.50 for SOFI); a strike exactly halfway counts half in each row, so the total stays the same. The computer panel uses the same function.
 - Price and Flip are solid tags that never overlap; no decimals from 1,000 up.
+- Every view of gamma by strike takes its step from `PXStrikes.gexStep(rows, spot, em)`: the phone card (`gexCard`), the MME graph (`drawGex`) and the panel beside the chart (`gexBins`, which only goes wider when zoomed far out and finer when zoomed far in). The MME graph's two axes stand on round numbers, in $M or $B.

@@ -117,3 +117,12 @@ def test_gamma_rows_stand_on_round_prices_and_lose_nothing():
     assert out["b"][0]["c"] == out["b"][2]["c"] == 0.5            # 7,375 and 7,425 lie halfway and count half on either side
     assert out["steps"] == [50, 10, 5, 0.5, 2]
     assert [(r["K"], r["c"]) for r in out["half"]] == [(140, 2), (145, 2)]
+
+
+def test_every_gamma_view_uses_the_same_step():
+    i = CHART.index("const niceStep="); src = CHART[i:CHART.index("window.PXStrikes", i)]
+    out = node(src + """const S=(a,z,g)=>{ const r=[]; for(let k=a;k<=z;k+=g) r.push({K:k,c:1,p:-1}); return r; };
+      console.log(JSON.stringify([gexStep(S(6600,8200,5),7400,44.5),gexStep(S(300,385,2.5),343.4,3.3),gexStep(S(925,1175,5),1051,14.3),gexStep(S(10,16,.5),12.98,.35),gexStep(S(500,900,5),729,10)]))""")
+    assert out == [50, 5, 10, 0.5, 5]
+    html = (ROOT / "web/index.html").read_text(encoding="utf-8")
+    assert html.count("PXStrikes.gexStep(") == 2 and "gexStep(g.rows" in CHART        # phone card, MME graph, panel beside the chart

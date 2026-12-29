@@ -25,7 +25,11 @@ function atrWilder(b,n){if(b.length<n+1)return null;let a=0;for(let i=1;i<=n;i++
 /* strikes gathered on round prices. One that lies exactly between two rows counts half in each, so a row never leans to one side */
 const niceStep=m=>[.5,1,2,5,10,20,25,50,100,200,250,500,1000,2500,5000].find(s=>s>=m*.999)||m;
 function binStrikes(rows,step){ const by={}, add=(k,r,w)=>{ const o=by[k]=by[k]||{K:+(k*step).toFixed(2),c:0,p:0}; o.c+=r.c*w; o.p+=r.p*w; }; for(const r of rows){ const q=r.K/step, l=Math.floor(q+1e-9), d=q-l; if(Math.abs(d-.5)<1e-6){ add(l,r,.5); add(l+1,r,.5); } else add(d<.5?l:l+1,r,1); } return Object.values(by).sort((a,b)=>a.K-b.K); }
-window.PXStrikes={niceStep,binStrikes};
+/* the one step per stock, for every place that draws gamma by strike: about 19 rows over four expected moves (at least 6%) either side of the price */
+const midGap=rows=>{ const ks=rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b); return d.length?d[d.length>>1]:1; };
+const gexSpan=(spot,em)=>Math.max((+em||spot*.02)*4,spot*.06);
+function gexStep(rows,spot,em){ const h=gexSpan(spot,em); return niceStep(Math.max(2*h/19,midGap(rows.filter(r=>r.K>=spot-h&&r.K<=spot+h)),spot>=40?1:.5)); }
+window.PXStrikes={niceStep,binStrikes,gexSpan,gexStep};
 window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
 
 window.PXChart=function(wrap){
@@ -115,9 +119,9 @@ window.PXChart=function(wrap){
   /* GEX by strike: a panel right of the price axis, on the same price scale as the candles */
   const gexW=()=>st.gex&&st.ind.gexbars&&st.gex.rows&&st.gex.rows.length?Math.round(st.W<600?Math.max(64,st.W*0.17):Math.max(150,Math.min(280,st.W*0.24))):0;
   function gexBins(){ const g=st.gex; if(!g||!g.rows||!g.rows.length) return null;
-    // rows on round prices (5, 10, 25, 50), the same as in the card on the phone
-    const ks=g.rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).map((k,i)=>+(k-ks[i]).toFixed(4)).filter(x=>x>0).sort((a,b)=>a-b), stp=d.length?d[Math.floor(d.length/2)]:1;
-    const px=Math.abs(yOf(R[0])-yOf(R[0]+stp)), bin=px>=9&&stp%1===0?stp:niceStep(Math.max(stp,(g.spot||R[1])>=40?1:0,stp*9/Math.max(px,0.01)));
+    // the same round rows as the card on the phone and the MME page; wider only when zoomed far out, finer only when zoomed far in
+    const stp=midGap(g.rows), u=Math.abs(yOf(R[0])-yOf(R[0]+1)), sp=R[1]-R[0], base=gexStep(g.rows,g.spot||(R[0]+R[1])/2,g.em), least=Math.max(stp,(g.spot||R[1])>=40?1:0);
+    const bin=base*u<9?niceStep(9/Math.max(u,1e-9)):sp/base<6?Math.min(base,niceStep(Math.max(least,sp/12))):base;
     return {bin,f:bin/stp,rows:binStrikes(g.rows.filter(r=>r.K>=R[0]-bin&&r.K<=R[1]+bin),bin)}; }
   function drawGexPanel(C){
     const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
@@ -125,18 +129,19 @@ window.PXChart=function(wrap){
     const gb=gexBins(), rows=gb?gb.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]):[]; const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
     const mx=Math.max(1e-9,...rows.map(r=>net?Math.abs(r.c+r.p):Math.max(r.c,-r.p)));
     const bh=Math.max(3,Math.min(16,Math.abs(yOf(R[0])-yOf(R[0]+(gb?gb.bin:1)))*0.8));
-    const cx=net?x0+gw/2:x0+gw/2, half=gw/2-6;
+    const lw=gw>=110?(rows.length&&rows[rows.length-1].K>=1000?42:34):0, cx=x0+lw+(gw-lw)/2, half=(gw-lw)/2-6;   // lw: room for the prices on the left, so they never cover a bar
     ctx.save(); ctx.beginPath(); ctx.rect(x0,L.t,gw,mh-L.t); ctx.clip();
     line(cx,L.t,cx,mh,C.line,1);
     for(const r of rows){ const y=yOf(r.K);
       if(net){ const v=r.c+r.p, len=Math.abs(v)/mx*half; ctx.fillStyle=v>=0?C.up:C.dn; ctx.globalAlpha=.85; ctx.fillRect(v>=0?cx:cx-len,y-bh/2,len,bh); }
       else { const lc=r.c/mx*half, lp=-r.p/mx*half; ctx.globalAlpha=.85; ctx.fillStyle=C.up; ctx.fillRect(cx,y-bh/2,lc,bh); ctx.fillStyle=C.dn; ctx.fillRect(cx-lp,y-bh/2,lp,bh); } }
     ctx.globalAlpha=1;
-    if(g.flip!=null&&g.flip>=R[0]&&g.flip<=R[1]){ const y=yOf(g.flip); line(x0,y,W,y,C.gold,1.2,[5,3]); }
-    if(g.spot){ const y=yOf(g.spot); line(x0,y,W,y,C.ink,1,[2,3]); }
-    // the three biggest strikes get their price
-    ctx.font="10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif";
-    for(const r of [...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)){ const y=yOf(r.K), v=net?r.c+r.p:r.c+r.p; const t=fmt(r.K,r.K>=100?0:1); const tw=ctx.measureText(t).width; ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; ctx.fillStyle=v>=0?C.up:C.dn; ctx.fillText(t,x0+5,y+4); }
+    if(g.flip!=null&&g.flip>=R[0]&&g.flip<=R[1]){ const y=yOf(g.flip); line(x0+(lw?lw+4:0),y,W,y,C.gold,1.2,[5,3]); }
+    if(g.spot){ const y=yOf(g.spot); line(x0+(lw?lw+4:0),y,W,y,C.ink,1,[2,3]); }
+    // round prices on the left, as on the phone card: every row when there is room, otherwise every second, fifth or tenth. The three biggest stand out
+    if(gb){ const big=new Set([...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)), rp=Math.abs(yOf(R[0])-yOf(R[0]+gb.bin)), ev=[1,2,4,5,10,20].find(n=>n*rp>=14&&(n===1||niceStep(n*gb.bin)===n*gb.bin))||20, put=[], f=st=>st+"10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif";
+      for(const r of [...big,...rows.filter(r=>!big.has(r)&&lw&&Math.abs(r.K/gb.bin/ev-Math.round(r.K/gb.bin/ev))<1e-6)]){ const y=yOf(r.K); if(put.some(q=>Math.abs(q-y)<12)) continue; put.push(y);
+        const t=fmt(r.K,gb.bin%1?1:0), B=big.has(r); ctx.font=f(B?"600 ":""); const tw=ctx.measureText(t).width; if(!lw){ ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; } ctx.fillStyle=B?C.ink:C.fade; ctx.fillText(t,lw?x0+lw-tw:x0+5,y+4); } }
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,gw<110?18:g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
@@ -184,8 +189,8 @@ window.PXChart=function(wrap){
     const TK=ticks(a,z); for(const t of TK) line(px(xOf(t.i)),L.t,px(xOf(t.i)),fy,C.line,1/st.dpr); ctx.globalAlpha=1;
     ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,X1-L.l,mh); ctx.clip();
     // volume profile: shares traded at each price over the bars on screen, at the right edge of the candles.
-    // Rows use the option strike spacing when GEX is shown, so each row lines up with a GEX strike.
-    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null; let step=gb?gb.bin:null;
+    // With GEX shown the rows stand on its round prices (and halfway between them), so both read across.
+    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null; let step=gb?(sp/gb.bin<28?gb.bin/2:gb.bin):null;
       if(!step||sp/step>90||sp/step<12){ const r2=sp/45, mg=10**Math.floor(Math.log10(r2)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=r2)||r2; }
       const vp={}, base=Math.floor(R[0]/step);
       for(let i=a;i<=z;i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue; const k0=Math.round(x.l/step), k1=Math.round(x.h/step), n=k1-k0+1; for(let k=k0;k<=k1;k++) vp[k]=(vp[k]||0)+v/n; }
