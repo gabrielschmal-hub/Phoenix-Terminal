@@ -1,36 +1,36 @@
 {
- "asof": "2026-12-28 05:22 UTC",
- "date": "2026-12-24",
+ "asof": "2026-12-29 05:04 UTC",
+ "date": "2026-12-28",
  "accounts": {
   "aldemar": {
-   "headline": "A quiet Christmas Eve gain \u2014 and the S&P's best close since mid-November",
-   "standfirst": "The S&P rose 0.71% and the Dow 0.86% in a half-day session, with the S&P at its highest close since 13 November. February WTI slipped 0.44% to $80.93. The book is flat; Q4 +8.35, all realised.",
+   "headline": "Stocks slip after the US strikes Cuba \u2014 and WTI closes below $80",
+   "standfirst": "The S&P fell 0.16% and the Nasdaq 0.38% after a US strike on Cuba, recovering most of an early drop. February WTI fell 1.29% to $79.89 and spot gold 1.24%. The book is flat; Q4 +8.35, all realised.",
    "positions": {
     "right": "no open positions",
-    "title": "AAPL \u00b7 345.67 \u00b7 INTC \u00b7 57.07 \u00b7 MME test, closed",
+    "title": "AAPL \u00b7 343.76 \u00b7 INTC \u00b7 58.44 \u00b7 MME test, closed",
     "items": [
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Apple</b> rose 0.95% to <b>345.67</b>, a close just above the 345.56 exit for the first time since 9 December. No new company news was found.",
+      "tag": "28 Dec",
+      "html": "<b>Apple</b> fell 0.55% to <b>343.76</b>, after an early high of 347.99 above the 345.56 exit, as Big Tech slipped. No new company news was found.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Intel</b> fell 1.60% to <b>57.07</b> as chip stocks lagged. No company-specific news was found.",
+      "tag": "28 Dec",
+      "html": "<b>Intel</b> rose 2.40% to <b>58.44</b> as chip stocks recovered. No company-specific news was found.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Amazon</b> rose <b>0.35% to 274.21</b>, 23.93 above the 15 October exit at 250.28.",
+      "tag": "28 Dec",
+      "html": "<b>Amazon</b> was nearly flat at <b>274.04</b>, down 0.06% and 23.76 above the 15 October exit at 250.28.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Palantir</b> rose <b>0.16% to 208.16</b>, 13.91 above the 15 October exit at 194.25.",
+      "tag": "28 Dec",
+      "html": "<b>Palantir</b> fell <b>0.64% to 206.82</b>, 12.57 above the 15 October exit at 194.25.",
       "when": ""
      }
     ],
@@ -39,20 +39,20 @@
    "themes": [
     {
      "kicker": "What's next",
-     "right": "the last week of 2026",
-     "title": "Four sessions left in Q4",
+     "right": "three sessions to year end",
+     "title": "Fed minutes, then the year closes",
      "items": [
       {
        "tone": "c-cb",
-       "tag": "OPEN",
-       "html": "<b>US markets reopen</b>",
-       "when": "Mon \u00b7 2026-12-28",
+       "tag": "MINUTES",
+       "html": "<b>Fed minutes (December meeting)</b>",
+       "when": "Wed \u00b7 2026-12-30",
        "kind": "calendar"
       },
       {
        "tone": "c-cb",
        "tag": "Q4",
-       "html": "<b>Last trading day of Q4 and of 2026</b>",
+       "html": "<b>Last trading day of Q4</b>",
        "when": "Thu \u00b7 2026-12-31",
        "kind": "calendar"
       },
@@ -64,17 +64,17 @@
        "kind": "calendar"
       }
      ],
-     "note": "<b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January."
+     "note": "<b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed."
     }
    ],
    "world": {
     "kicker": "The war \u00b7 the day",
-    "right": "WTI (Feb) $80.93 \u00b7 Brent (Feb) $90.80",
-    "title": "A tanker hit off Oman, and little reaction",
+    "right": "WTI (Feb) $79.89 \u00b7 Brent (Feb) $90.15",
+    "title": "More tankers on fire, and oil still slips",
     "items": [],
-    "note": "<b>Another tanker was reported hit off Oman</b>, as attacks reached the transfer hubs where Gulf oil moves to larger ships."
+    "note": "<b>Iran said more tankers caught fire in the Strait of Hormuz over the weekend</b>, and fighting flared in Lebanon and Saudi Arabia."
    },
-   "ondeck": "<b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January.",
+   "ondeck": "<b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed.",
    "recap": {
     "kicker": "In five minutes",
     "right": "three things",
@@ -83,60 +83,60 @@
      {
       "tone": "",
       "tag": "1",
-      "html": "<b>Stocks rose in a thin half-day session.</b> Markets closed at 1 p.m., and volume was about 10.4 billion shares against an 18.6 billion average. All 11 S&P sectors rose, led by communication services, as the extended US\u2013China trade truce kept the mood steady.",
+      "html": "<b>The US struck Cuba over the weekend.</b> US forces hit a military facility and naval shipyard in Havana's port. Trump called it \"phase one\" of a push to change Cuba and said no more attacks were expected unless Cuba retaliates; Cuba is cutting diplomatic ties. Stocks fell early but recovered most of the loss.",
       "when": ""
      },
      {
       "tone": "",
       "tag": "2",
-      "html": "<b>The S&P rose 0.71% to its highest close since 13 November.</b> The <b>Dow gained 0.86%</b>, the <b>Nasdaq 0.63%</b> and the <b>Russell 0.47%</b>. The S&P is still about 5% below its 6 October record. Trump said he intends to sign the chip export bill, and chip stocks lagged.",
+      "html": "<b>Small losses for all four indices.</b> The <b>Nasdaq fell 0.38%</b>, the <b>Russell 0.34%</b>, the <b>S&P 0.16%</b> and the <b>Dow 0.11%</b>, as Big Tech and travel stocks slipped. Chip stocks rose 0.84%, even as Trump said the chip export bill will become law on 1 January without his signature.",
       "when": ""
      },
      {
       "tone": "",
       "tag": "3",
-      "html": "<b>Oil was quiet before the holiday.</b> <b>February WTI settled $80.93, down 0.44%</b>, and February Brent $90.80, up 0.17%, as another tanker was reported hit off Oman. <b>Spot gold rose 0.39%</b>. Brent is on course for a gain of about 48% in 2026.",
+      "html": "<b>A stronger dollar weighed on commodities.</b> <b>February WTI settled $79.89, down 1.29%</b>, its first close below $80 since 16 December, and February Brent $90.15. <b>Spot gold fell 1.24%</b>. The ten-year held near 5.04%.",
       "when": ""
      }
     ],
-    "note": "<b>The book is flat.</b> <b>Apple rose 0.95% to 345.67</b>, back above the 345.56 MME exit for the first time since 9 December, and Intel fell 1.60% to 57.07. Q4 is <b>+8.35</b>, all realised, and the day was <b>+0.00</b>."
+    "note": "<b>The book is flat.</b> Apple slipped 0.55% to 343.76, back below its MME exit after touching 347.99, and Intel rose 2.40% to 58.44. Q4 is <b>+8.35</b>, all realised, and the day was <b>+0.00</b>."
    },
    "stance": null,
    "markets": {
     "kicker": "The tape",
     "right": "ranked by how unusual",
-    "title": "The Dow leads at only 0.77\u03c3 in a quiet Christmas Eve half day, with every move below a sigma",
+    "title": "Gold's 1.24% fall leads at 0.86\u03c3 as stocks shrug off a US strike on Cuba, with every move below a sigma",
     "items": [
      {
       "tone": "",
-      "tag": "Dow",
-      "html": "0.8\u03c3",
-      "when": "0.8\u03c3",
+      "tag": "Gold",
+      "html": "0.9\u03c3",
+      "when": "0.9\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
-      "tag": "S&P 500",
-      "html": "0.6\u03c3",
-      "when": "0.6\u03c3",
+      "tag": "WTI (Feb)",
+      "html": "0.5\u03c3",
+      "when": "0.5\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
       "tag": "Russell 2000",
-      "html": "0.4\u03c3",
-      "when": "0.4\u03c3",
+      "html": "0.3\u03c3",
+      "when": "0.3\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
       "tag": "Nasdaq",
-      "html": "0.4\u03c3",
-      "when": "0.4\u03c3",
+      "html": "0.2\u03c3",
+      "when": "0.2\u03c3",
       "kind": "instrument"
      }
     ],
-    "note": "<b>Every move ranked as ordinary.</b> The <b>Dow rose 0.86% at 0.77\u03c3</b>, the <b>S&P 0.71% at 0.55\u03c3</b>, the <b>Russell 0.47% at 0.39\u03c3</b>, the <b>Nasdaq 0.63% at 0.38\u03c3</b>, <b>gold 0.39% at 0.27\u03c3</b> and <b>February WTI fell 0.44% at 0.17\u03c3</b>. A half day on thin volume says little."
+    "note": "<b>Every move ranked as ordinary.</b> <b>Gold fell 1.24% at 0.86\u03c3</b> and <b>February WTI 1.29% at 0.51\u03c3</b>. The <b>Russell fell 0.34% at 0.30\u03c3</b>, the <b>Nasdaq 0.38% at 0.24\u03c3</b>, the <b>S&P 0.16% at 0.13\u03c3</b> and the <b>Dow 0.11% at 0.10\u03c3</b>."
    },
    "macro": null,
    "smart_money": null,
@@ -144,49 +144,49 @@
    "changed": {
     "kicker": "What actually mattered",
     "right": "one session, filtered",
-    "title": "A quiet half day, and Apple back above its exit",
+    "title": "A new front, and a market that looked through it",
     "items": [],
-    "note": "<b>1. Thin trading proves little.</b> Volume was little more than half the average. The gains were broad, but holiday sessions are a weak guide to what comes next."
+    "note": "<b>1. Geopolitical risk now has a second front.</b> The Cuba strike adds to the Middle East conflict. Trump framed it as phase one, so it may not be the last headline."
    },
    "invalidation": null,
-   "date": "2026-12-24",
-   "file": "wire/phoenix_wire_aldemar_2026-12-24.html",
+   "date": "2026-12-28",
+   "file": "wire/phoenix_wire_aldemar_2026-12-28.html",
    "parser": "html-parse",
    "sections": [
     {
      "kicker": "In five minutes",
      "right": "three things",
-     "html": "<div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">1</span><span><b>Stocks rose in a thin half-day session.</b> Markets closed at 1 p.m., and volume was about 10.4 billion shares against an 18.6 billion average. All 11 S&amp;P sectors rose, led by communication services, as the extended US\u2013China trade truce kept the mood steady.</span></div><div class=\"ed-w\"><span class=\"w-tag\">2</span><span><b>The S&amp;P rose 0.71% to its highest close since 13 November.</b> The <b>Dow gained 0.86%</b>, the <b>Nasdaq 0.63%</b> and the <b>Russell 0.47%</b>. The S&amp;P is still about 5% below its 6 October record. Trump said he intends to sign the chip export bill, and chip stocks lagged.</span></div><div class=\"ed-w\"><span class=\"w-tag\">3</span><span><b>Oil was quiet before the holiday.</b> <b>February WTI settled $80.93, down 0.44%</b>, and February Brent $90.80, up 0.17%, as another tanker was reported hit off Oman. <b>Spot gold rose 0.39%</b>. Brent is on course for a gain of about 48% in 2026.</span></div></div><p class=\"ed-body\"><b>The book is flat.</b> <b>Apple rose 0.95% to 345.67</b>, back above the 345.56 MME exit for the first time since 9 December, and Intel fell 1.60% to 57.07. Q4 is <b>+8.35</b>, all realised, and the day was <b>+0.00</b>.</p>"
+     "html": "<div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">1</span><span><b>The US struck Cuba over the weekend.</b> US forces hit a military facility and naval shipyard in Havana's port. Trump called it \"phase one\" of a push to change Cuba and said no more attacks were expected unless Cuba retaliates; Cuba is cutting diplomatic ties. Stocks fell early but recovered most of the loss.</span></div><div class=\"ed-w\"><span class=\"w-tag\">2</span><span><b>Small losses for all four indices.</b> The <b>Nasdaq fell 0.38%</b>, the <b>Russell 0.34%</b>, the <b>S&amp;P 0.16%</b> and the <b>Dow 0.11%</b>, as Big Tech and travel stocks slipped. Chip stocks rose 0.84%, even as Trump said the chip export bill will become law on 1 January without his signature.</span></div><div class=\"ed-w\"><span class=\"w-tag\">3</span><span><b>A stronger dollar weighed on commodities.</b> <b>February WTI settled $79.89, down 1.29%</b>, its first close below $80 since 16 December, and February Brent $90.15. <b>Spot gold fell 1.24%</b>. The ten-year held near 5.04%.</span></div></div><p class=\"ed-body\"><b>The book is flat.</b> Apple slipped 0.55% to 343.76, back below its MME exit after touching 347.99, and Intel rose 2.40% to 58.44. Q4 is <b>+8.35</b>, all realised, and the day was <b>+0.00</b>.</p>"
     },
     {
      "kicker": "The tape",
      "right": "ranked by how unusual",
-     "html": "<div class=\"ed-note\">Sigma (\u03c3) measures a move against that instrument\u2019s own recent behaviour, not against zero. One sigma is a normal day. Two sigma is a move bigger than roughly 95% of its last twenty sessions \u2014 rare enough to be information rather than noise.</div><h2 class=\"ed-hl\">The Dow leads at only 0.77\u03c3 in a quiet Christmas Eve half day, with every move below a sigma</h2><div class=\"ed-tape\"><div class=\"ed-ins\"><div class=\"i-k\"><span>Dow</span><span class=\"i-sig\">0.8\u03c3</span></div><div class=\"i-v\">50,539</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.86%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,10.1 L4.9,13.9 L9.7,12.4 L14.6,14.0 L19.5,3.0 L24.4,15.9 L29.2,17.3 L34.1,9.7 L39.0,10.8 L43.8,8.9 L48.7,10.3 L53.6,9.8 L58.5,14.9 L63.3,20.6 L68.2,24.5 L73.1,31.9 L77.9,38.6 L82.8,28.5 L87.7,25.8 L92.6,24.8 L97.4,20.5 L102.3,20.6 L107.2,19.4 L112.1,17.0 L116.9,17.6 L121.8,20.5 L126.7,22.6 L131.5,20.5 L136.4,20.5 L141.3,31.4 L146.2,32.3 L151.0,35.7 L155.9,41.0 L160.8,39.7 L165.6,32.3 L170.5,28.8 L175.4,27.4 L180.3,27.6 L185.1,25.5 L190.0,22.6 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,10.1 L4.9,13.9 L9.7,12.4 L14.6,14.0 L19.5,3.0 L24.4,15.9 L29.2,17.3 L34.1,9.7 L39.0,10.8 L43.8,8.9 L48.7,10.3 L53.6,9.8 L58.5,14.9 L63.3,20.6 L68.2,24.5 L73.1,31.9 L77.9,38.6 L82.8,28.5 L87.7,25.8 L92.6,24.8 L97.4,20.5 L102.3,20.6 L107.2,19.4 L112.1,17.0 L116.9,17.6 L121.8,20.5 L126.7,22.6 L131.5,20.5 L136.4,20.5 L141.3,31.4 L146.2,32.3 L151.0,35.7 L155.9,41.0 L160.8,39.7 L165.6,32.3 L170.5,28.8 L175.4,27.4 L180.3,27.6 L185.1,25.5 L190.0,22.6\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>S&amp;P 500</span><span class=\"i-sig\">0.6\u03c3</span></div><div class=\"i-v\">7,431</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.71%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,9.4 L9.7,11.1 L14.6,10.1 L19.5,4.2 L24.4,20.1 L29.2,19.0 L34.1,10.8 L39.0,12.1 L43.8,7.5 L48.7,8.8 L53.6,10.1 L58.5,16.8 L63.3,20.4 L68.2,21.4 L73.1,28.2 L77.9,40.4 L82.8,25.1 L87.7,26.8 L92.6,27.8 L97.4,22.3 L102.3,20.1 L107.2,17.3 L112.1,17.3 L116.9,17.2 L121.8,22.4 L126.7,25.7 L131.5,24.2 L136.4,24.0 L141.3,34.0 L146.2,33.1 L151.0,36.8 L155.9,41.0 L160.8,37.4 L165.6,26.6 L170.5,22.7 L175.4,20.8 L180.3,22.1 L185.1,19.4 L190.0,16.7 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,9.4 L9.7,11.1 L14.6,10.1 L19.5,4.2 L24.4,20.1 L29.2,19.0 L34.1,10.8 L39.0,12.1 L43.8,7.5 L48.7,8.8 L53.6,10.1 L58.5,16.8 L63.3,20.4 L68.2,21.4 L73.1,28.2 L77.9,40.4 L82.8,25.1 L87.7,26.8 L92.6,27.8 L97.4,22.3 L102.3,20.1 L107.2,17.3 L112.1,17.3 L116.9,17.2 L121.8,22.4 L126.7,25.7 L131.5,24.2 L136.4,24.0 L141.3,34.0 L146.2,33.1 L151.0,36.8 L155.9,41.0 L160.8,37.4 L165.6,26.6 L170.5,22.7 L175.4,20.8 L180.3,22.1 L185.1,19.4 L190.0,16.7\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Russell 2000</span><span class=\"i-sig\">0.4\u03c3</span></div><div class=\"i-v\">2,701</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.47%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,9.5 L9.7,9.8 L14.6,8.9 L19.5,3.0 L24.4,21.1 L29.2,17.3 L34.1,5.1 L39.0,7.8 L43.8,4.3 L48.7,10.7 L53.6,12.0 L58.5,18.3 L63.3,23.7 L68.2,22.2 L73.1,30.4 L77.9,40.9 L82.8,28.3 L87.7,26.4 L92.6,24.0 L97.4,17.2 L102.3,17.4 L107.2,14.8 L112.1,12.8 L116.9,13.1 L121.8,14.4 L126.7,20.4 L131.5,21.7 L136.4,19.0 L141.3,30.5 L146.2,31.8 L151.0,35.0 L155.9,41.0 L160.8,38.3 L165.6,29.4 L170.5,26.8 L175.4,25.7 L180.3,28.5 L185.1,26.9 L190.0,25.1 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,9.5 L9.7,9.8 L14.6,8.9 L19.5,3.0 L24.4,21.1 L29.2,17.3 L34.1,5.1 L39.0,7.8 L43.8,4.3 L48.7,10.7 L53.6,12.0 L58.5,18.3 L63.3,23.7 L68.2,22.2 L73.1,30.4 L77.9,40.9 L82.8,28.3 L87.7,26.4 L92.6,24.0 L97.4,17.2 L102.3,17.4 L107.2,14.8 L112.1,12.8 L116.9,13.1 L121.8,14.4 L126.7,20.4 L131.5,21.7 L136.4,19.0 L141.3,30.5 L146.2,31.8 L151.0,35.0 L155.9,41.0 L160.8,38.3 L165.6,29.4 L170.5,26.8 L175.4,25.7 L180.3,28.5 L185.1,26.9 L190.0,25.1\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Nasdaq</span><span class=\"i-sig\">0.4\u03c3</span></div><div class=\"i-v\">25,187</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.63%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,11.2 L9.7,13.9 L14.6,11.9 L19.5,7.7 L24.4,23.4 L29.2,20.5 L34.1,13.1 L39.0,15.1 L43.8,10.7 L48.7,11.8 L53.6,14.3 L58.5,21.2 L63.3,23.2 L68.2,22.1 L73.1,28.1 L77.9,41.0 L82.8,25.6 L87.7,29.4 L92.6,31.1 L97.4,25.1 L102.3,21.6 L107.2,17.7 L112.1,18.9 L116.9,18.0 L121.8,24.6 L126.7,28.3 L131.5,26.1 L136.4,25.6 L141.3,33.6 L146.2,31.1 L151.0,34.0 L155.9,36.1 L160.8,32.8 L165.6,21.7 L170.5,16.9 L175.4,15.7 L180.3,18.6 L185.1,15.6 L190.0,13.9 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,11.2 L9.7,13.9 L14.6,11.9 L19.5,7.7 L24.4,23.4 L29.2,20.5 L34.1,13.1 L39.0,15.1 L43.8,10.7 L48.7,11.8 L53.6,14.3 L58.5,21.2 L63.3,23.2 L68.2,22.1 L73.1,28.1 L77.9,41.0 L82.8,25.6 L87.7,29.4 L92.6,31.1 L97.4,25.1 L102.3,21.6 L107.2,17.7 L112.1,18.9 L116.9,18.0 L121.8,24.6 L126.7,28.3 L131.5,26.1 L136.4,25.6 L141.3,33.6 L146.2,31.1 L151.0,34.0 L155.9,36.1 L160.8,32.8 L165.6,21.7 L170.5,16.9 L175.4,15.7 L180.3,18.6 L185.1,15.6 L190.0,13.9\" class=\"ln\"/></svg></div></div><p class=\"ed-body\"><b>Every move ranked as ordinary.</b> The <b>Dow rose 0.86% at 0.77\u03c3</b>, the <b>S&amp;P 0.71% at 0.55\u03c3</b>, the <b>Russell 0.47% at 0.39\u03c3</b>, the <b>Nasdaq 0.63% at 0.38\u03c3</b>, <b>gold 0.39% at 0.27\u03c3</b> and <b>February WTI fell 0.44% at 0.17\u03c3</b>. A half day on thin volume says little.</p><p class=\"ed-body\"><b>The indices, precisely.</b> The <b>S&amp;P rose 52.49 points to 7,430.93</b>, the <b>Nasdaq 158.19 to 25,187.15</b>, the <b>Dow 432.69 to 50,539.15</b> and the <b>Russell 12.62 to 2,701.40</b>. The VIX fell to 14.86.</p><p class=\"ed-body\"><b>Rates and the dollar.</b> The <b>ten-year held near 5.03%</b>. Beijing is reported to be weighing rare-earth export controls if Trump signs the chip bill.</p><p class=\"ed-body\"><b>Commodities.</b> <b>February WTI settled $80.93, down $0.36</b>, and <b>February Brent $90.80, up $0.15</b>. <b>Spot gold rose 0.39% to $3,638.64</b>.</p>"
+     "html": "<div class=\"ed-note\">Sigma (\u03c3) measures a move against that instrument\u2019s own recent behaviour, not against zero. One sigma is a normal day. Two sigma is a move bigger than roughly 95% of its last twenty sessions \u2014 rare enough to be information rather than noise.</div><h2 class=\"ed-hl\">Gold's 1.24% fall leads at 0.86\u03c3 as stocks shrug off a US strike on Cuba, with every move below a sigma</h2><div class=\"ed-tape\"><div class=\"ed-ins\"><div class=\"i-k\"><span>Gold</span><span class=\"i-sig\">0.9\u03c3</span></div><div class=\"i-v\">3,594</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-1.24%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,19.6 L4.9,15.1 L9.7,16.1 L14.6,8.0 L19.5,6.3 L24.4,7.4 L29.2,3.0 L34.1,9.8 L39.0,12.6 L43.8,19.6 L48.7,19.2 L53.6,20.8 L58.5,21.3 L63.3,29.0 L68.2,35.3 L73.1,41.0 L77.9,34.7 L82.8,39.6 L87.7,37.6 L92.6,34.2 L97.4,35.2 L102.3,36.4 L107.2,33.1 L112.1,28.5 L116.9,24.6 L121.8,25.6 L126.7,26.9 L131.5,22.4 L136.4,31.7 L141.3,29.0 L146.2,32.9 L151.0,30.4 L155.9,33.4 L160.8,31.0 L165.6,33.5 L170.5,35.8 L175.4,37.0 L180.3,35.4 L185.1,34.5 L190.0,37.3 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,19.6 L4.9,15.1 L9.7,16.1 L14.6,8.0 L19.5,6.3 L24.4,7.4 L29.2,3.0 L34.1,9.8 L39.0,12.6 L43.8,19.6 L48.7,19.2 L53.6,20.8 L58.5,21.3 L63.3,29.0 L68.2,35.3 L73.1,41.0 L77.9,34.7 L82.8,39.6 L87.7,37.6 L92.6,34.2 L97.4,35.2 L102.3,36.4 L107.2,33.1 L112.1,28.5 L116.9,24.6 L121.8,25.6 L126.7,26.9 L131.5,22.4 L136.4,31.7 L141.3,29.0 L146.2,32.9 L151.0,30.4 L155.9,33.4 L160.8,31.0 L165.6,33.5 L170.5,35.8 L175.4,37.0 L180.3,35.4 L185.1,34.5 L190.0,37.3\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>WTI (Feb)</span><span class=\"i-sig\">0.5\u03c3</span></div><div class=\"i-v\">79.89</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-1.29%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,13.8 L9.7,13.8 L14.6,25.0 L19.5,21.9 L24.4,21.4 L29.2,27.0 L34.1,28.2 L39.0,27.4 L43.8,24.1 L48.7,24.7 L53.6,28.8 L58.5,28.5 L63.3,32.0 L68.2,31.8 L73.1,30.3 L77.9,35.1 L82.8,32.3 L87.7,30.0 L92.6,30.8 L97.4,31.8 L102.3,26.0 L107.2,25.1 L112.1,29.0 L116.9,30.7 L121.8,33.0 L126.7,32.0 L131.5,32.4 L136.4,32.5 L141.3,39.4 L146.2,38.9 L151.0,41.0 L155.9,37.7 L160.8,33.1 L165.6,33.5 L170.5,32.1 L175.4,28.1 L180.3,32.6 L185.1,33.1 L190.0,34.7 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,13.8 L9.7,13.8 L14.6,25.0 L19.5,21.9 L24.4,21.4 L29.2,27.0 L34.1,28.2 L39.0,27.4 L43.8,24.1 L48.7,24.7 L53.6,28.8 L58.5,28.5 L63.3,32.0 L68.2,31.8 L73.1,30.3 L77.9,35.1 L82.8,32.3 L87.7,30.0 L92.6,30.8 L97.4,31.8 L102.3,26.0 L107.2,25.1 L112.1,29.0 L116.9,30.7 L121.8,33.0 L126.7,32.0 L131.5,32.4 L136.4,32.5 L141.3,39.4 L146.2,38.9 L151.0,41.0 L155.9,37.7 L160.8,33.1 L165.6,33.5 L170.5,32.1 L175.4,28.1 L180.3,32.6 L185.1,33.1 L190.0,34.7\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Russell 2000</span><span class=\"i-sig\">0.3\u03c3</span></div><div class=\"i-v\">2,692</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-0.34%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,9.5 L4.9,9.8 L9.7,8.9 L14.6,3.0 L19.5,21.1 L24.4,17.3 L29.2,5.1 L34.1,7.8 L39.0,4.3 L43.8,10.7 L48.7,12.0 L53.6,18.3 L58.5,23.7 L63.3,22.2 L68.2,30.4 L73.1,40.9 L77.9,28.3 L82.8,26.4 L87.7,24.0 L92.6,17.2 L97.4,17.4 L102.3,14.8 L107.2,12.8 L112.1,13.1 L116.9,14.4 L121.8,20.4 L126.7,21.7 L131.5,19.0 L136.4,30.5 L141.3,31.8 L146.2,35.0 L151.0,41.0 L155.9,38.3 L160.8,29.4 L165.6,26.8 L170.5,25.7 L175.4,28.5 L180.3,26.9 L185.1,25.1 L190.0,26.3 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,9.5 L4.9,9.8 L9.7,8.9 L14.6,3.0 L19.5,21.1 L24.4,17.3 L29.2,5.1 L34.1,7.8 L39.0,4.3 L43.8,10.7 L48.7,12.0 L53.6,18.3 L58.5,23.7 L63.3,22.2 L68.2,30.4 L73.1,40.9 L77.9,28.3 L82.8,26.4 L87.7,24.0 L92.6,17.2 L97.4,17.4 L102.3,14.8 L107.2,12.8 L112.1,13.1 L116.9,14.4 L121.8,20.4 L126.7,21.7 L131.5,19.0 L136.4,30.5 L141.3,31.8 L146.2,35.0 L151.0,41.0 L155.9,38.3 L160.8,29.4 L165.6,26.8 L170.5,25.7 L175.4,28.5 L180.3,26.9 L185.1,25.1 L190.0,26.3\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Nasdaq</span><span class=\"i-sig\">0.2\u03c3</span></div><div class=\"i-v\">25,091</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-0.38%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,6.9 L4.9,10.1 L9.7,7.8 L14.6,3.0 L19.5,20.9 L24.4,17.6 L29.2,9.1 L34.1,11.5 L39.0,6.4 L43.8,7.7 L48.7,10.5 L53.6,18.3 L58.5,20.6 L63.3,19.4 L68.2,26.2 L73.1,41.0 L77.9,23.4 L82.8,27.8 L87.7,29.7 L92.6,22.9 L97.4,18.8 L102.3,14.4 L107.2,15.7 L112.1,14.7 L116.9,22.2 L121.8,26.5 L126.7,24.0 L131.5,23.5 L136.4,32.6 L141.3,29.7 L146.2,33.0 L151.0,35.4 L155.9,31.6 L160.8,19.0 L165.6,13.5 L170.5,12.1 L175.4,15.5 L180.3,12.0 L185.1,10.1 L190.0,11.1 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,6.9 L4.9,10.1 L9.7,7.8 L14.6,3.0 L19.5,20.9 L24.4,17.6 L29.2,9.1 L34.1,11.5 L39.0,6.4 L43.8,7.7 L48.7,10.5 L53.6,18.3 L58.5,20.6 L63.3,19.4 L68.2,26.2 L73.1,41.0 L77.9,23.4 L82.8,27.8 L87.7,29.7 L92.6,22.9 L97.4,18.8 L102.3,14.4 L107.2,15.7 L112.1,14.7 L116.9,22.2 L121.8,26.5 L126.7,24.0 L131.5,23.5 L136.4,32.6 L141.3,29.7 L146.2,33.0 L151.0,35.4 L155.9,31.6 L160.8,19.0 L165.6,13.5 L170.5,12.1 L175.4,15.5 L180.3,12.0 L185.1,10.1 L190.0,11.1\" class=\"ln\"/></svg></div></div><p class=\"ed-body\"><b>Every move ranked as ordinary.</b> <b>Gold fell 1.24% at 0.86\u03c3</b> and <b>February WTI 1.29% at 0.51\u03c3</b>. The <b>Russell fell 0.34% at 0.30\u03c3</b>, the <b>Nasdaq 0.38% at 0.24\u03c3</b>, the <b>S&amp;P 0.16% at 0.13\u03c3</b> and the <b>Dow 0.11% at 0.10\u03c3</b>.</p><p class=\"ed-body\"><b>The indices, precisely.</b> The <b>S&amp;P fell 11.96 points to 7,418.97</b>, the <b>Nasdaq 96.52 to 25,090.63</b>, the <b>Dow 57.23 to 50,481.92</b> and the <b>Russell 9.20 to 2,692.20</b>. The S&amp;P had been down as much as 0.7% in the morning. It is up 8.4% for 2026.</p><p class=\"ed-body\"><b>Rates and the dollar.</b> The <b>ten-year held near 5.04%</b> and the two-year near 4.85%. The dollar hit a five-month high against the yen. The November trade deficit widened to $162.7 billion, and the minutes of the Fed's 9 December hike are due this week.</p><p class=\"ed-body\"><b>Commodities.</b> <b>February WTI settled $79.89, down $1.04</b>, and <b>February Brent $90.15, down $0.65</b>; the February Brent contract expires on Wednesday. <b>Spot gold fell 1.24% to $3,593.56</b>.</p>"
     },
     {
      "kicker": "The book",
      "right": "0 open \u00b7 heat 0.00R / 3.0R \u00b7 3.0R available",
-     "html": "<h2 class=\"ed-hl sm\">Flat into Christmas</h2><div><div class=\"ed-pos\"><span class=\"tk\">AMZN</span><span class=\"nt\">Internet retail \u00b7 entered 2026-10-06 at 251.53 \u00b7 <b>exited 2026-10-15 at 250.28</b> \u00b7 <b>gapped through the 251.53 stop at the open</b></span><span>-0.19R</span><span><span style=\"color:var(--red);font-weight:700\">-0.50%</span></span><span><span style=\"color:var(--red);font-weight:700\">-3.75</span></span></div><div class=\"ed-pos\"><span class=\"tk\">PLTR</span><span class=\"nt\">Software: infrastructure \u00b7 entered 2026-08-27 at 184.45 \u00b7 <b>exited 2026-10-15 at 194.25</b> \u00b7 stop raised to 194.39, taken at 194.25</span><span>+0.99R</span><span><span style=\"color:var(--green);font-weight:700\">+5.31%</span></span><span><span style=\"color:var(--green);font-weight:700\">+9.80</span></span></div><div class=\"ed-pos\"><span class=\"tk\">OKTA</span><span class=\"nt\">Software: identity &amp; security \u00b7 entered 2026-09-14 at 182.73 \u00b7 <b>exited 2026-10-16 at 202.79</b> \u00b7 taken at <b>+1.00R</b></span><span>+1.00R</span><span><span style=\"color:var(--green);font-weight:700\">+10.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+20.06</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 entered 2026-08-28 at 321.96 \u00b7 <b>exited 2026-10-19 at 341.23</b> \u00b7 taken at <b>+0.96R</b></span><span>+0.96R</span><span><span style=\"color:var(--green);font-weight:700\">+5.99%</span></span><span><span style=\"color:var(--green);font-weight:700\">+19.27</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 MME test \u00b7 1.9 sh \u00b7 entered 2026-12-02 at 351.19 \u00b7 <b>exited 2026-12-03 at 345.56</b> \u00b7 <b>stopped at 345.56</b> (low 343.72), \u22121.00R</span><span>-1.00R</span><span><span style=\"color:var(--red);font-weight:700\">-1.60%</span></span><span><span style=\"color:var(--red);font-weight:700\">-10.70</span></span></div><div class=\"ed-pos\"><span class=\"tk\">INTC</span><span class=\"nt\">Semiconductors \u00b7 MME test \u00b7 5.7 sh \u00b7 entered 2026-12-02 at 60.60 \u00b7 <b>exited 2026-12-07 at 55.98</b> \u00b7 <b>gapped below the 57.13 stop, out at the 55.98 open</b>, \u22121.33R</span><span>-1.33R</span><span><span style=\"color:var(--red);font-weight:700\">-7.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-26.33</span></span></div></div><p class=\"ed-body\"><b>Nothing traded on Thursday.</b> The MME test trades remain closed: AAPL at 345.56 for \u22121.00R and INTC at 55.98 for \u22121.33R. Apple is now 0.11 above its exit and Intel 1.09 above, so both are back above where they were stopped.</p><p class=\"ed-body\">These are the same trades as in Gabriel's book.</p><h2 class=\"ed-hl sm\">Q4 \u00b7 sixty sessions in</h2><div><div class=\"ed-pos\"><span class=\"tk\">Realised</span><span class=\"nt\">6 closed in Q4 \u2014 3 winners, 3 losers</span><span>+0.43R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+8.35</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Open</span><span class=\"nt\">no open positions</span><span>+0.00R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+0.00</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Q4 net</span><span class=\"nt\">sixty sessions into the quarter</span><span>+0.43R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+8.35</span></span></div></div><p class=\"ed-body\"><b>Q4 is +8.35 at +0.43R</b>, all realised. Q3 finished at <b>+17.04</b>, +0.84R. Q4 is <b>8.69</b> behind it, with December still to run.</p>"
+     "html": "<h2 class=\"ed-hl sm\">Flat into the last week of Q4</h2><div><div class=\"ed-pos\"><span class=\"tk\">AMZN</span><span class=\"nt\">Internet retail \u00b7 entered 2026-10-06 at 251.53 \u00b7 <b>exited 2026-10-15 at 250.28</b> \u00b7 <b>gapped through the 251.53 stop at the open</b></span><span>-0.19R</span><span><span style=\"color:var(--red);font-weight:700\">-0.50%</span></span><span><span style=\"color:var(--red);font-weight:700\">-3.75</span></span></div><div class=\"ed-pos\"><span class=\"tk\">PLTR</span><span class=\"nt\">Software: infrastructure \u00b7 entered 2026-08-27 at 184.45 \u00b7 <b>exited 2026-10-15 at 194.25</b> \u00b7 stop raised to 194.39, taken at 194.25</span><span>+0.99R</span><span><span style=\"color:var(--green);font-weight:700\">+5.31%</span></span><span><span style=\"color:var(--green);font-weight:700\">+9.80</span></span></div><div class=\"ed-pos\"><span class=\"tk\">OKTA</span><span class=\"nt\">Software: identity &amp; security \u00b7 entered 2026-09-14 at 182.73 \u00b7 <b>exited 2026-10-16 at 202.79</b> \u00b7 taken at <b>+1.00R</b></span><span>+1.00R</span><span><span style=\"color:var(--green);font-weight:700\">+10.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+20.06</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 entered 2026-08-28 at 321.96 \u00b7 <b>exited 2026-10-19 at 341.23</b> \u00b7 taken at <b>+0.96R</b></span><span>+0.96R</span><span><span style=\"color:var(--green);font-weight:700\">+5.99%</span></span><span><span style=\"color:var(--green);font-weight:700\">+19.27</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 MME test \u00b7 1.9 sh \u00b7 entered 2026-12-02 at 351.19 \u00b7 <b>exited 2026-12-03 at 345.56</b> \u00b7 <b>stopped at 345.56</b> (low 343.72), \u22121.00R</span><span>-1.00R</span><span><span style=\"color:var(--red);font-weight:700\">-1.60%</span></span><span><span style=\"color:var(--red);font-weight:700\">-10.70</span></span></div><div class=\"ed-pos\"><span class=\"tk\">INTC</span><span class=\"nt\">Semiconductors \u00b7 MME test \u00b7 5.7 sh \u00b7 entered 2026-12-02 at 60.60 \u00b7 <b>exited 2026-12-07 at 55.98</b> \u00b7 <b>gapped below the 57.13 stop, out at the 55.98 open</b>, \u22121.33R</span><span>-1.33R</span><span><span style=\"color:var(--red);font-weight:700\">-7.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-26.33</span></span></div></div><p class=\"ed-body\"><b>Nothing traded on Monday.</b> The MME test trades remain closed: AAPL at 345.56 for \u22121.00R and INTC at 55.98 for \u22121.33R. Apple is 1.80 below its exit and Intel 2.46 above.</p><p class=\"ed-body\">These are the same trades as in Gabriel's book.</p><h2 class=\"ed-hl sm\">Q4 \u00b7 sixty-one sessions in</h2><div><div class=\"ed-pos\"><span class=\"tk\">Realised</span><span class=\"nt\">6 closed in Q4 \u2014 3 winners, 3 losers</span><span>+0.43R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+8.35</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Open</span><span class=\"nt\">no open positions</span><span>+0.00R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+0.00</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Q4 net</span><span class=\"nt\">sixty-one sessions into the quarter</span><span>+0.43R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+8.35</span></span></div></div><p class=\"ed-body\"><b>Q4 is +8.35 at +0.43R</b>, all realised. Q3 finished at <b>+17.04</b>, +0.84R. Q4 is <b>8.69</b> behind it, with December still to run.</p>"
     },
     {
      "kicker": "The wire \u00b7 your positions",
      "right": "no open positions",
-     "html": "<h2 class=\"ed-hl sm\">AAPL \u00b7 345.67 \u00b7 INTC \u00b7 57.07 \u00b7 MME test, closed</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Apple</b> rose 0.95% to <b>345.67</b>, a close just above the 345.56 exit for the first time since 9 December. No new company news was found.</span></div><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Intel</b> fell 1.60% to <b>57.07</b> as chip stocks lagged. No company-specific news was found.</span></div></div><h2 class=\"ed-hl sm\">Two former holdings</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Amazon</b> rose <b>0.35% to 274.21</b>, 23.93 above the 15 October exit at 250.28.</span></div><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Palantir</b> rose <b>0.16% to 208.16</b>, 13.91 above the 15 October exit at 194.25.</span></div></div><p class=\"ed-body\"><b>Neither is exposure.</b> Both are information, not positions.</p>"
+     "html": "<h2 class=\"ed-hl sm\">AAPL \u00b7 343.76 \u00b7 INTC \u00b7 58.44 \u00b7 MME test, closed</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Apple</b> fell 0.55% to <b>343.76</b>, after an early high of 347.99 above the 345.56 exit, as Big Tech slipped. No new company news was found.</span></div><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Intel</b> rose 2.40% to <b>58.44</b> as chip stocks recovered. No company-specific news was found.</span></div></div><h2 class=\"ed-hl sm\">Two former holdings</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Amazon</b> was nearly flat at <b>274.04</b>, down 0.06% and 23.76 above the 15 October exit at 250.28.</span></div><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Palantir</b> fell <b>0.64% to 206.82</b>, 12.57 above the 15 October exit at 194.25.</span></div></div><p class=\"ed-body\"><b>Neither is exposure.</b> Both are information, not positions.</p>"
     },
     {
      "kicker": "What actually mattered",
      "right": "one session, filtered",
-     "html": "<h2 class=\"ed-hl sm\">A quiet half day, and Apple back above its exit</h2><p class=\"ed-body\"><b>1. Thin trading proves little.</b> Volume was little more than half the average. The gains were broad, but holiday sessions are a weak guide to what comes next.</p><p class=\"ed-body\"><b>2. The chip bill is the next test.</b> Trump says he will sign it, and Beijing may answer with rare-earth controls. That risk sits over the chip stocks into the new year.</p><p class=\"ed-body\"><b>3. Apple is back above its stop.</b> It traded around 345.56 for a week after the 3 December stop, fell to 326.57 on 16 December, and has now recovered. That is information about where the MME stop sat, not a reason to re-enter.</p>"
+     "html": "<h2 class=\"ed-hl sm\">A new front, and a market that looked through it</h2><p class=\"ed-body\"><b>1. Geopolitical risk now has a second front.</b> The Cuba strike adds to the Middle East conflict. Trump framed it as phase one, so it may not be the last headline.</p><p class=\"ed-body\"><b>2. The chip bill is settled.</b> It becomes law on 1 January without Trump's signature. Chip stocks rose anyway, a sign the news was already priced in after last Tuesday's 4.57% fall.</p><p class=\"ed-body\"><b>3. Rates and the dollar keep the pressure on.</b> A 5.04% ten-year and a stronger dollar pulled gold and oil lower. The Fed minutes this week matter for the January hike.</p>"
     },
     {
      "kicker": "The war \u00b7 the day",
-     "right": "WTI (Feb) $80.93 \u00b7 Brent (Feb) $90.80",
-     "html": "<h2 class=\"ed-hl sm\">A tanker hit off Oman, and little reaction</h2><p class=\"ed-body\"><b>Another tanker was reported hit off Oman</b>, as attacks reached the transfer hubs where Gulf oil moves to larger ships.</p><p class=\"ed-body\"><b>The market barely moved</b> after Trump's comments on Wednesday took out the premium for an immediate US strike.</p><p class=\"ed-body\"><b>February WTI settled $80.93</b> and <b>February Brent $90.80</b>, with markets closed on Friday.</p>"
+     "right": "WTI (Feb) $79.89 \u00b7 Brent (Feb) $90.15",
+     "html": "<h2 class=\"ed-hl sm\">More tankers on fire, and oil still slips</h2><p class=\"ed-body\"><b>Iran said more tankers caught fire in the Strait of Hormuz over the weekend</b>, and fighting flared in Lebanon and Saudi Arabia.</p><p class=\"ed-body\"><b>A stronger dollar and thin trading outweighed the attacks.</b> Iran's foreign minister said there is no serious negotiating track with Washington.</p><p class=\"ed-body\"><b>February WTI settled $79.89</b> and <b>February Brent $90.15</b>. February Brent expires on Wednesday.</p>"
     },
     {
      "kicker": "What's next",
-     "right": "the last week of 2026",
-     "html": "<h2 class=\"ed-hl sm\">Four sessions left in Q4</h2><div class=\"ed-cals\"><div class=\"ed-cal\"><span class=\"c-tag c-cb\">OPEN</span><span class=\"c-l\"><b>US markets reopen</b></span><span class=\"c-w\">Mon</span><span class=\"c-d\">2026-12-28</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">Q4</span><span class=\"c-l\"><b>Last trading day of Q4 and of 2026</b></span><span class=\"c-w\">Thu</span><span class=\"c-d\">2026-12-31</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">NYSE</span><span class=\"c-l\"><b>US markets closed for New Year's Day</b></span><span class=\"c-w\">Fri</span><span class=\"c-d\">2027-01-01</span></div></div><p class=\"ed-body\"><b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January.</p><p class=\"ed-body\"><b>Four sessions are left in the quarter.</b> The full <b>3.0R</b> is available. Q4 will end where it stands unless a clear setup appears next week.</p></div></div></div></body></html>"
+     "right": "three sessions to year end",
+     "html": "<h2 class=\"ed-hl sm\">Fed minutes, then the year closes</h2><div class=\"ed-cals\"><div class=\"ed-cal\"><span class=\"c-tag c-cb\">MINUTES</span><span class=\"c-l\"><b>Fed minutes (December meeting)</b></span><span class=\"c-w\">Wed</span><span class=\"c-d\">2026-12-30</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">Q4</span><span class=\"c-l\"><b>Last trading day of Q4</b></span><span class=\"c-w\">Thu</span><span class=\"c-d\">2026-12-31</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">NYSE</span><span class=\"c-l\"><b>US markets closed for New Year's Day</b></span><span class=\"c-w\">Fri</span><span class=\"c-d\">2027-01-01</span></div></div><p class=\"ed-body\"><b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed.</p><p class=\"ed-body\"><b>Three sessions are left in the quarter.</b> The full <b>3.0R</b> is available. A thin year-end week is a poor place to start new positions.</p></div></div></div></body></html>"
     }
    ],
    "weekly": {
@@ -224,46 +224,46 @@
    }
   },
   "gabriel": {
-   "headline": "A quiet Christmas Eve gain \u2014 and the S&P's best close since mid-November",
-   "standfirst": "The S&P rose 0.71% and the Dow 0.86% in a half-day session, with the S&P at its highest close since 13 November. February WTI slipped 0.44% to $80.93. The book is flat; Q4 -2.39, all realised.",
+   "headline": "Stocks slip after the US strikes Cuba \u2014 and WTI closes below $80",
+   "standfirst": "The S&P fell 0.16% and the Nasdaq 0.38% after a US strike on Cuba, recovering most of an early drop. February WTI fell 1.29% to $79.89 and spot gold 1.24%. The book is flat; Q4 -2.39, all realised.",
    "positions": {
     "right": "no open positions \u00b7 1 managed holding, news only",
-    "title": "AAPL \u00b7 345.67 \u00b7 INTC \u00b7 57.07 \u00b7 MME test, closed",
+    "title": "AAPL \u00b7 343.76 \u00b7 INTC \u00b7 58.44 \u00b7 MME test, closed",
     "items": [
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Apple</b> rose 0.95% to <b>345.67</b>, a close just above the 345.56 exit for the first time since 9 December. No new company news was found.",
+      "tag": "28 Dec",
+      "html": "<b>Apple</b> fell 0.55% to <b>343.76</b>, after an early high of 347.99 above the 345.56 exit, as Big Tech slipped. No new company news was found.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Intel</b> fell 1.60% to <b>57.07</b> as chip stocks lagged. No company-specific news was found.",
+      "tag": "28 Dec",
+      "html": "<b>Intel</b> rose 2.40% to <b>58.44</b> as chip stocks recovered. No company-specific news was found.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Alphabet's Class C shares rose 1.30% to 289.20</b>, near the day's high of 289.39, as communication services led the market.",
+      "tag": "28 Dec",
+      "html": "<b>Alphabet's Class C shares fell 1.19% to 285.76</b>, between 283.04 and 287.00, with the Big Tech decline.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
+      "tag": "28 Dec",
       "html": "<b>No verified company news from Alphabet was found.</b>",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Amazon</b> rose <b>0.35% to 274.21</b>, 23.93 above the 15 October exit at 250.28.",
+      "tag": "28 Dec",
+      "html": "<b>Amazon</b> was nearly flat at <b>274.04</b>, down 0.06% and 23.76 above the 15 October exit at 250.28.",
       "when": ""
      },
      {
       "tone": "",
-      "tag": "24 Dec",
-      "html": "<b>Palantir</b> rose <b>0.16% to 208.16</b>, 13.91 above the 15 October exit at 194.25.",
+      "tag": "28 Dec",
+      "html": "<b>Palantir</b> fell <b>0.64% to 206.82</b>, 12.57 above the 15 October exit at 194.25.",
       "when": ""
      }
     ],
@@ -272,20 +272,20 @@
    "themes": [
     {
      "kicker": "What's next",
-     "right": "the last week of 2026",
-     "title": "Four sessions left in Q4",
+     "right": "three sessions to year end",
+     "title": "Fed minutes, then the year closes",
      "items": [
       {
        "tone": "c-cb",
-       "tag": "OPEN",
-       "html": "<b>US markets reopen</b>",
-       "when": "Mon \u00b7 2026-12-28",
+       "tag": "MINUTES",
+       "html": "<b>Fed minutes (December meeting)</b>",
+       "when": "Wed \u00b7 2026-12-30",
        "kind": "calendar"
       },
       {
        "tone": "c-cb",
        "tag": "Q4",
-       "html": "<b>Last trading day of Q4 and of 2026</b>",
+       "html": "<b>Last trading day of Q4</b>",
        "when": "Thu \u00b7 2026-12-31",
        "kind": "calendar"
       },
@@ -297,17 +297,17 @@
        "kind": "calendar"
       }
      ],
-     "note": "<b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January."
+     "note": "<b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed."
     }
    ],
    "world": {
     "kicker": "The war \u00b7 the day",
-    "right": "WTI (Feb) $80.93 \u00b7 Brent (Feb) $90.80",
-    "title": "A tanker hit off Oman, and little reaction",
+    "right": "WTI (Feb) $79.89 \u00b7 Brent (Feb) $90.15",
+    "title": "More tankers on fire, and oil still slips",
     "items": [],
-    "note": "<b>Another tanker was reported hit off Oman</b>, as attacks reached the transfer hubs where Gulf oil moves to larger ships."
+    "note": "<b>Iran said more tankers caught fire in the Strait of Hormuz over the weekend</b>, and fighting flared in Lebanon and Saudi Arabia."
    },
-   "ondeck": "<b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January.",
+   "ondeck": "<b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed.",
    "recap": {
     "kicker": "In five minutes",
     "right": "three things",
@@ -316,60 +316,60 @@
      {
       "tone": "",
       "tag": "1",
-      "html": "<b>Stocks rose in a thin half-day session.</b> Markets closed at 1 p.m., and volume was about 10.4 billion shares against an 18.6 billion average. All 11 S&P sectors rose, led by communication services, as the extended US\u2013China trade truce kept the mood steady.",
+      "html": "<b>The US struck Cuba over the weekend.</b> US forces hit a military facility and naval shipyard in Havana's port. Trump called it \"phase one\" of a push to change Cuba and said no more attacks were expected unless Cuba retaliates; Cuba is cutting diplomatic ties. Stocks fell early but recovered most of the loss.",
       "when": ""
      },
      {
       "tone": "",
       "tag": "2",
-      "html": "<b>The S&P rose 0.71% to its highest close since 13 November.</b> The <b>Dow gained 0.86%</b>, the <b>Nasdaq 0.63%</b> and the <b>Russell 0.47%</b>. The S&P is still about 5% below its 6 October record. Trump said he intends to sign the chip export bill, and chip stocks lagged.",
+      "html": "<b>Small losses for all four indices.</b> The <b>Nasdaq fell 0.38%</b>, the <b>Russell 0.34%</b>, the <b>S&P 0.16%</b> and the <b>Dow 0.11%</b>, as Big Tech and travel stocks slipped. Chip stocks rose 0.84%, even as Trump said the chip export bill will become law on 1 January without his signature.",
       "when": ""
      },
      {
       "tone": "",
       "tag": "3",
-      "html": "<b>Oil was quiet before the holiday.</b> <b>February WTI settled $80.93, down 0.44%</b>, and February Brent $90.80, up 0.17%, as another tanker was reported hit off Oman. <b>Spot gold rose 0.39%</b>. Brent is on course for a gain of about 48% in 2026.",
+      "html": "<b>A stronger dollar weighed on commodities.</b> <b>February WTI settled $79.89, down 1.29%</b>, its first close below $80 since 16 December, and February Brent $90.15. <b>Spot gold fell 1.24%</b>. The ten-year held near 5.04%.",
       "when": ""
      }
     ],
-    "note": "<b>The book is flat.</b> <b>Apple rose 0.95% to 345.67</b>, back above the 345.56 MME exit for the first time since 9 December, and Intel fell 1.60% to 57.07. The managed GOOG holding closed at <b>289.20</b>, +1.30%, news only. Q4 is <b>-2.39</b>, all realised, and the day was <b>+0.00</b>."
+    "note": "<b>The book is flat.</b> Apple slipped 0.55% to 343.76, back below its MME exit after touching 347.99, and Intel rose 2.40% to 58.44. The managed GOOG holding closed at <b>285.76</b>, -1.19%, news only. Q4 is <b>-2.39</b>, all realised, and the day was <b>+0.00</b>."
    },
    "stance": null,
    "markets": {
     "kicker": "The tape",
     "right": "ranked by how unusual",
-    "title": "The Dow leads at only 0.77\u03c3 in a quiet Christmas Eve half day, with every move below a sigma",
+    "title": "Gold's 1.24% fall leads at 0.86\u03c3 as stocks shrug off a US strike on Cuba, with every move below a sigma",
     "items": [
      {
       "tone": "",
-      "tag": "Dow",
-      "html": "0.8\u03c3",
-      "when": "0.8\u03c3",
+      "tag": "Gold",
+      "html": "0.9\u03c3",
+      "when": "0.9\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
-      "tag": "S&P 500",
-      "html": "0.6\u03c3",
-      "when": "0.6\u03c3",
+      "tag": "WTI (Feb)",
+      "html": "0.5\u03c3",
+      "when": "0.5\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
       "tag": "Russell 2000",
-      "html": "0.4\u03c3",
-      "when": "0.4\u03c3",
+      "html": "0.3\u03c3",
+      "when": "0.3\u03c3",
       "kind": "instrument"
      },
      {
       "tone": "",
       "tag": "Nasdaq",
-      "html": "0.4\u03c3",
-      "when": "0.4\u03c3",
+      "html": "0.2\u03c3",
+      "when": "0.2\u03c3",
       "kind": "instrument"
      }
     ],
-    "note": "<b>Every move ranked as ordinary.</b> The <b>Dow rose 0.86% at 0.77\u03c3</b>, the <b>S&P 0.71% at 0.55\u03c3</b>, the <b>Russell 0.47% at 0.39\u03c3</b>, the <b>Nasdaq 0.63% at 0.38\u03c3</b>, <b>gold 0.39% at 0.27\u03c3</b> and <b>February WTI fell 0.44% at 0.17\u03c3</b>. A half day on thin volume says little."
+    "note": "<b>Every move ranked as ordinary.</b> <b>Gold fell 1.24% at 0.86\u03c3</b> and <b>February WTI 1.29% at 0.51\u03c3</b>. The <b>Russell fell 0.34% at 0.30\u03c3</b>, the <b>Nasdaq 0.38% at 0.24\u03c3</b>, the <b>S&P 0.16% at 0.13\u03c3</b> and the <b>Dow 0.11% at 0.10\u03c3</b>."
    },
    "macro": null,
    "smart_money": null,
@@ -377,49 +377,49 @@
    "changed": {
     "kicker": "What actually mattered",
     "right": "one session, filtered",
-    "title": "A quiet half day, and Apple back above its exit",
+    "title": "A new front, and a market that looked through it",
     "items": [],
-    "note": "<b>1. Thin trading proves little.</b> Volume was little more than half the average. The gains were broad, but holiday sessions are a weak guide to what comes next."
+    "note": "<b>1. Geopolitical risk now has a second front.</b> The Cuba strike adds to the Middle East conflict. Trump framed it as phase one, so it may not be the last headline."
    },
    "invalidation": null,
-   "date": "2026-12-24",
-   "file": "wire/phoenix_wire_gabriel_2026-12-24.html",
+   "date": "2026-12-28",
+   "file": "wire/phoenix_wire_gabriel_2026-12-28.html",
    "parser": "html-parse",
    "sections": [
     {
      "kicker": "In five minutes",
      "right": "three things",
-     "html": "<div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">1</span><span><b>Stocks rose in a thin half-day session.</b> Markets closed at 1 p.m., and volume was about 10.4 billion shares against an 18.6 billion average. All 11 S&amp;P sectors rose, led by communication services, as the extended US\u2013China trade truce kept the mood steady.</span></div><div class=\"ed-w\"><span class=\"w-tag\">2</span><span><b>The S&amp;P rose 0.71% to its highest close since 13 November.</b> The <b>Dow gained 0.86%</b>, the <b>Nasdaq 0.63%</b> and the <b>Russell 0.47%</b>. The S&amp;P is still about 5% below its 6 October record. Trump said he intends to sign the chip export bill, and chip stocks lagged.</span></div><div class=\"ed-w\"><span class=\"w-tag\">3</span><span><b>Oil was quiet before the holiday.</b> <b>February WTI settled $80.93, down 0.44%</b>, and February Brent $90.80, up 0.17%, as another tanker was reported hit off Oman. <b>Spot gold rose 0.39%</b>. Brent is on course for a gain of about 48% in 2026.</span></div></div><p class=\"ed-body\"><b>The book is flat.</b> <b>Apple rose 0.95% to 345.67</b>, back above the 345.56 MME exit for the first time since 9 December, and Intel fell 1.60% to 57.07. The managed GOOG holding closed at <b>289.20</b>, +1.30%, news only. Q4 is <b>-2.39</b>, all realised, and the day was <b>+0.00</b>.</p>"
+     "html": "<div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">1</span><span><b>The US struck Cuba over the weekend.</b> US forces hit a military facility and naval shipyard in Havana's port. Trump called it \"phase one\" of a push to change Cuba and said no more attacks were expected unless Cuba retaliates; Cuba is cutting diplomatic ties. Stocks fell early but recovered most of the loss.</span></div><div class=\"ed-w\"><span class=\"w-tag\">2</span><span><b>Small losses for all four indices.</b> The <b>Nasdaq fell 0.38%</b>, the <b>Russell 0.34%</b>, the <b>S&amp;P 0.16%</b> and the <b>Dow 0.11%</b>, as Big Tech and travel stocks slipped. Chip stocks rose 0.84%, even as Trump said the chip export bill will become law on 1 January without his signature.</span></div><div class=\"ed-w\"><span class=\"w-tag\">3</span><span><b>A stronger dollar weighed on commodities.</b> <b>February WTI settled $79.89, down 1.29%</b>, its first close below $80 since 16 December, and February Brent $90.15. <b>Spot gold fell 1.24%</b>. The ten-year held near 5.04%.</span></div></div><p class=\"ed-body\"><b>The book is flat.</b> Apple slipped 0.55% to 343.76, back below its MME exit after touching 347.99, and Intel rose 2.40% to 58.44. The managed GOOG holding closed at <b>285.76</b>, -1.19%, news only. Q4 is <b>-2.39</b>, all realised, and the day was <b>+0.00</b>.</p>"
     },
     {
      "kicker": "The tape",
      "right": "ranked by how unusual",
-     "html": "<div class=\"ed-note\">Sigma (\u03c3) measures a move against that instrument\u2019s own recent behaviour, not against zero. One sigma is a normal day. Two sigma is a move bigger than roughly 95% of its last twenty sessions \u2014 rare enough to be information rather than noise.</div><h2 class=\"ed-hl\">The Dow leads at only 0.77\u03c3 in a quiet Christmas Eve half day, with every move below a sigma</h2><div class=\"ed-tape\"><div class=\"ed-ins\"><div class=\"i-k\"><span>Dow</span><span class=\"i-sig\">0.8\u03c3</span></div><div class=\"i-v\">50,539</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.86%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,10.1 L4.9,13.9 L9.7,12.4 L14.6,14.0 L19.5,3.0 L24.4,15.9 L29.2,17.3 L34.1,9.7 L39.0,10.8 L43.8,8.9 L48.7,10.3 L53.6,9.8 L58.5,14.9 L63.3,20.6 L68.2,24.5 L73.1,31.9 L77.9,38.6 L82.8,28.5 L87.7,25.8 L92.6,24.8 L97.4,20.5 L102.3,20.6 L107.2,19.4 L112.1,17.0 L116.9,17.6 L121.8,20.5 L126.7,22.6 L131.5,20.5 L136.4,20.5 L141.3,31.4 L146.2,32.3 L151.0,35.7 L155.9,41.0 L160.8,39.7 L165.6,32.3 L170.5,28.8 L175.4,27.4 L180.3,27.6 L185.1,25.5 L190.0,22.6 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,10.1 L4.9,13.9 L9.7,12.4 L14.6,14.0 L19.5,3.0 L24.4,15.9 L29.2,17.3 L34.1,9.7 L39.0,10.8 L43.8,8.9 L48.7,10.3 L53.6,9.8 L58.5,14.9 L63.3,20.6 L68.2,24.5 L73.1,31.9 L77.9,38.6 L82.8,28.5 L87.7,25.8 L92.6,24.8 L97.4,20.5 L102.3,20.6 L107.2,19.4 L112.1,17.0 L116.9,17.6 L121.8,20.5 L126.7,22.6 L131.5,20.5 L136.4,20.5 L141.3,31.4 L146.2,32.3 L151.0,35.7 L155.9,41.0 L160.8,39.7 L165.6,32.3 L170.5,28.8 L175.4,27.4 L180.3,27.6 L185.1,25.5 L190.0,22.6\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>S&amp;P 500</span><span class=\"i-sig\">0.6\u03c3</span></div><div class=\"i-v\">7,431</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.71%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,9.4 L9.7,11.1 L14.6,10.1 L19.5,4.2 L24.4,20.1 L29.2,19.0 L34.1,10.8 L39.0,12.1 L43.8,7.5 L48.7,8.8 L53.6,10.1 L58.5,16.8 L63.3,20.4 L68.2,21.4 L73.1,28.2 L77.9,40.4 L82.8,25.1 L87.7,26.8 L92.6,27.8 L97.4,22.3 L102.3,20.1 L107.2,17.3 L112.1,17.3 L116.9,17.2 L121.8,22.4 L126.7,25.7 L131.5,24.2 L136.4,24.0 L141.3,34.0 L146.2,33.1 L151.0,36.8 L155.9,41.0 L160.8,37.4 L165.6,26.6 L170.5,22.7 L175.4,20.8 L180.3,22.1 L185.1,19.4 L190.0,16.7 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,9.4 L9.7,11.1 L14.6,10.1 L19.5,4.2 L24.4,20.1 L29.2,19.0 L34.1,10.8 L39.0,12.1 L43.8,7.5 L48.7,8.8 L53.6,10.1 L58.5,16.8 L63.3,20.4 L68.2,21.4 L73.1,28.2 L77.9,40.4 L82.8,25.1 L87.7,26.8 L92.6,27.8 L97.4,22.3 L102.3,20.1 L107.2,17.3 L112.1,17.3 L116.9,17.2 L121.8,22.4 L126.7,25.7 L131.5,24.2 L136.4,24.0 L141.3,34.0 L146.2,33.1 L151.0,36.8 L155.9,41.0 L160.8,37.4 L165.6,26.6 L170.5,22.7 L175.4,20.8 L180.3,22.1 L185.1,19.4 L190.0,16.7\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Russell 2000</span><span class=\"i-sig\">0.4\u03c3</span></div><div class=\"i-v\">2,701</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.47%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,9.5 L9.7,9.8 L14.6,8.9 L19.5,3.0 L24.4,21.1 L29.2,17.3 L34.1,5.1 L39.0,7.8 L43.8,4.3 L48.7,10.7 L53.6,12.0 L58.5,18.3 L63.3,23.7 L68.2,22.2 L73.1,30.4 L77.9,40.9 L82.8,28.3 L87.7,26.4 L92.6,24.0 L97.4,17.2 L102.3,17.4 L107.2,14.8 L112.1,12.8 L116.9,13.1 L121.8,14.4 L126.7,20.4 L131.5,21.7 L136.4,19.0 L141.3,30.5 L146.2,31.8 L151.0,35.0 L155.9,41.0 L160.8,38.3 L165.6,29.4 L170.5,26.8 L175.4,25.7 L180.3,28.5 L185.1,26.9 L190.0,25.1 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,9.5 L9.7,9.8 L14.6,8.9 L19.5,3.0 L24.4,21.1 L29.2,17.3 L34.1,5.1 L39.0,7.8 L43.8,4.3 L48.7,10.7 L53.6,12.0 L58.5,18.3 L63.3,23.7 L68.2,22.2 L73.1,30.4 L77.9,40.9 L82.8,28.3 L87.7,26.4 L92.6,24.0 L97.4,17.2 L102.3,17.4 L107.2,14.8 L112.1,12.8 L116.9,13.1 L121.8,14.4 L126.7,20.4 L131.5,21.7 L136.4,19.0 L141.3,30.5 L146.2,31.8 L151.0,35.0 L155.9,41.0 L160.8,38.3 L165.6,29.4 L170.5,26.8 L175.4,25.7 L180.3,28.5 L185.1,26.9 L190.0,25.1\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Nasdaq</span><span class=\"i-sig\">0.4\u03c3</span></div><div class=\"i-v\">25,187</div><div class=\"i-c\"><span style=\"color:var(--green);font-weight:700\">+0.63%</span></div><svg class=\"ed-sk g\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,11.2 L9.7,13.9 L14.6,11.9 L19.5,7.7 L24.4,23.4 L29.2,20.5 L34.1,13.1 L39.0,15.1 L43.8,10.7 L48.7,11.8 L53.6,14.3 L58.5,21.2 L63.3,23.2 L68.2,22.1 L73.1,28.1 L77.9,41.0 L82.8,25.6 L87.7,29.4 L92.6,31.1 L97.4,25.1 L102.3,21.6 L107.2,17.7 L112.1,18.9 L116.9,18.0 L121.8,24.6 L126.7,28.3 L131.5,26.1 L136.4,25.6 L141.3,33.6 L146.2,31.1 L151.0,34.0 L155.9,36.1 L160.8,32.8 L165.6,21.7 L170.5,16.9 L175.4,15.7 L180.3,18.6 L185.1,15.6 L190.0,13.9 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,11.2 L9.7,13.9 L14.6,11.9 L19.5,7.7 L24.4,23.4 L29.2,20.5 L34.1,13.1 L39.0,15.1 L43.8,10.7 L48.7,11.8 L53.6,14.3 L58.5,21.2 L63.3,23.2 L68.2,22.1 L73.1,28.1 L77.9,41.0 L82.8,25.6 L87.7,29.4 L92.6,31.1 L97.4,25.1 L102.3,21.6 L107.2,17.7 L112.1,18.9 L116.9,18.0 L121.8,24.6 L126.7,28.3 L131.5,26.1 L136.4,25.6 L141.3,33.6 L146.2,31.1 L151.0,34.0 L155.9,36.1 L160.8,32.8 L165.6,21.7 L170.5,16.9 L175.4,15.7 L180.3,18.6 L185.1,15.6 L190.0,13.9\" class=\"ln\"/></svg></div></div><p class=\"ed-body\"><b>Every move ranked as ordinary.</b> The <b>Dow rose 0.86% at 0.77\u03c3</b>, the <b>S&amp;P 0.71% at 0.55\u03c3</b>, the <b>Russell 0.47% at 0.39\u03c3</b>, the <b>Nasdaq 0.63% at 0.38\u03c3</b>, <b>gold 0.39% at 0.27\u03c3</b> and <b>February WTI fell 0.44% at 0.17\u03c3</b>. A half day on thin volume says little.</p><p class=\"ed-body\"><b>The indices, precisely.</b> The <b>S&amp;P rose 52.49 points to 7,430.93</b>, the <b>Nasdaq 158.19 to 25,187.15</b>, the <b>Dow 432.69 to 50,539.15</b> and the <b>Russell 12.62 to 2,701.40</b>. The VIX fell to 14.86.</p><p class=\"ed-body\"><b>Rates and the dollar.</b> The <b>ten-year held near 5.03%</b>. Beijing is reported to be weighing rare-earth export controls if Trump signs the chip bill.</p><p class=\"ed-body\"><b>Commodities.</b> <b>February WTI settled $80.93, down $0.36</b>, and <b>February Brent $90.80, up $0.15</b>. <b>Spot gold rose 0.39% to $3,638.64</b>.</p>"
+     "html": "<div class=\"ed-note\">Sigma (\u03c3) measures a move against that instrument\u2019s own recent behaviour, not against zero. One sigma is a normal day. Two sigma is a move bigger than roughly 95% of its last twenty sessions \u2014 rare enough to be information rather than noise.</div><h2 class=\"ed-hl\">Gold's 1.24% fall leads at 0.86\u03c3 as stocks shrug off a US strike on Cuba, with every move below a sigma</h2><div class=\"ed-tape\"><div class=\"ed-ins\"><div class=\"i-k\"><span>Gold</span><span class=\"i-sig\">0.9\u03c3</span></div><div class=\"i-v\">3,594</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-1.24%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,19.6 L4.9,15.1 L9.7,16.1 L14.6,8.0 L19.5,6.3 L24.4,7.4 L29.2,3.0 L34.1,9.8 L39.0,12.6 L43.8,19.6 L48.7,19.2 L53.6,20.8 L58.5,21.3 L63.3,29.0 L68.2,35.3 L73.1,41.0 L77.9,34.7 L82.8,39.6 L87.7,37.6 L92.6,34.2 L97.4,35.2 L102.3,36.4 L107.2,33.1 L112.1,28.5 L116.9,24.6 L121.8,25.6 L126.7,26.9 L131.5,22.4 L136.4,31.7 L141.3,29.0 L146.2,32.9 L151.0,30.4 L155.9,33.4 L160.8,31.0 L165.6,33.5 L170.5,35.8 L175.4,37.0 L180.3,35.4 L185.1,34.5 L190.0,37.3 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,19.6 L4.9,15.1 L9.7,16.1 L14.6,8.0 L19.5,6.3 L24.4,7.4 L29.2,3.0 L34.1,9.8 L39.0,12.6 L43.8,19.6 L48.7,19.2 L53.6,20.8 L58.5,21.3 L63.3,29.0 L68.2,35.3 L73.1,41.0 L77.9,34.7 L82.8,39.6 L87.7,37.6 L92.6,34.2 L97.4,35.2 L102.3,36.4 L107.2,33.1 L112.1,28.5 L116.9,24.6 L121.8,25.6 L126.7,26.9 L131.5,22.4 L136.4,31.7 L141.3,29.0 L146.2,32.9 L151.0,30.4 L155.9,33.4 L160.8,31.0 L165.6,33.5 L170.5,35.8 L175.4,37.0 L180.3,35.4 L185.1,34.5 L190.0,37.3\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>WTI (Feb)</span><span class=\"i-sig\">0.5\u03c3</span></div><div class=\"i-v\">79.89</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-1.29%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,3.0 L4.9,13.8 L9.7,13.8 L14.6,25.0 L19.5,21.9 L24.4,21.4 L29.2,27.0 L34.1,28.2 L39.0,27.4 L43.8,24.1 L48.7,24.7 L53.6,28.8 L58.5,28.5 L63.3,32.0 L68.2,31.8 L73.1,30.3 L77.9,35.1 L82.8,32.3 L87.7,30.0 L92.6,30.8 L97.4,31.8 L102.3,26.0 L107.2,25.1 L112.1,29.0 L116.9,30.7 L121.8,33.0 L126.7,32.0 L131.5,32.4 L136.4,32.5 L141.3,39.4 L146.2,38.9 L151.0,41.0 L155.9,37.7 L160.8,33.1 L165.6,33.5 L170.5,32.1 L175.4,28.1 L180.3,32.6 L185.1,33.1 L190.0,34.7 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,3.0 L4.9,13.8 L9.7,13.8 L14.6,25.0 L19.5,21.9 L24.4,21.4 L29.2,27.0 L34.1,28.2 L39.0,27.4 L43.8,24.1 L48.7,24.7 L53.6,28.8 L58.5,28.5 L63.3,32.0 L68.2,31.8 L73.1,30.3 L77.9,35.1 L82.8,32.3 L87.7,30.0 L92.6,30.8 L97.4,31.8 L102.3,26.0 L107.2,25.1 L112.1,29.0 L116.9,30.7 L121.8,33.0 L126.7,32.0 L131.5,32.4 L136.4,32.5 L141.3,39.4 L146.2,38.9 L151.0,41.0 L155.9,37.7 L160.8,33.1 L165.6,33.5 L170.5,32.1 L175.4,28.1 L180.3,32.6 L185.1,33.1 L190.0,34.7\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Russell 2000</span><span class=\"i-sig\">0.3\u03c3</span></div><div class=\"i-v\">2,692</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-0.34%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,9.5 L4.9,9.8 L9.7,8.9 L14.6,3.0 L19.5,21.1 L24.4,17.3 L29.2,5.1 L34.1,7.8 L39.0,4.3 L43.8,10.7 L48.7,12.0 L53.6,18.3 L58.5,23.7 L63.3,22.2 L68.2,30.4 L73.1,40.9 L77.9,28.3 L82.8,26.4 L87.7,24.0 L92.6,17.2 L97.4,17.4 L102.3,14.8 L107.2,12.8 L112.1,13.1 L116.9,14.4 L121.8,20.4 L126.7,21.7 L131.5,19.0 L136.4,30.5 L141.3,31.8 L146.2,35.0 L151.0,41.0 L155.9,38.3 L160.8,29.4 L165.6,26.8 L170.5,25.7 L175.4,28.5 L180.3,26.9 L185.1,25.1 L190.0,26.3 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,9.5 L4.9,9.8 L9.7,8.9 L14.6,3.0 L19.5,21.1 L24.4,17.3 L29.2,5.1 L34.1,7.8 L39.0,4.3 L43.8,10.7 L48.7,12.0 L53.6,18.3 L58.5,23.7 L63.3,22.2 L68.2,30.4 L73.1,40.9 L77.9,28.3 L82.8,26.4 L87.7,24.0 L92.6,17.2 L97.4,17.4 L102.3,14.8 L107.2,12.8 L112.1,13.1 L116.9,14.4 L121.8,20.4 L126.7,21.7 L131.5,19.0 L136.4,30.5 L141.3,31.8 L146.2,35.0 L151.0,41.0 L155.9,38.3 L160.8,29.4 L165.6,26.8 L170.5,25.7 L175.4,28.5 L180.3,26.9 L185.1,25.1 L190.0,26.3\" class=\"ln\"/></svg></div><div class=\"ed-ins\"><div class=\"i-k\"><span>Nasdaq</span><span class=\"i-sig\">0.2\u03c3</span></div><div class=\"i-v\">25,091</div><div class=\"i-c\"><span style=\"color:var(--red);font-weight:700\">-0.38%</span></div><svg class=\"ed-sk r\" viewBox=\"0 0 190 44\" preserveAspectRatio=\"none\"><path d=\"M0.0,6.9 L4.9,10.1 L9.7,7.8 L14.6,3.0 L19.5,20.9 L24.4,17.6 L29.2,9.1 L34.1,11.5 L39.0,6.4 L43.8,7.7 L48.7,10.5 L53.6,18.3 L58.5,20.6 L63.3,19.4 L68.2,26.2 L73.1,41.0 L77.9,23.4 L82.8,27.8 L87.7,29.7 L92.6,22.9 L97.4,18.8 L102.3,14.4 L107.2,15.7 L112.1,14.7 L116.9,22.2 L121.8,26.5 L126.7,24.0 L131.5,23.5 L136.4,32.6 L141.3,29.7 L146.2,33.0 L151.0,35.4 L155.9,31.6 L160.8,19.0 L165.6,13.5 L170.5,12.1 L175.4,15.5 L180.3,12.0 L185.1,10.1 L190.0,11.1 L190,44 L0,44 Z\" class=\"ar\"/><path d=\"M0.0,6.9 L4.9,10.1 L9.7,7.8 L14.6,3.0 L19.5,20.9 L24.4,17.6 L29.2,9.1 L34.1,11.5 L39.0,6.4 L43.8,7.7 L48.7,10.5 L53.6,18.3 L58.5,20.6 L63.3,19.4 L68.2,26.2 L73.1,41.0 L77.9,23.4 L82.8,27.8 L87.7,29.7 L92.6,22.9 L97.4,18.8 L102.3,14.4 L107.2,15.7 L112.1,14.7 L116.9,22.2 L121.8,26.5 L126.7,24.0 L131.5,23.5 L136.4,32.6 L141.3,29.7 L146.2,33.0 L151.0,35.4 L155.9,31.6 L160.8,19.0 L165.6,13.5 L170.5,12.1 L175.4,15.5 L180.3,12.0 L185.1,10.1 L190.0,11.1\" class=\"ln\"/></svg></div></div><p class=\"ed-body\"><b>Every move ranked as ordinary.</b> <b>Gold fell 1.24% at 0.86\u03c3</b> and <b>February WTI 1.29% at 0.51\u03c3</b>. The <b>Russell fell 0.34% at 0.30\u03c3</b>, the <b>Nasdaq 0.38% at 0.24\u03c3</b>, the <b>S&amp;P 0.16% at 0.13\u03c3</b> and the <b>Dow 0.11% at 0.10\u03c3</b>.</p><p class=\"ed-body\"><b>The indices, precisely.</b> The <b>S&amp;P fell 11.96 points to 7,418.97</b>, the <b>Nasdaq 96.52 to 25,090.63</b>, the <b>Dow 57.23 to 50,481.92</b> and the <b>Russell 9.20 to 2,692.20</b>. The S&amp;P had been down as much as 0.7% in the morning. It is up 8.4% for 2026.</p><p class=\"ed-body\"><b>Rates and the dollar.</b> The <b>ten-year held near 5.04%</b> and the two-year near 4.85%. The dollar hit a five-month high against the yen. The November trade deficit widened to $162.7 billion, and the minutes of the Fed's 9 December hike are due this week.</p><p class=\"ed-body\"><b>Commodities.</b> <b>February WTI settled $79.89, down $1.04</b>, and <b>February Brent $90.15, down $0.65</b>; the February Brent contract expires on Wednesday. <b>Spot gold fell 1.24% to $3,593.56</b>.</p>"
     },
     {
      "kicker": "The book",
      "right": "0 open \u00b7 heat 0.00R / 3.0R \u00b7 3.0R available",
-     "html": "<h2 class=\"ed-hl sm\">Flat into Christmas</h2><div><div class=\"ed-pos\"><span class=\"tk\">AMZN</span><span class=\"nt\">Internet retail \u00b7 entered 2026-10-06 at 251.84 \u00b7 <b>exited 2026-10-15 at 250.28</b> \u00b7 <b>gapped through the 251.84 stop at the open</b></span><span>-0.23R</span><span><span style=\"color:var(--red);font-weight:700\">-0.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-4.68</span></span></div><div class=\"ed-pos\"><span class=\"tk\">OKTA</span><span class=\"nt\">Software: identity &amp; security \u00b7 entered 2026-09-14 at 182.73 \u00b7 <b>exited 2026-10-16 at 202.79</b> \u00b7 taken at <b>+1.00R</b></span><span>+1.00R</span><span><span style=\"color:var(--green);font-weight:700\">+10.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+20.06</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 entered 2026-08-28 at 321.97 \u00b7 <b>exited 2026-10-19 at 341.23</b> \u00b7 taken at <b>+0.93R</b></span><span>+0.93R</span><span><span style=\"color:var(--green);font-weight:700\">+5.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+19.26</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 MME test \u00b7 1.9 sh \u00b7 entered 2026-12-02 at 351.19 \u00b7 <b>exited 2026-12-03 at 345.56</b> \u00b7 <b>stopped at 345.56</b> (low 343.72), \u22121.00R</span><span>-1.00R</span><span><span style=\"color:var(--red);font-weight:700\">-1.60%</span></span><span><span style=\"color:var(--red);font-weight:700\">-10.70</span></span></div><div class=\"ed-pos\"><span class=\"tk\">INTC</span><span class=\"nt\">Semiconductors \u00b7 MME test \u00b7 5.7 sh \u00b7 entered 2026-12-02 at 60.60 \u00b7 <b>exited 2026-12-07 at 55.98</b> \u00b7 <b>gapped below the 57.13 stop, out at the 55.98 open</b>, \u22121.33R</span><span>-1.33R</span><span><span style=\"color:var(--red);font-weight:700\">-7.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-26.33</span></span></div></div><p class=\"ed-body\"><b>Nothing traded on Thursday.</b> The MME test trades remain closed: AAPL at 345.56 for \u22121.00R and INTC at 55.98 for \u22121.33R. Apple is now 0.11 above its exit and Intel 1.09 above, so both are back above where they were stopped.</p><p class=\"ed-body\">GOOG is held in the bank-managed account and sits outside this book, with no stop, R or heat here.</p><h2 class=\"ed-hl sm\">Q4 \u00b7 sixty sessions in</h2><div><div class=\"ed-pos\"><span class=\"tk\">Realised</span><span class=\"nt\">5 closed in Q4 \u2014 2 winners, 3 losers</span><span>-0.63R</span><span></span><span><span style=\"color:var(--red);font-weight:700\">-2.39</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Open</span><span class=\"nt\">no open positions</span><span>+0.00R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+0.00</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Q4 net</span><span class=\"nt\">sixty sessions into the quarter</span><span>-0.63R</span><span></span><span><span style=\"color:var(--red);font-weight:700\">-2.39</span></span></div></div><p class=\"ed-body\"><b>Q4 is -2.39 at -0.63R</b>, all realised. December is still to run.</p>"
+     "html": "<h2 class=\"ed-hl sm\">Flat into the last week of Q4</h2><div><div class=\"ed-pos\"><span class=\"tk\">AMZN</span><span class=\"nt\">Internet retail \u00b7 entered 2026-10-06 at 251.84 \u00b7 <b>exited 2026-10-15 at 250.28</b> \u00b7 <b>gapped through the 251.84 stop at the open</b></span><span>-0.23R</span><span><span style=\"color:var(--red);font-weight:700\">-0.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-4.68</span></span></div><div class=\"ed-pos\"><span class=\"tk\">OKTA</span><span class=\"nt\">Software: identity &amp; security \u00b7 entered 2026-09-14 at 182.73 \u00b7 <b>exited 2026-10-16 at 202.79</b> \u00b7 taken at <b>+1.00R</b></span><span>+1.00R</span><span><span style=\"color:var(--green);font-weight:700\">+10.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+20.06</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 entered 2026-08-28 at 321.97 \u00b7 <b>exited 2026-10-19 at 341.23</b> \u00b7 taken at <b>+0.93R</b></span><span>+0.93R</span><span><span style=\"color:var(--green);font-weight:700\">+5.98%</span></span><span><span style=\"color:var(--green);font-weight:700\">+19.26</span></span></div><div class=\"ed-pos\"><span class=\"tk\">AAPL</span><span class=\"nt\">Consumer electronics \u00b7 MME test \u00b7 1.9 sh \u00b7 entered 2026-12-02 at 351.19 \u00b7 <b>exited 2026-12-03 at 345.56</b> \u00b7 <b>stopped at 345.56</b> (low 343.72), \u22121.00R</span><span>-1.00R</span><span><span style=\"color:var(--red);font-weight:700\">-1.60%</span></span><span><span style=\"color:var(--red);font-weight:700\">-10.70</span></span></div><div class=\"ed-pos\"><span class=\"tk\">INTC</span><span class=\"nt\">Semiconductors \u00b7 MME test \u00b7 5.7 sh \u00b7 entered 2026-12-02 at 60.60 \u00b7 <b>exited 2026-12-07 at 55.98</b> \u00b7 <b>gapped below the 57.13 stop, out at the 55.98 open</b>, \u22121.33R</span><span>-1.33R</span><span><span style=\"color:var(--red);font-weight:700\">-7.62%</span></span><span><span style=\"color:var(--red);font-weight:700\">-26.33</span></span></div></div><p class=\"ed-body\"><b>Nothing traded on Monday.</b> The MME test trades remain closed: AAPL at 345.56 for \u22121.00R and INTC at 55.98 for \u22121.33R. Apple is 1.80 below its exit and Intel 2.46 above.</p><p class=\"ed-body\">GOOG is held in the bank-managed account and sits outside this book, with no stop, R or heat here.</p><h2 class=\"ed-hl sm\">Q4 \u00b7 sixty-one sessions in</h2><div><div class=\"ed-pos\"><span class=\"tk\">Realised</span><span class=\"nt\">5 closed in Q4 \u2014 2 winners, 3 losers</span><span>-0.63R</span><span></span><span><span style=\"color:var(--red);font-weight:700\">-2.39</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Open</span><span class=\"nt\">no open positions</span><span>+0.00R</span><span></span><span><span style=\"color:var(--green);font-weight:700\">+0.00</span></span></div><div class=\"ed-pos\"><span class=\"tk\">Q4 net</span><span class=\"nt\">sixty-one sessions into the quarter</span><span>-0.63R</span><span></span><span><span style=\"color:var(--red);font-weight:700\">-2.39</span></span></div></div><p class=\"ed-body\"><b>Q4 is -2.39 at -0.63R</b>, all realised. December is still to run.</p>"
     },
     {
      "kicker": "The wire \u00b7 your positions",
      "right": "no open positions \u00b7 1 managed holding, news only",
-     "html": "<h2 class=\"ed-hl sm\">AAPL \u00b7 345.67 \u00b7 INTC \u00b7 57.07 \u00b7 MME test, closed</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Apple</b> rose 0.95% to <b>345.67</b>, a close just above the 345.56 exit for the first time since 9 December. No new company news was found.</span></div><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Intel</b> fell 1.60% to <b>57.07</b> as chip stocks lagged. No company-specific news was found.</span></div></div><h2 class=\"ed-hl sm\">GOOG \u00b7 289.20 \u00b7 managed holding, news only</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Alphabet's Class C shares rose 1.30% to 289.20</b>, near the day's high of 289.39, as communication services led the market.</span></div><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>No verified company news from Alphabet was found.</b></span></div></div><h2 class=\"ed-hl sm\">Two former holdings</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Amazon</b> rose <b>0.35% to 274.21</b>, 23.93 above the 15 October exit at 250.28.</span></div><div class=\"ed-w\"><span class=\"w-tag\">24 Dec</span><span><b>Palantir</b> rose <b>0.16% to 208.16</b>, 13.91 above the 15 October exit at 194.25.</span></div></div><p class=\"ed-body\"><b>Neither is exposure.</b> Both are information, not positions.</p>"
+     "html": "<h2 class=\"ed-hl sm\">AAPL \u00b7 343.76 \u00b7 INTC \u00b7 58.44 \u00b7 MME test, closed</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Apple</b> fell 0.55% to <b>343.76</b>, after an early high of 347.99 above the 345.56 exit, as Big Tech slipped. No new company news was found.</span></div><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Intel</b> rose 2.40% to <b>58.44</b> as chip stocks recovered. No company-specific news was found.</span></div></div><h2 class=\"ed-hl sm\">GOOG \u00b7 285.76 \u00b7 managed holding, news only</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Alphabet's Class C shares fell 1.19% to 285.76</b>, between 283.04 and 287.00, with the Big Tech decline.</span></div><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>No verified company news from Alphabet was found.</b></span></div></div><h2 class=\"ed-hl sm\">Two former holdings</h2><div class=\"ed-w-list\"><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Amazon</b> was nearly flat at <b>274.04</b>, down 0.06% and 23.76 above the 15 October exit at 250.28.</span></div><div class=\"ed-w\"><span class=\"w-tag\">28 Dec</span><span><b>Palantir</b> fell <b>0.64% to 206.82</b>, 12.57 above the 15 October exit at 194.25.</span></div></div><p class=\"ed-body\"><b>Neither is exposure.</b> Both are information, not positions.</p>"
     },
     {
      "kicker": "What actually mattered",
      "right": "one session, filtered",
-     "html": "<h2 class=\"ed-hl sm\">A quiet half day, and Apple back above its exit</h2><p class=\"ed-body\"><b>1. Thin trading proves little.</b> Volume was little more than half the average. The gains were broad, but holiday sessions are a weak guide to what comes next.</p><p class=\"ed-body\"><b>2. The chip bill is the next test.</b> Trump says he will sign it, and Beijing may answer with rare-earth controls. That risk sits over the chip stocks into the new year.</p><p class=\"ed-body\"><b>3. Apple is back above its stop.</b> It traded around 345.56 for a week after the 3 December stop, fell to 326.57 on 16 December, and has now recovered. That is information about where the MME stop sat, not a reason to re-enter.</p>"
+     "html": "<h2 class=\"ed-hl sm\">A new front, and a market that looked through it</h2><p class=\"ed-body\"><b>1. Geopolitical risk now has a second front.</b> The Cuba strike adds to the Middle East conflict. Trump framed it as phase one, so it may not be the last headline.</p><p class=\"ed-body\"><b>2. The chip bill is settled.</b> It becomes law on 1 January without Trump's signature. Chip stocks rose anyway, a sign the news was already priced in after last Tuesday's 4.57% fall.</p><p class=\"ed-body\"><b>3. Rates and the dollar keep the pressure on.</b> A 5.04% ten-year and a stronger dollar pulled gold and oil lower. The Fed minutes this week matter for the January hike.</p>"
     },
     {
      "kicker": "The war \u00b7 the day",
-     "right": "WTI (Feb) $80.93 \u00b7 Brent (Feb) $90.80",
-     "html": "<h2 class=\"ed-hl sm\">A tanker hit off Oman, and little reaction</h2><p class=\"ed-body\"><b>Another tanker was reported hit off Oman</b>, as attacks reached the transfer hubs where Gulf oil moves to larger ships.</p><p class=\"ed-body\"><b>The market barely moved</b> after Trump's comments on Wednesday took out the premium for an immediate US strike.</p><p class=\"ed-body\"><b>February WTI settled $80.93</b> and <b>February Brent $90.80</b>, with markets closed on Friday.</p>"
+     "right": "WTI (Feb) $79.89 \u00b7 Brent (Feb) $90.15",
+     "html": "<h2 class=\"ed-hl sm\">More tankers on fire, and oil still slips</h2><p class=\"ed-body\"><b>Iran said more tankers caught fire in the Strait of Hormuz over the weekend</b>, and fighting flared in Lebanon and Saudi Arabia.</p><p class=\"ed-body\"><b>A stronger dollar and thin trading outweighed the attacks.</b> Iran's foreign minister said there is no serious negotiating track with Washington.</p><p class=\"ed-body\"><b>February WTI settled $79.89</b> and <b>February Brent $90.15</b>. February Brent expires on Wednesday.</p>"
     },
     {
      "kicker": "What's next",
-     "right": "the last week of 2026",
-     "html": "<h2 class=\"ed-hl sm\">Four sessions left in Q4</h2><div class=\"ed-cals\"><div class=\"ed-cal\"><span class=\"c-tag c-cb\">OPEN</span><span class=\"c-l\"><b>US markets reopen</b></span><span class=\"c-w\">Mon</span><span class=\"c-d\">2026-12-28</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">Q4</span><span class=\"c-l\"><b>Last trading day of Q4 and of 2026</b></span><span class=\"c-w\">Thu</span><span class=\"c-d\">2026-12-31</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">NYSE</span><span class=\"c-l\"><b>US markets closed for New Year's Day</b></span><span class=\"c-w\">Fri</span><span class=\"c-d\">2027-01-01</span></div></div><p class=\"ed-body\"><b>Markets reopen on Monday.</b> Next week has four sessions, ending with Q4 on Thursday 31 December; markets are closed on Friday 1 January.</p><p class=\"ed-body\"><b>Four sessions are left in the quarter.</b> The full <b>3.0R</b> is available. Q4 will end where it stands unless a clear setup appears next week.</p></div></div></div></body></html>"
+     "right": "three sessions to year end",
+     "html": "<h2 class=\"ed-hl sm\">Fed minutes, then the year closes</h2><div class=\"ed-cals\"><div class=\"ed-cal\"><span class=\"c-tag c-cb\">MINUTES</span><span class=\"c-l\"><b>Fed minutes (December meeting)</b></span><span class=\"c-w\">Wed</span><span class=\"c-d\">2026-12-30</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">Q4</span><span class=\"c-l\"><b>Last trading day of Q4</b></span><span class=\"c-w\">Thu</span><span class=\"c-d\">2026-12-31</span></div><div class=\"ed-cal\"><span class=\"c-tag c-cb\">NYSE</span><span class=\"c-l\"><b>US markets closed for New Year's Day</b></span><span class=\"c-w\">Fri</span><span class=\"c-d\">2027-01-01</span></div></div><p class=\"ed-body\"><b>The Fed's minutes are expected this week</b>, and February Brent expires on Wednesday. The chip export law takes effect on 1 January, when US markets are closed.</p><p class=\"ed-body\"><b>Three sessions are left in the quarter.</b> The full <b>3.0R</b> is available. A thin year-end week is a poor place to start new positions.</p></div></div></div></body></html>"
     }
    ],
    "weekly": {
