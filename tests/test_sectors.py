@@ -34,4 +34,13 @@ def test_the_briefs_and_the_periods():
     assert HTML.count('class="sxbr"') >= 3                          # daily card, weekly card, the uploaded wire and weekly
     assert re.findall(r'\["(\w+)","([^"]+)"\]', re.search(r"SXP=\[(.*?)\]\]", HTML).group(0)) == [("d1", "Today"), ("w1", "1W"), ("m1", "1M"), ("m3", "3M"), ("m6", "6M"), ("y", "YTD"), ("y1", "12M")]
     for w in ("LEADING", "GROWING", "BASE", "DOWNHILL"):
-        assert f".sxtag.{w}{{" in HTML
+        assert f'"{w}"' in HTML or f"{w}:" in HTML
+
+
+def test_the_card_stays_simple():
+    """Gabriel, 29 Dec 2026: "simplify a bit ... the risk becomes too much info"."""
+    card = HTML[HTML.index("function etfCardHtml(){"):HTML.index("function sxPaint(){")]
+    assert "[...R.slice(0,2),...R.slice(-2)]" in HTML                # two best and two weakest, until sectors are picked
+    assert "S.sx.all||ends.includes(r.t)||pick.includes(r.t)" in card
+    assert "sxTag(" not in card                                     # trends live in the deep dive and the briefs
+    assert "T.slice(0,5)" in HTML and "data-sxten" in HTML           # five holdings, ten on request
