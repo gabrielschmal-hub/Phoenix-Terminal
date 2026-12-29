@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.25 · 28 Dec 2026 · paydays you set, nothing selected by accident (NOT live, waiting for Gabriel's yes)
+## v2.25 · 28 Dec 2026 · paydays you set, nothing selected by accident (live 29 Dec)
 - **Paydays** (`settings.pays`, block "paydays" in `app.js`): a list of `{ id, name, freq: month | twice | 2w | week, days, on, amount, next, payee, since }`. Gabriel is paid on the 27th and uses it for the next month, by an amount that changes a little; the old code ignored his payday and took the biggest income of each month, which in his imported history falls on other days and is mixed with balance corrections.
   - **Phoenix keeps calendar months.** Rent, bills, reports and budgets shared by two people with different paydays need that. Each monthly pay says which month it's for (`next`; from the 20th on, the next month is the suggestion). Pays that come more often fill this month first.
   - `pays()` falls back to a guess (`salaryGuess`, on the day in the old `settings.payday` if that was set) and says that it's one: "When are you paid, and how much?" on the overview.
