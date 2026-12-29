@@ -1,0 +1,1485 @@
+{
+ "asof": "2026-12-29 05:46 UTC",
+ "date": "2026-12-29",
+ "session": "2026-12-28",
+ "asked": 161,
+ "tradable": 161,
+ "prices_ok": 148,
+ "share": 0.9193,
+ "levels_ok": 161,
+ "thin": [],
+ "bad": {
+  "ARDT": "no strike quotes both a call and a put",
+  "BIP": "no strike quotes both a call and a put",
+  "CON": "no strike quotes both a call and a put",
+  "EWY": "prices for only 63% of the contracts near the price",
+  "EWZ": "prices for only 50% of the contracts near the price",
+  "CTAS": "prices for only 0% of the contracts near the price",
+  "CAH": "prices for only 0% of the contracts near the price",
+  "LIFE": "prices for only 0% of the contracts near the price",
+  "HCA": "prices for only 0% of the contracts near the price",
+  "LTC": "prices for only 0% of the contracts near the price",
+  "COR": "prices for only 7% of the contracts near the price",
+  "DRI": "prices for only 0% of the contracts near the price",
+  "SONO": "prices for only 0% of the contracts near the price"
+ },
+ "bad_forward": [],
+ "why": "prices for only  of the contracts near the price (10), no strike quotes both a call and a put (3)",
+ "sources": {
+  "cboe": 45,
+  "yahoo_close": 108,
+  "yahoo_overnight": 8
+ },
+ "names": {
+  "AAPL": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.2286,
+   "why": null
+  },
+  "ABBV": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0008,
+   "iv30": 0.2443,
+   "why": null
+  },
+  "ABNB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0031,
+   "iv30": 0.3013,
+   "why": null
+  },
+  "ADBE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.3525,
+   "why": null
+  },
+  "AEP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0022,
+   "iv30": 0.1956,
+   "why": null
+  },
+  "ALAB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0025,
+   "iv30": 0.8326,
+   "why": null
+  },
+  "AMD": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.588,
+   "why": null
+  },
+  "AMT": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.998,
+   "iv30": 0.2255,
+   "why": null
+  },
+  "AMZN": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0038,
+   "iv30": 0.2837,
+   "why": null
+  },
+  "ANT": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.999,
+   "iv30": 0.6927,
+   "why": null
+  },
+  "ARDT": {
+   "src": "yahoo close",
+   "prices": false,
+   "levels": true,
+   "near": 1.0,
+   "forward": null,
+   "iv30": 0.4917,
+   "why": "no strike quotes both a call and a put"
+  },
+  "ARKK": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9998,
+   "iv30": 0.3251,
+   "why": null
+  },
+  "ARM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0038,
+   "iv30": 0.6365,
+   "why": null
+  },
+  "AVGO": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.3982,
+   "why": null
+  },
+  "AXP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9995,
+   "iv30": 0.2739,
+   "why": null
+  },
+  "BA": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0025,
+   "iv30": 0.3491,
+   "why": null
+  },
+  "BAC": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.003,
+   "iv30": 0.2918,
+   "why": null
+  },
+  "BHP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.001,
+   "iv30": 0.3256,
+   "why": null
+  },
+  "BIP": {
+   "src": "yahoo close",
+   "prices": false,
+   "levels": true,
+   "near": 1.0,
+   "forward": null,
+   "iv30": 0.2335,
+   "why": "no strike quotes both a call and a put"
+  },
+  "BRK.B": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0039,
+   "iv30": 0.1524,
+   "why": null
+  },
+  "C": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0008,
+   "iv30": 0.3088,
+   "why": null
+  },
+  "CAH": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.2436,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "CAT": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0008,
+   "iv30": 0.3602,
+   "why": null
+  },
+  "CEG": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0036,
+   "iv30": 0.378,
+   "why": null
+  },
+  "COIN": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0043,
+   "iv30": 0.6798,
+   "why": null
+  },
+  "CON": {
+   "src": "yahoo close",
+   "prices": false,
+   "levels": true,
+   "near": 1.0,
+   "forward": null,
+   "iv30": 0.3685,
+   "why": "no strike quotes both a call and a put"
+  },
+  "COP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0011,
+   "iv30": 0.2659,
+   "why": null
+  },
+  "COR": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.071,
+   "forward": null,
+   "iv30": 0.3007,
+   "why": "prices for only 7% of the contracts near the price"
+  },
+  "COST": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 0.991,
+   "forward": 1.0045,
+   "iv30": 0.1944,
+   "why": null
+  },
+  "CRM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.3836,
+   "why": null
+  },
+  "CRWD": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.5146,
+   "why": null
+  },
+  "CSCO": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0004,
+   "iv30": 0.3451,
+   "why": null
+  },
+  "CTAS": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.2431,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "CVX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0024,
+   "iv30": 0.2585,
+   "why": null
+  },
+  "DE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0,
+   "iv30": 0.2665,
+   "why": null
+  },
+  "DELL": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9994,
+   "iv30": 0.6059,
+   "why": null
+  },
+  "DIA": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0039,
+   "iv30": 0.1214,
+   "why": null
+  },
+  "DIS": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0033,
+   "iv30": 0.2192,
+   "why": null
+  },
+  "DRI": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.2532,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "DUK": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0032,
+   "iv30": 0.1713,
+   "why": null
+  },
+  "ECL": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0051,
+   "iv30": 0.2231,
+   "why": null
+  },
+  "ECO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9997,
+   "iv30": 0.4209,
+   "why": null
+  },
+  "EEM": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0013,
+   "iv30": 0.2287,
+   "why": null
+  },
+  "EFA": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0043,
+   "iv30": 0.1408,
+   "why": null
+  },
+  "EQIX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0052,
+   "iv30": 0.28,
+   "why": null
+  },
+  "EWY": {
+   "src": "yahoo close",
+   "prices": false,
+   "levels": true,
+   "near": 0.633,
+   "forward": 1.0003,
+   "iv30": 0.4512,
+   "why": "prices for only 63% of the contracts near the price"
+  },
+  "EWZ": {
+   "src": "yahoo close",
+   "prices": false,
+   "levels": true,
+   "near": 0.5,
+   "forward": 1.0055,
+   "iv30": 0.2772,
+   "why": "prices for only 50% of the contracts near the price"
+  },
+  "FCX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9988,
+   "iv30": 0.4533,
+   "why": null
+  },
+  "FOX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9981,
+   "iv30": 0.3519,
+   "why": null
+  },
+  "FRO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 0.846,
+   "forward": 1.0024,
+   "iv30": 0.4255,
+   "why": null
+  },
+  "FXI": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0027,
+   "iv30": 0.2076,
+   "why": null
+  },
+  "GDX": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.4081,
+   "why": null
+  },
+  "GE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0023,
+   "iv30": 0.3356,
+   "why": null
+  },
+  "GEV": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0012,
+   "iv30": 0.4952,
+   "why": null
+  },
+  "GKOS": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0001,
+   "iv30": 0.5219,
+   "why": null
+  },
+  "GLD": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0047,
+   "iv30": 0.2456,
+   "why": null
+  },
+  "GOOG": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0039,
+   "iv30": 0.3145,
+   "why": null
+  },
+  "GS": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.3298,
+   "why": null
+  },
+  "HCA": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.3039,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "HD": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.004,
+   "iv30": 0.2365,
+   "why": null
+  },
+  "HNGE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.5383,
+   "why": null
+  },
+  "HOOD": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0074,
+   "iv30": 0.6087,
+   "why": null
+  },
+  "HYG": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0025,
+   "iv30": 0.0448,
+   "why": null
+  },
+  "IBIT": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.004,
+   "iv30": 0.5787,
+   "why": null
+  },
+  "IBM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0023,
+   "iv30": 0.3852,
+   "why": null
+  },
+  "IEF": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 0.986,
+   "forward": 1.0031,
+   "iv30": 0.0616,
+   "why": null
+  },
+  "INTC": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0032,
+   "iv30": 0.7105,
+   "why": null
+  },
+  "IWM": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0056,
+   "iv30": 0.1535,
+   "why": null
+  },
+  "IYR": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 0.971,
+   "forward": 1.006,
+   "iv30": 0.1084,
+   "why": null
+  },
+  "JNJ": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0048,
+   "iv30": 0.2374,
+   "why": null
+  },
+  "JPM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9974,
+   "iv30": 0.268,
+   "why": null
+  },
+  "KO": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0037,
+   "iv30": 0.1778,
+   "why": null
+  },
+  "KRE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0068,
+   "iv30": 0.2413,
+   "why": null
+  },
+  "KWEB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0064,
+   "iv30": 0.278,
+   "why": null
+  },
+  "LIFE": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.7916,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "LIN": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0069,
+   "iv30": 0.202,
+   "why": null
+  },
+  "LLY": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.3148,
+   "why": null
+  },
+  "LOW": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0002,
+   "iv30": 0.256,
+   "why": null
+  },
+  "LQD": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 0.987,
+   "forward": 1.003,
+   "iv30": 0.0501,
+   "why": null
+  },
+  "LRCX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0023,
+   "iv30": 0.6862,
+   "why": null
+  },
+  "LTC": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.2521,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "MA": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0021,
+   "iv30": 0.2357,
+   "why": null
+  },
+  "MCD": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0053,
+   "iv30": 0.1873,
+   "why": null
+  },
+  "META": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0035,
+   "iv30": 0.4228,
+   "why": null
+  },
+  "MPC": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.3848,
+   "why": null
+  },
+  "MPLX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9963,
+   "iv30": 0.1792,
+   "why": null
+  },
+  "MRK": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.2743,
+   "why": null
+  },
+  "MRVL": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0027,
+   "iv30": 0.6397,
+   "why": null
+  },
+  "MS": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0013,
+   "iv30": 0.317,
+   "why": null
+  },
+  "MSFT": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0046,
+   "iv30": 0.369,
+   "why": null
+  },
+  "MU": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0056,
+   "iv30": 0.556,
+   "why": null
+  },
+  "NEE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0027,
+   "iv30": 0.2198,
+   "why": null
+  },
+  "NEM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0025,
+   "iv30": 0.3891,
+   "why": null
+  },
+  "NFLX": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.4929,
+   "why": null
+  },
+  "NKE": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.003,
+   "iv30": 0.3265,
+   "why": null
+  },
+  "NOW": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0038,
+   "iv30": 0.6314,
+   "why": null
+  },
+  "NVDA": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0042,
+   "iv30": 0.4791,
+   "why": null
+  },
+  "OKTA": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0018,
+   "iv30": 0.5796,
+   "why": null
+  },
+  "ORCL": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9976,
+   "iv30": 0.4899,
+   "why": null
+  },
+  "OXY": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0036,
+   "iv30": 0.2973,
+   "why": null
+  },
+  "PEP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.004,
+   "iv30": 0.1985,
+   "why": null
+  },
+  "PFE": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9949,
+   "iv30": 0.195,
+   "why": null
+  },
+  "PG": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0022,
+   "iv30": 0.2245,
+   "why": null
+  },
+  "PLD": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0048,
+   "iv30": 0.2184,
+   "why": null
+  },
+  "PLTR": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0034,
+   "iv30": 0.431,
+   "why": null
+  },
+  "PM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.003,
+   "iv30": 0.2419,
+   "why": null
+  },
+  "PYPL": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0053,
+   "iv30": 0.2296,
+   "why": null
+  },
+  "QCOM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0015,
+   "iv30": 0.4555,
+   "why": null
+  },
+  "QQQ": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0052,
+   "iv30": 0.1812,
+   "why": null
+  },
+  "RPRX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0135,
+   "iv30": 0.629,
+   "why": null
+  },
+  "RTX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0058,
+   "iv30": 0.2762,
+   "why": null
+  },
+  "SBUX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0021,
+   "iv30": 0.3028,
+   "why": null
+  },
+  "SHEL": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0021,
+   "iv30": 0.2154,
+   "why": null
+  },
+  "SHOP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0017,
+   "iv30": 0.4751,
+   "why": null
+  },
+  "SHW": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0068,
+   "iv30": 0.2544,
+   "why": null
+  },
+  "SLB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0008,
+   "iv30": 0.3992,
+   "why": null
+  },
+  "SLV": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.005,
+   "iv30": 0.4228,
+   "why": null
+  },
+  "SMH": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0048,
+   "iv30": 0.4244,
+   "why": null
+  },
+  "SNDK": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0034,
+   "iv30": 0.8146,
+   "why": null
+  },
+  "SNOW": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.002,
+   "iv30": 0.4621,
+   "why": null
+  },
+  "SO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0013,
+   "iv30": 0.1878,
+   "why": null
+  },
+  "SOFI": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0042,
+   "iv30": 0.5247,
+   "why": null
+  },
+  "SONO": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": true,
+   "near": 0.0,
+   "forward": null,
+   "iv30": 0.5646,
+   "why": "prices for only 0% of the contracts near the price"
+  },
+  "SOXX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0013,
+   "iv30": 0.4619,
+   "why": null
+  },
+  "SPCX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0039,
+   "iv30": 0.4263,
+   "why": null
+  },
+  "SPG": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0036,
+   "iv30": 0.2161,
+   "why": null
+  },
+  "SPY": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0054,
+   "iv30": 0.1253,
+   "why": null
+  },
+  "TER": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.998,
+   "iv30": 0.7137,
+   "why": null
+  },
+  "TGT": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0026,
+   "iv30": 0.3119,
+   "why": null
+  },
+  "TJX": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0059,
+   "iv30": 0.2366,
+   "why": null
+  },
+  "TKO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0078,
+   "iv30": 0.3262,
+   "why": null
+  },
+  "TLT": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0028,
+   "iv30": 0.1058,
+   "why": null
+  },
+  "TMUS": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0023,
+   "iv30": 0.3226,
+   "why": null
+  },
+  "TSLA": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.4341,
+   "why": null
+  },
+  "TTE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.995,
+   "iv30": 0.2332,
+   "why": null
+  },
+  "TTWO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0048,
+   "iv30": 0.3857,
+   "why": null
+  },
+  "TXN": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0029,
+   "iv30": 0.4494,
+   "why": null
+  },
+  "UBER": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0039,
+   "iv30": 0.3071,
+   "why": null
+  },
+  "UNFI": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0069,
+   "iv30": 0.3758,
+   "why": null
+  },
+  "UNH": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0026,
+   "iv30": 0.3644,
+   "why": null
+  },
+  "USO": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0026,
+   "iv30": 0.329,
+   "why": null
+  },
+  "V": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0022,
+   "iv30": 0.2203,
+   "why": null
+  },
+  "VLO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0011,
+   "iv30": 0.4263,
+   "why": null
+  },
+  "VSAT": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0024,
+   "iv30": 0.7061,
+   "why": null
+  },
+  "VZ": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 0.9932,
+   "iv30": 0.2387,
+   "why": null
+  },
+  "WCN": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0084,
+   "iv30": 0.2511,
+   "why": null
+  },
+  "WELL": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0079,
+   "iv30": 0.2249,
+   "why": null
+  },
+  "WFC": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0019,
+   "iv30": 0.2955,
+   "why": null
+  },
+  "WMB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0017,
+   "iv30": 0.2612,
+   "why": null
+  },
+  "WMT": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0047,
+   "iv30": 0.2304,
+   "why": null
+  },
+  "XBI": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.2779,
+   "why": null
+  },
+  "XLB": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.1842,
+   "why": null
+  },
+  "XLE": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0056,
+   "iv30": 0.2164,
+   "why": null
+  },
+  "XLF": {
+   "src": "cboe",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0038,
+   "iv30": 0.1466,
+   "why": null
+  },
+  "XLI": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0025,
+   "iv30": 0.1643,
+   "why": null
+  },
+  "XLK": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0027,
+   "iv30": 0.2409,
+   "why": null
+  },
+  "XLP": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0043,
+   "iv30": 0.1497,
+   "why": null
+  },
+  "XLU": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0045,
+   "iv30": 0.1433,
+   "why": null
+  },
+  "XLV": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0041,
+   "iv30": 0.1674,
+   "why": null
+  },
+  "XLY": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0022,
+   "iv30": 0.1947,
+   "why": null
+  },
+  "XOM": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0016,
+   "iv30": 0.2575,
+   "why": null
+  }
+ },
+ "note": "prices: bid and ask are there for the monthly contracts near the price, and calls, puts and the stock's close agree (put-call parity). levels: the volatilities are possible, match the prices they came with, and the open interest is there. A name without prices opens no option trade; one without levels gives no MME level and no volatility history."
+}

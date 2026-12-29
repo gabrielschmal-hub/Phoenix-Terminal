@@ -1,8 +1,8 @@
 {
- "asof": "2026-12-28 05:36 UTC",
+ "asof": "2026-12-29 05:37 UTC",
  "source": "shares_outstanding.csv",
  "note": "Market cap recomputed each run as shares x latest committed close. 'implied' means shares were derived from universe.csv's cap and today's price \u2014 the level is unchanged, but past sessions still get real weights.",
- "measured": 2397,
+ "measured": 2395,
  "implied": 3,
  "rejected": 0,
  "rejected_names": [],
@@ -489,7 +489,7 @@
    ]
   }
  ],
- "moved_5pct": 1757,
+ "moved_5pct": 1755,
  "biggest": [
   {
    "ticker": "NIQ",
@@ -1940,7 +1940,6 @@
   "MKC": 14.698,
   "MKL": 22.887,
   "MKSI": 21.011,
-  "MKTX": 5.721,
   "MLCO": 2.174,
   "MLI": 14.576,
   "MLKN": 1.623,
@@ -2513,7 +2512,6 @@
   "SIG": 3.519,
   "SIGI": 5.622,
   "SII": 3.005,
-  "SIM": 4.679,
   "SIMO": 9.118,
   "SION": 0.292,
   "SIRI": 9.593,

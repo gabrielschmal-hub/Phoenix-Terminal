@@ -1,11 +1,11 @@
 {
- "asof": "2026-12-28 05:41 UTC",
- "date": "2026-12-28",
+ "asof": "2026-12-29 05:42 UTC",
+ "date": "2026-12-29",
  "source": "Yahoo option chains; expected move from the ATM straddle mid, IV x S x sqrt(T) when quotes are unusable (method on every row)",
  "note": "Rows carry the spot they were computed against and the earnings date known then. A row is stale by age, and INVALID once earnings have passed or spot has moved far from the quote \u2014 the app decides which.",
  "tier_a": 160,
  "tier_b_refreshed": false,
- "ticker_count": 1004,
+ "ticker_count": 1009,
  "tickers": {
   "GOOG": {
    "asof": "2026-12-25",
@@ -33,7 +33,7 @@
    "next_earnings": "2027-02-03",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "BETA": {
    "asof": "2026-12-25",
@@ -61,7 +61,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "EPD": {
    "asof": "2026-12-25",
@@ -89,7 +89,7 @@
    "next_earnings": "2027-02-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MNST": {
    "asof": "2026-12-25",
@@ -117,7 +117,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "IBM": {
    "asof": "2026-12-25",
@@ -145,7 +145,7 @@
    "next_earnings": "2027-01-26",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "IONQ": {
    "asof": "2026-12-25",
@@ -173,7 +173,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "TENB": {
    "asof": "2026-12-25",
@@ -205,7 +205,7 @@
     "pct": 23.58
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "TXG": {
    "asof": "2026-12-25",
@@ -237,7 +237,7 @@
     "pct": 27.68
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CVS": {
    "asof": "2026-12-25",
@@ -265,7 +265,7 @@
    "next_earnings": "2027-02-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SLS": {
    "asof": "2026-12-25",
@@ -293,7 +293,7 @@
    "next_earnings": "2027-03-17",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "INFQ": {
    "asof": "2026-12-25",
@@ -321,7 +321,7 @@
    "next_earnings": "2027-03-29",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SVM": {
    "asof": "2026-12-25",
@@ -353,7 +353,7 @@
     "pct": 21.72
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MDA": {
    "asof": "2026-12-25",
@@ -381,7 +381,7 @@
    "next_earnings": "2027-03-03",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "TSM": {
    "asof": "2026-12-25",
@@ -413,7 +413,7 @@
     "pct": 7.5
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "TEN": {
    "asof": "2026-11-01",
@@ -502,7 +502,8 @@
    "stop_floor_pct": 3.24,
    "next_earnings": "2027-02-25",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "PHVS": {
    "asof": "2026-09-23",
@@ -532,7 +533,7 @@
    "quality": "quoted"
   },
   "STEL": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -606,7 +607,7 @@
    "next_earnings": "2027-02-26",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ECO": {
    "asof": "2026-12-25",
@@ -638,7 +639,7 @@
     "pct": 14.23
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CMBT": {
    "asof": "2026-12-25",
@@ -666,7 +667,7 @@
    "next_earnings": "2027-02-25",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PLSE": {
    "asof": "2026-12-18",
@@ -725,7 +726,7 @@
     "pct": 31.0
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AYA": {
    "asof": "2026-10-02",
@@ -943,7 +944,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CLMT": {
    "asof": "2026-10-21",
@@ -1089,7 +1090,7 @@
    "next_earnings": "2027-02-25",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DK": {
    "asof": "2026-10-24",
@@ -1154,7 +1155,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DAC": {
    "asof": "2026-11-01",
@@ -1360,7 +1361,7 @@
    "quality": "quoted"
   },
   "MGRT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -1391,7 +1392,7 @@
    "next_earnings": "2027-03-29",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "IOVA": {
    "asof": "2026-10-29",
@@ -1606,7 +1607,7 @@
     "pct": 16.91
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ATAI": {
    "asof": "2026-10-11",
@@ -1760,7 +1761,7 @@
    "next_earnings": "2027-03-19",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PNTG": {
    "asof": "2026-11-06",
@@ -2370,7 +2371,7 @@
    "next_earnings": "2027-02-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FMBL": {
    "asof": "2026-10-01",
@@ -2521,7 +2522,7 @@
    "next_earnings": "2027-02-25",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DAR": {
    "asof": "2026-09-21",
@@ -2717,7 +2718,7 @@
    "next_earnings": "2027-02-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CVI": {
    "asof": "2026-10-20",
@@ -2882,7 +2883,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SCSC": {
    "asof": "2026-10-14",
@@ -3255,10 +3256,10 @@
    "quality": "quoted"
   },
   "CNTA": {
-   "asof": "2026-12-25",
+   "asof": "2026-12-29",
    "tier": "A",
-   "coverage": "no_chain",
-   "spot": null
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "CRGY": {
    "asof": "2026-11-01",
@@ -3620,7 +3621,7 @@
     "pct": 21.9
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FTI": {
    "asof": "2026-09-16",
@@ -3706,7 +3707,7 @@
    "next_earnings": "2027-03-10",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "BTE": {
    "asof": "2026-11-01",
@@ -4064,7 +4065,8 @@
    "stop_floor_pct": 4.48,
    "next_earnings": "2027-02-03",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "ABCL": {
    "asof": "2026-12-23",
@@ -4205,7 +4207,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "RAMP": {
    "asof": "2026-12-23",
@@ -4356,7 +4358,7 @@
     "pct": 22.07
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AAMI": {
    "asof": "2026-11-16",
@@ -4691,7 +4693,7 @@
    "next_earnings": "2027-01-20",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "NVDA": {
    "asof": "2026-12-25",
@@ -4719,7 +4721,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DBX": {
    "asof": "2026-12-18",
@@ -4933,7 +4935,7 @@
    "next_earnings": "2027-02-03",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "RCAT": {
    "asof": "2026-12-25",
@@ -4961,7 +4963,7 @@
    "next_earnings": "2027-03-17",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "BAC": {
    "asof": "2026-12-25",
@@ -4993,7 +4995,7 @@
     "pct": 6.06
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FTNT": {
    "asof": "2026-12-25",
@@ -5021,7 +5023,7 @@
    "next_earnings": "2027-02-03",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SFL": {
    "asof": "2026-11-01",
@@ -5253,7 +5255,7 @@
    "next_earnings": "2027-03-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "GE": {
    "asof": "2026-12-25",
@@ -5281,7 +5283,7 @@
    "next_earnings": "2027-01-20",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ORCL": {
    "asof": "2026-12-25",
@@ -5309,7 +5311,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SNOW": {
    "asof": "2026-12-25",
@@ -5337,7 +5339,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "WBD": {
    "asof": "2026-10-07",
@@ -5877,7 +5879,7 @@
     "pct": 10.27
    },
    "quality": "quoted",
-   "refresh_failed": "2026-11-21"
+   "refresh_failed": "2026-12-29"
   },
   "NBIS": {
    "asof": "2026-10-08",
@@ -6228,7 +6230,7 @@
    "next_earnings": "2027-03-15",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PLTR": {
    "asof": "2026-12-25",
@@ -6256,7 +6258,7 @@
    "next_earnings": "2027-02-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AAPL": {
    "asof": "2026-12-25",
@@ -6284,7 +6286,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DELL": {
    "asof": "2026-11-15",
@@ -6548,7 +6550,8 @@
    "stop_floor_pct": 2.97,
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "NHC": {
    "asof": "2026-10-24",
@@ -6743,7 +6746,7 @@
     "pct": 16.0
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DBRG": {
    "asof": "2026-12-23",
@@ -6922,7 +6925,7 @@
     "pct": 16.43
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "STX": {
    "asof": "2026-11-15",
@@ -7009,7 +7012,7 @@
    "next_earnings": "2027-04-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "GRMN": {
    "asof": "2026-12-25",
@@ -7041,7 +7044,7 @@
     "pct": 10.87
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DRH": {
    "asof": "2026-12-18",
@@ -7245,7 +7248,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ZIM": {
    "asof": "2026-12-24",
@@ -7272,7 +7275,8 @@
    "stop_floor_pct": 1.86,
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "BIIB": {
    "asof": "2026-12-25",
@@ -7300,7 +7304,7 @@
    "next_earnings": "2027-02-04",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "NDSN": {
    "asof": "2026-12-23",
@@ -7448,7 +7452,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "IMAX": {
    "asof": "2026-09-29",
@@ -7562,7 +7566,7 @@
    "next_earnings": "2027-03-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "LIND": {
    "asof": "2026-12-25",
@@ -7590,7 +7594,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MRVL": {
    "asof": "2026-11-15",
@@ -8191,7 +8195,7 @@
    "next_earnings": "2027-02-09",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PENG": {
    "asof": "2026-10-14",
@@ -8449,7 +8453,7 @@
    "next_earnings": "2027-02-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "GKOS": {
    "asof": "2026-12-25",
@@ -8477,7 +8481,7 @@
    "next_earnings": "2027-02-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ELPC": {
    "asof": "2026-10-24",
@@ -8486,7 +8490,7 @@
    "spot": 13.90999984741211
   },
   "GIC": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -8575,7 +8579,8 @@
     "dte": 56,
     "pct": 4.59
    },
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "DAO": {
    "asof": "2026-11-18",
@@ -8637,7 +8642,7 @@
    "next_earnings": "2027-02-10",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ABT": {
    "asof": "2026-11-15",
@@ -8948,7 +8953,7 @@
    "next_earnings": "2027-02-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-11-21"
+   "refresh_failed": "2026-12-29"
   },
   "AMCR": {
    "asof": "2026-11-15",
@@ -9032,7 +9037,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AOS": {
    "asof": "2026-11-15",
@@ -9571,7 +9576,8 @@
    "stop_floor_pct": 2.54,
    "next_earnings": "2027-02-01",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "BRK-B": {
    "asof": "2026-11-23",
@@ -9802,7 +9808,7 @@
     "pct": 15.61
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CEG": {
    "asof": "2026-11-15",
@@ -10354,7 +10360,7 @@
    "next_earnings": "2027-03-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CTSH": {
    "asof": "2026-11-15",
@@ -10561,7 +10567,7 @@
     "pct": 8.07
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DHI": {
    "asof": "2026-11-15",
@@ -10645,7 +10651,7 @@
    "next_earnings": "2027-02-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "DOC": {
    "asof": "2026-11-15",
@@ -12865,7 +12871,7 @@
     "pct": 7.63
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "LHX": {
    "asof": "2026-11-15",
@@ -13200,7 +13206,7 @@
    "next_earnings": "2027-02-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-11-21"
+   "refresh_failed": "2026-12-29"
   },
   "MCO": {
    "asof": "2026-11-15",
@@ -13452,7 +13458,7 @@
    "next_earnings": "2027-02-09",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MTB": {
    "asof": "2026-11-15",
@@ -13564,7 +13570,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "NOC": {
    "asof": "2026-11-15",
@@ -14430,7 +14436,7 @@
    "next_earnings": "2027-01-29",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "RF": {
    "asof": "2026-11-15",
@@ -16030,7 +16036,7 @@
    "next_earnings": "2027-01-28",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-11-21"
+   "refresh_failed": "2026-12-29"
   },
   "WAT": {
    "asof": "2026-11-15",
@@ -16178,7 +16184,7 @@
     "pct": 7.48
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "WFC": {
    "asof": "2026-11-15",
@@ -16468,7 +16474,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ADSK": {
    "asof": "2026-11-15",
@@ -17043,7 +17049,7 @@
    "next_earnings": "2027-02-03",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CARR": {
    "asof": "2026-11-15",
@@ -17159,7 +17165,7 @@
    "next_earnings": "2027-02-05",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CLX": {
    "asof": "2026-11-15",
@@ -17443,7 +17449,7 @@
     "pct": 9.9
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CVNA": {
    "asof": "2026-10-24",
@@ -17735,7 +17741,7 @@
     "pct": 7.98
    },
    "quality": "quoted",
-   "refresh_failed": "2026-11-21"
+   "refresh_failed": "2026-12-29"
   },
   "DTE": {
    "asof": "2026-11-15",
@@ -18105,7 +18111,7 @@
    "next_earnings": "2027-02-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-14"
+   "refresh_failed": "2026-12-29"
   },
   "GLW": {
    "asof": "2026-11-15",
@@ -18161,7 +18167,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "GNRC": {
    "asof": "2026-11-15",
@@ -19010,7 +19016,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MAR": {
    "asof": "2026-12-11",
@@ -20455,7 +20461,7 @@
    "next_earnings": "2027-01-27",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "VEEV": {
    "asof": "2026-11-15",
@@ -20721,7 +20727,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FROG": {
    "asof": "2026-12-25",
@@ -20785,7 +20791,7 @@
     "pct": 20.25
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "LGND": {
    "asof": "2026-12-04",
@@ -21123,7 +21129,8 @@
    "stop_floor_pct": 4.38,
    "next_earnings": "2027-03-03",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "MSM": {
    "asof": "2026-10-22",
@@ -21219,7 +21226,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "EXEL": {
    "asof": "2026-12-23",
@@ -21377,7 +21384,7 @@
     "pct": 19.3
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "RPRX": {
    "asof": "2026-12-16",
@@ -21487,7 +21494,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PK": {
    "asof": "2026-12-16",
@@ -21634,7 +21641,8 @@
     "dte": 58,
     "pct": 10.69
    },
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "CHRD": {
    "asof": "2026-11-01",
@@ -21814,7 +21822,7 @@
     "pct": 17.95
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PAYC": {
    "asof": "2026-12-11",
@@ -22271,7 +22279,7 @@
    "next_earnings": "2027-01-25",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SEZL": {
    "asof": "2026-11-10",
@@ -22367,7 +22375,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SDRL": {
    "asof": "2026-11-01",
@@ -22461,7 +22469,7 @@
     "pct": 17.63
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CATY": {
    "asof": "2026-11-16",
@@ -22570,7 +22578,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MD": {
    "asof": "2026-11-23",
@@ -22684,7 +22692,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "MUR": {
    "asof": "2026-10-30",
@@ -22838,7 +22846,8 @@
     "dte": 10,
     "pct": 14.33
    },
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "LXP": {
    "asof": "2026-12-23",
@@ -23015,7 +23024,7 @@
    "quality": "quoted"
   },
   "PLGO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -23049,7 +23058,8 @@
     "dte": 31,
     "pct": 3.0
    },
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "AMC": {
    "asof": "2026-12-25",
@@ -23077,7 +23087,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "VSXY": {
    "asof": "2026-11-30",
@@ -23148,7 +23158,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AVPT": {
    "asof": "2026-12-25",
@@ -23176,7 +23186,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "WWW": {
    "asof": "2026-12-07",
@@ -23263,7 +23273,7 @@
     "pct": 12.95
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SBH": {
    "asof": "2026-11-20",
@@ -23330,7 +23340,7 @@
    "next_earnings": null,
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FMX": {
    "asof": "2026-11-16",
@@ -23391,7 +23401,7 @@
    "next_earnings": "2027-02-17",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PGNY": {
    "asof": "2026-12-25",
@@ -23419,7 +23429,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "IHG": {
    "asof": "2026-11-25",
@@ -23571,7 +23581,7 @@
    "next_earnings": "2027-03-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ONC": {
    "asof": "2026-12-25",
@@ -23736,7 +23746,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SGRY": {
    "asof": "2026-12-25",
@@ -23764,7 +23774,7 @@
    "next_earnings": "2027-03-01",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "WRBY": {
    "asof": "2026-11-20",
@@ -23907,7 +23917,7 @@
    "next_earnings": "2027-02-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "FA": {
    "asof": "2026-11-10",
@@ -24148,7 +24158,7 @@
    "next_earnings": "2027-02-17",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AZTA": {
    "asof": "2026-12-25",
@@ -24176,7 +24186,7 @@
    "next_earnings": "2027-02-02",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "TDC": {
    "asof": "2026-12-07",
@@ -24291,7 +24301,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SENEA": {
    "asof": "2026-11-16",
@@ -24534,7 +24544,7 @@
     "pct": 18.61
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-14"
+   "refresh_failed": "2026-12-29"
   },
   "RYTM": {
    "asof": "2026-11-20",
@@ -24562,7 +24572,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-11-20"
+   "refresh_failed": "2026-12-29"
   },
   "LUXE": {
    "asof": "2026-12-02",
@@ -24589,7 +24599,8 @@
    "stop_floor_pct": 6.26,
    "next_earnings": "2027-02-08",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "GFF": {
    "asof": "2026-12-07",
@@ -24789,7 +24800,8 @@
    "stop_floor_pct": 3.79,
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "ASH": {
    "asof": "2026-11-19",
@@ -24888,10 +24900,10 @@
    "quality": "quoted"
   },
   "OLPX": {
-   "asof": "2026-12-24",
+   "asof": "2026-12-29",
    "tier": "A",
-   "coverage": "no_chain",
-   "spot": null
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "VIK": {
    "asof": "2026-12-04",
@@ -24928,10 +24940,10 @@
    "refresh_failed": "2026-11-20"
   },
   "JHG": {
-   "asof": "2026-12-24",
+   "asof": "2026-12-29",
    "tier": "A",
-   "coverage": "no_chain",
-   "spot": null
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "GBTG": {
    "asof": "2026-12-23",
@@ -25029,7 +25041,7 @@
     "pct": 13.25
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "HGTY": {
    "asof": "2026-11-27",
@@ -25065,7 +25077,7 @@
    "spot": null
   },
   "EXPO": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -25250,7 +25262,7 @@
    "next_earnings": "2027-03-10",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CHE": {
    "asof": "2026-11-25",
@@ -25332,7 +25344,7 @@
    "next_earnings": "2027-03-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "NTSK": {
    "asof": "2026-12-25",
@@ -25360,7 +25372,7 @@
    "next_earnings": "2027-03-09",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "HLF": {
    "asof": "2026-12-11",
@@ -25415,7 +25427,7 @@
    "next_earnings": "2027-03-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ATEN": {
    "asof": "2026-12-25",
@@ -25447,7 +25459,7 @@
     "pct": 20.52
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ATEX": {
    "asof": "2026-12-25",
@@ -25573,7 +25585,7 @@
    "next_earnings": "2027-02-23",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ARGX": {
    "asof": "2026-12-25",
@@ -25678,7 +25690,7 @@
    "next_earnings": "2027-03-10",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ELAN": {
    "asof": "2026-12-14",
@@ -25733,7 +25745,7 @@
    "next_earnings": "2027-03-08",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AHR": {
    "asof": "2026-12-25",
@@ -25761,7 +25773,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "BAH": {
    "asof": "2026-12-25",
@@ -25793,10 +25805,10 @@
     "pct": 13.86
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "CHT": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -25854,7 +25866,7 @@
    "next_earnings": "2027-02-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "AWR": {
    "asof": "2026-12-25",
@@ -25882,7 +25894,7 @@
    "next_earnings": "2027-02-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ALKS": {
    "asof": "2026-12-25",
@@ -25910,7 +25922,7 @@
    "next_earnings": "2027-02-22",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ALH": {
    "asof": "2026-12-23",
@@ -25969,13 +25981,13 @@
     "pct": 24.49
    },
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "UFPT": {
-   "asof": "2026-12-17",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
-   "reason": "ValueError: cannot convert float NaN to integer"
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "CACI": {
    "asof": "2026-12-25",
@@ -26062,7 +26074,7 @@
    "next_earnings": "2027-02-16",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "PRG": {
    "asof": "2026-12-25",
@@ -26090,7 +26102,7 @@
    "next_earnings": null,
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "ASND": {
    "asof": "2026-12-18",
@@ -26151,7 +26163,7 @@
    "next_earnings": "2027-02-24",
    "em_to_earnings": null,
    "quality": "quoted",
-   "refresh_failed": "2026-12-28"
+   "refresh_failed": "2026-12-29"
   },
   "SYRE": {
    "asof": "2026-12-18",
@@ -26178,7 +26190,8 @@
    "stop_floor_pct": 4.39,
    "next_earnings": "2027-02-17",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "ABM": {
    "asof": "2026-12-21",
@@ -26319,7 +26332,7 @@
    "refresh_failed": "2026-12-28"
   },
   "UI": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -26349,7 +26362,8 @@
    "stop_floor_pct": 2.86,
    "next_earnings": "2027-03-23",
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "NRP": {
    "asof": "2026-12-24",
@@ -26376,7 +26390,8 @@
    "stop_floor_pct": 2.4,
    "next_earnings": null,
    "em_to_earnings": null,
-   "quality": "quoted"
+   "quality": "quoted",
+   "refresh_failed": "2026-12-29"
   },
   "ENSG": {
    "asof": "2026-12-25",
@@ -26407,13 +26422,13 @@
    "refresh_failed": "2026-12-28"
   },
   "EXTR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "INSW": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
@@ -26431,7 +26446,37 @@
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
   },
   "PLMR": {
-   "asof": "2026-12-28",
+   "asof": "2026-12-29",
+   "tier": "A",
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
+  },
+  "DMRA": {
+   "asof": "2026-12-29",
+   "tier": "A",
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
+  },
+  "SONO": {
+   "asof": "2026-12-29",
+   "tier": "A",
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
+  },
+  "MICC": {
+   "asof": "2026-12-29",
+   "tier": "A",
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
+  },
+  "MAAS": {
+   "asof": "2026-12-29",
+   "tier": "A",
+   "coverage": "failed",
+   "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
+  },
+  "EE": {
+   "asof": "2026-12-29",
    "tier": "A",
    "coverage": "failed",
    "reason": "YFRateLimitError: Too Many Requests. Rate limited. Try after a while."
