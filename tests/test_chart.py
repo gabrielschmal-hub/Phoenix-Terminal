@@ -102,3 +102,7 @@ def test_drawings_are_kept_and_no_file_from_a_filing_runs():
     assert "st.measure" not in CHART and "MEM[st.sym]" in CHART
     js = (ROOT / "web/earn.js").read_text()
     assert "script,style" in js and "srcdoc" not in js
+
+
+def test_foreign_currency_and_a_shares_never_show_as_dollars_per_share():
+    assert "/^(20|40)-F/" in FN and '"BRK.B": 1500' in FN

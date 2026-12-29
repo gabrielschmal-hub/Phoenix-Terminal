@@ -62,6 +62,7 @@ export function pickReports(f: { form: string[]; items: string[]; filingDate: st
 }
 const hourNY = (at: string) => { const [h, m] = new Date(at).toLocaleTimeString("en-GB", { timeZone: "America/New_York", hour: "2-digit", minute: "2-digit" }).split(":").map(Number), t = h * 60 + m; return t < 570 ? "bmo" : t >= 960 ? "amc" : ""; };
 type Row = Record<string, unknown>;
+const PER: Record<string, number> = { "BRK.B": 1500, "BRK-B": 1500 };      // Berkshire reports per A share; a B share is 1/1500 of one
 const HOUR = 3600e3, memo = new Map<string, { at: number; v: unknown }>();
 async function keep(key: string, hours: number, make: () => Promise<{ v: unknown; good: boolean }>) {
   const hit = memo.get(key); if (hit && Date.now() - hit.at < hours * HOUR) return hit.v;
@@ -85,6 +86,9 @@ const earn = (sym: string, db: ReturnType<typeof createClient>) => keep("earn " 
     const m = near(4, (x) => String(x.d))(e.date); if (m) { m.eps ??= e.epsActual; m.est ??= e.epsEstimate; m.revE = revE; } else if (!cik || !rows.some((x) => x.acc)) rows.push({ d: e.date, at: 0, when, end: "", acc: "", eps: e.epsActual, est: e.epsEstimate, revE, rev: e.revenueActual });
   }
   rows.sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  // a company that reports abroad (20-F, 40-F) is expected in its own currency, and per ordinary share instead of per US share: no dollar figures from those
+  if (sub?.filings?.recent?.form?.some((f: string) => /^(20|40)-F/.test(f))) for (const x of [next, ...rows]) if (x) { x.eps = x.est = x.revE = x.rev = null; }
+  const per = PER[sym]; if (per) for (const x of [next, ...rows]) if (x) for (const k of ["eps", "est"]) if (typeof x[k] === "number") x[k] = Math.round((x[k] as number) / per * 100) / 100;
   return { v: { asof: new Date().toISOString(), ticker: sym, rows, next, source: "SEC filings; expectations from Finnhub" }, good: rows.length > 0 };
 });
 
@@ -114,7 +118,7 @@ export function pickQuarters(cf: any, years = 7) {
 const facts = (sym: string, db: ReturnType<typeof createClient>) => keep("facts " + sym, 6, async () => {
   const cik = await cikOf(sym, db); if (!cik) return { v: { quarters: [], note: "no SEC number for " + sym }, good: false };
   const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`, { headers: SEC_UA }); if (!r.ok) return { v: { quarters: [], error: "SEC HTTP " + r.status }, good: false };
-  const quarters = pickQuarters(await r.json()); return { v: { ticker: sym, quarters, source: "SEC company facts" }, good: quarters.length > 0 };
+  const quarters = pickQuarters(await r.json()), per = PER[sym]; if (per) for (const q of quarters) if (q.eps != null) q.eps = Math.round(q.eps / per * 100) / 100; return { v: { ticker: sym, quarters, source: "SEC company facts" }, good: quarters.length > 0 };
 });
 /* the press release is the filing's exhibit 99.1; the page builds its own plain text and tables from it */
 export function pickExhibit(index: string) { const L = [...index.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => ({ type: (m[1].match(/>\s*(EX-99[.\d]*)\s*</) || [])[1], href: (m[1].match(/href="(\/Archives\/edgar\/data\/[\w/.-]+\.html?)"/i) || [])[1] })).filter((x) => x.type && x.href); return (L.find((x) => /^EX-99\.0?1$/.test(x.type!)) ?? L[0])?.href ?? null; }
