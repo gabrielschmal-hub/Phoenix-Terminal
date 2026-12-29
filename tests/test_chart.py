@@ -17,13 +17,21 @@ def node(code):
     return json.loads(r.stdout)
 
 
+def edge(call):
+    """The edge function's own helpers, run on their own (no network, no database)."""
+    src = re.sub(r"^import .*$", "", FN, flags=re.M).replace("Deno.serve(", "(()=>{})(")
+    src = "const createClient=()=>({}), Deno={env:{get:()=>''}};" + re.sub(r"^export ", "", src, flags=re.M)
+    out = node('import * as M from "node:module"; const f=M.stripTypeScriptTypes; if(!f) console.log(\'"skip"\'); else '
+               f'console.log(JSON.stringify(new Function(f({json.dumps(src)})+";return {{v:" + {json.dumps(call)} + "}};")()));')
+    if out == "skip":
+        pytest.skip("this node cannot read TypeScript")
+    return out["v"]
+
+
 def pick(filings):
-    """pickReports from the edge function, with its type notes removed."""
-    i = FN.index("export function pickReports"); src = FN[i:FN.index("\n}\n", i) + 2]
-    src = re.sub(r"^export function pickReports\(f: \{.*?\}\) \{", "function pickReports(f) {", src)
-    src = src.replace("const k8: { d: string; at: string }[] = [], per: { end: string; filed: string }[] = [];", "const k8=[], per=[];").replace("const out: { d: string; at: string; end: string }[] = [];", "const out=[];")
     f = {k: [x[n] for x in filings] for n, k in enumerate(("form", "items", "filingDate", "reportDate", "acceptanceDateTime"))}
-    return node("const plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);" + src + f"console.log(JSON.stringify(pickReports({json.dumps(f)})))")
+    f["accessionNumber"] = [f"0000000000-26-{n:06d}" for n in range(len(filings))]
+    return edge(f"pickReports({json.dumps(f)})")
 
 
 def test_earnings_date_is_the_results_filing_of_that_quarter():
@@ -36,6 +44,7 @@ def test_earnings_date_is_the_results_filing_of_that_quarter():
                 ("8-K", "5.02", "2026-06-10", "2026-06-10", "2026-06-10T13:00:00.000Z")])
     assert [x["d"] for x in out][0] == "2026-07-22" and out[0]["end"] == "2026-06-30"
     assert not any(x["d"] == "2026-07-02" for x in out)
+    assert out[0]["acc"].endswith("000003")          # the press release opened later is the one of this filing
 
 
 def test_no_filings_gives_no_dates():
@@ -54,3 +63,42 @@ def test_dark_mode_button_uses_a_colour_that_exists():
     rule = re.search(r"\.sinceOk\{[^}]*\}", PAGE).group(0)
     for v in re.findall(r"var\((--[\w-]+)\)", rule):
         assert re.search(re.escape(v) + r"\s*:", PAGE), v + " is never set"
+
+
+def fact(start, end, val, filed="2026-10-30", form="10-Q"):
+    return {"start": start, "end": end, "val": val, "filed": filed, "form": form}
+
+
+def test_last_quarter_is_the_year_minus_nine_months_and_splits_are_undone():
+    usd = lambda v: {"units": {"USD": v}}
+    cf = {"facts": {"us-gaap": {
+        "Revenues": usd([fact("2025-01-01", "2025-09-30", 300e9), fact("2025-07-01", "2025-09-30", 110e9), fact("2025-01-01", "2025-12-31", 420e9, form="10-K"), fact("2024-01-01", "2024-03-31", 80e9)]),
+        "NetIncomeLoss": usd([fact("2025-07-01", "2025-09-30", 20e9), fact("2024-01-01", "2024-03-31", 10e9)]),
+        "NetCashProvidedByUsedInOperatingActivities": usd([fact("2025-07-01", "2025-09-30", 30e9)]), "PaymentsToAcquirePropertyPlantAndEquipment": usd([fact("2025-07-01", "2025-09-30", 12e9)]),
+        "WeightedAverageNumberOfDilutedSharesOutstanding": {"units": {"shares": [fact("2025-07-01", "2025-09-30", 10e9)]}},
+        "EarningsPerShareDiluted": {"units": {"USD/shares": [fact("2025-07-01", "2025-09-30", 2.0), fact("2024-01-01", "2024-03-31", 10.0)]}}}}}
+    q = {x["end"]: x for x in edge(f"pickQuarters({json.dumps(cf)})")}
+    assert q["2025-12-31"]["rev"] == 120e9
+    assert q["2025-09-30"]["fcf"] == 18e9 and q["2025-09-30"]["eps"] == 2.0
+    assert q["2024-03-31"]["eps"] == 1.0             # $10 a share before a 10 for 1 split
+
+
+def test_the_press_release_is_exhibit_99_1_and_only_from_the_sec():
+    row = lambda t, h: f'<tr><td>1</td><td scope="row">{t}</td><td><a href="{h}">x</a></td><td scope="row">{t}</td></tr>'
+    a = "/Archives/edgar/data/1/2/"
+    assert edge("pickExhibit(" + json.dumps(row("8-K", a + "f.htm") + row("EX-99.2", a + "b.htm") + row("EX-99.1", a + "a.htm")) + ")") == a + "a.htm"
+    assert edge("pickExhibit(" + json.dumps(row("EX-99.1", "https://example.com/a.htm")) + ")") is None
+
+
+def test_reports_join_filings_quarters_and_expectations():
+    js = (ROOT / "web/earn.js").read_text()
+    out = node("globalThis.window={PXChart:{earnMove:()=>-7}};globalThis.document={};" + js + """
+      const R=window.PXEarn.reports({rows:[{d:'2026-10-21',end:'2026-09-30',eps:7.4,est:6.5},{d:'2026-10-21',end:'2026-09-30'},{d:'bad'}],fin:[{q:'2026-09-30',revenue_B:64.6,op_margin:20,net_income_B:9.9,rev_yoy:26.1}],facts:[{end:'2025-09-30',rev:51.2e9},{end:'2026-09-30',rev:64.6e9,eps:3.83}],daily:[{t:0},{t:1}]}); console.log(JSON.stringify(R));""")
+    assert len(out) == 1 and out[0]["x"]["eps"] == 3.83 and out[0]["eps"] == 7.4 and out[0]["move"] == -7
+    assert round(out[0]["yoy"]) == 26 and round(out[0]["x"]["op"] / 1e9, 1) == 12.9
+
+
+def test_drawings_are_kept_and_no_file_from_a_filing_runs():
+    assert "st.measure" not in CHART and "MEM[st.sym]" in CHART
+    js = (ROOT / "web/earn.js").read_text()
+    assert "script,style" in js and "srcdoc" not in js

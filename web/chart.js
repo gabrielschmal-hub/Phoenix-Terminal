@@ -18,10 +18,11 @@ function sma(c,n){const o=new Array(c.length).fill(null);let s=0;for(let i=0;i<c
 function ema(c,n){const o=new Array(c.length).fill(null),k=2/(n+1);let e=null;for(let i=0;i<c.length;i++){if(i===n-1){let s=0;for(let j=0;j<n;j++)s+=c[j];e=s/n;}else if(i>=n)e=c[i]*k+e*(1-k);o[i]=e;}return o;}
 function boll(c,n,m){const mid=sma(c,n),up=[],lo=[];for(let i=0;i<c.length;i++){if(mid[i]==null){up.push(null);lo.push(null);continue;}let v=0;for(let j=i-n+1;j<=i;j++)v+=(c[j]-mid[i])**2;const sd=Math.sqrt(v/n);up.push(mid[i]+m*sd);lo.push(mid[i]-m*sd);}return{mid,up,lo};}
 function rsi(c,n){const o=new Array(c.length).fill(null);let g=0,l=0;for(let i=1;i<c.length;i++){const d=c[i]-c[i-1];if(i<=n){g+=Math.max(d,0);l+=Math.max(-d,0);if(i===n){g/=n;l/=n;o[i]=l===0?100:100-100/(1+g/l);}}else{g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;o[i]=l===0?100:100-100/(1+g/l);}}return o;}
+function macd(c){const a=ema(c,12),b=ema(c,26),m=c.map((_,i)=>a[i]==null||b[i]==null?null:a[i]-b[i]),k=m.findIndex(v=>v!=null),s=new Array(c.length).fill(null);if(k>=0){const e=ema(m.slice(k),9);e.forEach((v,i)=>{s[k+i]=v;});}return{m,s};}
 function vwap(b){const o=[];let pv=0,v=0,day="";for(const x of b){const d=new Date(x.t).toISOString().slice(0,10);if(d!==day){day=d;pv=0;v=0;}const tp=(x.h+x.l+x.c)/3;pv+=tp*(x.v||0);v+=(x.v||0);o.push(v>0?pv/v:null);}return o;}
 function atrWilder(b,n){if(b.length<n+1)return null;let a=0;for(let i=1;i<=n;i++)a+=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a/=n;for(let i=n+1;i<b.length;i++){const tr=Math.max(b[i].h-b[i].l,Math.abs(b[i].h-b[i-1].c),Math.abs(b[i].l-b[i-1].c));a=(a*(n-1)+tr)/n;}return a;}
 
-window.PXIndicators={sma,ema,boll,rsi,vwap,atrWilder};
+window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
 
 window.PXChart=function(wrap){
   const cv=document.createElement("canvas"); cv.className="pxc"; cv.tabIndex=0; cv.setAttribute("aria-label","Price chart");
@@ -31,7 +32,7 @@ window.PXChart=function(wrap){
   const textBox=document.createElement("input"); textBox.type="text"; textBox.placeholder="Note, then Enter"; textBox.enterKeyHint="done";
   textBox.style.cssText="position:absolute;display:none;z-index:3;width:200px;font-size:16px";
   wrap.appendChild(textBox);
-  const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#3B8BFF",drawings:[],sel:-1,pending:null,measure:null,cross:null,full:false,
+  const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#3B8BFF",drawings:[],sel:-1,pending:null,cross:null,cmp:null,sticky:false,full:false,
     gex:null,events:[],
     ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true,opts:true,earn:true},
     magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1,vx:0,anim:null};
@@ -39,20 +40,22 @@ window.PXChart=function(wrap){
   const narrow=()=>st.W<600, lane=()=>st.ind.earn&&st.events.length?24:0;
 
   /* ---------- persistence ---------- */
-  const key=()=>"pxt_draw_"+st.sym;
-  function load(){ try{ st.drawings=JSON.parse(localStorage.getItem(key())||"[]").filter(d=>d&&d.a&&d.type!=="measure"); }catch(e){ st.drawings=[]; } pick(-1); }
-  function save(){ try{ localStorage.setItem(key(),JSON.stringify(st.drawings)); }catch(e){} st.onChange&&st.onChange(); }
+  /* every drawing stays with its stock until it is deleted: on this device, and in memory as well for a browser that refuses to store */
+  const key=()=>"pxt_draw_"+st.sym, MEM=window.__pxDraw=window.__pxDraw||{};
+  function load(){ let a=null; try{ a=JSON.parse(localStorage.getItem(key())||"null"); }catch(e){} st.drawings=(Array.isArray(a)?a:MEM[st.sym]||[]).filter(d=>d&&d.a&&isFinite(d.a.t)); pick(-1); }
+  function save(){ MEM[st.sym]=JSON.parse(JSON.stringify(st.drawings)); try{ localStorage.setItem(key(),JSON.stringify(st.drawings)); }catch(e){} st.onChange&&st.onChange(); }
   function pick(k){ st.sel=k; st.onSelect&&st.onSelect(k>=0?st.drawings[k]:null); }
 
   /* ---------- geometry ---------- */
   const floorY=()=>st.H-TB-lane();
-  const mainH=()=>st.ind.rsi?Math.round(floorY()*0.76):floorY();
+  const panes=()=>["rsi","macd","rel"].filter(k=>st.ind[k]);
+  const mainH=()=>Math.round(floorY()*[1,.77,.64,.54][panes().length]);
   const plotW=()=>Math.max(40,st.W-L.l-L.r);
   const bw=()=>plotW()/st.n;
   const xOf=i=>L.l+(i-st.start+0.5)*bw();
   const iOf=x=>st.start+(x-L.l)/bw()-0.5;
   function avgDt(){ const b=st.bars; if(b.length<2) return DAY; return (b[b.length-1].t-b[0].t)/(b.length-1); }
-  const intra=()=>avgDt()<DAY*0.9;
+  const intra=()=>avgDt()<DAY*0.9, dayKey=t=>new Date(t).toISOString().slice(0,10);
   function tIdx(t){ const b=st.bars; if(!b.length) return 0; if(t<=b[0].t) return (t-b[0].t)/avgDt(); const n=b.length-1; if(t>=b[n].t) return n+(t-b[n].t)/avgDt();
     let lo=0,hi=n; while(hi-lo>1){ const m=(lo+hi)>>1; b[m].t<=t?lo=m:hi=m; } return lo+(t-b[lo].t)/((b[hi].t-b[lo].t)||1); }
   function iTime(i){ const b=st.bars; if(!b.length) return Date.now(); if(i<=0) return b[0].t+i*avgDt(); const n=b.length-1; if(i>=n) return b[n].t+(i-n)*avgDt();
@@ -231,7 +234,6 @@ window.PXChart=function(wrap){
     for(const g of [LL.filter(o=>o.x<=L.l+6),LL.filter(o=>o.x>L.l+6)]) for(const o of spread(g,14,L.t+8,mh-8,46)){ ctx.font="11px "+FONT; const tw=ctx.measureText(o.txt).width+8; ctx.globalAlpha=.82; ctx.fillStyle=C.bg; ctx.fillRect(o.x,o.y-8,tw,15); ctx.globalAlpha=1; ctx.fillStyle=o.c; ctx.fillText(o.txt,o.x+4,o.y+3); }
     // user drawings
     st.drawings.forEach((d,ix)=>drawShape(d,ix===st.sel,C));
-    if(st.measure) drawShape(st.measure,false,C);
     if(st.pending&&(st.pending.b||ONE.includes(st.pending.type))) drawShape(st.pending,true,C,true);
     ctx.restore();
     // the strip under the candles
@@ -249,11 +251,17 @@ window.PXChart=function(wrap){
     for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<15)) ctx.fillText(g.t,X1+6,g.y+4);
     const AX=W-gexW()-1; for(const o of ATs) label(o.txt,AX,o.y,o.bg,"#fff","right");
     drawGexPanel(C);
-    // RSI pane
-    if(st.ind.rsi){ const top=mh+8, bot=fy-4, ry=v=>top+(100-v)/100*(bot-top); line(L.l,px(top-4),X1,px(top-4),C.line,1);
-      for(const v of [30,70]){ line(L.l,ry(v),X1,ry(v),C.line,1,[3,3]); ctx.fillStyle=C.fade; ctx.font="11px "+FONT; ctx.fillText(String(v),X1+6,ry(v)+4); }
-      const r=cached("rsi",()=>rsi(c,14)); ctx.save(); ctx.beginPath(); ctx.rect(L.l,top,X1-L.l,bot-top); ctx.clip(); ctx.beginPath(); let on=false; for(let i=a;i<=z;i++){ if(r[i]==null) continue; const x=xOf(i),y=ry(r[i]); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle="#B07CE8"; ctx.lineWidth=1.4; ctx.stroke(); ctx.restore();
-      const lr=r[CR&&b[CR.k]?CR.k:Math.min(z,b.length-1)]; ctx.fillStyle=C.fade; ctx.fillText("RSI 14  "+fmt(lr,1),L.l+6,top+12); }
+    // RSI, MACD and the comparison with SPY, each in its own strip
+    { const P=panes(), ph=(fy-mh)/Math.max(1,P.length), k0=CR&&b[CR.k]?CR.k:Math.min(z,b.length-1);
+      P.forEach((k,n)=>{ const top=mh+n*ph+20, bot=mh+(n+1)*ph-5, y0=mh+n*ph; line(L.l,px(y0),X1,px(y0),C.line,1); let ttl="", put=[];
+        const plot=(arr,f,col,wd)=>{ ctx.beginPath(); let on=false; for(let i=Math.max(0,a-1);i<=z;i++){ const v=arr[i]; if(v==null||!isFinite(v)){ on=false; continue; } const x=xOf(i), y=f(v); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle=col; ctx.lineWidth=wd||1.5; ctx.lineJoin="round"; ctx.stroke(); };
+        ctx.save(); ctx.beginPath(); ctx.rect(L.l,top-4,X1-L.l,bot-top+8); ctx.clip();
+        if(k==="rsi"){ const r=cached("rsi",()=>rsi(c,14)), ry=v=>top+(90-v)/80*(bot-top); for(const v of [30,70]){ line(L.l,px(ry(v)),X1,px(ry(v)),C.line,1,[3,3]); put.push([ry(v),String(v)]); } plot(r,ry,"#B07CE8"); const v=r[k0]; ttl="RSI 14  "+fmt(v,0)+(v>=70?", stretched up":v<=30?", stretched down":""); }
+        else if(k==="macd"){ const q=cached("macd",()=>macd(c)); let mx=1e-9; for(let i=a;i<=z;i++) for(const v of [q.m[i],q.s[i],q.m[i]==null||q.s[i]==null?null:(q.m[i]-q.s[i])]) if(v!=null) mx=Math.max(mx,Math.abs(v)); const my=v=>(top+bot)/2-v/mx*(bot-top)/2;
+          for(let i=a;i<=z;i++) if(q.s[i]!=null){ const h=q.m[i]-q.s[i]; ctx.globalAlpha=.45; ctx.fillStyle=h>=0?C.up:C.dn; ctx.fillRect(xOf(i)-w*.35,Math.min(my(0),my(h)),Math.max(1,w*.7),Math.max(.6,Math.abs(my(h)-my(0)))); } ctx.globalAlpha=1; line(L.l,px(my(0)),X1,px(my(0)),C.line,1); plot(q.m,my,"#3B8BFF"); plot(q.s,my,"#E08A3C",1.2); put.push([my(0),"0"]);
+          const m=q.m[k0], g=q.s[k0]; ttl="MACD  "+(m==null||g==null?"--":(m>=g?"above":"below")+" its signal line"); }
+        else { const T=st.cmp&&st.cmp.tf===st.tf&&!intra()?st.cmp.by:null; if(!T) ttl=intra()?"Against SPY: 1D and 1W only":"Against SPY: loading"; else { const r=cached("rel"+st.cmp.id,()=>{ let l=null; return b.map(x=>{ const v=T[dayKey(x.t)]; if(v) l=v; return l?x.c/l:null; }); }); let lo=Infinity, hi=-Infinity, f0=null; for(let i=a;i<=z;i++) if(r[i]!=null){ if(f0==null&&xOf(i)>=L.l) f0=r[i]; lo=Math.min(lo,r[i]); hi=Math.max(hi,r[i]); } const s2=(hi-lo)||1, y=v=>bot-(v-lo)/s2*(bot-top), d=r[k0]!=null&&f0?(r[k0]/f0-1)*100:null; if(f0!=null) line(L.l,px(y(f0)),X1,px(y(f0)),C.line,1,[3,3]); plot(r,y,"#3FBFB0",1.7); ttl="Against SPY  "+(d==null?"--":(d>=0?"+":"−")+fmt(Math.abs(d),1)+"%"+(CR?" by this day":" on screen")); } }
+        ctx.restore(); ctx.font="11px "+FONT; ctx.fillStyle=C.fade; for(const [y,t] of put) ctx.fillText(t,X1+6,y+4); ctx.font="500 11px "+FONT; ctx.fillStyle=C.light; ctx.fillText(ttl,L.l+6,y0+14); }); }
     // crosshair: the day on the time axis, the price and its distance from now on the price axis
     if(CR){ const x=xOf(CR.k), y=CR.y; line(px(x),L.t,px(x),H-TB,C.light,1,[4,3]);
       if(y<=mh){ line(L.l,px(y),X1,px(y),C.light,1,[4,3]); const p=pOf(y), d=(p/last.c-1)*100, t1=fmt(p,dec()), t2=`${d>=0?"+":"−"}${fmt(Math.abs(d),1)}%`; ctx.font="600 11.5px "+FONT; const tw=Math.max(ctx.measureText(t1).width+12,L.r-gexW()-2), ty=clamp(y-16,0,mh-32); ctx.fillStyle=C.ink; box(AX-tw,ty,tw,32,6); ctx.fill(); ctx.fillStyle=C.bg; ctx.textAlign="center"; ctx.fillText(t1,AX-tw/2,ty+13); ctx.font="500 10.5px "+FONT; ctx.globalAlpha=.75; ctx.fillText(t2,AX-tw/2,ty+26); ctx.globalAlpha=1; ctx.textAlign="left"; }
@@ -267,22 +275,41 @@ window.PXChart=function(wrap){
     st.onRead({bar:x,prev:k?b[k-1]:null,on:!!CR,intra:intra(),dec:dec()});
     if(CR){ const e=st.events.find(q=>!q.next&&Math.round(evIdx(q))===CR.k)||null; if(e||st._evc){ st._evc=!!e; pickEvent(e); } } }
   function pickEvent(e){ if(st.ev===e) return; st.ev=e; st.onEvent&&st.onEvent(e); draw(); }
-  function drawShape(d,sel,C,ghost){
+  const dateOf=t=>intra()?NY(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}), volT=v=>v>=1e9?fmt(v/1e9,2)+"B":v>=1e6?fmt(v/1e6,0)+"M":v>=1e3?fmt(v/1e3,0)+"K":fmt(v,0);
+  const idxs=d=>{ const N=st.bars.length-1, i=clamp(Math.round(tIdx(d.a.t)),0,N), j=clamp(Math.round(tIdx(d.b.t)),0,N); return [Math.min(i,j),Math.max(i,j)]; };
+  /* the average price paid from one day on: every bar's typical price, weighted by its volume */
+  function avwap(t){ const b=st.bars, out=[]; let pv=0, v=0, s=0, n=0; for(let i=clamp(Math.round(tIdx(t)),0,b.length-1);i<b.length;i++){ const x=b[i], q=(x.h+x.l+x.c)/3; pv+=q*(x.v||0); v+=x.v||0; s+=q; n++; out.push({i,v:v>0?pv/v:s/n}); } return out; }
+  /* the straight line that fits the closes best between two days, and how far they stray from it */
+  function regress(d){ const [i0,i1]=idxs(d), n=i1-i0+1; if(n<3) return null; let sx=0,sy=0,xx=0,xy=0,yy=0; for(let i=i0;i<=i1;i++){ const y=st.bars[i].c; sx+=i; sy+=y; xx+=i*i; xy+=i*y; yy+=y*y; } const m=(n*xy-sx*sy)/((n*xx-sx*sx)||1), k=(sy-m*sx)/n; let e=0; for(let i=i0;i<=i1;i++) e+=(st.bars[i].c-m*i-k)**2; const tot=yy-sy*sy/n; return {i0,i1,m,sd:Math.sqrt(e/n),r2:tot>0?Math.max(0,1-e/tot):0,at:i=>m*i+k}; }
+  /* shares traded at each price between two days */
+  function volRange(d){ const [i0,i1]=idxs(d); if(i1<=i0) return null; let lo=Infinity,hi=-Infinity,tot=0; for(let i=i0;i<=i1;i++){ const x=st.bars[i]; lo=Math.min(lo,x.l); hi=Math.max(hi,x.h); tot+=x.v||0; } if(!tot||hi<=lo) return null; const r=(hi-lo)/26, g=10**Math.floor(Math.log10(r)), step=[1,2,2.5,5,10].map(m=>m*g).find(m=>m>=r)||r, by={}; for(let i=i0;i<=i1;i++){ const x=st.bars[i], a=Math.round(x.l/step), z=Math.round(x.h/step); for(let k=a;k<=z;k++) by[k]=(by[k]||0)+(x.v||0)/(z-a+1); } const rows=Object.entries(by).map(([k,v])=>[+k,v]), top=rows.reduce((p,q)=>q[1]>p[1]?q:p,rows[0]); return {i0,i1,lo,hi,tot,step,rows,poc:top[0],mx:top[1]}; }
+  /* a channel's second line: where the bars in between reached furthest from the first one, until it is dragged somewhere else */
+  function chW(d){ if(d.w!=null) return d.w; const [i0,i1]=idxs(d), a=tIdx(d.a.t), z=tIdx(d.b.t), at=i=>z===a?d.a.p:d.a.p+(d.b.p-d.a.p)*(i-a)/(z-a); let up=0, dn=0; for(let i=i0;i<=i1;i++){ up=Math.max(up,st.bars[i].h-at(i)); dn=Math.min(dn,st.bars[i].l-at(i)); } return up>=-dn?up:dn; }
+  let H3=null;                                                    // the third handle of the shape being drawn
+  function drawShape(d,sel,C,ghost){ H3=null;
     const col=d.c||st.color, A=d.a&&{x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)}, X1=st.W-L.r, dim="rgba(20,20,22,.78)";
     ctx.globalAlpha=ghost?0.8:1;
-    if(d.type==="hline"){ line(L.l,px(A.y),X1,px(A.y),col,1.6); label(fmt(d.a.p,dec()),X1-4,A.y-11,col,"#fff","right"); }
+    if(d.type==="vline"){ const x=A.x; line(px(x),L.t,px(x),mainH(),col,1.6); label(dateOf(d.a.t),x,L.t+11,col,"#fff","center"); }
+    else if(d.type==="avwap"){ const V=avwap(d.a.t); if(V.length){ ctx.beginPath(); V.forEach((o,i)=>{ const x=xOf(o.i), y=yOf(o.v); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.strokeStyle=col; ctx.lineWidth=2; ctx.lineJoin="round"; ctx.stroke(); A.y=yOf(V[0].v); const e=V[V.length-1], x=Math.min(X1-4,xOf(e.i)); label(`Average price since ${dateOf(d.a.t)}  ${fmt(e.v,dec())}`,x,clamp(yOf(e.v)+(st.bars[st.bars.length-1].c>=e.v?14:-14),L.t+9,mainH()-9),col,"#fff","right"); } }
+    else if(d.type==="brush"){ const P=d.pts||[]; if(P.length>1){ ctx.beginPath(); P.forEach((q,i)=>{ const x=xOf(tIdx(q.t)), y=yOf(q.p); if(!i) ctx.moveTo(x,y); else { const q0=P[i-1], x0=xOf(tIdx(q0.t)), y0=yOf(q0.p); ctx.quadraticCurveTo(x0,y0,(x+x0)/2,(y+y0)/2); } }); ctx.strokeStyle=col; ctx.lineWidth=2.4; ctx.lineCap=ctx.lineJoin="round"; ctx.stroke(); ctx.lineCap="butt"; } }
+    else if(d.type==="arrow"){ if(B){ line(A.x,A.y,B.x,B.y,col,2.2); const g=Math.atan2(B.y-A.y,B.x-A.x); ctx.fillStyle=col; ctx.beginPath(); ctx.moveTo(B.x+Math.cos(g)*3,B.y+Math.sin(g)*3); ctx.lineTo(B.x-13*Math.cos(g-.42),B.y-13*Math.sin(g-.42)); ctx.lineTo(B.x-13*Math.cos(g+.42),B.y-13*Math.sin(g+.42)); ctx.closePath(); ctx.fill(); } }
+    else if(d.type==="channel"&&B){ const w=chW(d), y1=yOf(d.a.p+w), y2=yOf(d.b.p+w); ctx.fillStyle=col; ctx.globalAlpha=.1; ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.lineTo(B.x,y2); ctx.lineTo(A.x,y1); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; line(A.x,A.y,B.x,B.y,col,2); line(A.x,y1,B.x,y2,col,2); line(A.x,(A.y+y1)/2,B.x,(B.y+y2)/2,col,1,[4,4]); H3={x:(A.x+B.x)/2,y:(y1+y2)/2}; }
+    else if(d.type==="regress"&&B){ const g=regress(d); if(g){ const x1=xOf(g.i0), x2=xOf(g.i1), q=k=>[yOf(g.at(g.i0)+k*g.sd),yOf(g.at(g.i1)+k*g.sd)]; const [u1,u2]=q(2), [l1,l2]=q(-2), [m1,m2]=q(0); ctx.fillStyle=col; ctx.globalAlpha=.1; ctx.beginPath(); ctx.moveTo(x1,u1); ctx.lineTo(x2,u2); ctx.lineTo(x2,l2); ctx.lineTo(x1,l1); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1; line(x1,u1,x2,u2,col,1.4); line(x1,l1,x2,l2,col,1.4); line(x1,m1,x2,m2,col,1.8,[5,4]);
+      A.x=x1; A.y=m1; B.x=x2; B.y=m2; const mo=g.m*(30.4*DAY/avgDt())/g.at(g.i1)*100; label(intra()?`${g.m>=0?"Rising":"Falling"}, fits ${Math.round(g.r2*100)}%`:`${mo>=0?"+":"−"}${fmt(Math.abs(mo),1)}% a month, fits ${Math.round(g.r2*100)}%`,(x1+x2)/2,clamp(Math.min(u1,u2)-12,L.t+9,mainH()-9),col,"#fff","center"); } }
+    else if(d.type==="vrange"&&B){ const g=volRange(d); if(g){ const x1=xOf(g.i0-.5), x2=xOf(g.i1+.5), yt=yOf(g.hi), yb=yOf(g.lo); ctx.fillStyle=col; ctx.globalAlpha=.07; ctx.fillRect(x1,yt,x2-x1,yb-yt); const mw=(x2-x1)*.7, hp=Math.max(1.5,Math.abs(yOf(0)-yOf(g.step))*.84); for(const [k,v] of g.rows){ ctx.globalAlpha=k===g.poc?.85:.42; ctx.fillRect(x1,yOf(k*g.step)-hp/2,v/g.mx*mw,hp); } ctx.globalAlpha=1; line(x1,yOf(g.poc*g.step),Math.max(x2,X1),yOf(g.poc*g.step),col,1.4,[5,4]); label(`Most traded ${fmt(g.poc*g.step,dec())}, ${volT(g.tot)} shares`,(x1+x2)/2,clamp(yt-12,L.t+9,mainH()-9),col,"#fff","center"); A.x=x1; B.x=x2; A.y=B.y=(yt+yb)/2; } }
+    else if(d.type==="hline"){ line(L.l,px(A.y),X1,px(A.y),col,1.6); label(fmt(d.a.p,dec()),X1-4,A.y-11,col,"#fff","right"); }
     else if(d.type==="trend"||d.type==="ray"){ if(!B){ctx.globalAlpha=1;return;} let x2=B.x,y2=B.y; if(d.type==="ray"&&B.x!==A.x){ const m=(B.y-A.y)/(B.x-A.x), dir=B.x>A.x?1:-1; x2=dir>0?st.W:0; y2=A.y+m*(x2-A.x); } line(A.x,A.y,x2,y2,col,2); }
     else if(d.type==="rect"&&B){ ctx.fillStyle=col; ctx.globalAlpha=(ghost?0.8:1)*0.15; ctx.fillRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); ctx.globalAlpha=ghost?0.8:1; ctx.strokeStyle=col; ctx.lineWidth=1.4; ctx.strokeRect(Math.min(A.x,B.x),Math.min(A.y,B.y),Math.abs(B.x-A.x),Math.abs(B.y-A.y)); }
     else if(d.type==="fib"&&B){ const x1=Math.min(A.x,B.x), x2=Math.max(A.x,B.x,X1); for(const f of FIB){ const p=d.b.p+(d.a.p-d.b.p)*f, y=yOf(p); line(x1,px(y),x2,px(y),col,1,f===0||f===1?[]:[4,3]); ctx.font="11px "+FONT; ctx.fillStyle=col; ctx.fillText(`${f*100}%  ${fmt(p,dec())}`,Math.max(x1,L.l)+4,y-4); } line(A.x,A.y,B.x,B.y,col,1,[2,3]); }
     else if(d.type==="measure"&&B){ const dp=d.b.p-d.a.p, pc=dp/d.a.p*100, n=Math.round(tIdx(d.b.t)-tIdx(d.a.t)), c2=dp>=0?C.up:C.dn, x0=Math.min(A.x,B.x), y0=Math.min(A.y,B.y), bw_=Math.abs(B.x-A.x), bh=Math.abs(B.y-A.y);
       ctx.fillStyle=c2; ctx.globalAlpha=0.14; ctx.fillRect(x0,y0,bw_,bh); ctx.globalAlpha=1; const mx=x0+bw_/2; line(mx,A.y,mx,B.y,c2,1.4); const h=B.y>A.y?-5:5; if(bh>12){ line(mx-4,B.y+h,mx,B.y,c2,1.4); line(mx+4,B.y+h,mx,B.y,c2,1.4); } line(x0,px(A.y),x0+bw_,px(A.y),c2,1); line(x0,px(B.y),x0+bw_,px(B.y),c2,1);
-      const t1=`${dp>=0?"+":"−"}${fmt(Math.abs(pc),2)}%`, unit=intra()?"bars":avgDt()>3*DAY?"weeks":"trading days", t2=`${dp>=0?"+":"−"}$${fmt(Math.abs(dp),dec())} in ${Math.abs(n)} ${unit}`; ctx.font="500 12px "+FONT; const tw=ctx.measureText(t2).width+20, up=B.y<A.y, ty=clamp(up?B.y-46:B.y+8,L.t+2,mainH()-42), tx=clamp(mx-tw/2,4,X1-tw-4);
-      ctx.fillStyle=c2; box(tx,ty,tw,38,8); ctx.fill(); ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t2,tx+tw/2,ty+31); ctx.font="700 14px "+FONT; ctx.fillText(t1,tx+tw/2,ty+16); ctx.textAlign="left"; }
+      const t1=`${dp>=0?"+":"−"}${fmt(Math.abs(pc),2)}%`, unit=intra()?"bars":avgDt()>3*DAY?"weeks":"trading days", t2=`${dp>=0?"+":"−"}$${fmt(Math.abs(dp),dec())} in ${Math.abs(n)} ${unit}`; ctx.font="500 12px "+FONT; let vt=0; { const [i0,i1]=idxs(d); for(let i=i0;i<=i1;i++) vt+=st.bars[i].v||0; } const h3=vt?15:0, tw=ctx.measureText(t2).width+20, up=B.y<A.y, ty=clamp(up?B.y-46-h3:B.y+8,L.t+2,mainH()-42-h3), tx=clamp(mx-tw/2,4,X1-tw-4);
+      ctx.fillStyle=c2; box(tx,ty,tw,38+h3,8); ctx.fill(); ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t2,tx+tw/2,ty+31); if(vt) ctx.fillText(volT(vt)+" shares traded",tx+tw/2,ty+46); ctx.font="700 14px "+FONT; ctx.fillText(t1,tx+tw/2,ty+16); ctx.textAlign="left"; }
     else if(d.type==="long"&&B){ const e=d.a.p, s=d.b.p, r=e-s, tp=e+2*r, x1=Math.min(A.x,B.x), x2=Math.max(B.x,A.x,x1+90); ctx.globalAlpha=0.16; ctx.fillStyle=C.up; ctx.fillRect(x1,Math.min(yOf(tp),yOf(e)),x2-x1,Math.abs(yOf(e)-yOf(tp))); ctx.fillStyle=C.dn; ctx.fillRect(x1,Math.min(yOf(e),yOf(s)),x2-x1,Math.abs(yOf(s)-yOf(e))); ctx.globalAlpha=1;
       line(x1,yOf(e),x2,yOf(e),C.ink,1.2); line(x1,yOf(s),x2,yOf(s),C.dn,1.4); line(x1,yOf(tp),x2,yOf(tp),C.up,1.4); const o=r>=0?-1:1;
       label(`2R  ${fmt(tp,dec())}  ${r>=0?"+":"−"}${fmt(Math.abs(r*2/e*100),1)}%`,x1+3,yOf(tp)+o*11,dim,"#fff"); label(`${r>=0?"Entry":"Short entry"} ${fmt(e,dec())}`,x1+3,yOf(e)+o*11,dim,"#fff"); label(`Stop ${fmt(s,dec())}  1R ${fmt(Math.abs(r),dec())}`,x1+3,yOf(s)-o*11,dim,"#fff"); }
     else if(d.type==="text"){ if(d.text){ ctx.font="600 13px "+FONT; ctx.fillStyle=col; ctx.fillText(d.text,A.x+7,A.y-6); } ctx.fillStyle=col; ctx.beginPath(); ctx.arc(A.x,A.y,3,0,7); ctx.fill(); }
-    if(sel&&!ghost||ghost&&st.drag){ ctx.fillStyle=C.bg; ctx.strokeStyle=col; ctx.lineWidth=2; for(const P of [d.type==="hline"?{x:L.l+plotW()/2,y:A.y}:A,B]) if(P){ ctx.beginPath(); ctx.arc(P.x,P.y,st.coarse?8:5.5,0,7); ctx.fill(); ctx.stroke(); } }
+    if(sel&&!ghost||ghost&&st.drag){ ctx.fillStyle=C.bg; ctx.strokeStyle=col; ctx.lineWidth=2; for(const P of d.type==="brush"?[]:[d.type==="hline"?{x:L.l+plotW()/2,y:A.y}:d.type==="vline"?{x:A.x,y:L.t+(mainH()-L.t)/2}:A,B,H3]) if(P){ ctx.beginPath(); ctx.arc(P.x,P.y,st.coarse?8:5.5,0,7); ctx.fill(); ctx.stroke(); } }
     ctx.globalAlpha=1;
   }
 
@@ -290,20 +317,26 @@ window.PXChart=function(wrap){
   function segDist(px_,py,x1,y1,x2,y2){ const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy; let t=l?((px_-x1)*dx+(py-y1)*dy)/l:0; t=clamp(t,0,1); return Math.hypot(px_-x1-t*dx,py-y1-t*dy); }
   function hit(x,y,T){ const h=T?24:9, s=T?16:6;
     const order=st.drawings.map((_,k)=>k).reverse(); if(st.sel>=0) order.unshift(st.sel);                     // the selected one first, so its handles are never covered
-    for(const k of order){ const d=st.drawings[k], A={x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)};
-      if(B&&Math.hypot(x-B.x,y-B.y)<h) return {k,h:"b"}; if(d.type!=="hline"&&Math.hypot(x-A.x,y-A.y)<h) return {k,h:"a"};
-      if(d.type==="hline"&&Math.abs(y-A.y)<s&&x<st.W-L.r) return {k,h:"body"};
-      if(d.type==="text"&&x>=A.x-6&&x<=A.x+160&&y>=A.y-24&&y<=A.y+8) return {k,h:"body"};
-      if(B&&(d.type==="trend"||d.type==="ray"||d.type==="fib")&&segDist(x,y,A.x,A.y,B.x,B.y)<s) return {k,h:"body"};
-      if(B&&(d.type==="rect"||d.type==="long")){ const ys=[A.y,B.y].concat(d.type==="long"?[yOf(3*d.a.p-2*d.b.p)]:[]); if(x>=Math.min(A.x,B.x)-4&&x<=Math.max(A.x,B.x,d.type==="long"?Math.min(A.x,B.x)+90:-1e9)+4&&y>=Math.min(...ys)-4&&y<=Math.max(...ys)+4) return {k,h:"body"}; }
+    for(const k of order){ const d=st.drawings[k], A={x:xOf(tIdx(d.a.t)),y:yOf(d.a.p)}, B=d.b&&{x:xOf(tIdx(d.b.t)),y:yOf(d.b.p)}, ty=d.type, near=P=>P&&Math.hypot(x-P.x,y-P.y)<h; let band=null;
+      if(ty==="regress"){ const g=regress(d); if(!g) continue; A.x=xOf(g.i0); A.y=yOf(g.at(g.i0)); B.x=xOf(g.i1); B.y=yOf(g.at(g.i1)); if(x>A.x&&x<B.x) band=Math.abs(y-yOf(g.at(iOf(x))))<=Math.abs(yOf(0)-yOf(2*g.sd))+4; if(tIdx(d.a.t)>tIdx(d.b.t)){ const q={...A}; A.x=B.x; A.y=B.y; B.x=q.x; B.y=q.y; } }
+      if(ty==="vrange"){ const g=volRange(d); if(!g) continue; const m=(yOf(g.hi)+yOf(g.lo))/2, f=tIdx(d.a.t)<=tIdx(d.b.t); A.x=xOf(f?g.i0-.5:g.i1+.5); B.x=xOf(f?g.i1+.5:g.i0-.5); A.y=B.y=m; band=x>Math.min(A.x,B.x)&&x<Math.max(A.x,B.x)&&y>yOf(g.hi)-4&&y<yOf(g.lo)+4; }
+      if(ty==="avwap"){ const V=avwap(d.a.t); if(!V.length) continue; A.y=yOf(V[0].v); const o=V[Math.round(iOf(x))-V[0].i]; band=!!o&&Math.abs(y-yOf(o.v))<s; }
+      if(ty==="brush"){ const P=(d.pts||[]).map(q=>[xOf(tIdx(q.t)),yOf(q.p)]); if(P.some((q,i)=>i&&segDist(x,y,P[i-1][0],P[i-1][1],q[0],q[1])<s)) return {k,h:"body"}; continue; }
+      if(ty==="channel"){ const w=chW(d), w0=yOf(d.a.p+w)-A.y; if(near({x:(A.x+B.x)/2,y:(A.y+B.y)/2+w0})) return {k,h:"c"}; if(!near(A)&&!near(B)&&x>=Math.min(A.x,B.x)&&x<=Math.max(A.x,B.x)){ const m=A.y+(B.y-A.y)*(x-A.x)/((B.x-A.x)||1); band=y>=Math.min(m,m+w0)-s/2&&y<=Math.max(m,m+w0)+s/2; } }
+      if(near(B)) return {k,h:"b"}; if(ty!=="hline"&&ty!=="vline"&&near(A)) return {k,h:"a"};
+      if(band) return {k,h:"body",area:ty!=="avwap"};
+      if(ty==="hline"&&Math.abs(y-A.y)<s&&x<st.W-L.r) return {k,h:"body"}; if(ty==="vline"&&Math.abs(x-A.x)<s&&y<mainH()) return {k,h:"body"};
+      if(ty==="text"&&x>=A.x-6&&x<=A.x+160&&y>=A.y-24&&y<=A.y+8) return {k,h:"body"};
+      if(B&&["trend","ray","fib","arrow"].includes(ty)&&segDist(x,y,A.x,A.y,B.x,B.y)<s) return {k,h:"body"};
+      if(B&&["rect","long","measure"].includes(ty)){ const ys=[A.y,B.y].concat(ty==="long"?[yOf(3*d.a.p-2*d.b.p)]:[]); if(x>=Math.min(A.x,B.x)-4&&x<=Math.max(A.x,B.x,ty==="long"?Math.min(A.x,B.x)+90:-1e9)+4&&y>=Math.min(...ys)-4&&y<=Math.max(...ys)+4) return {k,h:"body",area:true}; }
     }
     return null; }
 
   /* ---------- interaction ---------- */
   const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left,y:e.clientY-r.top}; };
   const ptAt=(x,y)=>snap(iOf(x),pOf(y));
-  const ONE=["hline","text"], HINT={trend:"Drag from the start of the line to its end",ray:"Drag along the direction of the ray",hline:"Drag to the price, then let go",rect:"Drag from one corner to the other",fib:"Drag from the start of the move to its end",measure:"Drag from one point to another",long:"Drag from the entry to the stop",text:"Tap where the note goes"};
-  function finish(d){ if(d.type==="measure"){ st.measure=d; st.pending=null; setTool("cursor"); return; } st.drawings.push(d); st.pending=null; pick(st.drawings.length-1); save(); if(!st.sticky) setTool("cursor"); draw(); }
+  const ONE=["hline","text","vline","avwap"], HINT={vline:"Drag to the day, then let go",avwap:"Tap the day to start from",brush:"Draw with your finger",arrow:"Drag from the tail to the point",channel:"Drag along one side, the other side fits itself",regress:"Drag across the days to fit a trend through",vrange:"Drag across the days to see the volume at each price",trend:"Drag from the start of the line to its end",ray:"Drag along the direction of the ray",hline:"Drag to the price, then let go",rect:"Drag from one corner to the other",fib:"Drag from the start of the move to its end",measure:"Drag from one point to another",long:"Drag from the entry to the stop",text:"Tap where the note goes"};
+  function finish(d){ st.drawings.push(d); st.pending=null; pick(st.sticky?-1:st.drawings.length-1); save(); if(!st.sticky) setTool("cursor"); draw(); }
   const clearCross=()=>{ if(st.cross){ st.cross=null; touchMode(); draw(); } if(st.ev&&!st._evTap){ st._evc=false; pickEvent(null); } };
   function touchMode(){ cv.style.touchAction=st.full||(st.cross&&st.cross.pin)||st.tool!=="cursor"?"none":"pan-y"; }
   let hold=0, moved=false, P0=null, vs=[], tap={t:0,x:0,y:0};
@@ -318,10 +351,12 @@ window.PXChart=function(wrap){
     if(lane()&&P.y>=floorY()&&P.y<st.H-TB){ st.drag={mode:"lane"}; return; }
     if(P.x>st.W-L.r&&(st.full||!T)){ st.drag={mode:"yscale",y:P.y,R:[...R]}; return; }
     if(P.y>=st.H-TB&&(st.full||!T)){ st.drag={mode:"xscale",x:P.x,n:st.n,end:st.start+st.n}; return; }
-    st.measure=null;
+    if(st.tool==="brush"){ const pt={t:iTime(iOf(P.x)),p:pOf(P.y)}; st.pending={type:"brush",a:pt,b:pt,pts:[pt],c:st.color}; st.drag={mode:"draw"}; draw(); return; }
     if(st.tool!=="cursor"){ const pt=ptAt(P.x,P.y); if(st.pending&&st.pending.wait){ st.pending.b=pt; st.pending.wait=false; st.drag={mode:"draw",second:true}; } else { st.pending={type:st.tool,a:pt,c:st.color}; st.drag={mode:"draw"}; } draw(); return; }
-    if(st.full||!T){ const h=hit(P.x,P.y,T); if(h){ pick(h.k); const d=st.drawings[h.k]; st.drag={mode:h.h,k:h.k,x:P.x,y:P.y,orig:JSON.parse(JSON.stringify(d))}; st.cross=null; draw(); return; } }
-    if(st.sel>=0) pick(-1);
+    st._tapHit=null;
+    if(st.full||!T){ const h=hit(P.x,P.y,T); if(h&&h.h==="body"&&st.sel!==h.k&&(T||h.area)){ st._tapHit=h.k; }                 // a tap selects it, a drag still moves the chart
+      else if(h){ pick(h.k); const d=st.drawings[h.k]; st.drag={mode:h.h,k:h.k,x:P.x,y:P.y,orig:JSON.parse(JSON.stringify(d))}; st.cross=null; draw(); return; } }
+    if(st.sel>=0&&st._tapHit==null) pick(-1);
     if(T&&st.cross&&st.cross.pin){ st.drag={mode:"cross",x:P.x,y:P.y,cx:st.cross.x,cy:st.cross.y}; return; }
     st.drag={mode:"pan",x:P.x,y:P.y,start:st.start,R:[...R]};
     if(T) hold=setTimeout(()=>{ if(!moved&&st.drag&&st.drag.mode==="pan"){ showCross(P.x,P.y); st.drag={mode:"cross",x:P.x,y:P.y,cx:P.x,cy:P.y,held:true}; } },240);
@@ -341,9 +376,9 @@ window.PXChart=function(wrap){
       st.cross.x=x; st.cross.y=clamp(g.cy+(P.y-g.y),L.t,mainH()); }
     else if(g.mode==="yscale"){ st.yMode="manual"; const f=Math.exp((P.y-g.y)/180), mid=(g.R[0]+g.R[1])/2, half=(g.R[1]-g.R[0])/2*f; st.yLo=mid-half; st.yHi=mid+half; st.onScale&&st.onScale(true); }
     else if(g.mode==="xscale"){ st.n=lim(g.n*Math.exp((P.x-g.x)/200)); st.start=g.end-st.n; }
-    else if(g.mode==="draw"){ const q=st.pending; if(q){ const pt=ptAt(P.x,P.y); if(ONE.includes(q.type)) q.a=pt; else q.b=pt; } }
+    else if(g.mode==="draw"){ const q=st.pending; if(q&&q.type==="brush"){ const l=q._xy||P0; if(Math.hypot(P.x-l.x,P.y-l.y)>=4){ q._xy=P; q.b={t:iTime(iOf(P.x)),p:pOf(P.y)}; q.pts.push(q.b); } } else if(q){ const pt=ptAt(P.x,P.y); if(ONE.includes(q.type)) q.a=pt; else q.b=pt; } }
     else if(g.mode!=="lane"){ const d=st.drawings[g.k], o=g.orig, dx=iOf(P.x)-iOf(g.x), dp=pOf(P.y)-pOf(g.y), mv=(p)=>({t:iTime(tIdx(p.t)+dx),p:p.p+dp});
-      if(g.mode==="a"||g.mode==="b"){ const q=mv(o[g.mode]); d[g.mode]=snap(tIdx(q.t),q.p); } else { d.a=mv(o.a); if(o.b) d.b=mv(o.b); } }
+      if(g.mode==="a"||g.mode==="b"){ if(d.type==="channel"&&d.w==null) d.w=chW(d); const q=mv(o[g.mode]); d[g.mode]=snap(tIdx(q.t),q.p); } else if(g.mode==="c"){ const a=tIdx(d.a.t), z=tIdx(d.b.t), m=(d.a.p+d.b.p)/2; d.w=pOf(P.y)-m; } else { d.a=mv(o.a); if(o.b) d.b=mv(o.b); if(o.pts) d.pts=o.pts.map(mv); } }
     draw();
   });
   function up(e){
@@ -351,12 +386,13 @@ window.PXChart=function(wrap){
     if(st.pinch){ if(st.pointers.size<2){ st.pinch=null; const r=[...st.pointers.values()][0]; if(r){ st.drag={mode:"pan",x:r.x,y:r.y,start:st.start,R:[...R]}; vs=[[e.timeStamp,r.x]]; } } draw(); return; }
     st.drag=null; if(!g){ draw(); return; }
     if(g.mode==="lane"){ if(!moved){ const es=evLayout(), o=es.map(q=>({q,d:q.pill?(P.x>=q.x-50?0:99):Math.abs(q.x-P.x)})).sort((a,b)=>a.d-b.d)[0]; st._evTap=true; pickEvent(o&&o.d<24&&st.ev!==o.q.e?o.q.e:null); if(st.ev&&o.q.pill){ const i=evIdx(st.ev), s=Math.min(i-st.n*0.88,span()[1]); if(s>st.start) glide(st.n,s,420); } st.cross=null; touchMode(); st._evTap=!!st.ev; } }
-    else if(g.mode==="draw"){ const q=st.pending; if(q){ if(q.type==="text"){ st.pending=null; showText(P,q.a); } else if(ONE.includes(q.type)) finish(q); else { const far=q.b&&Math.hypot(xOf(tIdx(q.a.t))-xOf(tIdx(q.b.t)),yOf(q.a.p)-yOf(q.b.p))>12; if(far) finish({type:q.type,a:q.a,b:q.b,c:q.c}); else { q.b=null; q.wait=true; } } } }
+    else if(g.mode==="draw"){ const q=st.pending; if(q){ if(q.type==="brush"){ st.pending=null; if(q.pts.length>2){ const n=Math.ceil(q.pts.length/160); finish({type:"brush",a:q.a,b:q.b,pts:q.pts.filter((_,i)=>i%n===0||i===q.pts.length-1),c:q.c}); } } else if(q.type==="text"){ st.pending=null; showText(P,q.a); } else if(ONE.includes(q.type)) finish(q); else { const far=q.b&&Math.hypot(xOf(tIdx(q.a.t))-xOf(tIdx(q.b.t)),yOf(q.a.p)-yOf(q.b.p))>12; if(far) finish(q.type==="channel"?{type:q.type,a:q.a,b:q.b,w:chW(q),c:q.c}:{type:q.type,a:q.a,b:q.b,c:q.c}); else { q.b=null; q.wait=true; } } } }
     else if(g.mode==="pan"){ const quick=!moved&&e.timeStamp-P0.t<320;
-      if(quick&&T){ const dbl=e.timeStamp-tap.t<320&&Math.hypot(P.x-tap.x,P.y-tap.y)<36; tap={t:dbl?0:e.timeStamp,x:P.x,y:P.y}; if(dbl){ clearCross(); fit(true); } else if(P.y<floorY()&&P.x<st.W-L.r) { st._evTap=false; showCross(P.x,P.y); } }
+      if(quick&&T){ const dbl=e.timeStamp-tap.t<320&&Math.hypot(P.x-tap.x,P.y-tap.y)<36; tap={t:dbl?0:e.timeStamp,x:P.x,y:P.y}; if(dbl){ clearCross(); fit(true); } else if(st._tapHit!=null){ pick(st._tapHit); clearCross(); } else if(P.y<floorY()&&P.x<st.W-L.r) { st._evTap=false; showCross(P.x,P.y); } }
+      else if(quick&&st._tapHit!=null) pick(st._tapHit);
       else if(moved&&vs.length>1){ const [t0,x0]=vs[0], [t1,x1]=vs[vs.length-1], v=(x1-x0)/Math.max(1,t1-t0); if(e.timeStamp-t1<60&&Math.abs(v)>0.12) st.vx=clamp(v,-4,4); } }
     else if(g.mode==="cross"){ if(!moved&&!g.held){ const dbl=e.timeStamp-tap.t<320; tap={t:0,x:0,y:0}; clearCross(); if(dbl) fit(true); } }
-    else if(["a","b","body"].includes(g.mode)&&moved) save();
+    else if(["a","b","c","body"].includes(g.mode)&&moved) save();
     draw(); }
   cv.addEventListener("pointerup",up);
   cv.addEventListener("pointercancel",e=>{ st.pointers.delete(e.pointerId); clearTimeout(hold); if(st.pointers.size<2) st.pinch=null; if(st.drag&&st.drag.mode==="draw") st.pending=null; st.drag=null; draw(); });
@@ -385,24 +421,26 @@ window.PXChart=function(wrap){
   function resize(){ const r=wrap.getBoundingClientRect(); if(!r.width||!r.height){ st.W=st.H=0; return; } const n0=st.W; st.W=r.width; st.H=r.height; st.dpr=Math.min(3,window.devicePixelRatio||1); cv.width=Math.round(st.W*st.dpr); cv.height=Math.round(st.H*st.dpr); axisW();
     if(st.bars.length&&(!n0||Math.abs(n0-st.W)>40)&&st._home) { const h=home(); st.n=h.n; st.start=h.start; } ySnap=true; if(raf){ cancelAnimationFrame(raf); raf=0; } frame(performance.now()); }
   const ro=new ResizeObserver(resize); ro.observe(wrap);
-  function setTool(t){ st.tool=t; if(t!==(st.pending&&st.pending.type)) st.pending=null; if(t!=="cursor"){ st.cross=null; st.measure=null; pick(-1); } touchMode(); cv.style.cursor=t==="cursor"?"crosshair":"copy"; st.onTool&&st.onTool(t,HINT[t]||""); draw(); }
+  function setTool(t){ st.tool=t; if(t!==(st.pending&&st.pending.type)) st.pending=null; if(t!=="cursor"){ st.cross=null; pick(-1); } touchMode(); cv.style.cursor=t==="cursor"?"crosshair":"copy"; st.onTool&&st.onTool(t,HINT[t]||""); draw(); }
   const atHome=()=>st.bars.length&&st.start+st.n>=st.bars.length-1;
 
   return {
     /* new prices for the same chart keep the view where it is; a new stock or time frame opens at the default view */
-    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.measure=null; touchMode(); if(!same) pickEvent(null); }
+    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.pending=null; touchMode(); if(!same) pickEvent(null); }
       axisW(); if(same){ if(end&&!st.drag&&!st.pinch) st.start+=st.bars.length-n0; draw(); return; } st.cross=null; fit(); st._home=true; if(!st.W) resize(); },
     setMsg(m){ st.msg=m; st.bars=[]; st.cross=null; draw(); },
     setLevels(lv){ st.levels=lv||[]; draw(); }, setGex(g){ const k=g?JSON.stringify([g.label,g.mode,g.rows.length,g.total,g.spot,g.flip,g.regime]):""; if(k===st._gexKey) return; st._gexKey=k; st.gex=g; axisW(); draw(); },
     setOpts(o){ const k=JSON.stringify(o||[]); if(k===st._optKey) return; st._optKey=k; st.opts=o||[]; if(atHome()) fit(); else draw(); }, setZones(z){ st.zones=z||[]; draw(); }, setMarks(m){ st.marks=m||[]; draw(); },
     /* earnings: [{t, d, when, next, move, ...}] oldest first; move = the stock's day after the report, in % */
-    setEvents(ev){ const k=JSON.stringify(ev||[]); if(k===st._evKey) return; const near=atHome()&&!st.drag; st._evKey=k; st.events=ev||[]; pickEvent(null); if(near&&st.bars.length) fit(); else draw(); }, events:()=>st.events,
-    setInd(k,v){ st.ind[k]=v; if(k==="gexbars") axisW(); if(k==="opts"&&atHome()) fit(); else draw(); }, ind:()=>({...st.ind}),
-    setFull(v){ st.full=!!v; if(!v){ if(st.tool!=="cursor") setTool("cursor"); pick(-1); st.measure=null; auto(); } touchMode(); }, auto,
+    setEvents(ev){ const k=JSON.stringify(ev||[]); if(k===st._evKey) return; const near=atHome()&&!st.drag; const was=st.ev&&(ev||[]).find(e=>e.d===st.ev.d&&!e.next===!st.ev.next); st._evKey=k; st.events=ev||[]; pickEvent(was||null); if(near&&st.bars.length) fit(); else draw(); }, events:()=>st.events,
+    setInd(k,v){ st.ind[k]=v; if(k==="gexbars") axisW(); if(["rsi","macd","rel"].includes(k)) ySnap=true; if(k==="opts"&&atHome()) fit(); else draw(); }, ind:()=>({...st.ind}),
+    setFull(v){ st.full=!!v; if(!v){ if(st.tool!=="cursor") setTool("cursor"); pick(-1); auto(); } touchMode(); draw(); }, auto,
+    /* closes of SPY for the comparison strip: {tf, id, by:{day: close}} */
+    setCompare(c){ st.cmp=c; draw(); }, compare:()=>st.cmp,
     setTool, tool:()=>st.tool, setColor(c){ st.color=c; if(st.sel>=0){ st.drawings[st.sel].c=c; save(); draw(); } },
     setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; }, deselect(){ pick(-1); draw(); },
-    deleteSelected:remove, clearDrawings(){ st.drawings=[]; pick(-1); st.measure=null; save(); draw(); }, count:()=>st.drawings.length,
-    undo(){ if(st.measure){ st.measure=null; draw(); } else if(st.drawings.length){ st.drawings.pop(); pick(-1); save(); draw(); } },
+    deleteSelected:remove, clearDrawings(){ st.drawings=[]; pick(-1); save(); draw(); }, count:()=>st.drawings.length,
+    undo(){ if(st.drawings.length){ st.drawings.pop(); pick(-1); save(); draw(); } },
     crossOff:clearCross, closeEvent(){ st._evTap=false; st._evc=false; pickEvent(null); },
     fit(){ fit(true); }, redraw(){ st._C=null; draw(); }, resize, onTool(f){ st.onTool=f; }, onChange(f){ st.onChange=f; }, onRead(f){ st.onRead=f; st._rk=null; }, onEvent(f){ st.onEvent=f; }, onSelect(f){ st.onSelect=f; }, onScale(f){ st.onScale=f; },
     zoom(f){ zoomTo(st.n*f,st.W/2,true); }, _st:st, _geo:{xOf,yOf,iOf,pOf,mainH,floorY,evLayout,R:()=>R}
@@ -414,15 +452,19 @@ window.PXChart.earnMove=function(daily,e){ if(!daily||daily.length<3) return nul
   if(e.when==="bmo"||!on) { const p=daily[k-1]; return p?(daily[k].c/p.c-1)*100:null; } const q=daily[k+1]; return q?(q.c/daily[k].c-1)*100:null; };
 
 /* ================= the chart's controls: the price line on top, the settings sheet, full screen with its drawing dock, the earnings card =================
-   o: {chart, box, groups:[[title,[[key,label,note]]]], state:{key:bool}, extra: HTML for the bottom of the sheet, head:()=>HTML of the title in full screen} */
+   o: {chart, box, groups:[[title,[[key,label,note]]]], state:{key:bool}, extra: HTML for the bottom of the sheet, head:()=>HTML of the title in full screen,
+       tickers:()=>[{t,pct}], sym:()=>ticker, go:t=>open that stock, report:e=>open the full earnings report} */
 window.PXChartUI=function(o){
   const chart=o.chart, box=o.box, q=s=>box.querySelector(s), wrap=q(".cwrap"), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const svg=(d,x)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${x||""}</svg>`, dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.9"/>`;
   const IC={cursor:svg('<path d="M12 3v18M3 12h18M12 3l-2.4 2.6M12 3l2.4 2.6M12 21l-2.4-2.6M12 21l2.4-2.6M3 12l2.6-2.4M3 12l2.6 2.4M21 12l-2.6-2.4M21 12l-2.6 2.4"/>'),measure:svg('<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M12 16.5v-9M9 10.2l3-3 3 3"/>'),
     trend:svg('<path d="M6.4 17.6L17.6 6.4"/>',dot(5,19)+dot(19,5)),ray:svg('<path d="M6.4 17.7L21 4.5"/>',dot(5,19)+dot(12.4,12.2)),hline:svg('<path d="M3 12h7M14 12h7"/>',dot(12,12)),rect:svg('<rect x="5" y="7" width="14" height="10" rx="1"/>',dot(5,17)+dot(19,7)),
     fib:svg('<path d="M4 5h16M4 10h16M4 14h16M4 19h16"/>'),long:svg('<path d="M4 12h16M4 4.5h16v7.5H4z"/><path d="M4 12h16v6H4z" stroke-dasharray="2.5 2.5"/>'),text:svg('<path d="M5 6V5h14v1M12 5v14M9.5 19h5"/>'),undo:svg('<path d="M8 5L4 9l4 4"/><path d="M4 9h9.5a5.5 5.5 0 010 11H9"/>'),
-    trash:svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5"/>'),magnet:svg('<path d="M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4"/>'),reset:svg('<path d="M4 12a8 8 0 108-8 8.6 8.6 0 00-6 2.5L4 8.5"/><path d="M4 4v4.5h4.5"/>')};
-  const TOOLS=[["cursor","Move"],["measure","Measure"],["trend","Line"],["hline","Level"],["rect","Zone"],["fib","Fibonacci"],["long","Risk"],["ray","Ray"],["text","Note"]], COLS=["#3B8BFF","#E08A3C","#30B862","#E5483D","#A86BE0","#8E8E93"];
+    arrow:svg('<path d="M5 19L18.5 5.5M10 5.5h8.5V14"/>'),channel:svg('<path d="M4 14L17 4M7 20L20 10"/><path d="M5.5 17L18.5 7" stroke-dasharray="2 3"/>'),regress:svg('<path d="M4 18L20 6"/><path d="M4 13L17 3.5M7 20.5L20 11" stroke-dasharray="2.5 2.5"/>'),avwap:svg('<path d="M5 4v16"/><path d="M5 17c4 0 5-7 9-7 2.5 0 3.5-2 6-4"/>',dot(5,17)),vrange:svg('<path d="M4 4v16M4 6h5M4 10h12M4 14h8M4 18h4"/>'),vline:svg('<path d="M12 3v7M12 14v7"/>',dot(12,12)),brush:svg('<path d="M4 18c3 1 3-9 6-9s1 8 4 8 3-7 6-10"/>'),
+    keep:svg('<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 15v5"/>'),trash:svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5"/>'),magnet:svg('<path d="M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4"/>'),reset:svg('<path d="M4 12a8 8 0 108-8 8.6 8.6 0 00-6 2.5L4 8.5"/><path d="M4 4v4.5h4.5"/>')};
+  const TOOLS=[["cursor","Move"],["measure","Measure"],["trend","Line"],["hline","Level"],["rect","Zone"],["channel","Channel"],["regress","Trend"],["avwap","Avg price"],["vrange","Volume"],["fib","Fibonacci"],["long","Risk"],["arrow","Arrow"],["ray","Ray"],["vline","Day"],["brush","Pen"],["text","Note"]], COLS=["#3B8BFF","#E08A3C","#30B862","#E5483D","#A86BE0","#8E8E93"];
+  const wave=(c,d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d||'<path d="M3 17c4 0 5-9 9-9 3 0 4 4 9 1"/>'}</svg>`;
+  const STUD=[["sma20","20-day",wave("#4FA3E0")],["sma50","50-day",wave("#E08A3C")],["sma200","200-day",wave("#B07CE8")],["ema21","21 exp.",wave("#3FBFB0")],["bb","Bollinger",wave("currentColor",'<path d="M3 9c4 0 5-5 9-5s5 4 9 2M3 20c4 0 5-4 9-4s5 4 9 2" stroke-dasharray="2.5 3"/><path d="M3 14.5c4 0 5-4 9-4s5 4 9 2" stroke-width="1.6"/>')],["rsi","RSI",wave("#B07CE8",'<path d="M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M3 14l4-6 4 7 4-9 6 7"/>')],["macd","MACD",wave("#3B8BFF",'<path d="M5 18v-4M9 18V9M13 18v-7M17 18v-3" stroke="currentColor" stroke-width="2.6"/><path d="M3 8c5-5 8 0 18-3" stroke-width="1.8"/>')],["rel","vs SPY",wave("#3FBFB0",'<path d="M3 17l5-4 4 3 9-10"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>')],["vwap","VWAP",wave("#E0C04F")],["vol","Volume",wave("currentColor",'<path d="M5 19v-6M10 19V8M15 19v-9M20 19v-4" stroke-width="3"/>')],["vp","By price",wave("currentColor",'<path d="M20 5h-5M20 10H8M20 15h-9M20 20h-4" stroke-width="3"/>')],["gex","Levels",wave("currentColor",'<path d="M3 6h18" stroke="var(--red)"/><path d="M3 12h18" stroke="var(--accent)" stroke-dasharray="3 3"/><path d="M3 18h18" stroke="var(--green)"/>')],["earn","Earnings",wave("currentColor",'<rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><path d="M14 9h-4v6h4M10 12h3.5" stroke-width="1.8"/>')]];
   const read=q(".cread"), dock=q(".cdock"), num=(v,d)=>v==null||!isFinite(v)?"--":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}), big=v=>v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(Math.round(v||0));
   const hint=document.createElement("div"); hint.className="chint"; hint.hidden=true; const card=document.createElement("div"); card.className="cevt"; card.hidden=true; const autoB=document.createElement("button"); autoB.className="cauto"; autoB.textContent="Auto"; autoB.hidden=true; autoB.title="Fit the prices again"; wrap.append(hint,card,autoB);
 
@@ -434,19 +476,35 @@ window.PXChartUI=function(o){
   /* earnings card */
   const WHEN={amc:"after the close",bmo:"before the open"}, long=t=>new Date(t).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:new Date(t).getUTCFullYear()===new Date().getFullYear()?undefined:"numeric",timeZone:"UTC"});
   chart.onEvent(e=>{ card.hidden=!e; if(!e) return; const pc=(v,n=1)=>`${v>=0?"+":"−"}${Math.abs(v).toFixed(n)}%`, rows=[], past=chart.events().filter(x=>!x.next&&x.move!=null).slice(-8);
-    if(e.next){ const n=Math.max(0,Math.round((e.t-Date.now())/864e5)); rows.push(["In",n===0?"today":n===1?"1 day":n+" days"]); if(past.length>1) rows.push([`Average move, last ${past.length}`,"±"+(past.reduce((a,x)=>a+Math.abs(x.move),0)/past.length).toFixed(1)+"%"]); }
-    else { rows.push(["Stock after it",e.move==null?"not known yet":`<b class="${e.move>=0?"up":"dn"}">${pc(e.move)}</b>`]); if(e.eps!=null) rows.push(["Earnings a share",`$${(+e.eps).toFixed(2)}${e.est!=null?`, expected $${(+e.est).toFixed(2)}`:""}`]); if(e.rev!=null) rows.push(["Revenue",`$${e.rev>=10?(+e.rev).toFixed(1):(+e.rev).toFixed(2)}B${e.yoy!=null?`, ${pc(e.yoy)} on the year`:""}`]); }
-    card.innerHTML=`<div class="ceh"><b>${e.next?"Next earnings":"Earnings"}</b><span>${esc(long(e.t))}${WHEN[e.when]?", "+WHEN[e.when]:""}</span><button aria-label="Close">×</button></div>${rows.map(r=>`<div class="cer"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}`; });
-  card.addEventListener("click",e=>{ if(e.target.closest("button")){ chart.closeEvent(); chart.crossOff(); } });
+    if(e.next){ const n=Math.max(0,Math.round((e.t-Date.now())/864e5)); rows.push(["In",n===0?"today":n===1?"1 day":n+" days"]); if(e.est!=null) rows.push(["Expected a share","$"+(+e.est).toFixed(2)]); if(e.revE!=null) rows.push(["Expected revenue","$"+(+e.revE).toFixed(1)+"B"]); if(past.length>1) rows.push([`Average move, last ${past.length}`,"±"+(past.reduce((a,x)=>a+Math.abs(x.move),0)/past.length).toFixed(1)+"%"]); }
+    else { const $b=v=>v==null?"":`${v<0?"−":""}$${Math.abs(v)>=100?Math.abs(v).toFixed(0):Math.abs(v)>=1?Math.abs(v).toFixed(Math.abs(v)>=10?1:2):(Math.abs(v)*1000).toFixed(0)}${Math.abs(v)>=1?"B":"M"}`, vs=(a,x)=>x?` <b class="${a>=x?"up":"dn"}">${a>=x?"beat":"missed"}</b>`:"";
+      rows.push(["Stock the day after",e.move==null?"not known yet":`<b class="${e.move>=0?"up":"dn"}">${pc(e.move)}</b>`]); if(e.eps!=null) rows.push(["Earnings a share",`$${(+e.eps).toFixed(2)}${e.est!=null?`, expected $${(+e.est).toFixed(2)}${vs(+e.eps,+e.est)}`:""}`]); if(e.rev!=null) rows.push(["Revenue",`${$b(+e.rev)}${e.revE!=null?`, expected ${$b(+e.revE)}${vs(+e.rev,+e.revE)}`:e.yoy!=null?`, ${pc(e.yoy)} on the year`:""}`]); if(e.ni!=null) rows.push([e.ni>=0?"Profit":"Loss",`${$b(+e.ni)}${e.nm!=null?`, ${Math.round(e.nm)}% of revenue`:""}`]); }
+    card.innerHTML=`<div class="ceh"><b>${e.next?"Next earnings":"Earnings"}</b><span>${esc(long(e.t))}${WHEN[e.when]?", "+WHEN[e.when]:""}</span><button aria-label="Close">×</button></div>${rows.map(r=>`<div class="cer"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}${o.report&&(!e.next||past.length)?`<button class="ceo" data-report>${e.next?"See the last report":"See the full report"}</button>`:""}`; card._e=e; if(o.pick&&card._d!==e.d){ card._d=e.d; o.pick(e); } });
+  card.addEventListener("click",e=>{ if(e.target.closest("[data-report]")){ o.report(card._e); return; } if(e.target.closest("button")){ chart.closeEvent(); chart.crossOff(); } });
 
-  /* the drawing dock (full screen only); a selected drawing swaps the tools for its own colours and delete */
-  let sel=null, clr=0;
-  function paintDock(){ const t=chart.tool();
-    dock.innerHTML=sel?`<div class="cselb">${COLS.map(c=>`<button class="csw${(sel.c||"")===c?" on":""}" data-c="${c}" style="--c:${c}" aria-label="Colour"></button>`).join("")}<button class="cdel" data-act="del">${IC.trash}<small>Delete</small></button><button data-act="done" class="cok"><small>Done</small></button></div>`
-      :TOOLS.map(([k,n])=>`<button data-tool="${k}" class="${k===t?"on":""}" title="${n}">${IC[k]}<small>${n}</small></button>`).join("")+`<i class="cdv"></i><button data-act="mag" class="${chart._st.magnet?"on":""}" title="Snap to open, high, low and close">${IC.magnet}<small>Magnet</small></button><button data-act="undo">${IC.undo}<small>Undo</small></button><button data-act="clear">${IC.trash}<small>${clr?"Sure?":"Clear"}</small></button><button data-act="fit">${IC.reset}<small>Reset</small></button>`; }
-  dock.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const a=b.dataset.act, x=dock.scrollLeft; if(b.dataset.tool) chart.setTool(b.dataset.tool); if(b.dataset.c){ chart.setColor(b.dataset.c); if(sel) sel.c=b.dataset.c; }
-    if(a==="del") chart.deleteSelected(); if(a==="done") chart.deselect(); if(a==="mag") chart.setMagnet(!chart._st.magnet); if(a==="undo") chart.undo(); if(a==="fit") chart.fit(); if(a==="clear"){ if(clr){ clearTimeout(clr); clr=0; chart.clearDrawings(); } else if(chart.count()) clr=setTimeout(()=>{ clr=0; paintDock(); },2500); } paintDock(); dock.scrollLeft=x; });
-  chart.onTool((t,h)=>{ hint.textContent=h; hint.hidden=t==="cursor"; const x=dock.scrollLeft; paintDock(); dock.scrollLeft=x; }); chart.onSelect(d=>{ if(!!d===!!sel&&d===sel) return; sel=d; paintDock(); }); chart.onScale(m=>{ autoB.hidden=!m; }); autoB.addEventListener("click",()=>chart.auto()); paintDock();
+  /* the bar with the tools (full screen only): Draw or Indicators; a selected drawing gets its colours and Delete */
+  let sel=null, clr=0, tab="draw"; const isOn=k=>{ const x=o.sheet.querySelector(`[data-ind="${k}"]`); return x?x.checked:!!o.state[k]; };
+  function paintDock(){ const t=chart.tool(), old=dock.querySelector(".cdr"), x=old?old.scrollLeft:0, y=dock.scrollTop, act=(k,ic,n,on,ti)=>`<button data-act="${k}" class="cda${on?" on":""}" title="${ti||n}" aria-label="${n}">${IC[ic]}<small>${n}</small></button>`;
+    dock.innerHTML=(sel?`<div class="cdt sel">${COLS.map(c=>`<button class="csw${(sel.c||"")===c?" on":""}" data-c="${c}" style="--c:${c}" aria-label="Colour"></button>`).join("")}<button class="cdel" data-act="del">${IC.trash}<span>Delete</span></button><button data-act="done" class="cok">Done</button></div>`:"")
+      +`<div class="cdt"><div class="cds"><button data-tab="draw" class="${tab==="draw"?"on":""}">Draw</button><button data-tab="stud" class="${tab==="stud"?"on":""}">Indicators</button></div></div>`
+      +`<div class="cdr${o.wheel===false?"":" wh"}">${tab==="draw"?TOOLS.map(([k,n])=>`<button data-tool="${k}" class="${k===t?"on":""}" title="${n}">${IC[k]}<small>${n}</small></button>`).join(""):STUD.map(([k,n,ic])=>`<button data-stud="${k}" class="cst${isOn(k)?" on":""}" role="switch" aria-checked="${isOn(k)}">${ic}<small>${n}</small></button>`).join("")}</div>`
+      +`<div class="cdx">${tab==="draw"?act("mag","magnet","Magnet",chart._st.magnet,"Snap to open, high, low and close")+act("keep","keep","Keep on",chart._st.sticky,"Keep the tool on after each drawing")+act("undo","undo","Undo")+act("clear","trash",clr?"Sure?":"Clear"):""}${act("fit","reset","Reset")}</div>`; dock.classList.toggle("hs",!!sel);
+    const nw=dock.querySelector(".cdr"); nw.scrollLeft=x; dock.scrollTop=y; }
+  let tm=0; const tell=t=>{ hint.textContent=t; hint.hidden=false; clearTimeout(tm); tm=setTimeout(()=>{ const k=chart.tool(); if(k==="cursor") hint.hidden=true; else chart.setTool(k); },1900); };
+  dock.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; const a=b.dataset.act; if(b.dataset.tab){ tab=b.dataset.tab; if(tab==="stud"&&chart.tool()!=="cursor") chart.setTool("cursor"); paintDock(); dock.querySelector(".cdr").scrollLeft=0; return; }
+    if(b.dataset.stud){ const x=o.sheet.querySelector(`[data-ind="${b.dataset.stud}"]`); if(x) x.click(); paintDock(); return; }
+    if(b.dataset.tool) chart.setTool(b.dataset.tool===chart.tool()?"cursor":b.dataset.tool); if(b.dataset.c){ chart.setColor(b.dataset.c); if(sel) sel.c=b.dataset.c; }
+    if(a==="del") chart.deleteSelected(); if(a==="done") chart.deselect(); if(a==="mag"){ chart.setMagnet(!chart._st.magnet); tell(chart._st.magnet?"Magnet on: snaps to open, high, low and close":"Magnet off"); } if(a==="keep"){ chart.setSticky(!chart._st.sticky); tell(chart._st.sticky?"The tool now stays on after each drawing":"Back to Move after each drawing"); } if(a==="undo") chart.undo(); if(a==="fit") chart.fit(); if(a==="clear"){ if(clr){ clearTimeout(clr); clr=0; chart.clearDrawings(); } else if(chart.count()){ tell("Tap again to delete every drawing here"); clr=setTimeout(()=>{ clr=0; paintDock(); },2500); } } paintDock(); });
+  chart.onTool((t,h)=>{ hint.textContent=h; hint.hidden=t==="cursor"; paintDock(); }); chart.onSelect(d=>{ if(!!d===!!sel&&d===sel) return; sel=d; paintDock(); }); chart.onScale(m=>{ autoB.hidden=!m; }); autoB.addEventListener("click",()=>chart.auto()); paintDock();
+
+  /* another stock without leaving full screen: ‹ › beside the name, the arrow keys, or the list behind the name (on the phone the ticker wheel does it) */
+  const full=()=>box.classList.contains("isfull"), names=()=>o.tickers?o.tickers():[], list=document.createElement("div"); list.className="clist"; list.hidden=true; box.append(list);
+  const step=n=>{ const L=names(); if(!L.length||!o.go) return; const i=L.findIndex(x=>x.t===o.sym()); o.go(L[(i+n+L.length)%L.length].t); };
+  const head=()=>{ const h=q(".cttl"); if(h&&o.head) h.innerHTML=(o.go?`<button class="cstep" data-step="-1" aria-label="Previous stock">${svg('<path d="M14.5 6L9 12l5.5 6"/>')}</button>`:"")+`<button class="cname" aria-label="Choose a stock">${o.head()}</button>`+(o.go?`<button class="cstep" data-step="1" aria-label="Next stock">${svg('<path d="M9.5 6l5.5 6-5.5 6"/>')}</button>`:""); };
+  const lst=on=>{ list.hidden=!on; if(!on) return; const cur=o.sym(); list.innerHTML=names().map(x=>`<button data-t="${esc(x.t)}" class="${x.t===cur?"on":""}"><b>${esc(x.t)}</b><span class="${x.pct>0?"up":x.pct<0?"dn":""}">${x.pct==null||!isFinite(x.pct)?"":(x.pct>=0?"+":"−")+Math.abs(x.pct).toFixed(2)+"%"}</span></button>`).join(""); const c=list.querySelector(".on"); if(c) c.scrollIntoView({block:"center"}); };
+  q(".cttl").addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.step){ lst(false); step(+b.dataset.step); } else if(o.go) lst(list.hidden); });
+  list.addEventListener("click",e=>{ const b=e.target.closest("[data-t]"); if(b){ lst(false); if(b.dataset.t!==o.sym()) o.go(b.dataset.t); } }); wrap.addEventListener("pointerdown",()=>lst(false),true);
+  document.addEventListener("keydown",e=>{ if(!full()||e.metaKey||e.ctrlKey||/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||"")||document.querySelector(".ervl.show")) return; if(e.key==="ArrowUp"||e.key==="ArrowDown"){ step(e.key==="ArrowUp"?-1:1); e.preventDefault(); } });
 
   /* settings sheet */
   const sheet=o.sheet, veil=document.createElement("div"); veil.className="cveil"; veil.hidden=true;
@@ -457,6 +515,7 @@ window.PXChartUI=function(o){
   { let y0=null; sheet.addEventListener("touchstart",e=>{ y0=sheet.scrollTop<=0&&e.target.closest(".csg,.csh")?e.touches[0].clientY:null; },{passive:true}); sheet.addEventListener("touchend",e=>{ if(y0!=null&&e.changedTouches[0].clientY-y0>50) close(); y0=null; },{passive:true}); }
   document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&sheet.classList.contains("show")){ close(); e.stopPropagation(); } },true);
 
-  return { full(on){ box.classList.toggle("isfull",on); chart.setFull(on); if(on&&o.head) q(".cttl").innerHTML=o.head(); close(); setTimeout(()=>chart.resize(),60); }, head(){ if(box.classList.contains("isfull")&&o.head) q(".cttl").innerHTML=o.head(); }, close };
+  sheet.addEventListener("change",()=>paintDock());
+  return { full(on){ box.classList.toggle("isfull",on); chart.setFull(on); if(on) head(); lst(false); close(); setTimeout(()=>chart.resize(),60); }, head(){ if(full()) head(); }, close, step };
 };
 })();
