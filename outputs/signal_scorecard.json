@@ -1,45 +1,45 @@
 {
- "n": 709,
- "e_price_R": -0.304,
- "stop_hit": 0.515,
- "median_mfe_R": 0.62,
+ "n": 714,
+ "e_price_R": -0.303,
+ "stop_hit": 0.513,
+ "median_mfe_R": 0.61,
  "win_20d": 0.375,
  "fails": [
-  "E_price -0.304R < 0.054R",
-  "median MFE 0.62R < 1R (never reaches breakeven)"
+  "E_price -0.303R < 0.054R",
+  "median MFE 0.61R < 1R (never reaches breakeven)"
  ],
  "verdict": "STOP",
  "decision_variable": "2.5x ATR, stop only, 20 bars",
  "atr_grid": {
   "1.5x": {
-   "n": 709,
-   "E_stop_R": -0.391,
-   "E_tp2_R": -0.254,
-   "E_tp3_R": -0.314,
-   "stop_hit": 0.714,
-   "tp2_first": 0.178,
+   "n": 714,
+   "E_stop_R": -0.396,
+   "E_tp2_R": -0.259,
+   "E_tp3_R": -0.319,
+   "stop_hit": 0.716,
+   "tp2_first": 0.176,
    "tp3_first": 0.076,
-   "median_mfe_R": 1.03
+   "median_mfe_R": 1.02
   },
   "2.0x": {
-   "n": 709,
-   "E_stop_R": -0.35,
-   "E_tp2_R": -0.288,
-   "E_tp3_R": -0.31,
-   "stop_hit": 0.611,
-   "tp2_first": 0.103,
+   "n": 714,
+   "E_stop_R": -0.354,
+   "E_tp2_R": -0.293,
+   "E_tp3_R": -0.314,
+   "stop_hit": 0.613,
+   "tp2_first": 0.102,
    "tp3_first": 0.035,
    "median_mfe_R": 0.77
   },
   "2.5x": {
-   "n": 709,
-   "E_stop_R": -0.304,
-   "E_tp2_R": -0.253,
-   "E_tp3_R": -0.284,
-   "stop_hit": 0.515,
-   "tp2_first": 0.071,
+   "n": 714,
+   "E_stop_R": -0.303,
+   "E_tp2_R": -0.252,
+   "E_tp3_R": -0.283,
+   "stop_hit": 0.513,
+   "tp2_first": 0.07,
    "tp3_first": 0.014,
-   "median_mfe_R": 0.62
+   "median_mfe_R": 0.61
   }
  },
  "lenses": {
@@ -55,11 +55,11 @@
    },
    {
     "group": "Finance",
-    "n": 99,
+    "n": 101,
     "thin": false,
-    "E_stop_R": -0.484,
-    "stop_hit": 0.616,
-    "tp2_first": 0.071,
+    "E_stop_R": -0.488,
+    "stop_hit": 0.614,
+    "tp2_first": 0.069,
     "median_mfe_R": 0.54
    },
    {
@@ -109,12 +109,12 @@
    },
    {
     "group": "Consumer non-durables",
-    "n": 28,
+    "n": 29,
     "thin": false,
-    "E_stop_R": -0.17,
-    "stop_hit": 0.429,
+    "E_stop_R": -0.141,
+    "stop_hit": 0.414,
     "tp2_first": 0.0,
-    "median_mfe_R": 0.77
+    "median_mfe_R": 0.72
    },
    {
     "group": "Electronic technology",
@@ -136,11 +136,11 @@
    },
    {
     "group": "Commercial services",
-    "n": 21,
+    "n": 22,
     "thin": false,
-    "E_stop_R": -0.249,
-    "stop_hit": 0.429,
-    "tp2_first": 0.095,
+    "E_stop_R": -0.235,
+    "stop_hit": 0.409,
+    "tp2_first": 0.091,
     "median_mfe_R": 0.62
    },
    {
@@ -181,11 +181,11 @@
    },
    {
     "group": "Distribution services",
-    "n": 13,
+    "n": 14,
     "thin": true,
-    "E_stop_R": -0.421,
-    "stop_hit": 0.615,
-    "tp2_first": 0.077,
+    "E_stop_R": -0.401,
+    "stop_hit": 0.571,
+    "tp2_first": 0.071,
     "median_mfe_R": 0.83
    },
    {
@@ -291,11 +291,11 @@
    },
    {
     "group": "Miscellaneous commercial services",
-    "n": 19,
-    "thin": true,
-    "E_stop_R": -0.268,
-    "stop_hit": 0.421,
-    "tp2_first": 0.105,
+    "n": 20,
+    "thin": false,
+    "E_stop_R": -0.252,
+    "stop_hit": 0.4,
+    "tp2_first": 0.1,
     "median_mfe_R": 0.62
    },
    {
@@ -353,6 +353,15 @@
     "median_mfe_R": 0.22
    },
    {
+    "group": "Real estate investment trusts",
+    "n": 12,
+    "thin": true,
+    "E_stop_R": -0.576,
+    "stop_hit": 0.583,
+    "tp2_first": 0.083,
+    "median_mfe_R": 0.74
+   },
+   {
     "group": "Multi-line insurance",
     "n": 11,
     "thin": true,
@@ -398,15 +407,6 @@
     "median_mfe_R": 0.72
    },
    {
-    "group": "Real estate investment trusts",
-    "n": 10,
-    "thin": true,
-    "E_stop_R": -0.554,
-    "stop_hit": 0.6,
-    "tp2_first": 0.1,
-    "median_mfe_R": 0.81
-   },
-   {
     "group": "Movies/Entertainment",
     "n": 9,
     "thin": true,
@@ -425,6 +425,15 @@
     "median_mfe_R": 0.37
    },
    {
+    "group": "Beverages: non-alcoholic",
+    "n": 9,
+    "thin": true,
+    "E_stop_R": 0.513,
+    "stop_hit": 0.111,
+    "tp2_first": 0.0,
+    "median_mfe_R": 0.99
+   },
+   {
     "group": "Hotels/Resorts/Cruise lines",
     "n": 8,
     "thin": true,
@@ -441,15 +450,6 @@
     "stop_hit": 0.875,
     "tp2_first": 0.0,
     "median_mfe_R": 0.16
-   },
-   {
-    "group": "Beverages: non-alcoholic",
-    "n": 8,
-    "thin": true,
-    "E_stop_R": 0.494,
-    "stop_hit": 0.125,
-    "tp2_first": 0.0,
-    "median_mfe_R": 1.08
    },
    {
     "group": "Regional banks",
@@ -551,6 +551,15 @@
     "median_mfe_R": 0.91
    },
    {
+    "group": "Medical distributors",
+    "n": 5,
+    "thin": true,
+    "E_stop_R": 0.042,
+    "stop_hit": 0.2,
+    "tp2_first": 0.0,
+    "median_mfe_R": 0.83
+   },
+   {
     "group": "Hospital/Nursing management",
     "n": 5,
     "thin": true,
@@ -648,15 +657,6 @@
     "stop_hit": 1.0,
     "tp2_first": 0.0,
     "median_mfe_R": 0.05
-   },
-   {
-    "group": "Medical distributors",
-    "n": 4,
-    "thin": true,
-    "E_stop_R": 0.086,
-    "stop_hit": 0.25,
-    "tp2_first": 0.0,
-    "median_mfe_R": 1.48
    },
    {
     "group": "Household/Personal care",
@@ -995,12 +995,12 @@
   "profitability": [
    {
     "group": "profitable",
-    "n": 434,
+    "n": 438,
     "thin": false,
-    "E_stop_R": -0.283,
-    "stop_hit": 0.505,
-    "tp2_first": 0.069,
-    "median_mfe_R": 0.62
+    "E_stop_R": -0.282,
+    "stop_hit": 0.502,
+    "tp2_first": 0.068,
+    "median_mfe_R": 0.61
    },
    {
     "group": "marginal",
@@ -1013,10 +1013,10 @@
    },
    {
     "group": "unknown",
-    "n": 87,
+    "n": 88,
     "thin": false,
     "E_stop_R": -0.421,
-    "stop_hit": 0.529,
+    "stop_hit": 0.523,
     "tp2_first": 0.057,
     "median_mfe_R": 0.51
    },
@@ -1080,12 +1080,12 @@
   "atr": [
    {
     "group": "2-4%",
-    "n": 356,
+    "n": 361,
     "thin": false,
-    "E_stop_R": -0.249,
-    "stop_hit": 0.503,
-    "tp2_first": 0.081,
-    "median_mfe_R": 0.65
+    "E_stop_R": -0.248,
+    "stop_hit": 0.499,
+    "tp2_first": 0.08,
+    "median_mfe_R": 0.63
    },
    {
     "group": "4-7%",
@@ -1176,11 +1176,11 @@
    },
    {
     "group": "below 200d",
-    "n": 61,
+    "n": 66,
     "thin": false,
-    "E_stop_R": -0.227,
-    "stop_hit": 0.426,
-    "tp2_first": 0.049,
+    "E_stop_R": -0.222,
+    "stop_hit": 0.409,
+    "tp2_first": 0.045,
     "median_mfe_R": 0.63
    }
   ],
@@ -1236,12 +1236,12 @@
   "time_in_trade": [
    {
     "group": "held 20",
-    "n": 344,
+    "n": 348,
     "thin": false,
-    "E_stop_R": 0.434,
+    "E_stop_R": 0.43,
     "stop_hit": 0.0,
-    "tp2_first": 0.128,
-    "median_mfe_R": 1.0
+    "tp2_first": 0.126,
+    "median_mfe_R": 0.98
    },
    {
     "group": "stopped d4-10",
@@ -1254,12 +1254,12 @@
    },
    {
     "group": "stopped d11-20",
-    "n": 146,
+    "n": 147,
     "thin": false,
     "E_stop_R": -1.0,
     "stop_hit": 1.0,
     "tp2_first": 0.027,
-    "median_mfe_R": 0.45
+    "median_mfe_R": 0.44
    },
    {
     "group": "stopped d1-3",
@@ -1273,7 +1273,7 @@
   ]
  },
  "min_cell": 20,
- "logged_new": 941,
- "asof": "2026-12-26T10:29",
+ "logged_new": 944,
+ "asof": "2026-12-29T11:28",
  "note": "1.5x and 2.0x and the target policies are descriptive. The pre-registered verdict is the 2.5x stop-only column; choosing the best cell after the fact is not a result."
 }
