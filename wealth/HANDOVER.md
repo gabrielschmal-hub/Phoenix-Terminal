@@ -126,7 +126,7 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
-## v2.26 · 29 Dec 2026 · Letters that say what to do, a realistic 90 days (NOT live, waiting for Gabriel's yes)
+## v2.26 · 29 Dec 2026 · Letters that say what to do, a realistic 90 days (live 29 Dec)
 Gabriel, 29 Dec: the letter should change with the results, with concrete actions for the next month, name one-offs and teach new users to read their finances; the next 90 days should show what usually happens (food, takeout, gym), from the last 3, 6 or 12 months, in a pop-up.
 - **What's usual** (block "hb-" in `app.js`), from full months only. Purchases are split into four: regular charges and scheduled payments (`isRegular`, on their own day), charges that stopped (an old rent, `radar().gone`, not counted), one-offs (`onces`), and the rest: usual spending per category (`habits`). Often bought: spread over the week the way it was; about once a month (gym): on its day; now and then: evenly. A weekly shop at a steady price is usual spending, not a subscription.
 - **One-offs**: at least 4% of a normal month (and 50), 1.5 times the category's normal month, 3 times its normal purchase, not seen before from the same payee, not covered by a monthly amount. Needs three full months. `t.once` on a transaction is the person's own word (1 or 0), set with the "One-off" button in the letter. One bigger than a whole month (a house deposit) is left out of every estimate.
