@@ -16,7 +16,7 @@ def run(monkeypatch, trades, decisions):
     out = {}
     def sb(table, params, limit=5000):
         if table == "ic_forward": return json.loads(json.dumps(trades))
-        if table == "decisions": return [{"d": decisions[0]["d"]}] if params["select"] == "d" and decisions else decisions
+        if table == "decisions": return ([{"d": "2026-12-16"}] if params["order"] == "d.asc" else [{"d": decisions[0]["d"]}]) if params["select"] == "d" and decisions else decisions
         return []
     monkeypatch.setattr(P, "_sb_get", sb); monkeypatch.setattr(P, "_sb_write", lambda *a, **k: None); monkeypatch.setattr(P, "sb_heartbeat", lambda *a, **k: None)
     monkeypatch.setattr(P, "write_json", lambda n, o: out.__setitem__(n, json.loads(json.dumps(o)))); monkeypatch.setattr(P, "_ic_regime_today", lambda: {})
@@ -35,9 +35,10 @@ def test_condor_v1_is_there_without_and_with_trades(monkeypatch):
     dec = [row("A", "skipped", "IV 60% at or above 50%"), row("B", "skipped", "IV rank 7 under 50"), row("C", "skipped", "shock not calming yet (13% retraced)"),
            row("D", "skipped", "shock not calming yet (0% retraced)"), row("E", "skipped", "IV history too short for a rank"), row("F", "opened")]
     r = run(monkeypatch, [trade(1, "proposed", 200)], dec); v = r["condor_v1"]
-    assert v["d"] == "2026-12-28" and v["checked"] == 6 and v["opened"] == ["F"] and v["blocked"][0] == ["shock not calming yet", 2] and len(v["blocked"]) == 4
-    assert "condor_v1" not in r["compare"]
-    r = run(monkeypatch, [trade(1, "proposed", 200), trade(2, "condor_v1", 90)], dec)
+    assert v["since"] == "2026-12-16" and v["d"] == "2026-12-28" and v["checked"] == 6 and v["opened"] == ["F"] and v["blocked"][0] == ["shock not calming yet", 2] and len(v["blocked"]) == 4
+    assert "condor_v1" not in r["compare"] and r["condor_v2"]["checked"] == 6
+    r = run(monkeypatch, [trade(1, "proposed", 200), trade(2, "condor_v1", 90), trade(3, "condor_v2", -40)], dec)
+    assert r["compare"]["condor_v2"]["pnl"] == -40
     assert r["compare"]["condor_v1"]["closed"] == 1 and r["trades"] == 1                       # V1 is its own test: it never enters the old book's totals
 
 

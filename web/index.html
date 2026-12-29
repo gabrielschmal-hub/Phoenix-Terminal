@@ -3345,7 +3345,7 @@ function renderTests(){
   if(S.tsSub==="wsp"){ loadWsp(); const w=loading(S.wsp,"the WSP test"); host.innerHTML=head+(w||wspHtml()); return; }
   loadOptTest(); const w=loading(S.ict,"the options forward test"); host.innerHTML=head+(w||icTestHtml()); if(!w) drawIcDaily();
 }
-const ROLE={condor_v1:"Condor V1",proposed:"Proposed (the book)",calibration:"Calibration",rules_b:"Rules B",winner:"Winner",mine:"Mine",coach:"Coach",coach_board:"Coach board",grenade:"Grenade"};
+const ROLE={condor_v1:"Condor V1",condor_v2:"Condor V2",proposed:"Proposed (the book)",calibration:"Calibration",rules_b:"Rules B",winner:"Winner",mine:"Mine",coach:"Coach",coach_board:"Coach board",grenade:"Grenade"};
 function icTestHtml(){
   const R=S.ict.recap||{}, T=S.ict.trades||[], dl=(R.daily||[]).slice(-1)[0]||{}, P=R.periods||{}, C=R.compare||{};
   const roles=[...new Set(T.map(t=>t.role))].sort((a,b)=>(a==="proposed"?-1:b==="proposed"?1:a.localeCompare(b)));
@@ -4418,11 +4418,11 @@ function scoreHtml(){ const out=[], T=(S.px&&S.px.trades)||[];
     const rs=cl.map(t=>t.r).filter(v=>v!=null&&isFinite(v)), ar=rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null; let c=0; const curve=cl.map(t=>c+=(t.pnl||0)); const first=tr.map(t=>t.d_open).sort()[0];
     out.push({kick,name,sub:first?`Day ${scDays(first)} · since ${dShort(first)} · $10k account`:"No trades yet",closed:cl.length,open:tr.filter(liveT).length,wr:cl.length?cl.filter(t=>(t.pnl||0)>0).length/cl.length:null,edge:ar,edgeLab:"Average R",edgeTxt:ar==null?"--":(ar>=0?"+":"−")+f2(Math.abs(ar),2)+"R",pnl:cl.length?cl.reduce((a,t)=>a+(t.pnl||0),0):null,curve:[0,...curve],curveLab:"Closed trades, cumulative"}); }
   const R=(S.ict&&!S.ict.loading&&S.ict.recap)||null;
-  if(R){ const C=R.compare||{}, V=R.condor_v1, pct=v=>v==null?"--":(v>=0?"+":"−")+f2(Math.abs(v)*100,1)+"%", be=x=>x&&x.breakeven_wr!=null&&x.win_rate!=null?`Average win ${usd0(x.avg_win)}, average loss ${usd0(x.avg_loss)}: needs ${f0(x.breakeven_wr*100)}% winners to break even`:"";
-    const vw=V?`${V.opened&&V.opened.length?`Opened ${V.opened.map(esc).join(", ")}`:"Nothing opened"} on ${dShort(V.d)} · ${f0(V.checked)} names checked · held back by: ${(V.blocked||[]).slice(0,3).map(([k,n])=>`${esc(k)} (${f0(n)})`).join(", ")}`:"";
+  if(R){ const C=R.compare||{}, pct=v=>v==null?"--":(v>=0?"+":"−")+f2(Math.abs(v)*100,1)+"%", be=x=>x&&x.breakeven_wr!=null&&x.win_rate!=null?`Average win ${usd0(x.avg_win)}, average loss ${usd0(x.avg_loss)}: needs ${f0(x.breakeven_wr*100)}% winners to break even`:"";
     const opt=(role,kick,name,sub,ex={})=>{ const x=C[role]||{}; out.push({kick,name,sub,closed:x.closed||0,open:x.open||0,wr:x.closed?x.win_rate:null,edge:x.closed?x.ror:null,edgeLab:"Return on risk",edgeTxt:x.closed?pct(x.ror):"--",pnl:x.closed?x.pnl:null,
       curve:x.curve&&x.curve.length?[0,...x.curve]:null,curveLab:x.curve&&x.curve.length>1?"Closed trades, cumulative":"",need:be(x),mark:x.open?`Open trades marked at ${usdS(x.mtm)}`:"",...ex}); };
-    opt("condor_v1","Options · iron condors","Condor V1",V?`Since ${dShort(V.since)} · decides Mon, Wed and Fri`:"Decides Mon, Wed and Fri",{mark:C.condor_v1&&C.condor_v1.open?`Open trades marked at ${usdS(C.condor_v1.mtm)}`:"",note:vw});
+    const cv=(role,name,sub)=>{ const V=R[role], x=C[role]; opt(role,"Options · iron condors",name,`${sub} · ${V?`first decision ${dShort(V.since)} · `:""}decides Mon, Wed and Fri`,{mark:x&&x.open?`Open trades marked at ${usdS(x.mtm)}`:"",note:V?`${V.opened&&V.opened.length?`Opened ${V.opened.map(esc).join(", ")}`:"Nothing opened"} on ${dShort(V.d)} · ${f0(V.checked)} names checked · held back by: ${(V.blocked||[]).slice(0,3).map(([k,n])=>`${esc(k)} (${f0(n)})`).join(", ")}`:"No decision yet"}); };
+    cv("condor_v1","Condor V1","Strict rules"); cv("condor_v2","Condor V2","Juri-style rules");
     opt("proposed","Options · condors and spreads","Phoenix picks",`${(R.daily||[])[0]?"Since "+dShort(R.daily[0].date)+" · ":""}one contract each`);
     opt("coach","Options · coach","Juri's trades","Logged from his cards, as he reports them"); }
   else { loadOptTest(); out.push({kick:"Options",name:"Options test",off:"Reading the options test…"}); }

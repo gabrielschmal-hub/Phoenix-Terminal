@@ -1,0 +1,110 @@
+"""Condor V2 (29 Dec 2026): the Juri-style rule set on paper beside V1. V1 is frozen: these tests pin what it is.
+Run: python -m pytest tests/test_condor_v2.py -q"""
+import json, os, sys
+from datetime import date
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import phoenix as P
+from test_option_data import bs
+
+TODAY = date(2026, 12, 30)
+
+
+def chain(S=100.0, vol=0.3, oi=2000, half=0.02, exps=("2027-02-19",)):
+    rows = []
+    for e in exps:
+        T = (date.fromisoformat(e) - TODAY).days / 365
+        for i in range(-30, 31):
+            for cp in "CP":
+                p = bs(S, S + i, T, vol, cp); rows.append([e, cp, float(S + i), oi, vol, 0.01, round(max(p - half, 0), 2), round(p + half, 2)])
+    return rows
+
+
+def test_v1_is_frozen_and_v2_differs_only_where_it_says():
+    a, b = P.CONDOR_V1, P.CONDOR_V2
+    assert (a["iv_max"], a["dte"], a["exit_dte"], a["tp_frac"], a["stop_frac"], a["credit_wing"], a["atm_em"], a["far_em"], a["retrace"], a["ema_cross_lookback"], a["ivr_min"], a["cover_min"],
+            a["pop_min"], a["per_week"], a["max_open"], a["start"]) == (0.50, (35, 60), 18, 0.25, 0.50, (0.45, 0.60), 0.15, (0.4, 0.8), 0.30, 60, 50, 1.1, 0.45, 2, 6, "2026-12-10")
+    assert not {"ev_floor", "range_em", "etf_first", "role"} & set(a)
+    assert {k for k in b if b[k] != a.get(k)} == {"role", "name", "start", "retrace", "ema_cross_lookback", "ivr_min", "cover_min", "dte", "range_em", "credit_wing", "wing_pct", "ev_floor", "etf_first", "stop_frac"}
+
+
+def test_gates_v2_needs_the_shock_and_rank_30_but_does_not_wait_for_calm():
+    C = [100 + 0.01 * i for i in range(70)] + [99, 96, 92, 90, 89]                          # a fall that has not come back
+    ivs = [(f"2026-11-{i + 1:02d}", 0.20 + 0.001 * i) for i in range(28)] + [("2026-12-20", 0.45)]
+    ok1, _, why1 = P._cv1_gates_name("X", C, ivs, 0.33, TODAY); ok2, det, why2 = P._cv1_gates_name("X", C, ivs, 0.33, TODAY, P.CONDOR_V2)
+    assert not ok1 and why1.startswith("shock not calming") and ok2 and why2 is None and 30 <= det["ivr"] < 60 and det["shock"]
+    assert P._cv1_gates_name("X", C, ivs, 0.24, TODAY, P.CONDOR_V2)[2].startswith("IV rank")
+    calm = [100 + 0.05 * (i % 2) for i in range(75)]
+    assert P._cv1_gates_name("X", calm, [(f"2026-11-{i + 1:02d}", 0.3) for i in range(28)], 0.3, TODAY, P.CONDOR_V2)[2] == "no shock in the last 15 sessions"
+
+
+def test_v2_sells_a_range_with_room_on_both_sides():
+    t, why = P._cv1_build("X", "etf", {"spot": 100.0, "rows": chain()}, TODAY, "neutral", 0.5, P.CONDOR_V2)
+    assert t, why
+    lo, hi = t["short_em"]
+    assert -0.8 <= lo <= -0.2 and 0.2 <= hi <= 0.8 and 0.35 <= t["credit_wing"] <= 0.50 and t["lean"] == "neutral" and t["atm_side"] is None
+    assert t["ev_mkt_1"] > -0.10 * t["max_loss_1"]                                             # costs stay under 10% of the risk
+    assert P._cv1_build("X", "etf", {"spot": 100.0, "rows": chain()}, TODAY, "neutral", 0.5)[1].startswith("options price 0.6x")      # V1 says too cheap
+    assert "costs above 1% of the risk" in P._cv1_build("X", "etf", {"spot": 100.0, "rows": chain(half=0.06)}, TODAY, "neutral", 0.5, dict(P.CONDOR_V2, ev_floor=-0.01))[1]
+    assert P._cv1_build("X", "etf", {"spot": 100.0, "rows": chain(oi=10)}, TODAY, "neutral", 0.5, P.CONDOR_V2)[1] == "no strikes fit the structure"
+    assert P._cv1_build("X", "etf", {"spot": 100.0, "rows": chain(exps=("2027-01-29",))}, TODAY, "neutral", 0.5, P.CONDOR_V2)[1] == "no monthly expiry 31-66 days out"
+
+
+def decide(monkeypatch, tmp_path, names, rules, held=()):
+    out = tmp_path / "outputs"; out.mkdir(exist_ok=True); (tmp_path / "_work").mkdir(exist_ok=True); monkeypatch.chdir(tmp_path); monkeypatch.setattr(P, "OUTPUTS_DIR", str(out))
+    (out / "ic_screen.json").write_text(json.dumps({"vol": {n: {"iv30": 0.3, "hv_cons": 0.25, "earnings": "2027-04-20"} for n in names}}))
+    posts, dec, push = [], [], []
+    monkeypatch.setattr(P, "_sb_get", lambda t, p, limit=0: [h for h in held if p["role"] == "eq." + h["role"]] if t == "ic_forward" else [])
+    monkeypatch.setattr(P, "_sb_write", lambda m, t, rows, **k: posts.extend(rows)); monkeypatch.setattr(P, "_log_decisions", lambda e, d, r: dec.extend((e, x) for x in r))
+    monkeypatch.setattr(P, "_cv1_push", lambda title, *a, **k: push.append((title, k.get("source")))); monkeypatch.setattr(P, "_cv1_gates_name", lambda *a: (True, {}, None))
+    note = P._cv1_run("2026-12-30", {"names": {n: {"spot": 100.0, "rows": chain(), "check": {"prices": True}} for n in names}, "groups": {}}, {}, [], rules)
+    return posts, dec, push, note
+
+
+def test_v2_takes_etfs_first_two_a_week_and_keeps_its_own_book(monkeypatch, tmp_path):
+    v1_open = [{"role": "condor_v1", "ticker": "GLD", "expiry": "2027-02-19", "opened": "2026-12-28", "status": "open", "model": {}}] * 2
+    posts, dec, push, note = decide(monkeypatch, tmp_path, ["KO", "PM", "GLD", "TLT"], P.CONDOR_V2, v1_open)
+    assert {r["ticker"] for r in posts} == {"GLD", "TLT"} and {r["role"] for r in posts} == {"condor_v2"}                # ETFs before stocks; V1's trades do not use up V2's places
+    assert all(r["model"]["live_exits"] and r["model"]["exits"] == [18] and r["model"]["stop_loss_frac"] is None for r in posts)
+    assert {e for e, _ in dec} == {"condor_v2"} and any(x["detail"].get("reason") == "weekly cap (2) reached" for _, x in dec)
+    assert [t for t, _ in push] == ["Condor V2 · open GLD", "Condor V2 · open TLT"] or [t for t, _ in push] == ["Condor V2 · open TLT", "Condor V2 · open GLD"]
+    assert {s for _, s in push} == {"condor_v2"} and note.startswith("condor_v2: ")
+
+
+def test_only_v1_sends_the_no_trade_message(monkeypatch, tmp_path):
+    assert decide(monkeypatch, tmp_path, [], P.CONDOR_V2)[2] == []
+    assert [t for t, _ in decide(monkeypatch, tmp_path, [], None)[2]] == ["Condor v1 · no trade today"]
+
+
+def v2_row():
+    legs = {"long_put": 85.0, "short_put": 95.0, "short_call": 105.0, "long_call": 115.0}
+    row = {"id": 1, "opened": "2026-12-30", "ticker": "TLT", "expiry": "2027-02-19", "role": "condor_v2", "structure": "IC", "grp": "etf", "status": "open", "legs": legs, "credit": 6.0, "max_loss_1": 408.0,
+           "fees_1": 8.0, "entry_quotes": {}, "spot_entry": 100.0, "iv_atm": 30, "hv": 25, "marks": [], "result": {},
+           "model": {"live_exits": True, "take_profit": 150.0, "stop_loss_frac": None, "exits": [18], "best_exit_dte": 18}}
+    return row
+
+
+def record(monkeypatch, tmp_path, row, rows, spot, day="2026-12-30"):
+    out = tmp_path / "outputs"; out.mkdir(exist_ok=True); (tmp_path / "_work").mkdir(exist_ok=True); monkeypatch.chdir(tmp_path); monkeypatch.setattr(P, "OUTPUTS_DIR", str(out))
+    patches, push = [], []
+    monkeypatch.setattr(P, "_ic_load_chains", lambda: {"date": day, "close_of": day, "names": {"TLT": {"spot": spot, "rows": rows, "check": {"prices": True, "levels": True}}}, "groups": {}})
+    monkeypatch.setattr(P, "_sb_get", lambda t, p, limit=0: [row] if t == "ic_forward" and p.get("status") == "eq.open" else [])
+    monkeypatch.setattr(P, "_sb_write", lambda m, t, b, **k: patches.append((m, t, b))); monkeypatch.setattr(P, "sb_heartbeat", lambda *a, **k: None)
+    monkeypatch.setattr(P, "_cv1_push", lambda title, *a, **k: push.append((title, k.get("source")))); monkeypatch.setattr(P, "_log_decisions", lambda *a: 0)
+    P.run_ic_record()
+    return next(b for m, t, b in patches if m == "PATCH" and t == "ic_forward"), [x for x in push if "close" in x[0]]
+
+
+def test_a_v2_trade_closes_at_a_quarter_of_the_credit_and_says_so(monkeypatch, tmp_path):
+    p, push = record(monkeypatch, tmp_path, v2_row(), chain(vol=0.12), 100.0)                  # volatility has fallen: the condor is worth far less than its credit
+    assert p["status"] == "closed" and p["result"]["exit"]["reason"] == "take profit" and p["result"]["exit"]["pnl_1"] >= 150
+    assert ("Condor V2 \u00b7 close TLT (take profit)", "condor_v2") in push
+
+
+def test_a_losing_v2_trade_has_no_stop_and_runs_to_the_planned_exit(monkeypatch, tmp_path):
+    p, push = record(monkeypatch, tmp_path, v2_row(), chain(S=86.0, vol=0.10), 86.0)            # far below the short put: past half the max loss
+    assert p["marks"][-1]["pnl_1"] < -0.5 * 408 and p["marks"][-1]["pnl_1"] > -1.1 * 408 and "status" not in p and "exit" not in p["result"] and push == []
+    assert p["result"]["sl50"]["stopped"]["pnl_1"] == p["marks"][-1]["pnl_1"]                  # what a stop would have done is still written down
+    v1 = v2_row(); v1["role"] = "condor_v1"; v1["model"]["stop_loss_frac"] = 0.5
+    q, push = record(monkeypatch, tmp_path, v1, chain(S=86.0, vol=0.10), 86.0)
+    assert q["status"] == "closed" and q["result"]["exit"]["reason"] == "stop" and push[0][0] == "Condor v1 \u00b7 close TLT (stop)"    # V1 keeps its stop
