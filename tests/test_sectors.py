@@ -1,0 +1,37 @@
+"""The daily sector job: State Street's workbook, the closes returns are measured from, missing files and refusals, and what the page asks for."""
+import pathlib, re, shutil, subprocess
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+FN = (ROOT / "supabase/functions/sectors/index.ts").read_text()
+SQL = (ROOT / "supabase/migrations/20261229000200_sectors.sql").read_text()
+HTML = (ROOT / "web/index.html").read_text(encoding="utf-8")
+
+
+def test_the_job():
+    node = shutil.which("node")
+    if not node or subprocess.run([node, "-e", 'process.exit(require("module").stripTypeScriptTypes?0:1)']).returncode:
+        pytest.skip("this node cannot read TypeScript")
+    r = subprocess.run([node, "--experimental-strip-types", str(ROOT / "tests/sectors_lab.mjs")], capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0 and "all good" in r.stdout, r.stdout[-2000:] + r.stderr[-800:]
+
+
+def test_scheduler_only_and_nothing_can_trade():
+    assert 'if (role !== "service_role") return json({ error: "not allowed" }, 403)' in FN
+    assert "revoke all on public.sector_etfs from anon, authenticated" in SQL and "enable row level security" in SQL
+    assert "revoke execute on function public.px_sectors_tick() from public, anon, authenticated" in SQL
+    assert not re.search(r"order_ticket|orders|broker", FN, re.I)
+
+
+def test_all_eleven_sectors_on_the_page_and_never_more_than_80_tickers_a_call():
+    funds = set(re.search(r"const FUNDS = \[(.*?)\]", FN).group(1).replace('"', "").replace(" ", "").split(","))
+    names = set(re.findall(r"(XL[A-Z]{1,2}):", re.search(r"const SXN=\{(.*?)\}", HTML).group(1)))
+    assert funds == names and len(funds) == 11
+    assert 'i+=80) for(const r of await PXCore.get("quotes",T.slice(i,i+80)' in HTML
+
+
+def test_the_briefs_and_the_periods():
+    assert HTML.count('class="sxbr"') >= 3                          # daily card, weekly card, the uploaded wire and weekly
+    assert re.findall(r'\["(\w+)","([^"]+)"\]', re.search(r"SXP=\[(.*?)\]\]", HTML).group(0)) == [("d1", "Today"), ("w1", "1W"), ("m1", "1M"), ("m3", "3M"), ("m6", "6M"), ("y", "YTD"), ("y1", "12M")]
+    for w in ("LEADING", "GROWING", "BASE", "DOWNHILL"):
+        assert f".sxtag.{w}{{" in HTML

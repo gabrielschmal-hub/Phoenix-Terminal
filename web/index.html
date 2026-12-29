@@ -1372,10 +1372,7 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .opsys{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.12);white-space:nowrap}.opsys.you{background:rgba(10,102,228,.12);color:var(--accent,#0A66E4)}.opsys.s5{background:rgba(45,138,85,.12);color:var(--green)}
 .optable td{white-space:nowrap}
 .etfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.etfc{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto;gap:2px 8px;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
-.etfc:hover{border-color:var(--inkFade)}.etk{font-weight:700;font-size:15px}.ens{font-size:12.5px;color:var(--inkLight);align-self:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ep{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 .em{display:flex;flex-direction:column;font-variant-numeric:tabular-nums}.em i{font-style:normal;font-size:11px;color:var(--inkFade)}.em b{font-size:14px}
-.etfc .em:nth-of-type(1){grid-column:1}.e50{grid-column:1/-1;font-size:11.5px;font-weight:600}
 .tm-h[data-hsec]{cursor:pointer;pointer-events:auto;z-index:2;position:relative}.tm-h[data-hsec]:hover{color:var(--accent)}.tm-c[data-hind]{cursor:pointer}
 .secsheet{max-width:720px}.secperf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.secperf span{display:block;font-size:12px;color:var(--inkLight)}.secperf b{font:700 20px var(--sans);font-variant-numeric:tabular-nums}
 .secnames{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:6px 0 10px}
@@ -1385,7 +1382,7 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .secth{min-width:58px;text-align:right;font-size:11.5px}
 .secind{border-top:1px solid var(--line)}.secind summary{display:flex;align-items:center;gap:6px;padding:9px 0;cursor:pointer;list-style:none}.secind summary::-webkit-details-marker{display:none}
 .sin{flex:1;min-width:0;font-weight:600;font-size:14px}.sin small{display:block;font-weight:400;font-size:11.5px;color:var(--inkFade)}
-@media(max-width:700px){.secperf{grid-template-columns:repeat(2,1fr)}.secnames{grid-template-columns:1fr}.etfg{grid-template-columns:1fr}.etfc{grid-template-columns:auto 1fr auto auto auto auto;align-items:center}.etfc .e50{grid-column:1/-1}.etfc .em{grid-row:auto}
+@media(max-width:700px){.secperf{grid-template-columns:repeat(2,1fr)}.secnames{grid-template-columns:1fr}.etfg{grid-template-columns:1fr}
 .optable th:nth-child(3),.optable td:nth-child(3),.optable th:nth-child(4),.optable td:nth-child(4),.optable th:nth-child(7),.optable td:nth-child(7),.optable th:nth-child(8),.optable td:nth-child(8){display:none}.optable th,.optable td{padding-left:4px!important;padding-right:4px!important}.optable .opsys{padding-left:6px;padding-right:6px}.optable .stpd{padding:2px 6px}.econp .mrow svg{display:none}.econp .mrow{grid-template-columns:minmax(0,1fr) auto 70px}}
 /* collapsed sidebar polish: no floating pill, a clean square highlight */
 @media(min-width:1101px){
@@ -1423,8 +1420,6 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .hm-c b{text-overflow:clip!important;letter-spacing:-.02em}
 .hm-c.nod b{opacity:.75}.hm-c.nod i{opacity:.7}
 .hm-nod{display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:500}.hm-nod i{width:14px;height:10px;border-radius:2px;background:#3B3E46;display:inline-block}
-.etfc{position:relative}.etd{position:absolute;right:10px;top:9px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}.etd.old{color:var(--inkFade);font-weight:500}
-.etfc .ep{margin-right:64px}
 
 /* v45 · SPX dealer gamma grid in Mission Control */
 .gxp .chd{margin-bottom:10px}
@@ -1444,17 +1439,49 @@ tr.hold td:first-child::after{content:"›";float:right;color:var(--inkFade);fon
 .pxnewver{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:90;background:var(--ink,#1d1d1f);color:#fff;border-radius:14px;padding:10px 12px 10px 16px;font-size:13.5px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .pxnewver .mini{background:#fff;color:#1d1d1f;border:0}
 
-/* v48 · Sector ETF cards: one fixed layout at every width (the old 3-column grid let 1M/3M/YTD and the sector name collide
-   when the sidebar was open). Line 1 ticker | price; line 2 sector | today; line 3 three equal columns; line 4 the 50-day. */
+/* the portfolio page's two-column block */
 .etfg{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))!important;gap:10px}
-.etfc{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-areas:"tk px px" "ns ns dy";gap:3px 10px!important;align-items:baseline}
-.etfc .etk{grid-area:tk}.etfc .ep{grid-area:px;text-align:right;font-size:15px}
-.etfc .ens{grid-area:ns;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:baseline}
-.etfc .etd{grid-area:dy;position:static!important;text-align:right;white-space:nowrap;font-size:12.5px}
-.etfc .em,.etfc .em:nth-of-type(1){grid-row:3;grid-column:auto;min-width:0;margin-top:4px}
-.etfc .em b{font-size:14px;white-space:nowrap}
-.etfc .e50,.etfc .etfc .e50{grid-row:4;grid-column:1/-1;margin-top:2px}
-@media(max-width:700px){.etfg{grid-template-columns:1fr!important}.etfc{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:700px){.etfg{grid-template-columns:1fr!important}}
+
+/* 29 Dec 2026 · Sectors: all eleven as lines against the S&P 500, a list to pick from, and a deep dive per sector (Gabriel) */
+:root{--sxLK:#1667D9;--sxLF:#0B8A7D;--sxLV:#D6387F;--sxLY:#D9700B;--sxLC:#7A3FE0;--sxLI:#9A7600;--sxLP:#4C8A1D;--sxLE:#D0342C;--sxLU:#1E95C9;--sxLRE:#8A5A32;--sxLB:#B02FB0}
+:root[data-theme=dark]{--sxLK:#4C9BFF;--sxLF:#2DD4BF;--sxLV:#FF7EB6;--sxLY:#FF9F45;--sxLC:#B88CFF;--sxLI:#E8C547;--sxLP:#9BD770;--sxLE:#FF6B5E;--sxLU:#7FD9FF;--sxLRE:#C8A27A;--sxLB:#E06AE0}
+.sxh{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}.sxh b{font:700 18px var(--serif)}.sxh span{font-size:12.5px;color:var(--inkLight)}
+.sxp{margin:10px 0 8px;width:max-content}.sxp button{padding:0 14px}
+@media(max-width:560px){.sxp{width:100%}.sxp button{flex:1 1 0;padding:0 2px;font-size:12.5px}}
+.sxcv{position:relative}.sxc{display:block;width:100%;touch-action:pan-y;cursor:crosshair}.sxc text{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.sxtip{position:absolute;top:4px;z-index:3;pointer-events:none;background:var(--card2);border-radius:10px;padding:7px 10px;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;box-shadow:0 4px 16px rgba(0,0,0,.28);min-width:104px}.sxtip div{display:flex;gap:8px;align-items:center}.sxtip div b{margin-left:auto;font-weight:600}
+.sxtip i,.sxl i{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.sxbar{display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--inkLight);margin:10px 0 0;padding-bottom:4px}.sxbar button{border:0;background:none;padding:6px 0;min-height:0;font:600 12.5px var(--sans);color:var(--accent);cursor:pointer}
+.sxr{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;row-gap:3px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.sxr>.n{display:flex;align-items:center;gap:7px;min-width:0;border:0;background:none;padding:2px 0;margin:0;min-height:0;font:600 15px var(--sans);color:var(--ink);text-align:left;cursor:pointer;white-space:nowrap;border-radius:0}
+.sxr .dot{width:13px;height:13px;border-radius:50%;flex:none;border:2px solid var(--k);background:var(--k);box-sizing:border-box}.sxr.off .dot{background:transparent;opacity:.6}.sxr.off>.n,.sxr.off>.p,.sxr.off>.w{opacity:.5}
+.sxr>.n small{font-weight:500;font-size:12px;color:var(--inkFade)}
+.sxr>.p{text-align:right;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.sxt{display:flex;flex-wrap:wrap;gap:0 10px;height:18px;overflow:hidden;font-size:12px;line-height:18px;color:var(--inkLight);white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:20px;min-width:0}.sxt b{font-weight:600;color:var(--ink);margin-right:3px}
+.sxdd{border:0;background:var(--fill);color:var(--ink);border-radius:999px;font:500 12px var(--sans);padding:0 10px;height:26px;min-height:0;cursor:pointer;white-space:nowrap;justify-self:end}
+.sxr>.w{display:none}.sxr.mk>.n{cursor:default}.sxr.mk .dot{border-radius:2px;height:3px;border:0;background:var(--ink)}
+.sxtag{font:700 10px/1 var(--sans);letter-spacing:.02em;padding:4px 6px;border-radius:5px;flex:none;display:inline-block}.sxtag.LEADING{background:var(--green);color:var(--card)}.sxtag.GROWING{background:var(--greenBg);color:var(--green)}.sxtag.BASE{background:var(--fill);color:var(--inkLight)}.sxtag.DOWNHILL{background:var(--redBg);color:var(--red)}
+@media(min-width:700px){
+  .sxr{grid-template-columns:minmax(170px,1fr) repeat(7,58px) 82px;column-gap:7px;padding:9px 0}.sxr>.p{display:none}
+  .sxr>.w{display:block;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;padding:5px 5px;border-radius:7px;white-space:nowrap}.sxr>.w.on{font-weight:700}
+  .sxr>.n{grid-column:1}.sxr>.sxt{grid-column:1/9;grid-row:2;font-size:12.5px}.sxr>.sxdd{grid-column:9;grid-row:1/3}
+  .sxr.hd{border-top:0;padding:4px 0}.sxr.hd>*{color:var(--inkFade);font-weight:500;font-size:12px}.sxr.hd>.w{padding:0 5px}.sxr.hd>.w.on{color:var(--ink)}.sxr.mk>.sxdd,.sxr.mk>.sxt{display:none}
+}
+@media(min-width:700px) and (max-width:1000px){.sxr{grid-template-columns:minmax(0,1fr) repeat(7,51px) 78px;column-gap:5px}.sxr>.w{font-size:12px;padding:5px 3px}.sxr>.n small{display:none}}
+@media(max-width:699px){.sxr.hd{display:none}.sxr.mk>.sxt,.sxr.mk>.sxdd{display:none}}
+.sxf{font-size:12px;color:var(--inkFade);margin:10px 0 0;line-height:1.5}
+.sxs .top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:15px;font-variant-numeric:tabular-nums}.sxs h3{margin:0 0 2px;font:700 26px var(--serif)}
+.sxg{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 10px}@media(max-width:700px){.sxg{grid-template-columns:repeat(4,1fr)}}
+.sxg span{display:block;font-size:12px;color:var(--inkLight)}.sxg b{display:block;font:700 16.5px var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}.sxg small{font-size:11px;color:var(--inkFade);font-variant-numeric:tabular-nums}
+.sxs h4{font:600 15px var(--sans);margin:20px 0 4px}
+.sxw{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sxw th{font-weight:500;font-size:12px;color:var(--inkFade);text-align:right;padding:4px 0 6px}.sxw th:first-child,.sxw td:first-child{text-align:left}
+.sxw td{border-top:1px solid var(--line);padding:8px 0;text-align:right;font-size:14px;vertical-align:middle;white-space:nowrap}.sxw tr[data-secgo]{cursor:pointer}.sxw td:first-child{white-space:normal;padding-right:8px;max-width:0;width:36%}
+.sxw th:not(:first-child),.sxw td:not(:first-child){padding-left:9px}@media(max-width:480px){.sxw td{font-size:13.5px}.sxw td small{font-size:11.5px}}
+.sxw td b{font-weight:600;font-size:14.5px}.sxw td small{display:block;font-size:12px;color:var(--inkLight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sxw .wt{display:block;height:3px;border-radius:2px;background:var(--accent);margin:4px 0 0 auto;opacity:.75}
+@media(hover:hover){.sxw tr[data-secgo]:hover td{background:var(--fill)}.sxdd:hover{background:var(--line2)}}
+/* trends in the briefs */
+.sxbr{margin:12px 0 0}.sxbr .g{display:grid;grid-template-columns:82px minmax(0,1fr);gap:7px 8px;align-items:baseline;margin:6px 0 8px;font-size:14px;line-height:1.5}.sxbr .g .tk{white-space:nowrap}.sxbr .g>span:nth-child(odd){text-align:left}.sxbr p{font-size:14px;margin:5px 0;line-height:1.5}.sxbr .num{font-variant-numeric:tabular-nums}
 
 /* v48 · collapsed sidebar: everything on one centre line, same row height, status + theme stay reachable */
 #railTog{padding:0!important}#railTog svg{width:18px;height:18px;display:block;margin:0!important;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -3186,8 +3213,9 @@ function renderMarkets(){
   const a=(S.brief&&S.brief.auto)||{}, w=(S.brief&&S.brief.wire&&S.brief.wire.gabriel)||null;
   const sec=k=>a[k]&&(a[k].note||a[k].title)?`<div class="kick">${esc(a[k].kicker||k)}</div>${a[k].title?`<b style="font:700 16px var(--serif)">${esc(a[k].title)}</b>`:""}<p class="sf" style="font-size:14.5px">${richText(a[k].note||"")}</p>`:"";
   const bp=`<div class="pills" style="float:right;margin:-4px 0 6px 10px"><button data-mcbrief="daily" class="${S.mcBrief==="daily"?"on":""}">Daily</button><button data-mcbrief="weekly" class="${S.mcBrief==="weekly"?"on":""}">Weekly</button></div>`;
-  const brief=S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}</div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
+  const brief=S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}<div class="sxbr" data-kind="weekly"></div></div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
     ${a.markets&&a.markets.items?`<div class="chips2">${a.markets.items.map(it=>`<span class="${it.tone==="up"?"up":it.tone==="dn"?"dn":""}">${richText(it.html)}</span>`).join("")}</div>`:""}
+    <div class="sxbr" data-kind="daily"></div>
     ${todayHtml()}
     ${sec("stance")||sec("macro")?`<details class="sub" style="margin:4px -22px 0;border-top:1px solid var(--line)"><summary>Stance and macro</summary><div style="padding:0 22px 6px">${sec("stance")}${sec("macro")}</div></details>`:""}
     ${w?`<details class="sub" style="margin:8px -18px 0"><summary>Your wire · ${esc(w.date||"")}</summary><div style="padding:0 18px 10px">${w.headline?`<b style="font:700 16px var(--serif)">${richText(w.headline)}</b>`:""}${w.recap?`<p class="sf" style="font-size:14.5px">${richText(w.recap.note)}</p>${(w.recap.items||[]).map(it=>`<p style="margin:4px 0;font-size:14px">${richText(it.html)}</p>`).join("")}`:""}${(w.sections&&w.sections.length)||w.headline?`<p><button class="mini" data-wireopen="daily">Read the full wire &#8594;</button></p>`:""}</div></details>`:""}</div>`;
@@ -4660,13 +4688,6 @@ function openPosHtml(){ const T=((S.px&&S.px.trades)||[]).filter(t=>t.status==="
   return `<div class="panel oppos"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Open positions</b><span class="mut" style="font-size:12px">${[["Yours",by("Yours")],["MME · S5",by("MME · S5")],["stopped",nst]].filter(x=>x[1]).map(x=>x[1]+" "+x[0]).join(" · ")}</span><span style="flex:1"></span><button class="mini" data-gotab="tests" data-tsub="mme">MME test</button></div>
     <div class="chain" style="max-height:none"><table class="gtable optable"><thead><tr><th style="text-align:left">Ticker</th><th style="text-align:left">From</th><th style="text-align:left">Opened</th><th>Entry</th><th>Last</th><th>P&amp;L</th><th>$</th><th>Stop</th><th>To stop</th></tr></thead><tbody>${body}</tbody></table></div>
     <p class="mut" style="font-size:12px;margin:6px 0 0">MME rows are the $10k test account.${nst?" A stopped trade shows its result at the stop; the exact one is booked at the 06:00 review.":""} Tap a ticker for its stock page.</p></div>`; }
-/* --- sector ETFs as a proper card, right under the economy */
-function etfCardHtml(){ const E=Object.entries((S.mk&&S.mk.spdr)||{}); if(!E.length) return ""; const s=E.sort((a,b)=>(+b[1].m1||0)-(+a[1].m1||0));
-  const pc_=v=>v==null||!isFinite(+v)?"--":(+v>=0?"+":"")+f2(+v,1)+"%";
-  return `<div class="panel s12 etfp"><div class="tools" style="margin-bottom:6px"><b style="font:700 16px var(--serif)">Sector ETFs</b><span class="mut" style="font-size:12px">SPDR · best month first · close ${esc(dShort(String((s[0][1]||{}).date||"")))} · tap for the ETF's page</span></div>
-    <div class="etfg">${s.map(([k,v])=>{ const gap=v.close&&v.sma50?(v.close/v.sma50-1)*100:null; return `<button type="button" class="etfc" data-go="${esc(k)}"><span class="etk">${esc(k)}</span><span class="ens">${esc(v.sector||"")}</span><span class="ep">${v.close!=null?f2(+v.close):"--"}</span>
-      <span class="em"><i>1M</i><b class="${cls(+v.m1)}">${pc_(v.m1)}</b></span><span class="em"><i>3M</i><b class="${cls(+v.m3)}">${pc_(v.m3)}</b></span><span class="em"><i>YTD</i><b class="${cls(+v.y)}">${pc_(v.y)}</b></span>
-      <span class="e50 ${v.above?"up":"dn"}">${v.above?"Above":"Below"} 50-day${gap!=null?" · "+(gap>=0?"+":"")+f2(gap,1)+"%":""}</span></button>`; }).join("")}</div></div>`; }
 /* --- sector deep dive: performance, industries and every name, from the heat map's data */
 function sectorSheet(secName,indName){ const H=S.hm; if(!H||!H.inds) return; const inds=H.inds.filter(i=>i.sec===secName).sort((a,b)=>b.mc-a.mc); const imap={}; for(const i of H.inds) imap[i.ind]=i;
   const tot=inds.reduce((a,i)=>a+i.mc,0)||1, w=k=>{ const ok=inds.filter(i=>isFinite(i[k])); const ww=ok.reduce((a,i)=>a+i.mc,0); return ww?ok.reduce((a,i)=>a+i.mc*i[k],0)/ww:null; };
@@ -4765,24 +4786,122 @@ sectorSheet=(function(orig){ return function(secName,indName){ const H=S.hm; if(
   orig(secName,indName); const sh=$("sheet"); if(!sh) return; for(const v of sh.querySelectorAll(".sv")) if(/^--$/.test(v.textContent.trim())){ v.textContent="—"; v.title="no price today"; }
   if(H&&H.rows){ const lastS=lastSessionDate(), imap={}; for(const i of H.inds||[]) imap[i.ind]=i; const names=H.rows.filter(r=>((imap[r.ind]||{}).sec||r.sec)===secName), fr=names.filter(r=>r.d1!=null&&String(r.qt||"").slice(0,10)>=lastS).length;
     const p=sh.querySelector(".secperf"); if(p) p.insertAdjacentHTML("afterend",`<p class="mut" style="font-size:12.5px;margin:8px 0 0">${fr} of ${names.length} names have a price from the latest session; the rest show Phoenix's last daily move, or “—” when there is none. The 1-day sector figure is Phoenix's industry return for its last daily file.</p>`); } }; })(sectorSheet);
-/* sector ETFs: today's move on the card, and a sheet with the fund's top holdings and how each is doing today */
-S.etfTop=undefined; S.etfQ=S.etfQ||{};
-function etfTopLoad(){ if(S.etfTop!==undefined||!S.mcp) return; S.etfTop=null; PXCore.get("etf_top").then(r=>{ const m={}; for(const x of r||[]) m[x.etf]={top:Array.isArray(x.top)?x.top:[],name:x.name}; S.etfTop=m; const all=[...Object.keys(m),...Object.values(m).flatMap(x=>x.top)].filter(okTk); return PXCore.get("quotes",[...new Set(all)]); }).then(q=>{ for(const r of q||[]) S.etfQ[r.ticker]=r; if(S.tab==="markets") renderMarkets(); }).catch(()=>{ S.etfTop=false; }); }
-function etfDay(t){ const q=S.etfQ[t]; if(!q||q.chg_pct==null) return null; const d=new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}); return {ch:+q.chg_pct,last:+q.last,d,fresh:d>=lastSessionDate()}; }
-etfCardHtml=(function(orig){ return function(){ etfTopLoad(); let h=orig(); if(!h) return h; h=h.replace(/<button type="button" class="etfc" data-go="([A-Z]+)">/g,(m,k)=>{ const d=etfDay(k); return `<button type="button" class="etfc" data-etf="${k}"><span class="etd ${d&&d.fresh?(d.ch>=0?"up":"dn"):"old"}" title="${d?(d.fresh?"today":"last price "+esc(dShort(d.d))):"no price"}">${d?(d.ch>=0?"+":"")+f2(d.ch,2)+"%":"—"}</span>`; });
-  return h.replace("· tap for the ETF's page","· tap for its holdings"); }; })(etfCardHtml);
-function etfSheet(k){ const v=((S.mk&&S.mk.spdr)||{})[k]||{}, T=(S.etfTop&&S.etfTop[k])||{top:[]}, d=etfDay(k), nm={}; for(const r of ((S.hm&&S.hm.rows)||[])) nm[r.t]=r.n;
-  const pc_=x=>x==null||!isFinite(+x)?"—":(+x>=0?"+":"")+f2(+x,1)+"%", gap=v.close&&v.sma50?(v.close/v.sma50-1)*100:null;
-  const rows=T.top.map((t,i)=>{ const q=etfDay(t); return `<button type="button" class="secn" data-secgo="${esc(t)}"><b>${i+1}. ${esc(t)}</b><span class="mut">${esc(nm[t]||"")}</span><span class="sv ${q&&q.fresh?cls(q.ch):"old"}" title="${q?(q.fresh?"today":"last price "+esc(dShort(q.d))):"no price on file"}">${q?(q.ch>=0?"+":"")+f2(q.ch,2)+"%":"—"}</span></button>`; }).join("");
-  const fresh=T.top.filter(t=>{ const q=etfDay(t); return q&&q.fresh; }).length;
-  $("sheet").innerHTML=`<div class="secsheet"><div class="kick" style="margin-top:0">Sector ETF</div><h3 id="mTitle" style="margin:0 0 2px;font:700 26px var(--serif)">${esc(k)} · ${esc(v.sector||"")}</h3><p class="mut" style="margin:0 0 12px;font-size:13px">${esc(T.name||"")}</p>
-    <div class="secperf">${[["Today",d&&d.fresh?d.ch:null,!d?"no price":d.fresh?"":"last "+dShort(d.d)],["1 month",+v.m1],["3 months",+v.m3],["Year to date",+v.y]].map(([l,x,sub])=>`<div><span>${l}</span><b class="${cls(x)}">${l==="Today"&&x!=null?(x>=0?"+":"")+f2(x,2)+"%":pc_(x)}</b>${sub?`<small class="mut" style="display:block;font-size:11.5px">${esc(sub)}</small>`:""}</div>`).join("")}</div>
-    ${v.close!=null?`<p class="mut" style="font-size:12.5px;margin:8px 0 0">Close ${f2(+v.close)} on ${esc(dShort(String(v.date||"")))} · ${v.above?"above":"below"} its 50-day average${gap!=null?` by ${f2(Math.abs(gap),1)}%`:""}.</p>`:""}
-    <div class="kick">Top holdings${T.top.length?` · ${fresh} of ${T.top.length} priced today`:""}</div>${T.top.length?`<div class="secnames">${rows}</div>`:`<p class="mut">Holdings are not on file for this fund yet.</p>`}
-    <p class="mut" style="font-size:12px;margin:10px 0 0">Holdings: the fund's ten largest positions from Phoenix's ETF profiles, largest first (weights not on file). Day moves come from the latest prices; “—” means no price today.</p>
-    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="mini" data-hsgo="${esc(k)}">Open ${esc(k)} page</button><button id="mClose" data-hsx>Close</button></div></div>`;
-  $("modal").classList.add("show"); }
-document.addEventListener("click",e=>{ const b=e.target.closest("[data-etf]"); if(b){ etfSheet(b.dataset.etf); } });
+
+/* ================= 29 Dec 2026 · Sectors: lines against the S&P 500, a list to pick from, a deep dive, trends in the briefs (daily job: supabase/functions/sectors) ================= */
+/* S.sx.P: per fund its ten biggest companies with weights, a year of closes and its trend; per ticker the closes each period is measured from. The live price is set
+   against those, so every figure moves with the price. Inside claude.ai (no sector job there) the list shows Phoenix's own monthly figures, without lines or trends. */
+const SXN={XLK:"Technology",XLF:"Financials",XLV:"Health care",XLY:"Consumer discretionary",XLC:"Communication",XLI:"Industrials",XLP:"Consumer staples",XLE:"Energy",XLU:"Utilities",XLRE:"Real estate",XLB:"Materials"};
+const SXS={...SXN,XLY:"Cons. discretionary",XLP:"Cons. staples"}, SXP=[["d1","Today"],["w1","1W"],["m1","1M"],["m3","3M"],["m6","6M"],["y","YTD"],["y1","12M"]], sxCol=k=>k==="SPY"?"var(--ink)":`var(--sx${k.slice(1)})`;
+S.sx={P:null,q:{},at:0,day:null,...(()=>{ const g=(k,d)=>{ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }, v=g("pxt_sxper","d1"); return {per:SXP.some(x=>x[0]===v)?v:"d1",off:new Set(g("pxt_sxoff","").split(",").filter(x=>SXN[x]))}; })()};
+async function sxLoad(){ if(S.sx.busy||!S.mcp) return; S.sx.busy=true; try{
+    if(OWN()){ const r=await PXCore.get("sectors",null,{fresh:!!S.sx.P&&Date.now()-S.sx.pat>30*60e3}); S.sx.pat=Date.now(); if(r&&r[0]&&r[0].p) S.sx.P=r[0].p;
+      const d=await PXCore.get("sector_day",null,{fresh:!!S.sx.day}).catch(()=>null); if(d&&d.length) S.sx.day={d:d[0].d,p:Object.fromEntries(d.map(x=>[x.t,x.p]))}; }
+    if(!S.sx.P&&!S.sx.top){ const m={}; for(const x of await PXCore.get("etf_top")||[]) m[x.etf]=(Array.isArray(x.top)?x.top:[]).map(t=>({t:t==="GOOGL"?"GOOG":t})); S.sx.top=m; }
+    const F=S.sx.P?Object.values(S.sx.P.funds).flatMap(f=>f.top.map(x=>x.t)):Object.values(S.sx.top||{}).flatMap(a=>a.map(x=>x.t)), T=[...new Set(["SPY",...Object.keys(SXN),...F])].filter(okTk);
+    for(let i=0;i<T.length;i+=80) for(const r of await PXCore.get("quotes",T.slice(i,i+80),{fresh:true})||[]) S.sx.q[r.ticker]=r;
+    S.sx.at=Date.now(); }catch(e){ S.sx.err=String(e&&e.message||e); S.sx.at=Date.now(); }finally{ S.sx.busy=false; } sxPaint(); }
+/* one ticker: price, today's move, and the return over every period */
+function sxOf(t){ const x=S.sx.P&&S.sx.P.px[t], q=S.sx.q[t], day=q&&q.quote_ts?new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}):null, last=q&&+q.last>0?+q.last:null, ls=lastSessionDate();
+  const o={t,last,day,d1:last&&q.chg_pct!=null&&day>=ls?+q.chg_pct:null};
+  if(x){ const ok=last&&day>=x.d&&Math.abs(last/x.c-1)<.45, px=ok?last:x.c, b=ok&&day>S.sx.P.session?x.b1:x.b; o.last=px; o.next=b===x.b1; if(!ok) o.day=x.d; ["w1","m1","m3","m6","y","y1"].forEach((k,i)=>{ o[k]=b[i]?(px/b[i]-1)*100:null; }); o.gap=x.s50?(px/x.s50-1)*100:null; }
+  else { const v=((S.mk&&S.mk.spdr)||{})[t]; if(v){ o.last=last||+v.close; o.m1=+v.m1; o.m3=+v.m3; o.y=+v.y; o.gap=v.close&&v.sma50?(v.close/v.sma50-1)*100:null; } } return o; }
+const sxTop=k=>S.sx.P?((S.sx.P.funds[k]||{}).top||[]):((S.sx.top||{})[k]||[]), sxTr=k=>S.sx.P&&S.sx.P.tr&&S.sx.P.tr[k]||null, sxTag=l=>l?`<span class="sxtag ${l}">${l}</span>`:"";
+const sxF=(v,d)=>{ if(v==null||!isFinite(v)) return "—"; const a=Math.abs(v), k=a>=99.5?0:d==null?(a>=9.95?1:2):d; return (a<.5/10**k?"":v>0?"+":"−")+f2(a,k)+"%"; }, sxC=(v,d=2)=>v==null||!isFinite(v)||Math.abs(v)<.5/10**d?"":v>0?"up":"dn";
+function sxCo(x){ const r=((S.hm&&S.hm.rows)||[]).find(r=>r.t===x.t); return x.t==="GOOG"?"Alphabet":((r&&r.n)||x.n||"").replace(/,? (Inc|Corp|Corporation|Company|Co|plc|Ltd|Limited|Incorporated|N\.V|S\.A)\.?( New)?$/i,"").replace(/ (Class|Cl|Inc|Corp) [A-C]$/i,"").replace(/^The /,""); }
+function sxWhen(){ const ns=nySession(), spy=sxOf("SPY"), d=spy.day; return ns.k==="reg"?"live":d?"close "+dShort(d):""; }
+
+/* ---- the lines: every fund and the S&P 500 from the same starting point, in % ---- */
+const sxBack=(d,m)=>{ const [y,mo,q]=d.split("-").map(Number), k=y*12+mo-1-m, Y=Math.floor(k/12), M=((k%12)+12)%12; return `${Y}-${String(M+1).padStart(2,"0")}-${String(Math.min(q,new Date(Date.UTC(Y,M+1,0)).getUTCDate())).padStart(2,"0")}`; };
+function sxLines(per,T){ const P=S.sx.P, out={x:[],L:{},ticks:[]}, dl=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",o);
+  if(per==="d1"){ const D=S.sx.day; if(!D||!D.p.SPY) return null; const pc=t=>{ const q=S.sx.q[t], o=sxOf(t); return q&&+q.prev_close>0&&o.day===D.d?+q.prev_close:D.p[t]&&D.p[t][0]?+D.p[t][0][1]:null; }, n=Math.min(78,Math.max(...D.p.SPY.map(p=>Math.round(p[0]/5))));
+    out.x=Array.from({length:n+1},(_,i)=>{ const m=570+i*5; return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")} New York`; }); out.span=78; out.ticks=[[0,"09:30"],[30,"12:00"],[54,"14:00"],[78,"16:00"]].filter(t=>t[0]<=Math.max(n,78));
+    for(const t of T){ const a=D.p[t], b=pc(t); if(!a||!b) continue; const M=new Map(a.map(p=>[Math.min(78,Math.round(p[0]/5)),+p[1]])); let c=+a[0][1]; const o=sxOf(t), L=out.x.map((_,i)=>{ c=M.get(i)||c; return (c/b-1)*100; }); if(o.d1!=null&&o.day===D.d) L[L.length-1]=o.d1; out.L[t]=L; } return out; }
+  if(!P) return null; const spy=sxOf("SPY"), live=spy.next&&spy.day>P.session, ref=live?spy.day:P.session, D=P.dates, before=D.filter(d=>d<ref), cl=t=>t==="SPY"?P.spy:(P.funds[t]||{}).cl;
+  if(per==="w1"&&P.h&&P.h.t.length){ const d0=before[before.length-5], hd=P.h.t.map(x=>new Date(x*1000).toLocaleDateString("en-CA",{timeZone:"America/New_York"})), ix=hd.map((d,i)=>d>d0?i:-1).filter(i=>i>=0), i0=D.indexOf(d0); if(ix.length<3) return null;
+    out.x=[dShort(d0),...ix.map(i=>dShort(hd[i])),...(live?[dShort(ref)]:[])]; let was=""; ix.forEach((i,k)=>{ if(hd[i]!==was){ was=hd[i]; out.ticks.push([k+1,dl(was,{weekday:"short"})]); } });
+    for(const t of T){ const h=P.h[t], c=cl(t); if(!h||!c) continue; const b=c[i0], o=sxOf(t), L=[0,...ix.map(i=>(h[i]/b-1)*100)]; if(live) L.push(o.w1); else if(o.w1!=null) L[L.length-1]=o.w1; out.L[t]=L; } return out; }
+  const from=per==="y"?(+ref.slice(0,4)-1)+"-12-31":per==="w1"?before[before.length-5]:sxBack(ref,{m1:1,m3:3,m6:6,y1:12}[per]); let a=0; while(a<D.length-2&&D[a+1]<=from) a++;
+  const X=[...D.slice(a),...(live?[ref]:[])]; out.x=X.map(d=>dl(d,{day:"numeric",month:"short",year:"numeric"})); const months=[]; X.forEach((d,i)=>{ if(i&&d.slice(0,7)!==X[i-1].slice(0,7)) months.push(i); });
+  if(per==="m1"||per==="w1"){ const st=Math.max(1,Math.round(X.length/4)); for(let i=0;i<X.length-st/2;i+=st) out.ticks.push([i,dl(X[i],{day:"numeric",month:"short"})]); } else { const st=Math.ceil(months.length/6); months.forEach((i,k)=>{ if(k%st===0) out.ticks.push([i,dl(X[i],{month:"short"})]); }); }
+  for(const t of T){ const c=cl(t); if(!c) continue; const o=sxOf(t), L=c.slice(a).map(v=>(v/c[a]-1)*100); if(live) L.push(o[per]!=null?o[per]:L[L.length-1]); else if(o[per]!=null) L[L.length-1]=o[per]; out.L[t]=L; } return out; }
+function sxDraw(box,per,T,H){ const svg=box.querySelector("svg"), tip=box.querySelector(".sxtip"), W=box.clientWidth||330, A=sxLines(per,[...T,"SPY"]); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px"; tip.style.display="none"; svg.onpointermove=svg.onpointerdown=null;
+  if(!A||!A.L.SPY||A.L.SPY.length<2){ svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="var(--inkFade)">${S.sx.at?"No line for this period yet":"Reading prices…"}</text>`; return; }
+  const K=Object.keys(A.L), n=A.x.length, span=A.span||n-1, all=K.flatMap(k=>A.L[k]).filter(isFinite), lo=Math.min(0,...all), hi=Math.max(0,...all), R=(hi-lo)||1, pl=2, pr=46, pt=10, pb=22, y=v=>pt+(hi+R*.03-v)/(R*1.06)*(H-pt-pb), x=i=>pl+i/(span||1)*(W-pl-pr);
+  const st=[.1,.2,.25,.5,1,2,2.5,5,10,20,25,50,100].find(q=>R/q<=5)||200, dp=st%1?(st*10%1?2:1):0; let o="", yl="";
+  for(let g=Math.ceil(lo/st-1e-9);g<=hi/st+1e-9;g++){ const v=g*st; o+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line${g?"":"2"})"/>`; yl+=`<text x="${pl}" y="${y(v)-3}" font-size="10.5" fill="var(--inkLight)" stroke="var(--card)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${g?(v>0?"+":"−")+f2(Math.abs(v),dp)+"%":"0%"}</text>`; }
+  let px=-99; for(const [i,l] of A.ticks){ const X=x(i); if(X-px<34||X>W-pr+4) continue; px=X; o+=`<text x="${Math.max(X,pl)}" y="${H-5}" font-size="11" text-anchor="${X<20?"start":X>W-pr-14?"end":"middle"}" fill="var(--inkFade)">${esc(l)}</text>`; }
+  const pth=k=>A.L[k].map((v,i)=>(i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1)).join(""), order=[...K.filter(k=>k!=="SPY"),"SPY"];
+  o+=order.map(k=>`<path d="${pth(k)}" fill="none" stroke="${sxCol(k)}" stroke-width="${k==="SPY"?2.6:K.length>7?1.6:2}" stroke-linejoin="round" stroke-linecap="round"/>`).join("");
+  /* names at the ends of the lines, moved apart when they would touch */
+  const E=order.map(k=>({k,y:y(A.L[k][A.L[k].length-1])})).sort((a,b)=>a.y-b.y), gp=Math.min(13,(H-pt-pb+10)/E.length); E.forEach((e,i)=>{ e.p=Math.max(e.y,i?E[i-1].p+gp:pt); }); for(let i=E.length-1,m=H-pb+4;i>=0;i--){ E[i].p=Math.min(E[i].p,m); m=E[i].p-gp; }
+  const xe=x(n-1); o+=E.map(e=>`<path d="M${xe+1} ${e.y.toFixed(1)}L${Math.max(xe+5,W-pr+3)} ${e.p.toFixed(1)}" stroke="${sxCol(e.k)}" stroke-width="1" opacity=".55" fill="none"/><circle cx="${Math.max(xe+5,W-pr+3)+3}" cy="${e.p.toFixed(1)}" r="3" fill="${sxCol(e.k)}"/><text x="${Math.max(xe+5,W-pr+3)+9}" y="${(e.p+3.8).toFixed(1)}" font-size="10.5" font-weight="${e.k==="SPY"?700:500}" fill="var(--ink)">${e.k==="SPY"?"S&amp;P":e.k}</text>`).join("");
+  svg.innerHTML=o+yl+`<g style="display:none"><line y1="${pt}" y2="${H-pb}" stroke="var(--inkLight)" stroke-dasharray="2 3"/>${order.map(k=>`<circle r="3" fill="${sxCol(k)}"/>`).join("")}</g>`;
+  const g=svg.lastElementChild, at=e=>{ const b=svg.getBoundingClientRect(), i=Math.max(0,Math.min(n-1,Math.round((e.clientX-b.left-pl)/(W-pl-pr)*span))), X=x(i); g.style.display=""; const [ln,...cs]=g.children; ln.setAttribute("x1",X); ln.setAttribute("x2",X); order.forEach((k,q)=>{ cs[q].setAttribute("cx",X); cs[q].setAttribute("cy",y(A.L[k][i])); });
+    tip.innerHTML=`<span class="mut">${esc(A.x[i])}</span>`+[...order].sort((a,b)=>A.L[b][i]-A.L[a][i]).map(k=>`<div><i style="background:${sxCol(k)}"></i>${k==="SPY"?"<strong>S&amp;P 500</strong>":k}<b class="${sxC(A.L[k][i])}">${sxF(A.L[k][i])}</b></div>`).join(""); tip.style.display=""; const right=X>(W-pr)/2; tip.style.left=right?"4px":"auto"; tip.style.right=right?"auto":pr+4+"px"; };
+  svg.onpointermove=at; svg.onpointerdown=at; svg.onpointerleave=svg.onpointercancel=()=>{ g.style.display="none"; tip.style.display="none"; }; }
+const sxBox=id=>`<div class="sxcv" id="${id}"><svg class="sxc" role="img" aria-label="Sectors against the S&amp;P 500"></svg><div class="sxtip" style="display:none"></div></div>`;
+const sxOn=()=>Object.keys(SXN).filter(k=>!S.sx.off.has(k));
+function sxMain(){ const b=$("sxMain"); if(b&&b.clientWidth) sxDraw(b,S.sx.shown||S.sx.per,sxOn(),b.clientWidth>640?380:300); sxBriefs(); }
+
+/* ---- the card ---- */
+function etfCardHtml(){ if(!S.sx.at&&!S.sx.busy) sxLoad(); if(!S.sx.P&&!(S.mk&&S.mk.spdr&&Object.keys(S.mk.spdr).length)) return "";
+  let per=S.sx.per; const R=Object.keys(SXN).map(sxOf), mk={...sxOf("SPY"),mk:true}, A=[...R,mk], has=k=>R.filter(r=>r[k]!=null).length>=6; if(!has(per)) per=has("d1")?"d1":"m1"; S.sx.shown=per;
+  A.sort((a,b)=>(b[per]??-1e9)-(a[per]??-1e9)); const pers=SXP.filter(([k])=>has(k)||k===per), nm=pers.find(x=>x[0]===per)[1], cmx={}; for(const [k] of SXP) cmx[k]=Math.max(.01,...A.map(r=>Math.abs(r[k]||0)));
+  const tint=(v,k)=>v==null?"":`background:color-mix(in srgb,var(--${v>=0?"green":"red"}) ${Math.round(4+Math.min(1,Math.abs(v)/cmx[k])*26)}%,transparent)`;
+  const row=r=>{ const off=S.sx.off.has(r.t), top=r.mk?[]:sxTop(r.t).slice(0,4).map(x=>sxOf(x.t)), tr=r.mk?null:sxTr(r.t);
+    return `<div class="sxr${r.mk?" mk":""}${off?" off":""}" data-row="${r.t}" style="--k:${sxCol(r.t)}">${r.mk?`<span class="n"><span class="dot"></span>S&amp;P 500</span>`:`<button type="button" class="n" role="checkbox" aria-checked="${!off}" data-sxt="${r.t}"><span class="dot"></span>${esc(SXS[r.t])}<small>${r.t}</small>${tr?sxTag(tr.l):""}</button>`}<span class="p ${r.mk?"":sxC(r[per])}">${sxF(r[per])}</span>`
+      +SXP.map(([k])=>`<span class="w${k===per?" on":""}" style="${r.mk?"":tint(r[k],k)}">${sxF(r[k])}</span>`).join("")
+      +`<span class="sxt">${top.length?top.map(x=>`<span><b>${esc(x.t)}</b>${x[per]==null?"":`<span class="${sxC(x[per],1)}">${sxF(x[per],1)}</span>`}</span>`).join(""):r.mk?"":"no holdings on file"}</span>${r.mk?"":`<button type="button" class="sxdd" data-etf="${r.t}" aria-label="Deep dive into ${esc(SXN[r.t])}">Deep dive</button>`}</div>`; };
+  const asof=S.sx.P?Object.values(S.sx.P.funds).map(f=>f.asof).filter(Boolean).sort()[0]:null;
+  return `<div class="panel s12 etfp"><div class="sxh"><b>Sectors against the S&amp;P 500</b><span>${esc(sxWhen())}</span></div>
+    <div class="pills sxp" role="tablist" aria-label="Period">${pers.map(([k,l])=>`<button type="button" role="tab" data-sxper="${k}" class="${k===per?"on":""}" aria-selected="${k===per}">${l}</button>`).join("")}</div>
+    ${S.sx.P?sxBox("sxMain")+`<div class="sxbar"><span style="flex:1">Tap a sector to show or hide its line</span><button type="button" data-sxall="1">All</button><button type="button" data-sxall="0">None</button></div>`:""}
+    <div><div class="sxr hd"><span class="n">Best ${nm==="Today"?"today":"over "+nm} first</span>${SXP.map(([k,l])=>`<span class="w${k===per?" on":""}">${l}</span>`).join("")}<span></span></div>${A.map(row).join("")}</div>
+    <p class="sxf">${S.sx.P&&S.sx.P.tr?"Trend over the last 10 weeks. LEADING: rising and ahead of the S&amp;P 500. GROWING: rising. BASE: flat or turning. DOWNHILL: falling. ":""}${S.sx.P?`Sectors are the State Street sector funds${asof?`, holdings of ${esc(dShort(asof))}`:""}. Returns without dividends.`:"Sectors are the State Street sector funds; returns from Phoenix."}</p></div>`; }
+function sxPaint(){ sxBriefs(); if(S.tab!=="markets") return; const el=document.querySelector("#mkTab .etfp"); if(!el){ renderMarkets(); return; } const h=etfCardHtml(); if(h){ const w=document.createElement("div"); w.innerHTML=h; el.replaceWith(w.firstElementChild); sxMain(); }
+  if(S.sx.open&&$("modal").classList.contains("show")&&$("sheet").querySelector(".sxs")){ const sh=$("sheet"), y=sh.scrollTop; etfSheet(S.sx.open); sh.scrollTop=y; } }
+
+/* ---- deep dive ---- */
+const sxTrTxt=tr=>{ const d=tr.since?` since ${dShort(tr.since)}`:"", a=f2(Math.abs(tr.s),1)+"%"; return {LEADING:`${d}. It rose ${a} a month over the last 10 weeks, ahead of the S&amp;P 500.`,GROWING:`${d}. It rose ${a} a month over the last 10 weeks.`,BASE:`${d}. No clear direction over the last 10 weeks (${sxF(tr.s,1)} a month).`,DOWNHILL:`${d}. It fell ${a} a month over the last 10 weeks.`}[tr.l].replace(/^\. /," "); };
+function etfSheet(k){ const o=sxOf(k), m=sxOf("SPY"), f=S.sx.P&&S.sx.P.funds[k], tr=sxTr(k), T=sxTop(k).map(x=>({...x,o:sxOf(x.t)})); S.sx.open=k;
+  const G=[["Today","d1"],["1 week","w1"],["1 month","m1"],["3 months","m3"],["6 months","m6"],["This year","y"],["12 months","y1"]].filter(([,q])=>o[q]!=null||q==="d1"), mw=Math.max(.01,...T.map(x=>x.w||0)), sum=T.reduce((a,x)=>a+(x.w||0),0);
+  const C=T.filter(x=>x.w&&x.o.d1!=null).map(x=>({t:x.t,c:x.w*x.o.d1/100})).sort((a,b)=>b.c-a.c), up=C[0]&&C[0].c>=.005?C[0]:null, dn=C.length&&C[C.length-1].c<=-.005?C[C.length-1]:null, pt=c=>`${f2(Math.abs(c),2)} points`, rng=S.sx.rng||"y";
+  const mover=up||dn?`${k} today: ${up?`<b>${esc(up.t)}</b> added the most (${pt(up.c)})`:""}${up&&dn?", ":""}${dn?`<b>${esc(dn.t)}</b> took off the most (${pt(dn.c)})`:""}.`:"";
+  $("sheet").innerHTML=`<div class="secsheet sxs"><h3 id="mTitle">${esc(SXN[k])}</h3><p class="top"><span class="mut">${k}</span><b>${o.last!=null?f2(o.last):"—"}</b><b class="${sxC(o.d1)}">${sxF(o.d1)}</b><span class="mut" style="font-size:12.5px">${esc(sxWhen())}</span></p>
+    ${tr?`<p style="font-size:14px;margin:0 0 14px;line-height:1.5">${sxTag(tr.l)}${sxTrTxt(tr)}${tr.was?` Before that: ${tr.was}.`:""}</p>`:""}
+    <div class="sxg">${G.map(([l,q])=>`<div><span>${l}</span><b class="${sxC(o[q])}">${sxF(o[q])}</b>${m[q]==null?"":`<small>S&amp;P ${sxF(m[q])}</small>`}</div>`).join("")}</div>
+    ${o.gap!=null?`<p class="mut" style="font-size:13px;margin:12px 0 0">${o.gap>=0?"Above":"Below"} its 50-day average by ${f2(Math.abs(o.gap),1)}%.</p>`:""}
+    ${f&&f.cl?`<h4>Against the S&amp;P 500</h4><div class="pills sxp" style="margin:6px 0 8px">${SXP.map(([q,l])=>`<button type="button" data-sxrng="${q}" class="${rng===q?"on":""}">${l}</button>`).join("")}</div>${sxBox("sxOne")}`:""}
+    <h4>Biggest holdings</h4>${mover?`<p style="font-size:13.5px;margin:0 0 6px">${mover}</p>`:""}
+    ${T.length?`<table class="sxw"><thead><tr><th>Company</th>${sum?"<th>Weight</th>":""}<th>Today</th>${f?"<th>1M</th><th>YTD</th>":""}</tr></thead><tbody>${T.map(x=>`<tr data-secgo="${esc(x.t)}" tabindex="0"><td><b>${esc(x.t)}</b><small>${esc(sxCo(x))}</small></td>${sum?`<td>${f2(x.w,1)}%<i class="wt" style="width:${Math.round(x.w/mw*44)}px"></i></td>`:""}<td class="${sxC(x.o.d1,1)}">${sxF(x.o.d1,1)}</td>${f?`<td class="${sxC(x.o.m1,1)}">${sxF(x.o.m1,1)}</td><td class="${sxC(x.o.y,1)}">${sxF(x.o.y,1)}</td>`:""}</tr>`).join("")}</tbody></table>`:`<p class="mut">The holdings of this fund haven't come in yet. They are read every evening after the US close.</p>`}
+    <p class="sxf">${f?`These ten make up ${f2(sum,0)}% of the fund; it holds ${f.n} companies. Weights: State Street, ${esc(dShort(f.asof||""))}. Returns without dividends. Tap a company for its chart.`:T.length?"The ten biggest, largest first.":""}</p>
+    <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button class="mini" data-hsgo="${k}">Open ${k} chart</button><button id="mClose" data-hsx>Close</button></div></div>`;
+  $("modal").classList.add("show"); if($("sxOne")) sxDraw($("sxOne"),rng,[k],190); }
+
+/* ---- the briefs: which sectors and industries lead, grow, base or go downhill, and what changed ---- */
+function sxBriefHtml(kind,bare){ const P=S.sx.P; if(!P||!P.tr) return ""; const wkly=kind==="weekly", per=wkly?"w1":"d1", by={LEADING:[],GROWING:[],BASE:[],DOWNHILL:[]}, A=Object.keys(SXN).filter(k=>P.tr[k]).map(k=>({...sxOf(k),tr:P.tr[k]}));
+  for(const r of [...A].sort((a,b)=>b.tr.s-a.tr.s)) by[r.tr.l].push(r); by.DOWNHILL.reverse();
+  const num=v=>`<span class="num ${sxC(v,1)}">${sxF(v,1)}</span>`, tk=r=>`<span class="tk" data-etf="${r.t}" role="button">${esc(SXN[r.t])}</span>`, g=Object.entries(by).filter(([,a])=>a.length).map(([l,a])=>`<span>${sxTag(l)}</span><span>${a.map(r=>`${tk(r)}&nbsp;${num(r.tr.s)}`).join(", ")}</span>`).join("");
+  const R=A.filter(r=>r[per]!=null).sort((a,b)=>b[per]-a[per]), nm=r=>`${tk(r)}&nbsp;${num(r[per])}`, spy=sxOf("SPY")[per], day=sxOf("SPY").day, when=wkly?"This week":day===nyToday()?"Today":dShort(day||P.session);
+  const wk=new Date(Date.parse(P.session+"T12:00:00Z")-7*864e5).toISOString().slice(0,10), ch=A.filter(r=>r.tr.since>wk&&r.tr.was).sort((a,b)=>b.tr.since<a.tr.since?-1:1);
+  const I=P.ind?P.ind.rows.filter(r=>r[7]>=100):[], N=wkly?5:3, nI=r=>`<span class="tk" data-hsec="${esc(r[1])}" data-hind="${esc(r[0])}">${esc(r[0])}</span>&nbsp;${num(r[3])}`, iu=I.filter(r=>r[2]==="LEADING"||r[2]==="GROWING").slice(0,N), id=I.filter(r=>r[2]==="DOWNHILL").slice(-N).reverse();
+  return `${bare?"":`<div class="kick">Sector trends</div>`}${R.length>=6?`<p><b>${esc(when)}:</b> best ${R.slice(0,2).map(nm).join(", ")}; worst ${R.slice(-2).reverse().map(nm).join(", ")}${spy!=null?`; S&amp;P 500&nbsp;${num(spy)}`:""}.</p>`:""}<div class="g">${g}</div>
+    <p>${ch.length?`<b>Changed in the last week:</b> ${ch.map(r=>`${esc(SXN[r.t])} from ${r.tr.was} to ${r.tr.l}`).join(", ")}.`:"No sector changed trend in the last week."}</p>
+    ${iu.length?`<p><b>Strongest industries:</b> ${iu.map(nI).join(", ")}.</p>`:""}${id.length?`<p><b>Weakest industries:</b> ${id.map(nI).join(", ")}.</p>`:""}
+    <p class="mut" style="font-size:12px">The percentage next to a trend is its average move a month over the last 10 weeks, up to ${esc(dShort(P.session))}. It says what has happened, not what comes next.</p>`; }
+function sxBriefs(){ if(OWN()&&!S.sx.at&&!S.sx.busy&&S.mcp) sxLoad(); for(const el of document.querySelectorAll(".sxbr")){ const h=sxBriefHtml(el.dataset.kind,el.dataset.bare); if(el._h!==h){ el._h=h; el.innerHTML=h; } } }
+renderMarkets=(function(orig){ return function(){ orig(); try{ sxMain(); }catch(e){} }; })(renderMarkets);
+
+const sxSaveOff=()=>{ try{ localStorage.setItem("pxt_sxoff",[...S.sx.off].join(",")); }catch(e){} };
+document.addEventListener("click",e=>{ const t=e.target.closest("[data-sxt]"); if(t){ const k=t.dataset.sxt, off=!S.sx.off.has(k); off?S.sx.off.add(k):S.sx.off.delete(k); sxSaveOff(); t.setAttribute("aria-checked",!off); t.parentElement.classList.toggle("off",off); sxMain(); return; }
+  const a=e.target.closest("[data-sxall]"); if(a){ S.sx.off=new Set(a.dataset.sxall==="1"?[]:Object.keys(SXN)); sxSaveOff(); for(const r of document.querySelectorAll(".etfp .sxr[data-row]")) if(SXN[r.dataset.row]){ const off=S.sx.off.has(r.dataset.row); r.classList.toggle("off",off); r.querySelector(".n").setAttribute("aria-checked",!off); } sxMain(); return; }
+  const b=e.target.closest("[data-etf]"); if(b){ const w=$("modal").classList; w.remove("wirem"); etfSheet(b.dataset.etf); $("sheet").scrollTop=0; return; }
+  const p=e.target.closest("[data-sxper]"); if(p){ S.sx.per=p.dataset.sxper; try{ localStorage.setItem("pxt_sxper",S.sx.per); }catch(x){} sxPaint(); return; }
+  const r=e.target.closest("[data-sxrng]"); if(r){ S.sx.rng=r.dataset.sxrng; for(const x of r.parentElement.children) x.classList.toggle("on",x===r); if($("sxOne")) sxDraw($("sxOne"),S.sx.rng,[S.sx.open],190); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const t=e.target.closest&&e.target.closest("tr[data-secgo]"); if(t) t.click(); } });
+{ let t=null; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(S.tab==="markets") sxMain(); },200); }); }
+/* prices every minute while the market is open and the page is in view; twice an hour otherwise */
+setInterval(()=>{ if(document.hidden||S.tab!=="markets"||!S.mcp||!S.sx.at) return; const k=nySession().k; if(Date.now()-S.sx.at>(k==="reg"||k==="post"&&Date.now()-S.sx.at<25*60e3?58e3:30*60e3)) sxLoad(); },15e3);
 
 /* v45 · Index dealer gamma (SPX, SPY, QQQ) from Phoenix's MME map: all expiries, levels computed at the close each morning.
    The flip, EM and walls are Phoenix's own numbers (not recomputed from a 0DTE chain). What moves intraday is the PRICE,
@@ -4858,9 +4977,9 @@ function openWire(kind){ const dd=wireDoc("daily"), wk=wireDoc("weekly"); if(kin
   const md=$("modal"); md.classList.add("wirem");
   const when=d&&d.date?dShort(d.date):"";
   $("sheet").innerHTML=`<div class="wbar"><div class="wt" id="mTitle">${kind==="weekly"?"Phoenix weekly":"Phoenix wire"}<small>${esc(when)}</small></div>${dd&&wk?`<div class="pills"><button data-wireopen="daily" class="${kind==="daily"?"on":""}">Daily</button><button data-wireopen="weekly" class="${kind==="weekly"?"on":""}">Weekly</button></div>`:""}<button class="wx" data-wireclose="1" aria-label="Back to Mission Control">&#215;</button></div>
-    <div class="wscroll"><div class="wbx">${d?wireBody(d):'<div class="ed-page"><p class="mut">No brief has been uploaded to wire/ yet.</p></div>'}</div>
+    <div class="wscroll"><div class="wbx">${d?wireBody(d)+(kind==="weekly"||kind==="daily"?`<div class="ed-page" style="padding-top:0"><div class="ed-sec"><div class="ed-k"><span>Sector trends</span><span class="ed-n">added by Terminal</span></div><div class="sxbr" data-kind="${kind}" data-bare="1"></div></div></div>`:""):'<div class="ed-page"><p class="mut">No brief has been uploaded to wire/ yet.</p></div>'}</div>
     <div class="wfoot"><span>${kind==="weekly"?"Your weekly brief":"Your daily brief"}${d&&d.date?" · "+esc(d.date):""}</span><button class="mini" data-wireclose="1">Back to Mission Control</button></div></div>`;
-  md.classList.add("show"); const sc=$("sheet").querySelector(".wscroll"); if(sc) sc.scrollTop=0; }
+  md.classList.add("show"); sxBriefs(); const sc=$("sheet").querySelector(".wscroll"); if(sc) sc.scrollTop=0; }
 new MutationObserver(()=>{ if(!$("sheet").querySelector(".wbx")) $("modal").classList.remove("wirem"); }).observe($("sheet"),{childList:true});
 document.addEventListener("click",e=>{ const o=e.target.closest("[data-wireopen]"); if(o){ e.preventDefault(); openWire(o.dataset.wireopen); return; }
   if(e.target.closest("[data-wireclose]")){ dismissModal(); if(S.tab!=="markets") location.hash="mission"; } });
