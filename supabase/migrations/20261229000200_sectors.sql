@@ -24,7 +24,8 @@ begin
   -- a new brief: read it for reasons (the function stamps the lane when it is done, no outside requests)
   if exists (select 1 from sector_weeks) and (select max(created_at) from snapshots where name = 'wire.json') > coalesce((select ts from heartbeats where lane = 'sector_why'), '-infinity') then perform px_call_fn('sectors', '{"why":true}'::jsonb); end if;
   -- money and breadth: once after the close, when the holdings (which say what belongs where) are in, and once more in the morning, when the funds' new share counts are out
-  if exists (select 1 from sector_etfs where d = s and payload->'funds'->'XLK' ? 'all') and coalesce((select ts from heartbeats where lane = 'sector_flows'), '-infinity') < now() - interval '25 minutes'
+  -- never while New York trades: the returns in the list are live then, and the row is about a close
+  if not (extract(isodow from et) < 6 and et::time between time '09:25' and time '16:25') and exists (select 1 from sector_etfs where d = s and payload->'funds'->'XLK' ? 'all') and coalesce((select ts from heartbeats where lane = 'sector_flows'), '-infinity') < now() - interval '25 minutes'
      and (not exists (select 1 from sector_flows where d = s) or et::date > s and et::time between time '07:00' and time '09:25' and exists (select 1 from sector_flows where d = s and updated_at < (et::date + time '07:00') at time zone 'America/New_York'))
     then perform px_call_fn('sectors', jsonb_build_object('flows', true, 'd', s)); end if;
   select * into r from sector_etfs where d = s;

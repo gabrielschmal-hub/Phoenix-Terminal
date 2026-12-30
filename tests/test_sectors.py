@@ -77,3 +77,9 @@ def test_the_card_has_tabs_and_shows_where_money_moves():
     chain = code[code.index("function sxChain("):]          # "show me without those two parts": no map, three rows on a sector's page
     assert "sxMap" not in HTML and [r for r in ("Price", "ETF money", "Why", "Stocks", "Big buyers") if f'["{r}"' in chain] == ["Price", "ETF money", "Why"]
     assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL
+
+
+def test_a_day_counts_only_after_its_close():
+    """30 Dec 2026: a run at noon stored half a day as if it were over, and the evening run would have been skipped."""
+    assert ".filter((c) => c.d < before)" in FN and '>= "16:15" ? "9999"' in FN
+    assert "if not (extract(isodow from et) < 6 and et::time between time '09:25' and time '16:25') and exists" in SQL

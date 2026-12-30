@@ -39,10 +39,12 @@ async function fund(t: string): Promise<Fund> {
   const sh = Object.keys(z).filter((k) => /sheet\d+\.xml$/i.test(k)).sort()[0], ss = Object.keys(z).find((k) => /sharedStrings/i.test(k)); if (!sh) throw new Error("workbook without a sheet");
   return holdings(cells(z[sh], ss ? z[ss] : ""), t);
 }
+/* today counts only after the close: before that Yahoo's last price of the day is live, not a close (a run at noon on 30 Dec 2026 stored half a day as if it were over) */
+const over = () => { const t = new Date().toLocaleString("sv-SE", { timeZone: "America/New_York" }); return t.slice(11, 16) >= "16:15" ? "9999" : t.slice(0, 10); };
 async function prices(L: string[]): Promise<Record<string, Close[]>> {
-  const out: Record<string, Close[]> = {};
+  const out: Record<string, Close[]> = {}, before = over();
   for (let i = 0; i < L.length; i += 20) { const part = L.slice(i, i + 20); let err = "";
-    for (const host of ["query1", "query2"]) try { const j = await (await grab(`https://${host}.finance.yahoo.com/v8/finance/spark?symbols=${part.map(yS).join(",")}&range=2y&interval=1d`, 15_000)).json(); for (const t of part) { const x = j?.[yS(t)]; if (x) out[t] = closes(x.timestamp, x.close); } err = ""; break; } catch (e) { err = String((e as Error).message); }
+    for (const host of ["query1", "query2"]) try { const j = await (await grab(`https://${host}.finance.yahoo.com/v8/finance/spark?symbols=${part.map(yS).join(",")}&range=2y&interval=1d`, 15_000)).json(); for (const t of part) { const x = j?.[yS(t)]; if (x) out[t] = closes(x.timestamp, x.close).filter((c) => c.d < before); } err = ""; break; } catch (e) { err = String((e as Error).message); }
     if (err) throw new Error("Yahoo " + err); if (i + 20 < L.length) await wait(250); }
   return out;
 }
