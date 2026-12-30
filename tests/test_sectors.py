@@ -62,10 +62,12 @@ def test_the_card_has_tabs_and_shows_where_money_moves():
     for t in ('"all","Overview"', '"chart","Chart"', '"money","Money"', '"weeks","Weeks"'):
         assert t in card
     part = HTML[HTML.index("/* ---- where money moves"):HTML.index("function sxChartHtml(){")]
-    code = part[part.index("const SXEX="):]
+    code = part[part.index("const sxUsd="):]
     for no in ("MME", "WSP", "wsp", "funnel", "idxGamma"):          # no trading rules in the sector part
         assert no not in code, no
     shift = part[part.index("function sxShift("):part.index("const sxUpd")]
     assert 'P>0&&M>0&&(sh==null||sh>=.5)?"in"' in shift and 'P<0&&M<0&&(sh==null||sh<=.5)?"out"' in shift      # only when price, money and stocks agree
     assert "It shows what happened, not what comes next." in part
+    chain = code[code.index("function sxChain("):]          # "show me without those two parts": no map, three rows on a sector's page
+    assert "sxMap" not in HTML and [r for r in ("Price", "ETF money", "Why", "Stocks", "Big buyers") if f'["{r}"' in chain] == ["Price", "ETF money", "Why"]
     assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL
