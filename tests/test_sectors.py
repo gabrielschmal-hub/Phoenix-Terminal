@@ -39,7 +39,7 @@ def test_the_briefs_and_the_periods():
 
 def test_the_card_stays_simple():
     """Gabriel, 29 Dec 2026: "simplify a bit ... the risk becomes too much info"."""
-    card = HTML[HTML.index("function etfCardHtml(){"):HTML.index("function sxPaint(){")]
+    card = HTML[HTML.index("function sxChartHtml(){"):HTML.index("function etfCardHtml(){")]
     assert "[...R.slice(0,2),...R.slice(-2)]" in HTML                # two best and two weakest, until sectors are picked
     assert "S.sx.all||ends.includes(r.t)||pick.includes(r.t)" in card
     assert "sxTag(" not in card                                     # trends live in the deep dive and the briefs
@@ -54,3 +54,17 @@ def test_the_weekly_log_is_kept_and_the_reasons_are_the_briefs_own():
     seed = (ROOT / "supabase/migrations/20261229000300_sector_notes_seed.sql").read_text()
     assert "on conflict do nothing" in seed and not re.search(r"\b(book|MME|managed|holding|stop)\b", "\n".join(x for x in seed.splitlines() if x.startswith("  (")), re.I)
     assert "data-sxweeks" in HTML and "function weekSheet(){" in HTML and "Reasons are sentences from your briefs." in HTML
+
+
+def test_the_card_has_tabs_and_connects_what_terminal_knows():
+    """Gabriel, 30 Dec 2026: "another tab in the sector part not underneath it" and "we need things more connected"."""
+    card = HTML[HTML.index("function etfCardHtml(){"):HTML.index("function sxPaint(){")]
+    for t in ('"all","Overview"', '"chart","Chart"', '"money","Money"', '"weeks","Weeks"'):
+        assert t in card
+    chain = HTML[HTML.index("function sxChain(k){"):HTML.index("function sxChain(k){") + 2600]
+    for t in ('"Market"', '"Macro"', '"Trend"', '"ETF money"', '"Smart money"', '"Stocks"'):
+        assert t in chain
+    fits = HTML[HTML.index("function sxFits(){"):HTML.index("const sxFitTxt")]
+    assert "setups" in fits and 'x.blocked==="R07"' in fits           # only what the two rule sets themselves say, no rule of our own
+    assert "it isn't a buy signal" in HTML
+    assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL

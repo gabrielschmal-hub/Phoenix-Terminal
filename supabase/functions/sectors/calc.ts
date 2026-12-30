@@ -2,7 +2,7 @@
 // No network and no database in here, so tests/test_sectors.mjs runs it as it is.
 
 export type Hold = { t: string; n: string; w: number };
-export type Fund = { ticker: string; asof: string | null; n: number; sum: number; top: Hold[] };
+export type Fund = { ticker: string; asof: string | null; n: number; sum: number; top: Hold[]; all: string };          // all: every company in the fund, so that any stock of the S&P 500 can be placed in its sector
 
 /* ---- .xlsx: a zip with small xml files. Sizes are taken from the directory at the end, because the local headers may leave them out ---- */
 export async function unzip(b: Uint8Array): Promise<Record<string, string>> {
@@ -50,7 +50,7 @@ export function holdings(rows: string[][], want: string, top = 10): Fund {
     if (t === "GOOGL") t = "GOOG"; const o = M.get(t); if (o) o.w += w; else M.set(t, { t, n: t === "GOOG" ? "Alphabet" : nice(name, t), w }); }
   const L = [...M.values()].sort((a, b) => b.w - a.w).slice(0, top).map((x) => ({ ...x, w: +x.w.toFixed(2) }));
   if (n < 12 || L.length < top || !(sum > 90 && sum < 110)) throw new Error(`holdings look wrong: ${n} companies, weights add up to ${sum.toFixed(1)}%`);
-  return { ticker, asof, n, sum: +sum.toFixed(2), top: L };
+  return { ticker, asof, n, sum: +sum.toFixed(2), top: L, all: [...M.keys()].sort().join(" ") };
 }
 
 /* ---- prices ---- */
