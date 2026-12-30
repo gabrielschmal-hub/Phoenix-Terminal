@@ -17,6 +17,18 @@ def test_one_short_page_per_test():
     assert HTML.count("function renderTests(") == 1 and HTML.count("function renderPhoenix(") == 1 and "renderTests=(function" not in HTML
 
 
+def test_an_open_trade_is_described_in_words():
+    """30 Dec 2026, "the dot and bar can be a bit misleading": no drawing per trade, the distance to its limit in words instead."""
+    for old in ("tBar(", "otBar(", "otMark", 'class="tbr"', ".tbr{", ".otb{"):
+        assert old not in HTML, old
+    js = PART[PART.index("const tPct="):PART.index("\n", PART.index("const tPct="))] + PART[PART.index("const otSay="):PART.index("const otLine=")]
+    run = """const f2=(v,d=2)=>(+v).toFixed(d), OT_KIND={BFLY:"Butterfly"}, otK=v=>String(v), otPx=t=>t.p;""" + js + """
+console.log(JSON.stringify([{p:671.26,sp:590,sc:680},{p:321.94,sp:310,sc:335},{p:129.58,sp:160,sc:null},{p:500.29,sp:null,sc:490},{p:731.54,sp:null,sc:765},{p:100.02,sp:null,sc:100.05},{p:null,sp:1,sc:2},{p:5,sp:null,sc:null,structure:"BFLY"}].map(otSay)));"""
+    assert json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout) == [
+        "1.3% below its 680 limit", "3.9% above its 310 limit", "19% past its 160 limit", "2.1% past its 490 limit",
+        "4.4% below its 765 limit", "under 0.1% below its 100.05 limit", "No price yet", "Butterfly"]
+
+
 def test_times_in_the_rules_are_real_times():
     """wspAt needs hours and minutes: at("10") printed "Invalid Date" in the MME rules."""
     assert not re.search(r'\bat\("\d+"\)', PART)
