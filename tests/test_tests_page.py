@@ -6,11 +6,20 @@ CORE = (ROOT / "web/px-core.js").read_text(encoding="utf-8")
 PART = HTML[HTML.index("/* ================= Tests (30 Dec 2026"):HTML.index("/* ---------- Tests: WSP (28 Dec 2026).")]
 
 
-def test_one_layout_and_the_old_tables_are_gone():
-    assert 'const TSUB=[["score","Overview"],["mme","MME"],["wsp","WSP"],["opt","Options"]]' in PART
-    for old in ("icTestHtml", "trkCard", "optTrackHtml", "scCard", "gtable", "allNames", "armSel"):
+def test_one_short_page_per_test():
+    """30 Dec 2026, "a great simplification": the list of tests, then one page each with at most five trades; the rest opens in sheets."""
+    assert "TSHOW=5" in PART and "function tPageHtml(p)" in PART and "function tSheet(k" in PART
+    for page in ("function otPage(set)", "function mmPage()", "function wspPage()"):
+        assert HTML.count(page) == 1, page
+    for old in ("icTestHtml", "trkCard", "optTrackHtml", "scCard", "gtable", "allNames", "armSel", "tTabs(", "data-ottab", "data-mmtab"):
         assert old not in PART, old
+    assert "data-wsptab" not in HTML and "wspHtml" not in HTML
     assert HTML.count("function renderTests(") == 1 and HTML.count("function renderPhoenix(") == 1 and "renderTests=(function" not in HTML
+
+
+def test_times_in_the_rules_are_real_times():
+    """wspAt needs hours and minutes: at("10") printed "Invalid Date" in the MME rules."""
+    assert not re.search(r'\bat\("\d+"\)', PART)
 
 
 def test_a_trade_is_read_by_its_own_rules():
