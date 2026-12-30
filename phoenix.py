@@ -15402,6 +15402,10 @@ CONDOR_V2 = dict(CONDOR_V1, **{
     # variants (IC_STOPS sl30 to sl67) are still recorded on every row, so the test can say what a stop would have done. On the 60
     # condors Phoenix closed by then, a quarter take with the 18-day exit lost 14.7% of the risk without a stop, 19.9% with the half-loss stop.
     "stop_frac": None,
+    # ONE METALS TRADE AT A TIME (Gabriel, 30 Dec 2026): on its first day V2 sold GLD and SLV together, which is nearly the same bet.
+    # Gold and silver, their ETFs and miners, count as one sector for new V2 trades; the two open ones run on. V1 keeps its own map.
+    "sector": dict(CONDOR_V1["sector"], GLD="metals", GDX="metals", SLV="metals"),
+    "sector_extra": dict(CONDOR_V1["sector_extra"], NEM="metals"),
 })
 
 

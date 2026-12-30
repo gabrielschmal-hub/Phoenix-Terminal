@@ -25,7 +25,9 @@ def test_v1_is_frozen_and_v2_differs_only_where_it_says():
     assert (a["iv_max"], a["dte"], a["exit_dte"], a["tp_frac"], a["stop_frac"], a["credit_wing"], a["atm_em"], a["far_em"], a["retrace"], a["ema_cross_lookback"], a["ivr_min"], a["cover_min"],
             a["pop_min"], a["per_week"], a["max_open"], a["start"]) == (0.50, (35, 60), 18, 0.25, 0.50, (0.45, 0.60), 0.15, (0.4, 0.8), 0.30, 60, 50, 1.1, 0.45, 2, 6, "2026-12-10")
     assert not {"ev_floor", "range_em", "etf_first", "role"} & set(a)
-    assert {k for k in b if b[k] != a.get(k)} == {"role", "name", "start", "retrace", "ema_cross_lookback", "ivr_min", "cover_min", "dte", "range_em", "credit_wing", "wing_pct", "ev_floor", "etf_first", "stop_frac"}
+    assert {k for k in b if b[k] != a.get(k)} == {"role", "name", "start", "retrace", "ema_cross_lookback", "ivr_min", "cover_min", "dte", "range_em", "credit_wing", "wing_pct", "ev_floor", "etf_first", "stop_frac", "sector", "sector_extra"}
+    moved = {t for m in ("sector", "sector_extra") for t in b[m] if b[m][t] != a[m].get(t)}
+    assert moved == {"GLD", "GDX", "SLV", "NEM"} and a["sector"]["SLV"] == "silver"              # gold and silver are one sector in V2 only
 
 
 def test_gates_v2_needs_the_shock_and_rank_30_but_does_not_wait_for_calm():
@@ -108,3 +110,12 @@ def test_a_losing_v2_trade_has_no_stop_and_runs_to_the_planned_exit(monkeypatch,
     v1 = v2_row(); v1["role"] = "condor_v1"; v1["model"]["stop_loss_frac"] = 0.5
     q, push = record(monkeypatch, tmp_path, v1, chain(S=86.0, vol=0.10), 86.0)
     assert q["status"] == "closed" and q["result"]["exit"]["reason"] == "stop" and push[0][0] == "Condor v1 \u00b7 close TLT (stop)"    # V1 keeps its stop
+
+
+def test_v2_never_sells_gold_and_silver_together(monkeypatch, tmp_path):
+    posts, dec, _, _ = decide(monkeypatch, tmp_path, ["GLD", "SLV", "TLT"], P.CONDOR_V2)
+    got = {r["ticker"] for r in posts}
+    assert len(got) == 2 and "TLT" in got and len(got & {"GLD", "SLV"}) == 1
+    assert any(x["ticker"] in ("GLD", "SLV") and x["detail"].get("reason") == "a metals condor is already open" for _, x in dec)
+    held = [{"role": "condor_v2", "ticker": t, "expiry": "2027-02-19", "opened": "2026-12-21", "status": "open", "model": {}} for t in ("GLD", "SLV")]
+    assert decide(monkeypatch, tmp_path, ["GDX", "NEM"], P.CONDOR_V2, held)[0] == []             # the two already open block any further metals trade
