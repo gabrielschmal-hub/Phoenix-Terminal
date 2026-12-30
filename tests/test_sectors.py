@@ -68,6 +68,10 @@ def test_the_card_has_tabs_and_shows_where_money_moves():
     shift = part[part.index("function sxShift("):part.index("const sxUpd")]
     assert 'P>0&&M>0&&(sh==null||sh>=.5)?"in"' in shift and 'P<0&&M<0&&(sh==null||sh<=.5)?"out"' in shift      # only when price, money and stocks agree
     assert "It shows what happened, not what comes next." in part
+    # "this can mislead us if its not correct" (30 Dec): one fund isn't a sector, no one-week money, and the page says up to which day the money is counted
+    cash = code[code.index("function sxCash("):code.index("function sxShift(")]
+    assert "rest=o&&f.a>o[2]?f[per]-o[1]:null" in cash and "M:big&&!alone?Math.sign(pc):0" in cash and '"w1"' not in code[code.index("const SXT="):code.index("function sxChain(")]
+    assert "money counted up to" in part and "Stocks people buy directly aren't counted." in part
     chain = code[code.index("function sxChain("):]          # "show me without those two parts": no map, three rows on a sector's page
     assert "sxMap" not in HTML and [r for r in ("Price", "ETF money", "Why", "Stocks", "Big buyers") if f'["{r}"' in chain] == ["Price", "ETF money", "Why"]
     assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL

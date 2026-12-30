@@ -24,7 +24,7 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cells, closes, type Close, type Fund, HOL, holdings, industries, line, monday, nyDay, trend, unzip, type Week, weeks } from "./calc.ts";
 import { type Brief, notes } from "./why.ts";
-import { ASK, breadth, funds, type Shares, week } from "./flows.ts";
+import { ASK, breadth, funds, upTo } from "./flows.ts";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
@@ -74,9 +74,9 @@ async function build() {
 async function money(d: string | null) {
   const ask = async (b: unknown) => { const r = await fetch("https://scanner.tradingview.com/america/scan", { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" }, body: JSON.stringify(b), signal: AbortSignal.timeout(12_000) }); if (!r.ok) throw new Error("list: HTTP " + r.status); return r.json(); };
   const { data: e } = await SB.from("sector_etfs").select("payload").not("payload", "is", null).order("d", { ascending: false }).limit(1).maybeSingle(), place: Record<string, string> = {}; for (const [k, f] of Object.entries((e?.payload?.funds ?? {}) as Record<string, Fund>)) for (const t of (f.all ?? "").split(" ").filter(Boolean)) place[t] = k;
-  const [F, S, M] = await Promise.all([ask(ASK.funds), ask(ASK.stocks), ask(ASK.spy)]), { f, sh } = funds(F), { b, m } = breadth(S, M, place), day = d ?? e?.payload?.session as string;
-  const back = (n: number) => new Date(Date.parse(day + "T12:00:00Z") - n * 864e5).toISOString().slice(0, 10), { data: old } = await SB.from("sector_flows").select("d,payload").lte("d", back(7)).order("d", { ascending: false }).limit(1).maybeSingle(); if (old?.payload?.sh && old.d >= back(10)) week(f, sh, old.payload.sh as Shares);
-  return { day, p: { f, b, m, sh }, note: `${day}: ${Object.values(f).reduce((a, x) => a + x.n, 0)} sector ETFs, ${Object.values(b).reduce((a, x) => a + x.n, 0)} stocks placed` };
+  const [F, S, M] = await Promise.all([ask(ASK.funds), ask(ASK.stocks), ask(ASK.spy)]), { f, nav } = funds(F), { b, m } = breadth(S, M, place), day = d ?? e?.payload?.session as string;
+  const P = e?.payload as { dates?: string[]; funds?: Record<string, { cl?: number[] }> } | undefined, to = upTo(nav, Object.fromEntries(Object.entries(P?.funds ?? {}).map(([k, x]) => [k, x.cl ?? []])), P?.dates ?? []);
+  return { day, p: { f, b, m, to }, note: `${day}, money up to ${to ?? "an unknown day"}: ${Object.values(f).reduce((a, x) => a + x.n, 0)} sector ETFs, ${Object.values(b).reduce((a, x) => a + x.n, 0)} stocks placed` };
 }
 
 /* ---- the weekly log ---- */

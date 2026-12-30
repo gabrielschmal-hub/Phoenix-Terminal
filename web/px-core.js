@@ -100,7 +100,7 @@ const VIEWS = {
   /* the sectors week by week: 16 weeks of trends, moves and reasons (the log itself is kept for good) */
   sector_weeks: { sql:()=>"select w, d, sector t, label l, was p, ret r, mkt m, mv, why, why_d, why_kind k, later from sector_weeks where w >= (select max(w) from sector_weeks) - 105 order by w desc, sector" },
   /* money in and out of all US sector ETFs, and how many stocks of each sector beat the S&P 500 */
-  sector_flows: { one:true, sql:()=>"select d, payload - 'sh' p, updated_at at from sector_flows order by d desc limit 1" },
+  sector_flows: { one:true, sql:()=>"select d, payload p, updated_at at from sector_flows order by d desc limit 1" },
   /* the funds' prices of the latest regular session, every 5 minutes: [minutes since the open, price] */
   sector_day: { sql:()=>"with d as (select (ts at time zone 'America/New_York')::date d from prices_intraday where ticker='SPY' and (ts at time zone 'America/New_York')::time between '09:30' and '16:06' order by ts desc limit 1), o as (select ((d + time '09:30') at time zone 'America/New_York') a, d from d) select p.ticker t, (select d from o) d, jsonb_agg(jsonb_build_array(round(extract(epoch from p.ts - o.a)/60), p.last) order by p.ts) p from o, prices_intraday p where p.ticker = any(array['SPY','XLK','XLF','XLV','XLY','XLC','XLI','XLP','XLE','XLU','XLRE','XLB']) and p.ts >= o.a and p.ts <= o.a + interval '396 minutes' group by p.ticker" },
   /* 22 Dec 2026: politicians' trades of $50k or more (12 months) and every tracked fund's move in the latest quarter, for Big money */
