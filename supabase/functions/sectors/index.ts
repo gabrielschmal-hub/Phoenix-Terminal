@@ -17,13 +17,14 @@
 // POST {}              the scheduler (px_sectors_tick, after the US close; again every 20 minutes when something was missing)
 // POST {save:false}    read everything and return a summary, store nothing (checks)
 // POST {why:true}      only read the newest brief for reasons (a minute after a brief comes in; no outside requests)
-// POST {flows:true}    the funds' share counts: money in and out per day (flows.ts), kept in sector_flows. {flows:true,save:false} only checks
+// POST {flows:true}    money in and out of all US sector ETFs, and how many stocks of each sector beat the S&P 500 (flows.ts), one row per session in sector_flows.
+//                      {flows:true,save:false} only checks
 // Service role only. Prices and public fund data; nothing here can trade.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { cells, closes, type Close, type Fund, HOL, holdings, industries, line, monday, nyDay, trend, unzip, type Week, weeks } from "./calc.ts";
 import { type Brief, notes } from "./why.ts";
-import { flows, navs } from "./flows.ts";
+import { ASK, breadth, funds, type Shares, week } from "./flows.ts";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const json = (o: unknown, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "Content-Type": "application/json" } });
@@ -69,15 +70,13 @@ async function build() {
   return { p: { session, dates, spy: mkt.slice(-256), funds, px, tr, h, ind, bad, none }, wk };
 }
 
-/* ---- money in and out ---- */
-async function money(save: boolean) {
-  const bad: Record<string, string> = {}, got: Record<string, unknown> = {};
-  await Promise.all(FUNDS.map(async (t) => { try {
-    const r = await grab(`https://www.ssga.com/us/en/intermediary/library-content/products/fund-data/etfs/us/navhist-us-en-${t.toLowerCase()}.xlsx`), z = await unzip(new Uint8Array(await r.arrayBuffer())), sheet = Object.entries(z).find(([k]) => /sheet1\.xml$/i.test(k))?.[1] ?? "", F = flows(navs(sheet, Object.entries(z).find(([k]) => /sharedStrings/i.test(k))?.[1] ?? ""));
-    const L = save ? F.slice(-270) : F, sum = (n: number) => Math.round(F.slice(-n).reduce((a, x) => a + x.flow, 0) / 1e6), y = F[F.length - 1]; got[t] = { d: y.d, days: F.length, aum: Math.round(y.aum / 1e6), w1: sum(5), m1: sum(21), m3: sum(63) };
-    if (save) { const { error } = await SB.from("sector_flows").upsert(L.map((x) => ({ d: x.d, sector: t, nav: x.nav, shares: x.sh, aum: x.aum, flow: x.flow }))); if (error) throw new Error("store: " + error.message); }
-  } catch (e) { bad[t] = String((e as Error).message).slice(0, 80); } }));
-  return { got, bad };
+/* ---- money in and out, and the stocks behind it ---- */
+async function money(d: string | null) {
+  const ask = async (b: unknown) => { const r = await fetch("https://scanner.tradingview.com/america/scan", { method: "POST", headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" }, body: JSON.stringify(b), signal: AbortSignal.timeout(12_000) }); if (!r.ok) throw new Error("list: HTTP " + r.status); return r.json(); };
+  const { data: e } = await SB.from("sector_etfs").select("payload").not("payload", "is", null).order("d", { ascending: false }).limit(1).maybeSingle(), place: Record<string, string> = {}; for (const [k, f] of Object.entries((e?.payload?.funds ?? {}) as Record<string, Fund>)) for (const t of (f.all ?? "").split(" ").filter(Boolean)) place[t] = k;
+  const [F, S, M] = await Promise.all([ask(ASK.funds), ask(ASK.stocks), ask(ASK.spy)]), { f, sh } = funds(F), { b, m } = breadth(S, M, place), day = d ?? e?.payload?.session as string;
+  const back = (n: number) => new Date(Date.parse(day + "T12:00:00Z") - n * 864e5).toISOString().slice(0, 10), { data: old } = await SB.from("sector_flows").select("d,payload").lte("d", back(7)).order("d", { ascending: false }).limit(1).maybeSingle(); if (old?.payload?.sh && old.d >= back(10)) week(f, sh, old.payload.sh as Shares);
+  return { day, p: { f, b, m, sh }, note: `${day}: ${Object.values(f).reduce((a, x) => a + x.n, 0)} sector ETFs, ${Object.values(b).reduce((a, x) => a + x.n, 0)} stocks placed` };
 }
 
 /* ---- the weekly log ---- */
@@ -106,8 +105,8 @@ Deno.serve(async (req) => {
   if (role !== "service_role") return json({ error: "not allowed" }, 403);
   let body: { save?: boolean; why?: boolean; flows?: boolean; d?: string } = {}; try { body = await req.json(); } catch { /* empty */ } const t0 = Date.now();
   const beat = (ok: boolean, note: string) => SB.from("heartbeats").upsert({ lane: "sectors", ts: new Date().toISOString(), ok, note: note.slice(0, 400) });
-  if (body.flows) { const { got, bad } = await money(body.save !== false), D = Object.values(got).map((g) => (g as { d: string }).d).sort(), nB = Object.keys(bad).length, note = `${FUNDS.length - nB} of ${FUNDS.length} funds, up to ${D[0] ?? "?"}${nB ? "; " + Object.entries(bad).map(([k, v]) => k + ": " + v).join("; ") : ""}`;
-    if (body.save !== false) await SB.from("heartbeats").upsert({ lane: "sector_flows", ts: new Date().toISOString(), ok: !nB, note: note.slice(0, 400) }); return json({ ok: !nB, note, ms: Date.now() - t0, funds: got }, nB === FUNDS.length ? 502 : 200); }
+  if (body.flows) { let r, err = ""; try { r = await money(body.d ?? null); if (body.save !== false) { const { error } = await SB.from("sector_flows").upsert({ d: r.day, payload: r.p, updated_at: new Date().toISOString() }); if (error) throw new Error("store: " + error.message); } } catch (e) { err = String((e as Error).message); }
+    if (body.save !== false) await SB.from("heartbeats").upsert({ lane: "sector_flows", ts: new Date().toISOString(), ok: !err, note: err || r!.note }); return json(err ? { error: err } : { ok: true, note: r!.note, ms: Date.now() - t0, f: r!.p.f, b: r!.p.b, m: r!.p.m }, err ? 502 : 200); }
   if (body.why) { let n = 0, err = ""; try { n = await why(); } catch (e) { err = String((e as Error).message); } await SB.from("heartbeats").upsert({ lane: "sector_why", ts: new Date().toISOString(), ok: !err, note: err || `${n} reasons changed` }); return json(err ? { error: err } : { ok: true, reasons: n }, err ? 502 : 200); }
   try {
     const { p, wk } = await build(), nF = Object.keys(p.funds).length, nBad = Object.keys(p.bad).length, asof = Object.values(p.funds).map((f) => f.asof).filter(Boolean).sort() as string[];

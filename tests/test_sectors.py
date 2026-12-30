@@ -56,15 +56,16 @@ def test_the_weekly_log_is_kept_and_the_reasons_are_the_briefs_own():
     assert "data-sxweeks" in HTML and "function weekSheet(){" in HTML and "Reasons are sentences from your briefs." in HTML
 
 
-def test_the_card_has_tabs_and_connects_what_terminal_knows():
-    """Gabriel, 30 Dec 2026: "another tab in the sector part not underneath it" and "we need things more connected"."""
+def test_the_card_has_tabs_and_shows_where_money_moves():
+    """Gabriel, 30 Dec 2026: "another tab in the sector part", then "lets leave the MME and WSP out of this section" and "improve any weaknesses"."""
     card = HTML[HTML.index("function etfCardHtml(){"):HTML.index("function sxPaint(){")]
     for t in ('"all","Overview"', '"chart","Chart"', '"money","Money"', '"weeks","Weeks"'):
         assert t in card
-    chain = HTML[HTML.index("function sxChain(k){"):HTML.index("function sxChain(k){") + 2600]
-    for t in ('"Market"', '"Macro"', '"Trend"', '"ETF money"', '"Smart money"', '"Stocks"'):
-        assert t in chain
-    fits = HTML[HTML.index("function sxFits(){"):HTML.index("const sxFitTxt")]
-    assert "setups" in fits and 'x.blocked==="R07"' in fits           # only what the two rule sets themselves say, no rule of our own
-    assert "it isn't a buy signal" in HTML
+    part = HTML[HTML.index("/* ---- where money moves"):HTML.index("function sxChartHtml(){")]
+    code = part[part.index("const SXEX="):]
+    for no in ("MME", "WSP", "wsp", "funnel", "idxGamma"):          # no trading rules in the sector part
+        assert no not in code, no
+    shift = part[part.index("function sxShift("):part.index("const sxUpd")]
+    assert 'P>0&&M>0&&(sh==null||sh>=.5)?"in"' in shift and 'P<0&&M<0&&(sh==null||sh<=.5)?"out"' in shift      # only when price, money and stocks agree
+    assert "It shows what happened, not what comes next." in part
     assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL

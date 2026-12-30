@@ -1,26 +1,41 @@
-// Money going in and out of the sector funds (30 Dec 2026, Gabriel: "this can help us in identifying where money is going in and out").
+// Where money moves between sectors (30 Dec 2026, Gabriel: "this can help us in identifying where money is going in and out").
 //
-// State Street publishes per fund and day the net asset value and the shares outstanding. When investors put money in, new shares are made; when they take it out, shares
-// are cancelled. So money in or out of a day = change in shares x that day's value per share. A split changes the count without any money moving and is left out.
-// The count is sometimes posted a day late, so single days say little; the page adds up a week or more. No network and no database in here.
-import { cells, day } from "./calc.ts";
+// Two lists from TradingView's screener, one request each: every US sector ETF with its size and the money that went in or out, and the 503 stocks of the S&P 500 with
+// their returns. Before this only State Street's 11 funds were read; in the same week its technology fund took money in while all technology ETFs together lost some.
+// Left out: leveraged and inverse funds (trading tools), foreign listings, and gold and silver miners (they follow gold, not the materials sector).
+// No network and no database in here, so tests/sectors_lab.mjs runs it as it is.
+export const FOCUS: Record<string, string> = { "Information technology": "XLK", "Health care": "XLV", "Real estate": "XLRE", "Energy": "XLE", "Financials": "XLF", "Industrials": "XLI", "Materials": "XLB", "Utilities": "XLU", "Consumer discretionary": "XLY", "Communication services": "XLC", "Consumer staples": "XLP" };
+const FC = ["name", "aum", "fund_flows.1M", "fund_flows.3M", "fund_flows.YTD", "fund_flows.1Y", "shares_outstanding", "nav", "focus.tr", "niche.tr", "leverage.tr"], SC = ["name", "Perf.W", "Perf.1M", "Perf.3M", "close", "SMA50"];
+export const ASK = {
+  funds: { filter: [{ left: "typespecs", operation: "has", right: ["etf"] }, { left: "category.tr", operation: "equal", right: "Sector" }, { left: "leverage.tr", operation: "equal", right: "Non-leveraged" }], options: { lang: "en" }, symbols: { query: { types: ["fund"] } }, columns: FC, sort: { sortBy: "aum", sortOrder: "desc" }, range: [0, 700] },
+  stocks: { symbols: { symbolset: ["SYML:SP;SPX"] }, options: { lang: "en" }, columns: SC, range: [0, 600] },
+  spy: { symbols: { tickers: ["AMEX:SPY"] }, columns: SC },
+};
+type Scan = { data?: { s: string; d: unknown[] }[] };
+const rows = (j: Scan, C: string[]) => (j?.data ?? []).map((x) => ({ s: x.s, ...Object.fromEntries(C.map((c, i) => [c, x.d[i]])) } as Record<string, unknown> & { s: string }));
+const n = (v: unknown) => typeof v === "number" && isFinite(v) ? v : 0;
 
-export type Nav = { d: string; nav: number; sh: number; aum: number };
-export type Flow = Nav & { flow: number };
-
-/* only the newest rows are needed out of 5,000 to 7,000, and the file may start with the newest or the oldest day */
-function ends(sheet: string, keep: number): string { const at = [...sheet.matchAll(/<(?:\w+:)?row[\s>]/g)].map((m) => m.index!); return at.length <= keep * 2 + 30 ? sheet : sheet.slice(at[0], at[keep + 12]) + sheet.slice(at[at.length - keep - 12]); }
-const num = (s: string) => Number(String(s ?? "").replace(/[$,\s]/g, ""));
-/* "29-Dec-2026", "2026-12-29", "Dec 29 2026" or Excel's own day number */
-const when = (s: string): string | null => { const n = Number(s); if (s && isFinite(n) && n > 30000 && n < 80000) return new Date(Math.round((n - 25569) * 864e5)).toISOString().slice(0, 10); const m = /([A-Za-z]{3})[a-z]* (\d{1,2}),? (\d{4})/.exec(s ?? ""); return m ? day(`${m[2]}-${m[1]}-${m[3]}`) : day(s ?? ""); };
-
-export function navs(sheet: string, shared: string, keep = 420): Nav[] {
-  const rows = cells(ends(sheet, keep), shared), at = rows.findIndex((r) => r.some((c) => /^date$/i.test(c)) && r.some((c) => /shares outstanding/i.test(c))); if (at < 0) throw new Error("no table of share counts");
-  const head = rows[at].map((c) => c.toLowerCase()), iD = head.indexOf("date"), iN = head.findIndex((c) => c === "nav" || c.startsWith("nav")), iS = head.findIndex((c) => c.startsWith("shares outstanding")), iA = head.findIndex((c) => c.startsWith("total net assets")), M = new Map<string, Nav>();
-  for (const r of rows.slice(at + 1)) { const d = when(r[iD]), nav = num(r[iN]), sh = num(r[iS]), aum = iA < 0 ? nav * sh : num(r[iA]); if (d && nav > 0 && sh > 0) M.set(d, { d, nav, sh, aum: aum > 0 ? aum : nav * sh }); }
-  const L = [...M.values()].sort((a, b) => a.d < b.d ? -1 : 1).slice(-keep), z = L[L.length - 1]; if (L.length < 60) throw new Error(`only ${L.length} days`); if (Math.abs(z.nav * z.sh / z.aum - 1) > .02) throw new Error("value, shares and assets don't fit together");
-  return L;
+export type Money = { n: number; a: number; m1: number; m3: number; y: number; y1: number; w1: number | null };
+export type Shares = Record<string, [string, number, number]>;          // fund: sector, shares, value per share
+export function funds(j: Scan): { f: Record<string, Money>; sh: Shares } {
+  const f: Record<string, Money> = {}, sh: Shares = {};
+  for (const r of rows(j, FC)) { const k = FOCUS[String(r["focus.tr"])]; if (!k || r["leverage.tr"] !== "Non-leveraged" || /^OTC/i.test(r.s) || /^(gold|silver|precious)/i.test(String(r["niche.tr"] ?? "")) || !(n(r.aum) > 0)) continue;
+    const z = f[k] ??= { n: 0, a: 0, m1: 0, m3: 0, y: 0, y1: 0, w1: null }; z.n++; z.a += n(r.aum); z.m1 += n(r["fund_flows.1M"]); z.m3 += n(r["fund_flows.3M"]); z.y += n(r["fund_flows.YTD"]); z.y1 += n(r["fund_flows.1Y"]);
+    if (n(r.shares_outstanding) > 0 && n(r.nav) > 0) sh[String(r.name)] = [k, n(r.shares_outstanding), n(r.nav)]; }
+  const thin = Object.values(FOCUS).filter((k) => !f[k] || f[k].n < 4 || f[k].a < 5e9); if (thin.length) throw new Error("too few funds for " + thin.join(" ")); if (!Object.values(f).some((z) => z.m1)) throw new Error("no flows in the list");
+  for (const z of Object.values(f)) for (const k of ["a", "m1", "m3", "y", "y1"] as const) z[k] = Math.round(z[k]); return { f, sh };
 }
-/* a split: the count jumps by a round factor while the value per share moves the other way */
-const split = (a: Nav, b: Nav) => { const k = b.sh / a.sh, v = b.nav / a.nav; return (k > 1.4 || k < .72) && Math.abs(k * v - 1) < .12 ? [2, 3, 4, 5, 10, 1.5, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 10].reduce((p, q) => Math.abs(q - 1 / v) < Math.abs(p - 1 / v) ? q : p) : 1; };
-export function flows(L: Nav[]): Flow[] { return L.slice(1).map((b, i) => { const a = L[i], k = split(a, b); return { ...b, flow: Math.round((b.sh - a.sh * k) * b.nav) }; }); }
+/* a week isn't in the list: it comes from our own share counts of a week ago. A split changes the count without money moving */
+export function week(f: Record<string, Money>, now: Shares, then: Shares): void {
+  const s: Record<string, number> = {}, c: Record<string, number> = {}; for (const t in now) { const a = then[t], b = now[t]; if (!a) continue; const k = b[1] / a[1]; if ((k > 1.4 || k < .72) && Math.abs(k * b[2] / a[2] - 1) < .15) continue; s[b[0]] = (s[b[0]] ?? 0) + (b[1] - a[1]) * b[2]; c[b[0]] = (c[b[0]] ?? 0) + b[1] * b[2]; }
+  for (const k in f) f[k].w1 = c[k] > f[k].a * .7 ? Math.round(s[k]) : null;
+}
+
+export type Breadth = { n: number; w1: number; m1: number; m3: number; s50: number; top: [string, number][]; low: [string, number][] };
+/* how many of a sector's companies beat the S&P 500: one or two giants can carry a fund, they can't carry this */
+export function breadth(j: Scan, spy: Scan, place: Record<string, string>): { b: Record<string, Breadth>; m: Record<string, number> } {
+  const S = rows(spy, SC)[0], L = rows(j, SC).filter((r) => r.name !== "GOOGL"), b: Record<string, Breadth> = {}, G: Record<string, typeof L> = {}; if (!S || L.length < 480 || L.length > 520) throw new Error(`${L.length} stocks in the S&P 500 list`);
+  let out = 0; for (const r of L) { const k = place[String(r.name)]; if (!k) { out++; continue; } (G[k] ??= []).push(r); } if (out > 25) throw new Error(`${out} stocks without a sector`);
+  for (const k in G) { const A = G[k], ahead = (c: string) => A.filter((r) => n(r[c]) > n(S[c])).length, o = [...A].sort((p, q) => n(q["Perf.1M"]) - n(p["Perf.1M"])).map((r) => [String(r.name), +n(r["Perf.1M"]).toFixed(1)] as [string, number]); b[k] = { n: A.length, w1: ahead("Perf.W"), m1: ahead("Perf.1M"), m3: ahead("Perf.3M"), s50: A.filter((r) => n(r.close) > n(r.SMA50)).length, top: o.slice(0, 3), low: o.slice(-2).reverse() }; }
+  return { b, m: { w1: n(S["Perf.W"]), m1: n(S["Perf.1M"]), m3: n(S["Perf.3M"]) } };
+}
