@@ -10,7 +10,7 @@
 export const FOCUS: Record<string, string> = { "Information technology": "XLK", "Health care": "XLV", "Real estate": "XLRE", "Energy": "XLE", "Financials": "XLF", "Industrials": "XLI", "Materials": "XLB", "Utilities": "XLU", "Consumer discretionary": "XLY", "Communication services": "XLC", "Consumer staples": "XLP" };
 const FC = ["name", "aum", "fund_flows.1M", "fund_flows.3M", "fund_flows.YTD", "fund_flows.1Y", "nav", "focus.tr", "niche.tr", "leverage.tr"], SC = ["name", "Perf.1M", "Perf.3M", "close", "SMA50"];
 export const ASK = {
-  funds: { filter: [{ left: "typespecs", operation: "has", right: ["etf"] }, { left: "category.tr", operation: "equal", right: "Sector" }, { left: "leverage.tr", operation: "equal", right: "Non-leveraged" }], options: { lang: "en" }, symbols: { query: { types: ["fund"] } }, columns: FC, sort: { sortBy: "aum", sortOrder: "desc" }, range: [0, 700] },
+  funds: { filter: [{ left: "typespecs", operation: "has", right: ["etf"] }, { left: "category.tr", operation: "equal", right: "Sector" }, { left: "leverage.tr", operation: "equal", right: "Non-leveraged" }], options: { lang: "en" }, symbols: { query: { types: ["fund"] } }, columns: FC, sort: { sortBy: "aum", sortOrder: "desc" }, range: [0, 1500] },
   stocks: { symbols: { symbolset: ["SYML:SP;SPX"] }, options: { lang: "en" }, columns: SC, range: [0, 600] },
   spy: { symbols: { tickers: ["AMEX:SPY"] }, columns: SC },
 };

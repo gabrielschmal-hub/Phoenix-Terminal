@@ -70,8 +70,10 @@ def test_the_card_has_tabs_and_shows_where_money_moves():
     assert "It shows what happened, not what comes next." in part
     # "this can mislead us if its not correct" (30 Dec): one fund isn't a sector, no one-week money, and the page says up to which day the money is counted
     cash = code[code.index("function sxCash("):code.index("function sxShift(")]
-    assert "rest=o&&f.a>o[2]?f[per]-o[1]:null" in cash and "M:big&&!alone?Math.sign(pc):0" in cash and '"w1"' not in code[code.index("const SXT="):code.index("function sxChain(")]
-    assert "money counted up to" in part and "Stocks people buy directly aren't counted." in part
+    assert "rest=o&&f.a>o[2]?f[per]-o[1]:null" in cash and "M:big&&!alone?Math.sign(pc):0" in cash and "const SXT={m1:[1,.5],m3:[2,1]}" in code and 'const SXFP=[["m1","1M"' in code and 'return ["m1","m3"].filter(' in code
+    # one date for all three: the price is the last close, like the stocks and the money (checked twice on 30 Dec: live prices moved sectors between groups during the day)
+    assert 'const a=sxEnd(k,per), m=sxEnd("SPY",per)' in code and "sxOf(" not in code[code.index("function sxShift("):code.index("const sxPers=")] and "range: [0, 1500]" in (ROOT / "supabase/functions/sectors/flows.ts").read_text()
+    assert ", up to ${sxDay(d)}" in part and "Stocks people buy directly aren't counted." in part
     chain = code[code.index("function sxChain("):]          # "show me without those two parts": no map, three rows on a sector's page
     assert "sxMap" not in HTML and [r for r in ("Price", "ETF money", "Why", "Stocks", "Big buyers") if f'["{r}"' in chain] == ["Price", "ETF money", "Why"]
     assert "delete from public.sector_flows" not in SQL and "alter table public.sector_flows enable row level security; revoke all on public.sector_flows from anon, authenticated" in SQL
