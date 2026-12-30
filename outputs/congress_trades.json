@@ -1,10 +1,10 @@
 {
- "asof": "2026-12-29 05:37 UTC",
+ "asof": "2026-12-30 05:35 UTC",
  "source": "House Clerk PTR (official) + Senate eFD (official) + OGE 278-T via Open Cabinet + committed history",
  "note": "",
  "exec_export": "2026-12-18T16:03:23.055Z",
  "ticker_count": 2154,
- "trade_count": 22613,
+ "trade_count": 22614,
  "tickers": {
   "ACN": [
    {
@@ -124519,6 +124519,18 @@
    }
   ],
   "MPC": [
+   {
+    "in_universe": true,
+    "date": "2026-12-21",
+    "member": "David J. Taylor",
+    "chamber": "House",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "asset_type": "Stock",
+    "owner": "",
+    "reported": "2026-12-28",
+    "source": "House Clerk PTR"
+   },
    {
     "in_universe": true,
     "date": "2026-12-11",
@@ -300393,14 +300405,14 @@
   ]
  },
  "status": {
-  "written": "2026-12-29",
+  "written": "2026-12-30",
   "dropped_impossible_dates": 0,
   "sources": {
    "House Clerk PTR": {
-    "rows": 13164,
-    "last_30d": 86,
-    "newest_tx": "2026-12-17",
-    "newest_filed": "2026-12-23"
+    "rows": 13165,
+    "last_30d": 87,
+    "newest_tx": "2026-12-21",
+    "newest_filed": "2026-12-28"
    },
    "OGE 278-T via Open Cabinet": {
     "rows": 8376,
