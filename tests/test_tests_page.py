@@ -1,0 +1,44 @@
+"""The Tests page (30 Dec 2026, Gabriel: "its just crazy messy"): one layout for every test, trades read by their own rules."""
+import pathlib, re, subprocess, json
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HTML = (ROOT / "web/index.html").read_text(encoding="utf-8")
+CORE = (ROOT / "web/px-core.js").read_text(encoding="utf-8")
+PART = HTML[HTML.index("/* ================= Tests (30 Dec 2026"):HTML.index("/* ---------- Tests: WSP (28 Dec 2026).")]
+
+
+def test_one_layout_and_the_old_tables_are_gone():
+    assert 'const TSUB=[["score","Overview"],["mme","MME"],["wsp","WSP"],["opt","Options"]]' in PART
+    for old in ("icTestHtml", "trkCard", "optTrackHtml", "scCard", "gtable", "allNames", "armSel"):
+        assert old not in PART, old
+    assert HTML.count("function renderTests(") == 1 and HTML.count("function renderPhoenix(") == 1 and "renderTests=(function" not in HTML
+
+
+def test_a_trade_is_read_by_its_own_rules():
+    """No made-up 50% checkpoints: the planned exit, take profit and stop are the ones Phoenix stored on the trade."""
+    for f in ("model->'exits'", "model->'best_exit_dte'", "model->'take_profit'", "model->'stop_loss_frac'"):
+        assert f in CORE and f in (ROOT / "supabase/migrations/20261201000300_terminal_views.sql").read_text(), f
+    assert "TRK" not in PART and "profit:.5" not in HTML
+
+
+def test_results_count_at_the_planned_exit():
+    """The same choice as phoenix.py _ic_planned_exit, on every kind of trade, and a stale price is never called now."""
+    js = PART[PART.index("function otRows(){"):PART.index("function otStat(role){")]
+    run = """
+const num=v=>v==null||v===""||!isFinite(+v)?null:+v, f2=(v,d=2)=>(+v).toFixed(d), OT_KIND={}, parseTs=s=>Date.parse(s);
+const S={otQ:{A:{last:"100",quote_ts:new Date(Date.now()-864e5).toISOString()},B:{last:"90",quote_ts:"2026-08-27T20:00:00Z"}},ict:{trades:[
+ {id:1,ticker:"A",status:"open",opened:"2026-11-06",expiry:"2027-01-15",dte:70,be:10,res:{18:430,25:524},l_pnl:507,legs:{short_put:95,short_call:105}},
+ {id:2,ticker:"B",status:"open",opened:"2026-11-06",expiry:"2027-01-15",dte:70,be:25,res:{18:-5,25:-7},l_spot:80,legs:{short_call:85}},
+ {id:3,ticker:"B",status:"closed",opened:"2026-10-28",expiry:"2026-11-28",dte:null,be:25,res:{10:1,18:2,25:3},legs:{short_put:85}},
+ {id:4,ticker:"A",status:"closed",opened:"2026-12-08",expiry:"2027-01-15",dte:38,be:18,exits:[18],res:{18:200},out:["2026-12-28","his call"],legs:{short_put:101}},
+ {id:5,ticker:"A",status:"pending",be:22,exits:[22]}]}};
+""" + js + """
+const R=otRows(); console.log(JSON.stringify(R.map(t=>[t.id,t.pe,t.done,t.pnl,t.outD,otOut(t),otFresh(t)])));"""
+    r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert r == [[1, 10, False, 507, "2027-01-05", False, True],      # still running: its exit day hasn't come
+                 [2, 25, True, -7, "2026-12-21", False, False],       # finished at 25 days, a price from August isn't used (80 < 85)
+                 [3, 18, True, 2, "2026-11-10", None, False],          # opened 31 days out: 25 would break the week's minimum hold, so 18
+                 [4, 18, True, 200, "2026-12-28", True, True]]        # closed early by his own call, on his own day
+
+
+def test_every_condor_test_shows_on_mission_control():
+    assert 'OT_NOW=["condor_v2","condor_v1","coach","mine"]' in PART and "opt=otMiniHtml()" in HTML
