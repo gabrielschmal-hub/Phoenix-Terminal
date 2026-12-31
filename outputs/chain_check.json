@@ -1,29 +1,31 @@
 {
- "asof": "2026-12-30 05:41 UTC",
- "date": "2026-12-30",
- "session": "2026-12-29",
- "asked": 161,
- "tradable": 161,
+ "asof": "2026-12-31 05:45 UTC",
+ "date": "2026-12-31",
+ "session": "2026-12-30",
+ "asked": 160,
+ "tradable": 159,
  "prices_ok": 151,
- "share": 0.9379,
- "levels_ok": 161,
- "thin": [],
+ "share": 0.9497,
+ "levels_ok": 159,
+ "thin": [
+  "CHT"
+ ],
  "bad": {
+  "VSAT": "no strike quotes both a call and a put",
   "ARDT": "no strike quotes both a call and a put",
   "BIP": "no strike quotes both a call and a put",
   "CON": "no strike quotes both a call and a put",
-  "EWY": "prices for only 63% of the contracts near the price",
-  "EWZ": "prices for only 53% of the contracts near the price",
-  "LTC": "no strike quotes both a call and a put",
+  "EWY": "prices for only 64% of the contracts near the price",
+  "EWZ": "prices for only 50% of the contracts near the price",
   "PGNY": "no strike quotes both a call and a put",
-  "RPRX": "no strike quotes both a call and a put",
-  "BEP": "prices for only 0% of the contracts near the price",
-  "EXTR": "prices for only 0% of the contracts near the price"
+  "RBRK": "prices for only 0% of the contracts near the price"
  },
- "bad_forward": [],
- "why": "no strike quotes both a call and a put (6), prices for only  of the contracts near the price (4)",
+ "bad_forward": [
+  "VSAT"
+ ],
+ "why": "no strike quotes both a call and a put (5), prices for only  of the contracts near the price (3)",
  "sources": {
-  "cboe": 53,
+  "cboe": 52,
   "yahoo_close": 106,
   "yahoo_overnight": 2
  },
@@ -33,8 +35,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0039,
-   "iv30": 0.2292,
+   "forward": 1.004,
+   "iv30": 0.2512,
    "why": null
   },
   "ABBV": {
@@ -42,8 +44,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9993,
-   "iv30": 0.2415,
+   "forward": 0.9994,
+   "iv30": 0.2567,
    "why": null
   },
   "ABNB": {
@@ -51,8 +53,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.003,
-   "iv30": 0.2944,
+   "forward": 1.0029,
+   "iv30": 0.3195,
    "why": null
   },
   "ADBE": {
@@ -60,8 +62,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0029,
-   "iv30": 0.3509,
+   "forward": 1.0064,
+   "iv30": 0.3597,
    "why": null
   },
   "AEP": {
@@ -69,8 +71,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0002,
-   "iv30": 0.1948,
+   "forward": 1.0017,
+   "iv30": 0.1985,
    "why": null
   },
   "ALAB": {
@@ -78,8 +80,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.003,
-   "iv30": 0.8037,
+   "forward": 1.0106,
+   "iv30": 0.8309,
    "why": null
   },
   "AMD": {
@@ -87,8 +89,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0024,
-   "iv30": 0.5923,
+   "forward": 1.0049,
+   "iv30": 0.6226,
    "why": null
   },
   "AMT": {
@@ -96,8 +98,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0084,
-   "iv30": 0.2219,
+   "forward": 1.0073,
+   "iv30": 0.2318,
    "why": null
   },
   "AMZN": {
@@ -105,8 +107,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.004,
-   "iv30": 0.2834,
+   "forward": 1.0038,
+   "iv30": 0.3245,
    "why": null
   },
   "ANT": {
@@ -114,8 +116,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0074,
-   "iv30": 0.6778,
+   "forward": 0.9958,
+   "iv30": 0.6968,
    "why": null
   },
   "ARDT": {
@@ -124,7 +126,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.4672,
+   "iv30": 0.4868,
    "why": "no strike quotes both a call and a put"
   },
   "ARKK": {
@@ -132,8 +134,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0018,
-   "iv30": 0.3431,
+   "forward": 0.9997,
+   "iv30": 0.3523,
    "why": null
   },
   "ARM": {
@@ -141,8 +143,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0028,
-   "iv30": 0.6204,
+   "forward": 1.0064,
+   "iv30": 0.7093,
    "why": null
   },
   "AVGO": {
@@ -150,8 +152,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0043,
-   "iv30": 0.401,
+   "forward": 1.0052,
+   "iv30": 0.4253,
    "why": null
   },
   "AXP": {
@@ -159,8 +161,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0006,
-   "iv30": 0.2807,
+   "forward": 1.0015,
+   "iv30": 0.2912,
    "why": null
   },
   "BA": {
@@ -168,8 +170,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0047,
-   "iv30": 0.3799,
+   "forward": 1.0049,
+   "iv30": 0.4198,
    "why": null
   },
   "BAC": {
@@ -177,26 +179,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0051,
-   "iv30": 0.2962,
+   "forward": 1.005,
+   "iv30": 0.2936,
    "why": null
-  },
-  "BEP": {
-   "src": "yahoo overnight",
-   "prices": false,
-   "levels": true,
-   "near": 0.0,
-   "forward": null,
-   "iv30": 0.3382,
-   "why": "prices for only 0% of the contracts near the price"
   },
   "BHP": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0025,
-   "iv30": 0.3279,
+   "forward": 1.0038,
+   "iv30": 0.3323,
    "why": null
   },
   "BIP": {
@@ -205,7 +198,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.2533,
+   "iv30": 0.2546,
    "why": "no strike quotes both a call and a put"
   },
   "BRK.B": {
@@ -213,8 +206,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.1557,
+   "forward": 1.0033,
+   "iv30": 0.1582,
    "why": null
   },
   "C": {
@@ -222,8 +215,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.003,
-   "iv30": 0.321,
+   "forward": 1.0037,
+   "iv30": 0.3225,
    "why": null
   },
   "CAH": {
@@ -231,8 +224,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0043,
-   "iv30": 0.2537,
+   "forward": 1.0018,
+   "iv30": 0.2615,
    "why": null
   },
   "CAT": {
@@ -240,8 +233,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0036,
-   "iv30": 0.373,
+   "forward": 1.0041,
+   "iv30": 0.4056,
    "why": null
   },
   "CEG": {
@@ -249,17 +242,26 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0026,
-   "iv30": 0.4052,
+   "forward": 1.0037,
+   "iv30": 0.4331,
    "why": null
+  },
+  "CHT": {
+   "src": "yahoo overnight",
+   "prices": false,
+   "levels": false,
+   "near": 0.0,
+   "forward": null,
+   "iv30": null,
+   "why": "only 17 contracts"
   },
   "COIN": {
    "src": "cboe",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0023,
-   "iv30": 0.7028,
+   "forward": 1.004,
+   "iv30": 0.706,
    "why": null
   },
   "CON": {
@@ -268,7 +270,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.3497,
+   "iv30": 0.344,
    "why": "no strike quotes both a call and a put"
   },
   "COP": {
@@ -276,8 +278,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0029,
-   "iv30": 0.2662,
+   "forward": 1.0032,
+   "iv30": 0.2695,
+   "why": null
+  },
+  "COR": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.004,
+   "iv30": 0.2977,
    "why": null
   },
   "COST": {
@@ -285,8 +296,8 @@
    "prices": true,
    "levels": true,
    "near": 0.991,
-   "forward": 1.0041,
-   "iv30": 0.1968,
+   "forward": 1.0034,
+   "iv30": 0.1981,
    "why": null
   },
   "CRM": {
@@ -294,8 +305,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0025,
-   "iv30": 0.3903,
+   "forward": 1.0052,
+   "iv30": 0.3933,
    "why": null
   },
   "CRWD": {
@@ -303,8 +314,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.002,
-   "iv30": 0.5264,
+   "forward": 1.0061,
+   "iv30": 0.5685,
    "why": null
   },
   "CSCO": {
@@ -312,8 +323,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9794,
-   "iv30": 0.3319,
+   "forward": 1.0011,
+   "iv30": 0.3729,
    "why": null
   },
   "CTAS": {
@@ -321,8 +332,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0037,
-   "iv30": 0.2369,
+   "forward": 1.0046,
+   "iv30": 0.2394,
    "why": null
   },
   "CVX": {
@@ -330,8 +341,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0025,
-   "iv30": 0.257,
+   "forward": 1.0024,
+   "iv30": 0.2673,
    "why": null
   },
   "DE": {
@@ -339,8 +350,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.2706,
+   "forward": 1.0017,
+   "iv30": 0.2881,
    "why": null
   },
   "DELL": {
@@ -348,8 +359,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0054,
-   "iv30": 0.6318,
+   "forward": 1.0015,
+   "iv30": 0.6437,
    "why": null
   },
   "DIA": {
@@ -357,8 +368,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0046,
-   "iv30": 0.1241,
+   "forward": 1.0147,
+   "iv30": 0.1301,
    "why": null
   },
   "DIS": {
@@ -366,8 +377,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0048,
-   "iv30": 0.2221,
+   "forward": 1.0059,
+   "iv30": 0.233,
    "why": null
   },
   "DRI": {
@@ -375,7 +386,7 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9973,
+   "forward": 0.9996,
    "iv30": 0.2571,
    "why": null
   },
@@ -384,8 +395,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0026,
-   "iv30": 0.1666,
+   "forward": 1.0023,
+   "iv30": 0.1772,
    "why": null
   },
   "ECL": {
@@ -393,8 +404,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0067,
-   "iv30": 0.2105,
+   "forward": 1.0078,
+   "iv30": 0.2403,
    "why": null
   },
   "ECO": {
@@ -402,8 +413,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0021,
-   "iv30": 0.4599,
+   "forward": 1.0061,
+   "iv30": 0.4555,
    "why": null
   },
   "EEM": {
@@ -411,17 +422,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0064,
-   "iv30": 0.2299,
+   "forward": 1.0067,
+   "iv30": 0.2371,
    "why": null
   },
   "EFA": {
-   "src": "cboe",
+   "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0086,
-   "iv30": 0.1413,
+   "forward": 1.009,
+   "iv30": 0.142,
    "why": null
   },
   "EQIX": {
@@ -429,44 +440,35 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0055,
-   "iv30": 0.2822,
+   "forward": 1.0058,
+   "iv30": 0.2955,
    "why": null
   },
   "EWY": {
    "src": "yahoo close",
    "prices": false,
    "levels": true,
-   "near": 0.633,
-   "forward": 1.0075,
-   "iv30": 0.4611,
-   "why": "prices for only 63% of the contracts near the price"
+   "near": 0.64,
+   "forward": 1.0076,
+   "iv30": 0.4642,
+   "why": "prices for only 64% of the contracts near the price"
   },
   "EWZ": {
    "src": "yahoo close",
    "prices": false,
    "levels": true,
-   "near": 0.533,
-   "forward": 1.0101,
-   "iv30": 0.3171,
-   "why": "prices for only 53% of the contracts near the price"
-  },
-  "EXTR": {
-   "src": "yahoo overnight",
-   "prices": false,
-   "levels": true,
-   "near": 0.0,
-   "forward": null,
-   "iv30": 0.5873,
-   "why": "prices for only 0% of the contracts near the price"
+   "near": 0.5,
+   "forward": 1.006,
+   "iv30": 0.3203,
+   "why": "prices for only 50% of the contracts near the price"
   },
   "FCX": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0039,
-   "iv30": 0.4555,
+   "forward": 1.0017,
+   "iv30": 0.4613,
    "why": null
   },
   "FOX": {
@@ -474,8 +476,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9998,
-   "iv30": 0.4132,
+   "forward": 0.9888,
+   "iv30": 0.4263,
    "why": null
   },
   "FRO": {
@@ -483,17 +485,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0031,
-   "iv30": 0.469,
+   "forward": 1.0036,
+   "iv30": 0.4512,
    "why": null
   },
   "FXI": {
-   "src": "yahoo close",
+   "src": "cboe",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0077,
-   "iv30": 0.212,
+   "forward": 1.0051,
+   "iv30": 0.2033,
    "why": null
   },
   "GDX": {
@@ -501,8 +503,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0056,
-   "iv30": 0.4004,
+   "forward": 1.007,
+   "iv30": 0.4036,
    "why": null
   },
   "GE": {
@@ -510,8 +512,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0026,
-   "iv30": 0.3343,
+   "forward": 1.0016,
+   "iv30": 0.3687,
    "why": null
   },
   "GEV": {
@@ -519,8 +521,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0051,
-   "iv30": 0.5001,
+   "forward": 1.0014,
+   "iv30": 0.5151,
    "why": null
   },
   "GKOS": {
@@ -528,8 +530,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.5352,
+   "forward": 0.9982,
+   "iv30": 0.5305,
    "why": null
   },
   "GLD": {
@@ -537,8 +539,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0037,
-   "iv30": 0.2516,
+   "forward": 1.0039,
+   "iv30": 0.2532,
    "why": null
   },
   "GOOG": {
@@ -546,8 +548,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0064,
-   "iv30": 0.3349,
+   "forward": 1.0052,
+   "iv30": 0.3364,
    "why": null
   },
   "GS": {
@@ -555,8 +557,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.005,
-   "iv30": 0.3386,
+   "forward": 1.0046,
+   "iv30": 0.3529,
    "why": null
   },
   "HCA": {
@@ -564,8 +566,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0066,
-   "iv30": 0.317,
+   "forward": 1.0064,
+   "iv30": 0.3271,
    "why": null
   },
   "HD": {
@@ -573,8 +575,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0027,
-   "iv30": 0.2427,
+   "forward": 1.0041,
+   "iv30": 0.2497,
    "why": null
   },
   "HNGE": {
@@ -582,8 +584,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0017,
-   "iv30": 0.5316,
+   "forward": 1.0044,
+   "iv30": 0.5349,
    "why": null
   },
   "HOOD": {
@@ -591,8 +593,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0049,
-   "iv30": 0.5877,
+   "forward": 1.0038,
+   "iv30": 0.5947,
    "why": null
   },
   "HYG": {
@@ -600,8 +602,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0021,
-   "iv30": 0.0375,
+   "forward": 1.002,
+   "iv30": 0.0398,
    "why": null
   },
   "IBIT": {
@@ -609,8 +611,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.005,
-   "iv30": 0.5605,
+   "forward": 1.0068,
+   "iv30": 0.5572,
    "why": null
   },
   "IBM": {
@@ -618,17 +620,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0042,
-   "iv30": 0.4044,
+   "forward": 1.0022,
+   "iv30": 0.4157,
    "why": null
   },
   "IEF": {
-   "src": "yahoo close",
+   "src": "cboe",
    "prices": true,
    "levels": true,
-   "near": 0.986,
-   "forward": 1.0033,
-   "iv30": 0.0634,
+   "near": 1.0,
+   "forward": 1.003,
+   "iv30": 0.0608,
    "why": null
   },
   "INTC": {
@@ -636,8 +638,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0052,
-   "iv30": 0.7403,
+   "forward": 1.0063,
+   "iv30": 0.7816,
    "why": null
   },
   "IWM": {
@@ -645,17 +647,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0042,
-   "iv30": 0.1552,
+   "forward": 1.0041,
+   "iv30": 0.1681,
    "why": null
   },
   "IYR": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
-   "near": 0.972,
-   "forward": 1.0052,
-   "iv30": 0.196,
+   "near": 0.986,
+   "forward": 1.0042,
+   "iv30": 0.1975,
    "why": null
   },
   "JNJ": {
@@ -663,8 +665,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.003,
-   "iv30": 0.2507,
+   "forward": 1.005,
+   "iv30": 0.2614,
    "why": null
   },
   "JPM": {
@@ -672,17 +674,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9992,
-   "iv30": 0.2678,
+   "forward": 1.0089,
+   "iv30": 0.267,
    "why": null
   },
   "KO": {
-   "src": "cboe",
+   "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0054,
-   "iv30": 0.1784,
+   "forward": 1.0035,
+   "iv30": 0.1836,
    "why": null
   },
   "KRE": {
@@ -690,8 +692,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0068,
-   "iv30": 0.2665,
+   "forward": 1.0056,
+   "iv30": 0.2478,
    "why": null
   },
   "KWEB": {
@@ -699,17 +701,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0074,
-   "iv30": 0.3264,
-   "why": null
-  },
-  "LIFE": {
-   "src": "yahoo close",
-   "prices": true,
-   "levels": true,
-   "near": 1.0,
-   "forward": 1.0028,
-   "iv30": 0.7479,
+   "forward": 1.0049,
+   "iv30": 0.2844,
    "why": null
   },
   "LIN": {
@@ -717,8 +710,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.006,
-   "iv30": 0.2059,
+   "forward": 1.0074,
+   "iv30": 0.2053,
    "why": null
   },
   "LLY": {
@@ -726,8 +719,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0048,
-   "iv30": 0.315,
+   "forward": 1.0058,
+   "iv30": 0.3413,
    "why": null
   },
   "LOW": {
@@ -735,8 +728,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9997,
-   "iv30": 0.2563,
+   "forward": 1.0016,
+   "iv30": 0.27,
    "why": null
   },
   "LQD": {
@@ -744,8 +737,8 @@
    "prices": true,
    "levels": true,
    "near": 0.987,
-   "forward": 1.0026,
-   "iv30": 0.0609,
+   "forward": 1.0028,
+   "iv30": 0.069,
    "why": null
   },
   "LRCX": {
@@ -753,26 +746,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0046,
-   "iv30": 0.699,
+   "forward": 1.0072,
+   "iv30": 0.7136,
    "why": null
-  },
-  "LTC": {
-   "src": "yahoo close",
-   "prices": false,
-   "levels": true,
-   "near": 1.0,
-   "forward": null,
-   "iv30": 0.2189,
-   "why": "no strike quotes both a call and a put"
   },
   "MA": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0041,
-   "iv30": 0.2426,
+   "forward": 1.0029,
+   "iv30": 0.2411,
    "why": null
   },
   "MCD": {
@@ -780,8 +764,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.004,
-   "iv30": 0.1966,
+   "forward": 1.0034,
+   "iv30": 0.1965,
    "why": null
   },
   "META": {
@@ -789,8 +773,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0031,
-   "iv30": 0.4354,
+   "forward": 1.0039,
+   "iv30": 0.4516,
    "why": null
   },
   "MPC": {
@@ -798,8 +782,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0049,
-   "iv30": 0.3987,
+   "forward": 1.0044,
+   "iv30": 0.4069,
    "why": null
   },
   "MPLX": {
@@ -807,8 +791,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9976,
-   "iv30": 0.1728,
+   "forward": 0.9995,
+   "iv30": 0.1797,
    "why": null
   },
   "MRK": {
@@ -816,8 +800,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0043,
-   "iv30": 0.2708,
+   "forward": 1.0059,
+   "iv30": 0.2934,
    "why": null
   },
   "MRVL": {
@@ -825,8 +809,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.6158,
+   "forward": 1.0048,
+   "iv30": 0.6571,
    "why": null
   },
   "MS": {
@@ -834,8 +818,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0029,
-   "iv30": 0.3254,
+   "forward": 1.0032,
+   "iv30": 0.3416,
    "why": null
   },
   "MSFT": {
@@ -843,8 +827,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0046,
-   "iv30": 0.3798,
+   "forward": 1.0037,
+   "iv30": 0.3967,
    "why": null
   },
   "MU": {
@@ -852,8 +836,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0039,
-   "iv30": 0.5686,
+   "forward": 1.0046,
+   "iv30": 0.584,
    "why": null
   },
   "NEE": {
@@ -861,8 +845,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.2219,
+   "forward": 1.0045,
+   "iv30": 0.2309,
    "why": null
   },
   "NEM": {
@@ -870,8 +854,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0055,
-   "iv30": 0.3814,
+   "forward": 1.0063,
+   "iv30": 0.4028,
    "why": null
   },
   "NFLX": {
@@ -879,8 +863,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0069,
-   "iv30": 0.4967,
+   "forward": 1.0061,
+   "iv30": 0.508,
    "why": null
   },
   "NKE": {
@@ -888,8 +872,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0053,
-   "iv30": 0.3467,
+   "forward": 1.0045,
+   "iv30": 0.3295,
    "why": null
   },
   "NOW": {
@@ -897,8 +881,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0006,
-   "iv30": 0.6449,
+   "forward": 1.0056,
+   "iv30": 0.6779,
    "why": null
   },
   "NVDA": {
@@ -906,8 +890,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0039,
-   "iv30": 0.4752,
+   "forward": 1.0042,
+   "iv30": 0.4995,
    "why": null
   },
   "OKTA": {
@@ -915,8 +899,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0039,
-   "iv30": 0.608,
+   "forward": 1.0067,
+   "iv30": 0.6304,
    "why": null
   },
   "ORCL": {
@@ -924,8 +908,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9984,
-   "iv30": 0.494,
+   "forward": 1.0003,
+   "iv30": 0.5279,
    "why": null
   },
   "OXY": {
@@ -933,8 +917,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0043,
-   "iv30": 0.2866,
+   "forward": 1.0038,
+   "iv30": 0.2828,
    "why": null
   },
   "PEP": {
@@ -942,8 +926,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0038,
-   "iv30": 0.2276,
+   "forward": 1.0073,
+   "iv30": 0.2256,
    "why": null
   },
   "PFE": {
@@ -951,8 +935,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9967,
-   "iv30": 0.1946,
+   "forward": 0.9957,
+   "iv30": 0.2113,
    "why": null
   },
   "PG": {
@@ -960,8 +944,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9994,
-   "iv30": 0.2122,
+   "forward": 1.0004,
+   "iv30": 0.1969,
    "why": null
   },
   "PGNY": {
@@ -970,7 +954,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.3739,
+   "iv30": 0.4348,
    "why": "no strike quotes both a call and a put"
   },
   "PLD": {
@@ -978,8 +962,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0072,
-   "iv30": 0.2246,
+   "forward": 1.0083,
+   "iv30": 0.2311,
    "why": null
   },
   "PLTR": {
@@ -987,8 +971,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.4233,
+   "forward": 1.0043,
+   "iv30": 0.4814,
    "why": null
   },
   "PM": {
@@ -996,8 +980,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0033,
-   "iv30": 0.2442,
+   "forward": 1.0051,
+   "iv30": 0.2691,
    "why": null
   },
   "PYPL": {
@@ -1005,8 +989,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0044,
-   "iv30": 0.2746,
+   "forward": 1.0038,
+   "iv30": 0.306,
    "why": null
   },
   "QCOM": {
@@ -1014,8 +998,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0013,
-   "iv30": 0.4469,
+   "forward": 1.0062,
+   "iv30": 0.4763,
    "why": null
   },
   "QQQ": {
@@ -1023,26 +1007,26 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.004,
-   "iv30": 0.187,
+   "forward": 1.0043,
+   "iv30": 0.2004,
    "why": null
   },
-  "RPRX": {
-   "src": "yahoo close",
+  "RBRK": {
+   "src": "yahoo overnight",
    "prices": false,
    "levels": true,
-   "near": 1.0,
+   "near": 0.0,
    "forward": null,
-   "iv30": 0.5872,
-   "why": "no strike quotes both a call and a put"
+   "iv30": 0.7287,
+   "why": "prices for only 0% of the contracts near the price"
   },
   "RTX": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0053,
-   "iv30": 0.313,
+   "forward": 1.0024,
+   "iv30": 0.2955,
    "why": null
   },
   "SBUX": {
@@ -1050,8 +1034,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0038,
-   "iv30": 0.3179,
+   "forward": 1.0028,
+   "iv30": 0.2998,
    "why": null
   },
   "SHEL": {
@@ -1060,7 +1044,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0035,
-   "iv30": 0.2512,
+   "iv30": 0.2478,
    "why": null
   },
   "SHOP": {
@@ -1068,8 +1052,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.001,
-   "iv30": 0.4753,
+   "forward": 1.0028,
+   "iv30": 0.4703,
    "why": null
   },
   "SHW": {
@@ -1077,8 +1061,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0074,
-   "iv30": 0.2593,
+   "forward": 1.0083,
+   "iv30": 0.2799,
    "why": null
   },
   "SLB": {
@@ -1086,8 +1070,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0028,
-   "iv30": 0.3367,
+   "forward": 1.0035,
+   "iv30": 0.3669,
    "why": null
   },
   "SLV": {
@@ -1096,7 +1080,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0036,
-   "iv30": 0.4488,
+   "iv30": 0.4498,
    "why": null
   },
   "SMH": {
@@ -1104,8 +1088,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0033,
-   "iv30": 0.4162,
+   "forward": 1.0043,
+   "iv30": 0.4395,
    "why": null
   },
   "SNDK": {
@@ -1113,8 +1097,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0055,
-   "iv30": 0.861,
+   "forward": 1.0064,
+   "iv30": 0.9109,
    "why": null
   },
   "SNOW": {
@@ -1122,8 +1106,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.4516,
+   "forward": 1.0054,
+   "iv30": 0.4909,
    "why": null
   },
   "SO": {
@@ -1131,8 +1115,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0028,
-   "iv30": 0.1673,
+   "forward": 1.0035,
+   "iv30": 0.1796,
    "why": null
   },
   "SOFI": {
@@ -1140,8 +1124,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.007,
-   "iv30": 0.5491,
+   "forward": 1.0061,
+   "iv30": 0.5214,
    "why": null
   },
   "SOXX": {
@@ -1149,17 +1133,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0031,
-   "iv30": 0.4696,
+   "forward": 1.0049,
+   "iv30": 0.4826,
    "why": null
   },
   "SPCX": {
-   "src": "cboe",
+   "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0034,
-   "iv30": 0.4388,
+   "forward": 1.0043,
+   "iv30": 0.4588,
    "why": null
   },
   "SPG": {
@@ -1167,8 +1151,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0009,
-   "iv30": 0.2,
+   "forward": 1.0073,
+   "iv30": 0.2152,
    "why": null
   },
   "SPY": {
@@ -1176,8 +1160,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0045,
-   "iv30": 0.1273,
+   "forward": 1.0049,
+   "iv30": 0.1384,
    "why": null
   },
   "TER": {
@@ -1185,8 +1169,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0056,
-   "iv30": 0.7226,
+   "forward": 1.0075,
+   "iv30": 0.7213,
    "why": null
   },
   "TGT": {
@@ -1194,8 +1178,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0016,
-   "iv30": 0.3351,
+   "forward": 1.0046,
+   "iv30": 0.3204,
    "why": null
   },
   "TJX": {
@@ -1203,8 +1187,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0028,
-   "iv30": 0.2487,
+   "forward": 1.0031,
+   "iv30": 0.2474,
+   "why": null
+  },
+  "TKO": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0044,
+   "iv30": 0.3049,
    "why": null
   },
   "TLT": {
@@ -1212,8 +1205,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0017,
-   "iv30": 0.095,
+   "forward": 1.0023,
+   "iv30": 0.1057,
    "why": null
   },
   "TMUS": {
@@ -1221,8 +1214,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.004,
-   "iv30": 0.3569,
+   "forward": 1.0061,
+   "iv30": 0.3367,
    "why": null
   },
   "TSLA": {
@@ -1230,8 +1223,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0036,
-   "iv30": 0.4623,
+   "forward": 1.0035,
+   "iv30": 0.4751,
    "why": null
   },
   "TTE": {
@@ -1239,8 +1232,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9967,
-   "iv30": 0.2326,
+   "forward": 0.994,
+   "iv30": 0.24,
    "why": null
   },
   "TTWO": {
@@ -1248,8 +1241,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0011,
-   "iv30": 0.3889,
+   "forward": 1.0037,
+   "iv30": 0.3911,
    "why": null
   },
   "TXN": {
@@ -1257,8 +1250,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.001,
-   "iv30": 0.4653,
+   "forward": 1.0038,
+   "iv30": 0.4816,
    "why": null
   },
   "UBER": {
@@ -1266,17 +1259,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0054,
-   "iv30": 0.3305,
+   "forward": 1.0043,
+   "iv30": 0.3451,
    "why": null
   },
   "UNFI": {
    "src": "yahoo close",
    "prices": true,
    "levels": true,
-   "near": 1.0,
-   "forward": 1.0099,
-   "iv30": 0.4,
+   "near": 0.875,
+   "forward": 1.0034,
+   "iv30": 0.3785,
    "why": null
   },
   "UNH": {
@@ -1284,8 +1277,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0047,
-   "iv30": 0.3967,
+   "forward": 1.0052,
+   "iv30": 0.421,
    "why": null
   },
   "USO": {
@@ -1293,17 +1286,17 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.003,
-   "iv30": 0.334,
+   "forward": 1.0026,
+   "iv30": 0.3512,
    "why": null
   },
   "V": {
-   "src": "cboe",
+   "src": "yahoo close",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0026,
-   "iv30": 0.2247,
+   "forward": 1.0038,
+   "iv30": 0.2419,
    "why": null
   },
   "VLO": {
@@ -1311,26 +1304,26 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0042,
-   "iv30": 0.4417,
+   "forward": 1.0028,
+   "iv30": 0.4488,
    "why": null
   },
   "VSAT": {
-   "src": "yahoo close",
-   "prices": true,
+   "src": "cboe",
+   "prices": false,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0025,
-   "iv30": 0.7054,
-   "why": null
+   "forward": null,
+   "iv30": 0.6794,
+   "why": "no strike quotes both a call and a put"
   },
   "VZ": {
    "src": "cboe",
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 0.9923,
-   "iv30": 0.2443,
+   "forward": 0.9966,
+   "iv30": 0.2442,
    "why": null
   },
   "WCN": {
@@ -1338,8 +1331,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.006,
-   "iv30": 0.2298,
+   "forward": 1.0099,
+   "iv30": 0.2328,
    "why": null
   },
   "WELL": {
@@ -1347,8 +1340,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0069,
-   "iv30": 0.2351,
+   "forward": 1.0076,
+   "iv30": 0.2377,
    "why": null
   },
   "WFC": {
@@ -1357,7 +1350,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.3062,
+   "iv30": 0.3138,
    "why": null
   },
   "WMB": {
@@ -1365,8 +1358,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0026,
-   "iv30": 0.2657,
+   "forward": 1.0044,
+   "iv30": 0.2651,
    "why": null
   },
   "WMT": {
@@ -1374,8 +1367,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0038,
-   "iv30": 0.2135,
+   "forward": 1.0144,
+   "iv30": 0.2233,
    "why": null
   },
   "XBI": {
@@ -1383,8 +1376,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0036,
-   "iv30": 0.2765,
+   "forward": 1.0023,
+   "iv30": 0.2871,
    "why": null
   },
   "XLB": {
@@ -1392,8 +1385,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0074,
-   "iv30": 0.1821,
+   "forward": 1.0048,
+   "iv30": 0.4736,
    "why": null
   },
   "XLE": {
@@ -1401,8 +1394,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0059,
-   "iv30": 0.2326,
+   "forward": 1.0057,
+   "iv30": 0.2267,
    "why": null
   },
   "XLF": {
@@ -1410,8 +1403,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0046,
-   "iv30": 0.151,
+   "forward": 1.0057,
+   "iv30": 0.1697,
    "why": null
   },
   "XLI": {
@@ -1419,8 +1412,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0048,
-   "iv30": 0.14,
+   "forward": 1.0122,
+   "iv30": 0.1806,
    "why": null
   },
   "XLK": {
@@ -1428,8 +1421,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0032,
-   "iv30": 0.2521,
+   "forward": 1.0038,
+   "iv30": 0.2592,
    "why": null
   },
   "XLP": {
@@ -1437,8 +1430,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0027,
-   "iv30": 0.1458,
+   "forward": 1.0049,
+   "iv30": 0.1549,
    "why": null
   },
   "XLU": {
@@ -1446,8 +1439,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0018,
-   "iv30": 0.1508,
+   "forward": 1.006,
+   "iv30": 0.1526,
    "why": null
   },
   "XLV": {
@@ -1455,8 +1448,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0043,
-   "iv30": 0.1647,
+   "forward": 1.0037,
+   "iv30": 0.1947,
    "why": null
   },
   "XLY": {
@@ -1464,8 +1457,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.005,
-   "iv30": 0.1432,
+   "forward": 1.0018,
+   "iv30": 0.2172,
    "why": null
   },
   "XOM": {
@@ -1473,8 +1466,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0035,
-   "iv30": 0.2605,
+   "forward": 1.0029,
+   "iv30": 0.2732,
    "why": null
   }
  },

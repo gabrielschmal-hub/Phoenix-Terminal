@@ -108,3 +108,4 @@
 {"date": "2026-12-28", "score": 77.3, "verdict": "CLEAR", "c": {"Regime": 10.0, "Gamma": 22.3, "Volatility": 20.0, "Book": 25.0}, "flags": []}
 {"date": "2026-12-29", "score": 74.7, "verdict": "CLEAR", "c": {"Regime": 10.0, "Gamma": 19.7, "Volatility": 20.0, "Book": 25.0}, "flags": []}
 {"date": "2026-12-30", "score": 58.0, "verdict": "TRADE CAREFULLY", "c": {"Regime": 10.0, "Gamma": 3.0, "Volatility": 20.0, "Book": 25.0}, "flags": ["negative gamma"]}
+{"date": "2026-12-31", "score": 55.0, "verdict": "TRADE CAREFULLY", "c": {"Regime": 10.0, "Gamma": 3.0, "Volatility": 17.0, "Book": 25.0}, "flags": ["negative gamma"]}
