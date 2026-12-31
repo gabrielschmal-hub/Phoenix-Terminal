@@ -1,23 +1,23 @@
 {
  "schema": "phoenix-research-index/1",
- "generated_at": "2026-12-31T05:20:54+00:00",
+ "generated_at": "2026-12-31T06:53:37+00:00",
  "research_dir": "research",
  "taxonomy": "universe.csv (7168 tickers)",
  "counts": {
-  "reports": 33,
-  "gex_frozen_this_run": 0,
+  "reports": 34,
+  "gex_frozen_this_run": 2,
   "gex_kept_frozen": 26,
-  "gex_not_covered": 7,
+  "gex_not_covered": 6,
   "missing_meta_block": 33,
   "uncategorised": 0,
-  "gex_held": 26,
+  "gex_held": 28,
   "gex_moved": 0,
   "gex_inverted": 0
  },
  "kinds": {
   "single-name": {
    "label": "Single name",
-   "n": 33
+   "n": 34
   },
   "sector": {
    "label": "Sector",
@@ -43,7 +43,6 @@
  "notes": [
   "BE: no outputs/gex_stocks/BE.json \u2014 GEX shows NOT COVERED",
   "IBIT: not in universe.csv \u2014 sector/industry null",
-  "IBIT: no outputs/gex_stocks/IBIT.json \u2014 GEX shows NOT COVERED",
   "MACRO: not in universe.csv \u2014 sector/industry null",
   "MACRO: no outputs/gex_stocks/MACRO.json \u2014 GEX shows NOT COVERED",
   "MP: no outputs/gex_stocks/MP.json \u2014 GEX shows NOT COVERED",
@@ -54,6 +53,65 @@
   "33 report(s) carry no px-report-meta block \u2014 fields recovered from structure, some left null"
  ],
  "reports": [
+  {
+   "ticker": "SPCX",
+   "name": "Space Exploration Technologies Corp.",
+   "title": "SPCX \u00b7 Phoenix Equity Research \u00b7 30 Dec 2026",
+   "date": "2026-12-30",
+   "depth": "L3",
+   "kind": "single-name",
+   "price": 151.0,
+   "headline": "The rockets are the smallest business. The AI landlord is the biggest.",
+   "masthead": "Nasdaq : SPCX \u00b7 Space Exploration Technologies Corp. \u00b7 L3 single-name research",
+   "gate_note": "1 pass \u00b7 1 fail \u00b7 3 not measurable",
+   "verdict": "NO CANDIDATE",
+   "gates": {
+    "pass": 1,
+    "fail": 1
+   },
+   "score": null,
+   "sections": [
+    "biz",
+    "cases",
+    "cash",
+    "chg",
+    "cust",
+    "earn",
+    "guide",
+    "news",
+    "risk",
+    "src",
+    "tape",
+    "val",
+    "verdict"
+   ],
+   "bytes": 94236,
+   "meta_source": "px-report-meta",
+   "file": "SPCX Phoenix Research 2026-12-30.html",
+   "url": "research/SPCX Phoenix Research 2026-12-30.html",
+   "sector": "Communications",
+   "industry": "Specialty telecommunications",
+   "taxonomy_source": "universe.csv",
+   "phoenix_gex": {
+    "spot": 150.55,
+    "asof": "2026-12-31 05:23 UTC",
+    "source": "CBOE delayed chain (free) - real OI",
+    "stock_validity": "ok"
+   },
+   "gex_frozen_at": "2026-12-31T06:53:37+00:00",
+   "gex_status": "frozen",
+   "gex_drift": {
+    "checked_at": "2026-12-31T06:53:37+00:00",
+    "state": "held",
+    "notes": [],
+    "live_flip": null,
+    "live_spot": 150.55,
+    "live_regime": null
+   },
+   "kind_label": "Single name",
+   "kind_source": "declared",
+   "search": "spcx space exploration technologies corp. the rockets are the smallest business. the ai landlord is the biggest. communications specialty telecommunications single name l3 2026-12-30"
+  },
   {
    "file": "TSLA Phoenix Research 2026-10-15.html",
    "meta_source": "recovered",
@@ -95,11 +153,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 383.18,
+    "live_spot": 386.76,
     "live_regime": null
    },
    "kind": "single-name",
@@ -189,11 +247,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 303.62,
+    "live_spot": 306.89,
     "live_regime": null
    },
    "kind": "single-name",
@@ -242,11 +300,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 86.24,
+    "live_spot": 85.48,
     "live_regime": null
    },
    "kind": "single-name",
@@ -295,11 +353,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 163.08,
+    "live_spot": 160.38,
     "live_regime": null
    },
    "kind": "single-name",
@@ -348,11 +406,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 114.98,
+    "live_spot": 113.25,
     "live_regime": null
    },
    "kind": "single-name",
@@ -401,11 +459,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 710.68,
+    "live_spot": 696.34,
     "live_regime": null
    },
    "kind": "single-name",
@@ -454,11 +512,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 159.0,
+    "live_spot": 157.38,
     "live_regime": null
    },
    "kind": "single-name",
@@ -507,11 +565,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 181.22,
+    "live_spot": 175.84,
     "live_regime": null
    },
    "kind": "single-name",
@@ -560,11 +618,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 57.48,
+    "live_spot": 56.37,
     "live_regime": null
    },
    "kind": "single-name",
@@ -613,11 +671,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 284.51,
+    "live_spot": 285.59,
     "live_regime": null
    },
    "kind": "single-name",
@@ -657,10 +715,22 @@
    "sector": null,
    "industry": null,
    "taxonomy_source": "not in universe",
-   "phoenix_gex": null,
-   "gex_frozen_at": null,
-   "gex_status": "not covered",
-   "gex_drift": null,
+   "phoenix_gex": {
+    "spot": 28.74,
+    "asof": "2026-12-31 05:22 UTC",
+    "source": "CBOE delayed chain (free) - real OI",
+    "stock_validity": "ok"
+   },
+   "gex_frozen_at": "2026-12-31T06:53:37+00:00",
+   "gex_status": "frozen",
+   "gex_drift": {
+    "checked_at": "2026-12-31T06:53:37+00:00",
+    "state": "held",
+    "notes": [],
+    "live_flip": null,
+    "live_spot": 28.74,
+    "live_regime": null
+   },
    "kind": "single-name",
    "kind_label": "Single name",
    "kind_source": "from depth",
@@ -707,11 +777,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 72.1,
+    "live_spot": 71.48,
     "live_regime": null
    },
    "kind": "single-name",
@@ -760,11 +830,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 263.5,
+    "live_spot": 276.26,
     "live_regime": null
    },
    "kind": "single-name",
@@ -813,11 +883,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 398.37,
+    "live_spot": 392.8,
     "live_regime": null
    },
    "kind": "single-name",
@@ -866,11 +936,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 179.79,
+    "live_spot": 175.4,
     "live_regime": null
    },
    "kind": "single-name",
@@ -919,11 +989,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 476.91,
+    "live_spot": 471.15,
     "live_regime": null
    },
    "kind": "single-name",
@@ -972,11 +1042,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 197.75,
+    "live_spot": 195.03,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1150,11 +1220,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 284.51,
+    "live_spot": 285.59,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1207,7 +1277,7 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
@@ -1262,11 +1332,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 383.18,
+    "live_spot": 386.76,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1363,11 +1433,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 208.0,
+    "live_spot": 213.56,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1418,11 +1488,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 139.59,
+    "live_spot": 136.24,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1473,11 +1543,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 461.01,
+    "live_spot": 461.6,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1571,11 +1641,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 720.1,
+    "live_spot": 704.81,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1625,7 +1695,7 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
@@ -1680,11 +1750,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 274.14,
+    "live_spot": 272.0,
     "live_regime": null
    },
    "kind": "single-name",
@@ -1738,11 +1808,11 @@
    "gex_frozen_at": "2026-10-17T18:28:17+00:00",
    "gex_status": "frozen",
    "gex_drift": {
-    "checked_at": "2026-12-31T05:20:54+00:00",
+    "checked_at": "2026-12-31T06:53:37+00:00",
     "state": "held",
     "notes": [],
     "live_flip": null,
-    "live_spot": 343.29,
+    "live_spot": 339.92,
     "live_regime": null
    },
    "kind": "single-name",
