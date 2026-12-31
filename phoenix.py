@@ -14669,7 +14669,7 @@ def _ic_win_loss(pnl):
 
 
 CV1_GATES = (("IV history", "volatility history too short"), ("IV rank", "volatility not high for the name"), ("IV ", "volatility at or above 50%"), ("no shock", "no recent shock"),
-             ("shock not calming", "shock not calming yet"), ("no 40/50", "no 40/50 average cross"), ("no monthly", "no monthly expiry in range"), ("no positive", "no profit left after costs"), ("costs above", "costs too high"), ("no strikes", "no strikes fit"),
+             ("shock not calming", "shock not calming yet"), ("no 40/50", "no 40/50 average cross"), ("no monthly", "no monthly expiry in range"), ("no positive", "no profit left after costs"), ("costs above", "costs too high"), ("expected value", "expected value too low"), ("price history", "too little price history"), ("no strikes", "no strikes fit"),
              ("options price", "options too cheap for the move"), ("earnings", "earnings in the way"), ("option data", "option data not verified"), ("no chain", "no option data"), ("no implied", "no option data"))
 
 
@@ -14711,7 +14711,7 @@ def run_ic_recap():
         rows = _sb_get("ic_forward", {"select": "id,opened,ticker,expiry,credit,max_loss_1,fees_1,entry_quotes,model,result,marks,status,role,structure,grp,iv_atm,hv"}, limit=20000) or []
     except Exception as e:
         print(f"[icrecap] cannot read ic_forward ({e})"); sb_heartbeat("ic_recap", False, str(e)); return None
-    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board", "condor_v1", "condor_v2")]
+    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board", "condor_v1", "condor_v2", "condor_v3")]
     rows = [r for r in all_rows if r.get("role") in ("proposed", "calibration")]
     # the daily regime row, stored beside the P&L (10 Nov 2026)
     regime_rows = []
@@ -14858,7 +14858,7 @@ def run_ic_recap():
                      for v in [(r.get("result") or {}).get(str(pe))] if v is not None))
         g.update(_ic_win_loss([x[2] for x in rs])); cum_ = 0.0; g["curve"] = [round(cum_ := cum_ + x[2], 2) for x in rs]
     out = {"asof": _now(), "date": str(today), "trades": len(rows), "open": sum(1 for r in rows if r.get("status") == "open"),
-           "condor_v1": _cv1_last_decision(), "condor_v2": _cv1_last_decision("condor_v2"),
+           "condor_v1": _cv1_last_decision(), "condor_v2": _cv1_last_decision("condor_v2"), "condor_v3": _cv1_last_decision("condor_v3"),
            "closed_planned": closed_n, "daily": daily[-120:], "periods": periods, "edge": edge, "exits": exits_cmp, "compare": compare,
            "regime": regime_rows[:30],
            "note": ("Edge groups need about 15 closed trades each before they mean anything, 40 to lean on."
@@ -15408,6 +15408,19 @@ CONDOR_V2 = dict(CONDOR_V1, **{
     "sector_extra": dict(CONDOR_V1["sector_extra"], NEM="metals"),
 })
 
+# CONDOR V3 (31 Dec 2026, Gabriel: "yes build it", then "lets keep both versions going to see which one is best"): V2 with two more rules, on paper
+# beside it. V2 stays as it is, so whatever only V3 turns down is a trade V2 can still make, and the two results can be compared.
+CONDOR_V3 = dict(CONDOR_V2, **{
+    "role": "condor_v3", "name": "Condor V3", "start": "2027-01-01",
+    # Costs: at the market's own odds a condor is worth about minus what it costs to trade. Of 135 condors Phoenix had closed by then, 44 of 72 won
+    # with costs under 5% of the risk, 20 of 46 between 5 and 10%, 0 of 17 above 10%. V2 allows 10%.
+    "ev_floor": -0.05,
+    # Expected value, Juri's way (his cards: every strike pair scored "against three years of the fund's own moves and a harsher version of them"):
+    # the average result at the planned exit over the name's own past moves, at the mid, as a share of the risk. The harsher version makes every
+    # move 1.2 times as big; 1.2 is ours, he does not print his. On his own nine trades with known prices this passes five, so it is stricter than he is.
+    "own_ev": {"years": 3, "min_closes": 500, "min": 0.05, "harsh": 1.2, "harsh_min": 0.0},
+})
+
 
 def _cv1_ema(xs, n):
     k = 2.0 / (n + 1); out = []
@@ -15472,11 +15485,77 @@ def _cv1_gates_name(tk, C, ivs, iv30, today, P=None):
     return True, det, None
 
 
-def _cv1_build(tk, grp, c, today, lean, hv_f, P=None):
+_IC_LONG = {}
+
+
+def _ic_closes_long(tk, years=3):
+    """Daily closes, oldest first, for the expected value on a name's own moves: Yahoo, dividends in, only sessions that have closed. The daily
+    bars above hold one year, and only 130 sessions of them are kept. None when they cannot be read: the caller then takes no trade."""
+    if tk in _IC_LONG:
+        return _IC_LONG[tk]
+    C = None
+    for _ in range(2):
+        try:
+            import yfinance as yf
+            df = yf.Ticker(tk).history(period="5y" if years > 2 else "2y", interval="1d", auto_adjust=True)["Close"].dropna()
+            cut = _closed_cutoff()
+            C = [float(v) for d_, v in zip(df.index, df.values) if str(d_)[:10] <= cut and v > 0]
+            if C:
+                break
+        except Exception as e:
+            print(f"[ic] {tk}: {years}-year prices not read ({e})")
+    _IC_LONG[tk] = C or None
+    return _IC_LONG[tk]
+
+
+def _ic_iv_mid(p, S, K, T, cp):
+    """The volatility at which _ic_bs gives the price p. The chain's own figure is worked out with interest and dividends; this one gives back the mid."""
+    lo, hi = 0.01, 4.0
+    if p <= _ic_bs(S, K, T, lo, cp):
+        return lo
+    for _ in range(50):
+        m = (lo + hi) / 2
+        lo, hi = (m, hi) if _ic_bs(S, K, T, m, cp) < p else (lo, m)
+    return (lo + hi) / 2
+
+
+def _ic_own_ev(C, S, dte, exit_dte, rule):
+    """THE EXPECTED VALUE ON A NAME'S OWN MOVES (31 Dec 2026). Every move the name made over as many sessions as the trade is held, in the last
+    three years, is put on today's price; the condor is priced at the planned exit with each option's own volatility. Returns a function
+    (legs with their bid and ask) -> {ev, win, harsh, harsh_win, n}: the average result as a share of the risk at the mid, before costs (they have
+    their own rule), how often it made money, and both again with every move `harsh` times as big. The past moves overlap, so n is not a count of
+    independent cases."""
+    import math
+    h = max(1, round((dte - exit_dte) * 252 / 365.0)); C = C[-(252 * rule["years"] + h):]
+    mv = [math.log(C[i + h] / C[i]) for i in range(len(C) - h)]
+    T0, Tx = dte / 365.0, max(exit_dte, 0) / 365.0
+    px = {f: [S * math.exp(m * f) for m in mv] for f in (1.0, rule["harsh"])}
+    leg = {}
+
+    def at_exit(cp, K, mid, f):
+        if (cp, K, f) not in leg:
+            v = _ic_iv_mid(mid, S, K, T0, cp); leg[cp, K, f] = [_ic_bs(x, K, Tx, v, cp) for x in px[f]]
+        return leg[cp, K, f]
+
+    def ev(legs):                                          # [(cp, strike, +1 bought / -1 sold, bid, ask)]
+        mids = [(cp, K, sg, (b + a) / 2.0) for cp, K, sg, b, a in legs]
+        cr = -sum(sg * m for _, _, sg, m in mids)
+        ps, cs = sorted(K for cp, K, *_ in mids if cp == "P"), sorted(K for cp, K, *_ in mids if cp == "C")
+        risk = max(ps[1] - ps[0], cs[1] - cs[0]) - cr
+        out = {"n": len(mv)}
+        for f, a, b in ((1.0, "ev", "win"), (rule["harsh"], "harsh", "harsh_win")):
+            r = [cr + v for v in map(sum, zip(*[[sg * x for x in at_exit(cp, K, m, f)] for cp, K, sg, m in mids]))]
+            out[a] = round(sum(r) / len(r) / risk, 4); out[b] = round(sum(1 for x in r if x > 0) / len(r), 3)
+        return out
+    return ev
+
+
+def _cv1_build(tk, grp, c, today, lean, hv_f, P=None, hist=None):
     """The best Condor v1 ticket for one name, or (None, reason). Monthly expiry 35-60 days out, one short at the
     money on the lean side (either side when neutral), the other 0.4-0.8 expected moves out, equal wings sized to
     the price, credit 45-60% of the wing, walls covering >= 1 expected move, liquid shorts, positive market EV.
-    P: the rule set (Condor V1 unless given). With range_em both shorts sit that far from the price instead."""
+    P: the rule set (Condor V1 unless given). With range_em both shorts sit that far from the price instead.
+    hist: the name's daily closes, for the expected value on its own moves (Condor V3)."""
     import math
     from datetime import datetime
     P = P or CONDOR_V1
@@ -15484,6 +15563,7 @@ def _cv1_build(tk, grp, c, today, lean, hv_f, P=None):
     rows = c.get("rows") or []
     exps = sorted({r[0] for r in rows})
     best, why = None, f"no monthly expiry {P['dte'][0]}-{P['dte'][1]} days out"
+    best_own = None                                        # the highest expected value seen among tickets that failed on it
     nodes = _ic_gh()
     for e in exps:
         try:
@@ -15511,6 +15591,7 @@ def _cv1_build(tk, grp, c, today, lean, hv_f, P=None):
             why = f"IV {round(iv_e * 100)}% at or above {round(P['iv_max'] * 100)}%"; continue
         if P["cover_min"] is not None and (not hv_f or iv_e / hv_f < P["cover_min"]):
             why = f"options price {round(iv_e / hv_f, 2) if hv_f else '?'}x the forecast move (needs {P['cover_min']}x)"; continue
+        own = _ic_own_ev(hist, S, dte, P["exit_dte"], P["own_ev"]) if hist and P.get("own_ev") else None
         EM = S * iv_e * math.sqrt(dte / 365.0)
         wlo, whi = P["wing_pct"]["etf" if grp == "etf" else "stock"]
         widths = sorted({round(b - a, 4) for a in ks for b in ks if b > a and wlo * S <= b - a <= whi * S})
@@ -15574,10 +15655,23 @@ def _cv1_build(tk, grp, c, today, lean, hv_f, P=None):
                         if best is None or (best.get("_fail") and ev_m > best["ev_mkt_1"]):
                             best = dict(cand, _fail=True)
                         continue
+                    ow = P.get("own_ev")
+                    if ow:                                 # the expected value on its own moves, as it was and with bigger moves
+                        x = cand["own_ev"] = own([(cp, K, sg, Q[(cp, K)][0], Q[(cp, K)][1]) for cp, K, sg in legs_q]) if own else None
+                        if x is None or x["ev"] < ow["min"] or x["harsh"] < ow["harsh_min"]:
+                            if x and (best_own is None or x["ev"] > best_own["ev"]):
+                                best_own = x
+                            if best is None or best.get("_fail"):
+                                best = dict(cand, _fail=True)
+                            continue
                     if best is None or best.get("_fail") or cand["ev_pct"] > best["ev_pct"]:
                         best = cand
     if best and not best.get("_fail"):
         return best, None
+    if best_own:                                           # it got past the costs, so this is what stopped it
+        ow = P["own_ev"]
+        why = (f"expected value too low on its own moves (best {best_own['ev'] * 100:+.0f}% of the risk, {best_own['harsh'] * 100:+.0f}% with bigger moves; "
+               f"needs {ow['min'] * 100:.0f}% and {ow['harsh_min'] * 100:.0f}%)")
     return None, why
 
 
@@ -15611,7 +15705,7 @@ def _cv1_push(title, msg, priority="default", tags="bird", source="condor_v1"):
 
 
 def _cv1_run(d, ch, ctx, notes, P=None):
-    """Open condor trades for one rule set P: Condor v1 (role condor_v1) unless given, Condor V2 (role condor_v2) with CONDOR_V2. Decides on the Monday, Wednesday and Friday morning runs;
+    """Open condor trades for one rule set P: Condor v1 (role condor_v1) unless given, Condor V2 (role condor_v2) with CONDOR_V2, Condor V3 with CONDOR_V3. Decides on the Monday, Wednesday and Friday morning runs;
     every name's outcome goes to the decision log (engine = the role) so the funnel shows which gate binds."""
     import os, json
     from datetime import datetime, timedelta
@@ -15680,7 +15774,14 @@ def _cv1_run(d, ch, ctx, notes, P=None):
         if lean == "bull" and grp == "stock" and (iv30 >= P["bull_stock_iv_max"] or ctx.get("dial_state") != "risk-on"):
             lean = "neutral"
         hv_f = vv.get("hv_cons") or vv.get("hv30s")
-        t, why = _cv1_build(tk, grp, c, today, lean, hv_f, P)
+        hist = None
+        if P.get("own_ev"):                                # three years of its own prices, and they must be this name's: the last close is the chain's price
+            hist = _ic_closes_long(tk, P["own_ev"]["years"])
+            if not hist or len(hist) < P["own_ev"]["min_closes"]:
+                no(f"price history too short for the expected value ({len(hist or [])} sessions, needs {P['own_ev']['min_closes']})", det); continue
+            if abs(hist[-1] / float(c["spot"]) - 1) > 0.05:
+                no(f"price history does not match the option chain (close {hist[-1]:.2f}, chain {float(c['spot']):.2f})", det); continue
+        t, why = _cv1_build(tk, grp, c, today, lean, hv_f, P, hist)
         if not t:
             no(why, det); continue
         if grp == "stock":
@@ -15712,6 +15813,8 @@ def _cv1_run(d, ch, ctx, notes, P=None):
         elif t["lean"] != "neutral" and lean_n.get(t["lean"], 0) >= P["max_same_lean"]: reason = f"4 {t['lean']} condors already open"
         detail = {k: t.get(k) for k in ("expiry", "dte", "legs", "credit", "credit_wing", "max_loss_1", "lean", "short_em", "be",
                                           "iv_exp", "hv_forecast", "cover", "ev_mkt_1", "pop_mkt", "ev_hist_1", "pop_hist", "gates")}
+        if t.get("own_ev"):
+            detail["own_ev"] = t["own_ev"]
         if reason:
             dec.append({"ticker": t["ticker"], "action": "passed, not taken", "detail": dict(detail, reason=reason), "context": ctx, "ref": f"{t['ticker']}|{t['expiry']}"})
             continue
@@ -15737,7 +15840,7 @@ def _cv1_run(d, ch, ctx, notes, P=None):
                                "em": t["em"], "short_em": t["short_em"], "be": t["be"], "cover": t["cover"],
                                "ev": {"market": {str(P["exit_dte"]): {"ev_1": t["ev_mkt_1"], "pop": t["pop_mkt"]}},
                                       "historical": {str(P["exit_dte"]): {"ev_1": t["ev_hist_1"], "pop": t["pop_hist"]}}},
-                               "gates": t["gates"], "chart": t["chart"], "context": ctx}})
+                               "gates": t["gates"], "chart": t["chart"], "context": ctx, **({"own_ev": t["own_ev"]} if t.get("own_ev") else {})}})
     if rows:
         _sb_write("POST", "ic_forward", rows, extra_headers={"Prefer": "resolution=ignore-duplicates,return=minimal"})
     # PUSH (6 Dec 2026, Gabriel): one ntfy alert per new trade with the ticket to place in the IBKR paper account;
@@ -15757,7 +15860,7 @@ def _cv1_run(d, ch, ctx, notes, P=None):
                    f"Take profit: buy back at {tp_close:.2f} (GTC) · {st_txt}\n"
                    f"Spot {t['spot']:g} · IV {round(t['iv_exp'] * 100)}% · win odds {round(t['pop_mkt'] * 100)}%")
             _cv1_push(f"{title} \u00b7 open {t['ticker']}", msg, priority="high", tags="bird", source=role)
-        # one "no trade today" message a day is enough: only V1 sends it, V2 is on its scorecard
+        # one "no trade today" message a day is enough: only V1 sends it, V2 and V3 are on their scorecards
         if role == "condor_v1" and (not new and today.weekday() in P["decide_weekdays"] or (not new and d == P["start"])):
             _cv1_push("Condor v1 \u00b7 no trade today",
                     f"{len(cands)} names passed the gates, none opened. Main blockers: " + (", ".join(f"{k} ({v})" for k, v in sorted(funnel.items(), key=lambda kv: -kv[1])[:3]) or "none"),
@@ -15931,12 +16034,12 @@ def run_ic_record():
                         res[str(x)] = pnl                        # first mark at or inside each exit
                 if all(str(x) in res for x in _vx) or dte <= 0:
                     patch.update({"status": "closed", "closed": d}); closed += 1
-                    if row.get("role") in ("condor_v1", "condor_v2"):
+                    if row.get("role") in ("condor_v1", "condor_v2", "condor_v3"):
                         try:
                             _why = (res.get("exit") or {}).get("reason") or f"planned exit ({dte} days to expiry)"
                             _close = round(float(row["credit"]) - (pnl + float(row.get("fees_1") or 0)) / 100.0, 2)
                             _L = row["legs"]
-                            _cv1_push(f"{'Condor V2' if row['role'] == 'condor_v2' else 'Condor v1'} \u00b7 close {row['ticker']} ({_why})",
+                            _cv1_push(f"{ {'condor_v2': 'Condor V2', 'condor_v3': 'Condor V3'}.get(row['role'], 'Condor v1')} \u00b7 close {row['ticker']} ({_why})",
                                     f"{row['ticker']} {str(row['expiry'])[:10]} {_L['long_put']:g}/{_L['short_put']:g}P {_L['short_call']:g}/{_L['long_call']:g}C\n"
                                     f"Buy the combo back at about {_close:.2f} (yesterday's close, mid + slippage), DAY order at mid\n"
                                     f"P&L on Phoenix's mark ${pnl:+,.0f} on ${float(row['max_loss_1']):,.0f} at risk",
@@ -15992,6 +16095,11 @@ def run_ic_record():
         notes.append(_cv1_run(d, ch, ctx, notes, CONDOR_V2))
     except Exception as e:
         notes.append(f"condor_v2 failed: {e}")
+    # CONDOR V3 (31 Dec 2026, Gabriel): V2 with lower costs and an expected value on the name's own moves, to see which of the two is best
+    try:
+        notes.append(_cv1_run(d, ch, ctx, notes, CONDOR_V3))
+    except Exception as e:
+        notes.append(f"condor_v3 failed: {e}")
     # 18 Nov 2026 (Gabriel): the forward test takes no new trades after the 30 Nov morning run. Open trades keep
     # being marked and close at their planned exit (DTE), and the decision log above keeps recording what the rules
     # would have done, so December can be reviewed and the rules adjusted before anything new is opened.
