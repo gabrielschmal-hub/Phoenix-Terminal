@@ -45,6 +45,7 @@ window.PXChart=function(wrap){
     ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true,opts:true,earn:true},
     magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1,vx:0,anim:null};
   const L={l:0,r:56,t:6}, TB=24;                                   // TB: the time axis
+  const OPS=()=>st.opts.filter(o=>o.full||st.ind.opts);   // a trade opened from the Tests page (full) always shows
   const narrow=()=>st.W<600, lane=()=>st.ind.earn&&st.events.length?24:0;
 
   /* ---------- persistence ---------- */
@@ -74,7 +75,7 @@ window.PXChart=function(wrap){
     const a=Math.max(0,Math.floor(st.start)),z=Math.min(st.bars.length-1,Math.ceil(st.start+st.n)-1);
     let lo=Infinity,hi=-Infinity; for(let i=a;i<=z;i++){ const x=st.bars[i]; if(!x) continue; lo=Math.min(lo,x.l); hi=Math.max(hi,x.h); }
     if(!isFinite(lo)){ const c=st.bars.length?st.bars[clamp(Math.round(st.start),0,st.bars.length-1)].c:1; lo=c*.95; hi=c*1.05; }
-    if(z>=st.bars.length-1){ const m=(hi-lo)*0.18, near=[...(st.ind.opts?st.opts.flatMap(o=>[...(o.be||[]),o.lo,o.hi]):[]),...(st.ind.levels?st.levels.map(x=>x.p):[]),...(st.ind.trades?st.marks.filter(k=>k.kind==="line").map(k=>k.p):[])].filter(v=>isFinite(v)&&v>=lo-m&&v<=hi+m); for(const v of near){ lo=Math.min(lo,v); hi=Math.max(hi,v); } }
+    if(z>=st.bars.length-1){ const m=(hi-lo)*(OPS().some(o=>o.full)?.6:.18), near=[...OPS().flatMap(o=>[...(o.be||[]),o.lo,o.hi]).filter(v=>v!=null),...(st.ind.levels?st.levels.map(x=>x.p):[]),...(st.ind.trades?st.marks.filter(k=>k.kind==="line").map(k=>k.p):[])].filter(v=>isFinite(v)&&v>=lo-m&&v<=hi+m); for(const v of near){ lo=Math.min(lo,v); hi=Math.max(hi,v); } }
     const p=(hi-lo)||hi*0.02||1; return [lo-p*(st.ind.vol?0.16:0.07),hi+p*0.07];
   }
   let R=[0,1], ySnap=true;
@@ -108,6 +109,11 @@ window.PXChart=function(wrap){
   function line(x1,y1,x2,y2,c,w,dash){ ctx.beginPath(); ctx.strokeStyle=c; ctx.lineWidth=w||1; ctx.setLineDash(dash||[]); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]); }
   const px=v=>(Math.round(v*st.dpr)+.5)/st.dpr;                   // a one-pixel line that stays sharp
   function box(x,y,w,h,r){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); }
+  /* one option trade in full: from the day it opened to its planned exit. Light green between the breakevens, stronger between the sold strikes */
+  function tradeZone(o,W,mh,xNow,w,C){ const end=o.exitT||o.expT, X1=W-L.r, x1=Math.min(X1,xOf(tIdx(end))), oi=tIdx(o.openT), x0=Math.max(L.l,oi<=st.bars.length-1?xOf(oi)-w*.5:xNow); if(x1<=x0) return; const yy=(v,d)=>v==null?d:clamp(yOf(v),L.t,mh), [bl,bh]=o.be||[];
+    const box2=(a,b,al)=>{ const ya=yy(b,L.t), yb=yy(a,mh); if(yb>ya){ ctx.globalAlpha=al; ctx.fillStyle=C.up; ctx.fillRect(x0,ya,x1-x0,yb-ya); ctx.globalAlpha=1; } }; if(bl!=null||bh!=null) box2(bl,bh,.10); box2(o.lo,o.hi,.16); line(x0,L.t,x0,mh,C.fade,1,[2,3]); line(x1,L.t,x1,mh,C.ink,1,[4,4]);
+    for(const v of o.lo===o.hi?[o.lo]:[o.lo,o.hi]) if(v!=null){ const y=yOf(v); if(y>=L.t&&y<=mh){ line(x0,y,x1,y,C.up,1); st._optTags.push({p:v,txt:fmt(v,v%1?dec():0),bg:C.light}); } } for(const v of [bl,bh]) if(v!=null){ const y=yOf(v); if(y>=L.t&&y<=mh){ line(x0,y,X1,y,C.up,1.5,[5,4]); st._optTags.push({p:v,txt:fmt(v,dec()),bg:C.up}); ctx.font="600 11px "+FONT; ctx.fillStyle=C.up; const t="Breakeven", tw=ctx.measureText(t).width; if(x1-x0>tw+6) ctx.fillText(t,(x0+x1-tw)/2,v===bh?y-6:y+15); } }
+    ctx.font="500 11px "+FONT; const t=(o.exitT?"Exit ":"Expiry ")+o.exitL, tw=ctx.measureText(t).width; label(t,Math.max(L.l,x1-tw-14),mh-12,C.ink,C.bg); const ya=yy(o.hi,L.t), yb=yy(o.lo,mh); if(yb-ya>40){ ctx.fillStyle=C.ink; const yc=(ya+yb)/2; for(const [m,dy,f] of [["Max gain",-3,"500 11px "],[o.max,12,"600 12px "]]){ ctx.font=f+FONT; const mw=ctx.measureText(m).width; if(x1-x0>mw+6) ctx.fillText(m,(x0+x1-mw)/2,yc+dy); } } }
   function label(txt,x,y,bg,fg,align){ ctx.font="500 11px "+FONT; const w=ctx.measureText(txt).width+10, lx=clamp(align==="right"?x-w:align==="center"?x-w/2:x,1,st.W-w-1); ctx.fillStyle=bg; box(lx,y-8.5,w,17,4); ctx.fill(); ctx.fillStyle=fg; ctx.fillText(txt,lx+5,y+4); return w; }
   /* labels that would sit on top of each other are spread apart; one too far from its line is dropped */
   function spread(items,gap,top,bot,maxOff){ items=items.filter(o=>o.y>=top-2&&o.y<=bot+2).map(o=>({...o,y0:o.y})).sort((a,b)=>a.y-b.y||(b.pr||0)-(a.pr||0));
@@ -190,7 +196,7 @@ window.PXChart=function(wrap){
     ctx.save(); ctx.beginPath(); ctx.rect(L.l,0,X1-L.l,mh); ctx.clip();
     // volume profile: shares traded at each price over the bars on screen, at the right edge of the candles.
     // With GEX shown the rows stand on its round prices (and halfway between them), so both read across.
-    if(st.ind.vp){ const gb=st.ind.gexbars?gexBins():null; let step=gb?(sp/gb.bin<28?gb.bin/2:gb.bin):null;
+    if(st.ind.vp&&!OPS().some(o=>o.full)){ const gb=st.ind.gexbars?gexBins():null; let step=gb?(sp/gb.bin<28?gb.bin/2:gb.bin):null;
       if(!step||sp/step>90||sp/step<12){ const r2=sp/45, mg=10**Math.floor(Math.log10(r2)); step=[1,2,2.5,5,10].map(m=>m*mg).find(m=>m>=r2)||r2; }
       const vp={}, base=Math.floor(R[0]/step);
       for(let i=a;i<=z;i++){ const x=b[i], v=x.v||0; if(!v||!(x.h>=x.l)) continue; const k0=Math.round(x.l/step), k1=Math.round(x.h/step), n=k1-k0+1; for(let k=k0;k<=k1;k++) vp[k]=(vp[k]||0)+v/n; }
@@ -217,8 +223,8 @@ window.PXChart=function(wrap){
     if(st.zones.length){ const x0=xOf(Math.max(a,b.length-26)); for(const zn of st.zones){ const y1=yOf(zn.p1), y2=yOf(zn.p2), top=Math.max(L.t,Math.min(y1,y2)), bot=Math.min(mh,Math.max(y1,y2)); if(bot>top){ ctx.fillStyle=zn.c; ctx.fillRect(x0,top,X1-x0,bot-top); } } }
     // option trades (Phoenix): max-profit zone from today to expiry, break-evens dashed, expiry marked
     st._optTags=[]; const titleYs=[];
-    if(st.ind.opts&&st.opts.length){ const n=b.length-1, xNow=xOf(n)+w*0.6;
-      for(const o of st.opts){ const x1=Math.min(W-L.r-2,xOf(tIdx(o.expT))); const oi=o.openT?tIdx(o.openT):null, x0=oi!=null&&oi<=n?Math.max(L.l,xOf(oi)-w*0.5):xNow; if(x1<=x0) continue; const g=o.c||"63,191,119";
+    if(OPS().length){ const n=b.length-1, xNow=xOf(n)+w*0.6;
+      for(const o of OPS()){ if(o.full){ tradeZone(o,W,mh,xNow,w,C); continue; } const x1=Math.min(W-L.r-2,xOf(tIdx(o.expT))); const oi=o.openT?tIdx(o.openT):null, x0=oi!=null&&oi<=n?Math.max(L.l,xOf(oi)-w*0.5):xNow; if(x1<=x0) continue; const g=o.c||"63,191,119";
         const yA=o.hi==null||!isFinite(o.hi)?L.t:Math.max(L.t,yOf(o.hi)), yB=o.lo==null||!isFinite(o.lo)?mh:Math.min(mh,yOf(o.lo));
         if(yB>yA){ ctx.fillStyle=`rgba(${g},.08)`; ctx.fillRect(x0,yA,x1-x0,yB-yA); ctx.strokeStyle=`rgba(${g},.4)`; ctx.lineWidth=1; ctx.setLineDash([]); ctx.strokeRect(x0+.5,yA+.5,x1-x0-1,yB-yA-1); }
         for(const be of (o.be||[])){ const y=yOf(be); if(y<L.t||y>mh) continue; line(x0,y,x1,y,`rgba(${g},.9)`,1.2,[5,4]); st._optTags.push({p:be,txt:"BE "+fmt(be,dec()),bg:`rgba(${g},.95)`}); }
@@ -427,7 +433,7 @@ window.PXChart=function(wrap){
   function auto(){ st.yMode="auto"; st.onScale&&st.onScale(false); draw(); }
   /* the opening view: about as many bars as stay readable, with room for what is coming (option expiries, a near earnings date) */
   function home(){ const N=st.bars.length, w=plotW(); let n=Math.min(N,Math.round(w/(narrow()?4.6:7.5))); n=clamp(n,Math.min(N,30),st.tf==="1W"||st.tf==="1M"?160:190); let pad=Math.max(2,n*0.03);
-    const far=[]; if(st.ind.opts) for(const o of st.opts) far.push(tIdx(o.expT)-N+1); if(lane()) for(const e of st.events) if(e.next) far.push(evIdx(e)-N+1);
+    const far=[], full=st.opts.find(o=>o.full); if(full){ const f=Math.max(4,tIdx(full.exitT||full.expT)-N+1); n=Math.min(n,Math.max(40,Math.round(f*(narrow()?2.1:3.4)))); return {n:n+f*1.12+2,start:N-n}; } for(const o of OPS()) far.push(tIdx(o.expT)-N+1); if(lane()) for(const e of st.events) if(e.next) far.push(evIdx(e)-N+1);
     for(const f of far) if(f>0) pad=Math.max(pad,Math.min(f+2,n*(narrow()?0.16:0.28))); return {n:n+pad,start:N-n}; }
   function fit(smooth){ if(!st.bars.length){ draw(); return; } const h=home(); st.yMode="auto"; st.onScale&&st.onScale(false); if(smooth===true) glide(h.n,h.start,360); else { st.n=h.n; st.start=h.start; st.vx=0; st.anim=null; ySnap=true; draw(); } }
   function axisW(){ ctx.font="500 11px "+FONT; const hi=st.bars.length?Math.max(...st.bars.slice(-400).map(x=>x.h)):100; L.r=Math.ceil(Math.max(46,ctx.measureText(fmt(hi,dec())).width+16))+gexW(); }

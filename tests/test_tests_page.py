@@ -45,7 +45,7 @@ def test_results_count_at_the_planned_exit():
     """The same choice as phoenix.py _ic_planned_exit, on every kind of trade, and a stale price is never called now."""
     js = PART[PART.index("function otRows(){"):PART.index("function otStat(role){")]
     run = """
-const num=v=>v==null||v===""||!isFinite(+v)?null:+v, f2=(v,d=2)=>(+v).toFixed(d), OT_KIND={}, parseTs=s=>Date.parse(s);
+const num=v=>v==null||v===""||!isFinite(+v)?null:+v, f2=(v,d=2)=>(+v).toFixed(d), OT_KIND={}, parseTs=s=>Date.parse(s); const icApply=()=>{};
 const S={otQ:{A:{last:"100",quote_ts:new Date(Date.now()-864e5).toISOString()},B:{last:"90",quote_ts:"2026-08-27T20:00:00Z"}},ict:{trades:[
  {id:1,ticker:"A",status:"open",opened:"2026-11-06",expiry:"2027-01-15",dte:70,be:10,res:{18:430,25:524},l_pnl:507,legs:{short_put:95,short_call:105}},
  {id:2,ticker:"B",status:"open",opened:"2026-11-06",expiry:"2027-01-15",dte:70,be:25,res:{18:-5,25:-7},l_spot:80,legs:{short_call:85}},
@@ -79,3 +79,22 @@ def test_the_grenade_page_and_the_reports_it_only_follows():
         assert "earn_fly_log" not in re.search(name + r"=\[(.*?)\]", PART).group(1)
     assert "sp:+L.short_put-(+t.credit||0),sc:+L.short_call+(+t.credit||0)" in PART
     assert 'otRow(t,t.role==="earn_fly"||' in HTML                                              # on Mission Control a grenade always says it is one
+
+
+def test_the_payoff_matches_phoenix_and_the_coachs_card():
+    """1 Jan 2027: the lines and breakevens of an open option trade. Phoenix's own mark (_ic_mark) of GLD 310/335 on 1 Jan was -85.61 at these
+    quotes; Juri's card of 31 Dec has breakevens 312.20 and 352.90 on 29 Jan at mid prices (no spread, no fees)."""
+    cut = lambda a, b: HTML[HTML.index(a):HTML.index(b, HTML.index(a))]
+    js = cut("const ncdf =", "const npdf =") + cut("S.otC={};", "/* the profit and loss with the option prices of now")
+    run = """const S={}, OWN=()=>true, window={}, num=v=>v==null||v===""||!isFinite(+v)?null:+v;
+const RealDate=Date; globalThis.Date=class extends RealDate{ constructor(...a){ if(a.length) super(...a); else super(TODAY); } static now(){ return RealDate.parse(TODAY); } }; let TODAY="2027-01-01T12:00:00Z";
+""" + js + """
+const q=(rows)=>new Map(rows.map(([cp,K,bid,ask])=>[cp+K,{cp,K,bid,ask,iv:0}]));
+const v2={ticker:"GLD",expiry:"2027-02-19",outD:"2027-02-01",cr:10.8,ml:1928.36,legs:{long_put:280,long_call:365,short_put:310,short_call:335}};
+const none=icModel({...v2}).bex; S.otC["GLD|2027-02-19"]={got:1,spot:327.27,q:q([["P",280,1.14,1.21],["P",310,5.2,5.45],["C",335,9.75,10.05],["C",365,2.6,2.73]])}; const m=icModel(v2);
+TODAY="2026-12-31T18:00:00Z"; S.otC["GLD|2027-02-19"]={got:2,spot:327.53,q:q([["P",290,1.97,1.97],["P",325,10.62,10.62],["C",340,8.37,8.37],["C",375,1.86,1.86]])}; const j=icModel({ticker:"GLD",expiry:"2027-02-19",outD:"2027-01-29",cr:15.16,ml:1984,legs:{long_put:290,long_call:375,short_put:325,short_call:340}});
+console.log(JSON.stringify({none,pnl:+m.pnl.toFixed(2),through:+(m.now(327.27)-m.pnl).toFixed(2),max:+m.max.toFixed(2),j:j.be.map(x=>+x.toFixed(2)),jx:j.bex.map(x=>+x.toFixed(2)),jp:+j.pnl.toFixed(2)}));"""
+    r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert r["pnl"] == -85.61 and r["through"] == 0 and r["max"] == 1071.64
+    assert abs(r["none"][0] - 299.28) < .02 and abs(r["none"][1] - 345.72) < .02          # strikes and credit, with the fees
+    assert abs(r["j"][0] - 312.20) < .1 and abs(r["j"][1] - 352.90) < .1 and r["jx"] == [309.84, 355.16] and r["jp"] == 0
