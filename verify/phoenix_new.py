@@ -18368,7 +18368,8 @@ def run_house_ptr(year=None, max_filings=None, new_year=False):
     sb_heartbeat("house_ptr", True, f"{n_pdf} PDFs · {n_rows} rows · {len(by_ticker)} tickers · {fails} failures {fail_kinds}")
     if not n_rows:
         print("[house] nothing parsed - keeping existing file")
-        sb_heartbeat("house_ptr", n_pdf == 0 and len(filings) == 0,
+        scans = fail_kinds.get("pdftotext empty", 0)     # handwritten papers, scanned: no text in them to read, today or tomorrow
+        sb_heartbeat("house_ptr", n_pdf + scans == len(filings),
                      f"{len(filings)} unseen filings · {n_pdf} PDFs parsed · {fails} fetch/parse failures {fail_kinds} · 0 rows")
         return None
 
@@ -18563,7 +18564,7 @@ def run_institutional_13f(identity=None, quarters=5):
                 if (mgr, qd) in done or not cur or not prv:
                     continue          # already archived, or one of the two filings couldn't be read today
                 mapped_here = sum(1 for h in cur.values() if h.get("ticker"))
-                if mapped_here < 5:
+                if mapped_here < 5 and mapped_here < .7 * len(cur):      # a fund can hold four stocks (Scion, once its options are left out)
                     # A quarter with nothing mapped is a parse or mapping failure, not a
                     # quiet fund. Ten managers sat "done" for five quarters with zero rows.
                     print(f"[13f] {mgr} {qd}: only {mapped_here} holdings mapped — NOT marking done, will retry")

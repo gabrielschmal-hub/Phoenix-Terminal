@@ -21,7 +21,7 @@
 // Every run stamps a heartbeat (lanes sec_cik, sec_index, sec_f4, sec_fin).
 
 const createClient: any = () => ({}); const Deno: any = { env: { get: () => "x" } };
-import { factList, finish, joinFacts, lastTwelve, OLD_CIK, quartersOf, revenueOf, valueAt, withYahoo, type Fact, type Quarters } from "./quarters.ts";
+import { factList, finish, joinFacts, lastTwelve, OLD_CIK, PROFIT, profitOf, quartersOf, revenueOf, valueAt, withYahoo, yearBefore, yearOn, type Fact, type Quarters } from "./quarters.ts";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const UA = { "User-Agent": Deno.env.get("SEC_IDENTITY") || "Phoenix Research gabriel@example.com", "Accept-Encoding": "gzip, deflate" };
@@ -181,7 +181,6 @@ async function modeF4(t0: number) {
 // ---------------------------------------------------------------- fin (SEC XBRL company facts -> fin_bundle shape)
 // The quarters themselves are read in _shared/quarters.ts; here they become the table of a stock page.
 const DUR = { gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"],
-  ni: ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
   ocf: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
   capex: ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
   da: ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "DepreciationAmortizationAndAccretionNet", "Depreciation"] };
@@ -202,8 +201,8 @@ const pct = (a: number | null, b: number | null) => a == null || b == null || !b
 
 function buildFin(cf: any, price: number | null, ticker = "") {
   const g = cf?.facts?.["us-gaap"] ?? cf?.facts?.["ifrs-full"] ?? {}, since = ymd(new Date(Date.now() - 4.5 * 366 * 864e5));
-  const D: Record<string, Quarters> = { rev: revenueOf(g, ticker, since) }, I: Record<string, Map<string, number>> = {};
-  for (const [k, n] of Object.entries(DUR)) D[k] = quartersOf(g, n, "USD", since);
+  const unsure: string[] = [], rev0 = revenueOf(g, ticker, since, unsure), D: Record<string, Quarters> = { rev: rev0, ni: profitOf(g, since, rev0) }, I: Record<string, Map<string, number>> = {};
+  for (const [k, n] of Object.entries(DUR)) D[k] = quartersOf(g, n, "USD", since, true, { like: rev0 });      // the other lines from the same filings as the revenue
   for (const [k, n] of Object.entries(INST)) I[k] = instant(g, n, since);
   const ends = [...D.rev.keys()].sort().slice(-12), at = (k: string, q: string) => valueAt(D[k], q)?.val ?? null,
     wk = (q: string) => { const z = D.rev.get(q)!; return Math.round((z.e - z.s + 1) / 7); };                  // Costco: 12, 12, 12 and 16 weeks
@@ -218,17 +217,14 @@ function buildFin(cf: any, price: number | null, ticker = "") {
       ebitda_B: r3(ebitda != null ? ebitda / 1e9 : null), ebitda_margin: pct(ebitda, rev),
       roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null, current_ratio: ca && cl ? r2(ca / cl) : null, ...(Math.abs(wk(q) - 13) > 1 || ends.some((e) => Math.abs(wk(e) - 13) > 1) ? { weeks: wk(q) } : {}) };
   });
-  // growth from the numbers before rounding
-  for (const x of all as any[]) {
-    const v = D.rev.get(x.q)!, up = (o: any) => o && o.val ? r1((v.val / o.val - 1) * 100) : null, before = ends.map((e) => D.rev.get(e)!);
-    x.rev_qoq = up(before.filter((o) => o.e < v.e && v.e - o.e <= 130).pop()); x.rev_yoy = up(before.find((o) => Math.abs(v.e - o.e - 365) <= 20));
-  }
+  // growth on a year earlier from the numbers before rounding, and on the same way of counting. step: from this quarter on the company counts differently (it sold or spun off a part)
+  (all as any[]).forEach((x, i) => { const v = D.rev.get(x.q)!, p = i ? D.rev.get(ends[i - 1])! : null; x.rev_yoy = r1(yearOn(v, D.rev)); if (yearBefore(v, D.rev)?.step) x.step = true; if (p && p.val && v.e - p.e <= 130 && !x.step) x.rev_qoq = r1((v.val / p.val - 1) * 100); });
   const quarters = all.slice(-8), last = quarters.at(-1)?.q;
   // foreign filers (20-F, 40-F) count ordinary shares, not the ADRs the price is for: no market value from those
   const sh = factList(cf?.facts?.dei ?? {}, "EntityCommonStockSharesOutstanding", "shares").filter((x) => /^10-/.test(x.form)).sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
-  const mcap = sh && price ? sh * price : null, year = last ? lastTwelve(g, DUR.ni, last, since) : null;
+  const mcap = sh && price ? sh * price : null, year = last ? lastTwelve(g, PROFIT, last, since) : null;
   return finish({ name: cf?.entityName ?? null, mcap_B: mcap ? r2(mcap / 1e9) : null, pe: null, shares_B: sh ? r3(sh / 1e9) : null, ttm_ni_B: null, ttm_year: year == null ? null : r3(year / 1e9),
-    sector: null, industry: null, source: "SEC XBRL company facts", quarters });
+    sector: null, industry: null, source: "SEC XBRL company facts", quarters, ...(unsure.some((u) => u > (quarters[0]?.q ?? "9")) ? { unsure: [...new Set(unsure)].filter((u) => u > quarters[0].q).sort() } : {}) });
 }
 
 // ---------------------------------------------------------------- yfin (Yahoo quarterly lines -> the same shape)
@@ -355,4 +351,4 @@ async function modeFin(t0: number) {
   return `${done} companies read (${withQ} with quarterly data), ${fail} failed, ${Math.max(0, due.length - done)} still due, ${gaps ?? "?"} with a quarter missing`;
 }
 
-export { buildFin, buildYahoo, yseries, fxUsd, YF };
+export { buildFin };
