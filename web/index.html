@@ -2761,7 +2761,7 @@ async function loadChart(){
    the financials on file, and the next date from the calendar. The coloured E shows how the stock did on the day after. */
 S.ern={};
 function loadChartEarn(sym){ loadEarn(); const c=S.ern[sym]; if(c&&(c.wait||Date.now()-c.at<6*3600e3)) return; if(!(window.PXS&&window.PXS.fn&&window.PX_STANDALONE)) return;
-  S.ern[sym]={wait:true,at:Date.now(),rows:(c&&c.rows)||[],next:c&&c.next}; window.PXS.fn("tk_extra",{symbol:sym,kind:"earn"}).then(j=>{ S.ern[sym]={at:Date.now(),rows:(j&&j.rows)||[],next:j&&j.next}; }).catch(e=>{ if(e&&e.code==="signed_out") delete S.ern[sym]; else S.ern[sym]={at:Date.now()-5.9*3600e3,rows:[]}; }).finally(()=>{ if(S.sym===sym) chartEarn(sym); }); }
+  S.ern[sym]={wait:true,at:Date.now(),rows:(c&&c.rows)||[],next:c&&c.next}; window.PXS.fn("tk_extra",{symbol:sym,kind:"earn"}).then(j=>{ S.ern[sym]={at:Date.now(),rows:(j&&j.rows)||[],next:j&&j.next}; }).catch(e=>{ if(e&&e.code==="signed_out") delete S.ern[sym]; else S.ern[sym]={at:Date.now()-5.9*3600e3,rows:[]}; }).finally(()=>{ if(S.sym===sym){ chartEarn(sym); if(nextEarn(sym)&&$("quote")&&!$("quote").querySelector(".ebadge")) renderQuote(); } }); }
 S.ernQ={};
 function earnReports(sym){ return window.PXEarn.reports({rows:(S.ern[sym]||{}).rows||[],fin:((S.fin&&S.fin[sym])||{}).quarters||[],facts:S.ernQ[sym]||[],daily:S.sym!==sym?[]:S.dayAll&&S.dayAll.length?S.dayAll:S.daily||[]}); }
 function earnNext(sym){ const n=nextEarn(sym), k=(S.ern[sym]||{}).next, d=n&&n.d||k&&k.d; if(!d) return null; const same=k&&Math.abs(Date.parse(k.d)-Date.parse(d))<10*864e5; return {d,when:(S.earn&&S.earn.next_hour||{})[sym]||(same&&k.when)||"",est:same?k.est:null,revE:same?k.revE:null}; }
@@ -2981,7 +2981,15 @@ function liveRow(r,tk){ if(!r) return null; const L=S.wl[tk]?.last; if(!L||!r.fl
   if(!st) for(const l of [r.resist,r.support]) if(!st&&l!=null&&Math.abs(L-l)/r.em<=1) st="NEARING WALL";
   if(Math.abs(dist)<=0.15) st="ON FLIP"; else if(!st&&Math.abs(dist)<1) st="NEAR FLIP"; x.status=st; return x; }
 function finLastQ(f){ const q=((f&&f.quarters)||[]).filter(x=>x&&x.revenue_B!=null); return q.length?String(q[q.length-1].q):""; }
-function finPick(a,b){ if(!a||!finLastQ(a)) return b&&finLastQ(b)?{...(a||{}),...b}:(b||a||null); if(!b||!finLastQ(b)) return a; const n=finLastQ(b)>finLastQ(a)?b:a, o=n===a?b:a, out={...o}; for(const k in n) if(n[k]!=null) out[k]=n[k]; out.quarters=n.quarters; out.source=n.source||null; return out; }
+function finPick(a,b){ if(!a||!finLastQ(a)) return b&&finLastQ(b)?{...(a||{}),...b}:(b||a||null); if(!b||!finLastQ(b)) return a; const n=finLastQ(b)>finLastQ(a)?b:a, o=n===a?b:a, out={...o}; for(const k in n) if(n[k]!=null) out[k]=n[k]; out.quarters=finJoin(n,o); out.source=n.source||null; return out; }
+const FIN_STEP=130*864e5;   /* two quarters further apart than this have one missing between them */
+function finGaps(R){ return R.reduce((a,x,i)=>a+(i&&!x.moved&&Date.parse(x.q)-Date.parse(R[i-1].q)>FIN_STEP?1:0),0); }
+/* 1 Jan 2027: a quarter one source lacks comes from the other, when the two agree on the quarters both have */
+function finJoin(n,o){ const R=n.quarters, T=x=>Date.parse(x.q), sure=q=>!(n.unsure||[]).some(u=>Math.abs(Date.parse(u)-T(q))<=25*864e5), near=q=>R.find(x=>x.revenue_B!=null&&Math.abs(T(x)-T(q))<=25*864e5); if(n.currency||o.currency||!finGaps(R)) return R;
+  const L=(o.quarters||[]).filter(q=>q&&q.revenue_B!=null), d=L.map(q=>[q,near(q)]).filter(x=>x[1]&&x[1].revenue_B).map(([a,b])=>Math.abs(a.revenue_B/b.revenue_B-1)).sort((a,b)=>a-b); if(!d.length||d[d.length>>1]>.1) return R;
+  const add=L.filter(q=>q.q>R[0].q&&q.q<R[R.length-1].q&&!near(q)&&sure(q)); return add.length?[...R,...add].sort((a,b)=>a.q<b.q?-1:1):R; }
+/* an empty place for a quarter nobody has published, so the one after it never looks like its neighbour */
+function finRows(R){ const out=[]; R.forEach((x,i)=>{ const a=i&&Date.parse(R[i-1].q), g=i?Date.parse(x.q)-a:0; if(g>FIN_STEP&&!x.moved) for(let k=1,n=Math.round(g/(91*864e5));k<n;k++){ const d=new Date(a+g*k/n-15*864e5); out.push({q:new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).toISOString().slice(0,10),none:true}); } out.push(x); }); return out; }
 /* market value and P/E move with the price: worked out from the share count when the filing gives it */
 function finVal(f,px){ f=f||{}; const m=f.shares_B&&px>0?f.shares_B*px:f.mcap_B!=null?+f.mcap_B:null; return {mcap:m, pe:f.shares_B&&px>0?(f.ttm_ni_B>0?m/f.ttm_ni_B:null):f.pe}; }
 async function loadSymPx(sym){
@@ -2999,25 +3007,25 @@ async function loadSymPx(sym){
 let _FMID=0;
 function _finMoney(bn){ if(bn==null) return "—"; const x=bn*1e9,a=Math.abs(x); const u=a>=1e9?"B":a>=1e6?"M":a>=1e3?"K":""; const d={B:1e9,M:1e6,K:1e3,"":1}[u], v=x/d; const dp=(u==="B"&&Math.abs(v)<100)?2:(Math.abs(v)>=100?0:1); return (v<0?"−":"")+"$"+Math.abs(v).toFixed(dp)+u; }
 function _finPct(v,dp){ return v==null?"—":(v>=0?"+":"−")+Math.abs(v).toFixed(dp==null?1:dp)+"%"; }
-function _finQlab(q){ if(!q) return ""; const p=String(q).split("-"); return ({"03":"Q1","06":"Q2","09":"Q3","12":"Q4"}[p[1]]||p[1])+" "+(p[0]||"").slice(2); }
+function _finQlab(q){ if(!q) return ""; const p=String(q).split("-"); return ({"03":"Q1","06":"Q2","09":"Q3","12":"Q4"}[p[1]]||"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[p[1]-1]||p[1])+" "+(p[0]||"").slice(2); }
 function _finMetric(label,rows,key,opts){
   opts=opts||{}; const vals=rows.map(r=>r[key]==null?null:+r[key]); if(!vals.some(x=>x!=null)) return "";
   const mid="fm"+(++_FMID), isPct=!!opts.pct, fmt=isPct?x=>_finPct(x,opts.dp):(opts.raw?x=>x==null?"—":x.toFixed(2):_finMoney);
   const fin=vals.filter(x=>x!=null), lo=Math.min(...fin,0), hi=Math.max(...fin,0), rng=(hi-lo)||1, H=36, zero=H-(0-lo)/rng*H;
   const good=x=>opts.lowerIsBetter?(x<(opts.goodBelow==null?1:opts.goodBelow)):(x>=0);
-  const bars=vals.map((x,i)=>{ if(x==null) return ""; const y=H-(x-lo)/rng*H, top=x>=0?y:zero, ht=Math.max(2,Math.abs(zero-y));
+  const bars=vals.map((x,i)=>{ if(x==null) return `<span class="fmb" style="flex:1;height:${H}px"></span>`; const y=H-(x-lo)/rng*H, top=x>=0?y:zero, ht=Math.max(2,Math.abs(zero-y));
     return `<span class="fmb fbcol2" data-fm="${mid}" data-i="${i}" style="flex:1;height:${H}px;position:relative"><i style="position:absolute;left:1px;right:1px;top:${top.toFixed(1)}px;height:${ht.toFixed(1)}px;background:${good(x)?"var(--green)":"var(--red)"};opacity:.85;border-radius:1px"></i></span>`; }).join("");
   const chips=rows.map((r,i)=>vals[i]==null?"":`<button class="qbtn fbcol2" data-fm="${mid}" data-i="${i}">${esc(_finQlab(r.q))}</button>`).join("");
   let li=-1; for(let i=vals.length-1;i>=0;i--) if(vals[i]!=null){ li=i; break; }
-  FMP[mid]={v:vals,q:rows.map(r=>_finQlab(r.q)),pct:isPct,raw:!!opts.raw,dp:opts.dp||1,last:li};
+  FMP[mid]={v:vals,w:rows.map(r=>r.weeks||13),b:rows.map(r=>!!r.step),q:rows.map(r=>_finQlab(r.q)),pct:isPct,raw:!!opts.raw,dp:opts.dp||1,last:li};
   return `<div class="fmet" data-fmid="${mid}"><div class="fmet-l">${label}</div><div class="fmet-r"><div class="fmet-v ${li>=0?(good(vals[li])?"pos":"neg"):""}">${li>=0?fmt(vals[li]):"—"}</div><div class="fmet-bars">${bars}</div></div>${opts.sub?`<div class="fmet-s">${opts.sub}</div>`:""}<div class="qrow">${chips}</div><div class="qread" id="qr_${mid}"></div></div>`;
 }
 const FMP={};
 function _finShow(mid,i){
   const P=FMP[mid], el=document.querySelector(`[data-fmid="${mid}"]`); if(!P||!el) return;
-  const v=P.v[i]; let prev=null; for(let k=i-1;k>=0;k--) if(P.v[k]!=null){ prev=P.v[k]; break; }
+  const v=P.v[i]; let prev=null, pk=-1; for(let k=i-1;k>=0;k--) if(P.v[k]!=null){ prev=P.v[k]; pk=k; break; }
   const f=x=>x==null?"—":P.pct?_finPct(x,P.dp):(P.raw?x.toFixed(2):_finMoney(x)); let d="";
-  if(v!=null&&prev!=null&&prev!==0){ const pm=P.pct||P.raw, ch=pm?(v-prev):((v/prev-1)*100); d=` <span style="color:${ch>=0?"var(--green)":"var(--red)"}">${ch>=0?"+":"−"}${Math.abs(ch).toFixed(1)}${pm?" pts":"%"} vs prior quarter</span>`; }
+  if(v!=null&&prev!=null&&prev!==0){ const pm=P.pct||P.raw, ch=pm?(v-prev):((v/prev-1)*100), cut=!pm&&P.b.slice(pk+1,i+1).some(Boolean), wk=!pm&&Math.abs(P.w[i]-P.w[pk])>1; d=` <span style="color:${wk||cut?"var(--inkFade)":ch>=0?"var(--green)":"var(--red)"}">${ch>=0?"+":"−"}${Math.abs(ch).toFixed(1)}${pm?" pts":"%"} vs ${esc(P.q[pk])}${cut?", without a part it sold or spun off":wk?`, ${P.w[i]} weeks against ${P.w[pk]}`:""}</span>`; }
   const out=$("qr_"+mid); if(out) out.innerHTML=esc(P.q[i]||"")+" → <b>"+esc(f(v))+"</b>"+d;
   el.querySelectorAll(".qbtn").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
   el.querySelectorAll(".fmet-bars .fmb").forEach(b=>{ const bar=b.querySelector("i"); if(bar) bar.style.opacity=(+b.dataset.i===i)?"1":".45"; });
@@ -3027,7 +3035,7 @@ function renderFin(){
   if(!S.mcp){ el.innerHTML=`<div class="empty">Financials appear when Supabase is connected.</div>`; $("finNote").textContent=""; return; }
   if(e===undefined){ el.innerHTML=`<div class="empty">Loading financials…</div>`; return; }
   const fin=(e&&e.quarters)||[]; if(!fin.length){ el.innerHTML=`<div class="empty">${esc(tk)} has no quarterly data on file yet. The engine backfills the biggest missing names each daily run.</div>`; $("finNote").textContent=""; return; }
-  const rows=fin.slice(-8), last=rows[rows.length-1]||{};
+  const rows=finRows(fin).slice(-8), last=rows[rows.length-1]||{}, gone=rows.filter(r=>r.none).map(r=>new Date(r.q+"T12:00:00Z").toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"})), yq=rows.filter(r=>r.src==="Yahoo").map(r=>_finQlab(r.q));
   let profile=null; const ry=last.rev_yoy, nm=last.net_margin;
   if(nm!=null&&nm<0&&ry!=null&&ry>0) profile={k:"Turnaround profile",h:"Losses with the top line turning.",p:"The normal pillars are the wrong lens: what matters is whether the loss is narrowing, whether cash still covers the spend, and whether price has run ahead of the recovery."};
   else if(ry!=null&&ry>=25) profile={k:"Growth profile",h:"Graded on the future, not the last twelve months.",p:"Fast growers are valued on where margins are going. Watch whether revenue growth is accelerating and whether operating margin expands as the business scales — proof the growth is efficient rather than bought."};
@@ -3040,7 +3048,7 @@ function renderFin(){
   el.innerHTML=`<div class="fhead"><span>${esc(e.name||tk)}</span><span>Market cap <b>${fv.mcap!=null?"$"+f0(+fv.mcap)+"B":"—"}</b></span><span>P/E <b>${fv.pe!=null?f2(+fv.pe,1):"—"}</b></span><span>${esc(e.industry||e.sector||"")}</span></div>`+
     `<div class="fgrid2">${card("Quality","Can it turn revenue into profit?",quality)}${card("Growth","Is the top line moving, and which way?",growth)}${card("Cash flow","Profit is an opinion; cash is a fact.",cash)}${card("Stability","Could a bad year break it?",stab)}</div>`+
     (profile?`<div class="fband"><div class="fb-k">${profile.k} · read differently</div><h3>${profile.h}</h3><p>${profile.p}</p></div>`:"")+
-    `<p class="mut" style="font-size:12px;margin:10px 0 0">${rows.length} quarters through ${esc(last.q?dShort(last.q)+" "+last.q.slice(0,4):"—")}, from ${/^SEC/.test(e.source||"")?"the company's SEC filings":/^Yahoo/.test(e.source||"")?"Yahoo Finance"+(e.currency?` (reported in ${esc(e.currency)}, shown in dollars at the latest rate)`:""):"Phoenix's files"}.${late?" <b>A newer quarter should be out; it isn't available from our sources yet.</b>":""} Tap a quarter chip or bar for the exact figure and the change on the quarter.</p>`;
+    `<p class="mut" style="font-size:12px;margin:10px 0 0">${rows.length-gone.length} quarters through ${esc(last.q?dShort(last.q)+" "+last.q.slice(0,4):"—")}, from ${/^SEC/.test(e.source||"")?"the company's SEC filings":/^Yahoo/.test(e.source||"")?"Yahoo Finance"+(e.currency?` (reported in ${esc(e.currency)}, shown in dollars at the latest rate)`:""):"Phoenix's files"}${yq.length?`; ${esc(yq.join(" and "))} from Yahoo Finance`:""}.${gone.length?` <b>${(e.unsure||[]).length?`The quarter to ${esc(gone.join(" and "))} can't be worked out: the company has changed how it counts.`:`The quarter to ${esc(gone.join(" and "))} isn't in any of our sources.`} Its place is empty.</b>`:""}${late?" <b>A newer quarter should be out; it isn't available from our sources yet.</b>":""} Tap a quarter chip or bar for the exact figure and the change on the quarter.</p>`;
   $("finNote").textContent=(e.name?e.name+" · ":"")+"through "+(last.q?dShort(last.q)+" "+last.q.slice(0,4):"")+(late?" (late)":"");
   for(const mid of Object.keys(FMP)) if(document.querySelector(`[data-fmid="${mid}"]`)) _finShow(mid,FMP[mid].last); else delete FMP[mid];
 }
@@ -4145,11 +4153,12 @@ getMcp().then(mcp=>{
 /* ===================== v34 · company news, earnings dates, FRED rows ===================== */
 S.news={}; S.earn=undefined; S.fred=undefined;
 function loadEarn(){ if(S.earn!==undefined||!S.mcp) return; S.earn=null; PXCore.get("earnings").then(r=>{ S.earn=(r&&r[0])||false; chartEarn(S.sym); renderQuote&&renderQuote(); if(S.tab==="markets") renderMarkets(); if(anaOpen) renderAna(); }).catch(()=>{ S.earn=false; }); }
-function nextEarn(t){ const e=S.earn; if(!e||!e.next_dates) return null; const d=e.next_dates[t]; if(!d||!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null; const today=new Date().toLocaleDateString("en-CA"); if(d<today) return null;
-  const days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/864e5), h=(e.next_hour||{})[t]||"";
-  return {d,days,h,hl:h==="bmo"?"before the open":h==="amc"?"after the close":"",dl:new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})}; }
+/* 1 Jan 2027: Phoenix's calendar misses some names and keeps a date after it has passed (Lowe's, ASML); then the date the chart asked for is used */
+function nextEarn(t){ const e=S.earn||{}, today=new Date().toLocaleDateString("en-CA"), ok=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||"")&&d>=today, own=(e.next_dates||{})[t], k=ok(own)?null:(S.ern[t]||{}).next, d=k?k.d:own; if(!ok(d)) return null;
+  const days=Math.round((Date.parse(d+"T12:00:00Z")-Date.parse(today+"T12:00:00Z"))/864e5), h=(k?k.when:(e.next_hour||{})[t])||"";
+  return {d,days,h,src:k?"Finnhub's earnings calendar":"Phoenix earnings calendar",hl:h==="bmo"?"before the open":h==="amc"?"after the close":"",dl:new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})}; }
 function earnBadge(t){ loadEarn(); const x=nextEarn(t); if(!x||x.days>120) return ""; const soon=x.days<=7;
-  return `<span class="ebadge${soon?" soon":""}" title="Next earnings ${esc(x.d)}${x.hl?", "+x.hl:""} · Phoenix earnings calendar"><b>Earnings</b> ${x.days===0?"today":x.days===1?"tomorrow":esc(x.dl)}${x.hl?` · ${x.h==="bmo"?"before open":"after close"}`:""}</span>`; }
+  return `<span class="ebadge${soon?" soon":""}" title="Next earnings ${esc(x.d)}${x.hl?", "+x.hl:""} · ${x.src}"><b>Earnings</b> ${x.days===0?"today":x.days===1?"tomorrow":esc(x.dl)}${x.hl?` · ${x.h==="bmo"?"before open":"after close"}`:""}</span>`; }
 function agoShort(ts){ const v=Date.parse(String(ts||"").replace(" ","T")+(/[zZ+]/.test(String(ts||"").slice(10))?"":"Z")); if(!isFinite(v)) return ""; const m=Math.round((Date.now()-v)/60000);
   return m<60?Math.max(1,m)+"m":m<1440?Math.round(m/60)+"h":new Date(v).toLocaleDateString("en-GB",{day:"numeric",month:"short"}); }
 function renderNews(){ const el=$("nwBody"), note=$("nwNote"), tk=S.sym; if(!el) return; if(!S.mcp){ el.innerHTML=`<div class="empty">News appears when Phoenix is connected.</div>`; return; }

@@ -5,7 +5,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHART = (ROOT / "web/chart.js").read_text()
 PAGE = (ROOT / "web/index.html").read_text()
-FN = (ROOT / "supabase/functions/tk_extra/index.ts").read_text()
+FN = (ROOT / "supabase/functions/_shared/quarters.ts").read_text() + (ROOT / "supabase/functions/tk_extra/index.ts").read_text()
 NODE = shutil.which("node")
 
 

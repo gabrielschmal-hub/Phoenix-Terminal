@@ -17964,16 +17964,63 @@ def _sec_entity(cik, identity):
         return {"error": str(e)[:120]}
 
 
-def _sec_13f_snaps(cik, quarters, identity, universe_by_name):
+def _13f_rows(xml_text):
+    """{cusip: {shares, value, name}} of one 13F information table: shares held, nothing else.
+
+    Options and bonds sit in the same table under the company's name (1 Jan 2027: a put on a stock was
+    counted as owning it, and a convertible bond's dollars as shares), so both are left out.
+    """
+    import xml.etree.ElementTree as ET
+    out = {}
+    for el in ET.fromstring(xml_text).iter():
+        if not el.tag.endswith("infoTable"):
+            continue
+        v = {}
+        for c in el.iter():
+            if c.text and c.text.strip():
+                v.setdefault(c.tag.split("}")[-1], c.text.strip())
+        cusip = v.get("cusip", "").upper().zfill(9)
+        if v.get("putCall") or v.get("sshPrnamtType", "SH").upper() == "PRN" or not cusip.strip("0"):
+            continue
+
+        def num(k):
+            try:
+                return float(v.get(k) or 0)
+            except ValueError:
+                return 0.0
+        cur = out.setdefault(cusip, {"shares": 0, "value": 0, "name": v.get("nameOfIssuer", "")})
+        cur["shares"] += num("sshPrnamt")
+        cur["value"] += num("value")
+    return out
+
+
+def _13f_quarter(filings):
+    """One quarter from its filings, oldest first: [(amendment type or "", rows), ...].
+
+    A restatement replaces the quarter; an amendment that only adds holdings is added to it. Before, an
+    amendment counted as a quarter of its own, so Coatue's December 2025 was compared with itself.
+    """
+    out = {}
+    for kind, rows in filings:
+        if "NEW" in (kind or "").upper():
+            for c, r in rows.items():
+                cur = out.setdefault(c, {"shares": 0, "value": 0, "name": r["name"]})
+                cur["shares"] += r["shares"]
+                cur["value"] += r["value"]
+        else:
+            out = {c: dict(r) for c, r in rows.items()}
+    return out
+
+
+def _sec_13f_snaps(cik, quarters, identity):
     """
     Read a manager's recent 13F-HR information tables straight from SEC EDGAR
     over plain HTTP. No third-party client: edgartools was a single point of
     failure for this whole feature and failed silently per manager.
 
-    Returns [(period_end, {key: {shares, value, ticker, name}}), ...] newest first.
+    Returns [(period_end, {cusip: {shares, value, name}}), ...] newest first.
     """
-    import requests
-    import xml.etree.ElementTree as ET
+    import re, requests
     from time import sleep
 
     H = {"User-Agent": identity, "Accept-Encoding": "gzip, deflate"}
@@ -17982,79 +18029,132 @@ def _sec_13f_snaps(cik, quarters, identity, universe_by_name):
                        headers=H, timeout=30)
     sub.raise_for_status()
     rec = (sub.json().get("filings") or {}).get("recent") or {}
-    forms = rec.get("form") or []
-    accs = rec.get("accessionNumber") or []
-    rds = rec.get("reportDate") or []
-    picks = [(accs[i], rds[i]) for i, f in enumerate(forms)
-             if f in ("13F-HR", "13F-HR/A")][:quarters]
+    forms, accs, rds = rec.get("form") or [], rec.get("accessionNumber") or [], rec.get("reportDate") or []
+    by_q = {}
+    for i, f in enumerate(forms):                      # newest filing first
+        if f in ("13F-HR", "13F-HR/A"):
+            by_q.setdefault(str(rds[i])[:10], []).append((f, accs[i]))
 
     out = []
-    for acc, rd in picks:
-        base = (f"https://www.sec.gov/Archives/edgar/data/"
-                f"{cik_int}/{str(acc).replace('-', '')}")
-        try:
-            items = requests.get(base + "/index.json", headers=H,
-                                 timeout=30).json()["directory"]["item"]
-        except Exception as e:
-            print(f"[13f]   index failed for {acc}: {e}")
-            continue
-        table = None
-        for it in items:
-            n = it.get("name", "")
-            if not n.lower().endswith(".xml"):
-                continue
+    for rd in sorted(by_q, reverse=True)[:quarters]:
+        got, missed = [], False
+        for form, acc in reversed(by_q[rd]):
+            base = (f"https://www.sec.gov/Archives/edgar/data/"
+                    f"{cik_int}/{str(acc).replace('-', '')}")
             try:
-                txt = requests.get(f"{base}/{n}", headers=H, timeout=30).text
-            except Exception:
+                items = requests.get(base + "/index.json", headers=H,
+                                     timeout=30).json()["directory"]["item"]
+            except Exception as e:
+                print(f"[13f]   index failed for {acc}: {e}")
+                missed = True
                 continue
-            if "infoTable" in txt:
-                table = txt
-                break
-            sleep(0.12)
-        if not table:
-            continue
-        try:
-            root = ET.fromstring(table)
-        except Exception as e:
-            print(f"[13f]   xml parse failed for {acc}: {e}")
-            continue
-
-        hold = {}
-        for el in root.iter():
-            if not el.tag.endswith("infoTable"):
-                continue
-            vals = {}
-            for c in el.iter():
-                tag = c.tag.split("}")[-1]
-                if c.text and c.text.strip():
-                    vals.setdefault(tag, c.text.strip())
-            name = vals.get("nameOfIssuer", "")
-            cusip = vals.get("cusip", "")
+            table, kind = None, ""
+            for it in items:
+                n = it.get("name", "")
+                if not n.lower().endswith(".xml"):
+                    continue
+                try:
+                    txt = requests.get(f"{base}/{n}", headers=H, timeout=30).text
+                except Exception:
+                    continue
+                m = re.search(r"<(?:\w+:)?amendmentType>\s*([^<]+?)\s*<", txt)
+                if m:
+                    kind = m.group(1)
+                if "infoTable" in txt:
+                    table = txt
+                sleep(0.12)
             try:
-                value = float(vals.get("value") or 0)
-            except Exception:
-                value = 0.0
-            try:
-                shares = float(vals.get("sshPrnamt") or 0)
-            except Exception:
-                shares = 0.0
-            tk = _cusip_ticker_from_universe(name, universe_by_name) or ""
-            key = tk or cusip
-            if not key:
-                continue
-            cur = hold.setdefault(key, {"shares": 0, "value": 0,
-                                        "ticker": tk, "name": name})
-            cur["shares"] += shares
-            cur["value"] += value
-        if hold:
-            out.append((str(rd)[:10], hold))
-        sleep(0.15)
-
-    out.sort(key=lambda x: x[0], reverse=True)
+                if table:
+                    got.append((kind, _13f_rows(table)))
+            except Exception as e:
+                print(f"[13f]   xml parse failed for {acc}: {e}")
+                missed = True
+            sleep(0.15)
+        hold = _13f_quarter(got)
+        if hold or missed:
+            out.append((rd, None if missed else hold))   # None: the SEC didn't answer, so this quarter waits for the next run
     return out
 
 
-def run_house_ptr(year=None, max_filings=None):
+def _cusip_answer(found):
+    """OpenFIGI's answer for one CUSIP -> the ticker as Phoenix writes it, or "" when it is no US stock or fund."""
+    for d in (found or {}).get("data") or []:
+        if d.get("marketSector") == "Equity" and d.get("ticker"):
+            tk = d["ticker"].upper().replace("/", "-").replace(".", "-")
+            return PREFERRED_CLASS.get(tk, tk)         # both classes of Google stay one holding, as before
+    return ""
+
+
+def _cusip_map(cusips, max_requests=None):
+    """CUSIP -> ticker from OpenFIGI (free, no key: 25 requests a minute, 10 numbers each), kept in outputs/cusip_map.json.
+
+    1 Jan 2027: holdings were matched by company name only, and the SEC shortens names its own way (BANK AMERICA CORP,
+    COSTCO WHSL CORP NEW), so Bank of America, Cisco or Costco showed no fund at all. A CUSIP never changes its spelling.
+    `cusips` comes largest holding first; what doesn't fit in this run is asked at the next one. Returns (map, all_asked).
+    """
+    import requests, time as _t
+    path = os.path.join(OUTPUTS_DIR, "cusip_map.json")
+    try:
+        known = json.load(open(path))
+    except Exception:
+        known = {}
+    todo = [c for c in dict.fromkeys(cusips) if c not in known]
+    left = int(max_requests or os.environ.get("CUSIP_MAX_REQUESTS", "240"))
+    asked = 0
+    while todo and left > 0:
+        batch, left = todo[:10], left - 1
+        body = [{"idType": "ID_CINS" if c[0].isalpha() else "ID_CUSIP", "idValue": c, "exchCode": "US"} for c in batch]
+        try:
+            r = requests.post("https://api.openfigi.com/v3/mapping", json=body, timeout=30)
+            if r.status_code == 429:
+                _t.sleep(30)
+                continue
+            r.raise_for_status()
+            ans = r.json()
+            if len(ans) != len(batch):
+                raise ValueError(f"{len(ans)} answers for {len(batch)} numbers")
+        except Exception as e:
+            print(f"[13f] CUSIP lookup stopped: {type(e).__name__}: {str(e)[:120]}")
+            break
+        for c, a in zip(batch, ans):
+            if a.get("error"):
+                continue                               # not an answer: asked again next time
+            known[c] = _cusip_answer(a)
+        asked += len(batch)
+        todo = todo[10:]
+        if todo:
+            _t.sleep(2.5)
+    if asked:
+        json.dump(dict(sorted(known.items())), open(path, "w"), indent=0)
+    print(f"[13f] CUSIP map: {len(known)} known, {asked} asked now, {len(todo)} still to ask")
+    return known, not todo
+
+
+def _13f_hold(raw, cusips, universe_by_name):
+    """{key: {shares, value, ticker, name}}: one line per ticker; a number nobody knows keeps its CUSIP as key."""
+    out = {}
+    for cusip, r in raw.items():
+        tk = cusips.get(cusip)
+        if not tk:                                     # never asked, or no US listing under this number: the company's name, whole
+            key = _norm_name(r["name"])
+            tk = universe_by_name.get(key) or universe_by_name.get(_strip_issuer_suffix(key)) or ""
+            tk = PREFERRED_CLASS.get(tk, tk)
+        cur = out.setdefault(tk or cusip, {"shares": 0, "value": 0, "ticker": tk, "name": r["name"]})
+        cur["shares"] += r["shares"]
+        cur["value"] += r["value"]
+    return out
+
+
+def run_house_ptrs(today=None):
+    """The House files of this year, and in January and February last year's first: December's trades are filed
+    until mid-February and a late one still lands in the old year's file. On 1 January the new year's file does not exist yet."""
+    from datetime import datetime
+    now = today or datetime.now()
+    added = (run_house_ptr(now.year - 1) or 0) if now.month <= 2 else 0
+    return (run_house_ptr(now.year, new_year=now.month == 1) or 0) + added
+
+
+def run_house_ptr(year=None, max_filings=None, new_year=False):
     """
     Current-year House PTRs straight from the Clerk of the House. This is the
     official source and it is free: the S3/GitHub mirrors we used before are
@@ -18089,6 +18189,9 @@ def run_house_ptr(year=None, max_filings=None):
         if z.status_code != 200:                     # one retry after a pause; CDNs rate-limit bursts
             import time as _tm; _tm.sleep(3)
             z = requests.get(f"{base}/financial-pdfs/{year}FD.zip", headers=H, timeout=120)
+        if z.status_code == 404 and new_year:
+            print(f"[house] {year}FD.zip isn't there yet: no filings in the new year so far")
+            return 0
         if z.status_code != 200:
             _snip = (z.text or "")[:160].replace("\n", " ")
             print(f"[house] {year}FD.zip -> HTTP {z.status_code} · {dict(z.headers).get('Server','')} · {_snip}")
@@ -18265,7 +18368,8 @@ def run_house_ptr(year=None, max_filings=None):
     sb_heartbeat("house_ptr", True, f"{n_pdf} PDFs · {n_rows} rows · {len(by_ticker)} tickers · {fails} failures {fail_kinds}")
     if not n_rows:
         print("[house] nothing parsed - keeping existing file")
-        sb_heartbeat("house_ptr", n_pdf == 0 and len(filings) == 0,
+        scans = fail_kinds.get("pdftotext empty", 0)     # handwritten papers, scanned: no text in them to read, today or tomorrow
+        sb_heartbeat("house_ptr", n_pdf + scans == len(filings),
                      f"{len(filings)} unseen filings · {n_pdf} PDFs parsed · {fails} fetch/parse failures {fail_kinds} · 0 rows")
         return None
 
@@ -18377,18 +18481,35 @@ def run_institutional_13f(identity=None, quarters=5):
         universe_by_name = merged_names
     print(f"[13f] issuer-name map has {len(universe_by_name)} entries")
 
+    # ---- read every manager's filings, then name all holdings in one go, largest first ----
+    import datetime as _dt
+    read = {}
+    for mgr, cik in SMART_MONEY["managers"].items():
+        try:
+            ent = _sec_entity(cik, identity)
+            read[mgr] = (ent, _sec_13f_snaps(cik, quarters, identity) if ent.get("latest_13f") else [], None)
+        except Exception as e:
+            read[mgr] = ({}, [], str(e)[:160])
+    size = {}
+    for _, snaps, _e in read.values():
+        for _, rows in snaps:
+            for c, r in (rows or {}).items():
+                size[c] = max(size.get(c, 0), r["value"])
+    cusips, all_asked = _cusip_map(sorted(size, key=size.get, reverse=True))
+
     # ---- load the archive so we only compute what's missing ----
     # The archive is REBUILT from scratch whenever the roster or the storage rules change
     # (roster_hash), because rows written by older code cannot be told apart from new ones.
+    # It is rebuilt once more when a run stored holdings whose number had not been looked up yet and now all are known.
     import hashlib
     roster_hash = hashlib.sha1(json.dumps(sorted(SMART_MONEY["managers"].items()), default=str).encode()
-                               + b"|rules=v2-hold-stored-done-when-mapped").hexdigest()[:12]
+                               + b"|rules=v3-cusip-shares-only").hexdigest()[:12]
     path = os.path.join(OUTPUTS_DIR, "institutional_holdings.json")
     by_ticker, done, mgr_meta = {}, set(), {}
     if os.path.exists(path):
         try:
             prev = json.load(open(path))
-            if prev.get("roster_hash") == roster_hash and os.environ.get("PHOENIX_13F_REBUILD") != "1":
+            if prev.get("roster_hash") == roster_hash and not (prev.get("unnamed") and all_asked) and os.environ.get("PHOENIX_13F_REBUILD") != "1":
                 by_ticker = prev.get("tickers", {}) or {}
                 done = {tuple(x) for x in (prev.get("_done") or [])}
                 mgr_meta = prev.get("managers") or {}
@@ -18398,45 +18519,12 @@ def run_institutional_13f(identity=None, quarters=5):
             by_ticker, done, mgr_meta = {}, set(), {}
     before = sum(len(v) for v in by_ticker.values())
 
-    def holdings_map(obj):
-        """{key: {shares, value, ticker, name}} for one 13F filing."""
-        out = {}
-        df = getattr(obj, "holdings", None)
-        if df is None:
-            return out
-        rows = df.to_dict("records") if hasattr(df, "to_dict") else df
-        for row in rows:
-            cusip = str(row.get("Cusip") or row.get("cusip") or "").strip()
-            name = row.get("Issuer") or row.get("issuer") or row.get("nameOfIssuer") or ""
-            tk = (row.get("Ticker") or row.get("ticker") or "").strip().upper()
-            if not tk:
-                tk = _cusip_ticker_from_universe(name, universe_by_name) or ""
-            shares = row.get("Shares") or row.get("shares") or row.get("sshPrnamt") or 0
-            value = row.get("Value") or row.get("value") or 0
-            try:
-                shares = float(shares); value = float(value)
-            except Exception:
-                shares, value = 0, 0
-            key = tk or cusip
-            if not key:
-                continue
-            cur = out.setdefault(key, {"shares": 0, "value": 0, "ticker": tk, "name": name})
-            cur["shares"] += shares
-            cur["value"] += value
-        return out
-
-    def qdate(obj):
-        for attr in ("report_period", "period_of_report", "periodOfReport"):
-            v = getattr(obj, attr, None)
-            if v:
-                return str(v)[:10]
-        return None
-
     added, mgrs_ok = 0, 0
-    import datetime as _dt
     for mgr, cik in SMART_MONEY["managers"].items():
         try:
-            ent = _sec_entity(cik, identity)
+            ent, raw, err = read[mgr]
+            if err:
+                raise RuntimeError(err)
             meta = {"cik": cik, "edgar_name": ent.get("name"), "latest_13f": ent.get("latest_13f"),
                     "quarters": [], "status": "ok"}
             if ent.get("error"):
@@ -18455,10 +18543,10 @@ def run_institutional_13f(identity=None, quarters=5):
             mgr_meta[mgr] = meta
             if meta["status"] != "ok" and not ent.get("latest_13f"):
                 continue
-            snaps = _sec_13f_snaps(cik, quarters, identity, universe_by_name)
-            meta["quarters"] = [q for q, _ in snaps]
-            _pos = sum(len(h) for _, h in snaps)
-            _tk = sum(1 for _, h in snaps for v in h.values() if v.get("ticker"))
+            snaps = [(q, None if rows is None else _13f_hold(rows, cusips, universe_by_name)) for q, rows in raw]
+            meta["quarters"] = [q for q, h in snaps if h]
+            _pos = sum(len(h or {}) for _, h in snaps)
+            _tk = sum(1 for _, h in snaps for v in (h or {}).values() if v.get("ticker"))
             meta["positions"], meta["mapped"] = _pos, _tk
             print(f"[13f] {mgr}: {len(snaps)} filings, {_pos} positions, "
                   f"{_tk} mapped to tickers"
@@ -18473,10 +18561,10 @@ def run_institutional_13f(identity=None, quarters=5):
             for i in range(len(snaps) - 1):
                 qd, cur = snaps[i]
                 _, prv = snaps[i + 1]
-                if (mgr, qd) in done:
-                    continue          # already archived
+                if (mgr, qd) in done or not cur or not prv:
+                    continue          # already archived, or one of the two filings couldn't be read today
                 mapped_here = sum(1 for h in cur.values() if h.get("ticker"))
-                if mapped_here < 5:
+                if mapped_here < 5 and mapped_here < .7 * len(cur):      # a fund can hold four stocks (Scion, once its options are left out)
                     # A quarter with nothing mapped is a parse or mapping failure, not a
                     # quiet fund. Ten managers sat "done" for five quarters with zero rows.
                     print(f"[13f] {mgr} {qd}: only {mapped_here} holdings mapped — NOT marking done, will retry")
@@ -18551,6 +18639,7 @@ def run_institutional_13f(identity=None, quarters=5):
         "note": f"Rolling ~{quarters}-quarter history of position changes incl. HOLD. Rebuilt when the "
                 f"roster or rules change (roster_hash); otherwise extended incrementally.",
         "roster_hash": roster_hash,
+        "unnamed": bool(not all_asked),
         "latest_quarter": latest_q,
         "managers_tracked": len(SMART_MONEY["managers"]),
         "managers_fetched": mgrs_ok,
@@ -19610,7 +19699,7 @@ def run_full():
     step("rotation_nav",   run_rotation_nav,  optional=True)
     step("congress",       run_congress_trades)
     step("congress_meta",  run_congress_meta, optional=True)
-    step("house_ptr",      run_house_ptr)
+    step("house_ptr",      run_house_ptrs)
     step("senate_efd",     run_senate_efd,    optional=True)
     step("oge",            run_oge_disclosures)        # manual PDFs, if any are dropped in
     step("executive",      run_executive_trades, optional=True)   # OGE 278-T via Open Cabinet

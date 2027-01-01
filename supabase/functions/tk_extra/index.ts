@@ -13,6 +13,7 @@
 // Read-only; signed-in allowed people only (same check as the chain function). Answers are cached 15 minutes per ticker.
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { inTurn, joined, profitOf, quartersOf, readFacts, RENT_AS_PROFIT, revenueOf, valueAt, yearBefore, type Quarters } from "../_shared/quarters.ts";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -92,33 +93,28 @@ const earn = (sym: string, db: ReturnType<typeof createClient>) => keep("earn " 
   return { v: { asof: new Date().toISOString(), ticker: sym, rows, next, source: "SEC filings; expectations from Finnhub" }, good: rows.length > 0 };
 });
 
-/* ---- the quarters behind the earnings screen. Same reading of the SEC's company facts as sec_data_fin, plus earnings per share and more years ---- */
-type Fact = { start?: string; end: string; val: number; filed: string; form: string };
-const NAMES: Record<string, string[]> = { rev: ["Revenues", "RegulatedAndUnregulatedOperatingRevenue", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "RevenuesNetOfInterestExpense"],
-  gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"], nii: ["InterestIncomeExpenseNet"], nonii: ["NoninterestIncome"],
-  ni: ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"], ocf: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+/* ---- the quarters behind the earnings screen: the same reader as the financials table, plus earnings per share and more years ---- */
+const NAMES: Record<string, string[]> = { gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"],
+  ocf: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
   capex: ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"], eps: ["EarningsPerShareDiluted", "EarningsPerShareBasicAndDiluted", "EarningsPerShareBasic"], sh: ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfSharesOutstandingBasic"] };
-export function pickQuarters(cf: any, years = 7) {
-  const g = cf?.facts?.["us-gaap"] ?? {}, gap = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 864e5, Q: Record<string, Map<string, { v: number; x: boolean }>> = {};
-  for (const [k, names] of Object.entries(NAMES)) {
-    const best = new Map<string, Fact & { p: number }>(); names.forEach((n, p) => { for (const x of (g[n]?.units?.[k === "eps" ? "USD/shares" : k === "sh" ? "shares" : "USD"] ?? []) as Fact[]) { if (!/^10-[QK]/.test(x.form || "") || typeof x.val !== "number" || !x.start) continue; const id = x.start + "|" + x.end, o = best.get(id); if (!o || p < o.p || (p === o.p && x.filed > o.filed)) best.set(id, { ...x, p }); } });
-    const m = Q[k] = new Map(), by = new Map<string, Fact[]>(); for (const f of best.values()) { const d = gap(f.start!, f.end); if (d >= 80 && d <= 100) m.set(f.end, { v: f.val, x: false }); by.set(f.start!, [...(by.get(f.start!) ?? []), f]); }
-    if (k !== "sh") for (const a of by.values()) { a.sort((p, q) => p.end.localeCompare(q.end)); for (let i = 1; i < a.length; i++) { const d = gap(a[i - 1].end, a[i].end); if (d >= 80 && d <= 100 && !m.has(a[i].end)) m.set(a[i].end, { v: a[i].val - a[i - 1].val, x: true }); } }
-  }
-  for (const [q, v] of Q.nii) if (!Q.rev.has(q) && Q.nonii.has(q)) Q.rev.set(q, { v: v.v + Q.nonii.get(q)!.v, x: false });
-  const at = (k: string, e: string) => { const m = Q[k]; if (m.has(e)) return m.get(e)!; for (const [q, v] of m) if (Math.abs(gap(q, e)) <= 10) return v; return null; }, since = ymd(new Date(Date.now() - years * 365 * 864e5));
-  const ends = [...new Set([...Q.rev.keys(), ...Q.ni.keys()])].filter((e) => e >= since).sort().filter((e, i, a) => !i || gap(a[i - 1], e) > 10), sh = ends.map((e) => at("sh", e)?.v).filter(Boolean).pop() ?? null;
+export function pickQuarters(cf: any, years = 7, ticker = "") {
+  const g = cf?.facts?.["us-gaap"] ?? {}, from = ymd(new Date(Date.now() - (years + 1.5) * 365 * 864e5)), since = ymd(new Date(Date.now() - years * 365 * 864e5)), rev0 = revenueOf(g, ticker, from), Q: Record<string, Quarters> = { rev: rev0, ni: profitOf(g, from, rev0) };
+  for (const [k, names] of Object.entries(NAMES)) Q[k] = quartersOf(g, names, k === "eps" ? "USD/shares" : k === "sh" ? "shares" : "USD", from, k !== "sh", { like: rev0 });
+  const at = (k: string, e: string) => { const q = valueAt(Q[k], e); return q ? { v: q.val, x: q.x } : null; };
+  const ends = inTurn(joined([Q.rev, Q.ni])).filter((e) => e >= since), sh = ends.map((e) => at("sh", e)?.v).filter(Boolean).pop() ?? null;
   return ends.map((end) => {
     const v = (k: string) => at(k, end)?.v ?? null, rev = v("rev"), cogs = v("cogs"), ni = v("ni"), ocf = v("ocf"), cap = v("capex"), e = at("eps", end); let eps = e?.v ?? null;
     // figures from before a share split are brought to today's shares, when a later filing hasn't already done it
     if (eps && ni && sh) { const f = eps / (ni / sh), k = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 50].map((n) => ({ n, m: Math.abs(f / n - 1) })).sort((a, b) => a.m - b.m)[0]; if (f > 1.7 && k.m < .25) eps /= k.n; }
-    return { end, rev, gp: v("gp") ?? (rev != null && cogs != null ? rev - cogs : null), op: v("op"), ni, eps: eps == null ? null : Math.round(eps * 100) / 100, epsx: e?.x || undefined, ocf, fcf: ocf == null ? null : ocf - (cap ?? 0) };
+    const z = valueAt(Q.rev, end), b = z && yearBefore(z, Q.rev);      // the year before, counted the same way; cmp false = there is no such number
+    return { end, rev, ...(b ? b.val == null ? { cmp: false } : { revY: b.val } : {}), gp: v("gp") ?? (rev != null && cogs != null ? rev - cogs : null), op: RENT_AS_PROFIT.has(ticker) ? null : v("op"), ni, eps: eps == null ? null : Math.round(eps * 100) / 100, epsx: e?.x || undefined, ocf, fcf: ocf == null ? null : ocf - (cap ?? 0) };
   });
 }
 const facts = (sym: string, db: ReturnType<typeof createClient>) => keep("facts " + sym, 6, async () => {
   const cik = await cikOf(sym, db); if (!cik) return { v: { quarters: [], note: "no SEC number for " + sym }, good: false };
-  const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`, { headers: SEC_UA }); if (!r.ok) return { v: { quarters: [], error: "SEC HTTP " + r.status }, good: false };
-  const quarters = pickQuarters(await r.json()), per = PER[sym]; if (per) for (const q of quarters) if (q.eps != null) q.eps = Math.round(q.eps / per * 100) / 100; return { v: { ticker: sym, quarters, source: "SEC company facts" }, good: quarters.length > 0 };
+  let bad = 0; const cf = await readFacts(async (c) => { const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(c).padStart(10, "0")}.json`, { headers: SEC_UA }); if (r.ok) return await r.json(); await r.body?.cancel(); bad = r.status; return null; }, cik, sym);
+  if (!cf) return { v: { quarters: [], error: "SEC HTTP " + bad }, good: false };
+  const quarters = pickQuarters(cf, 7, sym), per = PER[sym]; if (per) for (const q of quarters) if (q.eps != null) q.eps = Math.round(q.eps / per * 100) / 100; return { v: { ticker: sym, quarters, source: "SEC company facts" }, good: quarters.length > 0 };
 });
 /* the press release is the filing's exhibit 99.1; the page builds its own plain text and tables from it */
 export function pickExhibit(index: string) { const L = [...index.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map((m) => ({ type: (m[1].match(/>\s*(EX-99[.\d]*)\s*</) || [])[1], href: (m[1].match(/href="(\/Archives\/edgar\/data\/[\w/.-]+\.html?)"/i) || [])[1] })).filter((x) => x.type && x.href); return (L.find((x) => /^EX-99\.0?1$/.test(x.type!)) ?? L[0])?.href ?? null; }

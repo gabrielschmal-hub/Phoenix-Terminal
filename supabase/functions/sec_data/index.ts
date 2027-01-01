@@ -21,6 +21,7 @@
 // Every run stamps a heartbeat (lanes sec_cik, sec_index, sec_f4, sec_fin).
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
+import { factList, finish, inTurn, lastTwelve, PROFIT, profitOf, quartersOf, readFacts, RENT_AS_PROFIT, revenueOf, valueAt, withYahoo, yearBefore, yearOn, type Fact, type Quarters } from "../_shared/quarters.ts";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const UA = { "User-Agent": Deno.env.get("SEC_IDENTITY") || "Phoenix Research gabriel@example.com", "Accept-Encoding": "gzip, deflate" };
@@ -178,11 +179,8 @@ async function modeF4(t0: number) {
 }
 
 // ---------------------------------------------------------------- fin (SEC XBRL company facts -> fin_bundle shape)
-type Fact = { start?: string; end: string; val: number; filed: string; form: string };
-const DUR = { rev: ["Revenues", "RegulatedAndUnregulatedOperatingRevenue", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "RevenuesNetOfInterestExpense"],
-  gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"],
-  nii: ["InterestIncomeExpenseNet"], nonii: ["NoninterestIncome"],          // banks: revenue = the two together
-  ni: ["NetIncomeLoss", "ProfitLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
+// The quarters themselves are read in _shared/quarters.ts; here they become the table of a stock page.
+const DUR = { gp: ["GrossProfit"], cogs: ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold"], op: ["OperatingIncomeLoss"],
   ocf: ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
   capex: ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
   da: ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization", "DepreciationAmortizationAndAccretionNet", "Depreciation"] };
@@ -190,35 +188,9 @@ const INST = { eq: ["StockholdersEquity", "StockholdersEquityIncludingPortionAtt
   ltd: ["LongTermDebt", "LongTermDebtNoncurrent"], std: ["LongTermDebtCurrent", "DebtCurrent", "ShortTermBorrowings"],
   ca: ["AssetsCurrent"], cl: ["LiabilitiesCurrent"] };
 const days = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / 864e5;
-const okForm = (f: string) => /^(10-Q|10-K|20-F|40-F|6-K)/.test(f || "");
-
-// Companies change labels over the years (Revenues -> RevenueFromContractWithCustomer...), so every listed label is
-// read and merged: for each period the earliest label in the list that has it wins, latest filing first.
-function factsOf(g: any, names: string[], unit = "USD"): Fact[] {
-  const out = new Map<string, Fact & { p: number }>();
-  names.forEach((n, p) => {
-    for (const x of (g?.[n]?.units?.[unit] ?? []) as any[]) {
-      if (!okForm(x.form) || typeof x.val !== "number") continue;
-      const k = (x.start ?? "") + "|" + x.end, o = out.get(k);
-      if (!o || p < o.p || (p === o.p && x.filed > o.filed)) out.set(k, { ...x, p });
-    }
-  });
-  return [...out.values()];
-}
-function quarterly(facts: Fact[]): Map<string, number> {          // end date -> value for that ~3-month period
-  const best = new Map<string, Fact>();                            // latest filing wins for each (start, end)
-  for (const f of facts) { if (!f.start) continue; const k = f.start + "|" + f.end, o = best.get(k); if (!o || f.filed > o.filed) best.set(k, f); }
-  const F = [...best.values()], Q = new Map<string, number>();
-  for (const f of F) { const d = days(f.start!, f.end); if (d >= 80 && d <= 100) Q.set(f.end, f.val); }
-  const byStart = new Map<string, Fact[]>(); for (const f of F) { const a = byStart.get(f.start!) ?? []; a.push(f); byStart.set(f.start!, a); }
-  for (const arr of byStart.values()) {                            // year-to-date chains: 6M - 3M, 9M - 6M, 12M - 9M
-    arr.sort((a, b) => a.end.localeCompare(b.end));
-    for (let i = 1; i < arr.length; i++) { const gap = days(arr[i - 1].end, arr[i].end); if (gap >= 80 && gap <= 100 && !Q.has(arr[i].end)) Q.set(arr[i].end, arr[i].val - arr[i - 1].val); }
-  }
-  return Q;
-}
-function instant(facts: Fact[]): Map<string, number> {
-  const best = new Map<string, Fact>(); for (const f of facts) { const o = best.get(f.end); if (!o || f.filed > o.filed) best.set(f.end, f); }
+function instant(g: any, names: string[], since: string): Map<string, number> {          // balance sheet: the first label that has the day, its latest filing
+  const best = new Map<string, Fact & { p: number }>();
+  names.forEach((n, p) => { for (const f of factList(g, n, "USD", since)) { const o = best.get(f.end); if (!o || p < o.p || (p === o.p && f.filed > o.filed)) best.set(f.end, { ...f, p }); } });
   return new Map([...best].map(([k, v]) => [k, v.val]));
 }
 const near = (m: Map<string, number>, end: string, tol = 10) => { if (m.has(end)) return m.get(end)!; for (const [k, v] of m) if (Math.abs(days(k, end)) <= tol) return v; return null; };
@@ -227,33 +199,33 @@ const r2 = (x: number | null) => x == null || !isFinite(x) ? null : Math.round(x
 const r3 = (x: number | null) => x == null || !isFinite(x) ? null : Math.round(x * 1000) / 1000;
 const pct = (a: number | null, b: number | null) => a == null || b == null || !b ? null : r1(a / b * 100);
 
-function buildFin(cf: any, price: number | null) {
-  const g = cf?.facts?.["us-gaap"] ?? cf?.facts?.["ifrs-full"] ?? {};
-  const D: Record<string, Map<string, number>> = {}, I: Record<string, Map<string, number>> = {};
-  for (const [k, n] of Object.entries(DUR)) D[k] = quarterly(factsOf(g, n));
-  for (const [k, n] of Object.entries(INST)) I[k] = instant(factsOf(g, n));
-  for (const [q, v] of D.nii) if (!D.rev.has(q) && D.nonii.has(q)) D.rev.set(q, v + D.nonii.get(q)!);
-  const ends = [...D.rev.keys()].sort().slice(-12);
-  const quarters = ends.map((q) => {
-    const rev = D.rev.get(q) ?? null, gpv = near(D.gp, q) ?? (rev != null && near(D.cogs, q) != null ? rev - near(D.cogs, q)! : null);
-    const op = near(D.op, q), ni = near(D.ni, q), ocf = near(D.ocf, q), capex = near(D.capex, q), da = near(D.da, q);
+function buildFin(cf: any, price: number | null, ticker = "") {
+  const g = cf?.facts?.["us-gaap"] ?? cf?.facts?.["ifrs-full"] ?? {}, since = ymd(new Date(Date.now() - 4.5 * 366 * 864e5));
+  const unsure: string[] = [], rev0 = revenueOf(g, ticker, since, unsure), D: Record<string, Quarters> = { rev: rev0, ni: profitOf(g, since, rev0) }, I: Record<string, Map<string, number>> = {};
+  for (const [k, n] of Object.entries(DUR)) D[k] = quartersOf(g, n, "USD", since, true, { like: rev0 });      // the other lines from the same filings as the revenue
+  for (const [k, n] of Object.entries(INST)) I[k] = instant(g, n, since);
+  const ends = inTurn(D.rev).slice(-12), at = (k: string, q: string) => valueAt(D[k], q)?.val ?? null,
+    wk = (q: string) => { const z = D.rev.get(q)!; return Math.round((z.e - z.s + 1) / 7); };                  // Costco: 12, 12, 12 and 16 weeks
+  const all = ends.map((q) => {
+    const rev = at("rev", q), cogs = at("cogs", q), gpv = at("gp", q) ?? (rev != null && cogs != null ? rev - cogs : null);
+    const op = RENT_AS_PROFIT.has(ticker) ? null : at("op", q), ni = at("ni", q), ocf = at("ocf", q), capex = at("capex", q), da = at("da", q);
     const eq = near(I.eq, q, 15), debt = (near(I.ltd, q, 15) ?? 0) + (near(I.std, q, 15) ?? 0), ca = near(I.ca, q, 15), cl = near(I.cl, q, 15);
-    const prev = ends.filter((e) => e < q).pop(), yago = ends.find((e) => Math.abs(days(e, q) - 365) <= 20);
     const fcf = ocf != null ? ocf - (capex ?? 0) : null, ebitda = op != null && da != null ? op + da : null;
-    return { q, revenue_B: r3(rev != null ? rev / 1e9 : null),
-      rev_qoq: prev && D.rev.get(prev) ? r1((rev! / D.rev.get(prev)! - 1) * 100) : null,
-      rev_yoy: yago && D.rev.get(yago) ? r1((rev! / D.rev.get(yago)! - 1) * 100) : null,
+    return { q, revenue_B: r3(rev != null ? rev / 1e9 : null), rev_qoq: null, rev_yoy: null,
       gross_margin: pct(gpv, rev), op_margin: pct(op, rev), net_margin: pct(ni, rev), net_income_B: r3(ni != null ? ni / 1e9 : null),
       ocf_B: r3(ocf != null ? ocf / 1e9 : null), fcf_B: r3(fcf != null ? fcf / 1e9 : null), fcf_margin: pct(fcf, rev),
       ebitda_B: r3(ebitda != null ? ebitda / 1e9 : null), ebitda_margin: pct(ebitda, rev),
-      roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null, current_ratio: ca && cl ? r2(ca / cl) : null };
-  }).slice(-8);
+      roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null, current_ratio: ca && cl ? r2(ca / cl) : null, ...(Math.abs(wk(q) - 13) > 1 || ends.some((e) => Math.abs(wk(e) - 13) > 1) ? { weeks: wk(q) } : {}) };
+  });
+  // growth on a year earlier from the numbers before rounding, and on the same way of counting. step: from this quarter on the company counts differently (it sold or spun off a part)
+  (all as any[]).forEach((x, i) => { const v = D.rev.get(x.q)!, p = i ? D.rev.get(ends[i - 1])! : null; x.rev_yoy = r1(yearOn(v, D.rev)); if (yearBefore(v, D.rev)?.step) x.step = true; if (p && v.s - p.e > 20 && v.s - p.e < 70) x.moved = true;      // FedEx, Ferguson: a few odd months between an old fiscal year and a new one
+    if (p && p.val && v.e - p.e <= 130 && !x.step) x.rev_qoq = r1((v.val / p.val - 1) * 100); });
+  const quarters = all.slice(-8), last = quarters.at(-1)?.q;
   // foreign filers (20-F, 40-F) count ordinary shares, not the ADRs the price is for: no market value from those
-  const sh = factsOf(cf?.facts?.dei ?? {}, ["EntityCommonStockSharesOutstanding"], "shares").filter((x) => /^10-/.test(x.form)).sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
-  const mcap = sh && price ? sh * price : null, ttm = quarters.slice(-4).reduce((s, x) => s + (x.net_income_B ?? NaN), 0);
-  return { name: cf?.entityName ?? null, mcap_B: mcap ? r2(mcap / 1e9) : null, pe: mcap && quarters.length >= 4 && ttm > 0 ? r1(mcap / 1e9 / ttm) : null,
-    shares_B: sh ? r3(sh / 1e9) : null, ttm_ni_B: quarters.length >= 4 && isFinite(ttm) ? r3(ttm) : null,
-    sector: null, industry: null, source: "SEC XBRL company facts", quarters };
+  const sh = factList(cf?.facts?.dei ?? {}, "EntityCommonStockSharesOutstanding", "shares").filter((x) => /^10-/.test(x.form)).sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
+  const mcap = sh && price ? sh * price : null, year = last ? lastTwelve(g, PROFIT, last, since) : null;
+  return finish({ name: cf?.entityName ?? null, mcap_B: mcap ? r2(mcap / 1e9) : null, pe: null, shares_B: sh ? r3(sh / 1e9) : null, ttm_ni_B: null, ttm_year: year == null ? null : r3(year / 1e9),
+    sector: null, industry: null, source: "SEC XBRL company facts", quarters, ...(unsure.some((u) => u > (quarters[0]?.q ?? "9")) ? { unsure: [...new Set(unsure)].filter((u) => u > quarters[0].q).sort() } : {}) });
 }
 
 // ---------------------------------------------------------------- yfin (Yahoo quarterly lines -> the same shape)
@@ -277,9 +249,9 @@ function buildYahoo(j: any, name: string | null, fx: number) {
   for (const [q, v] of M.oprev) if (!M.rev.has(q)) M.rev.set(q, v);
   for (const [q, v] of M.nebitda) if (!M.ebitda.has(q)) M.ebitda.set(q, v);
   const ends = [...M.rev.keys()].sort(), B = (x: number | null | undefined) => x == null ? null : r3(x * fx / 1e9);
-  const quarters = ends.map((q) => {
+  const quarters: any[] = ends.map((q) => {
     const g = (k: string) => M[k].get(q) ?? null, rev = g("rev"), ocf = g("ocf"), cap = g("capex"), fcf = ocf != null ? ocf + (cap ?? 0) : null, eq = g("eq"), debt = g("debt"), ni = g("ni");   // Yahoo's capital spending is negative
-    const prev = ends.filter((e) => e < q && days(e, q) <= 100).pop(), yago = ends.find((e) => Math.abs(days(e, q) - 365) <= 20);
+    const prev = ends.filter((e) => e < q && days(e, q) <= 130).pop(), yago = ends.find((e) => Math.abs(days(e, q) - 365) <= 20);
     return { q, revenue_B: B(rev), rev_qoq: prev && M.rev.get(prev) ? r1((rev! / M.rev.get(prev)! - 1) * 100) : null, rev_yoy: yago && M.rev.get(yago) ? r1((rev! / M.rev.get(yago)! - 1) * 100) : null,
       gross_margin: pct(g("gp"), rev), op_margin: pct(g("op"), rev), net_margin: pct(ni, rev), net_income_B: B(ni), ocf_B: B(ocf), fcf_B: B(fcf), fcf_margin: pct(fcf, rev),
       ebitda_B: B(g("ebitda")), ebitda_margin: pct(g("ebitda"), rev), roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null,
@@ -317,8 +289,8 @@ async function fxUsd(cur: string) {
 async function modeYfin(t0: number) {
   const late = ymd(new Date(Date.now() - LATE_DAYS * 864e5)), week = new Date(Date.now() - 7 * 864e5).toISOString();
   const top = new Set((await allRows<{ ticker: string }>((a, b) => SB.from("universe_meta").select("ticker").eq("tier", "top").order("ticker").range(a, b))).map((x) => x.ticker));
-  const due = (await allRows<{ ticker: string; last_q: string | null; y_checked_at: string | null }>((a, b) => SB.from("sec_fin").select("ticker,last_q,y_checked_at")
-    .or(`last_q.is.null,last_q.lt.${late}`).or(`y_checked_at.is.null,y_checked_at.lt."${week}"`).order("ticker").range(a, b)))
+  const due = (await allRows<{ ticker: string; last_q: string | null; y_checked_at: string | null; holes: string[] | null }>((a, b) => SB.from("sec_fin").select("ticker,last_q,y_checked_at,holes:f->holes").order("ticker").range(a, b)))
+    .filter((x) => (!x.last_q || x.last_q < late || x.holes) && (!x.y_checked_at || Date.parse(x.y_checked_at) < Date.parse(week)))
     .sort((a, b) => Number(top.has(b.ticker)) - Number(top.has(a.ticker)) || a.ticker.localeCompare(b.ticker));
   let done = 0, better = 0, fail = 0, stop = "", empty = "";
   for (const x of due.slice(0, YF_PER_CALL)) {
@@ -332,7 +304,10 @@ async function modeYfin(t0: number) {
       if (cur !== "USD") f.currency = cur;
       if (!lq && !empty) empty = x.ticker + " " + (j?.timeseries?.result ?? []).map((z: any) => z?.meta?.type?.[0] + ":" + (z?.[z?.meta?.type?.[0]]?.length ?? "-")).join(",").replaceAll("quarterly", "").slice(0, 300);
       const upd: any = { y_checked_at: now.toISOString() };
-      if (lq && (!x.last_q || days(x.last_q, lq) > 20)) { Object.assign(upd, { f, nq: f.quarters.length, last_q: lq, updated_at: now.toISOString() }); better++; }
+      // 1 Jan 2027: Yahoo's quarters go in beside the SEC's. Before, a later Yahoo row replaced the whole SEC row, with its own holes (Duke, AEP: June 2026)
+      const { data: row } = await SB.from("sec_fin").select("f").eq("ticker", x.ticker).maybeSingle(), sec = row?.f && row.f.source !== "Yahoo Finance" ? row.f : null;
+      const both = sec && cur === "USD" && lq ? withYahoo(sec, f.quarters) : null, put = both ?? (lq && (!x.last_q || days(x.last_q, lq) > 20) ? finish(f) : null);
+      if (put) { Object.assign(upd, { f: put, nq: put.quarters.length, last_q: put.quarters.at(-1).q, updated_at: now.toISOString() }); better++; }
       const { error } = await SB.from("sec_fin").update(upd).eq("ticker", x.ticker); if (error) throw error;
       done++;
     } catch (e) {
@@ -349,28 +324,29 @@ async function modeFin(t0: number) {
   const ck = await allRows<{ ticker: string; cik: number }>((a, b) => SB.from("sec_cik").select("ticker,cik").range(a, b));
   const top = new Set((await allRows<{ ticker: string }>((a, b) => SB.from("universe_meta").select("ticker").eq("tier", "top").range(a, b))).map((x) => x.ticker));
   const fin = new Map((await allRows<{ ticker: string; checked_at: string }>((a, b) => SB.from("sec_fin").select("ticker,checked_at").range(a, b))).map((x) => [x.ticker, x.checked_at]));
-  const weekAgo = Date.now() - 7 * 864e5, FIX_AT = Date.parse("2026-12-23T10:30:00Z");   // rows built before the last reader fix (utilities, banks) are redone
+  const weekAgo = Date.now() - 7 * 864e5, FIX_AT = Date.parse("2027-01-01T15:24:00Z");   // rows built before the last reader fix (long quarters, missing reports, banks) are redone
   const due = ck.filter((x) => !fin.get(x.ticker) || Date.parse(fin.get(x.ticker)!) < weekAgo || Date.parse(fin.get(x.ticker)!) < FIX_AT)
     .sort((a, b) => (Number(!!fin.get(a.ticker)) - Number(!!fin.get(b.ticker))) || (Number(top.has(b.ticker)) - Number(top.has(a.ticker))) || a.ticker.localeCompare(b.ticker));
   let done = 0, withQ = 0, fail = 0;
   for (const x of due.slice(0, FIN_PER_CALL)) {          // company-facts files are several MB: a few per call stays inside the worker's limits
     if (Date.now() - t0 > BUDGET - 8000) break;
     try {
-      const r = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(x.cik).padStart(10, "0")}.json`);
       const now = new Date().toISOString();
-      if (r.status === 404) { await r.body?.cancel(); await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, checked_at: now }); done++; continue; }
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const cf = await r.json();
+      const cf = await readFacts(async (cik) => { const r = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`); if (r.ok) return await r.json(); await r.body?.cancel(); if (r.status === 404) return null; throw new Error("HTTP " + r.status); }, x.cik, x.ticker);
+      if (!cf) { await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, checked_at: now }); done++; continue; }
       const { data: p } = await SB.from("prices_universe").select("last").eq("ticker", x.ticker).maybeSingle();
-      const f = buildFin(cf, p?.last ? Number(p.last) : null), nq = f.quarters.filter((q) => q.revenue_B != null).length;
-      const lq = f.quarters.at(-1)?.q ?? null, { data: old } = await SB.from("sec_fin").select("last_q,src:f->>source").eq("ticker", x.ticker).maybeSingle();
-      const keep = old?.src === "Yahoo Finance" && (!lq || (old.last_q && days(lq, old.last_q) > 20));   // Yahoo's row has a later quarter
-      const { error } = await SB.from("sec_fin").upsert(keep ? { ticker: x.ticker, cik: x.cik, checked_at: now } : { ticker: x.ticker, cik: x.cik, f: nq ? f : null, nq, last_q: lq, checked_at: now, updated_at: now });
+      const { data: old } = await SB.from("sec_fin").select("last_q,f").eq("ticker", x.ticker).maybeSingle(), yah = old?.f?.source === "Yahoo Finance";
+      let f: any = buildFin(cf, p?.last ? Number(p.last) : null, x.ticker);
+      const extra = old?.f?.currency ? [] : (old?.f?.quarters ?? []).filter((q: any) => yah || q.src === "Yahoo"); if (extra.length) f = withYahoo(f, extra, !yah) ?? f;      // what Yahoo had already filled in stays
+      const nq = f.quarters.filter((q: any) => q.revenue_B != null).length, lq = f.quarters.at(-1)?.q ?? null;
+      const keep = yah && (!lq || (old!.last_q && days(lq, old!.last_q) > 20));   // Yahoo's row has a later quarter and could not be joined
+      const { error } = await SB.from("sec_fin").upsert(keep ? { ticker: x.ticker, cik: x.cik, checked_at: now } : { ticker: x.ticker, cik: x.cik, f: nq ? f : null, nq, last_q: lq, checked_at: now, updated_at: now, ...(f.holes && !old?.f?.holes ? { y_checked_at: null } : {}) });
       if (error) throw error;
       done++; if (nq) withQ++;
     } catch (e) { fail++; if (fail > 5) break; }
   }
-  return `${done} companies read (${withQ} with quarterly data), ${fail} failed, ${Math.max(0, due.length - done)} still due`;
+  const { count: gaps } = await SB.from("sec_fin").select("ticker", { count: "exact", head: true }).not("f->holes", "is", null);
+  return `${done} companies read (${withQ} with quarterly data), ${fail} failed, ${Math.max(0, due.length - done)} still due, ${gaps ?? "?"} with a quarter missing`;
 }
 
 Deno.serve(async (req) => {
