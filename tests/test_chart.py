@@ -165,3 +165,12 @@ def test_the_averages_take_any_colour():
         assert f'lcol("{k}",C)' in CHART and f'lc("{k}")' in CHART, k
     assert 'data-mpick="${k}"' in CHART and "setLineColor(k,c)" in CHART and 'localStorage.setItem("pxt_macol"' in PAGE
     assert "/^(#[0-9a-f]{6}|ink)$/i.test(q[k])" in PAGE                             # only a colour is ever read back into the page
+
+
+def test_the_large_chart_stays_inside_the_window():
+    """1 Jan 2027, "dont let it go actually fullscreen but just on the webapp": a layer over the page on every device, never the browser's own full screen."""
+    earn = (ROOT / "web/earn.js").read_text()
+    for src in (PAGE, CHART, earn):
+        assert "requestFullscreen" not in src and "fullscreenElement" not in src
+    assert 'function fsIs(){ return $("chartBox").classList.contains("max"); }' in PAGE and "html.fsOn .modal{z-index:120}" in PAGE
+    assert 'fsEsc=fsIs()&&!$("modal").classList.contains("show")&&$("qs").hidden; },true)' in PAGE     # Esc closes a window on top of it first

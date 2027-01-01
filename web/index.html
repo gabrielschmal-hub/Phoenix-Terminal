@@ -772,7 +772,7 @@ main i.tlogo:not(h1 i.tlogo){font-size:9.5px;line-height:20px}
 .sm-stat:last-child .v{text-transform:lowercase}.sm-stat:last-child .v::first-letter{text-transform:uppercase}
 .sm-stat .d{color:var(--inkLight)!important}
 .pfacct>p.mut{margin:10px 0 4px!important}
-html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}
+html.fsOn,html.fsOn body{overflow:hidden;overscroll-behavior:none}html.fsOn .modal{z-index:120}
 .chartbox.max{z-index:95!important;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;background:var(--card)}
 @media(max-width:700px){ .sm-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:14px} .sm-stat{border-left:0!important;padding:0 8px 0 0!important} }
 /* ===== v21 · Quiet status, one-row chart toolbar, readable Mission Control ===== */
@@ -1818,7 +1818,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
         <span class="fstrade"><button class="qb buy" data-qt="BUY">Buy</button><button class="qb sell" data-qt="SELL">Sell</button></span>
         <button id="fsAnaBtn" class="mini" style="display:none">Analysis</button>
         <button class="cib" id="indBtn" aria-label="Chart settings" title="Indicators, levels and gamma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg></button>
-        <button class="cib" id="fsBtn" aria-label="Full screen and drawing tools" title="Full screen, with the drawing tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
+        <button class="cib" id="fsBtn" aria-label="Large chart and drawing tools" title="Large chart, with the drawing tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></button>
       </div>
       <div class="cread"></div>
       <div class="cbody"><div class="cdock" role="toolbar" aria-label="Drawing tools"></div><div class="cwrap" id="cwrap"></div><aside class="fsAna" id="fsAna" hidden></aside></div>
@@ -2872,13 +2872,16 @@ $("indMenu").addEventListener("change",e=>{ const k=e.target.dataset.ind; if(!k)
 /* SPY's closes for the comparison strip, from the same chart files */
 async function loadCmp(){ const tf=S.tf; if(!indState.rel||!/^1[DWM]$/.test(tf)) return; let b=[]; if(OWN()) try{ await HIST.load("SPY",tf); b=HIST.bars("SPY",tf,x=>ownToday(x,(S.wl.SPY||{}).last>0?{last:S.wl.SPY.last,quote_ts:S.wl.SPY.at}:null,false)); }catch(e){}
   if(!b.length&&tf!=="1M") b=ownSeries(await ownFile("SPY"),tf==="1W"?"weekly":"daily"); if(tf!==S.tf||!b.length) return; const by={}; for(const x of b) by[new Date(x.t).toISOString().slice(0,10)]=x.c; chart.setCompare({tf,id:tf+b.length+b[b.length-1].c,by}); }
-/* full screen: the browser's own on a computer, a fixed layer on iPhone and iPad (Safari has none for a page part) */
-function fsIs(){ return !!document.fullscreenElement||$("chartBox").classList.contains("max"); }
-function fsOff(){ if(document.fullscreenElement){ document.exitFullscreen().catch(()=>{}); return; } $("chartBox").classList.remove("max"); document.documentElement.classList.remove("fsOn"); fsState(); }
-$("fsBtn").addEventListener("click",async()=>{ const box=$("chartBox"); if(fsIs()){ fsOff(); return; } const touch=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>1;
-  try{ if(!touch&&box.requestFullscreen){ await box.requestFullscreen(); return; } }catch(e){} box.classList.add("max"); document.documentElement.classList.add("fsOn"); fsState(); });
+/* full screen: the chart over the whole page, inside the browser window, on every device. Until 1 Jan 2027 a computer used the browser's own full screen
+   (Gabriel: "dont let it go actually fullscreen but just on the webapp") */
+function fsIs(){ return $("chartBox").classList.contains("max"); }
+function fsSet(on){ $("chartBox").classList.toggle("max",on); document.documentElement.classList.toggle("fsOn",on); fsState(); }
+function fsOff(){ fsSet(false); }
+$("fsBtn").addEventListener("click",()=>fsSet(!fsIs()));
 $("fsClose").addEventListener("click",()=>fsOff());
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&$("chartBox").classList.contains("max")&&!$("modal").classList.contains("show")) fsOff(); });
+/* Esc closes what is on top first, and the large chart only when nothing is: what was open is looked up before the others react to the key */
+let fsEsc=false; document.addEventListener("keydown",e=>{ if(e.key==="Escape") fsEsc=fsIs()&&!$("modal").classList.contains("show")&&$("qs").hidden; },true);
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&fsEsc) fsOff(); });
 
 /* ================= PHOENIX (Supabase, read-only) =================
    The page may only send the four SELECT statements below, written here in code.
@@ -4075,7 +4078,6 @@ setAna(anaOpen);
 $("anaBtn").addEventListener("click",()=>setAna(!anaOpen));
 $("fsAnaBtn").addEventListener("click",()=>{ const fa=$("fsAna"); fa.hidden=!fa.hidden; $("fsAnaBtn").classList.toggle("on",!fa.hidden); renderAna(); setTimeout(()=>chart.resize(),30); });
 function fsState(){ const on=fsIs(); $("fsAnaBtn").style.display=on?"":"none"; if(!on){ $("fsAna").hidden=true; $("fsAnaBtn").classList.remove("on"); } chartUI.full(on); }
-document.addEventListener("fullscreenchange",fsState);
 document.addEventListener("input",e=>{ if(e.target.id==="mmeQ"){ S.mme.q=e.target.value; const pos=e.target.selectionStart; renderMme(); const q=$("mmeQ"); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos); }catch(x){} } } });
 document.addEventListener("change",e=>{ const k=e.target.dataset&&e.target.dataset.smf; if(k){ S.smF[k]=e.target.checked; renderSmart(); } });
 document.addEventListener("input",e=>{ if(e.target.id==="rsQ"){ S.rsQ=e.target.value; const pos=e.target.selectionStart; renderResearch(); const q=$("rsQ"); if(q){ q.focus(); try{ q.setSelectionRange(pos,pos);}catch(x){} } } });

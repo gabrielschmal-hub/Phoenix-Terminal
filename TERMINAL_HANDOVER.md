@@ -489,3 +489,7 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 
 - **One line** (Gabriel, "one line of the spot price across both chart and gex"). `priceLine` draws the chart's last price in `--ink`, dashed, from the left edge through the axis to the end of the gamma panel, in three pieces with one dash pattern. The panel used to draw its own line from `g.spot`, which could be a different price. `around` keeps the price tag on its line; the tags of near levels move.
 - **Colours** ("be able to change the colors of the MA to what we want"). Chart settings: a dot on the 20, 50, 200 and 21-day average and VWAP opens ten colours, any other (the device's picker) and "Usual colour". Choosing one shows the line. Kept per device in `pxt_macol`; `ink` is black on light, white on dark. Full screen's Indicators icons take the same colours.
+
+## 1 Jan 2027 · The large chart stays inside the browser window
+
+- Gabriel: "dont let it go actually fullscreen but just on the webapp". `#fsBtn` now puts `.max` on the chart on every device (`fsSet`), as it already did on iPhone and iPad; `requestFullscreen` is gone. The chart covers the whole page, menu included, and the browser and its tabs stay where they are. Close it with × or Esc. Esc first closes what is on top (settings, search, a window); windows now open above the large chart.
