@@ -1,0 +1,12 @@
+// the revenue and profit lines of every company as filed, so the reader can be checked offline
+import fs from "node:fs"; import { OLD_CIK, joinFacts } from "./quarters.ts";
+const L = JSON.parse(fs.readFileSync("verify/list.json")), UA = { "User-Agent": process.env.SEC_IDENTITY }, out = {}, names = {}; const nap = (ms) => new Promise((r) => setTimeout(r, ms));
+const get = async (c) => { for (let a = 0; a < 4; a++) { const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(c).padStart(10, "0")}.json`, { headers: UA }).catch(() => null); if (r?.ok) return r.json(); if (r?.status === 404) return null; await nap(3000 * (a + 1)); } return null; };
+const TAG = /^(Revenues|RevenuesNetOfInterestExpense|RegulatedAndUnregulatedOperatingRevenue|RevenueFromContractWithCustomer(Ex|In)cludingAssessedTax|SalesRevenueNet|InterestIncomeExpenseNet|NoninterestIncome|NetIncomeLoss|ProfitLoss|NetIncomeLossAvailableToCommonStockholdersBasic|OperatingLeaseLeaseIncome|OperatingLeasesIncomeStatementLeaseRevenue|InterestExpense|InterestExpenseOperating|NetIncomeLossAttributableToNoncontrollingInterest|IncomeLossFromContinuingOperations|OperatingIncomeLoss|Revenue)$/;
+const todo = Object.entries(L.cik); let next = 0;
+async function lane() { while (todo.length) { const [t, c] = todo.shift(), w = next - Date.now(); next = Math.max(Date.now(), next) + 135; if (w > 0) await nap(w);
+  let cf = await get(c); if (!cf) continue; if (OLD_CIK[t]) cf = joinFacts(cf, await get(OLD_CIK[t])); const o = out[t] = {}, N = names[t] = {};
+  for (const tax of ["us-gaap", "ifrs-full"]) for (const [n, v] of Object.entries(cf.facts?.[tax] ?? {})) for (const [u, F] of Object.entries(v.units ?? {})) { if (!/^[A-Z]{3}$/.test(u)) continue;
+    if (TAG.test(n)) { const k = F.filter((f) => f.end >= "2022-06-01" && f.start && f.form).map((f) => [f.start, f.end, f.val, f.filed, f.form]); if (k.length) o[(tax === "us-gaap" ? "" : "ifrs:") + n + (u === "USD" ? "" : ":" + u)] = k; }
+    else if (/Revenue|Sales|PremiumsEarned/.test(n)) { const q = F.filter((f) => f.start && f.end >= "2026-05-01" && (Date.parse(f.end) - Date.parse(f.start)) / 864e5 < 122).pop(); if (q) N[n] = [q.end, q.val]; } } } }
+await Promise.all(Array.from({ length: 6 }, lane)); fs.writeFileSync("verify/out/raw.json", JSON.stringify(out)); fs.writeFileSync("verify/out/names.json", JSON.stringify(names)); console.log(Object.keys(out).length);
