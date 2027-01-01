@@ -148,3 +148,13 @@ def test_the_sector_line_of_the_day_comes_back_by_itself():
     assert 'localStorage.setItem("pxt_sxday"' in HTML and "if(!S.sx.day) sxKept();" in HTML
     assert "S.sx.tries<4) setTimeout(" in HTML and "S.sx.tries&&S.sx.tries<12?20e3:" in HTML
     assert '"sectors",null,{fresh:!S.sx.P||' in HTML                                   # an empty answer isn't kept as the answer
+
+
+def test_the_stock_header_on_a_computer():
+    """1 Jan 2027, "make the numbers in the top part bigger ... the SPCX logo isnt updated and the name is not centered": name beside the middle of its logo, figures in even rows."""
+    css = HTML[HTML.index("/* iPad and computer: the name next to"):HTML.index("#gexPhSvg{display:block")]
+    assert "@media(min-width:701px)" in css and "#quote h1{display:flex;align-items:center" in css and "repeat(var(--qc,4)" in css
+    assert "--qc:${n<6?n:Math.ceil(n/2)};--qn:${n}" in HTML and 'SPCX:"spacex.com"' in HTML
+    logos = HTML[HTML.index("const LOGO_DOM={"):HTML.index("};", HTML.index("const LOGO_DOM={"))]
+    names = [a or b for a, b in re.findall(r'(?:"([A-Z.]+)"|\b([A-Z]+)):"', logos)]
+    assert len(names) == len(set(names)) > 380
