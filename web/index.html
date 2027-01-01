@@ -4391,8 +4391,12 @@ S.otSet="condor_v2"; S.otQ={};
 /* the last summary read, kept while the next one loads */
 const otRc=()=>{ const r=S.ict&&!S.ict.loading&&S.ict.recap; if(r) S.otRc=r; return S.otRc||{}; };
 /* one trade, read by its own rules */
+/* a profit above the credit or a loss above the maximum is a wrong option price (DIA, 21 to 23 Dec 2026: +$4,045 where $1,072 is the most). Such a
+   mark is left out, the last good one counts */
+const otCan=(t,v)=>!(+t.credit>0&&v>+t.credit*102+5)&&!(+t.max_loss_1>0&&v<-t.max_loss_1*1.02-5);
+function otGood(t){ const P=(t.pth||[]).filter(x=>otCan(t,x[1])), v=num(t.l_pnl); return {pth:P,l_pnl:v==null||otCan(t,v)?v:P.length?P[P.length-1][1]:null}; }
 function otRows(){ const T=S.ict&&!S.ict.loading&&!S.ict.err&&S.ict.trades; if(!T&&S.ict&&S.ict.loading&&S.otAll) return S.otAll; if(!T||!T.some(t=>t.be!=null)) return null; if(S.otSrc===T) return S.otAll; S.otSrc=T;   /* without the planned exits (a copy from before 30 Dec 2026) no result would be right */
-  return S.otAll=T.filter(t=>t.status!=="pending").map(t=>{ const L=t.legs||{}, sh=trkShorts(t.label), res=t.res||{10:t.x10,18:t.x18,25:t.x25}, d0=t.dte!=null?+t.dte:Math.round((Date.parse(t.expiry)-Date.parse(t.opened))/864e5), own=Array.isArray(t.exits)&&t.exits.length?t.exits.map(Number):[25,18,10].filter(x=>x<=d0-7), pe=own.includes(+t.be)?+t.be:own.length?Math.max(...own):null, r=pe!=null?num(res[pe]):null, done=r!=null,
+  return S.otAll=T.filter(t=>t.status!=="pending").map(t=>{ t={...t,...otGood(t)}; const L=t.legs||{}, sh=trkShorts(t.label), res=t.res||{10:t.x10,18:t.x18,25:t.x25}, d0=t.dte!=null?+t.dte:Math.round((Date.parse(t.expiry)-Date.parse(t.opened))/864e5), own=Array.isArray(t.exits)&&t.exits.length?t.exits.map(Number):[25,18,10].filter(x=>x<=d0-7), pe=own.includes(+t.be)?+t.be:own.length?Math.max(...own):null, r=pe!=null?num(res[pe]):null, done=r!=null,
       outD=(t.out&&t.out[0])||(pe!=null&&t.expiry?new Date(Date.parse(t.expiry+"T12:00:00Z")-pe*864e5).toISOString().slice(0,10):t.expiry);
     return {...t,res,own,pe,done,outD,why:t.out&&t.out[1]||null,live:!done&&t.status==="open",pnl:done?r:num(t.l_pnl),cr:+t.credit||0,ml:+t.max_loss_1||0,...(/^earn_fly/.test(t.role)&&num(L.short_put)!=null?{fly:+L.short_put,sp:+L.short_put-(+t.credit||0),sc:+L.short_call+(+t.credit||0)}:{sp:num(L.short_put)??sh.sp??null,sc:num(L.short_call)??sh.sc??null})}; }), icApply(), S.otAll; }
 /* the sold strikes, from the label of an older copy of the data that has no legs */

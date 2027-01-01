@@ -43,7 +43,7 @@ def test_a_trade_is_read_by_its_own_rules():
 
 def test_results_count_at_the_planned_exit():
     """The same choice as phoenix.py _ic_planned_exit, on every kind of trade, and a stale price is never called now."""
-    js = PART[PART.index("function otRows(){"):PART.index("function otStat(role){")]
+    js = PART[PART.index("const otCan=(t,v)=>"):PART.index("function otStat(role){")]
     run = """
 const num=v=>v==null||v===""||!isFinite(+v)?null:+v, f2=(v,d=2)=>(+v).toFixed(d), OT_KIND={}, parseTs=s=>Date.parse(s); const icApply=()=>{};
 const S={otQ:{A:{last:"100",quote_ts:new Date(Date.now()-864e5).toISOString()},B:{last:"90",quote_ts:"2026-08-27T20:00:00Z"}},ict:{trades:[
@@ -129,3 +129,12 @@ def test_the_scorecard_adds_closed_and_open():
 def test_v1_is_an_old_test_and_old_price_trades_count_nowhere():
     assert 'OT_OLD=["condor_v1",' in PART and 'condor_v1:"The first, strict condor rules. Stopped' in PART
     assert 'vd=R.filter(t=>t.status==="void").length' in PART and PART.count("otVoid(") == 2 and 'live:!done&&t.status==="open"' in PART
+
+
+def test_an_impossible_price_is_left_out():
+    """DIA, 21 Dec 2026: Phoenix marked +$4,045 on a condor that can earn $1,072 at most. The last good price counts, on the line and in the open profit."""
+    a, b = HTML.index("const otCan=(t,v)=>"), HTML.index("function otRows(){")
+    t = {"credit": 10.72, "max_loss_1": 1436.16, "l_pnl": 3870.78, "pth": [[351, -750], [354, 4045], [355, 3846], [358, 785]]}
+    run = "const num=v=>v==null||v===''?null:+v;" + HTML[a:b] + "const t=" + json.dumps(t) + ";console.log(JSON.stringify([otGood(t),otGood({...t,l_pnl:-57.36}),otGood({...t,l_pnl:null,pth:null}),otCan(t,1072),otCan(t,-1436),otCan(t,-1600)]))"
+    r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert r == [{"pth": [[351, -750], [358, 785]], "l_pnl": 785}, {"pth": [[351, -750], [358, 785]], "l_pnl": -57.36}, {"pth": [], "l_pnl": None}, True, True, False]
