@@ -19,11 +19,11 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q -r requirements.txt && sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Financials
-        run: node --experimental-strip-types --no-warnings --max-old-space-size=6000 verify/run.mjs
+        run: mkdir -p verify/out && node --experimental-strip-types --no-warnings --max-old-space-size=6000 verify/run.mjs
       - name: Funds and House
         if: always()
         run: |
-          cp verify/phoenix_new.py phoenix.py
+          mkdir -p verify/out && cp verify/phoenix_new.py phoenix.py
           cp outputs/house_ptr_seen.json outputs/congress_trades.json verify/out/
           python - <<'P' 2>&1 | tee verify/out/funds.log
           import os, phoenix as P
