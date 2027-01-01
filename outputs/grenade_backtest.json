@@ -1,0 +1,3669 @@
+{
+ "asof": "2027-01-01 09:54 UTC",
+ "days": [
+  "2026-10-27",
+  "2027-01-01",
+  55
+ ],
+ "names": 127,
+ "reports": 84,
+ "no_report_dates": [
+  "BRK.B",
+  "IBIT"
+ ],
+ "dropped": {
+  "no verified chain": 45,
+  "butterfly: no strikes fit the structure": 6,
+  "condor: no strikes fit the structure": 4,
+  "no expiry to compare": 2
+ },
+ "summary": {
+  "butterfly": {
+   "all": {
+    "next": {
+     "mid": {
+      "n": 28,
+      "won": 22,
+      "avg": 0.142,
+      "se": 0.0507,
+      "worst": -0.6573
+     },
+     "after costs": {
+      "n": 28,
+      "won": 15,
+      "avg": 0.0017,
+      "se": 0.0529,
+      "worst": -0.6902
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 23,
+      "won": 16,
+      "avg": 0.2101,
+      "se": 0.0716,
+      "worst": -0.4743
+     },
+     "after costs": {
+      "n": 23,
+      "won": 15,
+      "avg": 0.0813,
+      "se": 0.0661,
+      "worst": -0.5432
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 19,
+      "won": 11,
+      "avg": 0.1232,
+      "se": 0.1021,
+      "worst": -0.8463
+     },
+     "after costs": {
+      "n": 19,
+      "won": 9,
+      "avg": 0.0115,
+      "se": 0.0997,
+      "worst": -0.9125
+     }
+    }
+   },
+   "meets the rules": {
+    "next": {
+     "mid": {
+      "n": 4,
+      "won": 4,
+      "avg": 0.1861,
+      "se": 0.0449,
+      "worst": 0.0928
+     },
+     "after costs": {
+      "n": 4,
+      "won": 3,
+      "avg": 0.129,
+      "se": 0.0577,
+      "worst": -0.005
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 4,
+      "won": 4,
+      "avg": 0.192,
+      "se": 0.0626,
+      "worst": 0.0584
+     },
+     "after costs": {
+      "n": 4,
+      "won": 4,
+      "avg": 0.1434,
+      "se": 0.0547,
+      "worst": 0.0128
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 3,
+      "won": 3,
+      "avg": 0.4737,
+      "se": 0.1036,
+      "worst": 0.3098
+     },
+     "after costs": {
+      "n": 3,
+      "won": 3,
+      "avg": 0.4389,
+      "se": 0.1057,
+      "worst": 0.2779
+     }
+    }
+   },
+   "left out": {
+    "next": {
+     "mid": {
+      "n": 24,
+      "won": 18,
+      "avg": 0.1346,
+      "se": 0.0589,
+      "worst": -0.6573
+     },
+     "after costs": {
+      "n": 24,
+      "won": 12,
+      "avg": -0.0195,
+      "se": 0.0602,
+      "worst": -0.6902
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 19,
+      "won": 12,
+      "avg": 0.2139,
+      "se": 0.0863,
+      "worst": -0.4743
+     },
+     "after costs": {
+      "n": 19,
+      "won": 11,
+      "avg": 0.0683,
+      "se": 0.0794,
+      "worst": -0.5432
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 16,
+      "won": 8,
+      "avg": 0.0575,
+      "se": 0.113,
+      "worst": -0.8463
+     },
+     "after costs": {
+      "n": 16,
+      "won": 6,
+      "avg": -0.0686,
+      "se": 0.1057,
+      "worst": -0.9125
+     }
+    }
+   },
+   "cheap to trade": {
+    "next": {
+     "mid": {
+      "n": 15,
+      "won": 13,
+      "avg": 0.1509,
+      "se": 0.0797,
+      "worst": -0.6573
+     },
+     "after costs": {
+      "n": 15,
+      "won": 10,
+      "avg": 0.0657,
+      "se": 0.0815,
+      "worst": -0.6902
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 10,
+      "won": 8,
+      "avg": 0.1623,
+      "se": 0.1224,
+      "worst": -0.4743
+     },
+     "after costs": {
+      "n": 10,
+      "won": 8,
+      "avg": 0.1008,
+      "se": 0.1163,
+      "worst": -0.5432
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 10,
+      "won": 6,
+      "avg": 0.1836,
+      "se": 0.1328,
+      "worst": -0.6319
+     },
+     "after costs": {
+      "n": 10,
+      "won": 6,
+      "avg": 0.1346,
+      "se": 0.1335,
+      "worst": -0.645
+     }
+    }
+   },
+   "options expect more than usual": {
+    "next": {
+     "mid": {
+      "n": 9,
+      "won": 8,
+      "avg": 0.1432,
+      "se": 0.0843,
+      "worst": -0.4503
+     },
+     "after costs": {
+      "n": 9,
+      "won": 5,
+      "avg": 0.0206,
+      "se": 0.0807,
+      "worst": -0.5439
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 9,
+      "won": 7,
+      "avg": 0.2202,
+      "se": 0.1082,
+      "worst": -0.3156
+     },
+     "after costs": {
+      "n": 9,
+      "won": 7,
+      "avg": 0.0994,
+      "se": 0.0937,
+      "worst": -0.4287
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 7,
+      "won": 5,
+      "avg": 0.1598,
+      "se": 0.2036,
+      "worst": -0.8463
+     },
+     "after costs": {
+      "n": 7,
+      "won": 5,
+      "avg": 0.0585,
+      "se": 0.2026,
+      "worst": -0.9125
+     }
+    }
+   },
+   "options expect less than usual": {
+    "next": {
+     "mid": {
+      "n": 19,
+      "won": 14,
+      "avg": 0.1414,
+      "se": 0.0648,
+      "worst": -0.6573
+     },
+     "after costs": {
+      "n": 19,
+      "won": 10,
+      "avg": -0.0073,
+      "se": 0.0694,
+      "worst": -0.6902
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 14,
+      "won": 9,
+      "avg": 0.2036,
+      "se": 0.0981,
+      "worst": -0.4743
+     },
+     "after costs": {
+      "n": 14,
+      "won": 8,
+      "avg": 0.0697,
+      "se": 0.093,
+      "worst": -0.5432
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 12,
+      "won": 6,
+      "avg": 0.1019,
+      "se": 0.1171,
+      "worst": -0.6319
+     },
+     "after costs": {
+      "n": 12,
+      "won": 4,
+      "avg": -0.0158,
+      "se": 0.1118,
+      "worst": -0.645
+     }
+    }
+   }
+  },
+  "condor": {
+   "all": {
+    "next": {
+     "mid": {
+      "n": 30,
+      "won": 24,
+      "avg": 0.1277,
+      "se": 0.0404,
+      "worst": -0.586
+     },
+     "after costs": {
+      "n": 30,
+      "won": 16,
+      "avg": -0.0259,
+      "se": 0.0482,
+      "worst": -0.6171
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 25,
+      "won": 20,
+      "avg": 0.1858,
+      "se": 0.0527,
+      "worst": -0.4299
+     },
+     "after costs": {
+      "n": 25,
+      "won": 15,
+      "avg": 0.0481,
+      "se": 0.0525,
+      "worst": -0.4964
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 20,
+      "won": 14,
+      "avg": 0.0993,
+      "se": 0.0824,
+      "worst": -0.9599
+     },
+     "after costs": {
+      "n": 20,
+      "won": 11,
+      "avg": -0.0193,
+      "se": 0.0822,
+      "worst": -1.0517
+     }
+    }
+   },
+   "meets the rules": {
+    "next": {
+     "mid": {
+      "n": 5,
+      "won": 5,
+      "avg": 0.141,
+      "se": 0.0319,
+      "worst": 0.0591
+     },
+     "after costs": {
+      "n": 5,
+      "won": 4,
+      "avg": 0.0927,
+      "se": 0.0419,
+      "worst": -0.0204
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 5,
+      "won": 5,
+      "avg": 0.1865,
+      "se": 0.0441,
+      "worst": 0.0205
+     },
+     "after costs": {
+      "n": 5,
+      "won": 4,
+      "avg": 0.1431,
+      "se": 0.0409,
+      "worst": -0.0104
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 4,
+      "won": 4,
+      "avg": 0.3123,
+      "se": 0.0314,
+      "worst": 0.2519
+     },
+     "after costs": {
+      "n": 4,
+      "won": 4,
+      "avg": 0.2726,
+      "se": 0.0293,
+      "worst": 0.2278
+     }
+    }
+   },
+   "left out": {
+    "next": {
+     "mid": {
+      "n": 25,
+      "won": 19,
+      "avg": 0.125,
+      "se": 0.0483,
+      "worst": -0.586
+     },
+     "after costs": {
+      "n": 25,
+      "won": 12,
+      "avg": -0.0497,
+      "se": 0.0562,
+      "worst": -0.6171
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 20,
+      "won": 15,
+      "avg": 0.1857,
+      "se": 0.0654,
+      "worst": -0.4299
+     },
+     "after costs": {
+      "n": 20,
+      "won": 11,
+      "avg": 0.0243,
+      "se": 0.0642,
+      "worst": -0.4964
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 16,
+      "won": 10,
+      "avg": 0.046,
+      "se": 0.0988,
+      "worst": -0.9599
+     },
+     "after costs": {
+      "n": 16,
+      "won": 7,
+      "avg": -0.0922,
+      "se": 0.0942,
+      "worst": -1.0517
+     }
+    }
+   },
+   "cheap to trade": {
+    "next": {
+     "mid": {
+      "n": 17,
+      "won": 15,
+      "avg": 0.1304,
+      "se": 0.0618,
+      "worst": -0.586
+     },
+     "after costs": {
+      "n": 17,
+      "won": 12,
+      "avg": 0.0527,
+      "se": 0.0626,
+      "worst": -0.6171
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 12,
+      "won": 10,
+      "avg": 0.1793,
+      "se": 0.0856,
+      "worst": -0.4299
+     },
+     "after costs": {
+      "n": 12,
+      "won": 9,
+      "avg": 0.1181,
+      "se": 0.0825,
+      "worst": -0.4964
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 11,
+      "won": 8,
+      "avg": 0.1697,
+      "se": 0.0956,
+      "worst": -0.5198
+     },
+     "after costs": {
+      "n": 11,
+      "won": 8,
+      "avg": 0.1251,
+      "se": 0.0936,
+      "worst": -0.5403
+     }
+    }
+   },
+   "options expect more than usual": {
+    "next": {
+     "mid": {
+      "n": 10,
+      "won": 9,
+      "avg": 0.1389,
+      "se": 0.0568,
+      "worst": -0.1316
+     },
+     "after costs": {
+      "n": 10,
+      "won": 5,
+      "avg": 0.0064,
+      "se": 0.0553,
+      "worst": -0.2487
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 10,
+      "won": 9,
+      "avg": 0.1724,
+      "se": 0.0705,
+      "worst": -0.2026
+     },
+     "after costs": {
+      "n": 10,
+      "won": 6,
+      "avg": 0.0477,
+      "se": 0.0687,
+      "worst": -0.3711
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 8,
+      "won": 7,
+      "avg": 0.0861,
+      "se": 0.1538,
+      "worst": -0.9599
+     },
+     "after costs": {
+      "n": 8,
+      "won": 6,
+      "avg": -0.01,
+      "se": 0.161,
+      "worst": -1.0517
+     }
+    }
+   },
+   "options expect less than usual": {
+    "next": {
+     "mid": {
+      "n": 20,
+      "won": 15,
+      "avg": 0.1221,
+      "se": 0.0546,
+      "worst": -0.586
+     },
+     "after costs": {
+      "n": 20,
+      "won": 11,
+      "avg": -0.0421,
+      "se": 0.0674,
+      "worst": -0.6171
+     }
+    },
+    "week": {
+     "mid": {
+      "n": 15,
+      "won": 11,
+      "avg": 0.1948,
+      "se": 0.076,
+      "worst": -0.4299
+     },
+     "after costs": {
+      "n": 15,
+      "won": 9,
+      "avg": 0.0484,
+      "se": 0.0766,
+      "worst": -0.4964
+     }
+    },
+    "two_weeks": {
+     "mid": {
+      "n": 12,
+      "won": 7,
+      "avg": 0.1081,
+      "se": 0.0975,
+      "worst": -0.5198
+     },
+     "after costs": {
+      "n": 12,
+      "won": 5,
+      "avg": -0.0254,
+      "se": 0.0919,
+      "worst": -0.5403
+     }
+    }
+   }
+  }
+ },
+ "note": "results as a share of the risk per contract",
+ "trades": [
+  {
+   "expiry": "2026-11-20",
+   "dte": 23,
+   "legs": {
+    "long_put": 280.0,
+    "short_put": 320.0,
+    "short_call": 320.0,
+    "long_call": 360.0
+   },
+   "width": 40.0,
+   "credit": 21.76,
+   "credit_mid": 22.33,
+   "max_loss_1": 1832.36,
+   "fees_1": 8.36,
+   "cost": 0.0671,
+   "spot": 321.14,
+   "iv": 0.3974,
+   "be": [
+    298.24,
+    341.76
+   ],
+   "shape": "butterfly",
+   "ticker": "GOOG",
+   "report": "2026-10-28",
+   "hour": "amc",
+   "react": "2026-10-29",
+   "opened": "2026-10-28",
+   "move": 0.0625,
+   "usual": 0.0534,
+   "past_reports": 12,
+   "left_out": "options expect 5.0% and the name usually moves 5.3%",
+   "res": {
+    "next": {
+     "d": "2026-10-30",
+     "spot": 276.46,
+     "net": -0.6902,
+     "mid": -0.6573
+    },
+    "week": {
+     "d": "2026-11-06",
+     "spot": 283.25,
+     "net": -0.5432,
+     "mid": -0.4743
+    },
+    "two_weeks": {
+     "d": "2026-11-13",
+     "spot": 291.77,
+     "net": -0.3122,
+     "mid": -0.2612
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 23,
+   "legs": {
+    "long_put": 280.0,
+    "short_put": 300.0,
+    "short_call": 340.0,
+    "long_call": 360.0
+   },
+   "width": 20.0,
+   "credit": 6.81,
+   "credit_mid": 7.09,
+   "max_loss_1": 1327.36,
+   "fees_1": 8.36,
+   "cost": 0.0474,
+   "spot": 321.14,
+   "iv": 0.4025,
+   "be": [
+    293.19,
+    346.81
+   ],
+   "shape": "condor",
+   "ticker": "GOOG",
+   "report": "2026-10-28",
+   "hour": "amc",
+   "react": "2026-10-29",
+   "opened": "2026-10-28",
+   "move": 0.0625,
+   "usual": 0.0534,
+   "past_reports": 12,
+   "left_out": "options expect 5.0% and the name usually moves 5.3%",
+   "res": {
+    "next": {
+     "d": "2026-10-30",
+     "spot": 276.46,
+     "net": -0.6171,
+     "mid": -0.586
+    },
+    "week": {
+     "d": "2026-11-06",
+     "spot": 283.25,
+     "net": -0.4964,
+     "mid": -0.4299
+    },
+    "two_weeks": {
+     "d": "2026-11-13",
+     "spot": 291.77,
+     "net": -0.1752,
+     "mid": -0.1429
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 23,
+   "legs": {
+    "long_put": 475.0,
+    "short_put": 530.0,
+    "short_call": 530.0,
+    "long_call": 585.0
+   },
+   "width": 55.0,
+   "credit": 31.6,
+   "credit_mid": 32.04,
+   "max_loss_1": 2348.36,
+   "fees_1": 8.36,
+   "cost": 0.0404,
+   "spot": 530.7,
+   "iv": 0.3462,
+   "be": [
+    498.4,
+    561.6
+   ],
+   "shape": "butterfly",
+   "ticker": "MSFT",
+   "report": "2026-10-28",
+   "hour": "amc",
+   "react": "2026-10-29",
+   "opened": "2026-10-28",
+   "move": 0.0499,
+   "usual": 0.054,
+   "past_reports": 12,
+   "left_out": "options expect 4.0% and the name usually moves 5.4%",
+   "res": {
+    "next": {
+     "d": "2026-10-30",
+     "spot": 522.07,
+     "net": 0.2059,
+     "mid": 0.2483
+    },
+    "week": {
+     "d": "2026-11-06",
+     "spot": 528.11,
+     "net": 0.1256,
+     "mid": 0.1858
+    },
+    "two_weeks": {
+     "d": "2026-11-13",
+     "spot": 524.82,
+     "net": 0.589,
+     "mid": 0.6337
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 23,
+   "legs": {
+    "long_put": 480.0,
+    "short_put": 505.0,
+    "short_call": 555.0,
+    "long_call": 580.0
+   },
+   "width": 25.0,
+   "credit": 10.2,
+   "credit_mid": 10.6,
+   "max_loss_1": 1488.36,
+   "fees_1": 8.36,
+   "cost": 0.0594,
+   "spot": 530.7,
+   "iv": 0.3445,
+   "be": [
+    494.8,
+    565.2
+   ],
+   "shape": "condor",
+   "ticker": "MSFT",
+   "report": "2026-10-28",
+   "hour": "amc",
+   "react": "2026-10-29",
+   "opened": "2026-10-28",
+   "move": 0.0499,
+   "usual": 0.054,
+   "past_reports": 12,
+   "left_out": "options expect 4.0% and the name usually moves 5.4%",
+   "res": {
+    "next": {
+     "d": "2026-10-30",
+     "spot": 522.07,
+     "net": 0.1548,
+     "mid": 0.2073
+    },
+    "week": {
+     "d": "2026-11-06",
+     "spot": 528.11,
+     "net": 0.1177,
+     "mid": 0.2007
+    },
+    "two_weeks": {
+     "d": "2026-11-13",
+     "spot": 524.82,
+     "net": 0.4798,
+     "mid": 0.5347
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 210.0,
+    "short_put": 252.5,
+    "short_call": 252.5,
+    "long_call": 295.0
+   },
+   "width": 42.5,
+   "credit": 22.06,
+   "credit_mid": 22.31,
+   "max_loss_1": 2052.36,
+   "fees_1": 8.36,
+   "cost": 0.0277,
+   "spot": 252.25,
+   "iv": 0.4914,
+   "be": [
+    230.44,
+    274.56
+   ],
+   "shape": "butterfly",
+   "ticker": "AMZN",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.0844,
+   "usual": 0.057,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-10-31",
+     "spot": 240.8,
+     "net": 0.184,
+     "mid": 0.2392
+    },
+    "week": {
+     "d": "2026-11-07",
+     "spot": 259.9,
+     "net": 0.2298,
+     "mid": 0.2769
+    },
+    "two_weeks": {
+     "d": "2026-11-14",
+     "spot": 264.35,
+     "net": 0.2779,
+     "mid": 0.3098
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 210.0,
+    "short_put": 230.0,
+    "short_call": 272.5,
+    "long_call": 295.0
+   },
+   "width": 22.5,
+   "credit": 6.51,
+   "credit_mid": 6.7,
+   "max_loss_1": 1607.36,
+   "fees_1": 8.36,
+   "cost": 0.0292,
+   "spot": 252.25,
+   "iv": 0.4938,
+   "be": [
+    223.49,
+    279.01
+   ],
+   "shape": "condor",
+   "ticker": "AMZN",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.0844,
+   "usual": 0.057,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-10-31",
+     "spot": 240.8,
+     "net": 0.1894,
+     "mid": 0.2136
+    },
+    "week": {
+     "d": "2026-11-07",
+     "spot": 259.9,
+     "net": 0.1979,
+     "mid": 0.2234
+    },
+    "two_weeks": {
+     "d": "2026-11-14",
+     "spot": 264.35,
+     "net": 0.2278,
+     "mid": 0.2519
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 24,
+   "legs": {
+    "long_put": 80.0,
+    "short_put": 96.0,
+    "short_call": 96.0,
+    "long_call": 114.0
+   },
+   "width": 18.0,
+   "credit": 10.61,
+   "credit_mid": 10.66,
+   "max_loss_1": 747.36,
+   "fees_1": 8.36,
+   "cost": 0.0246,
+   "spot": 95.75,
+   "iv": 0.6993,
+   "be": [
+    85.39,
+    106.61
+   ],
+   "shape": "butterfly",
+   "ticker": "HOOD",
+   "report": "2026-10-27",
+   "hour": "amc",
+   "react": "2026-10-28",
+   "opened": "2026-10-27",
+   "move": 0.0948,
+   "usual": 0.0911,
+   "past_reports": 12,
+   "left_out": "options expect 7.6% and the name usually moves 9.1%",
+   "res": {
+    "next": {
+     "d": "2026-10-29",
+     "spot": 89.71,
+     "net": -0.251,
+     "mid": 0.1887
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 24,
+   "legs": {
+    "long_put": 75.0,
+    "short_put": 85.0,
+    "short_call": 105.0,
+    "long_call": 114.0
+   },
+   "width": 10.0,
+   "credit": 3.59,
+   "credit_mid": 3.62,
+   "max_loss_1": 649.36,
+   "fees_1": 8.36,
+   "cost": 0.0229,
+   "spot": 95.75,
+   "iv": 0.7036,
+   "be": [
+    81.41,
+    108.59
+   ],
+   "shape": "condor",
+   "ticker": "HOOD",
+   "report": "2026-10-27",
+   "hour": "amc",
+   "react": "2026-10-28",
+   "opened": "2026-10-27",
+   "move": 0.0948,
+   "usual": 0.0911,
+   "past_reports": 12,
+   "left_out": "options expect 7.6% and the name usually moves 9.1%",
+   "res": {
+    "next": {
+     "d": "2026-10-29",
+     "spot": 89.71,
+     "net": -0.19,
+     "mid": 0.1912
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 18,
+   "legs": {
+    "long_put": 380.0,
+    "short_put": 440.0,
+    "short_call": 440.0,
+    "long_call": 500.0
+   },
+   "width": 60.0,
+   "credit": 37.8,
+   "credit_mid": 39.5,
+   "max_loss_1": 2228.36,
+   "fees_1": 8.36,
+   "cost": 0.1563,
+   "spot": 444.7,
+   "iv": 0.5944,
+   "be": [
+    402.2,
+    477.8
+   ],
+   "shape": "butterfly",
+   "ticker": "MPC",
+   "report": "2026-11-03",
+   "hour": "bmo",
+   "react": "2026-11-03",
+   "opened": "2026-11-02",
+   "move": 0.064,
+   "usual": 0.0437,
+   "past_reports": 12,
+   "left_out": "costs are 16% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-04",
+     "spot": 427.34,
+     "net": -0.0548,
+     "mid": 0.1256
+    },
+    "week": {
+     "d": "2026-11-11",
+     "spot": 397.25,
+     "net": -0.1816,
+     "mid": -0.0549
+    },
+    "two_weeks": {
+     "d": "2026-11-18",
+     "spot": 371.49,
+     "net": -0.9125,
+     "mid": -0.8463
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 18,
+   "legs": {
+    "long_put": 390.0,
+    "short_put": 420.0,
+    "short_call": 470.0,
+    "long_call": 500.0
+   },
+   "width": 30.0,
+   "credit": 14.6,
+   "credit_mid": 16.3,
+   "max_loss_1": 1548.36,
+   "fees_1": 8.36,
+   "cost": 0.225,
+   "spot": 444.7,
+   "iv": 0.5905,
+   "be": [
+    405.4,
+    484.6
+   ],
+   "shape": "condor",
+   "ticker": "MPC",
+   "report": "2026-11-03",
+   "hour": "bmo",
+   "react": "2026-11-03",
+   "opened": "2026-11-02",
+   "move": 0.064,
+   "usual": 0.0437,
+   "past_reports": 12,
+   "left_out": "costs are 22% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-04",
+     "spot": 427.34,
+     "net": -0.1402,
+     "mid": 0.0931
+    },
+    "week": {
+     "d": "2026-11-11",
+     "spot": 397.25,
+     "net": -0.3711,
+     "mid": -0.2026
+    },
+    "two_weeks": {
+     "d": "2026-11-18",
+     "spot": 371.49,
+     "net": -1.0517,
+     "mid": -0.9599
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 390.0,
+    "short_put": 480.0,
+    "short_call": 480.0,
+    "long_call": 570.0
+   },
+   "width": 90.0,
+   "credit": 50.7,
+   "credit_mid": 51.6,
+   "max_loss_1": 3938.36,
+   "fees_1": 8.36,
+   "cost": 0.0478,
+   "spot": 483.39,
+   "iv": 0.7413,
+   "be": [
+    429.3,
+    530.7
+   ],
+   "shape": "butterfly",
+   "ticker": "AMD",
+   "report": "2026-11-03",
+   "hour": "amc",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0939,
+   "usual": 0.08,
+   "past_reports": 12,
+   "left_out": "options expect 7.5% and the name usually moves 8.0%",
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 432.0,
+     "net": -0.3692,
+     "mid": -0.303
+    },
+    "week": {
+     "d": "2026-11-12",
+     "spot": 576.15,
+     "net": -0.3535,
+     "mid": -0.3105
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 536.99,
+     "net": -0.0572,
+     "mid": -0.0034
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 390.0,
+    "short_put": 440.0,
+    "short_call": 530.0,
+    "long_call": 575.0
+   },
+   "width": 50.0,
+   "credit": 17.51,
+   "credit_mid": 18.23,
+   "max_loss_1": 3257.36,
+   "fees_1": 8.36,
+   "cost": 0.0463,
+   "spot": 483.39,
+   "iv": 0.7459,
+   "be": [
+    422.49,
+    547.51
+   ],
+   "shape": "condor",
+   "ticker": "AMD",
+   "report": "2026-11-03",
+   "hour": "amc",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0939,
+   "usual": 0.08,
+   "past_reports": 12,
+   "left_out": "options expect 7.5% and the name usually moves 8.0%",
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 432.0,
+     "net": -0.3849,
+     "mid": -0.3148
+    },
+    "week": {
+     "d": "2026-11-12",
+     "spot": 576.15,
+     "net": -0.2009,
+     "mid": -0.1605
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 536.99,
+     "net": 0.0901,
+     "mid": 0.1256
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 240.0,
+    "short_put": 260.0,
+    "short_call": 260.0,
+    "long_call": 280.0
+   },
+   "width": 20.0,
+   "credit": 10.75,
+   "credit_mid": 11.24,
+   "max_loss_1": 933.36,
+   "fees_1": 8.36,
+   "cost": 0.115,
+   "spot": 262.5,
+   "iv": 0.2843,
+   "be": [
+    249.25,
+    270.75
+   ],
+   "shape": "butterfly",
+   "ticker": "MCD",
+   "report": "2026-11-04",
+   "hour": "bmo",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0369,
+   "usual": 0.0215,
+   "past_reports": 12,
+   "left_out": "costs are 12% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-05",
+     "spot": 278.04,
+     "net": -0.5439,
+     "mid": -0.4503
+    },
+    "week": {
+     "d": "2026-11-12",
+     "spot": 275.01,
+     "net": -0.4287,
+     "mid": -0.3156
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 272.8,
+     "net": -0.4222,
+     "mid": -0.3122
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-04",
+   "dte": 31,
+   "legs": {
+    "long_put": 240.0,
+    "short_put": 250.0,
+    "short_call": 280.0,
+    "long_call": 290.0
+   },
+   "width": 10.0,
+   "credit": 2.62,
+   "credit_mid": 2.97,
+   "max_loss_1": 746.36,
+   "fees_1": 8.36,
+   "cost": 0.1036,
+   "spot": 262.5,
+   "iv": 0.2497,
+   "be": [
+    247.38,
+    282.62
+   ],
+   "shape": "condor",
+   "ticker": "MCD",
+   "report": "2026-11-04",
+   "hour": "bmo",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0369,
+   "usual": 0.0215,
+   "past_reports": 12,
+   "left_out": "costs are 10% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-05",
+     "spot": 278.04,
+     "net": -0.2487,
+     "mid": -0.1316
+    },
+    "week": {
+     "d": "2026-11-12",
+     "spot": 275.01,
+     "net": -0.0755,
+     "mid": 0.0626
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 272.8,
+     "net": 0.0344,
+     "mid": 0.1351
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-27",
+   "dte": 24,
+   "legs": {
+    "long_put": 56.0,
+    "short_put": 67.0,
+    "short_call": 67.0,
+    "long_call": 78.0
+   },
+   "width": 11.0,
+   "credit": 5.18,
+   "credit_mid": 5.54,
+   "max_loss_1": 590.36,
+   "fees_1": 8.36,
+   "cost": 0.1336,
+   "spot": 66.69,
+   "iv": 0.4607,
+   "be": [
+    61.82,
+    72.18
+   ],
+   "shape": "butterfly",
+   "ticker": "UBER",
+   "report": "2026-11-04",
+   "hour": "bmo",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0799,
+   "usual": 0.0535,
+   "past_reports": 12,
+   "left_out": "costs are 13% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-05",
+     "spot": 67.98,
+     "net": -0.0074,
+     "mid": 0.1117
+    },
+    "week": {
+     "d": "2026-11-13",
+     "spot": 69.42,
+     "net": 0.1722,
+     "mid": 0.304
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 69.17,
+     "net": 0.2319,
+     "mid": 0.4038
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 55.0,
+    "short_put": 61.0,
+    "short_call": 72.0,
+    "long_call": 77.5
+   },
+   "width": 6.0,
+   "credit": 1.31,
+   "credit_mid": 1.42,
+   "max_loss_1": 477.36,
+   "fees_1": 8.36,
+   "cost": 0.0667,
+   "spot": 66.69,
+   "iv": 0.5113,
+   "be": [
+    59.69,
+    73.31
+   ],
+   "shape": "condor",
+   "ticker": "UBER",
+   "report": "2026-11-04",
+   "hour": "bmo",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.0799,
+   "usual": 0.0535,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-05",
+     "spot": 67.98,
+     "net": 0.0139,
+     "mid": 0.0742
+    },
+    "week": {
+     "d": "2026-11-13",
+     "spot": 69.42,
+     "net": 0.1684,
+     "mid": 0.2238
+    },
+    "two_weeks": {
+     "d": "2026-11-19",
+     "spot": 69.17,
+     "net": 0.2297,
+     "mid": 0.2882
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 75.0,
+    "short_put": 92.0,
+    "short_call": 92.0,
+    "long_call": 110.0
+   },
+   "width": 18.0,
+   "credit": 10.07,
+   "credit_mid": 10.33,
+   "max_loss_1": 801.36,
+   "fees_1": 8.36,
+   "cost": 0.0741,
+   "spot": 91.73,
+   "iv": 0.6955,
+   "be": [
+    81.93,
+    102.07
+   ],
+   "shape": "butterfly",
+   "ticker": "INTC",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.094,
+   "usual": 0.0922,
+   "past_reports": 12,
+   "left_out": "options expect 7.5% and the name usually moves 9.2%",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 75.0,
+    "short_put": 83.0,
+    "short_call": 100.0,
+    "long_call": 110.0
+   },
+   "width": 10.0,
+   "credit": 3.58,
+   "credit_mid": 3.76,
+   "max_loss_1": 650.36,
+   "fees_1": 8.36,
+   "cost": 0.0682,
+   "spot": 91.73,
+   "iv": 0.6912,
+   "be": [
+    79.42,
+    103.58
+   ],
+   "shape": "condor",
+   "ticker": "INTC",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.094,
+   "usual": 0.0922,
+   "past_reports": 12,
+   "left_out": "options expect 7.5% and the name usually moves 9.2%",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 1110.0,
+    "short_put": 1350.0,
+    "short_call": 1350.0,
+    "long_call": 1590.0
+   },
+   "width": 240.0,
+   "credit": 153.15,
+   "credit_mid": 156.5,
+   "max_loss_1": 8693.36,
+   "fees_1": 8.36,
+   "cost": 0.078,
+   "spot": 1355.0,
+   "iv": 0.7597,
+   "be": [
+    1196.85,
+    1503.15
+   ],
+   "shape": "butterfly",
+   "ticker": "SNDK",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.0891,
+   "usual": 0.0777,
+   "past_reports": 6,
+   "left_out": "options expect 7.1% and the name usually moves 7.8%",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 22,
+   "legs": {
+    "long_put": 1110.0,
+    "short_put": 1230.0,
+    "short_call": 1480.0,
+    "long_call": 1600.0
+   },
+   "width": 120.0,
+   "credit": 54.47,
+   "credit_mid": 56.25,
+   "max_loss_1": 6561.36,
+   "fees_1": 8.36,
+   "cost": 0.0554,
+   "spot": 1355.0,
+   "iv": 0.7644,
+   "be": [
+    1175.53,
+    1534.47
+   ],
+   "shape": "condor",
+   "ticker": "SNDK",
+   "report": "2026-10-29",
+   "hour": "amc",
+   "react": "2026-10-30",
+   "opened": "2026-10-29",
+   "move": 0.0891,
+   "usual": 0.0777,
+   "past_reports": 6,
+   "left_out": "options expect 7.1% and the name usually moves 7.8%",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 18,
+   "legs": {
+    "long_put": 125.0,
+    "short_put": 160.0,
+    "short_call": 160.0,
+    "long_call": 195.0
+   },
+   "width": 35.0,
+   "credit": 20.0,
+   "credit_mid": 21.25,
+   "max_loss_1": 1508.36,
+   "fees_1": 8.36,
+   "cost": 0.1706,
+   "spot": 159.08,
+   "iv": 0.847,
+   "be": [
+    140.0,
+    180.0
+   ],
+   "shape": "butterfly",
+   "ticker": "SHOP",
+   "report": "2026-11-03",
+   "hour": "bmo",
+   "react": "2026-11-03",
+   "opened": "2026-11-02",
+   "move": 0.1125,
+   "usual": 0.1375,
+   "past_reports": 12,
+   "left_out": "costs are 17% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 145.5,
+     "net": 0.0183,
+     "mid": 0.2582
+    },
+    "week": {
+     "d": "2026-11-11",
+     "spot": 149.08,
+     "net": 0.3982,
+     "mid": 0.5724
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 18,
+   "legs": {
+    "long_put": 120.0,
+    "short_put": 140.0,
+    "short_call": 177.5,
+    "long_call": 195.0
+   },
+   "width": 20.0,
+   "credit": 6.58,
+   "credit_mid": 7.82,
+   "max_loss_1": 1350.36,
+   "fees_1": 8.36,
+   "cost": 0.1906,
+   "spot": 159.08,
+   "iv": 0.8681,
+   "be": [
+    133.42,
+    184.08
+   ],
+   "shape": "condor",
+   "ticker": "SHOP",
+   "report": "2026-11-03",
+   "hour": "bmo",
+   "react": "2026-11-03",
+   "opened": "2026-11-02",
+   "move": 0.1125,
+   "usual": 0.1375,
+   "past_reports": 12,
+   "left_out": "costs are 19% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 145.5,
+     "net": 0.0603,
+     "mid": 0.282
+    },
+    "week": {
+     "d": "2026-11-11",
+     "spot": 149.08,
+     "net": 0.3524,
+     "mid": 0.5094
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 155.0,
+    "short_put": 230.0,
+    "short_call": 230.0,
+    "long_call": 305.0
+   },
+   "width": 75.0,
+   "credit": 35.86,
+   "credit_mid": 38.31,
+   "max_loss_1": 3922.36,
+   "fees_1": 8.36,
+   "cost": 0.1274,
+   "spot": 233.29,
+   "iv": 1.1368,
+   "be": [
+    194.14,
+    265.86
+   ],
+   "shape": "butterfly",
+   "ticker": "ALAB",
+   "report": "2026-11-03",
+   "hour": "amc",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.1628,
+   "usual": 0.1368,
+   "past_reports": 10,
+   "left_out": "costs are 13% of the risk (at most 10%)",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 17,
+   "legs": {
+    "long_put": 155.0,
+    "short_put": 195.0,
+    "short_call": 270.0,
+    "long_call": 307.5
+   },
+   "width": 40.0,
+   "credit": 5.5,
+   "credit_mid": 9.61,
+   "max_loss_1": 3458.36,
+   "fees_1": 8.36,
+   "cost": 0.2397,
+   "spot": 233.29,
+   "iv": 1.1132,
+   "be": [
+    189.5,
+    275.5
+   ],
+   "shape": "condor",
+   "ticker": "ALAB",
+   "report": "2026-11-03",
+   "hour": "amc",
+   "react": "2026-11-04",
+   "opened": "2026-11-03",
+   "move": 0.1628,
+   "usual": 0.1368,
+   "past_reports": 10,
+   "left_out": "costs are 24% of the risk (at most 10%)",
+   "res": {}
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 16,
+   "legs": {
+    "long_put": 160.0,
+    "short_put": 210.0,
+    "short_call": 210.0,
+    "long_call": 257.5
+   },
+   "width": 50.0,
+   "credit": 27.76,
+   "credit_mid": 27.88,
+   "max_loss_1": 2232.36,
+   "fees_1": 8.36,
+   "cost": 0.0143,
+   "spot": 209.5,
+   "iv": 0.9044,
+   "be": [
+    182.24,
+    237.76
+   ],
+   "shape": "butterfly",
+   "ticker": "ARM",
+   "report": "2026-11-04",
+   "hour": "amc",
+   "react": "2026-11-05",
+   "opened": "2026-11-04",
+   "move": 0.1138,
+   "usual": 0.1002,
+   "past_reports": 12,
+   "left_out": "options expect 9.1% and the name usually moves 10.0%",
+   "res": {
+    "next": {
+     "d": "2026-11-11",
+     "spot": 205.06,
+     "net": 0.3174,
+     "mid": 0.3422
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 16,
+   "legs": {
+    "long_put": 160.0,
+    "short_put": 185.0,
+    "short_call": 232.5,
+    "long_call": 257.5
+   },
+   "width": 25.0,
+   "credit": 9.17,
+   "credit_mid": 9.3,
+   "max_loss_1": 1591.36,
+   "fees_1": 8.36,
+   "cost": 0.0216,
+   "spot": 209.5,
+   "iv": 0.9103,
+   "be": [
+    175.83,
+    241.67
+   ],
+   "shape": "condor",
+   "ticker": "ARM",
+   "report": "2026-11-04",
+   "hour": "amc",
+   "react": "2026-11-05",
+   "opened": "2026-11-04",
+   "move": 0.1138,
+   "usual": 0.1002,
+   "past_reports": 12,
+   "left_out": "options expect 9.1% and the name usually moves 10.0%",
+   "res": {
+    "next": {
+     "d": "2026-11-11",
+     "spot": 205.06,
+     "net": 0.2582,
+     "mid": 0.2908
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 16,
+   "legs": {
+    "long_put": 135.0,
+    "short_put": 165.0,
+    "short_call": 165.0,
+    "long_call": 195.0
+   },
+   "width": 30.0,
+   "credit": 16.35,
+   "credit_mid": 16.75,
+   "max_loss_1": 1373.36,
+   "fees_1": 8.36,
+   "cost": 0.064,
+   "spot": 166.0,
+   "iv": 0.6835,
+   "be": [
+    148.65,
+    181.35
+   ],
+   "shape": "butterfly",
+   "ticker": "QCOM",
+   "report": "2026-11-04",
+   "hour": "amc",
+   "react": "2026-11-05",
+   "opened": "2026-11-04",
+   "move": 0.0937,
+   "usual": 0.0668,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 160.1,
+     "net": -0.005,
+     "mid": 0.0928
+    },
+    "week": {
+     "d": "2026-11-13",
+     "spot": 172.75,
+     "net": 0.2378,
+     "mid": 0.3185
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 16,
+   "legs": {
+    "long_put": 135.0,
+    "short_put": 150.0,
+    "short_call": 180.0,
+    "long_call": 195.0
+   },
+   "width": 15.0,
+   "credit": 4.96,
+   "credit_mid": 5.27,
+   "max_loss_1": 1012.36,
+   "fees_1": 8.36,
+   "cost": 0.0695,
+   "spot": 166.0,
+   "iv": 0.6839,
+   "be": [
+    145.04,
+    184.96
+   ],
+   "shape": "condor",
+   "ticker": "QCOM",
+   "report": "2026-11-04",
+   "hour": "amc",
+   "react": "2026-11-05",
+   "opened": "2026-11-04",
+   "move": 0.0937,
+   "usual": 0.0668,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-06",
+     "spot": 160.1,
+     "net": -0.0204,
+     "mid": 0.0591
+    },
+    "week": {
+     "d": "2026-11-13",
+     "spot": 172.75,
+     "net": 0.2217,
+     "mid": 0.279
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 15,
+   "legs": {
+    "long_put": 152.5,
+    "short_put": 185.0,
+    "short_call": 185.0,
+    "long_call": 215.0
+   },
+   "width": 32.5,
+   "credit": 16.6,
+   "credit_mid": 18.27,
+   "max_loss_1": 1598.36,
+   "fees_1": 8.36,
+   "cost": 0.2145,
+   "spot": 187.4,
+   "iv": 0.5847,
+   "be": [
+    168.4,
+    201.6
+   ],
+   "shape": "butterfly",
+   "ticker": "ABNB",
+   "report": "2026-11-05",
+   "hour": "amc",
+   "react": "2026-11-06",
+   "opened": "2026-11-05",
+   "move": 0.084,
+   "usual": 0.0671,
+   "past_reports": 12,
+   "left_out": "costs are 21% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-07",
+     "spot": 190.07,
+     "net": 0.2577,
+     "mid": 0.4691
+    },
+    "week": {
+     "d": "2026-11-14",
+     "spot": 185.2,
+     "net": 0.5636,
+     "mid": 0.8275
+    }
+   }
+  },
+  {
+   "expiry": "2026-11-20",
+   "dte": 15,
+   "legs": {
+    "long_put": 157.5,
+    "short_put": 172.5,
+    "short_call": 205.0,
+    "long_call": 220.0
+   },
+   "width": 15.0,
+   "credit": 4.53,
+   "credit_mid": 6.15,
+   "max_loss_1": 1055.36,
+   "fees_1": 8.36,
+   "cost": 0.3145,
+   "spot": 187.4,
+   "iv": 0.5933,
+   "be": [
+    167.97,
+    209.53
+   ],
+   "shape": "condor",
+   "ticker": "ABNB",
+   "report": "2026-11-05",
+   "hour": "amc",
+   "react": "2026-11-06",
+   "opened": "2026-11-05",
+   "move": 0.084,
+   "usual": 0.0671,
+   "past_reports": 12,
+   "left_out": "costs are 31% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-07",
+     "spot": 190.07,
+     "net": 0.2688,
+     "mid": 0.5706
+    },
+    "week": {
+     "d": "2026-11-14",
+     "spot": 185.2,
+     "net": 0.3614,
+     "mid": 0.6672
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 39,
+   "legs": {
+    "long_put": 52.5,
+    "short_put": 57.5,
+    "short_call": 57.5,
+    "long_call": 62.5
+   },
+   "width": 5.0,
+   "credit": 3.44,
+   "credit_mid": 3.66,
+   "max_loss_1": 164.36,
+   "fees_1": 8.36,
+   "cost": 0.3094,
+   "spot": 57.07,
+   "iv": 0.3749,
+   "be": [
+    54.06,
+    60.94
+   ],
+   "shape": "butterfly",
+   "ticker": "OXY",
+   "report": "2026-11-09",
+   "hour": "amc",
+   "react": "2026-11-10",
+   "opened": "2026-11-09",
+   "move": 0.036,
+   "usual": 0.0404,
+   "past_reports": 12,
+   "left_out": "costs are 31% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-11",
+     "spot": 57.07,
+     "net": -0.028,
+     "mid": 0.2425
+    },
+    "week": {
+     "d": "2026-11-18",
+     "spot": 53.91,
+     "net": -0.1071,
+     "mid": 0.1903
+    },
+    "two_weeks": {
+     "d": "2026-11-25",
+     "spot": 53.45,
+     "net": -0.1406,
+     "mid": 0.1231
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 39,
+   "legs": {
+    "long_put": 52.5,
+    "short_put": 55.0,
+    "short_call": 60.0,
+    "long_call": 62.5
+   },
+   "width": 2.5,
+   "credit": 1.29,
+   "credit_mid": 1.45,
+   "max_loss_1": 129.36,
+   "fees_1": 8.36,
+   "cost": 0.312,
+   "spot": 57.07,
+   "iv": 0.3733,
+   "be": [
+    53.71,
+    61.29
+   ],
+   "shape": "condor",
+   "ticker": "OXY",
+   "report": "2026-11-09",
+   "hour": "amc",
+   "react": "2026-11-10",
+   "opened": "2026-11-09",
+   "move": 0.036,
+   "usual": 0.0404,
+   "past_reports": 12,
+   "left_out": "costs are 31% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-11",
+     "spot": 57.07,
+     "net": -0.0878,
+     "mid": 0.1714
+    },
+    "week": {
+     "d": "2026-11-18",
+     "spot": 53.91,
+     "net": -0.1999,
+     "mid": 0.0571
+    },
+    "two_weeks": {
+     "d": "2026-11-25",
+     "spot": 53.45,
+     "net": -0.1632,
+     "mid": 0.0905
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 32,
+   "legs": {
+    "long_put": 110.0,
+    "short_put": 120.0,
+    "short_call": 120.0,
+    "long_call": 130.0
+   },
+   "width": 10.0,
+   "credit": 6.5,
+   "credit_mid": 6.72,
+   "max_loss_1": 358.36,
+   "fees_1": 8.36,
+   "cost": 0.1475,
+   "spot": 119.5,
+   "iv": 0.3055,
+   "be": [
+    113.5,
+    126.5
+   ],
+   "shape": "butterfly",
+   "ticker": "DIS",
+   "report": "2026-11-17",
+   "hour": "bmo",
+   "react": "2026-11-17",
+   "opened": "2026-11-16",
+   "move": 0.0488,
+   "usual": 0.0673,
+   "past_reports": 12,
+   "left_out": "costs are 15% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-18",
+     "spot": 122.67,
+     "net": 0.0255,
+     "mid": 0.1646
+    },
+    "week": {
+     "d": "2026-11-25",
+     "spot": 119.94,
+     "net": 0.1546,
+     "mid": 0.3095
+    },
+    "two_weeks": {
+     "d": "2026-12-02",
+     "spot": 128.42,
+     "net": -0.3645,
+     "mid": -0.1997
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 32,
+   "legs": {
+    "long_put": 110.0,
+    "short_put": 115.0,
+    "short_call": 125.0,
+    "long_call": 130.0
+   },
+   "width": 5.0,
+   "credit": 2.42,
+   "credit_mid": 2.57,
+   "max_loss_1": 266.36,
+   "fees_1": 8.36,
+   "cost": 0.1478,
+   "spot": 119.5,
+   "iv": 0.3105,
+   "be": [
+    112.58,
+    127.42
+   ],
+   "shape": "condor",
+   "ticker": "DIS",
+   "report": "2026-11-17",
+   "hour": "bmo",
+   "react": "2026-11-17",
+   "opened": "2026-11-16",
+   "move": 0.0488,
+   "usual": 0.0673,
+   "past_reports": 12,
+   "left_out": "costs are 15% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-18",
+     "spot": 122.67,
+     "net": 0.0747,
+     "mid": 0.2119
+    },
+    "week": {
+     "d": "2026-11-25",
+     "spot": 119.94,
+     "net": 0.1516,
+     "mid": 0.3272
+    },
+    "two_weeks": {
+     "d": "2026-12-02",
+     "spot": 128.42,
+     "net": -0.3242,
+     "mid": -0.1728
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 32,
+   "legs": {
+    "long_put": 325.0,
+    "short_put": 350.0,
+    "short_call": 350.0,
+    "long_call": 375.0
+   },
+   "width": 25.0,
+   "credit": 17.35,
+   "credit_mid": 18.5,
+   "max_loss_1": 773.36,
+   "fees_1": 8.36,
+   "cost": 0.3082,
+   "spot": 349.74,
+   "iv": 0.3084,
+   "be": [
+    332.65,
+    367.35
+   ],
+   "shape": "butterfly",
+   "ticker": "HD",
+   "report": "2026-11-17",
+   "hour": "bmo",
+   "react": "2026-11-17",
+   "opened": "2026-11-16",
+   "move": 0.0385,
+   "usual": 0.0198,
+   "past_reports": 12,
+   "left_out": "costs are 31% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-18",
+     "spot": 339.27,
+     "net": 0.0176,
+     "mid": 0.2877
+    },
+    "week": {
+     "d": "2026-11-25",
+     "spot": 346.2,
+     "net": 0.1954,
+     "mid": 0.4523
+    },
+    "two_weeks": {
+     "d": "2026-12-02",
+     "spot": 346.2,
+     "net": 0.1954,
+     "mid": 0.4523
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 32,
+   "legs": {
+    "long_put": 320.0,
+    "short_put": 335.0,
+    "short_call": 365.0,
+    "long_call": 380.0
+   },
+   "width": 15.0,
+   "credit": 6.0,
+   "credit_mid": 6.98,
+   "max_loss_1": 908.36,
+   "fees_1": 8.36,
+   "cost": 0.2233,
+   "spot": 349.74,
+   "iv": 0.2998,
+   "be": [
+    329.0,
+    371.0
+   ],
+   "shape": "condor",
+   "ticker": "HD",
+   "report": "2026-11-17",
+   "hour": "bmo",
+   "react": "2026-11-17",
+   "opened": "2026-11-16",
+   "move": 0.0385,
+   "usual": 0.0198,
+   "past_reports": 12,
+   "left_out": "costs are 22% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-18",
+     "spot": 339.27,
+     "net": -0.0885,
+     "mid": 0.0773
+    },
+    "week": {
+     "d": "2026-11-25",
+     "spot": 346.2,
+     "net": 0.037,
+     "mid": 0.1895
+    },
+    "two_weeks": {
+     "d": "2026-12-02",
+     "spot": 346.2,
+     "net": 0.037,
+     "mid": 0.1895
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-04",
+   "dte": 17,
+   "legs": {
+    "long_put": 125.0,
+    "short_put": 155.0,
+    "short_call": 155.0,
+    "long_call": 185.0
+   },
+   "width": 30.0,
+   "credit": 16.6,
+   "credit_mid": 16.71,
+   "max_loss_1": 1348.36,
+   "fees_1": 8.36,
+   "cost": 0.0221,
+   "spot": 155.6,
+   "iv": 0.7155,
+   "be": [
+    138.4,
+    171.6
+   ],
+   "shape": "butterfly",
+   "ticker": "NVDA",
+   "report": "2026-11-17",
+   "hour": "amc",
+   "react": "2026-11-18",
+   "opened": "2026-11-17",
+   "move": 0.0983,
+   "usual": 0.0556,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-19",
+     "spot": 151.94,
+     "net": 0.2576,
+     "mid": 0.2833
+    },
+    "week": {
+     "d": "2026-11-26",
+     "spot": 151.26,
+     "net": 0.0932,
+     "mid": 0.1144
+    },
+    "two_weeks": {
+     "d": "2026-12-03",
+     "spot": 150.22,
+     "net": 0.6381,
+     "mid": 0.6655
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 31,
+   "legs": {
+    "long_put": 125.0,
+    "short_put": 140.0,
+    "short_call": 171.0,
+    "long_call": 186.0
+   },
+   "width": 15.0,
+   "credit": 6.12,
+   "credit_mid": 6.21,
+   "max_loss_1": 896.36,
+   "fees_1": 8.36,
+   "cost": 0.0294,
+   "spot": 155.6,
+   "iv": 0.6292,
+   "be": [
+    133.88,
+    177.12
+   ],
+   "shape": "condor",
+   "ticker": "NVDA",
+   "report": "2026-11-17",
+   "hour": "amc",
+   "react": "2026-11-18",
+   "opened": "2026-11-17",
+   "move": 0.0983,
+   "usual": 0.0556,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-19",
+     "spot": 151.94,
+     "net": 0.1736,
+     "mid": 0.2014
+    },
+    "week": {
+     "d": "2026-11-26",
+     "spot": 151.26,
+     "net": -0.0104,
+     "mid": 0.0205
+    },
+    "two_weeks": {
+     "d": "2026-12-03",
+     "spot": 150.22,
+     "net": 0.2802,
+     "mid": 0.3094
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 30,
+   "legs": {
+    "long_put": 105.0,
+    "short_put": 125.0,
+    "short_call": 125.0,
+    "long_call": 145.0
+   },
+   "width": 20.0,
+   "credit": 9.39,
+   "credit_mid": 9.56,
+   "max_loss_1": 1069.36,
+   "fees_1": 8.36,
+   "cost": 0.0387,
+   "spot": 127.27,
+   "iv": 0.3519,
+   "be": [
+    115.61,
+    134.39
+   ],
+   "shape": "butterfly",
+   "ticker": "WMT",
+   "report": "2026-11-19",
+   "hour": "bmo",
+   "react": "2026-11-19",
+   "opened": "2026-11-18",
+   "move": 0.0695,
+   "usual": 0.0531,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-21",
+     "spot": 128.13,
+     "net": 0.0796,
+     "mid": 0.1293
+    },
+    "week": {
+     "d": "2026-11-27",
+     "spot": 131.87,
+     "net": 0.0128,
+     "mid": 0.0584
+    },
+    "two_weeks": {
+     "d": "2026-12-04",
+     "spot": 125.9,
+     "net": 0.4006,
+     "mid": 0.4459
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 30,
+   "legs": {
+    "long_put": 110.0,
+    "short_put": 120.0,
+    "short_call": 135.0,
+    "long_call": 145.0
+   },
+   "width": 10.0,
+   "credit": 3.21,
+   "credit_mid": 3.33,
+   "max_loss_1": 687.36,
+   "fees_1": 8.36,
+   "cost": 0.0471,
+   "spot": 127.27,
+   "iv": 0.3498,
+   "be": [
+    116.79,
+    138.21
+   ],
+   "shape": "condor",
+   "ticker": "WMT",
+   "report": "2026-11-19",
+   "hour": "bmo",
+   "react": "2026-11-19",
+   "opened": "2026-11-18",
+   "move": 0.0695,
+   "usual": 0.0531,
+   "past_reports": 12,
+   "left_out": null,
+   "res": {
+    "next": {
+     "d": "2026-11-21",
+     "spot": 128.13,
+     "net": 0.1068,
+     "mid": 0.1567
+    },
+    "week": {
+     "d": "2026-11-27",
+     "spot": 131.87,
+     "net": 0.1377,
+     "mid": 0.1859
+    },
+    "two_weeks": {
+     "d": "2026-12-04",
+     "spot": 125.9,
+     "net": 0.3526,
+     "mid": 0.3996
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 29,
+   "legs": {
+    "long_put": 35.0,
+    "short_put": 40.0,
+    "short_call": 50.0,
+    "long_call": 55.0
+   },
+   "width": 5.0,
+   "credit": 1.07,
+   "credit_mid": 1.65,
+   "max_loss_1": 401.36,
+   "fees_1": 8.36,
+   "cost": 0.3074,
+   "spot": 44.33,
+   "iv": 0.6154,
+   "be": [
+    38.93,
+    51.07
+   ],
+   "shape": "condor",
+   "ticker": "FRO",
+   "report": "2026-11-19",
+   "hour": "amc",
+   "react": "2026-11-20",
+   "opened": "2026-11-19",
+   "move": 0.1053,
+   "usual": 0.0356,
+   "past_reports": 12,
+   "left_out": "costs are 31% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-21",
+     "spot": 45.5,
+     "net": -0.1903,
+     "mid": 0.0746
+    },
+    "week": {
+     "d": "2026-11-30",
+     "spot": 45.5,
+     "net": -0.1903,
+     "mid": 0.0746
+    },
+    "two_weeks": {
+     "d": "2026-12-07",
+     "spot": 45.5,
+     "net": -0.1903,
+     "mid": 0.0746
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 24,
+   "legs": {
+    "long_put": 540.0,
+    "short_put": 630.0,
+    "short_call": 630.0,
+    "long_call": 720.0
+   },
+   "width": 90.0,
+   "credit": 47.09,
+   "credit_mid": 50.07,
+   "max_loss_1": 4299.36,
+   "fees_1": 8.36,
+   "cost": 0.1409,
+   "spot": 632.4,
+   "iv": 0.4435,
+   "be": [
+    582.91,
+    677.09
+   ],
+   "shape": "butterfly",
+   "ticker": "DE",
+   "report": "2026-11-25",
+   "hour": "bmo",
+   "react": "2026-11-25",
+   "opened": "2026-11-24",
+   "move": 0.0707,
+   "usual": 0.0579,
+   "past_reports": 12,
+   "left_out": "costs are 14% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-26",
+     "spot": 632.4,
+     "net": -0.1409,
+     "mid": -0.0001
+    },
+    "week": {
+     "d": "2026-12-03",
+     "spot": 632.4,
+     "net": -0.1409,
+     "mid": -0.0001
+    },
+    "two_weeks": {
+     "d": "2026-12-10",
+     "spot": 632.4,
+     "net": -0.1409,
+     "mid": -0.0001
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 24,
+   "legs": {
+    "long_put": 550.0,
+    "short_put": 590.0,
+    "short_call": 680.0,
+    "long_call": 720.0
+   },
+   "width": 40.0,
+   "credit": 11.43,
+   "credit_mid": 14.75,
+   "max_loss_1": 2865.36,
+   "fees_1": 8.36,
+   "cost": 0.235,
+   "spot": 632.4,
+   "iv": 0.455,
+   "be": [
+    578.57,
+    691.43
+   ],
+   "shape": "condor",
+   "ticker": "DE",
+   "report": "2026-11-25",
+   "hour": "bmo",
+   "react": "2026-11-25",
+   "opened": "2026-11-24",
+   "move": 0.0707,
+   "usual": 0.0579,
+   "past_reports": 12,
+   "left_out": "costs are 24% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-11-26",
+     "spot": 632.4,
+     "net": -0.2348,
+     "mid": -0.0
+    },
+    "week": {
+     "d": "2026-12-03",
+     "spot": 632.4,
+     "net": -0.2348,
+     "mid": -0.0
+    },
+    "two_weeks": {
+     "d": "2026-12-10",
+     "spot": 632.4,
+     "net": -0.2348,
+     "mid": -0.0
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 24,
+   "legs": {
+    "long_put": 240.0,
+    "short_put": 340.0,
+    "short_call": 340.0,
+    "long_call": 440.0
+   },
+   "width": 100.0,
+   "credit": 56.76,
+   "credit_mid": 57.77,
+   "max_loss_1": 4332.36,
+   "fees_1": 8.36,
+   "cost": 0.0487,
+   "spot": 337.49,
+   "iv": 0.9771,
+   "be": [
+    283.24,
+    396.76
+   ],
+   "shape": "butterfly",
+   "ticker": "DELL",
+   "report": "2026-11-24",
+   "hour": "amc",
+   "react": "2026-11-25",
+   "opened": "2026-11-24",
+   "move": 0.1424,
+   "usual": 0.136,
+   "past_reports": 12,
+   "left_out": "options expect 11.4% and the name usually moves 13.6%",
+   "res": {
+    "next": {
+     "d": "2026-12-01",
+     "spot": 328.57,
+     "net": 0.2526,
+     "mid": 0.3122
+    },
+    "week": {
+     "d": "2026-12-03",
+     "spot": 352.5,
+     "net": 0.3016,
+     "mid": 0.3533
+    },
+    "two_weeks": {
+     "d": "2026-12-10",
+     "spot": 339.61,
+     "net": 0.395,
+     "mid": 0.4563
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 24,
+   "legs": {
+    "long_put": 240.0,
+    "short_put": 290.0,
+    "short_call": 390.0,
+    "long_call": 440.0
+   },
+   "width": 50.0,
+   "credit": 19.11,
+   "credit_mid": 19.88,
+   "max_loss_1": 3097.36,
+   "fees_1": 8.36,
+   "cost": 0.0519,
+   "spot": 337.49,
+   "iv": 0.9969,
+   "be": [
+    270.89,
+    409.11
+   ],
+   "shape": "condor",
+   "ticker": "DELL",
+   "report": "2026-11-24",
+   "hour": "amc",
+   "react": "2026-11-25",
+   "opened": "2026-11-24",
+   "move": 0.1424,
+   "usual": 0.136,
+   "past_reports": 12,
+   "left_out": "options expect 11.4% and the name usually moves 13.6%",
+   "res": {
+    "next": {
+     "d": "2026-12-01",
+     "spot": 328.57,
+     "net": 0.2407,
+     "mid": 0.3011
+    },
+    "week": {
+     "d": "2026-12-03",
+     "spot": 352.5,
+     "net": 0.2711,
+     "mid": 0.3177
+    },
+    "two_weeks": {
+     "d": "2026-12-10",
+     "spot": 339.61,
+     "net": 0.3515,
+     "mid": 0.4177
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 17,
+   "legs": {
+    "long_put": 110.0,
+    "short_put": 145.0,
+    "short_call": 145.0,
+    "long_call": 180.0
+   },
+   "width": 35.0,
+   "credit": 19.8,
+   "credit_mid": 19.98,
+   "max_loss_1": 1528.36,
+   "fees_1": 8.36,
+   "cost": 0.03,
+   "spot": 146.78,
+   "iv": 0.9213,
+   "be": [
+    125.2,
+    164.8
+   ],
+   "shape": "butterfly",
+   "ticker": "MRVL",
+   "report": "2026-12-01",
+   "hour": "amc",
+   "react": "2026-12-02",
+   "opened": "2026-12-01",
+   "move": 0.1191,
+   "usual": 0.1192,
+   "past_reports": 12,
+   "left_out": "options expect 9.5% and the name usually moves 11.9%",
+   "res": {
+    "next": {
+     "d": "2026-12-03",
+     "spot": 151.51,
+     "net": 0.0696,
+     "mid": 0.1215
+    },
+    "week": {
+     "d": "2026-12-10",
+     "spot": 155.4,
+     "net": 0.0878,
+     "mid": 0.1438
+    },
+    "two_weeks": {
+     "d": "2026-12-17",
+     "spot": 159.55,
+     "net": 0.2734,
+     "mid": 0.3172
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 17,
+   "legs": {
+    "long_put": 113.0,
+    "short_put": 129.0,
+    "short_call": 165.0,
+    "long_call": 180.0
+   },
+   "width": 16.0,
+   "credit": 5.8,
+   "credit_mid": 5.99,
+   "max_loss_1": 1028.36,
+   "fees_1": 8.36,
+   "cost": 0.0441,
+   "spot": 146.78,
+   "iv": 0.9214,
+   "be": [
+    123.2,
+    170.8
+   ],
+   "shape": "condor",
+   "ticker": "MRVL",
+   "report": "2026-12-01",
+   "hour": "amc",
+   "react": "2026-12-02",
+   "opened": "2026-12-01",
+   "move": 0.1191,
+   "usual": 0.1192,
+   "past_reports": 12,
+   "left_out": "options expect 9.5% and the name usually moves 11.9%",
+   "res": {
+    "next": {
+     "d": "2026-12-03",
+     "spot": 151.51,
+     "net": 0.0531,
+     "mid": 0.1139
+    },
+    "week": {
+     "d": "2026-12-10",
+     "spot": 155.4,
+     "net": 0.0937,
+     "mid": 0.1713
+    },
+    "two_weeks": {
+     "d": "2026-12-17",
+     "spot": 159.55,
+     "net": 0.304,
+     "mid": 0.3596
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 17,
+   "legs": {
+    "long_put": 160.0,
+    "short_put": 210.0,
+    "short_call": 210.0,
+    "long_call": 260.0
+   },
+   "width": 50.0,
+   "credit": 31.17,
+   "credit_mid": 32.35,
+   "max_loss_1": 1891.36,
+   "fees_1": 8.36,
+   "cost": 0.1287,
+   "spot": 206.37,
+   "iv": 0.9518,
+   "be": [
+    178.83,
+    241.17
+   ],
+   "shape": "butterfly",
+   "ticker": "OKTA",
+   "report": "2026-12-01",
+   "hour": "amc",
+   "react": "2026-12-02",
+   "opened": "2026-12-01",
+   "move": 0.1247,
+   "usual": 0.1447,
+   "past_reports": 12,
+   "left_out": "costs are 13% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-03",
+     "spot": 206.37,
+     "net": -0.1289,
+     "mid": 0.0
+    },
+    "week": {
+     "d": "2026-12-10",
+     "spot": 206.37,
+     "net": -0.1289,
+     "mid": 0.0
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 17,
+   "legs": {
+    "long_put": 155.0,
+    "short_put": 180.0,
+    "short_call": 230.0,
+    "long_call": 260.0
+   },
+   "width": 30.0,
+   "credit": 10.8,
+   "credit_mid": 12.04,
+   "max_loss_1": 1928.36,
+   "fees_1": 8.36,
+   "cost": 0.1337,
+   "spot": 206.37,
+   "iv": 0.9582,
+   "be": [
+    169.2,
+    240.8
+   ],
+   "shape": "condor",
+   "ticker": "OKTA",
+   "report": "2026-12-01",
+   "hour": "amc",
+   "react": "2026-12-02",
+   "opened": "2026-12-01",
+   "move": 0.1247,
+   "usual": 0.1447,
+   "past_reports": 12,
+   "left_out": "costs are 13% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-03",
+     "spot": 206.37,
+     "net": -0.1336,
+     "mid": -0.0003
+    },
+    "week": {
+     "d": "2026-12-10",
+     "spot": 206.37,
+     "net": -0.1336,
+     "mid": -0.0003
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 16,
+   "legs": {
+    "long_put": 155.0,
+    "short_put": 185.0,
+    "short_call": 185.0,
+    "long_call": 210.0
+   },
+   "width": 30.0,
+   "credit": 18.14,
+   "credit_mid": 18.48,
+   "max_loss_1": 1194.36,
+   "fees_1": 8.36,
+   "cost": 0.0635,
+   "spot": 184.17,
+   "iv": 0.645,
+   "be": [
+    166.86,
+    203.14
+   ],
+   "shape": "butterfly",
+   "ticker": "CRM",
+   "report": "2026-12-02",
+   "hour": "amc",
+   "react": "2026-12-03",
+   "opened": "2026-12-02",
+   "move": 0.0798,
+   "usual": 0.0725,
+   "past_reports": 12,
+   "left_out": "options expect 6.4% and the name usually moves 7.3%",
+   "res": {
+    "next": {
+     "d": "2026-12-04",
+     "spot": 182.0,
+     "net": 0.4481,
+     "mid": 0.5382
+    },
+    "two_weeks": {
+     "d": "2026-12-18",
+     "spot": 159.24,
+     "net": -0.645,
+     "mid": -0.6319
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 16,
+   "legs": {
+    "long_put": 155.0,
+    "short_put": 170.0,
+    "short_call": 200.0,
+    "long_call": 210.0
+   },
+   "width": 15.0,
+   "credit": 5.86,
+   "credit_mid": 6.17,
+   "max_loss_1": 922.36,
+   "fees_1": 8.36,
+   "cost": 0.0768,
+   "spot": 184.17,
+   "iv": 0.6431,
+   "be": [
+    164.14,
+    205.86
+   ],
+   "shape": "condor",
+   "ticker": "CRM",
+   "report": "2026-12-02",
+   "hour": "amc",
+   "react": "2026-12-03",
+   "opened": "2026-12-02",
+   "move": 0.0798,
+   "usual": 0.0725,
+   "past_reports": 12,
+   "left_out": "options expect 6.4% and the name usually moves 7.3%",
+   "res": {
+    "next": {
+     "d": "2026-12-04",
+     "spot": 182.0,
+     "net": 0.3362,
+     "mid": 0.4134
+    },
+    "two_weeks": {
+     "d": "2026-12-18",
+     "spot": 159.24,
+     "net": -0.5403,
+     "mid": -0.5198
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 16,
+   "legs": {
+    "long_put": 210.0,
+    "short_put": 270.0,
+    "short_call": 270.0,
+    "long_call": 330.0
+   },
+   "width": 60.0,
+   "credit": 38.14,
+   "credit_mid": 39.17,
+   "max_loss_1": 2194.36,
+   "fees_1": 8.36,
+   "cost": 0.0984,
+   "spot": 272.2,
+   "iv": 0.8881,
+   "be": [
+    231.86,
+    308.14
+   ],
+   "shape": "butterfly",
+   "ticker": "SNOW",
+   "report": "2026-12-02",
+   "hour": "amc",
+   "react": "2026-12-03",
+   "opened": "2026-12-02",
+   "move": 0.1149,
+   "usual": 0.1524,
+   "past_reports": 12,
+   "left_out": "options expect 9.2% and the name usually moves 15.2%",
+   "res": {
+    "next": {
+     "d": "2026-12-04",
+     "spot": 283.08,
+     "net": 0.5119,
+     "mid": 0.6027
+    },
+    "week": {
+     "d": "2026-12-15",
+     "spot": 280.92,
+     "net": 0.8164,
+     "mid": 0.957
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-18",
+   "dte": 16,
+   "legs": {
+    "long_put": 210.0,
+    "short_put": 240.0,
+    "short_call": 300.0,
+    "long_call": 330.0
+   },
+   "width": 30.0,
+   "credit": 13.81,
+   "credit_mid": 14.52,
+   "max_loss_1": 1627.36,
+   "fees_1": 8.36,
+   "cost": 0.0927,
+   "spot": 272.2,
+   "iv": 0.8867,
+   "be": [
+    226.19,
+    313.81
+   ],
+   "shape": "condor",
+   "ticker": "SNOW",
+   "report": "2026-12-02",
+   "hour": "amc",
+   "react": "2026-12-03",
+   "opened": "2026-12-02",
+   "move": 0.1149,
+   "usual": 0.1524,
+   "past_reports": 12,
+   "left_out": "options expect 9.2% and the name usually moves 15.2%",
+   "res": {
+    "next": {
+     "d": "2026-12-04",
+     "spot": 283.08,
+     "net": 0.4418,
+     "mid": 0.5281
+    },
+    "week": {
+     "d": "2026-12-15",
+     "spot": 280.92,
+     "net": 0.7109,
+     "mid": 0.8175
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-24",
+   "dte": 15,
+   "legs": {
+    "long_put": 245.0,
+    "short_put": 280.0,
+    "short_call": 345.0,
+    "long_call": 380.0
+   },
+   "width": 35.0,
+   "credit": 10.95,
+   "credit_mid": 11.58,
+   "max_loss_1": 2413.36,
+   "fees_1": 8.36,
+   "cost": 0.0561,
+   "spot": 312.0,
+   "iv": 0.7801,
+   "be": [
+    269.05,
+    355.95
+   ],
+   "shape": "condor",
+   "ticker": "AVGO",
+   "report": "2026-12-09",
+   "hour": "amc",
+   "react": "2026-12-10",
+   "opened": "2026-12-09",
+   "move": 0.1098,
+   "usual": 0.0925,
+   "past_reports": 12,
+   "left_out": "options expect 8.8% and the name usually moves 9.3%",
+   "res": {
+    "next": {
+     "d": "2026-12-11",
+     "spot": 319.24,
+     "net": 0.0915,
+     "mid": 0.1535
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 37,
+   "legs": {
+    "long_put": 195.0,
+    "short_put": 220.0,
+    "short_call": 220.0,
+    "long_call": 245.0
+   },
+   "width": 25.0,
+   "credit": 18.26,
+   "credit_mid": 18.97,
+   "max_loss_1": 682.36,
+   "fees_1": 8.36,
+   "cost": 0.2211,
+   "spot": 221.47,
+   "iv": 0.5019,
+   "be": [
+    201.74,
+    238.26
+   ],
+   "shape": "butterfly",
+   "ticker": "ADBE",
+   "report": "2026-12-09",
+   "hour": "amc",
+   "react": "2026-12-10",
+   "opened": "2026-12-09",
+   "move": 0.055,
+   "usual": 0.0784,
+   "past_reports": 12,
+   "left_out": "costs are 22% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-11",
+     "spot": 201.46,
+     "net": -0.1632,
+     "mid": 0.2322
+    },
+    "week": {
+     "d": "2026-12-23",
+     "spot": 204.0,
+     "net": 0.2409,
+     "mid": 0.4884
+    },
+    "two_weeks": {
+     "d": "2026-12-25",
+     "spot": 209.3,
+     "net": 0.5674,
+     "mid": 0.8308
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 37,
+   "legs": {
+    "long_put": 200.0,
+    "short_put": 210.0,
+    "short_call": 235.0,
+    "long_call": 245.0
+   },
+   "width": 10.0,
+   "credit": 5.91,
+   "credit_mid": 6.58,
+   "max_loss_1": 417.36,
+   "fees_1": 8.36,
+   "cost": 0.3375,
+   "spot": 221.47,
+   "iv": 0.5001,
+   "be": [
+    204.09,
+    240.91
+   ],
+   "shape": "condor",
+   "ticker": "ADBE",
+   "report": "2026-12-09",
+   "hour": "amc",
+   "react": "2026-12-10",
+   "opened": "2026-12-09",
+   "move": 0.055,
+   "usual": 0.0784,
+   "past_reports": 12,
+   "left_out": "costs are 34% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-11",
+     "spot": 201.46,
+     "net": -0.5454,
+     "mid": 0.0073
+    },
+    "week": {
+     "d": "2026-12-23",
+     "spot": 204.0,
+     "net": 0.0237,
+     "mid": 0.3553
+    },
+    "two_weeks": {
+     "d": "2026-12-25",
+     "spot": 209.3,
+     "net": 0.2897,
+     "mid": 0.6506
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 36,
+   "legs": {
+    "long_put": 1050.0,
+    "short_put": 1100.0,
+    "short_call": 1100.0,
+    "long_call": 1140.0
+   },
+   "width": 50.0,
+   "credit": 35.36,
+   "credit_mid": 37.33,
+   "max_loss_1": 1472.36,
+   "fees_1": 8.36,
+   "cost": 0.2723,
+   "spot": 1095.93,
+   "iv": 0.2485,
+   "be": [
+    1064.64,
+    1135.36
+   ],
+   "shape": "butterfly",
+   "ticker": "COST",
+   "report": "2026-12-10",
+   "hour": "amc",
+   "react": "2026-12-11",
+   "opened": "2026-12-10",
+   "move": 0.0227,
+   "usual": 0.0295,
+   "past_reports": 12,
+   "left_out": "costs are 27% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-14",
+     "spot": 1049.5,
+     "net": -0.4191,
+     "mid": -0.0383
+    },
+    "week": {
+     "d": "2026-12-23",
+     "spot": 1048.94,
+     "net": -0.2079,
+     "mid": -0.028
+    },
+    "two_weeks": {
+     "d": "2026-12-29",
+     "spot": 1053.08,
+     "net": -0.1407,
+     "mid": 0.0533
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 36,
+   "legs": {
+    "long_put": 1045.0,
+    "short_put": 1070.0,
+    "short_call": 1120.0,
+    "long_call": 1140.0
+   },
+   "width": 25.0,
+   "credit": 13.26,
+   "credit_mid": 15.38,
+   "max_loss_1": 1182.36,
+   "fees_1": 8.36,
+   "cost": 0.3644,
+   "spot": 1095.93,
+   "iv": 0.2487,
+   "be": [
+    1056.74,
+    1133.26
+   ],
+   "shape": "condor",
+   "ticker": "COST",
+   "report": "2026-12-10",
+   "hour": "amc",
+   "react": "2026-12-11",
+   "opened": "2026-12-10",
+   "move": 0.0227,
+   "usual": 0.0295,
+   "past_reports": 12,
+   "left_out": "costs are 36% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-14",
+     "spot": 1049.5,
+     "net": -0.561,
+     "mid": -0.001
+    },
+    "week": {
+     "d": "2026-12-23",
+     "spot": 1048.94,
+     "net": -0.1602,
+     "mid": 0.08
+    },
+    "two_weeks": {
+     "d": "2026-12-29",
+     "spot": 1053.08,
+     "net": -0.1578,
+     "mid": 0.1107
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 37,
+   "legs": {
+    "long_put": 240.0,
+    "short_put": 310.0,
+    "short_call": 310.0,
+    "long_call": 380.0
+   },
+   "width": 70.0,
+   "credit": 40.04,
+   "credit_mid": 40.67,
+   "max_loss_1": 3004.36,
+   "fees_1": 8.36,
+   "cost": 0.0452,
+   "spot": 312.0,
+   "iv": 0.6083,
+   "be": [
+    269.96,
+    350.04
+   ],
+   "shape": "butterfly",
+   "ticker": "AVGO",
+   "report": "2026-12-09",
+   "hour": "amc",
+   "react": "2026-12-10",
+   "opened": "2026-12-09",
+   "move": 0.1098,
+   "usual": 0.0925,
+   "past_reports": 12,
+   "left_out": "options expect 8.8% and the name usually moves 9.3%",
+   "res": {
+    "next": {
+     "d": "2026-12-11",
+     "spot": 319.24,
+     "net": 0.0228,
+     "mid": 0.0776
+    }
+   }
+  },
+  {
+   "expiry": "2026-12-31",
+   "dte": 17,
+   "legs": {
+    "long_put": 75.0,
+    "short_put": 85.0,
+    "short_call": 110.0,
+    "long_call": 121.0
+   },
+   "width": 11.0,
+   "credit": 3.87,
+   "credit_mid": 4.18,
+   "max_loss_1": 721.36,
+   "fees_1": 8.36,
+   "cost": 0.0982,
+   "spot": 98.2,
+   "iv": 0.9254,
+   "be": [
+    81.13,
+    113.87
+   ],
+   "shape": "condor",
+   "ticker": "ORCL",
+   "report": "2026-12-14",
+   "hour": "amc",
+   "react": "2026-12-15",
+   "opened": "2026-12-14",
+   "move": 0.1171,
+   "usual": 0.1152,
+   "past_reports": 12,
+   "left_out": "options expect 9.4% and the name usually moves 11.5%",
+   "res": {
+    "next": {
+     "d": "2026-12-16",
+     "spot": 107.0,
+     "net": -0.0105,
+     "mid": 0.0696
+    },
+    "two_weeks": {
+     "d": "2026-12-30",
+     "spot": 115.26,
+     "net": -0.2244,
+     "mid": -0.1569
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 32,
+   "legs": {
+    "long_put": 75.0,
+    "short_put": 97.5,
+    "short_call": 97.5,
+    "long_call": 120.0
+   },
+   "width": 22.5,
+   "credit": 14.4,
+   "credit_mid": 14.76,
+   "max_loss_1": 818.36,
+   "fees_1": 8.36,
+   "cost": 0.097,
+   "spot": 98.2,
+   "iv": 0.8135,
+   "be": [
+    83.1,
+    111.9
+   ],
+   "shape": "butterfly",
+   "ticker": "ORCL",
+   "report": "2026-12-14",
+   "hour": "amc",
+   "react": "2026-12-15",
+   "opened": "2026-12-14",
+   "move": 0.1171,
+   "usual": 0.1152,
+   "past_reports": 12,
+   "left_out": "options expect 9.4% and the name usually moves 11.5%",
+   "res": {
+    "next": {
+     "d": "2026-12-16",
+     "spot": 107.0,
+     "net": -0.0484,
+     "mid": 0.0484
+    },
+    "two_weeks": {
+     "d": "2026-12-30",
+     "spot": 115.26,
+     "net": -0.2137,
+     "mid": -0.0956
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 29,
+   "legs": {
+    "long_put": 690.0,
+    "short_put": 810.0,
+    "short_call": 810.0,
+    "long_call": 930.0
+   },
+   "width": 120.0,
+   "credit": 85.39,
+   "credit_mid": 87.28,
+   "max_loss_1": 3469.36,
+   "fees_1": 8.36,
+   "cost": 0.1112,
+   "spot": 808.89,
+   "iv": 0.7362,
+   "be": [
+    724.61,
+    895.39
+   ],
+   "shape": "butterfly",
+   "ticker": "MU",
+   "report": "2026-12-17",
+   "hour": "amc",
+   "react": "2026-12-18",
+   "opened": "2026-12-17",
+   "move": 0.0714,
+   "usual": 0.0878,
+   "past_reports": 12,
+   "left_out": "costs are 11% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-21",
+     "spot": 805.2,
+     "net": 0.2286,
+     "mid": 0.3081
+    },
+    "week": {
+     "d": "2026-12-28",
+     "spot": 757.34,
+     "net": 0.3327,
+     "mid": 0.4632
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 29,
+   "legs": {
+    "long_put": 690.0,
+    "short_put": 750.0,
+    "short_call": 870.0,
+    "long_call": 930.0
+   },
+   "width": 60.0,
+   "credit": 32.99,
+   "credit_mid": 35.02,
+   "max_loss_1": 2709.36,
+   "fees_1": 8.36,
+   "cost": 0.1535,
+   "spot": 808.89,
+   "iv": 0.7401,
+   "be": [
+    717.01,
+    902.99
+   ],
+   "shape": "condor",
+   "ticker": "MU",
+   "report": "2026-12-17",
+   "hour": "amc",
+   "react": "2026-12-18",
+   "opened": "2026-12-17",
+   "move": 0.0714,
+   "usual": 0.0878,
+   "past_reports": 12,
+   "left_out": "costs are 15% of the risk (at most 10%)",
+   "res": {
+    "next": {
+     "d": "2026-12-21",
+     "spot": 805.2,
+     "net": 0.1529,
+     "mid": 0.258
+    },
+    "week": {
+     "d": "2026-12-28",
+     "spot": 757.34,
+     "net": 0.2245,
+     "mid": 0.3751
+    }
+   }
+  },
+  {
+   "expiry": "2027-01-15",
+   "dte": 29,
+   "legs": {
+    "long_put": 27.5,
+    "short_put": 30.0,
+    "short_call": 37.5,
+    "long_call": 40.0
+   },
+   "width": 2.5,
+   "credit": 0.62,
+   "credit_mid": 0.66,
+   "max_loss_1": 196.36,
+   "fees_1": 8.36,
+   "cost": 0.0833,
+   "spot": 33.66,
+   "iv": 0.477,
+   "be": [
+    29.38,
+    38.12
+   ],
+   "shape": "condor",
+   "ticker": "NKE",
+   "report": "2026-12-17",
+   "hour": "amc",
+   "react": "2026-12-18",
+   "opened": "2026-12-17",
+   "move": 0.0884,
+   "usual": 0.0894,
+   "past_reports": 12,
+   "left_out": "options expect 7.1% and the name usually moves 8.9%",
+   "res": {
+    "next": {
+     "d": "2026-12-21",
+     "spot": 31.84,
+     "net": 0.058,
+     "mid": 0.144
+    },
+    "week": {
+     "d": "2026-12-28",
+     "spot": 33.15,
+     "net": 0.2057,
+     "mid": 0.3016
+    }
+   }
+  }
+ ]
+}
