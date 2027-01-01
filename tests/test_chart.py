@@ -133,3 +133,13 @@ def test_a_stock_never_borrows_another_price():
     html = (ROOT / "web/index.html").read_text(encoding="utf-8")
     assert "S.spot = S.wl[sym]?.last || (OWN()?+(own().q[sym]||{}).last||0:" in html
     assert "spot:+r0.spot||S.spot,label:" in html and "spot:S.spot||(S.wl[sym]||{}).last||d.spot" in html
+
+
+def test_the_earnings_card_waits_for_the_mouse():
+    """1 Jan 2027, "I'm not able to click it as it disappears": the card opens beside its day, stays half a second after the mouse has left the day and for
+    as long as the mouse is on it, and a click keeps it. A finger works as before: then the card goes with the crosshair."""
+    assert "if(st._ms) st._evT=setTimeout(off,500); else off();" in CHART and "if(st._evTap||st._evIn) return;" in CHART
+    assert 'if(e.pointerType==="mouse") chart.eventHeld(true);' in CHART and 'if(e.pointerType==="mouse") chart.eventHeld(false);' in CHART
+    leave = CHART[CHART.index('cv.addEventListener("pointerleave"'):]; leave = leave[:leave.index("\n")]
+    assert "evLeave()" in leave and "pickEvent(null)" not in leave                 # leaving the chart for the card does not close it at once
+    assert "card.style.left=q.mouse&&" in CHART and 'e?e.d:""].join("|")' in CHART  # beside its day, also for the next report, which has no bar

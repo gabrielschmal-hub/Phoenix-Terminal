@@ -479,3 +479,8 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 - **Width** (Gabriel, photo of his Mac: "massive space that isn't used"). The test's card was capped at 560 px. `#tsTab` is now a size container (`tests`): from 1,060 px it has three columns (cards, the test, `.tsx`), below that and from a 1,000 px window two, over the full width. The third column (`tSide`) shows what the links of a test open, without the tap; its choice (`S.tSd`) stays when another test is picked, and its scroll position survives a redraw. Phones are unchanged.
 - **The rules** (Gabriel: "add every single rule for each test we are doing inside the rules"). `MM_RULES`, `OT_RULES` and the WSP rules are now complete lists in groups, drawn by `tRules`. Source: `phoenix.py` (`CONDOR_V2`, `CONDOR_V3`, `GRENADE`, `IC`), `controls/*.json`, `trading/mme_ft.py`, `trading/wsp_ft.py`.
 - **`tests/test_rules_page.py` reads the page with node and holds the numbers against the engines.** Change a rule in an engine and the test fails until the page says the same.
+
+## 1 Jan 2027 · The earnings card on the chart can be clicked with a mouse
+
+- **What was wrong** (Gabriel: "it disappears before I can click it"): the card sat in the bottom left corner and closed the moment the mouse left the earnings day, so its button could not be reached, and a click on the E of a day already under the mouse closed it.
+- **Now** (`web/chart.js`): with a mouse the card opens beside its day (`eventSpot`), stays 500 ms after the mouse has left it (`evLeave`) and as long as the mouse is on the card (`eventHeld`). A click on the day or its E keeps it open (`evPin`) until a click elsewhere, on the same E or on the ×. The E of the next report also opens on hover. Touch is unchanged.

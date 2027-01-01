@@ -291,9 +291,15 @@ window.PXChart=function(wrap){
   /* where the crosshair stands: always on a bar, free in price */
   function crossAt(){ const c=st.cross; if(!c||!st.bars.length) return null; return {k:clamp(Math.round(iOf(c.x)),Math.ceil(st.start-.5),Math.floor(st.start+st.n-.5)),y:clamp(c.y,L.t,st.H-TB)}; }
   function read(CR){ if(!st.onRead) return; const b=st.bars; if(!b.length){ st._rk=null; st.onRead(null); return; }
-    const k=CR?clamp(CR.k,0,b.length-1):b.length-1, x=b[k], id=[st.sym,st.tf,k,!!CR,x.c,x.h,x.l,x.v,b.length].join("|"); if(id===st._rk) return; st._rk=id;
+    const k=CR?clamp(CR.k,0,b.length-1):b.length-1, x=b[k], e=CR?evUnder(CR):null, id=[st.sym,st.tf,k,!!CR,x.c,x.h,x.l,x.v,b.length,e?e.d:""].join("|"); if(id===st._rk) return; st._rk=id;
     st.onRead({bar:x,prev:k?b[k-1]:null,on:!!CR,intra:intra(),dec:dec(),tf:st.tf});
-    if(CR){ const e=st.events.find(q=>!q.next&&Math.round(evIdx(q))===CR.k)||null; if(e||st._evc){ st._evc=!!e; pickEvent(e); } } }
+    if(CR&&!(st._evTap&&st.ev)){ if(e){ clearTimeout(st._evT); st._evc=true; pickEvent(e); } else if(st._evc) evLeave(); } }
+  /* THE EARNINGS CARD WITH A MOUSE (1 Jan 2027, Gabriel: "it disappears before I can click it"). Passing over a day shows its card. It stays for half a
+     second after the mouse has left the day, and for as long as the mouse is on the card, so its button can be reached. A click on the day or its E keeps
+     it open until the next click. With a finger nothing changes: the card goes with the crosshair */
+  function evUnder(CR){ const d=st._ms&&lane()&&CR.y>=floorY()&&st.cross?evLayout().filter(o=>!o.pill).map(o=>[Math.abs(o.x-st.cross.x),o.e]).sort((a,b)=>a[0]-b[0])[0]:null; return d&&d[0]<12?d[1]:st.events.find(q=>!q.next&&Math.round(evIdx(q))===CR.k)||null; }
+  function evLeave(){ clearTimeout(st._evT); const off=()=>{ if(st._evTap||st._evIn) return; st._evc=false; pickEvent(null); }; if(st._ms) st._evT=setTimeout(off,500); else off(); }
+  function evPin(e){ clearTimeout(st._evT); st._evTap=!!e; st._evc=false; pickEvent(e); }
   function pickEvent(e){ if(st.ev===e) return; st.ev=e; st.onEvent&&st.onEvent(e); draw(); }
   const dateOf=t=>intra()?NY(t,{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"2-digit",timeZone:"UTC"}), volT=v=>v>=1e9?fmt(v/1e9,2)+"B":v>=1e6?fmt(v/1e6,0)+"M":v>=1e3?fmt(v/1e3,0)+"K":fmt(v,0);
   const idxs=d=>{ const N=st.bars.length-1, i=clamp(Math.round(tIdx(d.a.t)),0,N), j=clamp(Math.round(tIdx(d.b.t)),0,N); return [Math.min(i,j),Math.max(i,j)]; };
@@ -364,7 +370,7 @@ window.PXChart=function(wrap){
   function showCross(x,y){ st.cross={x:clamp(x,L.l,st.W-L.r-1),y,pin:true}; touchMode(); draw(); }
 
   cv.addEventListener("pointerdown",e=>{
-    if(e.button>0) return; const T=e.pointerType!=="mouse", P=pos(e); if(st.coarse!==T) st.coarse=T; try{ cv.focus({preventScroll:true}); cv.setPointerCapture(e.pointerId); }catch(x){}
+    if(e.button>0) return; const T=e.pointerType!=="mouse", P=pos(e); st._ms=!T; if(st.coarse!==T) st.coarse=T; try{ cv.focus({preventScroll:true}); cv.setPointerCapture(e.pointerId); }catch(x){}
     st.pointers.set(e.pointerId,P); st.vx=0; st.anim=null; clearTimeout(hold);
     if(st.pointers.size===2){ st.drag=null; st.pending=null; moved=true; pinchBase(); return; } if(st.pointers.size>2) return;
     moved=false; P0={...P,t:e.timeStamp}; vs=[[e.timeStamp,P.x]]; if(!st.bars.length||P.x>st.W-gexW()&&gexW()) return;
@@ -383,7 +389,7 @@ window.PXChart=function(wrap){
     draw();
   });
   cv.addEventListener("pointermove",e=>{
-    const P=pos(e), T=e.pointerType!=="mouse"; if(st.pointers.has(e.pointerId)) st.pointers.set(e.pointerId,P);
+    const P=pos(e), T=e.pointerType!=="mouse"; st._ms=!T; if(st.pointers.has(e.pointerId)) st.pointers.set(e.pointerId,P);
     if(st.pinch&&st.pointers.size>=2){ const [p,q]=[...st.pointers.values()], d=Math.max(30,Math.hypot(p.x-q.x,p.y-q.y)); st.n=lim(st.pinch.n*st.pinch.d/d); st.start=st.pinch.i-((p.x+q.x)/2-L.l)/bw(); const [a,z]=span(); st.start=clamp(st.start,a,z); draw(); return; }
     if(!T){ st.cross=st.drag&&st.drag.mode!=="draw"&&st.drag.mode!=="pan"||P.x>st.W-L.r||P.y>st.H-TB?null:{x:P.x,y:P.y}; if(st.pending&&st.pending.wait) st.pending.b=ptAt(P.x,P.y); }
     const g=st.drag; if(!g){ if(!T) draw(); return; }
@@ -405,18 +411,19 @@ window.PXChart=function(wrap){
     const T=e.pointerType!=="mouse", P=pos(e), g=st.drag, was=st.pointers.has(e.pointerId); st.pointers.delete(e.pointerId); clearTimeout(hold); if(!was) return;
     if(st.pinch){ if(st.pointers.size<2){ st.pinch=null; const r=[...st.pointers.values()][0]; if(r){ st.drag={mode:"pan",x:r.x,y:r.y,start:st.start,R:[...R]}; vs=[[e.timeStamp,r.x]]; } } draw(); return; }
     st.drag=null; if(!g){ draw(); return; }
-    if(g.mode==="lane"){ if(!moved){ const es=evLayout(), o=es.map(q=>({q,d:q.pill?(P.x>=q.x-50?0:99):Math.abs(q.x-P.x)})).sort((a,b)=>a.d-b.d)[0]; st._evTap=true; pickEvent(o&&o.d<24&&st.ev!==o.q.e?o.q.e:null); if(st.ev&&o.q.pill){ const i=evIdx(st.ev), s=Math.min(i-st.n*0.88,span()[1]); if(s>st.start) glide(st.n,s,420); } st.cross=null; touchMode(); st._evTap=!!st.ev; } }
+    if(g.mode==="lane"){ if(!moved){ const es=evLayout(), o=es.map(q=>({q,d:q.pill?(P.x>=q.x-50?0:99):Math.abs(q.x-P.x)})).sort((a,b)=>a.d-b.d)[0]; const on=o&&o.d<24?o.q.e:null, kept=st._evTap; evPin(on&&!(kept&&st.ev===on)?on:null); if(st.ev&&o.q.pill){ const i=evIdx(st.ev), s=Math.min(i-st.n*0.88,span()[1]); if(s>st.start) glide(st.n,s,420); } st.cross=null; touchMode(); } }
     else if(g.mode==="draw"){ const q=st.pending; if(q){ if(q.type==="brush"){ st.pending=null; if(q.pts.length>2){ const n=Math.ceil(q.pts.length/160); finish({type:"brush",a:q.a,b:q.b,pts:q.pts.filter((_,i)=>i%n===0||i===q.pts.length-1),c:q.c}); } } else if(q.type==="text"){ st.pending=null; showText(P,q.a); } else if(ONE.includes(q.type)) finish(q); else { const far=q.b&&Math.hypot(xOf(tIdx(q.a.t))-xOf(tIdx(q.b.t)),yOf(q.a.p)-yOf(q.b.p))>12; if(far) finish(q.type==="channel"?{type:q.type,a:q.a,b:q.b,w:chW(q),c:q.c}:{type:q.type,a:q.a,b:q.b,c:q.c}); else { q.b=null; q.wait=true; } } } }
     else if(g.mode==="pan"){ const quick=!moved&&e.timeStamp-P0.t<320;
       if(quick&&T){ const dbl=e.timeStamp-tap.t<320&&Math.hypot(P.x-tap.x,P.y-tap.y)<36; tap={t:dbl?0:e.timeStamp,x:P.x,y:P.y}; if(dbl){ clearCross(); fit(true); } else if(st._tapHit!=null){ pick(st._tapHit); clearCross(); } else if(P.y<floorY()&&P.x<st.W-L.r) { st._evTap=false; showCross(P.x,P.y); } }
       else if(quick&&st._tapHit!=null) pick(st._tapHit);
+      else if(quick&&st.events.length){ const c=crossAt(), e=c&&evUnder(c); if(e||st._evTap) evPin(e||null); }                                    // a mouse click: on an earnings day it keeps the card, elsewhere it closes it
       else if(moved&&vs.length>1){ const [t0,x0]=vs[0], [t1,x1]=vs[vs.length-1], v=(x1-x0)/Math.max(1,t1-t0); if(e.timeStamp-t1<60&&Math.abs(v)>0.12) st.vx=clamp(v,-4,4); } }
     else if(g.mode==="cross"){ if(!moved&&!g.held){ const dbl=e.timeStamp-tap.t<320; tap={t:0,x:0,y:0}; clearCross(); if(dbl) fit(true); } }
     else if(["a","b","c","body"].includes(g.mode)&&moved) save();
     draw(); }
   cv.addEventListener("pointerup",up);
   cv.addEventListener("pointercancel",e=>{ st.pointers.delete(e.pointerId); clearTimeout(hold); if(st.pointers.size<2) st.pinch=null; if(st.drag&&st.drag.mode==="draw") st.pending=null; st.drag=null; draw(); });
-  cv.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse"&&!st.drag){ st.cross=null; if(st._evc){ st._evc=false; pickEvent(null); } draw(); } });
+  cv.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse"&&!st.drag){ st.cross=null; if(st._evc&&!st._evTap) evLeave(); draw(); } });
   /* once a gesture is the chart's, the page must not scroll or zoom under it (iPhone decides on the first move) */
   cv.addEventListener("touchmove",e=>{ const m=st.drag&&st.drag.mode; if(e.cancelable&&(e.touches.length>1||st.full||(m&&(m!=="pan"||moved)))) e.preventDefault(); },{passive:false});
   for(const t of ["gesturestart","gesturechange","contextmenu"]) cv.addEventListener(t,e=>e.preventDefault());
@@ -446,7 +453,7 @@ window.PXChart=function(wrap){
 
   return {
     /* new prices for the same chart keep the view where it is; a new stock or time frame opens at the default view */
-    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, t0=n0?st.bars[0].t:0, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.pending=null; touchMode(); if(!same) pickEvent(null); }
+    setData(sym,tf,bars,msg){ const newSym=sym!==st.sym, same=!newSym&&tf===st.tf&&st.bars.length&&bars&&bars.length, n0=st.bars.length, t0=n0?st.bars[0].t:0, end=atHome(); st.sym=sym; st.tf=tf; st.bars=bars||[]; st.cache={}; st.msg=msg; if(newSym){ load(); st.cross=null; st.pending=null; touchMode(); if(!same) evPin(null); }
       axisW(); if(same){ let k=0; if(st.bars[0].t<t0){ let lo=0, hi=st.bars.length; while(lo<hi){ const m=(lo+hi)>>1; st.bars[m].t<t0?lo=m+1:hi=m; } k=lo; } if(k){ st.start+=k; if(st.drag&&st.drag.start!=null) st.drag.start+=k; if(st.pinch) st.pinch.i+=k; if(st.anim){ st.anim.s0+=k; st.anim.s1+=k; } } if(end&&!st.drag&&!st.pinch) st.start+=st.bars.length-n0-k; draw(); return; } st.cross=null; fit(); st._home=true; if(!st.W) resize(); },
     /* called when the view comes near the oldest bar: the page may put older ones in front with setData */
     onNeed(f){ st.onNeed=f; }, setBusy(v){ if(st.busy!==!!v){ st.busy=!!v; draw(); } },
@@ -463,7 +470,7 @@ window.PXChart=function(wrap){
     setMagnet(v){ st.magnet=v; }, setSticky(v){ st.sticky=v; }, deselect(){ pick(-1); draw(); },
     deleteSelected:remove, clearDrawings(){ st.drawings=[]; pick(-1); save(); draw(); }, count:()=>st.drawings.length,
     undo(){ if(st.drawings.length){ st.drawings.pop(); pick(-1); save(); draw(); } },
-    crossOff:clearCross, closeEvent(){ st._evTap=false; st._evc=false; pickEvent(null); },
+    crossOff:clearCross, closeEvent(){ st._evIn=false; evPin(null); }, eventSpot(e){ return {x:xOf(evIdx(e)),r:st.W-L.r,mouse:!!st._ms}; }, eventHeld(on){ st._evIn=on; if(on) clearTimeout(st._evT); else if(st._evc&&!st._evTap) evLeave(); },
     fit(){ fit(true); }, redraw(){ st._C=null; draw(); }, resize, onTool(f){ st.onTool=f; }, onChange(f){ st.onChange=f; }, onRead(f){ st.onRead=f; st._rk=null; }, onEvent(f){ st.onEvent=f; }, onSelect(f){ st.onSelect=f; }, onScale(f){ st.onScale=f; },
     zoom(f){ zoomTo(st.n*f,st.W/2,true); }, _st:st, _geo:{xOf,yOf,iOf,pOf,mainH,floorY,evLayout,R:()=>R}
   };
@@ -501,7 +508,8 @@ window.PXChartUI=function(o){
     if(e.next){ const n=Math.max(0,Math.round((e.t-Date.now())/864e5)); rows.push(["In",n===0?"today":n===1?"1 day":n+" days"]); if(e.est!=null) rows.push(["Expected a share","$"+(+e.est).toFixed(2)]); if(e.revE!=null) rows.push(["Expected revenue","$"+(+e.revE).toFixed(1)+"B"]); if(past.length>1) rows.push([`Average move, last ${past.length}`,"±"+(past.reduce((a,x)=>a+Math.abs(x.move),0)/past.length).toFixed(1)+"%"]); }
     else { const $b=v=>v==null?"":`${v<0?"−":""}$${Math.abs(v)>=100?Math.abs(v).toFixed(0):Math.abs(v)>=1?Math.abs(v).toFixed(Math.abs(v)>=10?1:2):(Math.abs(v)*1000).toFixed(0)}${Math.abs(v)>=1?"B":"M"}`, vs=(a,x)=>x?` <b class="${a>=x?"up":"dn"}">${a>=x?"beat":"missed"}</b>`:"";
       rows.push(["Stock the day after",e.move==null?"not known yet":`<b class="${e.move>=0?"up":"dn"}">${pc(e.move)}</b>`]); if(e.eps!=null) rows.push(["Earnings a share",`$${(+e.eps).toFixed(2)}${e.est!=null?`, expected $${(+e.est).toFixed(2)}${vs(+e.eps,+e.est)}`:""}`]); if(e.rev!=null) rows.push(["Revenue",`${$b(+e.rev)}${e.revE!=null?`, expected ${$b(+e.revE)}${vs(+e.rev,+e.revE)}`:e.yoy!=null?`, ${pc(e.yoy)} on the year`:""}`]); if(e.ni!=null) rows.push([e.ni>=0?"Profit":"Loss",`${$b(+e.ni)}${e.nm!=null?`, ${Math.round(e.nm)}% of revenue`:""}`]); }
-    card.innerHTML=`<div class="ceh"><b>${e.next?"Next earnings":"Earnings"}</b><span>${esc(long(e.t))}${WHEN[e.when]?", "+WHEN[e.when]:""}</span><button aria-label="Close">×</button></div>${rows.map(r=>`<div class="cer"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}${o.report&&(!e.next||past.length)?`<button class="ceo" data-report>${e.next?"See the last report":"See the full report"}</button>`:""}`; card._e=e; if(o.pick&&card._d!==e.d){ card._d=e.d; o.pick(e); } });
+    card.innerHTML=`<div class="ceh"><b>${e.next?"Next earnings":"Earnings"}</b><span>${esc(long(e.t))}${WHEN[e.when]?", "+WHEN[e.when]:""}</span><button aria-label="Close">×</button></div>${rows.map(r=>`<div class="cer"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}${o.report&&(!e.next||past.length)?`<button class="ceo" data-report>${e.next?"See the last report":"See the full report"}</button>`:""}`; card._e=e; { const q=chart.eventSpot(e), w=card.offsetWidth; card.style.left=q.mouse&&q.x+14+w<=q.r-6?q.x+14+"px":q.mouse&&q.x<=q.r&&q.x-14-w>=10?q.x-14-w+"px":""; } if(o.pick&&card._d!==e.d){ card._d=e.d; o.pick(e); } });
+  card.addEventListener("pointerenter",e=>{ if(e.pointerType==="mouse") chart.eventHeld(true); }); card.addEventListener("pointerleave",e=>{ if(e.pointerType==="mouse") chart.eventHeld(false); });
   card.addEventListener("click",e=>{ if(e.target.closest("[data-report]")){ o.report(card._e); return; } if(e.target.closest("button")){ chart.closeEvent(); chart.crossOff(); } });
 
   /* the bar with the tools (full screen only): Draw or Indicators; a selected drawing gets its colours and Delete */
