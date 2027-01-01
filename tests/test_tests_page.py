@@ -93,8 +93,21 @@ const q=(rows)=>new Map(rows.map(([cp,K,bid,ask])=>[cp+K,{cp,K,bid,ask,iv:0}]));
 const v2={ticker:"GLD",expiry:"2027-02-19",outD:"2027-02-01",cr:10.8,ml:1928.36,legs:{long_put:280,long_call:365,short_put:310,short_call:335}};
 const none=icModel({...v2}).bex; S.otC["GLD|2027-02-19"]={got:1,spot:327.27,q:q([["P",280,1.14,1.21],["P",310,5.2,5.45],["C",335,9.75,10.05],["C",365,2.6,2.73]])}; const m=icModel(v2);
 TODAY="2026-12-31T18:00:00Z"; S.otC["GLD|2027-02-19"]={got:2,spot:327.53,q:q([["P",290,1.97,1.97],["P",325,10.62,10.62],["C",340,8.37,8.37],["C",375,1.86,1.86]])}; const j=icModel({ticker:"GLD",expiry:"2027-02-19",outD:"2027-01-29",cr:15.16,ml:1984,legs:{long_put:290,long_call:375,short_put:325,short_call:340}});
-console.log(JSON.stringify({none,pnl:+m.pnl.toFixed(2),through:+(m.now(327.27)-m.pnl).toFixed(2),max:+m.max.toFixed(2),j:j.be.map(x=>+x.toFixed(2)),jx:j.bex.map(x=>+x.toFixed(2)),jp:+j.pnl.toFixed(2)}));"""
+const st={P290:{mid:1.97},P325:{mid:10.62},C340:{mid:8.37},C375:{mid:1.86}}; TODAY="2027-01-04T15:30:00Z"; S.otC["GLD|2027-02-19"]={got:3,spot:333,q:q([["P",290,.9,.9],["P",325,7.6,7.6],["C",340,9.6,9.6],["C",375,1.9,1.9]])}; const o=icModel({ticker:"GLD",expiry:"2027-02-19",outD:"2027-01-29",cr:15.16,ml:1984,dte:50,se:327.53,eq:st,legs:{long_put:290,long_call:375,short_put:325,short_call:340}});
+console.log(JSON.stringify({none,pnl:+m.pnl.toFixed(2),through:+(m.now(327.27)-m.pnl).toFixed(2),max:+m.max.toFixed(2),j:j.be.map(x=>+x.toFixed(2)),jx:j.bex.map(x=>+x.toFixed(2)),jp:+j.pnl.toFixed(2),was:o.be0.map(x=>+x.toFixed(2)),is:o.be.map(x=>+x.toFixed(2)),up:+(o.now(334)-o.now(333)).toFixed(1)}));"""
     r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
     assert r["pnl"] == -85.61 and r["through"] == 0 and r["max"] == 1071.64
     assert abs(r["none"][0] - 299.28) < .02 and abs(r["none"][1] - 345.72) < .02          # strikes and credit, with the fees
     assert abs(r["j"][0] - 312.20) < .1 and abs(r["j"][1] - 352.90) < .1 and r["jx"] == [309.84, 355.16] and r["jp"] == 0
+    # four days later: the breakevens of the start are kept next to those of now, and the result follows the stock price
+    assert abs(r["was"][0] - 312.20) < .1 and abs(r["was"][1] - 352.90) < .1 and r["is"] != r["was"] and r["up"] != 0
+
+
+def test_an_open_trade_follows_the_market():
+    """1 Jan 2027, "make sure that the pnl graph moves accordingly and also the spot price": the minute refresh carries the open trade along."""
+    assert "pxRefresh(); icTick(); }" in HTML
+    tick = HTML[HTML.index("function icTick("):HTML.index("\n", HTML.index("icLoad(A,110e3)"))]
+    assert 'PXCore.get("quotes",tk)' in tick and "icApply(); icShow();" in tick
+    assert "Date.now()-(parseTs(q.quote_ts)||0)<35*6e4" in HTML      # never "Live" on a holiday
+    core = (ROOT / "web" / "px-core.js").read_text(encoding="utf-8") if "ROOT" in globals() else open("web/px-core.js", encoding="utf-8").read()
+    assert '"out","se","eq"]' in core and "spot_entry,case when status='open' then entry_quotes end)" in core
