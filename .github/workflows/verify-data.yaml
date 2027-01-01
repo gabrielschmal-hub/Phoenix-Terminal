@@ -19,7 +19,7 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q -r requirements.txt && sudo apt-get install -y -qq poppler-utils >/dev/null
       - name: Financials
-        run: mkdir -p verify/out && node --experimental-strip-types --no-warnings --max-old-space-size=6000 verify/partners.mjs
+        run: mkdir -p verify/out && node --experimental-strip-types --no-warnings --max-old-space-size=6000 verify/run.mjs
       - name: Keep the answers on this branch
         if: always()
         run: |

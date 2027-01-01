@@ -13,7 +13,7 @@
 // Read-only; signed-in allowed people only (same check as the chain function). Answers are cached 15 minutes per ticker.
 
 const createClient: any = () => ({}); const Deno: any = { env: { get: () => "x" } };
-import { joinFacts, joined, OLD_CIK, profitOf, quartersOf, revenueOf, valueAt, yearBefore, type Quarters } from "./quarters.ts";
+import { joined, profitOf, quartersOf, readFacts, RENT_AS_PROFIT, revenueOf, valueAt, yearBefore, type Quarters } from "./quarters.ts";
 
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const out = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
@@ -107,13 +107,13 @@ export function pickQuarters(cf: any, years = 7, ticker = "") {
     // figures from before a share split are brought to today's shares, when a later filing hasn't already done it
     if (eps && ni && sh) { const f = eps / (ni / sh), k = [2, 3, 4, 5, 6, 8, 10, 15, 20, 25, 30, 50].map((n) => ({ n, m: Math.abs(f / n - 1) })).sort((a, b) => a.m - b.m)[0]; if (f > 1.7 && k.m < .25) eps /= k.n; }
     const z = valueAt(Q.rev, end), b = z && yearBefore(z, Q.rev);      // the year before, counted the same way; cmp false = there is no such number
-    return { end, rev, ...(b ? b.val == null ? { cmp: false } : { revY: b.val } : {}), gp: v("gp") ?? (rev != null && cogs != null ? rev - cogs : null), op: v("op"), ni, eps: eps == null ? null : Math.round(eps * 100) / 100, epsx: e?.x || undefined, ocf, fcf: ocf == null ? null : ocf - (cap ?? 0) };
+    return { end, rev, ...(b ? b.val == null ? { cmp: false } : { revY: b.val } : {}), gp: v("gp") ?? (rev != null && cogs != null ? rev - cogs : null), op: RENT_AS_PROFIT.has(ticker) ? null : v("op"), ni, eps: eps == null ? null : Math.round(eps * 100) / 100, epsx: e?.x || undefined, ocf, fcf: ocf == null ? null : ocf - (cap ?? 0) };
   });
 }
 const facts = (sym: string, db: ReturnType<typeof createClient>) => keep("facts " + sym, 6, async () => {
   const cik = await cikOf(sym, db); if (!cik) return { v: { quarters: [], note: "no SEC number for " + sym }, good: false };
-  const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`, { headers: SEC_UA }); if (!r.ok) return { v: { quarters: [], error: "SEC HTTP " + r.status }, good: false };
-  let cf = await r.json(); const was = OLD_CIK[sym]; if (was) { const o = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(was).padStart(10, "0")}.json`, { headers: SEC_UA }); if (o.ok) cf = joinFacts(cf, await o.json()); }      // moved to a new SEC number
+  let bad = 0; const cf = await readFacts(async (c) => { const r = await fetch(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(c).padStart(10, "0")}.json`, { headers: SEC_UA }); if (r.ok) return await r.json(); await r.body?.cancel(); bad = r.status; return null; }, cik, sym);
+  if (!cf) return { v: { quarters: [], error: "SEC HTTP " + bad }, good: false };
   const quarters = pickQuarters(cf, 7, sym), per = PER[sym]; if (per) for (const q of quarters) if (q.eps != null) q.eps = Math.round(q.eps / per * 100) / 100; return { v: { ticker: sym, quarters, source: "SEC company facts" }, good: quarters.length > 0 };
 });
 /* the press release is the filing's exhibit 99.1; the page builds its own plain text and tables from it */

@@ -171,7 +171,7 @@ export function adopt(main: any, partner: any) {
 export async function readFacts(get: (cik: number) => Promise<any | null>, cik: number, ticker: string, today = Date.now() / 864e5): Promise<any | null> {
   let cf = await get(cik); if (!cf) return null; const was = OLD_CIK[ticker]; if (was) cf = joinFacts(cf, await get(was));
   const short = () => { const P = profitOf(cf.facts?.["us-gaap"] ?? {}, iso(today - 800)), e = [...P.values()].map((q) => q.e).sort((a, b) => a - b); return !e.length || today - e[e.length - 1] > 128 || e.some((x, i) => i && x - e[i - 1] > 130); };
-  for (const p of PARTNERS[ticker] ?? []) { if (!short()) break; const more = adopt(cf, await get(p)); if (more) cf = more; }
+  for (const p of PARTNERS[ticker] ?? []) { if (!short()) break; const more = adopt(cf, await get(p).catch(() => null)); if (more) cf = more; }
   return cf;
 }
 export function joinFacts(now: any, old: any) {
@@ -187,8 +187,10 @@ export function joinFacts(now: any, old: any) {
 export type Row = Record<string, any> & { q: string; revenue_B: number | null };
 const r1 = (x: number | null) => x == null || !isFinite(x) ? null : Math.round(x * 10) / 10;
 const monthEnd = (n: number) => { const d = new Date((n - 15) * 864e5); return iso(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0) / 864e5); };
+// these landlords file rent minus running costs as "operating income", before wear and tear (72% of revenue at Regency, where 38% is right): no number is better than that one
+export const RENT_AS_PROFIT = new Set(["AHR", "CUZ", "ESS", "FRT", "HIW", "IVT", "OHI", "REG", "SLG", "UDR"]);
 export const MAX_STEP = 130;                                                          // two quarters further apart than this have one missing between them
-export const holesIn = (R: Row[]) => R.flatMap((x, i) => { const g = i ? day(x.q) - day(R[i - 1].q) : 0; return g > MAX_STEP ? Array.from({ length: Math.round(g / 91) - 1 }, (_, k) => monthEnd(day(R[i - 1].q) + g * (k + 1) / Math.round(g / 91))) : []; });
+export const holesIn = (R: Row[]) => R.flatMap((x, i) => { const g = i ? day(x.q) - day(R[i - 1].q) : 0; return g > MAX_STEP && !x.moved ? Array.from({ length: Math.round(g / 91) - 1 }, (_, k) => monthEnd(day(R[i - 1].q) + g * (k + 1) / Math.round(g / 91))) : []; });
 // growth against the quarter before only when it is the quarter before, and a year's profit only from four quarters in a row
 export function finish(f: any): any {
   const R: Row[] = f.quarters;
@@ -197,7 +199,7 @@ export function finish(f: any): any {
     if (p) x.rev_qoq = day(x.q) - day(p.q) <= MAX_STEP && !x.step ? up(x.revenue_B, p.revenue_B) : null; else x.rev_qoq ??= null;
     if (y && (x.src || y.src)) x.rev_yoy ??= up(x.revenue_B, y.revenue_B);
   });
-  const four = R.slice(-4), row = four.length === 4 && !holesIn(four).length && four.every((x) => x.net_income_B != null), ttm = row ? four.reduce((s, x) => s + x.net_income_B, 0) : f.ttm_year ?? null;
+  const four = R.slice(-4), row = four.length === 4 && !holesIn(four).length && !four.slice(1).some((x) => x.moved) && four.every((x) => x.net_income_B != null), ttm = row ? four.reduce((s, x) => s + x.net_income_B, 0) : f.ttm_year ?? null;
   f.ttm_ni_B = ttm == null ? null : Math.round(ttm * 1000) / 1000; if (f.mcap_B != null) f.pe = ttm && ttm > 0 ? r1(f.mcap_B / ttm) : null;
   const h = holesIn(R).filter((e) => !(f.unsure ?? []).some((u: string) => Math.abs(day(u) - day(e)) <= 25)); if (h.length) f.holes = h; else delete f.holes; return f;
 }
@@ -207,6 +209,9 @@ export function withYahoo(f: any, Y: Row[], checked = false): any | null {
   const R: Row[] = f?.quarters ?? [], near = (q: string) => R.find((x) => Math.abs(day(x.q) - day(q)) <= 25);
   const both = Y.map((y) => [y.revenue_B, near(y.q)?.revenue_B]).filter(([a, b]) => a && b).map(([a, b]) => Math.abs(a! / b! - 1)).sort((a, b) => a - b);
   if (!R.length || (!checked && (!both.length || both[both.length >> 1] > .1))) return null;
+  // where the two mean something else by a margin, Yahoo's is left out instead of standing beside the company's own
+  const other = ["gross_margin", "op_margin", "net_margin", "fcf_margin", "ebitda_margin"].filter((k) => { const d = Y.flatMap((y) => { const r = near(y.q); return r && !r.src && r[k] != null && y[k] != null ? [Math.abs(r[k] - y[k])] : []; }).sort((a, b) => a - b); return d.length && d[d.length >> 1] > 3; });
+  const less = (y: Row) => { const z = { ...y }; for (const k of other) { z[k] = null; if (k === "ebitda_margin") z.ebitda_B = null; if (k === "fcf_margin") z.fcf_B = null; } return z; };
   const add = Y.filter((y) => y.revenue_B != null && y.q > R[0].q && !near(y.q) && !(f.unsure ?? []).some((u: string) => Math.abs(day(u) - day(y.q)) <= 25)); if (!add.length) return null;
-  return finish({ ...f, quarters: [...R, ...add.map((y) => ({ ...y, rev_qoq: null, rev_yoy: null, src: "Yahoo" }))].sort((a, b) => a.q < b.q ? -1 : 1).slice(-8) });
+  return finish({ ...f, quarters: [...R, ...add.map(less).map((y) => ({ ...y, rev_qoq: null, rev_yoy: null, src: "Yahoo" }))].sort((a, b) => a.q < b.q ? -1 : 1).slice(-8) });
 }

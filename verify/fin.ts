@@ -21,7 +21,7 @@
 // Every run stamps a heartbeat (lanes sec_cik, sec_index, sec_f4, sec_fin).
 
 const createClient: any = () => ({}); const Deno: any = { env: { get: () => "x" } };
-import { factList, finish, joinFacts, lastTwelve, OLD_CIK, PROFIT, profitOf, quartersOf, revenueOf, valueAt, withYahoo, yearBefore, yearOn, type Fact, type Quarters } from "./quarters.ts";
+import { factList, finish, lastTwelve, PROFIT, profitOf, quartersOf, readFacts, RENT_AS_PROFIT, revenueOf, valueAt, withYahoo, yearBefore, yearOn, type Fact, type Quarters } from "./quarters.ts";
 
 const SB = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const UA = { "User-Agent": Deno.env.get("SEC_IDENTITY") || "Phoenix Research gabriel@example.com", "Accept-Encoding": "gzip, deflate" };
@@ -208,7 +208,7 @@ function buildFin(cf: any, price: number | null, ticker = "") {
     wk = (q: string) => { const z = D.rev.get(q)!; return Math.round((z.e - z.s + 1) / 7); };                  // Costco: 12, 12, 12 and 16 weeks
   const all = ends.map((q) => {
     const rev = at("rev", q), cogs = at("cogs", q), gpv = at("gp", q) ?? (rev != null && cogs != null ? rev - cogs : null);
-    const op = at("op", q), ni = at("ni", q), ocf = at("ocf", q), capex = at("capex", q), da = at("da", q);
+    const op = RENT_AS_PROFIT.has(ticker) ? null : at("op", q), ni = at("ni", q), ocf = at("ocf", q), capex = at("capex", q), da = at("da", q);
     const eq = near(I.eq, q, 15), debt = (near(I.ltd, q, 15) ?? 0) + (near(I.std, q, 15) ?? 0), ca = near(I.ca, q, 15), cl = near(I.cl, q, 15);
     const fcf = ocf != null ? ocf - (capex ?? 0) : null, ebitda = op != null && da != null ? op + da : null;
     return { q, revenue_B: r3(rev != null ? rev / 1e9 : null), rev_qoq: null, rev_yoy: null,
@@ -218,7 +218,8 @@ function buildFin(cf: any, price: number | null, ticker = "") {
       roe: eq && eq > 0 && ni != null ? r1(ni / eq * 100) : null, debt_equity: eq && eq > 0 && debt ? r2(debt / eq) : null, current_ratio: ca && cl ? r2(ca / cl) : null, ...(Math.abs(wk(q) - 13) > 1 || ends.some((e) => Math.abs(wk(e) - 13) > 1) ? { weeks: wk(q) } : {}) };
   });
   // growth on a year earlier from the numbers before rounding, and on the same way of counting. step: from this quarter on the company counts differently (it sold or spun off a part)
-  (all as any[]).forEach((x, i) => { const v = D.rev.get(x.q)!, p = i ? D.rev.get(ends[i - 1])! : null; x.rev_yoy = r1(yearOn(v, D.rev)); if (yearBefore(v, D.rev)?.step) x.step = true; if (p && p.val && v.e - p.e <= 130 && !x.step) x.rev_qoq = r1((v.val / p.val - 1) * 100); });
+  (all as any[]).forEach((x, i) => { const v = D.rev.get(x.q)!, p = i ? D.rev.get(ends[i - 1])! : null; x.rev_yoy = r1(yearOn(v, D.rev)); if (yearBefore(v, D.rev)?.step) x.step = true; if (p && v.s - p.e > 20 && v.s - p.e < 70) x.moved = true;      // FedEx, Ferguson: a few odd months between an old fiscal year and a new one
+    if (p && p.val && v.e - p.e <= 130 && !x.step) x.rev_qoq = r1((v.val / p.val - 1) * 100); });
   const quarters = all.slice(-8), last = quarters.at(-1)?.q;
   // foreign filers (20-F, 40-F) count ordinary shares, not the ADRs the price is for: no market value from those
   const sh = factList(cf?.facts?.dei ?? {}, "EntityCommonStockSharesOutstanding", "shares").filter((x) => /^10-/.test(x.form)).sort((a, b) => a.end.localeCompare(b.end)).pop()?.val ?? null;
@@ -330,12 +331,9 @@ async function modeFin(t0: number) {
   for (const x of due.slice(0, FIN_PER_CALL)) {          // company-facts files are several MB: a few per call stays inside the worker's limits
     if (Date.now() - t0 > BUDGET - 8000) break;
     try {
-      const r = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(x.cik).padStart(10, "0")}.json`);
       const now = new Date().toISOString();
-      if (r.status === 404) { await r.body?.cancel(); await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, checked_at: now }); done++; continue; }
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      let cf = await r.json();
-      const was = OLD_CIK[x.ticker]; if (was) { const o = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(was).padStart(10, "0")}.json`); if (o.ok) cf = joinFacts(cf, await o.json()); else await o.body?.cancel(); }
+      const cf = await readFacts(async (cik) => { const r = await sec(`https://data.sec.gov/api/xbrl/companyfacts/CIK${String(cik).padStart(10, "0")}.json`); if (r.ok) return await r.json(); await r.body?.cancel(); if (r.status === 404) return null; throw new Error("HTTP " + r.status); }, x.cik, x.ticker);
+      if (!cf) { await SB.from("sec_fin").upsert({ ticker: x.ticker, cik: x.cik, checked_at: now }); done++; continue; }
       const { data: p } = await SB.from("prices_universe").select("last").eq("ticker", x.ticker).maybeSingle();
       const { data: old } = await SB.from("sec_fin").select("last_q,f").eq("ticker", x.ticker).maybeSingle(), yah = old?.f?.source === "Yahoo Finance";
       let f: any = buildFin(cf, p?.last ? Number(p.last) : null, x.ticker);
