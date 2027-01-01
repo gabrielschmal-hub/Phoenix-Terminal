@@ -1,0 +1,41 @@
+name: Verify data (test branch only)
+# Reads public SEC, Yahoo, OpenFIGI and House files with the new readers and stores the answers on this branch. No keys, no database, nothing live.
+on:
+  push:
+    branches: [verify-data]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SEC_IDENTITY: "Phoenix Research gabriel@example.com"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q -r requirements.txt && sudo apt-get install -y -qq poppler-utils >/dev/null
+      - name: Financials
+        run: node --experimental-strip-types --no-warnings --max-old-space-size=6000 verify/run.mjs
+      - name: Funds and House
+        if: always()
+        run: |
+          cp verify/phoenix_new.py phoenix.py
+          cp outputs/house_ptr_seen.json outputs/congress_trades.json verify/out/
+          python - <<'P' 2>&1 | tee verify/out/funds.log
+          import os, phoenix as P
+          P.OUTPUTS_DIR = os.path.abspath("verify/out")
+          P.sb_heartbeat = lambda *a, **k: print("beat", a)
+          P._note_new_filing = lambda *a, **k: print("new", a[:7])
+          P.run_institutional_13f()
+          print("house", P.run_house_ptrs())
+          P
+      - name: Keep the answers on this branch
+        if: always()
+        run: |
+          git checkout -q -- phoenix.py; cd verify/out && rm -f congress_trades.json politicians.json house_ptr_seen.json sec_name_map.json && gzip -9 -f *.json && cd ../..
+          git config user.name verify; git config user.email verify@users.noreply.github.com
+          git add verify/out && git commit -qm "answers" && git push -q origin HEAD:verify-data
