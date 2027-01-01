@@ -472,3 +472,9 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 - **The replay** (`run_grenade_backtest`) leaves out old files and chains more than 3% away from the close, and for an entry never uses a close that already knows the report.
 - **`ic_vol_history` is left as it is**: the rank uses only the highest and lowest value, and it moved for 5 of 108 names without the repeated values.
 - **Condor V1 stopped** (`CONDOR_V1_ON = False`): eight decision mornings, 1,132 checks, nothing passed. Its rules stay in the code as the base of V2 and V3, its page is under the older tests once it has trades, and its "no trade today" messages end. V2 runs on as the one thing V3 can be compared with.
+
+## 1 Jan 2027 · Tests over the full width, and every rule of every test
+
+- **Width** (Gabriel, photo of his Mac: "massive space that isn't used"). The test's card was capped at 560 px. `#tsTab` is now a size container (`tests`): from 1,060 px it has three columns (cards, the test, `.tsx`), below that and from a 1,000 px window two, over the full width. The third column (`tSide`) shows what the links of a test open, without the tap; its choice (`S.tSd`) stays when another test is picked, and its scroll position survives a redraw. Phones are unchanged.
+- **The rules** (Gabriel: "add every single rule for each test we are doing inside the rules"). `MM_RULES`, `OT_RULES` and the WSP rules are now complete lists in groups, drawn by `tRules`. Source: `phoenix.py` (`CONDOR_V2`, `CONDOR_V3`, `GRENADE`, `IC`), `controls/*.json`, `trading/mme_ft.py`, `trading/wsp_ft.py`.
+- **`tests/test_rules_page.py` reads the page with node and holds the numbers against the engines.** Change a rule in an engine and the test fails until the page says the same.
