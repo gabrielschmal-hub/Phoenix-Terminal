@@ -1,6 +1,6 @@
 {
- "asof": "2026-12-31 05:21 UTC",
- "count": 88,
+ "asof": "2027-01-01 05:21 UTC",
+ "count": 100,
  "events": [
   {
    "date": "2026-12-30",
@@ -705,6 +705,102 @@
    "detail": "NYSE and Nasdaq closed.",
    "importance": "high",
    "short": "Closed"
+  },
+  {
+   "date": "2028-01-21",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-02-18",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-03-17",
+   "type": "OPEX",
+   "label": "Triple witching",
+   "detail": "Index, options and futures expire together; the largest positioning reset of the quarter.",
+   "importance": "high",
+   "short": "Triple witching"
+  },
+  {
+   "date": "2028-04-21",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-05-19",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-06-16",
+   "type": "OPEX",
+   "label": "Triple witching",
+   "detail": "Index, options and futures expire together; the largest positioning reset of the quarter.",
+   "importance": "high",
+   "short": "Triple witching"
+  },
+  {
+   "date": "2028-07-21",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-08-18",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-09-15",
+   "type": "OPEX",
+   "label": "Triple witching",
+   "detail": "Index, options and futures expire together; the largest positioning reset of the quarter.",
+   "importance": "high",
+   "short": "Triple witching"
+  },
+  {
+   "date": "2028-10-20",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-11-17",
+   "type": "OPEX",
+   "label": "Monthly OPEX",
+   "detail": "Monthly expiry. Dealer gamma rolls off and the levels reset on Monday.",
+   "importance": "medium",
+   "short": "Monthly OPEX"
+  },
+  {
+   "date": "2028-12-15",
+   "type": "OPEX",
+   "label": "Triple witching",
+   "detail": "Index, options and futures expire together; the largest positioning reset of the quarter.",
+   "importance": "high",
+   "short": "Triple witching"
   }
  ]
 }

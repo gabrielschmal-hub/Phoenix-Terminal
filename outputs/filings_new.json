@@ -1,189 +1,3332 @@
 {
- "asof": "2026-12-31 05:54 UTC",
+ "asof": "2027-01-01 06:01 UTC",
  "latest": {
-  "run": "2026-12-31 05:54 UTC",
-  "count": 14,
+  "run": "2027-01-01 06:01 UTC",
+  "count": 162,
   "by_source": {
-   "SEC Form 4": 14
+   "SEC Form 4": 162
   },
   "top_members": [
    [
-    "Fraga Francisco (EVP, CIO and CTO)",
-    3
+    "Jenkins William D Jr (President)",
+    46
    ],
    [
-    "Newman Hood Alisa (See Remarks)",
-    2
+    "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    25
    ],
    [
-    "Markus Maura A. (Director)",
-    2
+    "GOETZ JAMES J (Director)",
+    24
    ],
    [
-    "Newstead Jennifer (SVP, GC and Government Affairs)",
-    1
+    "Golechha Dipak (EVP, Chief Financial Officer)",
+    18
    ],
    [
-    "Smith LeAnn B (EVP &amp; Chief HR Officer)",
-    1
+    "Malady Kyle (EVP and Group CEO-VZ Business)",
+    8
    ],
    [
-    "Rutledge Napoleon B JR (SVP, Controller &amp; CAO)",
-    1
+    "Bawa Aparna (Director)",
+    6
    ],
    [
-    "Lerman Bradley E (Director)",
-    1
+    "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    5
    ],
    [
-    "TYLER BRIAN S. (Director, Chief Executive Officer)",
-    1
+    "Paul Josh D. (Chief Accounting Officer)",
+    5
    ]
   ],
   "rows": [
    {
     "source": "SEC Form 4",
-    "member": "Newstead Jennifer (SVP, GC and Government Affairs)",
-    "ticker": "AAPL",
+    "member": "ARNOLD FRANCES (Director)",
+    "ticker": "GOOG",
     "side": "sell",
-    "date": "2026-12-29",
-    "reported": "2026-12-30",
-    "amount": "$853,715",
-    "shares": 2480.0
+    "date": "2026-12-31",
+    "reported": "2026-12-31",
+    "amount": "$22,734",
+    "shares": 82.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Smith LeAnn B (EVP &amp; Chief HR Officer)",
-    "ticker": "MCK",
+    "member": "Clark Kyle (Director, SEE REMARKS)",
+    "ticker": "BETA",
     "side": "sell",
-    "date": "2026-12-15",
-    "reported": "2026-12-16",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 15000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Clark Kyle (Director, SEE REMARKS)",
+    "ticker": "BETA",
+    "side": "sell",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 15000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Clark Kyle (Director, SEE REMARKS)",
+    "ticker": "BETA",
+    "side": "sell",
+    "date": "2026-12-31",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 15000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    "ticker": "BAC",
+    "side": "buy",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
+    "amount": "$13",
+    "shares": 2.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    "ticker": "BAC",
+    "side": "buy",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "$31,108",
+    "shares": 3519.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    "ticker": "BAC",
+    "side": "buy",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "$9",
+    "shares": 1.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    "ticker": "BAC",
+    "side": "buy",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "$13,083",
+    "shares": 1480.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+    "ticker": "BAC",
+    "side": "sell",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
+    "amount": "$44,550",
+    "shares": 5000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Burkhalter Danielle (Chief People &amp; Transf. Officer)",
+    "ticker": "SGRY",
+    "side": "sell",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
     "amount": "",
     "shares": 0.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Markus Maura A. (Director)",
-    "ticker": "BR",
+    "member": "Doherty David T (Chief Financial Officer)",
+    "ticker": "SGRY",
     "side": "sell",
-    "date": "2026-11-23",
-    "reported": "2026-11-24",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
     "amount": "",
-    "shares": 3060.0
+    "shares": 0.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Newman Hood Alisa (See Remarks)",
-    "ticker": "EE",
+    "member": "GIAMATTEO JOHN JOSEPH (Director, CEO &amp; President, Secure Comm.)",
+    "ticker": "BB",
     "side": "sell",
-    "date": "2026-11-11",
-    "reported": "2026-11-12",
-    "amount": "$84,128",
+    "date": "2026-12-29",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 100000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Foote Tim (Chief Financial Officer)",
+    "ticker": "BB",
+    "side": "sell",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 20000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Kurtz Philip S. (CLO &amp; Corp. Secretary)",
+    "ticker": "BB",
+    "side": "sell",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "",
+    "shares": 20000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "HAGAN JAMES MALCOLM (Director)",
+    "ticker": "SAIL",
+    "side": "sell",
+    "date": "2026-12-30",
+    "reported": "2026-12-31",
+    "amount": "$378,450",
+    "shares": 12615.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Agrawal Neeraj (Director)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-12-28",
+    "reported": "2026-12-30",
+    "amount": "",
+    "shares": 188749.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Agrawal Neeraj (Director)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-12-29",
+    "reported": "2026-12-30",
+    "amount": "",
+    "shares": 115371.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+    "ticker": "VRSN",
+    "side": "sell",
+    "date": "2026-12-29",
+    "reported": "2026-12-30",
+    "amount": "$343,370",
+    "shares": 1000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Armstrong Courtney D (Director)",
+    "ticker": "VRSN",
+    "side": "sell",
+    "date": "2026-10-07",
+    "reported": "2026-12-30",
+    "amount": "",
+    "shares": 0.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 80.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 320.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 720.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 720.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
     "shares": 2200.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Newman Hood Alisa (See Remarks)",
-    "ticker": "EE",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
     "side": "sell",
-    "date": "2026-11-11",
-    "reported": "2026-11-12",
-    "amount": "$155,924",
-    "shares": 4069.0
-   },
-   {
-    "source": "SEC Form 4",
-    "member": "Markus Maura A. (Director)",
-    "ticker": "BR",
-    "side": "sell",
-    "date": "2026-11-12",
-    "reported": "2026-11-12",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
     "amount": "",
-    "shares": 3180.0
+    "shares": 1819.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Fraga Francisco (EVP, CIO and CTO)",
-    "ticker": "MCK",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
     "side": "sell",
-    "date": "2026-11-05",
-    "reported": "2026-11-06",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 761.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 520.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "",
+    "shares": 320.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-23",
+    "reported": "2026-12-29",
+    "amount": "$20,022",
+    "shares": 40.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-17",
+    "reported": "2026-12-21",
+    "amount": "$685,245",
+    "shares": 1500.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 875.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 761.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 531.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 447.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 229.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 789.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1072.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1276.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1833.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 978.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 606.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 964.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1033.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 338.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1029.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 3099.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 2723.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 8104.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 4073.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 3027.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 3924.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 3469.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 3827.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 1442.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-15",
+    "reported": "2026-12-17",
+    "amount": "",
+    "shares": 748.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Fridman Michal (SVP Finance)",
+    "ticker": "PAYO",
+    "side": "sell",
+    "date": "2026-12-08",
+    "reported": "2026-12-09",
     "amount": "",
     "shares": 0.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Fraga Francisco (EVP, CIO and CTO)",
-    "ticker": "MCK",
+    "member": "Paul Josh D. (Chief Accounting Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-03",
+    "amount": "$355,239",
+    "shares": 900.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-30",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 47500.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 873.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 6275.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 3963.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 3082.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 10371.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 10501.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 5035.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 2880.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 2689.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 1271.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 240.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-12-01",
+    "reported": "2026-12-02",
+    "amount": "",
+    "shares": 320.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McDonnell Edward M. (Chief Revenue Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-23",
+    "reported": "2026-11-25",
+    "amount": "$242,934",
+    "shares": 5230.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Paul Josh D. (Chief Accounting Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-20",
+    "reported": "2026-11-24",
+    "amount": "$394,537",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Hyman Jonathan (Chief Technology Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-19",
+    "reported": "2026-11-20",
+    "amount": "",
+    "shares": 9249.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Hyman Jonathan (Chief Technology Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-17",
+    "reported": "2026-11-19",
+    "amount": "$746,566",
+    "shares": 16007.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malik Astha (Chief Business Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-17",
+    "reported": "2026-11-19",
+    "amount": "$772,825",
+    "shares": 16570.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malik Astha (Chief Business Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-18",
+    "reported": "2026-11-19",
+    "amount": "",
+    "shares": 10795.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "McDonnell Edward M. (Chief Revenue Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-17",
+    "reported": "2026-11-19",
+    "amount": "$730,849",
+    "shares": 15670.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malik Pankaj (Chief Accounting Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-17",
+    "reported": "2026-11-19",
+    "amount": "$100,323",
+    "shares": 2151.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Magnuson William (Director, Chief Executive Officer)",
+    "ticker": "BRZE",
+    "side": "sell",
+    "date": "2026-11-17",
+    "reported": "2026-11-19",
+    "amount": "$2,195,765",
+    "shares": 47079.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1200.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1240.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 3313.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1120.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1242.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1440.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 440.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 2109.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1931.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1760.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 2240.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 800.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-03",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 120.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
     "side": "sell",
     "date": "2026-11-04",
     "reported": "2026-11-05",
     "amount": "",
-    "shares": 0.0
+    "shares": 80.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Fraga Francisco (EVP, CIO and CTO)",
-    "ticker": "MCK",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
     "side": "sell",
-    "date": "2026-10-15",
-    "reported": "2026-10-19",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
     "amount": "",
-    "shares": 0.0
+    "shares": 280.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Carey Thomas P (Corporate VP)",
-    "ticker": "BR",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 200.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 280.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 685.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 3592.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 4404.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 2316.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 3302.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 858.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 1035.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 205.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 520.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 80.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 440.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 320.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-04",
+    "reported": "2026-11-05",
+    "amount": "",
+    "shares": 440.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 2301.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 640.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 840.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 1149.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 531.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 680.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 1040.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 760.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 1149.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 771.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 1822.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 2858.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 2951.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 450.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "",
+    "shares": 240.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Jenkins William D Jr (President)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-11-02",
+    "reported": "2026-11-03",
+    "amount": "$14,674",
+    "shares": 40.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-10-20",
+    "reported": "2026-10-21",
+    "amount": "$48,928",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-10-13",
+    "reported": "2026-10-14",
+    "amount": "$47,223",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-10-09",
+    "reported": "2026-10-09",
+    "amount": "$69,700",
+    "shares": 170.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-10-09",
+    "reported": "2026-10-09",
+    "amount": "$33,370",
+    "shares": 80.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-10-06",
+    "reported": "2026-10-07",
+    "amount": "$50,325",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Paul Josh D. (Chief Accounting Officer)",
+    "ticker": "PANW",
     "side": "sell",
     "date": "2026-10-01",
     "reported": "2026-10-05",
-    "amount": "",
-    "shares": 2501.0
+    "amount": "$158,280",
+    "shares": 400.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Rutledge Napoleon B JR (SVP, Controller &amp; CAO)",
-    "ticker": "MCK",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-09-29",
+    "reported": "2026-09-30",
+    "amount": "$51,040",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 900.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 2160.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 9539.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 5301.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 6400.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 2200.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "",
+    "shares": 900.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "$39,621",
+    "shares": 100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-24",
+    "reported": "2026-09-28",
+    "amount": "$102,098",
+    "shares": 260.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-09-22",
+    "reported": "2026-09-23",
+    "amount": "$52,415",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 900.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 910.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 3348.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 4313.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 4751.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 1293.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 1504.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 700.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 1000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 781.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "GOETZ JAMES J (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-17",
+    "reported": "2026-09-21",
+    "amount": "",
+    "shares": 500.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Key John P. (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-14",
+    "reported": "2026-09-16",
+    "amount": "$940,075",
+    "shares": 2500.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-14",
+    "reported": "2026-09-16",
+    "amount": "$373,605",
+    "shares": 1000.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Bawa Aparna (Director)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-09-15",
+    "reported": "2026-09-16",
+    "amount": "$188,590",
+    "shares": 500.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
+    "side": "sell",
+    "date": "2026-09-15",
+    "reported": "2026-09-16",
+    "amount": "$56,309",
+    "shares": 1100.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
     "side": "sell",
     "date": "2026-09-08",
-    "reported": "2026-09-10",
-    "amount": "",
-    "shares": 0.0
+    "reported": "2026-09-09",
+    "amount": "$54,978",
+    "shares": 1100.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Lerman Bradley E (Director)",
-    "ticker": "MCK",
+    "member": "Paul Josh D. (Chief Accounting Officer)",
+    "ticker": "PANW",
     "side": "sell",
-    "date": "2026-08-10",
-    "reported": "2026-08-11",
-    "amount": "$268,590",
-    "shares": 301.0
+    "date": "2026-09-01",
+    "reported": "2026-09-03",
+    "amount": "$336,312",
+    "shares": 900.0
    },
    {
     "source": "SEC Form 4",
-    "member": "Duelks Robert N (Director)",
-    "ticker": "BR",
+    "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+    "ticker": "VZ",
     "side": "sell",
-    "date": "2026-02-06",
-    "reported": "2026-08-10",
-    "amount": "$48,728",
-    "shares": 253.0
+    "date": "2026-09-01",
+    "reported": "2026-09-02",
+    "amount": "$55,550",
+    "shares": 1100.0
    },
    {
     "source": "SEC Form 4",
-    "member": "TYLER BRIAN S. (Director, Chief Executive Officer)",
-    "ticker": "MCK",
+    "member": "Paul Josh D. (Chief Accounting Officer)",
+    "ticker": "PANW",
+    "side": "sell",
+    "date": "2026-08-25",
+    "reported": "2026-08-27",
+    "amount": "$318,393",
+    "shares": 900.0
+   },
+   {
+    "source": "SEC Form 4",
+    "member": "Thorning-Schmidt Helle (Director)",
+    "ticker": "PANW",
     "side": "sell",
     "date": "2026-07-07",
     "reported": "2026-07-08",
-    "amount": "",
-    "shares": 0.0
+    "amount": "$242,795",
+    "shares": 700.0
    }
   ]
  },
  "history": [
+  {
+   "run": "2027-01-01 06:01 UTC",
+   "count": 162,
+   "by_source": {
+    "SEC Form 4": 162
+   },
+   "top_members": [
+    [
+     "Jenkins William D Jr (President)",
+     46
+    ],
+    [
+     "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     25
+    ],
+    [
+     "GOETZ JAMES J (Director)",
+     24
+    ],
+    [
+     "Golechha Dipak (EVP, Chief Financial Officer)",
+     18
+    ],
+    [
+     "Malady Kyle (EVP and Group CEO-VZ Business)",
+     8
+    ],
+    [
+     "Bawa Aparna (Director)",
+     6
+    ],
+    [
+     "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     5
+    ],
+    [
+     "Paul Josh D. (Chief Accounting Officer)",
+     5
+    ]
+   ],
+   "rows": [
+    {
+     "source": "SEC Form 4",
+     "member": "ARNOLD FRANCES (Director)",
+     "ticker": "GOOG",
+     "side": "sell",
+     "date": "2026-12-31",
+     "reported": "2026-12-31",
+     "amount": "$22,734",
+     "shares": 82.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Clark Kyle (Director, SEE REMARKS)",
+     "ticker": "BETA",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 15000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Clark Kyle (Director, SEE REMARKS)",
+     "ticker": "BETA",
+     "side": "sell",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 15000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Clark Kyle (Director, SEE REMARKS)",
+     "ticker": "BETA",
+     "side": "sell",
+     "date": "2026-12-31",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 15000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     "ticker": "BAC",
+     "side": "buy",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "$13",
+     "shares": 2.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     "ticker": "BAC",
+     "side": "buy",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "$31,108",
+     "shares": 3519.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     "ticker": "BAC",
+     "side": "buy",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "$9",
+     "shares": 1.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     "ticker": "BAC",
+     "side": "buy",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "$13,083",
+     "shares": 1480.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC. (10% owner; 10% owner)",
+     "ticker": "BAC",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "$44,550",
+     "shares": 5000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Burkhalter Danielle (Chief People &amp; Transf. Officer)",
+     "ticker": "SGRY",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Doherty David T (Chief Financial Officer)",
+     "ticker": "SGRY",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GIAMATTEO JOHN JOSEPH (Director, CEO &amp; President, Secure Comm.)",
+     "ticker": "BB",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 100000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Foote Tim (Chief Financial Officer)",
+     "ticker": "BB",
+     "side": "sell",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 20000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Kurtz Philip S. (CLO &amp; Corp. Secretary)",
+     "ticker": "BB",
+     "side": "sell",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "",
+     "shares": 20000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "HAGAN JAMES MALCOLM (Director)",
+     "ticker": "SAIL",
+     "side": "sell",
+     "date": "2026-12-30",
+     "reported": "2026-12-31",
+     "amount": "$378,450",
+     "shares": 12615.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Agrawal Neeraj (Director)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-12-28",
+     "reported": "2026-12-30",
+     "amount": "",
+     "shares": 188749.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Agrawal Neeraj (Director)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-30",
+     "amount": "",
+     "shares": 115371.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "BIDZOS D JAMES (Director, Exec. Chairman, Pres, &amp; CEO)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-12-29",
+     "reported": "2026-12-30",
+     "amount": "$343,370",
+     "shares": 1000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Armstrong Courtney D (Director)",
+     "ticker": "VRSN",
+     "side": "sell",
+     "date": "2026-10-07",
+     "reported": "2026-12-30",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 80.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 320.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 720.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 720.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 2200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 1819.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 761.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 520.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "",
+     "shares": 320.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-23",
+     "reported": "2026-12-29",
+     "amount": "$20,022",
+     "shares": 40.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-17",
+     "reported": "2026-12-21",
+     "amount": "$685,245",
+     "shares": 1500.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 875.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 761.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 531.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 447.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 229.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 789.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1072.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1276.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1833.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 978.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 606.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 964.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1033.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 338.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1029.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 3099.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 2723.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 8104.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 4073.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 3027.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 3924.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 3469.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 3827.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 1442.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Klarich Lee (Director, EVP Chief Product &amp; Tech Ofcr)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-15",
+     "reported": "2026-12-17",
+     "amount": "",
+     "shares": 748.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Fridman Michal (SVP Finance)",
+     "ticker": "PAYO",
+     "side": "sell",
+     "date": "2026-12-08",
+     "reported": "2026-12-09",
+     "amount": "",
+     "shares": 0.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Paul Josh D. (Chief Accounting Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-03",
+     "amount": "$355,239",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-30",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 47500.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 873.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 6275.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 3963.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 3082.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 10371.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 10501.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 5035.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 2880.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 2689.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 1271.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 240.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-12-01",
+     "reported": "2026-12-02",
+     "amount": "",
+     "shares": 320.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McDonnell Edward M. (Chief Revenue Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-23",
+     "reported": "2026-11-25",
+     "amount": "$242,934",
+     "shares": 5230.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Paul Josh D. (Chief Accounting Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-20",
+     "reported": "2026-11-24",
+     "amount": "$394,537",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Hyman Jonathan (Chief Technology Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-19",
+     "reported": "2026-11-20",
+     "amount": "",
+     "shares": 9249.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Hyman Jonathan (Chief Technology Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-17",
+     "reported": "2026-11-19",
+     "amount": "$746,566",
+     "shares": 16007.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malik Astha (Chief Business Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-17",
+     "reported": "2026-11-19",
+     "amount": "$772,825",
+     "shares": 16570.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malik Astha (Chief Business Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-18",
+     "reported": "2026-11-19",
+     "amount": "",
+     "shares": 10795.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "McDonnell Edward M. (Chief Revenue Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-17",
+     "reported": "2026-11-19",
+     "amount": "$730,849",
+     "shares": 15670.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malik Pankaj (Chief Accounting Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-17",
+     "reported": "2026-11-19",
+     "amount": "$100,323",
+     "shares": 2151.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Magnuson William (Director, Chief Executive Officer)",
+     "ticker": "BRZE",
+     "side": "sell",
+     "date": "2026-11-17",
+     "reported": "2026-11-19",
+     "amount": "$2,195,765",
+     "shares": 47079.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1240.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 3313.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1120.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1242.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1440.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 440.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 2109.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1931.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1760.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 2240.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 800.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-03",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 120.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 80.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 280.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 280.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 685.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 3592.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 4404.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 2316.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 3302.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 858.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 1035.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 205.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 520.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 80.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 440.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 320.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-04",
+     "reported": "2026-11-05",
+     "amount": "",
+     "shares": 440.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 2301.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 640.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 840.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 1149.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 531.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 680.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 1040.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 760.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 1149.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 771.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 1822.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 2858.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 2951.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 450.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "",
+     "shares": 240.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Jenkins William D Jr (President)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-11-02",
+     "reported": "2026-11-03",
+     "amount": "$14,674",
+     "shares": 40.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-10-20",
+     "reported": "2026-10-21",
+     "amount": "$48,928",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-10-13",
+     "reported": "2026-10-14",
+     "amount": "$47,223",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-10-09",
+     "reported": "2026-10-09",
+     "amount": "$69,700",
+     "shares": 170.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-10-09",
+     "reported": "2026-10-09",
+     "amount": "$33,370",
+     "shares": 80.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-10-06",
+     "reported": "2026-10-07",
+     "amount": "$50,325",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Paul Josh D. (Chief Accounting Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-10-01",
+     "reported": "2026-10-05",
+     "amount": "$158,280",
+     "shares": 400.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-09-29",
+     "reported": "2026-09-30",
+     "amount": "$51,040",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 2160.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 9539.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 5301.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 6400.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 2200.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Golechha Dipak (EVP, Chief Financial Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "$39,621",
+     "shares": 100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-24",
+     "reported": "2026-09-28",
+     "amount": "$102,098",
+     "shares": 260.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-09-22",
+     "reported": "2026-09-23",
+     "amount": "$52,415",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 910.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 3348.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 4313.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 4751.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 1293.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 1504.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 700.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 1000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 781.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "GOETZ JAMES J (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-17",
+     "reported": "2026-09-21",
+     "amount": "",
+     "shares": 500.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Key John P. (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-14",
+     "reported": "2026-09-16",
+     "amount": "$940,075",
+     "shares": 2500.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-14",
+     "reported": "2026-09-16",
+     "amount": "$373,605",
+     "shares": 1000.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Bawa Aparna (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-15",
+     "reported": "2026-09-16",
+     "amount": "$188,590",
+     "shares": 500.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-09-15",
+     "reported": "2026-09-16",
+     "amount": "$56,309",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-09-08",
+     "reported": "2026-09-09",
+     "amount": "$54,978",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Paul Josh D. (Chief Accounting Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-09-01",
+     "reported": "2026-09-03",
+     "amount": "$336,312",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Malady Kyle (EVP and Group CEO-VZ Business)",
+     "ticker": "VZ",
+     "side": "sell",
+     "date": "2026-09-01",
+     "reported": "2026-09-02",
+     "amount": "$55,550",
+     "shares": 1100.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Paul Josh D. (Chief Accounting Officer)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-08-25",
+     "reported": "2026-08-27",
+     "amount": "$318,393",
+     "shares": 900.0
+    },
+    {
+     "source": "SEC Form 4",
+     "member": "Thorning-Schmidt Helle (Director)",
+     "ticker": "PANW",
+     "side": "sell",
+     "date": "2026-07-07",
+     "reported": "2026-07-08",
+     "amount": "$242,795",
+     "shares": 700.0
+    }
+   ]
+  },
   {
    "run": "2026-12-31 05:54 UTC",
    "count": 14,
@@ -19536,330 +22679,6 @@
      "reported": "2026-06-23",
      "amount": "$2,000,000",
      "shares": 20000.0
-    }
-   ]
-  },
-  {
-   "run": "2026-12-16 06:08 UTC",
-   "count": 28,
-   "by_source": {
-    "House Clerk PTR": 8,
-    "Senate eFD": 1,
-    "SEC Form 4": 19
-   },
-   "top_members": [
-    [
-     "Jonathan Jackson",
-     8
-    ],
-    [
-     "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     6
-    ],
-    [
-     "Agarwal Arjun (Senior Vice President, Finance)",
-     3
-    ],
-    [
-     "Kennedy Keith (CFO &amp; COO)",
-     2
-    ],
-    [
-     "Asmerom Amine (Chief Accounting Officer)",
-     2
-    ],
-    [
-     "A. Mitchell McConnell, Jr.",
-     1
-    ],
-    [
-     "Vicks Raymond Jr. (Director)",
-     1
-    ],
-    [
-     "Vintz Stephen A (Director, Co-Chief Executive Officer)",
-     1
-    ]
-   ],
-   "rows": [
-    {
-     "source": "Senate eFD",
-     "member": "A. Mitchell McConnell, Jr.",
-     "ticker": "WFC",
-     "side": "buy",
-     "date": "2026-12-01",
-     "reported": "2026-12-15",
-     "amount": "$15,001 - $50,000"
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Vicks Raymond Jr. (Director)",
-     "ticker": "TENB",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "$245,295",
-     "shares": 4500.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Vintz Stephen A (Director, Co-Chief Executive Officer)",
-     "ticker": "TENB",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "$1,566,300",
-     "shares": 30000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kennedy Keith (CFO &amp; COO)",
-     "ticker": "CDNA",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 300.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Kennedy Keith (CFO &amp; COO)",
-     "ticker": "CDNA",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 1797.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Neagle Matthew (Chief Operating Officer)",
-     "ticker": "PRCH",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 56250.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 1000.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 300.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-07",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 700.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 500.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 600.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Thakar Sumedh S (Director, CEO &amp; PRESIDENT)",
-     "ticker": "QLYS",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "$24,101",
-     "shares": 100.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Spillane Robert F (Director)",
-     "ticker": "MGNI",
-     "side": "sell",
-     "date": "2026-12-15",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 9429.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Buckley Sean Patrick (See Remarks)",
-     "ticker": "MGNI",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 20530.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Weber Robert Scott (General Counsel)",
-     "ticker": "ATEN",
-     "side": "sell",
-     "date": "2026-12-14",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 0.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Asmerom Amine (Chief Accounting Officer)",
-     "ticker": "CHYM",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 16646.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Asmerom Amine (Chief Accounting Officer)",
-     "ticker": "CHYM",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 15200.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Agarwal Arjun (Senior Vice President, Finance)",
-     "ticker": "ORKA",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 6259.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Agarwal Arjun (Senior Vice President, Finance)",
-     "ticker": "ORKA",
-     "side": "sell",
-     "date": "2026-12-11",
-     "reported": "2026-12-15",
-     "amount": "",
-     "shares": 3200.0
-    },
-    {
-     "source": "SEC Form 4",
-     "member": "Agarwal Arjun (Senior Vice President, Finance)",
-     "ticker": "ORKA",
-     "side": "sell",
-     "date": "2026-12-15",
-     "reported": "2026-12-15",
-     "amount": "$61,572",
-     "shares": 560.0
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "C",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-14",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "DDOG",
-     "side": "sell",
-     "date": "2026-11-17",
-     "reported": "2026-12-14",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "ELF",
-     "side": "buy",
-     "date": "2026-11-30",
-     "reported": "2026-12-14",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "GH",
-     "side": "sell",
-     "date": "2026-11-17",
-     "reported": "2026-12-14",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "NVDA",
-     "side": "sell",
-     "date": "2026-11-02",
-     "reported": "2026-12-14",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "PANW",
-     "side": "buy",
-     "date": "2026-11-17",
-     "reported": "2026-12-14",
-     "amount": "$50,001 - $100,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "PANW",
-     "side": "buy",
-     "date": "2026-11-19",
-     "reported": "2026-12-14",
-     "amount": "$15,001 - $50,000",
-     "asset_type": "Stock"
-    },
-    {
-     "source": "House Clerk PTR",
-     "member": "Jonathan Jackson",
-     "ticker": "WMB",
-     "side": "sell",
-     "date": "2026-11-30",
-     "reported": "2026-12-14",
-     "amount": "$1,001 - $15,000",
-     "asset_type": "Stock"
     }
    ]
   }

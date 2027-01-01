@@ -1,112 +1,112 @@
 {
  "schema": "phoenix-fact-pack/1",
- "date": "2026-12-31",
- "asof": "2026-12-31 05:54 UTC",
+ "date": "2027-01-01",
+ "asof": "2027-01-01 06:01 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 2,
   "spx": {
-   "last": 7331.44,
-   "chg_1d_pct": -0.84,
-   "vs_50d_pct": -0.75,
-   "vs_200d_pct": -0.95
+   "last": 7265.61,
+   "chg_1d_pct": -0.9,
+   "vs_50d_pct": -1.52,
+   "vs_200d_pct": -1.88
   },
-  "vix": 16.82,
+  "vix": 17.69,
   "dxy": null,
   "us10y": null,
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -30.23,
+   "net_B": -47.37,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": 0.99,
+   "dist_to_flip_pct": 1.59,
    "call_wall": null,
    "put_wall": null,
-   "spot": 7331.44
+   "spot": 7265.61
   }
  },
  "macro": {
   "spx": {
-   "last": 7331.44,
-   "d1_pct": -0.84,
-   "w1_pct": 0.18,
-   "m1_pct": -0.18
+   "last": 7265.61,
+   "d1_pct": -0.9,
+   "w1_pct": -1.53,
+   "m1_pct": -1.87
   },
   "ndx": {
-   "last": 24729.82,
-   "d1_pct": -0.83,
-   "w1_pct": -0.07,
-   "m1_pct": 1.02
+   "last": 24493.17,
+   "d1_pct": -0.96,
+   "w1_pct": -2.14,
+   "m1_pct": -1.24
   },
   "dow": {
-   "last": 49962.51,
-   "d1_pct": -0.98,
-   "w1_pct": 0.36,
-   "m1_pct": -1.69
+   "last": 49520.78,
+   "d1_pct": -0.88,
+   "w1_pct": -1.17,
+   "m1_pct": -2.78
   },
   "rut": {
-   "last": 2645.18,
-   "d1_pct": -1.53,
-   "w1_pct": -1.18,
-   "m1_pct": -3.86
+   "last": 2621.44,
+   "d1_pct": -0.9,
+   "w1_pct": -2.5,
+   "m1_pct": -5.23
   },
   "gold": {
-   "last": 3533.6,
-   "d1_pct": -0.86,
-   "w1_pct": -2.04,
-   "m1_pct": -3.61
+   "last": 3596.7,
+   "d1_pct": 1.79,
+   "w1_pct": -0.61,
+   "m1_pct": -0.85
   },
   "wti": {
-   "last": 76.36,
-   "d1_pct": -3.26,
-   "w1_pct": -9.46,
-   "m1_pct": -7.33
+   "last": 80.87,
+   "d1_pct": 5.91,
+   "w1_pct": -0.52,
+   "m1_pct": -6.41
   },
   "btc": {
-   "last": 48033.0,
-   "d1_pct": -1.9,
-   "w1_pct": 6.78,
-   "m1_pct": -19.77
+   "last": 49938.0,
+   "d1_pct": 3.97,
+   "w1_pct": 4.07,
+   "m1_pct": -16.12
   },
   "dxy": {
-   "last": 107.0,
-   "d1_pct": 0.18,
-   "w1_pct": 0.84,
-   "m1_pct": 2.5
+   "last": 107.44,
+   "d1_pct": 0.41,
+   "w1_pct": 1.01,
+   "m1_pct": 2.6
   },
   "vix": {
-   "last": 16.82,
-   "d1_pct": 8.17,
-   "w1_pct": -3.05,
-   "m1_pct": -23.41
+   "last": 17.69,
+   "d1_pct": 5.17,
+   "w1_pct": 12.82,
+   "m1_pct": -8.15
   },
   "usdjpy": {
-   "last": 162.74,
-   "d1_pct": 0.09,
-   "w1_pct": 0.65,
-   "m1_pct": 1.99
+   "last": 162.43,
+   "d1_pct": -0.19,
+   "w1_pct": 0.51,
+   "m1_pct": 1.76
   },
   "tnx": {
-   "last": 5.06,
-   "d1_bp": -1,
-   "w1_bp": 4,
-   "m1_bp": 13
+   "last": 5.2,
+   "d1_bp": 14,
+   "w1_bp": 17,
+   "m1_bp": 15
   },
   "us02": {
-   "last": 4.85,
+   "last": 4.83,
    "d1_bp": 0,
-   "w1_bp": 0,
-   "m1_bp": 11
+   "w1_bp": -3,
+   "m1_bp": -1
   },
   "real10": {
-   "last": 2.89,
+   "last": 2.9,
    "d1_bp": 0,
-   "w1_bp": 3,
-   "m1_bp": 11
+   "w1_bp": 4,
+   "m1_bp": 2
   },
   "hy": {
-   "last": 3.51,
+   "last": 3.56,
    "d1_bp": 0,
    "w1_bp": 0,
    "m1_bp": 0
@@ -115,8 +115,8 @@
    "last": 3.73,
    "prev_print": 3.72
   },
-  "curve_2s10s_bp": 21,
-  "curve_2s10s_chg_1m_bp": 2,
+  "curve_2s10s_bp": 37,
+  "curve_2s10s_chg_1m_bp": 16,
   "absent": [],
   "rows": 251
  },
@@ -140,119 +140,119 @@
   }
  },
  "screener": {
-  "n_candidates": 362,
+  "n_candidates": 287,
   "top": [
-   {
-    "ticker": "ARDT",
-    "industry": "Hospital/Nursing management",
-    "trade_score": 67,
-    "atr14_pct": 2.95,
-    "mcap_B": 1.29,
-    "breakout": false,
-    "days_on_list": 32,
-    "profitability": "unknown",
-    "pos_vs_high": 0.0,
-    "surge": 1,
-    "dollar_vol_M": 16.4,
-    "stop_pct_2_5atr": 7.38
-   },
-   {
-    "ticker": "BIP",
-    "industry": "Alternative power generation",
-    "trade_score": 67,
-    "atr14_pct": 2.31,
-    "mcap_B": 16.75,
-    "breakout": false,
-    "days_on_list": 38,
-    "profitability": "marginal",
-    "pos_vs_high": -0.1,
-    "surge": 31,
-    "dollar_vol_M": 126.0,
-    "stop_pct_2_5atr": 5.78
-   },
    {
     "ticker": "CAH",
     "industry": "Medical distributors",
     "trade_score": 67,
-    "atr14_pct": 1.5,
+    "atr14_pct": 1.52,
     "mcap_B": 52.17,
     "breakout": false,
-    "days_on_list": 144,
+    "days_on_list": 145,
     "profitability": "profitable",
-    "pos_vs_high": 0.0,
+    "pos_vs_high": -0.7,
     "surge": 4,
-    "dollar_vol_M": 501.5,
-    "stop_pct_2_5atr": 3.75
+    "dollar_vol_M": 471.4,
+    "stop_pct_2_5atr": 3.8
+   },
+   {
+    "ticker": "ARDT",
+    "industry": "Hospital/Nursing management",
+    "trade_score": 65,
+    "atr14_pct": 2.97,
+    "mcap_B": 1.29,
+    "breakout": false,
+    "days_on_list": 33,
+    "profitability": "unknown",
+    "pos_vs_high": -1.3,
+    "surge": 1,
+    "dollar_vol_M": 16.2,
+    "stop_pct_2_5atr": 7.43
+   },
+   {
+    "ticker": "BIP",
+    "industry": "Alternative power generation",
+    "trade_score": 65,
+    "atr14_pct": 2.28,
+    "mcap_B": 16.75,
+    "breakout": false,
+    "days_on_list": 39,
+    "profitability": "marginal",
+    "pos_vs_high": -1.4,
+    "surge": 31,
+    "dollar_vol_M": 123.7,
+    "stop_pct_2_5atr": 5.7
    },
    {
     "ticker": "CTAS",
     "industry": "Miscellaneous commercial services",
-    "trade_score": 67,
-    "atr14_pct": 1.92,
+    "trade_score": 64,
+    "atr14_pct": 1.96,
     "mcap_B": 67.79,
     "breakout": false,
-    "days_on_list": 72,
+    "days_on_list": 73,
     "profitability": "profitable",
-    "pos_vs_high": 0.0,
+    "pos_vs_high": -1.3,
     "surge": 9,
-    "dollar_vol_M": 476.3,
-    "stop_pct_2_5atr": 4.8
-   },
-   {
-    "ticker": "UNFI",
-    "industry": "Food distributors",
-    "trade_score": 65,
-    "atr14_pct": 3.75,
-    "mcap_B": 3.09,
-    "breakout": false,
-    "days_on_list": 32,
-    "profitability": "marginal",
-    "pos_vs_high": -4.2,
-    "surge": 74,
-    "dollar_vol_M": 44.7,
-    "stop_pct_2_5atr": 9.38
-   },
-   {
-    "ticker": "FOX",
-    "industry": "Broadcasting",
-    "trade_score": 63,
-    "atr14_pct": 2.09,
-    "mcap_B": 19.76,
-    "breakout": false,
-    "days_on_list": 108,
-    "profitability": "profitable",
-    "pos_vs_high": 0.0,
-    "surge": 26,
-    "dollar_vol_M": 74.9,
-    "stop_pct_2_5atr": 5.22
-   },
-   {
-    "ticker": "GKOS",
-    "industry": "Medical specialties",
-    "trade_score": 63,
-    "atr14_pct": 3.31,
-    "mcap_B": 7.71,
-    "breakout": false,
-    "days_on_list": 144,
-    "profitability": "lossmaking",
-    "pos_vs_high": -1.7,
-    "surge": 13,
-    "dollar_vol_M": 340.7,
-    "stop_pct_2_5atr": 8.28
+    "dollar_vol_M": 455.1,
+    "stop_pct_2_5atr": 4.9
    },
    {
     "ticker": "HCA",
     "industry": "Hospital/Nursing management",
     "trade_score": 63,
-    "atr14_pct": 2.18,
+    "atr14_pct": 2.17,
     "mcap_B": 83.63,
     "breakout": false,
-    "days_on_list": 52,
+    "days_on_list": 53,
     "profitability": "profitable",
-    "pos_vs_high": -4.5,
+    "pos_vs_high": -5.2,
     "surge": 1,
-    "dollar_vol_M": 577.1,
-    "stop_pct_2_5atr": 5.45
+    "dollar_vol_M": 550.9,
+    "stop_pct_2_5atr": 5.42
+   },
+   {
+    "ticker": "EXTR",
+    "industry": "Telecommunications equipment",
+    "trade_score": 63,
+    "atr14_pct": 4.01,
+    "mcap_B": 4.33,
+    "breakout": false,
+    "days_on_list": 5,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 16,
+    "dollar_vol_M": 55.3,
+    "stop_pct_2_5atr": 10.02
+   },
+   {
+    "ticker": "COR",
+    "industry": "Medical distributors",
+    "trade_score": 62,
+    "atr14_pct": 1.83,
+    "mcap_B": 52.78,
+    "breakout": false,
+    "days_on_list": 58,
+    "profitability": "profitable",
+    "pos_vs_high": -1.6,
+    "surge": 14,
+    "dollar_vol_M": 464.0,
+    "stop_pct_2_5atr": 4.58
+   },
+   {
+    "ticker": "FOX",
+    "industry": "Broadcasting",
+    "trade_score": 62,
+    "atr14_pct": 2.04,
+    "mcap_B": 19.76,
+    "breakout": false,
+    "days_on_list": 109,
+    "profitability": "profitable",
+    "pos_vs_high": -0.9,
+    "surge": 26,
+    "dollar_vol_M": 81.6,
+    "stop_pct_2_5atr": 5.1
    }
   ],
   "leaning": [],
@@ -451,12 +451,12 @@
   ],
   "note": null,
   "congress_status": {
-   "written": "2026-12-31",
+   "written": "2027-01-01",
    "dropped_impossible_dates": 0,
    "sources": {
     "House Clerk PTR": {
      "rows": 13165,
-     "last_30d": 68,
+     "last_30d": 59,
      "newest_tx": "2026-12-21",
      "newest_filed": "2026-12-28"
     },
@@ -468,13 +468,14 @@
     },
     "Senate eFD": {
      "rows": 1073,
-     "last_30d": 1,
+     "last_30d": 0,
      "newest_tx": "2026-12-01",
      "newest_filed": "2026-12-22"
     }
    },
    "quiet": [
-    "OGE 278-T via Open Cabinet"
+    "OGE 278-T via Open Cabinet",
+    "Senate eFD"
    ]
   }
  },
@@ -501,76 +502,90 @@
  },
  "news": {
   "date": "2026-12-30",
-  "asof": "2026-12-31 05:21 UTC",
-  "headline": "Fed minutes sink stocks for a third day \u2014 and oil drops 3%",
-  "standfirst": "The S&P fell 0.84% and the Dow closed below 50,000 after the Fed minutes pointed to more rate hikes. February WTI fell 3.26% to $76.36 on a surprise rise in US crude stocks, and gold had its lowest close of 2026. The book is flat; Q4 +4.16, all realised.",
+  "asof": "2027-01-01 05:21 UTC",
+  "headline": "The Fed got the blame, but stocks were already falling",
+  "standfirst": "The S&P 500 was down 1% before the Fed minutes came out, and it closed a little higher than where they found it. Almost the whole market fell with it, while cybersecurity went the other way. The index is back under its gamma flip with one session left in the year.",
   "themes": [
+   {
+    "kicker": "The line to watch",
+    "right": "S&P 500 and its gamma flip",
+    "title": "Three closes above the flip, then back under it",
+    "items": [],
+    "note": "The gamma flip is the level where dealers change sides. Above it their hedging tends to calm the market down. Below it, the same hedging tends to make moves bigger. That is the red area, and it is where the S&P 500 spent most of December."
+   },
+   {
+    "kicker": "The MME stocks",
+    "right": "10 up, 63 down",
+    "title": "Okta won the day, Lam Research lost it",
+    "items": [],
+    "note": "<b>Why Okta won.</b> Google says a hacker copied code from two of its AI models after getting in with an employee\u2019s login. Protecting logins is what Okta sells. The whole security group rose for a second day, CrowdStrike with it. Palantir touched a 52-week high of 216.19 after William Blair said its biggest Pentagon contract could roughly double to $2 billion in 2027."
+   },
    {
     "kicker": "The sectors",
     "right": "2 LEADING \u00b7 5 BASE \u00b7 4 DOWNHILL",
-    "title": "Sectors against the S&P 500",
+    "title": "A month ago seven sectors were LEADING. Now it\u2019s two",
     "items": [],
-    "note": "<b>All 11 sectors lost ground on Wednesday, and no label changed.</b> Communication services and real estate are LEADING, five sectors are BASE and four are DOWNHILL, with technology there since 9 November."
+    "note": "Leadership has thinned out. At the end of November the list also held health care, staples, utilities, financials, materials and consumer discretionary. All six lost the label in the week of 14 December, after the S&P 500 had dropped 5% in four sessions."
    },
    {
     "kicker": "What's next",
-    "right": "one session to year end",
-    "title": "One session left in 2026",
+    "right": "Thursday to Monday",
+    "title": "The S&P needs 13 points to save December",
     "items": [
      {
-      "tone": "c-cb",
+      "tone": "",
       "tag": "CLAIMS",
-      "html": "<b>US weekly jobless claims</b>",
-      "when": "Thu \u00b7 2026-12-31",
+      "html": "US weekly jobless claims",
+      "when": "Thu 31 Dec",
       "kind": "calendar"
      },
      {
-      "tone": "c-cb",
-      "tag": "Q4",
-      "html": "<b>Last trading day of Q4 and of 2026</b>",
-      "when": "Thu \u00b7 2026-12-31",
+      "tone": "",
+      "tag": "CLOSED",
+      "html": "New Year\u2019s Day, no US trading. The chip export law takes effect",
+      "when": "Fri 1 Jan",
       "kind": "calendar"
      },
      {
-      "tone": "c-cb",
-      "tag": "NYSE",
-      "html": "<b>US markets closed for New Year's Day; chip export law takes effect</b>",
-      "when": "Fri \u00b7 2027-01-01",
+      "tone": "",
+      "tag": "Q1",
+      "html": "First session of 2027",
+      "when": "Mon 4 Jan",
       "kind": "calendar"
      }
     ],
-    "note": "<b>Thursday is the last session of the year.</b> The S&P needs a gain of about 0.2% to avoid a fourth straight losing month, a run last seen in 2011."
+    "note": "November ended at 7,344.73. If the index finishes Thursday below that, December is its fourth losing month in a row, something last seen in 2011. The level sits between the two gamma walls Phoenix shows, 7,300 below and 7,350 above."
    }
   ],
-  "ondeck": "<b>Thursday is the last session of the year.</b> The S&P needs a gain of about 0.2% to avoid a fourth straight losing month, a run last seen in 2011.",
+  "ondeck": "November ended at 7,344.73. If the index finishes Thursday below that, December is its fourth losing month in a row, something last seen in 2011. The level sits between the two gamma walls Phoenix shows, 7,300 below and 7,350 above.",
   "note": null
  },
  "provenance": {
   "macro": {
-   "asof": "2026-12-31 05:21 UTC",
+   "asof": "2027-01-01 05:20 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2026-12-31 05:21 UTC",
+   "asof": "2027-01-01 05:21 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2026-12-31 05:33 UTC",
+   "asof": "2027-01-01 05:33 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2026-12-31 05:40 UTC",
+   "asof": "2027-01-01 05:41 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2026-12-31 05:39 UTC",
+   "asof": "2027-01-01 05:39 UTC",
    "status": {
-    "written": "2026-12-31",
+    "written": "2027-01-01",
     "dropped_impossible_dates": 0,
     "sources": {
      "House Clerk PTR": {
       "rows": 13165,
-      "last_30d": 68,
+      "last_30d": 59,
       "newest_tx": "2026-12-21",
       "newest_filed": "2026-12-28"
      },
@@ -582,30 +597,31 @@
      },
      "Senate eFD": {
       "rows": 1073,
-      "last_30d": 1,
+      "last_30d": 0,
       "newest_tx": "2026-12-01",
       "newest_filed": "2026-12-22"
      }
     },
     "quiet": [
-     "OGE 278-T via Open Cabinet"
+     "OGE 278-T via Open Cabinet",
+     "Senate eFD"
     ]
    }
   },
   "wire": {
-   "asof": "2026-12-31 05:21 UTC"
+   "asof": "2027-01-01 05:21 UTC"
   }
  },
  "missing": [],
  "changed": {
   "first_pack": false,
-  "prev_date": "2026-12-30",
+  "prev_date": "2026-12-31",
   "changes": [
    {
     "kind": "screener",
     "what": "new in the top setups",
     "was": null,
-    "now": "HCA",
+    "now": "EXTR, COR",
     "why": "names the engine ranked highest that were not there yesterday"
    }
   ]
