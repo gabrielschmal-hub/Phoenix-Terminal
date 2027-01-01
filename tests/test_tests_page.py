@@ -62,11 +62,20 @@ const R=otRows(); console.log(JSON.stringify(R.map(t=>[t.id,t.pe,t.done,t.pnl,t.
 
 
 def test_every_condor_test_shows_on_mission_control():
-    assert 'OT_NOW=["condor_v3","condor_v2","condor_v1","coach","mine"]' in PART and "opt=otMiniHtml()" in HTML
+    assert 'OT_NOW=["condor_v3","condor_v2","condor_v1","earn_fly","coach","mine"]' in PART and "opt=otMiniHtml()" in HTML
 
 
 def test_v2_and_v3_run_side_by_side_on_the_page():
     """31 Dec 2026, "keep both versions going to see which one is best"."""
-    assert 'OT_TABS=["condor_v3","condor_v2","condor_v1","coach","proposed"]' in PART and "op=R?OT_TABS.map" in PART
-    assert "condor_v3:[[" in PART and '/^condor_v[23]$/.test(t.role)?kv("Stop","none")' in PART and "skipped" not in PART
+    assert 'OT_TABS=["condor_v3","condor_v2","condor_v1","earn_fly","coach","proposed"]' in PART and "op=R?OT_TABS.map" in PART
+    assert "condor_v3:[[" in PART and '/^(condor_v[23]|earn_fly)/.test(t.role)?kv("Stop","none")' in PART and "skipped" not in PART
     assert "x.ticker===t.ticker).length>1?OTN[t.role]:null" in HTML                             # the same stock in two tests: the row says which
+
+
+def test_the_grenade_page_and_the_reports_it_only_follows():
+    """1 Jan 2027: a butterfly's limits are its break-evens, and the followed reports have a list of their own and count nowhere."""
+    assert 'otStat("earn_fly_log")' in PART and '["left","Other reports followed",f0(kn)]' in PART and "earn_fly:[[" in PART
+    for name in ("OT_NOW", "OT_TABS", "OT_OLD"):
+        assert "earn_fly_log" not in re.search(name + r"=\[(.*?)\]", PART).group(1)
+    assert "sp:+L.short_put-(+t.credit||0),sc:+L.short_call+(+t.credit||0)" in PART
+    assert 'otRow(t,t.role==="earn_fly"||' in HTML                                              # on Mission Control a grenade always says it is one

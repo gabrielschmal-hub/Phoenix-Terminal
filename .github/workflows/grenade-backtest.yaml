@@ -1,0 +1,40 @@
+name: Earnings grenade replay
+
+# Replays the earnings grenade on the archived option chains (every report since 27 Oct 2026, real bid and ask prices) and writes
+# outputs/grenade_backtest.json and outputs/ic_reports.json. Started by hand, for example after an earnings season.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: grenade-backtest
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Replay
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SEC_IDENTITY: "Phoenix Research gabriel@example.com"
+        run: python phoenix.py --engine grenade_backtest
+      - name: Commit the result
+        run: |
+          git config user.name  "phoenix-bot"
+          git config user.email "phoenix-bot@users.noreply.github.com"
+          git add outputs/grenade_backtest.json outputs/ic_reports.json || true
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "Earnings grenade replay $(date -u +%Y-%m-%dT%H:%M)"
+          git stash push --include-untracked -m "run leftovers" || true
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

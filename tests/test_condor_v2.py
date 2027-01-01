@@ -38,7 +38,7 @@ def test_v1_is_frozen_and_v2_differs_only_where_it_says():
     assert (b["retrace"], b["ema_cross_lookback"], b["ivr_min"], b["cover_min"], b["dte"], b["range_em"], b["credit_wing"], b["wing_pct"], b["ev_floor"], b["etf_first"], b["stop_frac"], b["start"]) == (
         None, None, 30, None, (31, 66), (0.2, 0.8), (0.35, 0.50), {"etf": (0.04, 0.12), "stock": (0.04, 0.12)}, -0.10, True, None, "2026-12-30")
     c = P.CONDOR_V3                                                                             # 31 Dec 2026: V2 plus two rules, nothing else
-    assert {k for k in c if c[k] != b.get(k)} == {"role", "name", "start", "ev_floor", "own_ev"} and c["role"] == "condor_v3" and date.fromisoformat(c["start"]).weekday() in c["decide_weekdays"]
+    assert {k for k in c if c[k] != b.get(k)} == {"role", "name", "start", "ev_floor", "own_ev", "earnings", "version"} and c["role"] == "condor_v3" and date.fromisoformat(c["start"]).weekday() in c["decide_weekdays"]
     assert c["ev_floor"] == -0.05 and c["own_ev"] == {"years": 3, "min_closes": 500, "min": 0.05, "harsh": 1.2, "harsh_min": 0.0}
     moved = {t for m in ("sector", "sector_extra") for t in b[m] if b[m][t] != a[m].get(t)}
     assert moved == {"GLD", "GDX", "SLV", "NEM"} and a["sector"]["SLV"] == "silver"              # gold and silver are one sector in V2 only

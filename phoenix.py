@@ -14669,7 +14669,7 @@ def _ic_win_loss(pnl):
 
 
 CV1_GATES = (("IV history", "volatility history too short"), ("IV rank", "volatility not high for the name"), ("IV ", "volatility at or above 50%"), ("no shock", "no recent shock"),
-             ("shock not calming", "shock not calming yet"), ("no 40/50", "no 40/50 average cross"), ("no monthly", "no monthly expiry in range"), ("no positive", "no profit left after costs"), ("costs above", "costs too high"), ("expected value", "expected value too low"), ("price history", "too little price history"), ("no strikes", "no strikes fit"),
+             ("shock not calming", "shock not calming yet"), ("no 40/50", "no 40/50 average cross"), ("no monthly", "no monthly expiry in range"), ("no positive", "no profit left after costs"), ("costs above", "costs too high"), ("expected value", "expected value too low"), ("costs are", "costs too high"), ("options expect", "options expect less than usual"), ("usual move", "too few past reports"), ("report barely", "report barely in the price"), ("report date", "report date not confirmed"), ("no expiry", "no suitable expiry"), ("price history", "too little price history"), ("no strikes", "no strikes fit"),
              ("options price", "options too cheap for the move"), ("earnings", "earnings in the way"), ("option data", "option data not verified"), ("no chain", "no option data"), ("no implied", "no option data"))
 
 
@@ -14711,7 +14711,7 @@ def run_ic_recap():
         rows = _sb_get("ic_forward", {"select": "id,opened,ticker,expiry,credit,max_loss_1,fees_1,entry_quotes,model,result,marks,status,role,structure,grp,iv_atm,hv"}, limit=20000) or []
     except Exception as e:
         print(f"[icrecap] cannot read ic_forward ({e})"); sb_heartbeat("ic_recap", False, str(e)); return None
-    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board", "condor_v1", "condor_v2", "condor_v3")]
+    all_rows = [r for r in rows if r.get("role") in ("proposed", "calibration", "rules_b", "coach", "mine", "grenade", "coach_board", "condor_v1", "condor_v2", "condor_v3", "earn_fly", "earn_fly_log")]
     rows = [r for r in all_rows if r.get("role") in ("proposed", "calibration")]
     # the daily regime row, stored beside the P&L (10 Nov 2026)
     regime_rows = []
@@ -14858,7 +14858,7 @@ def run_ic_recap():
                      for v in [(r.get("result") or {}).get(str(pe))] if v is not None))
         g.update(_ic_win_loss([x[2] for x in rs])); cum_ = 0.0; g["curve"] = [round(cum_ := cum_ + x[2], 2) for x in rs]
     out = {"asof": _now(), "date": str(today), "trades": len(rows), "open": sum(1 for r in rows if r.get("status") == "open"),
-           "condor_v1": _cv1_last_decision(), "condor_v2": _cv1_last_decision("condor_v2"), "condor_v3": _cv1_last_decision("condor_v3"),
+           "condor_v1": _cv1_last_decision(), "condor_v2": _cv1_last_decision("condor_v2"), "condor_v3": _cv1_last_decision("condor_v3"), "earn_fly": _cv1_last_decision("earn_fly"),
            "closed_planned": closed_n, "daily": daily[-120:], "periods": periods, "edge": edge, "exits": exits_cmp, "compare": compare,
            "regime": regime_rows[:30],
            "note": ("Edge groups need about 15 closed trades each before they mean anything, 40 to lean on."
@@ -15419,6 +15419,11 @@ CONDOR_V3 = dict(CONDOR_V2, **{
     # the average result at the planned exit over the name's own past moves, at the mid, as a share of the risk. The harsher version makes every
     # move 1.2 times as big; 1.2 is ours, he does not print his. On his own nine trades with known prices this passes five, so it is stricter than he is.
     "own_ev": {"years": 3, "min_closes": 500, "min": 0.05, "harsh": 1.2, "harsh_min": 0.0},
+    # Earnings (1 Jan 2027, Gabriel: "having our exit 2 days before the AMZN earnings, won't it make us earn less?"). V2 only asks that the report
+    # comes after the planned exit. Options that live through a report keep that part of their price until it is out, so the trade earns less on the
+    # way (AMZN, first V3 trade: about $350 instead of $580 by the exit if the price stands still). So: the options must expire before the report,
+    # as in Juri's UBER, TMUS and CVX trades. AMZN was opened the morning before this rule and runs on.
+    "earnings": "after_expiry", "version": "3.1",
 })
 
 
@@ -15485,7 +15490,7 @@ def _cv1_gates_name(tk, C, ivs, iv30, today, P=None):
     return True, det, None
 
 
-_IC_LONG = {}
+_IC_LONG, _IC_LONG_D = {}, {}                              # closes and their dates
 
 
 def _ic_closes_long(tk, years=3):
@@ -15499,7 +15504,8 @@ def _ic_closes_long(tk, years=3):
             import yfinance as yf
             df = yf.Ticker(tk).history(period="5y" if years > 2 else "2y", interval="1d", auto_adjust=True)["Close"].dropna()
             cut = _closed_cutoff()
-            C = [float(v) for d_, v in zip(df.index, df.values) if str(d_)[:10] <= cut and v > 0]
+            pair = [(str(d_)[:10], float(v)) for d_, v in zip(df.index, df.values) if str(d_)[:10] <= cut and v > 0]
+            C = [v for _, v in pair]; _IC_LONG_D[tk] = [x for x, _ in pair]
             if C:
                 break
         except Exception as e:
@@ -15550,12 +15556,13 @@ def _ic_own_ev(C, S, dte, exit_dte, rule):
     return ev
 
 
-def _cv1_build(tk, grp, c, today, lean, hv_f, P=None, hist=None):
+def _cv1_build(tk, grp, c, today, lean, hv_f, P=None, hist=None, before=None):
     """The best Condor v1 ticket for one name, or (None, reason). Monthly expiry 35-60 days out, one short at the
     money on the lean side (either side when neutral), the other 0.4-0.8 expected moves out, equal wings sized to
     the price, credit 45-60% of the wing, walls covering >= 1 expected move, liquid shorts, positive market EV.
     P: the rule set (Condor V1 unless given). With range_em both shorts sit that far from the price instead.
-    hist: the name's daily closes, for the expected value on its own moves (Condor V3)."""
+    hist: the name's daily closes, for the expected value on its own moves (Condor V3).
+    before: a date the options must have expired by, the next report (Condor V3)."""
     import math
     from datetime import datetime
     P = P or CONDOR_V1
@@ -15572,6 +15579,10 @@ def _cv1_build(tk, grp, c, today, lean, hv_f, P=None, hist=None):
             continue
         dte = (ed - today).days
         if not (_ic_monthly(ed) and P["dte"][0] <= dte <= P["dte"][1]):
+            continue
+        if before and e >= before:
+            if why.startswith("no monthly"):
+                why = f"earnings {before} before the options expire"
             continue
         Q = {}
         OI = {}
@@ -15781,7 +15792,7 @@ def _cv1_run(d, ch, ctx, notes, P=None):
                 no(f"price history too short for the expected value ({len(hist or [])} sessions, needs {P['own_ev']['min_closes']})", det); continue
             if abs(hist[-1] / float(c["spot"]) - 1) > 0.05:
                 no(f"price history does not match the option chain (close {hist[-1]:.2f}, chain {float(c['spot']):.2f})", det); continue
-        t, why = _cv1_build(tk, grp, c, today, lean, hv_f, P, hist)
+        t, why = _cv1_build(tk, grp, c, today, lean, hv_f, P, hist, str(vv.get("earnings"))[:10] if grp == "stock" and P.get("earnings") == "after_expiry" else None)
         if not t:
             no(why, det); continue
         if grp == "stock":
@@ -15840,7 +15851,7 @@ def _cv1_run(d, ch, ctx, notes, P=None):
                                "em": t["em"], "short_em": t["short_em"], "be": t["be"], "cover": t["cover"],
                                "ev": {"market": {str(P["exit_dte"]): {"ev_1": t["ev_mkt_1"], "pop": t["pop_mkt"]}},
                                       "historical": {str(P["exit_dte"]): {"ev_1": t["ev_hist_1"], "pop": t["pop_hist"]}}},
-                               "gates": t["gates"], "chart": t["chart"], "context": ctx, **({"own_ev": t["own_ev"]} if t.get("own_ev") else {})}})
+                               "gates": t["gates"], "chart": t["chart"], "context": ctx, **({"own_ev": t["own_ev"]} if t.get("own_ev") else {}), **({"version": P["version"]} if P.get("version") else {})}})
     if rows:
         _sb_write("POST", "ic_forward", rows, extra_headers={"Prefer": "resolution=ignore-duplicates,return=minimal"})
     # PUSH (6 Dec 2026, Gabriel): one ntfy alert per new trade with the ticket to place in the IBKR paper account;
@@ -15875,6 +15886,387 @@ def _cv1_run(d, ch, ctx, notes, P=None):
     return f"{role}: {len(cands)} passed the gates, opened {len(rows)}" + (f" ({', '.join(r['ticker'] for r in rows)})" if rows else "") + (f" · blocked: {top}" if top else "")
 
 
+
+
+# ============================================================
+# EARNINGS GRENADE (1 Jan 2027, Gabriel: "enter a trade when iv is very high just before earnings", "even if it doesn't work we start understanding
+# why"). Juri's word for it. The price of an option holds the move the market expects from the report; once the report is out that part is gone by the
+# next morning. So: sell a butterfly at the price on the last morning before the report, buy it back a week after. On paper, its own trades and limits.
+# What we knew on the first day: in last season's reports (Phoenix's volatility per expiry, 27 Oct to 17 Dec, prices modelled) a condor sold the evening
+# before won 31 of 39 and made 13% of the risk at mid prices a week later, 6% the next day, but lost money after costs, because wide spreads ate it. Long
+# studies find that sellers lose on average (Option Alpha: 1,546 reports). Hence the two rules: cheap to trade, and the options must expect more than the
+# name usually does. EVERY report with usable options is followed, taken or not (role earn_fly_log), so a season gives a hundred cases and not ten.
+# ============================================================
+GRENADE = {
+    "role": "earn_fly", "log_role": "earn_fly_log", "name": "Earnings grenade", "start": "2027-01-04", "version": "1.0",
+    "expiry_after": (14, 40),             # days from the report's price move to the expiry; the one that is cheapest to trade
+    "wings": 2.0,                         # bought wings this many expected report moves (one standard deviation) from the sold strike
+    "move_min": 0.015,                    # the options must hold a report move of at least 1.5%
+    "over_usual": 1.0,                    # the move they expect, against the average move on the name's own past reports
+    "reports": (4, 12),                   # past reports needed, and how many are used
+    "cost_max": 0.10,                     # round trip: a quarter of each spread both ways plus fees, as a share of the risk
+    "min_oi": 100, "hold_days": 7, "per_week": 2, "max_open": 6,
+    "size_note": "one contract on paper",
+}
+
+
+def _gr_step(d, n):
+    """The n-th trading day after (or before) date d."""
+    from datetime import timedelta
+    while n:
+        d += timedelta(days=1 if n > 0 else -1)
+        if is_trading_day(d):
+            n -= 1 if n > 0 else -1
+    return d
+
+
+def _gr_days(report, hour):
+    """(entry, react) for a report date: the last morning on which the trade can still be placed before the report, and the first session whose close
+    holds the reaction. Phoenix decides before the open, so a report after the close is entered that same day and one before the open the day before.
+    An unknown hour is treated as the earliest for the entry and the latest for the reaction."""
+    from datetime import date
+    E = report if isinstance(report, date) else date.fromisoformat(str(report)[:10])
+    on = is_trading_day(E); h = str(hour or "").lower()
+    if h == "amc":
+        return (E if on else _gr_step(E, -1)), _gr_step(E, 1)
+    return _gr_step(E, -1), ((E if on else _gr_step(E, 1)) if h in ("bmo", "dmh") else _gr_step(E, 1))
+
+
+def _gr_term(rows, S):
+    """{expiry: volatility at the price} from a chain: the mean of the call and the put at the strike closest to the price."""
+    near = {}
+    for r in rows or []:
+        if r[4]:
+            k = abs(float(r[2]) - S); b = near.get(r[0])
+            if b is None or k < b[0] - 1e-9:
+                near[r[0]] = (k, [float(r[4])])
+            elif abs(k - b[0]) <= 1e-9:
+                b[1].append(float(r[4]))
+    return {e: sum(v) / len(v) for e, (_, v) in near.items()}
+
+
+def _gr_move(term, today, react):
+    """The report's move in the price of the options, one standard deviation as a share of the price: what the first expiry after the report costs more
+    than a far one. None when there is nothing to compare, 0 when the report is not in the price."""
+    from datetime import date
+    gap = lambda e, a: (date.fromisoformat(e) - a).days
+    near = next((e for e in sorted(term) if gap(e, react) >= 3), None); far = next((e for e in sorted(term) if gap(e, today) >= 60), None)
+    if not near or not far or near == far:
+        return None
+    return max((term[near] ** 2 - term[far] ** 2) * gap(near, today) / 365.0, 0) ** 0.5
+
+
+def _gr_build(c, today, react, move, P, shorts=0.0, wings=None):
+    """The ticket on one chain, or (None, reason): sold put and call `shorts` expected moves from the price (0: the same strike, a butterfly), the bought
+    ones `wings` moves further, on the expiry that is cheapest to trade."""
+    from datetime import date
+    S = float(c["spot"]); wings = P["wings"] if wings is None else wings; best, why = None, f"no expiry {P['expiry_after'][0]}-{P['expiry_after'][1]} days after the report"
+    for e in sorted({r[0] for r in c.get("rows") or []}):
+        ed = date.fromisoformat(e)
+        if not (P["expiry_after"][0] <= (ed - react).days <= P["expiry_after"][1]):
+            continue
+        Q = {(r[1], float(r[2])): (float(r[6] or 0), float(r[7]), float(r[4] or 0), int(r[3] or 0)) for r in c["rows"] if r[0] == e and r[7] and float(r[7]) > 0}
+        why = "no strikes fit the structure" if best is None else why
+        sell = lambda cp, K: Q.get((cp, K), (0,))[0] > 0 and Q[(cp, K)][3] >= P["min_oi"]
+        kp = [k for cp, k in Q if cp == "P" and sell("P", k)]; kc = [k for cp, k in Q if cp == "C" and sell("C", k)]
+        if not shorts:
+            kp = kc = [k for k in kp if k in set(kc)]
+        if not kp or not kc:
+            continue
+        sp, sc = min(kp, key=lambda k: abs(k - S * (1 - shorts * move))), min(kc, key=lambda k: abs(k - S * (1 + shorts * move)))
+        want = wings * move * S
+        lo = [k for cp, k in Q if cp == "P" and k < sp]; hi = [k for cp, k in Q if cp == "C" and k > sc]
+        if not lo or not hi or sc < sp or abs(sp - S * (1 - shorts * move)) > 0.03 * S or abs(sc - S * (1 + shorts * move)) > 0.03 * S:
+            continue
+        lp, lc = min(lo, key=lambda k: abs(k - (sp - want))), min(hi, key=lambda k: abs(k - (sc + want)))
+        w = max(sp - lp, lc - sc)
+        if min(sp - lp, lc - sc) < 0.5 * want or w > 2.0 * want:
+            continue
+        L = [("P", lp, 1), ("P", sp, -1), ("C", sc, -1), ("C", lc, 1)]
+        mid = sum(-sg * (Q[(cp, K)][0] + Q[(cp, K)][1]) / 2 for cp, K, sg in L); spr = sum(Q[(cp, K)][1] - Q[(cp, K)][0] for cp, K, _ in L)
+        legs = {"long_put": lp, "short_put": sp, "short_call": sc, "long_call": lc}; fees = _ic_fees_real(legs); credit = round(mid - IC["slip"] * spr, 2)
+        if credit <= 0 or mid >= w:
+            continue
+        risk = round((w - credit) * 100 + fees, 2); cost = (2 * IC["slip"] * spr * 100 + fees) / risk
+        if best is None or cost < best["cost"]:
+            best = {"expiry": e, "dte": (ed - today).days, "legs": legs, "width": w, "credit": credit, "credit_mid": round(mid, 2), "max_loss_1": risk, "fees_1": fees,
+                    "cost": round(cost, 4), "spot": S, "iv": round(sum(Q[(cp, K)][2] for cp, K in (("P", sp), ("C", sc))) / 2, 4), "be": [round(sp - credit, 2), round(sc + credit, 2)],
+                    "entry_quotes": {f"{cp}{K:g}": {"bid": Q[(cp, K)][0], "ask": Q[(cp, K)][1], "iv": Q[(cp, K)][2]} for cp, K, _ in L}}
+    return best, (None if best else why)
+
+
+_GR_REP = {}
+
+
+def _gr_reports(tk):
+    """A name's past reports, newest first: [(date, "bmo" | "amc" | "dmh")]. Yahoo's earnings dates; when Yahoo gives nothing, the SEC's 8-K filings with
+    item 2.02 (results) and the minute they came in. Kept in outputs/ic_reports.json for 30 days, so the record grows and Yahoo is asked once."""
+    import os, json, time
+    from datetime import date, datetime, timezone
+    from zoneinfo import ZoneInfo
+    fp = os.path.join(OUTPUTS_DIR, "ic_reports.json"); today = date.today()
+    if not _GR_REP:
+        try:
+            _GR_REP.update(json.load(open(fp)).get("names") or {})
+        except Exception:
+            pass
+        _GR_REP.setdefault("_", {})
+    have = _GR_REP.get(tk)
+    if have and have.get("rows") and (today - date.fromisoformat(have["asked"])).days < 30:
+        return [tuple(x) for x in have["rows"]]
+    ET = ZoneInfo("America/New_York"); when = lambda t: "amc" if t.hour >= 16 else "bmo" if (t.hour, t.minute) < (9, 30) else "dmh"
+    rows, src = set(), None
+    try:
+        import yfinance as yf
+        df = yf.Ticker(tk).get_earnings_dates(limit=24)
+        for i in (df.index if df is not None else []):
+            t = i.to_pydatetime(); t = t.astimezone(ET) if t.tzinfo else t
+            if t.date() < today:
+                rows.add((t.date().isoformat(), when(t)))
+        src = "yahoo" if rows else None
+    except Exception as e:
+        print(f"[grenade] {tk}: Yahoo gives no past reports ({e})")
+    if not rows:
+        try:
+            import requests
+            cik = _sec_ticker_cik_map().get(tk.replace("-", ".")) or _sec_ticker_cik_map().get(tk)
+            if cik:
+                H = {"User-Agent": os.environ.get("SEC_IDENTITY", "Phoenix Research phoenix@example.com"), "Accept-Encoding": "gzip, deflate"}; time.sleep(0.15)
+                rc = ((requests.get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json", headers=H, timeout=30).json().get("filings") or {}).get("recent")) or {}
+                for form, items, acc in zip(rc.get("form") or [], rc.get("items") or [], rc.get("acceptanceDateTime") or []):
+                    if form == "8-K" and "2.02" in str(items):
+                        t = datetime.fromisoformat(str(acc).replace("Z", "+00:00")); t = (t if t.tzinfo else t.replace(tzinfo=timezone.utc)).astimezone(ET)
+                        rows.add((t.date().isoformat(), when(t)))
+                src = "sec" if rows else None
+        except Exception as e:
+            print(f"[grenade] {tk}: the SEC gives no past reports ({e})")
+    rows = sorted(rows, reverse=True)
+    if rows:
+        _GR_REP[tk] = {"asked": today.isoformat(), "src": src, "rows": rows}
+        try:
+            write_json("ic_reports", {"asof": _now(), "names": {k: v for k, v in _GR_REP.items() if k != "_"}})
+        except Exception:
+            pass
+    return rows
+
+
+def _gr_hour(tk, calendar=None):
+    """When a name reports: before the open or after the close, from its own last reports. The calendar's hour is not enough: on 1 Jan 2027 it had JPMorgan,
+    Citigroup and GE after the close, who report before the open, and a trade placed that morning would have come after the news. After the close only when
+    at least three of its last four reports were; otherwise the careful reading (in a day earlier)."""
+    past = [h for _, h in _gr_reports(tk)[:4]]
+    if len(past) >= 3 and past.count("amc") >= len(past) - (1 if len(past) == 4 else 0) and str(calendar or "").lower() != "bmo":
+        return "amc"
+    if len(past) >= 3 and past.count("bmo") >= len(past) - (1 if len(past) == 4 else 0) and str(calendar or "").lower() != "amc":
+        return "bmo"
+    return ""                                              # unknown, or the two disagree: in early, and the reaction read late
+
+
+def _gr_usual(tk, report, P, cut=None):
+    """(average move on the name's past reports, how many), close to close over the report, only from reports before this one. Dates that don't sit a
+    whole number of quarters back (a sales update, a wrong date) are left out. cut: closes up to this date only (the replay)."""
+    from datetime import date
+    E = report if isinstance(report, date) else date.fromisoformat(str(report)[:10])
+    C = _ic_closes_long(tk) or []; D = _IC_LONG_D.get(tk) or []
+    if len(C) != len(D) or not C:
+        return None, 0
+    out, last = [], None
+    for ds, h in _gr_reports(tk):
+        x = date.fromisoformat(ds); back = (E - x).days
+        if back < 45 or abs((back + 45) % 91.25 - 45) > 21 or (last and (last - x).days < 45):
+            continue
+        last = x
+        i = next((i for i, d_ in enumerate(D) if (d_ > ds if h == "amc" else d_ >= ds)), None)
+        if i and (not cut or D[i] <= cut):
+            out.append(abs(C[i] / C[i - 1] - 1))
+        if len(out) >= P["reports"][1]:
+            break
+    return (sum(out) / len(out) if out else None), len(out)
+
+
+def _gr_judge(t, move, usual, n, P):
+    """None when the trade meets the grenade's rules, else why not."""
+    if move < P["move_min"]:
+        return f"report barely in the price ({move * 100:.1f}%, needs {P['move_min'] * 100:.1f}%)"
+    if t["cost"] > P["cost_max"]:
+        return f"costs are {t['cost'] * 100:.0f}% of the risk (at most {P['cost_max'] * 100:.0f}%)"
+    if usual is None or n < P["reports"][0]:
+        return f"usual move unknown ({n} past reports, needs {P['reports'][0]})"
+    if 0.8 * move <= P["over_usual"] * usual:
+        return f"options expect {80 * move:.1f}% and the name usually moves {usual * 100:.1f}%"
+    return None
+
+
+def _gr_run(d, ch, ctx, P=None):
+    """The grenade's morning: every company whose report comes before the next morning run is built on today's chain; the ones that meet the rules and
+    find a place are opened (earn_fly), all the others are followed on paper as well (earn_fly_log)."""
+    import os, json
+    from datetime import date, timedelta
+    P = P or GRENADE; role = P["role"]; today = date.fromisoformat(d)
+    if d < P["start"]:
+        return f"{role}: starts {P['start']}"
+    try:
+        volm = json.load(open(os.path.join(OUTPUTS_DIR, "ic_screen.json"))).get("vol") or {}
+    except Exception:
+        volm = {}
+    hours = (_load_earnings_state() or {}).get("next_hour") or {}; grps = ch.get("groups") or {}; until = _gr_step(today, 1).isoformat()
+    due = []
+    for tk, c in sorted((ch.get("names") or {}).items()):
+        vv = volm.get(tk) or {}; E = str(vv.get("earnings") or "")[:10]
+        if grps.get(tk) == "etf" or vv.get("group") == "etf" or tk in GAMMA_RECORD_ONLY or len(E) != 10 or not (d <= E <= until):
+            continue
+        hour = _gr_hour(tk, hours.get(tk)); entry, react = _gr_days(E, hour)
+        if entry == today:
+            due.append((tk, c, E, hour, react, str(vv.get("earnings_src") or "")))
+    if not due:
+        return f"{role}: no reports before tomorrow"
+    held = (_sb_get("ic_forward", {"role": f"eq.{role}", "select": "ticker,opened,status"}, limit=1000) or [])
+    log = (_sb_get("ic_forward", {"role": f"eq.{P['log_role']}", "opened": f"gte.{today - timedelta(days=10)}", "select": "ticker,opened"}, limit=1000) or [])
+    fresh = (today - timedelta(days=10)).isoformat(); seen = {r["ticker"] for r in held + log if str(r.get("opened"))[:10] >= fresh}
+    sector = dict(CONDOR_V2.get("sector_extra") or {}, **CONDOR_V2["sector"])
+    dec, cands = [], []
+    for tk, c, E, hour, react, src in due:
+        no = lambda why, det=None: dec.append({"ticker": tk, "action": "skipped", "detail": dict(det or {}, reason=why, report=E, hour=hour), "context": ctx, "ref": None})
+        ck = c.get("check") or {}
+        if tk in seen:
+            no("already followed for this report"); continue
+        if "estimated" in src:
+            no("report date only estimated"); continue
+        if not c.get("spot") or not ck.get("prices", True) or not ck.get("levels", True):
+            no(f"option data not verified ({ck.get('why')})"); continue
+        move = _gr_move(_gr_term(c.get("rows"), float(c["spot"])), today, react)
+        if move is None:
+            no("no expiry to read the report's move from"); continue
+        t, why = _gr_build(c, today, react, max(move, P["move_min"]), P)
+        if not t:
+            no(why, {"move": round(move, 4)}); continue
+        usual, n = _gr_usual(tk, E, P)
+        t.update(ticker=tk, report=E, hour=hour, react=react, move=move, usual=usual, n=n, left_out=_gr_judge(t, move, usual, n, P))
+        cands.append(t)
+    wk0 = (today - timedelta(days=today.weekday())).isoformat(); n_week = sum(1 for r in held if str(r.get("opened"))[:10] >= wk0)
+    op = [r["ticker"] for r in held if r.get("status") == "open"]; secs = {sector.get(x, x) for x in op}; n_open = len(op)
+    for t in sorted(cands, key=lambda t: -(0.8 * t["move"] / t["usual"] if t["usual"] else 0)):         # the most overpriced report first
+        sec = sector.get(t["ticker"], t["ticker"])
+        if not t["left_out"]:
+            t["left_out"] = (f"weekly cap ({P['per_week']}) reached" if n_week >= P["per_week"] else f"{P['max_open']} grenades already open" if n_open >= P["max_open"]
+                             else f"a {sec} grenade is already open" if sec in secs else None)
+        if not t["left_out"]:
+            n_week += 1; n_open += 1; secs.add(sec)
+    rows = []
+    for t in cands:
+        L = t["legs"]; e = date.fromisoformat(t["expiry"]); first = (e - t["react"]).days - 1                # days to expiry on the first morning that knows the reaction
+        facts = {"report": t["report"], "hour": t["hour"], "react": t["react"].isoformat(), "move": round(t["move"], 4), "expects": round(0.8 * t["move"], 4),
+                 "usual": round(t["usual"], 4) if t["usual"] else None, "past_reports": t["n"], "cost": t["cost"]}
+        rows.append({"opened": d, "ticker": t["ticker"], "expiry": t["expiry"], "rank_on_day": 0, "role": P["log_role"] if t["left_out"] else role, "structure": "IC", "grp": "stock",
+                     "legs": L, "entry_quotes": t["entry_quotes"], "spot_entry": t["spot"], "credit": t["credit"], "max_loss_1": t["max_loss_1"], "fees_1": t["fees_1"],
+                     "iv_atm": round(t["iv"] * 100, 1), "hv": None,
+                     "model": {"ruleset": role, "version": P["version"], "label": f"Butterfly {e.strftime('%b%d')} {L['short_put']:g} \u00b1{t['width']:g} (report {t['report']})", "structure": "IC", "group": "stock",
+                               "lean": "neutral", "exits": [first, first - P["hold_days"]], "best_exit_dte": first - P["hold_days"], "dte_entry": t["dte"], "live_exits": False, "take_profit": None,
+                               "stop_loss_frac": None, "size_note": P["size_note"], "width": t["width"], "credit_mid": t["credit_mid"], "be": t["be"], "earnings": facts, "context": ctx,
+                               **({"left_out": t["left_out"]} if t["left_out"] else {})}})
+        dec.append({"ticker": t["ticker"], "action": "passed, not taken" if t["left_out"] else "opened", "detail": dict(facts, legs=L, expiry=t["expiry"], credit=t["credit"], max_loss_1=t["max_loss_1"],
+                    **({"reason": t["left_out"]} if t["left_out"] else {})), "context": ctx, "ref": f"{t['ticker']}|{t['expiry']}"})
+    if rows:
+        _sb_write("POST", "ic_forward", rows, extra_headers={"Prefer": "resolution=ignore-duplicates,return=minimal"})
+    took = [t for t in cands if not t["left_out"]]
+    for t in took:
+        try:
+            L = t["legs"]; e = date.fromisoformat(t["expiry"]); cr = t["credit_mid"]; out = t["react"] + timedelta(days=1 + P["hold_days"])
+            _cv1_push(f"{P['name']} \u00b7 open {t['ticker']}",
+                      f"{t['ticker']} butterfly, {e.strftime('%d %b %Y')} expiry ({t['dte']} days), report {date.fromisoformat(t['report']).strftime('%a %d %b')}{' before the open' if t['hour'] == 'bmo' else ' after the close' if t['hour'] == 'amc' else ''}\n"
+                      f"Buy {L['long_put']:g} put \u00b7 Sell {L['short_put']:g} put \u00b7 Sell {L['short_call']:g} call \u00b7 Buy {L['long_call']:g} call\n"
+                      f"One combo order, SELL at mid {cr:.2f} credit (no lower than {max(cr - 0.03 * cr, 0.01):.2f}), DAY, before today's close\n"
+                      f"Max gain ${cr * 100:,.0f} \u00b7 max loss ${(t['width'] - cr) * 100:,.0f} \u00b7 breakevens {t['be'][0]:g} / {t['be'][1]:g}\n"
+                      f"Close {out.strftime('%a %d %b')}, a week after the report. No stop (the wings cap the loss)\n"
+                      f"Options expect {80 * t['move']:.1f}%, it usually moves {t['usual'] * 100:.1f}%", priority="high", tags="bomb", source=role)
+        except Exception as ex:
+            print(f"[{role}] push failed: {ex}")
+    try:
+        _log_decisions(role, d, dec)
+    except Exception:
+        pass
+    return f"{role}: {len(due)} reports before tomorrow, opened {len(took)}" + (f" ({', '.join(t['ticker'] for t in took)})" if took else "") + f", followed {len(cands) - len(took)}"
+
+
+def run_grenade_backtest():
+    """THE GRENADE ON REAL PRICES: every report since the chain archive began (27 Oct 2026), sold on the chain of the last morning before it and bought back
+    on the chains of the days after, with the same code as the live test. Two shapes (the butterfly, and a condor with its sold strikes one expected move
+    out), three exits (the next morning, a week, two weeks), at mid prices and after costs. Past moves use only reports before the one traded. One pass
+    over the days, one chain in memory. Writes outputs/grenade_backtest.json."""
+    import requests, statistics as st
+    from datetime import date, timedelta
+    P = GRENADE; url, key = _sb_env()
+    if not (url and key):
+        print("[grbt] no Supabase credentials"); return None
+    r = requests.post(f"{url}/storage/v1/object/list/phoenix-archive", headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                      json={"prefix": "chains", "limit": 1000}, timeout=60)
+    days = sorted(x["name"][:10] for x in (r.json() if r.status_code == 200 else []) if x.get("name", "").endswith(".json.gz"))
+    if len(days) < 3:
+        print(f"[grbt] {len(days)} archived days, too few"); return None
+    last = _sb_storage_get(f"chains/{days[-1]}.json.gz") or {}
+    names = sorted(t for t in last.get("names") or {} if (last.get("groups") or {}).get(t) != "etf" and t not in GAMMA_RECORD_ONLY); del last
+    ev, none = [], []
+    for tk in names:
+        rep = _gr_reports(tk)
+        if not rep:
+            none.append(tk)
+        for ds, h in rep:
+            if days[0] <= ds <= days[-1]:
+                entry, react = _gr_days(ds, h); back = [x for x in days if (entry - timedelta(days=3)).isoformat() <= x <= entry.isoformat()]
+                if back:
+                    ev.append({"ticker": tk, "report": ds, "hour": h, "react": react, "day": back[-1]})
+    shapes = {"butterfly": (0.0, P["wings"]), "condor": (1.0, 1.0)}; live, done, drop = [], [], {}
+    for d in days:
+        new = [e for e in ev if e["day"] == d]
+        if not new and not live:
+            continue
+        ch = _sb_storage_get(f"chains/{d}.json.gz") or {}; N = ch.get("names") or {}; today = date.fromisoformat(d)
+        for t in list(live):
+            c = N.get(t["ticker"]); dte = (date.fromisoformat(t["expiry"]) - today).days
+            since = (today - t["react"]).days
+            if c and since >= 1:
+                q = _ic_quotes(c.get("rows"), t["expiry"]); net = _ic_mark(t["legs"], t["credit"], t["fees_1"], q, c.get("spot"), dte)
+                if net is not None:
+                    qq = {k: ((b + a) / 2, (b + a) / 2, v) for k, (b, a, v) in q.items()}; mid = _ic_mark(t["legs"], t["credit_mid"], 0.0, qq, c.get("spot"), dte)
+                    for k, n in (("next", 1), ("week", 8), ("two_weeks", 15)):
+                        if k not in t["res"] and n <= since <= n + 5:
+                            t["res"][k] = {"d": d, "spot": c.get("spot"), "net": round(net / t["max_loss_1"], 4), "mid": round(mid / ((t["width"] - t["credit_mid"]) * 100), 4)}
+            if since > 20 or dte <= 0 or len(t["res"]) == 3:
+                live.remove(t); done.append(t)
+        for e in new:
+            c = N.get(e["ticker"])
+            if not c or not c.get("spot") or not (c.get("check") or {}).get("prices", True):
+                drop["no verified chain"] = drop.get("no verified chain", 0) + 1; continue
+            move = _gr_move(_gr_term(c.get("rows"), float(c["spot"])), today, e["react"])
+            if move is None:
+                drop["no expiry to compare"] = drop.get("no expiry to compare", 0) + 1; continue
+            usual, n = _gr_usual(e["ticker"], e["report"], P, cut=d)
+            for nm, (sh, wg) in shapes.items():
+                t, why = _gr_build(c, today, e["react"], max(move, P["move_min"]), P, sh, wg)
+                if not t:
+                    drop[f"{nm}: {why}"] = drop.get(f"{nm}: {why}", 0) + 1; continue
+                t.pop("entry_quotes"); live.append(dict(t, shape=nm, ticker=e["ticker"], report=e["report"], hour=e["hour"], react=e["react"], opened=d, move=round(move, 4),
+                                                        usual=round(usual, 4) if usual else None, past_reports=n, left_out=_gr_judge(t, move, usual, n, P), res={}))
+    done += live
+    def add(T, k, f):
+        v = [t["res"][k][f] for t in T if k in t["res"]]
+        return {"n": len(v), "won": sum(1 for x in v if x > 0), "avg": round(sum(v) / len(v), 4), "se": round(st.stdev(v) / len(v) ** 0.5, 4) if len(v) > 1 else None, "worst": min(v)} if v else {"n": 0}
+    out = {}
+    for nm in shapes:
+        T = [t for t in done if t["shape"] == nm]
+        G = {"all": T, "meets the rules": [t for t in T if not t["left_out"]], "left out": [t for t in T if t["left_out"]], "cheap to trade": [t for t in T if t["cost"] <= P["cost_max"]],
+             "options expect more than usual": [t for t in T if t["usual"] and t["past_reports"] >= P["reports"][0] and 0.8 * t["move"] > t["usual"]],
+             "options expect less than usual": [t for t in T if t["usual"] and t["past_reports"] >= P["reports"][0] and 0.8 * t["move"] <= t["usual"]]}
+        out[nm] = {g: {k: {"mid": add(x, k, "mid"), "after costs": add(x, k, "net")} for k in ("next", "week", "two_weeks")} for g, x in G.items()}
+    for t in done:
+        t["react"] = t["react"].isoformat()
+    write_json("grenade_backtest", {"asof": _now(), "days": [days[0], days[-1], len(days)], "names": len(names), "reports": len(ev), "no_report_dates": none, "dropped": drop, "summary": out,
+                                    "note": "results as a share of the risk per contract", "trades": done})
+    print(f"[grbt] {len(days)} mornings, {len(ev)} reports, {len(done)} trades, dropped {drop}, no report dates for {len(none)} names")
+    for nm, G in out.items():
+        for g, x in G.items():
+            print(f"[grbt] {nm:9} {g:32} " + " | ".join(f"{k}: " + ", ".join(f"{f} {v['won']}/{v['n']} {v['avg'] * 100:+.1f}%" for f, v in y.items() if v["n"]) for k, y in x.items()))
+    return out
 
 
 def run_ic_record():
@@ -16034,12 +16426,12 @@ def run_ic_record():
                         res[str(x)] = pnl                        # first mark at or inside each exit
                 if all(str(x) in res for x in _vx) or dte <= 0:
                     patch.update({"status": "closed", "closed": d}); closed += 1
-                    if row.get("role") in ("condor_v1", "condor_v2", "condor_v3"):
+                    if row.get("role") in ("condor_v1", "condor_v2", "condor_v3", "earn_fly"):
                         try:
                             _why = (res.get("exit") or {}).get("reason") or f"planned exit ({dte} days to expiry)"
                             _close = round(float(row["credit"]) - (pnl + float(row.get("fees_1") or 0)) / 100.0, 2)
                             _L = row["legs"]
-                            _cv1_push(f"{ {'condor_v2': 'Condor V2', 'condor_v3': 'Condor V3'}.get(row['role'], 'Condor v1')} \u00b7 close {row['ticker']} ({_why})",
+                            _cv1_push(f"{ {'condor_v2': 'Condor V2', 'condor_v3': 'Condor V3', 'earn_fly': 'Earnings grenade'}.get(row['role'], 'Condor v1')} \u00b7 close {row['ticker']} ({_why})",
                                     f"{row['ticker']} {str(row['expiry'])[:10]} {_L['long_put']:g}/{_L['short_put']:g}P {_L['short_call']:g}/{_L['long_call']:g}C\n"
                                     f"Buy the combo back at about {_close:.2f} (yesterday's close, mid + slippage), DAY order at mid\n"
                                     f"P&L on Phoenix's mark ${pnl:+,.0f} on ${float(row['max_loss_1']):,.0f} at risk",
@@ -16100,6 +16492,11 @@ def run_ic_record():
         notes.append(_cv1_run(d, ch, ctx, notes, CONDOR_V3))
     except Exception as e:
         notes.append(f"condor_v3 failed: {e}")
+    # EARNINGS GRENADE (1 Jan 2027, Gabriel): sell the report's volatility the last morning before it, and follow every other report too
+    try:
+        notes.append(_gr_run(d, ch, ctx))
+    except Exception as e:
+        notes.append(f"earn_fly failed: {e}")
     # 18 Nov 2026 (Gabriel): the forward test takes no new trades after the 30 Nov morning run. Open trades keep
     # being marked and close at their planned exit (DTE), and the decision log above keeps recording what the rules
     # would have done, so December can be reviewed and the rules adjusted before anything new is opened.
@@ -19278,6 +19675,8 @@ def run_engine(name):
         run_ic_record()
     elif name == "ic_backtest":
         run_ic_backtest()
+    elif name == "grenade_backtest":
+        run_grenade_backtest()
     elif name == "dossier":
         run_dossier()
     elif name == "ic_recap":
