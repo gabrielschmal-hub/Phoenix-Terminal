@@ -7,6 +7,7 @@
 //   - a "quarter" that holds the full year's number is a slip in the filing (L3Harris, two years running) and is worked out instead
 //   - each label is read on its own before they are joined, so a year under one label never loses nine months of another
 //   - a bank's fees are not its revenue (American Express, Huntington, SoFi): revenue after interest expense comes first
+import { PARTNERS } from "./partners.ts";
 export type Fact = { start?: string; end: string; val: number; filed: string; form: string };
 type Per = { s: number; e: number; end: string; w: Fact[] };                       // one period; w = its versions, oldest filing first
 // x = worked out, not reported as a quarter; at / from = the filings it was taken from when those are not the newest; old = the newest filing counts differently by now
@@ -149,6 +150,30 @@ export function yearBefore(v: Qtr, Q: Quarters): { val: number | null; step: boo
 export const yearOn = (v: Qtr, Q: Quarters): number | null => { const b = yearBefore(v, Q)?.val; return b != null && b > 0 ? (v.val / b - 1) * 100 : null; };
 // Companies that moved to a new SEC number: their reports from before sit under the old one
 export const OLD_CIK: Record<string, number> = { XOM: 34088, SYY: 96021, BN: 1001085, BEP: 1533232, BIP: 1406234, CDLR: 1978867, NVGS: 1581804, PBT: 319654 };
+// Reports filed together with a partner (NextEra with Florida Power & Light, Prologis with Prologis L.P.): since spring 2026 the SEC keeps many of them under the partner's number
+// only. Those filings are taken over when they repeat what the company itself said before: the year-ago numbers in them have to be the company's own
+export function adopt(main: any, partner: any) {
+  const A = main?.facts?.["us-gaap"] ?? {}, B = partner?.facts?.["us-gaap"] ?? {}, have = new Set<string>(), said = new Map<string, number>();
+  for (const [n, c] of Object.entries(A as Record<string, any>)) for (const f of (c.units?.USD ?? []) as any[]) { have.add(f.accn); said.set(n + "|" + f.start + "|" + f.end, f.val); }
+  const seen = new Map<string, [number, number]>();
+  for (const [n, c] of Object.entries(B as Record<string, any>)) for (const f of (c.units?.USD ?? []) as any[]) {
+    if (have.has(f.accn) || !f.val) continue; const v = said.get(n + "|" + f.start + "|" + f.end); if (v === undefined) continue;
+    const s = seen.get(f.accn) ?? [0, 0]; s[0]++; if (Math.abs(f.val - v) <= Math.abs(v) * .005) s[1]++; seen.set(f.accn, s); }
+  const ours = new Set([...seen].filter(([, s]) => s[0] >= 8 && s[1] >= .8 * s[0]).map(([a]) => a)); if (!ours.size) return null;
+  const facts: any = { ...main.facts };
+  for (const tax of ["us-gaap", "dei"]) { const T: any = facts[tax] = { ...(facts[tax] ?? {}) };
+    for (const [n, c] of Object.entries((partner.facts?.[tax] ?? {}) as Record<string, any>)) { const u: any = { ...(T[n]?.units ?? {}) }; let some = false;
+      for (const [k, L] of Object.entries(c.units ?? {})) { const add = (L as any[]).filter((f) => ours.has(f.accn)); if (add.length) { u[k] = [...(u[k] ?? []), ...add]; some = true; } }
+      if (some) T[n] = { ...c, ...(T[n] ?? {}), units: u }; } }
+  return { ...main, facts };
+}
+// A company's facts from everywhere the SEC keeps them: its own number, the one it had before, and its partners' when its own stops short
+export async function readFacts(get: (cik: number) => Promise<any | null>, cik: number, ticker: string, today = Date.now() / 864e5): Promise<any | null> {
+  let cf = await get(cik); if (!cf) return null; const was = OLD_CIK[ticker]; if (was) cf = joinFacts(cf, await get(was));
+  const short = () => { const P = profitOf(cf.facts?.["us-gaap"] ?? {}, iso(today - 800)), e = [...P.values()].map((q) => q.e).sort((a, b) => a - b); return !e.length || today - e[e.length - 1] > 128 || e.some((x, i) => i && x - e[i - 1] > 130); };
+  for (const p of PARTNERS[ticker] ?? []) { if (!short()) break; const more = adopt(cf, await get(p)); if (more) cf = more; }
+  return cf;
+}
 export function joinFacts(now: any, old: any) {
   if (!old?.facts) return now; const facts: any = { ...(now?.facts ?? {}) };
   for (const [tax, labels] of Object.entries(old.facts as Record<string, any>)) {
