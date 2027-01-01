@@ -484,3 +484,8 @@ Publish with `publish_files` to slug `2b4cd14d-dc71-430d-aaf2-b92023fcbbc7`, usi
 
 - **What was wrong** (Gabriel: "it disappears before I can click it"): the card sat in the bottom left corner and closed the moment the mouse left the earnings day, so its button could not be reached, and a click on the E of a day already under the mouse closed it.
 - **Now** (`web/chart.js`): with a mouse the card opens beside its day (`eventSpot`), stays 500 ms after the mouse has left it (`evLeave`) and as long as the mouse is on the card (`eventHeld`). A click on the day or its E keeps it open (`evPin`) until a click elsewhere, on the same E or on the ×. The E of the next report also opens on hover. Touch is unchanged.
+
+## 1 Jan 2027 · One price line over chart and gamma, and the averages in any colour
+
+- **One line** (Gabriel, "one line of the spot price across both chart and gex"). `priceLine` draws the chart's last price in `--ink`, dashed, from the left edge through the axis to the end of the gamma panel, in three pieces with one dash pattern. The panel used to draw its own line from `g.spot`, which could be a different price. `around` keeps the price tag on its line; the tags of near levels move.
+- **Colours** ("be able to change the colors of the MA to what we want"). Chart settings: a dot on the 20, 50, 200 and 21-day average and VWAP opens ten colours, any other (the device's picker) and "Usual colour". Choosing one shows the line. Kept per device in `pxt_macol`; `ink` is black on light, white on dark. Full screen's Indicators icons take the same colours.

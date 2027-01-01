@@ -143,3 +143,25 @@ def test_the_earnings_card_waits_for_the_mouse():
     leave = CHART[CHART.index('cv.addEventListener("pointerleave"'):]; leave = leave[:leave.index("\n")]
     assert "evLeave()" in leave and "pickEvent(null)" not in leave                 # leaving the chart for the card does not close it at once
     assert "card.style.left=q.mouse&&" in CHART and 'e?e.d:""].join("|")' in CHART  # beside its day, also for the next report, which has no bar
+
+
+def test_one_price_line_over_the_chart_and_the_gamma_panel():
+    """1 Jan 2027, "one line of the spot price across both chart and gex": one price, one style, from the candles to the end of the gamma bars, and its tag
+    stays on the line while the tags of near levels make room."""
+    assert CHART.count("priceLine(") == 4 and "priceLine(L.l,X1,now,C)" in CHART and "priceLine(X1,W-gexW(),now,C)" in CHART and "priceLine(x0,W,now,C)" in CHART
+    assert "yOf(g.spot)" not in CHART                                              # the panel no longer draws a price of its own
+    fn = CHART[CHART.index("  function spread(items"):CHART.index("  /* GEX by strike: a panel right")]
+    ar = CHART[CHART.index("  function around(items"):CHART.index("  /* labels that would sit on top")]
+    got = node("const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));" + fn + ar + """
+      const T=(...a)=>a.map(([t,y,pr])=>({txt:t,y,pr:pr||1})), R=(A)=>Object.fromEntries(around(A,18,10,300).map(o=>[o.txt,o.y]));
+      console.log(JSON.stringify([R(T(["470",100],["460",112],["now",106,9])),R(T(["a",105],["b",104],["now",106,9],["far",250])),R(T(["a",12],["now",14,9])),R(T(["a",50],["now",900,9]))]));""")
+    assert got[0] == {"now": 106, "470": 88, "460": 124} and got[1] == {"now": 106, "a": 88, "b": 70, "far": 250}
+    assert got[2] == {"now": 14} and got[3] == {"a": 50}                            # no room at the edge: the price wins; price off the chart: as before
+
+
+def test_the_averages_take_any_colour():
+    """1 Jan 2027, "be able to change the colors of the MA to what we want": a dot per average in the chart settings, kept on the device."""
+    for k in ("sma20", "sma50", "sma200", "ema21", "vwap"):
+        assert f'lcol("{k}",C)' in CHART and f'lc("{k}")' in CHART, k
+    assert 'data-mpick="${k}"' in CHART and "setLineColor(k,c)" in CHART and 'localStorage.setItem("pxt_macol"' in PAGE
+    assert "/^(#[0-9a-f]{6}|ink)$/i.test(q[k])" in PAGE                             # only a colour is ever read back into the page

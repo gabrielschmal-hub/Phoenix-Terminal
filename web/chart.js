@@ -30,6 +30,8 @@ const midGap=rows=>{ const ks=rows.map(r=>r.K).sort((a,b)=>a-b), d=ks.slice(1).m
 const gexSpan=(spot,em)=>Math.max((+em||spot*.02)*4,spot*.06);
 function gexStep(rows,spot,em){ const h=gexSpan(spot,em); return niceStep(Math.max(2*h/21,midGap(rows.filter(r=>r.K>=spot-h&&r.K<=spot+h)),spot>=40?1:.5)); }
 window.PXStrikes={niceStep,binStrikes,gexSpan,gexStep};
+/* the averages and their own colours; the page may give others (setLineColor). "ink" is black on a light and white on a dark page */
+const LINE={sma20:"#4FA3E0",sma50:"#E08A3C",sma200:"#B07CE8",ema21:"#3FBFB0",vwap:"#E0C04F"};
 window.PXIndicators={sma,ema,boll,rsi,macd,vwap,atrWilder};
 
 window.PXChart=function(wrap){
@@ -41,7 +43,7 @@ window.PXChart=function(wrap){
   textBox.style.cssText="position:absolute;display:none;z-index:3;width:200px;font-size:16px";
   wrap.appendChild(textBox);
   const st={bars:[],sym:"",tf:"",start:0,n:120,tool:"cursor",color:"#3B8BFF",drawings:[],sel:-1,pending:null,cross:null,cmp:null,sticky:false,full:false,
-    gex:null,events:[],
+    gex:null,events:[],col:{},
     ind:{vp:true,gexbars:true,sma20:true,sma50:true,sma200:false,ema21:false,bb:false,vwap:false,vol:true,rsi:false,levels:true,trades:true,opts:true,earn:true},
     magnet:true,levels:[],marks:[],zones:[],opts:[],cache:{},W:0,H:0,dpr:1,drag:null,pointers:new Map(),pinch:null,onChange:null,yMode:"auto",yLo:0,yHi:1,vx:0,anim:null};
   const L={l:0,r:56,t:6}, TB=24;                                   // TB: the time axis
@@ -115,6 +117,13 @@ window.PXChart=function(wrap){
     for(const v of o.lo===o.hi?[o.lo]:[o.lo,o.hi]) if(v!=null){ const y=yOf(v); if(y>=L.t&&y<=mh){ line(x0,y,x1,y,C.up,1); st._optTags.push({p:v,txt:fmt(v,v%1?dec():0),bg:C.light}); } } for(const v of [bl,bh]) if(v!=null){ const y=yOf(v); if(y>=L.t&&y<=mh){ line(x0,y,X1,y,C.up,1.5,[5,4]); st._optTags.push({p:v,txt:fmt(v,dec()),bg:C.up}); ctx.font="600 11px "+FONT; ctx.fillStyle=C.up; const t="Breakeven", tw=ctx.measureText(t).width; if(x1-x0>tw+6) ctx.fillText(t,(x0+x1-tw)/2,v===bh?y-6:y+15); } }
     ctx.font="500 11px "+FONT; const t=(o.exitT?"Exit ":"Expiry ")+o.exitL, tw=ctx.measureText(t).width; label(t,Math.max(L.l,x1-tw-14),mh-12,C.ink,C.bg); const ya=yy(o.hi,L.t), yb=yy(o.lo,mh); if(yb-ya>40){ ctx.fillStyle=C.ink; const yc=(ya+yb)/2; for(const [m,dy,f] of [["Max gain",-3,"500 11px "],[o.max,12,"600 12px "]]){ ctx.font=f+FONT; const mw=ctx.measureText(m).width; if(x1-x0>mw+6) ctx.fillText(m,(x0+x1-mw)/2,yc+dy); } } }
   function label(txt,x,y,bg,fg,align){ ctx.font="500 11px "+FONT; const w=ctx.measureText(txt).width+10, lx=clamp(align==="right"?x-w:align==="center"?x-w/2:x,1,st.W-w-1); ctx.fillStyle=bg; box(lx,y-8.5,w,17,4); ctx.fill(); ctx.fillStyle=fg; ctx.fillText(txt,lx+5,y+4); return w; }
+  const lcol=(k,C)=>{ const c=st.col[k]||LINE[k]; return c==="ink"?C.ink:c; };
+  /* THE PRICE OF NOW (1 Jan 2027, Gabriel: "one line of the spot price across both chart and gex"): one line from the left edge of the candles, under its
+     tag on the axis, to the right edge of the gamma panel. It is drawn in pieces, and the dashes of a piece go on where the last one stopped */
+  function priceLine(x1,x2,y,C){ ctx.lineDashOffset=x1; line(x1,y,x2,y,C.ink,1.3,[5,3]); ctx.lineDashOffset=0; }
+  /* the tags on the axis: the price stays on its line, the others make room above and below it */
+  function around(items,gap,top,bot){ const A=items.find(o=>o.pr===9); if(!A||A.y<top-2||A.y>bot+2) return spread(items,gap,top,bot); const out=[{...A,y:clamp(A.y,top,bot)}];
+    for(const up of [true,false]){ let y=out[0].y; for(const o of items.filter(o=>o!==A&&(o.y<A.y)===up).sort((a,b)=>up?b.y-a.y:a.y-b.y)){ const n=up?Math.min(o.y,y-gap):Math.max(o.y,y+gap); if(o.y<top-2||o.y>bot+2||n<top-2||n>bot+2) continue; out.push({...o,y:n}); y=n; } } return out; }
   /* labels that would sit on top of each other are spread apart; one too far from its line is dropped */
   function spread(items,gap,top,bot,maxOff){ items=items.filter(o=>o.y>=top-2&&o.y<=bot+2).map(o=>({...o,y0:o.y})).sort((a,b)=>a.y-b.y||(b.pr||0)-(a.pr||0));
     for(let i=1;i<items.length;i++) if(items[i].y<items[i-1].y+gap) items[i].y=items[i-1].y+gap;
@@ -129,7 +138,7 @@ window.PXChart=function(wrap){
     const stp=midGap(g.rows), u=Math.abs(yOf(R[0])-yOf(R[0]+1)), sp=R[1]-R[0], base=gexStep(g.rows,g.spot||(R[0]+R[1])/2,g.em), least=Math.max(stp,(g.spot||R[1])>=40?1:0);
     const bin=base*u<9?niceStep(9/Math.max(u,1e-9)):sp/base<6?Math.min(base,niceStep(Math.max(least,sp/12))):base;
     return {bin,f:bin/stp,rows:binStrikes(g.rows.filter(r=>r.K>=R[0]-bin&&r.K<=R[1]+bin),bin)}; }
-  function drawGexPanel(C){
+  function drawGexPanel(C,now){
     const gw=gexW(); if(!gw) return; const g=st.gex, W=st.W, x0=W-gw, mh=mainH(), net=g.mode!=="gross";
     ctx.fillStyle=C.bg; ctx.fillRect(x0,0,gw,st.H); line(x0+.5,L.t,x0+.5,mh,C.line,1);
     const gb=gexBins(), rows=gb?gb.rows.filter(r=>r.K>=R[0]&&r.K<=R[1]):[]; const val=r=>net?(r.c+r.p):Math.max(r.c,-r.p);
@@ -143,11 +152,11 @@ window.PXChart=function(wrap){
       else { const lc=r.c/mx*half, lp=-r.p/mx*half; ctx.globalAlpha=.85; ctx.fillStyle=C.up; ctx.fillRect(cx,y-bh/2,lc,bh); ctx.fillStyle=C.dn; ctx.fillRect(cx-lp,y-bh/2,lp,bh); } }
     ctx.globalAlpha=1;
     if(g.flip!=null&&g.flip>=R[0]&&g.flip<=R[1]){ const y=yOf(g.flip); line(x0+(lw?lw+4:0),y,W,y,C.gold,1.2,[5,3]); }
-    if(g.spot){ const y=yOf(g.spot); line(x0+(lw?lw+4:0),y,W,y,C.ink,1,[2,3]); }
+    if(now!=null) priceLine(x0,W,now,C);
     // round prices on the left, as on the phone card: every row when there is room, otherwise every second, fifth or tenth. The three biggest stand out
     if(gb){ const big=new Set([...rows].sort((a,b)=>val(b)-val(a)).slice(0,3)), rp=Math.abs(yOf(R[0])-yOf(R[0]+gb.bin)), ev=[1,2,4,5,10,20].find(n=>n*rp>=14&&(n===1||niceStep(n*gb.bin)===n*gb.bin))||20, put=[], f=st=>st+"10.5px -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif";
       for(const r of [...big,...rows.filter(r=>!big.has(r)&&lw&&Math.abs(r.K/gb.bin/ev-Math.round(r.K/gb.bin/ev))<1e-6)]){ const y=yOf(r.K); if(put.some(q=>Math.abs(q-y)<12)) continue; put.push(y);
-        const t=fmt(r.K,gb.bin%1?1:0), B=big.has(r); ctx.font=f(B?"600 ":""); const tw=ctx.measureText(t).width; if(!lw){ ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; } ctx.fillStyle=B?C.ink:C.fade; ctx.fillText(t,lw?x0+lw-tw:x0+5,y+4); } }
+        const t=fmt(r.K,gb.bin%1?1:0), B=big.has(r); ctx.font=f(B?"600 ":""); const tw=ctx.measureText(t).width; if(!lw){ ctx.globalAlpha=.85; ctx.fillStyle=C.bg; ctx.fillRect(x0+2,y-6,tw+6,12); ctx.globalAlpha=1; } else if(now!=null&&Math.abs(y-now)<8){ ctx.fillStyle=C.bg; ctx.fillRect(x0+lw-tw-3,now-2,tw+6,4); } ctx.fillStyle=B?C.ink:C.fade; ctx.fillText(t,lw?x0+lw-tw:x0+5,y+4); } }
     ctx.restore();
     // header and footer, on a soft background so bars never run under the text
     ctx.globalAlpha=.88; ctx.fillStyle=C.bg; ctx.fillRect(x0+1,L.t,gw-1,gw<110?18:g.total!=null?44:31); ctx.fillRect(x0+1,mh-18,gw-1,18); ctx.globalAlpha=1;
@@ -214,11 +223,11 @@ window.PXChart=function(wrap){
     const c=st.cache.c||(st.cache.c=b.map(x=>x.c)), sc=st.cache, cached=(k,f)=>sc[k]||(sc[k]=f());
     const path=(arr,col,wd,dash)=>{ ctx.beginPath(); let on=false; for(let i=Math.max(0,a-1);i<=Math.min(b.length-1,z+1);i++){ const v=arr[i]; if(v==null){on=false;continue;} const x=xOf(i),y=yOf(v); on?ctx.lineTo(x,y):ctx.moveTo(x,y); on=true; } ctx.strokeStyle=col; ctx.lineWidth=wd||1.4; ctx.lineJoin="round"; ctx.setLineDash(dash||[]); ctx.stroke(); ctx.setLineDash([]); };
     if(st.ind.bb){ const bb=cached("bb",()=>boll(c,20,2)); path(bb.up,C.light,1,[3,3]); path(bb.lo,C.light,1,[3,3]); path(bb.mid,C.light,1); }
-    if(st.ind.sma20) path(cached("s20",()=>sma(c,20)),"#4FA3E0");
-    if(st.ind.sma50) path(cached("s50",()=>sma(c,50)),"#E08A3C");
-    if(st.ind.sma200) path(cached("s200",()=>sma(c,200)),"#B07CE8");
-    if(st.ind.ema21) path(cached("e21",()=>ema(c,21)),"#3FBFB0");
-    if(st.ind.vwap&&intra()) path(cached("vw",()=>vwap(b)),"#E0C04F",1.6);
+    if(st.ind.sma20) path(cached("s20",()=>sma(c,20)),lcol("sma20",C));
+    if(st.ind.sma50) path(cached("s50",()=>sma(c,50)),lcol("sma50",C));
+    if(st.ind.sma200) path(cached("s200",()=>sma(c,200)),lcol("sma200",C));
+    if(st.ind.ema21) path(cached("e21",()=>ema(c,21)),lcol("ema21",C));
+    if(st.ind.vwap&&intra()) path(cached("vw",()=>vwap(b)),lcol("vwap",C),1.6);
     // planned-trade zones (order ticket): shaded from ~25 bars back to the right edge
     if(st.zones.length){ const x0=xOf(Math.max(a,b.length-26)); for(const zn of st.zones){ const y1=yOf(zn.p1), y2=yOf(zn.p2), top=Math.max(L.t,Math.min(y1,y2)), bot=Math.min(mh,Math.max(y1,y2)); if(bot>top){ ctx.fillStyle=zn.c; ctx.fillRect(x0,top,X1-x0,bot-top); } } }
     // option trades (Phoenix): max-profit zone from today to expiry, break-evens dashed, expiry marked
@@ -238,8 +247,8 @@ window.PXChart=function(wrap){
     // Phoenix levels
     const LL=[], AT=[];
     if(st.ind.levels) for(const lv of st.levels){ const y=yOf(lv.p), w0=String(lv.label||"").split(" ")[0], sh=nar&&SHORT[w0]; AT.push({y,txt:(sh?sh+" ":"")+fmt(lv.p,dec()),bg:lv.c,pr:sh?2:1}); if(y<L.t||y>mh) continue; ctx.globalAlpha=nar?.75:1; line(L.l,px(y),X1,px(y),lv.c,nar?1.2:lv.w||1.2,lv.dash); ctx.globalAlpha=1; if(lv.label&&!sh) LL.push({y:y-9<L.t+8?y+11:y-9,x:L.l+4,txt:lv.label,c:lv.c,pr:lv.w||1}); }
-    // the last price runs to the axis
-    { const y=yOf(last.c), x0=Math.max(L.l,xOf(b.length-1)); if(y>=L.t&&y<=mh&&x0<X1) line(x0,px(y),X1,px(y),dayUp?C.up:C.dn,1,[2,3]); }
+    // the price of now, over the whole width
+    const yNow=yOf(last.c), now=yNow>=L.t&&yNow<=mh?px(yNow):null; if(now!=null) priceLine(L.l,X1,now,C);
     // trade marks
     if(st.ind.trades) for(const m of st.marks){
       const i=tIdx(m.t), x=xOf(i);
@@ -267,10 +276,11 @@ window.PXChart=function(wrap){
     // axis tags
     for(const t of (st._optTags||[])) AT.push({y:yOf(t.p),txt:t.txt,bg:t.bg,pr:2});
     AT.push({y:yOf(last.c),txt:fmt(last.c,dec()),bg:dayUp?C.up:C.dn,pr:9});
-    const ATs=spread(AT,18,L.t+9,mh-9); ctx.font="11px "+FONT; ctx.fillStyle=C.fade;
+    if(now!=null) priceLine(X1,W-gexW(),now,C);
+    const ATs=around(AT,18,L.t+9,mh-9); ctx.font="11px "+FONT; ctx.fillStyle=C.fade;
     for(const g of GL) if(!ATs.some(o=>Math.abs(o.y-g.y)<15)) ctx.fillText(g.t,X1+6,g.y+4);
     const AX=W-gexW()-1; for(const o of ATs) label(o.txt,AX,o.y,o.bg,"#fff","right");
-    drawGexPanel(C);
+    drawGexPanel(C,now);
     // RSI, MACD and the comparison with SPY, each in its own strip
     { const P=panes(), ph=(fy-mh)/Math.max(1,P.length), k0=CR&&b[CR.k]?CR.k:Math.min(z,b.length-1);
       P.forEach((k,n)=>{ const top=mh+n*ph+20, bot=mh+(n+1)*ph-5, y0=mh+n*ph; line(L.l,px(y0),X1,px(y0),C.line,1); let ttl="", put=[];
@@ -463,6 +473,7 @@ window.PXChart=function(wrap){
     /* earnings: [{t, d, when, next, move, ...}] oldest first; move = the stock's day after the report, in % */
     setEvents(ev){ const k=JSON.stringify(ev||[]); if(k===st._evKey) return; const near=atHome()&&!st.drag; const was=st.ev&&(ev||[]).find(e=>e.d===st.ev.d&&!e.next===!st.ev.next); st._evKey=k; st.events=ev||[]; pickEvent(was||null); if(near&&st.bars.length) fit(); else draw(); }, events:()=>st.events,
     setInd(k,v){ st.ind[k]=v; if(k==="gexbars") axisW(); if(["rsi","macd","rel"].includes(k)) ySnap=true; if(k==="opts"&&atHome()) fit(); else draw(); }, ind:()=>({...st.ind}),
+    lineColor:k=>st.col[k]||LINE[k]||null, setLineColor(k,c){ if(!LINE[k]) return; if(c&&c!==LINE[k]) st.col[k]=c; else delete st.col[k]; draw(); },
     setFull(v){ st.full=!!v; if(!v){ if(st.tool!=="cursor") setTool("cursor"); pick(-1); auto(); } touchMode(); draw(); }, auto,
     /* closes of SPY for the comparison strip: {tf, id, by:{day: close}} */
     setCompare(c){ st.cmp=c; draw(); }, compare:()=>st.cmp,
@@ -481,7 +492,7 @@ window.PXChart.earnMove=function(daily,e){ if(!daily||daily.length<3) return nul
   if(e.when==="bmo"||!on) { const p=daily[k-1]; return p?(daily[k].c/p.c-1)*100:null; } const q=daily[k+1]; return q?(q.c/daily[k].c-1)*100:null; };
 
 /* ================= the chart's controls: the price line on top, the settings sheet, full screen with its drawing dock, the earnings card =================
-   o: {chart, box, groups:[[title,[[key,label,note]]]], state:{key:bool}, extra: HTML for the bottom of the sheet, head:()=>HTML of the title in full screen,
+   o: {chart, box, groups:[[title,[[key,label,note]]]], state:{key:bool}, colors:{key:colour}, color:(key,colour or null)=>keep it, extra: HTML for the bottom of the sheet, head:()=>HTML of the title in full screen,
        tickers:()=>[{t,pct}], sym:()=>ticker, go:t=>open that stock, report:e=>open the full earnings report} */
 window.PXChartUI=function(o){
   const chart=o.chart, box=o.box, q=s=>box.querySelector(s), wrap=q(".cwrap"), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -493,7 +504,8 @@ window.PXChartUI=function(o){
     keep:svg('<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6zM12 15v5"/>'),trash:svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.3 10.5v5.5M13.7 10.5v5.5"/>'),magnet:svg('<path d="M6 4v8a6 6 0 0012 0V4h-4v8a2 2 0 01-4 0V4zM6 8h4M14 8h4"/>'),reset:svg('<path d="M4 12a8 8 0 108-8 8.6 8.6 0 00-6 2.5L4 8.5"/><path d="M4 4v4.5h4.5"/>')};
   const TOOLS=[["cursor","Move"],["measure","Measure"],["trend","Line"],["hline","Level"],["rect","Zone"],["channel","Channel"],["regress","Trend"],["avwap","Avg price"],["vrange","Volume"],["fib","Fibonacci"],["long","Risk"],["arrow","Arrow"],["ray","Ray"],["vline","Day"],["brush","Pen"],["text","Note"]], COLS=["#3B8BFF","#E08A3C","#30B862","#E5483D","#A86BE0","#8E8E93"];
   const wave=(c,d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d||'<path d="M3 17c4 0 5-9 9-9 3 0 4 4 9 1"/>'}</svg>`;
-  const STUD=[["sma20","20-day",wave("#4FA3E0")],["sma50","50-day",wave("#E08A3C")],["sma200","200-day",wave("#B07CE8")],["ema21","21 exp.",wave("#3FBFB0")],["bb","Bollinger",wave("currentColor",'<path d="M3 9c4 0 5-5 9-5s5 4 9 2M3 20c4 0 5-4 9-4s5 4 9 2" stroke-dasharray="2.5 3"/><path d="M3 14.5c4 0 5-4 9-4s5 4 9 2" stroke-width="1.6"/>')],["rsi","RSI",wave("#B07CE8",'<path d="M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M3 14l4-6 4 7 4-9 6 7"/>')],["macd","MACD",wave("#3B8BFF",'<path d="M5 18v-4M9 18V9M13 18v-7M17 18v-3" stroke="currentColor" stroke-width="2.6"/><path d="M3 8c5-5 8 0 18-3" stroke-width="1.8"/>')],["rel","vs SPY",wave("#3FBFB0",'<path d="M3 17l5-4 4 3 9-10"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>')],["vwap","VWAP",wave("#E0C04F")],["vol","Volume",wave("currentColor",'<path d="M5 19v-6M10 19V8M15 19v-9M20 19v-4" stroke-width="3"/>')],["vp","By price",wave("currentColor",'<path d="M20 5h-5M20 10H8M20 15h-9M20 20h-4" stroke-width="3"/>')],["gex","Levels",wave("currentColor",'<path d="M3 6h18" stroke="var(--red)"/><path d="M3 12h18" stroke="var(--accent)" stroke-dasharray="3 3"/><path d="M3 18h18" stroke="var(--green)"/>')],["earn","Earnings",wave("currentColor",'<rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><path d="M14 9h-4v6h4M10 12h3.5" stroke-width="1.8"/>')]];
+  const lc=k=>{ const c=chart.lineColor(k); return c==="ink"?"var(--ink)":c; };
+  const STUD=[["sma20","20-day",()=>wave(lc("sma20"))],["sma50","50-day",()=>wave(lc("sma50"))],["sma200","200-day",()=>wave(lc("sma200"))],["ema21","21 exp.",()=>wave(lc("ema21"))],["bb","Bollinger",wave("currentColor",'<path d="M3 9c4 0 5-5 9-5s5 4 9 2M3 20c4 0 5-4 9-4s5 4 9 2" stroke-dasharray="2.5 3"/><path d="M3 14.5c4 0 5-4 9-4s5 4 9 2" stroke-width="1.6"/>')],["rsi","RSI",wave("#B07CE8",'<path d="M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/><path d="M3 14l4-6 4 7 4-9 6 7"/>')],["macd","MACD",wave("#3B8BFF",'<path d="M5 18v-4M9 18V9M13 18v-7M17 18v-3" stroke="currentColor" stroke-width="2.6"/><path d="M3 8c5-5 8 0 18-3" stroke-width="1.8"/>')],["rel","vs SPY",wave("#3FBFB0",'<path d="M3 17l5-4 4 3 9-10"/><path d="M3 12h18" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 3"/>')],["vwap","VWAP",()=>wave(lc("vwap"))],["vol","Volume",wave("currentColor",'<path d="M5 19v-6M10 19V8M15 19v-9M20 19v-4" stroke-width="3"/>')],["vp","By price",wave("currentColor",'<path d="M20 5h-5M20 10H8M20 15h-9M20 20h-4" stroke-width="3"/>')],["gex","Levels",wave("currentColor",'<path d="M3 6h18" stroke="var(--red)"/><path d="M3 12h18" stroke="var(--accent)" stroke-dasharray="3 3"/><path d="M3 18h18" stroke="var(--green)"/>')],["earn","Earnings",wave("currentColor",'<rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/><path d="M14 9h-4v6h4M10 12h3.5" stroke-width="1.8"/>')]];
   const read=q(".cread"), dock=q(".cdock"), num=(v,d)=>v==null||!isFinite(v)?"--":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d}), big=v=>v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(1)+"M":v>=1e3?Math.round(v/1e3)+"K":String(Math.round(v||0));
   const hint=document.createElement("div"); hint.className="chint"; hint.hidden=true; const card=document.createElement("div"); card.className="cevt"; card.hidden=true; const autoB=document.createElement("button"); autoB.className="cauto"; autoB.textContent="Auto"; autoB.hidden=true; autoB.title="Fit the prices again"; wrap.append(hint,card,autoB);
 
@@ -517,7 +529,7 @@ window.PXChartUI=function(o){
   function paintDock(){ const t=chart.tool(), old=dock.querySelector(".cdr"), x=old?old.scrollLeft:0, y=dock.scrollTop, act=(k,ic,n,on,ti)=>`<button data-act="${k}" class="cda${on?" on":""}" title="${ti||n}" aria-label="${n}">${IC[ic]}<small>${n}</small></button>`;
     dock.innerHTML=(sel?`<div class="cdt sel">${COLS.map(c=>`<button class="csw${(sel.c||"")===c?" on":""}" data-c="${c}" style="--c:${c}" aria-label="Colour"></button>`).join("")}<button class="cdel" data-act="del">${IC.trash}<span>Delete</span></button><button data-act="done" class="cok">Done</button></div>`:"")
       +`<div class="cdt"><div class="cds"><button data-tab="draw" class="${tab==="draw"?"on":""}">Draw</button><button data-tab="stud" class="${tab==="stud"?"on":""}">Indicators</button></div></div>`
-      +`<div class="cdr${o.wheel===false?"":" wh"}">${tab==="draw"?TOOLS.map(([k,n])=>`<button data-tool="${k}" class="${k===t?"on":""}" title="${n}">${IC[k]}<small>${n}</small></button>`).join(""):STUD.map(([k,n,ic])=>`<button data-stud="${k}" class="cst${isOn(k)?" on":""}" role="switch" aria-checked="${isOn(k)}">${ic}<small>${n}</small></button>`).join("")}</div>`
+      +`<div class="cdr${o.wheel===false?"":" wh"}">${tab==="draw"?TOOLS.map(([k,n])=>`<button data-tool="${k}" class="${k===t?"on":""}" title="${n}">${IC[k]}<small>${n}</small></button>`).join(""):STUD.map(([k,n,ic])=>`<button data-stud="${k}" class="cst${isOn(k)?" on":""}" role="switch" aria-checked="${isOn(k)}">${typeof ic==="function"?ic():ic}<small>${n}</small></button>`).join("")}</div>`
       +`<div class="cdx">${tab==="draw"?act("mag","magnet","Magnet",chart._st.magnet,"Snap to open, high, low and close")+act("keep","keep","Keep on",chart._st.sticky,"Keep the tool on after each drawing")+act("undo","undo","Undo")+act("clear","trash",clr?"Sure?":"Clear"):""}${act("fit","reset","Reset")}</div>`; dock.classList.toggle("hs",!!sel);
     const nw=dock.querySelector(".cdr"); nw.scrollLeft=x; dock.scrollTop=y; }
   let tm=0; const tell=t=>{ hint.textContent=t; hint.hidden=false; clearTimeout(tm); tm=setTimeout(()=>{ const k=chart.tool(); if(k==="cursor") hint.hidden=true; else chart.setTool(k); },1900); };
@@ -538,7 +550,17 @@ window.PXChartUI=function(o){
 
   /* settings sheet */
   const sheet=o.sheet, veil=document.createElement("div"); veil.className="cveil"; veil.hidden=true;
-  sheet.innerHTML=`<div class="csg"></div><div class="csh"><b>Chart settings</b><button data-close>Done</button></div>`+o.groups.map(([t,L])=>`<h4>${esc(t)}</h4><div class="csl">${L.map(([k,n,s])=>`<label><span>${esc(n)}${s?`<small>${esc(s)}</small>`:""}</span><input type="checkbox" role="switch" data-ind="${k}" ${o.state[k]?"checked":""}></label>`).join("")}</div>`).join("")+(o.extra||"");
+  sheet.innerHTML=`<div class="csg"></div><div class="csh"><b>Chart settings</b><button data-close>Done</button></div>`+o.groups.map(([t,L])=>`<h4>${esc(t)}</h4><div class="csl">${L.map(([k,n,s])=>`<label><span>${esc(n)}${s?`<small>${esc(s)}</small>`:""}</span><input type="checkbox" role="switch" data-ind="${k}" ${o.state[k]?"checked":""}>${chart.lineColor(k)?`<button type="button" class="cmc" data-mc="${k}" aria-expanded="false" aria-label="Colour of ${esc(n)}"></button></label><div class="cmp" data-mp="${k}" hidden>`+"</div>":"</label>"}`).join("")}</div>`).join("")+(o.extra||"");
+  /* the colours of the averages (1 Jan 2027, Gabriel: "be able to change the colors of the MA to what we want"): a dot on the row opens the choice: ten ready ones,
+     any other from the device's own picker, and back to the usual one. Choosing one shows the line */
+  const MCOL=[["#4FA3E0","Blue"],["#3B5BFF","Dark blue"],["#3FBFB0","Teal"],["#30B862","Green"],["#E0C04F","Yellow"],["#E08A3C","Orange"],["#E5483D","Red"],["#F277B6","Pink"],["#B07CE8","Purple"],["ink","Black or white"]];
+  const mcPaint=()=>{ for(const b of sheet.querySelectorAll("[data-mc]")) b.style.setProperty("--c",lc(b.dataset.mc)); for(const p of sheet.querySelectorAll("[data-mp]:not([hidden])")){ const k=p.dataset.mp, c=chart.lineColor(k), own=!MCOL.some(x=>x[0].toLowerCase()===c.toLowerCase()), i=p.querySelector("input"); if(i&&document.activeElement===i&&own){ i.parentElement.style.setProperty("--c",c); i.parentElement.dataset.sel="1"; for(const b of p.querySelectorAll("button[data-sel]")) delete b.dataset.sel; continue; }
+      p.innerHTML=MCOL.map(([v,n])=>`<button type="button" data-mcol="${v}" ${v.toLowerCase()===c.toLowerCase()?'data-sel="1"':""} style="--c:${v==="ink"?"var(--ink)":v}" aria-label="${n}" title="${n}"></button>`).join("")+`<label class="cmx" ${own?'data-sel="1"':""} style="--c:${own?c:"transparent"}" title="Any colour"><input type="color" data-mpick="${k}" value="${own?c:c==="ink"?"#ffffff":c}" aria-label="Any colour"></label><button type="button" class="cmr" data-mcol="">Usual colour</button>`; } };
+  const mcSet=(k,c)=>{ chart.setLineColor(k,c||null); const now=chart.lineColor(k); if(o.color) o.color(k,c?now:null); const x=sheet.querySelector(`[data-ind="${k}"]`); if(x&&!x.checked) x.click(); mcPaint(); paintDock(); };
+  for(const k in o.colors||{}) chart.setLineColor(k,o.colors[k]); mcPaint(); paintDock();
+  sheet.addEventListener("click",e=>{ const b=e.target.closest("[data-mc]"), c=e.target.closest("[data-mcol]"); if(c){ mcSet(c.closest("[data-mp]").dataset.mp,c.dataset.mcol); return; } if(!b) return; e.preventDefault();
+    for(const p of sheet.querySelectorAll("[data-mp]")){ const on=p.dataset.mp===b.dataset.mc&&p.hidden; p.hidden=!on; sheet.querySelector(`[data-mc="${p.dataset.mp}"]`).setAttribute("aria-expanded",on); } mcPaint(); });
+  sheet.addEventListener("input",e=>{ const k=e.target.dataset.mpick; if(k) mcSet(k,e.target.value); });
   const close=()=>{ sheet.classList.remove("show"); veil.classList.remove("show"); setTimeout(()=>{ if(!sheet.classList.contains("show")){ sheet.hidden=true; veil.hidden=true; } },240); };
   const open=()=>{ const host=document.fullscreenElement?box:document.body; host.append(veil,sheet); sheet.hidden=false; veil.hidden=false; void sheet.offsetWidth; const r=q("#indBtn").getBoundingClientRect(); sheet.style.setProperty("--r",Math.max(12,innerWidth-r.right)+"px"); sheet.style.setProperty("--t",Math.min(r.bottom+8,innerHeight-340)+"px"); sheet.classList.add("show"); veil.classList.add("show"); };
   q("#indBtn").addEventListener("click",()=>sheet.classList.contains("show")?close():open()); veil.addEventListener("click",close); sheet.addEventListener("click",e=>{ if(e.target.closest("[data-close]")) close(); });
