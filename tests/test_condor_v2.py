@@ -231,6 +231,7 @@ def test_an_exit_waits_for_a_real_price(monkeypatch, tmp_path):
 
 
 def test_v1_has_stopped_but_stays_the_base(monkeypatch, tmp_path):
+    monkeypatch.delenv("GITHUB_EVENT_NAME", raising=False)                                       # on GitHub a push run opens nothing by design
     ran = []; monkeypatch.setattr(P, "_cv1_run", lambda d, ch, ctx, notes, R=None: ran.append((R or {}).get("role", "condor_v1")) or "x")
     record(monkeypatch, tmp_path, v2_row(), chain(vol=0.3), 100.0)
     assert ran == ["condor_v2", "condor_v3"] and P.CONDOR_V1_ON is False and P.CONDOR_V2["sector"]["QQQ"] == P.CONDOR_V1["sector"]["QQQ"]
