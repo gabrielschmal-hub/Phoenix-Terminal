@@ -3152,7 +3152,7 @@ function dShort(d){ const t=Date.parse(String(d).slice(0,10)+"T12:00:00Z"); retu
 function agoTxt(ms){ const m=Math.round((Date.now()-ms)/60e3); return m<2?"just now":m<60?m+" min ago":m<36*60?Math.round(m/60)+" h ago":Math.round(m/1440)+" days ago"; }
 /* last completed US session date (weekends and listed holidays skipped) */
 function lastSessionDate(){ const ns=nySession(); let d=new Date(ns.d+"T12:00:00Z"); if(ns.k==="reg"||ns.k==="post") return ns.d; if(ns.k==="pre"||ns.t<570) d=new Date(d-864e5);
-  for(let i=0;i<7;i++){ const iso=d.toISOString().slice(0,10), wd=d.getUTCDay(), hol=((S.brief&&S.brief.cal)||[]).some(e=>e.date===iso&&/closed/i.test((e.type||"")+" "+(e.label||""))&&!/early/i.test((e.type||"")+" "+(e.label||""))); if(wd!==0&&wd!==6&&!hol) return iso; d=new Date(d-864e5); } return d.toISOString().slice(0,10); }
+  for(let i=0;i<7;i++){ const iso=d.toISOString().slice(0,10), wd=d.getUTCDay(), hol=((S.brief&&S.brief.cal)||[]).some(e=>e.date===iso&&/closed/i.test((e.type||"")+" "+(e.label||""))&&!/early/i.test((e.type||"")+" "+(e.label||""))); if(wd!==0&&wd!==6&&!hol&&!NYSE_SHUT.has(iso)) return iso; d=new Date(d-864e5); } return d.toISOString().slice(0,10); }
 function stampHtml(txt,stale){ return `<em class="stamp${stale?" old":""}" title="${stale?"Older than the last market close":"Up to date"}">${esc(txt)}</em>`; }
 
 /* ---- treemap heat map: every stock sized by market cap, grouped by sector ---- */
@@ -3864,7 +3864,7 @@ function registerChecksV8(){
 }
 /* ================= v9: regular session vs pre/after-market, compact ticket, phone ================= */
 function nySession(){ const now=new Date(), d=now.toLocaleDateString("en-CA",{timeZone:"America/New_York"}), hm=now.toLocaleTimeString("en-GB",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:false}).split(":").map(Number), t=hm[0]*60+hm[1], wd=new Date(d+"T12:00:00Z").getUTCDay();
-  const ev=((S.brief&&S.brief.cal)||[]).find(e=>e.date===d&&/closed|early close/i.test((e.type||"")+" "+(e.label||""))), early=!!ev&&/early/i.test((ev.type||"")+" "+(ev.label||"")), shut=!!ev&&!early, end=early?13*60:16*60;
+  const ev=((S.brief&&S.brief.cal)||[]).find(e=>e.date===d&&/closed|early close/i.test((e.type||"")+" "+(e.label||""))), early=!!ev&&/early/i.test((ev.type||"")+" "+(ev.label||"")), shut=!!ev&&!early||NYSE_SHUT.has(d), end=early?13*60:16*60;
   const k=(wd===0||wd===6||shut)?"closed":t<240?"closed":t<570?"pre":t<end?"reg":t<1200?"post":"closed"; return {k,d,t,end,early}; }
 const SESS_L={pre:"Pre-market",post:"After hours",reg:"Regular session",closed:"Market closed"};
 function regRef(bars){ if(!bars||bars.length<2) return null; const L=bars[bars.length-1], P=bars[bars.length-2]; return {close:L.c,prev:P.c,date:new Date(L.t).toLocaleDateString("en-CA",{timeZone:"America/New_York"})}; }
@@ -4949,16 +4949,22 @@ sectorSheet=(function(orig){ return function(secName,indName){ const H=S.hm; if(
 const SXN={XLK:"Technology",XLF:"Financials",XLV:"Health care",XLY:"Consumer discretionary",XLC:"Communication",XLI:"Industrials",XLP:"Consumer staples",XLE:"Energy",XLU:"Utilities",XLRE:"Real estate",XLB:"Materials"};
 const SXP=[["d1","Today"],["w1","1W"],["m1","1M"],["m3","3M"],["m6","6M"],["y","YTD"],["y1","12M"]], sxCol=k=>k==="SPY"?"var(--ink)":`var(--sx${k.slice(1)})`;
 const SXL={XLK:"Tech",XLF:"Financials",XLV:"Health",XLY:"Cons. disc.",XLC:"Comms",XLI:"Industrials",XLP:"Staples",XLE:"Energy",XLU:"Utilities",XLRE:"Real estate",XLB:"Materials",SPY:"S&P 500"};       // names at the ends of the lines
+/* when the market is closed "today" is the last trading day: say which one */
+const sxLast=per=>{ const d=per==="d1"&&sxOf("SPY").day; return d&&d!==nySession().d?"on "+new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",timeZone:"UTC"}):""; };
 const SXW={d1:"today",w1:"over the last week",m1:"over the last month",m3:"over the last 3 months",m6:"over the last 6 months",y:"this year",y1:"over the last 12 months"};
 S.sx={P:null,q:{},at:0,day:null,...(()=>{ const g=(k,d)=>{ try{ return localStorage.getItem(k)||d; }catch(e){ return d; } }, v=g("pxt_sxper","d1"); return {per:SXP.some(x=>x[0]===v)?v:"d1",tab:(t=>["all","chart","money","weeks"].includes(t)?t:"all")(g("pxt_sxtab","all")),fper:"m1",oper:"m1",pick:new Set(g("pxt_sxpick","").split(",").filter(x=>SXN[x])),all:false}; })()};
+/* the line of the day: kept on the device too, so it is there at once and survives an answer that gets lost on the way (1 Jan 2027: one lost
+   answer left the chart empty for half an hour). Only the last trading day counts; what is missing is asked for again within seconds */
+const sxDayOk=()=>!!S.sx.day&&S.sx.day.d>=lastSessionDate(), sxMiss=()=>OWN()&&(!S.sx.P||!S.sx.day||!sxDayOk()&&nySession().k!=="reg");
+function sxKept(){ try{ const d=JSON.parse(localStorage.getItem("pxt_sxday")||"null"); if(d&&d.p&&d.p.SPY&&d.d>=lastSessionDate()) S.sx.day=d; }catch(e){} }
 async function sxLoad(){ if(S.sx.busy||!S.mcp) return; S.sx.busy=true; try{
-    if(OWN()){ const r=await PXCore.get("sectors",null,{fresh:!!S.sx.P&&Date.now()-S.sx.pat>30*60e3}); S.sx.pat=Date.now(); if(r&&r[0]&&r[0].p) S.sx.P=r[0].p;
-      const d=await PXCore.get("sector_day",null,{fresh:!!S.sx.day}).catch(()=>null); if(d&&d.length) S.sx.day={d:d[0].d,p:Object.fromEntries(d.map(x=>[x.t,x.p]))}; }
+    if(OWN()){ if(!S.sx.day) sxKept(); const r=await PXCore.get("sectors",null,{fresh:!S.sx.P||Date.now()-S.sx.pat>30*60e3}).catch(()=>null); S.sx.pat=Date.now(); if(r&&r[0]&&r[0].p) S.sx.P=r[0].p;
+      const d=await PXCore.get("sector_day",null,{fresh:true}).catch(()=>null); if(d&&d.length){ S.sx.day={d:d[0].d,p:Object.fromEntries(d.map(x=>[x.t,x.p]))}; try{ localStorage.setItem("pxt_sxday",JSON.stringify(S.sx.day)); }catch(e){} } }
     if(OWN()){ const w=await PXCore.get("sector_weeks").catch(()=>null); if(w&&w.length) S.sx.W=w; const f=await PXCore.get("sector_flows").catch(()=>null); if(f&&f[0]&&f[0].p) S.sx.F=f[0]; }
     if(!S.sx.P&&!S.sx.top){ const m={}; for(const x of await PXCore.get("etf_top")||[]) m[x.etf]=(Array.isArray(x.top)?x.top:[]).map(t=>({t:t==="GOOGL"?"GOOG":t})); S.sx.top=m; }
     const F=S.sx.P?Object.values(S.sx.P.funds).flatMap(f=>f.top.map(x=>x.t)):Object.values(S.sx.top||{}).flatMap(a=>a.map(x=>x.t)), T=[...new Set(["SPY",...Object.keys(SXN),...F])].filter(okTk);
     for(let i=0;i<T.length;i+=80) for(const r of await PXCore.get("quotes",T.slice(i,i+80),{fresh:true})||[]) S.sx.q[r.ticker]=r;
-    S.sx.at=Date.now(); }catch(e){ S.sx.err=String(e&&e.message||e); S.sx.at=Date.now(); }finally{ S.sx.busy=false; } sxPaint(); }
+    S.sx.at=Date.now(); }catch(e){ S.sx.err=String(e&&e.message||e); S.sx.at=Date.now(); }finally{ S.sx.busy=false; } S.sx.tries=sxMiss()?(S.sx.tries||0)+1:0; if(S.sx.tries&&S.sx.tries<4) setTimeout(()=>{ if(!document.hidden) sxLoad(); },S.sx.tries*2e3); sxPaint(); }
 /* one ticker: price, today's move, and the return over every period */
 function sxOf(t){ const x=S.sx.P&&S.sx.P.px[t], q=S.sx.q[t], day=q&&q.quote_ts?new Date(parseTs(q.quote_ts)||0).toLocaleDateString("en-CA",{timeZone:"America/New_York"}):null, last=q&&+q.last>0?+q.last:null, ls=lastSessionDate();
   const o={t,last,day,d1:last&&q.chg_pct!=null&&day>=ls?+q.chg_pct:null};
@@ -4972,7 +4978,7 @@ function sxWhen(){ const ns=nySession(), spy=sxOf("SPY"), d=spy.day; return ns.k
 /* ---- the lines: every fund and the S&P 500 from the same starting point, in % ---- */
 const sxBack=(d,m)=>{ const [y,mo,q]=d.split("-").map(Number), k=y*12+mo-1-m, Y=Math.floor(k/12), M=((k%12)+12)%12; return `${Y}-${String(M+1).padStart(2,"0")}-${String(Math.min(q,new Date(Date.UTC(Y,M+1,0)).getUTCDate())).padStart(2,"0")}`; };
 function sxLines(per,T){ const P=S.sx.P, out={x:[],L:{},ticks:[]}, dl=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",o);
-  if(per==="d1"){ const D=S.sx.day; if(!D||!D.p.SPY) return null; const pc=t=>{ const q=S.sx.q[t], o=sxOf(t); return q&&+q.prev_close>0&&o.day===D.d?+q.prev_close:D.p[t]&&D.p[t][0]?+D.p[t][0][1]:null; }, n=Math.min(78,Math.max(...D.p.SPY.map(p=>Math.round(p[0]/5))));
+  if(per==="d1"){ const D=S.sx.day; if(!D||!D.p.SPY||!sxDayOk()) return null; const pc=t=>{ const q=S.sx.q[t], o=sxOf(t); return q&&+q.prev_close>0&&o.day===D.d?+q.prev_close:D.p[t]&&D.p[t][0]?+D.p[t][0][1]:null; }, n=Math.min(78,Math.max(...D.p.SPY.map(p=>Math.round(p[0]/5))));
     out.x=Array.from({length:n+1},(_,i)=>{ const m=570+i*5; return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")} New York`; }); out.span=78; out.ticks=[[0,"09:30"],[30,"12:00"],[54,"14:00"],[78,"16:00"]].filter(t=>t[0]<=Math.max(n,78));
     for(const t of T){ const a=D.p[t], b=pc(t); if(!a||!b) continue; const M=new Map(a.map(p=>[Math.min(78,Math.round(p[0]/5)),+p[1]])); let c=+a[0][1]; const o=sxOf(t), L=out.x.map((_,i)=>{ c=M.get(i)||c; return (c/b-1)*100; }); if(o.d1!=null&&o.day===D.d) L[L.length-1]=o.d1; out.L[t]=L; } return out; }
   if(!P) return null; const spy=sxOf("SPY"), live=spy.next&&spy.day>P.session, ref=live?spy.day:P.session, D=P.dates, before=D.filter(d=>d<ref), cl=t=>t==="SPY"?P.spy:(P.funds[t]||{}).cl;
@@ -4985,7 +4991,7 @@ function sxLines(per,T){ const P=S.sx.P, out={x:[],L:{},ticks:[]}, dl=(d,o)=>new
   for(const t of T){ const c=cl(t); if(!c) continue; const o=sxOf(t), L=c.slice(a).map(v=>(v/c[a]-1)*100); if(live) L.push(o[per]!=null?o[per]:L[L.length-1]); else if(o[per]!=null) L[L.length-1]=o[per]; out.L[t]=L; } return out; }
 /* T: the lines in colour; faint: lines kept in the background, grey and without a name */
 function sxDraw(box,per,T,H,faint=[]){ const svg=box.querySelector("svg"), tip=box.querySelector(".sxtip"), W=box.clientWidth||330, A=sxLines(per,[...T,...faint,"SPY"]); svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.style.height=H+"px"; tip.style.display="none"; svg.onpointermove=svg.onpointerdown=null;
-  if(!A||!A.L.SPY||A.L.SPY.length<2){ svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="var(--inkFade)">${S.sx.at?"No line for this period yet":"Reading prices…"}</text>`; return; }
+  if(!A||!A.L.SPY||A.L.SPY.length<2){ svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" font-size="13" fill="var(--inkFade)">${!S.sx.at?"Reading prices…":per==="d1"&&S.sx.day&&nySession().k==="reg"?"The line starts a few minutes after the open":sxMiss()&&S.sx.tries<12?"One moment, loading the line again…":"No line for this period yet"}</text>`; return; }
   const K=Object.keys(A.L), dim=faint.filter(k=>A.L[k]), order=[...K.filter(k=>k!=="SPY"&&!dim.includes(k)),"SPY"], n=A.x.length, span=A.span||n-1, all=K.flatMap(k=>A.L[k]).filter(isFinite), lo=Math.min(0,...all), hi=Math.max(0,...all), R=(hi-lo)||1, pl=2, pr=W>640?92:78, pt=10, pb=22, y=v=>pt+(hi+R*.03-v)/(R*1.06)*(H-pt-pb), x=i=>pl+i/(span||1)*(W-pl-pr);
   const st=[.1,.2,.25,.5,1,2,2.5,5,10,20,25,50,100].find(q=>R/q<=3.4)||200, dp=st%1?(st*10%1?2:1):0; let o="", yl="";
   for(let g=Math.ceil(lo/st-1e-9);g<=hi/st+1e-9;g++){ const v=g*st; o+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line${g?"":"2"})"/>`; yl+=`<text x="${pl}" y="${y(v)-4}" font-size="11" fill="var(--inkFade)" stroke="var(--card)" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke">${g?(v>0?"+":"−")+f2(Math.abs(v),dp)+"%":"0%"}</text>`; }
@@ -5054,7 +5060,7 @@ function sxChartHtml(){
   const {per,R,has,ends,pick,on}=sxFocus(), mk={...sxOf("SPY"),mk:true}, show=[...R.filter(r=>S.sx.all||ends.includes(r.t)||pick.includes(r.t)),...(mk[per]!=null?[mk]:[])].sort((a,b)=>(b[per]??-1e9)-(a[per]??-1e9)), pers=SXP.filter(([k])=>has(k)||k===per), low=x=>x==="Real estate"||x.includes(" ")?x.charAt(0).toLowerCase()+x.slice(1):x.toLowerCase();
   const row=r=>{ const o=on.includes(r.t), p=pick.includes(r.t), top=p?sxTop(r.t).slice(0,3).map(x=>x.t).join(", "):"";
     return `<div class="sxr${r.mk?" mk":""}${o?" on":""}" data-row="${r.t}" style="--k:${sxCol(r.t)}"><${r.mk?"div":`button type="button" aria-pressed="${p}" data-sxt="${r.t}"`} class="n"><span class="dot"></span><span>${r.mk?"S&amp;P 500":esc(SXN[r.t])}</span><b>${sxF(r[per],1)}</b></${r.mk?"div":"button"}>${p?`<div class="sxx"><span>${esc(top)}</span><button type="button" class="sxdd" data-etf="${r.t}">Deep dive</button></div>`:""}</div>`; };
-  return `<h2 class="sxq">${esc(SXN[R[0].t])} is the best sector ${SXW[per]}, ${esc(low(SXN[R[R.length-1].t]))} the weakest</h2><span>${esc(sxWhen())}${S.sx.P?" · tap a sector to focus on it":""}</span>
+  return `<h2 class="sxq">${esc(SXN[R[0].t])} ${sxLast(per)?"was":"is"} the best sector ${sxLast(per)||SXW[per]}, ${esc(low(SXN[R[R.length-1].t]))} the weakest</h2><span>${esc(sxWhen())}${S.sx.P?" · tap a sector to focus on it":""}</span>
     <div class="pills sxp" role="tablist" aria-label="Period">${pers.map(([k,l])=>`<button type="button" role="tab" data-sxper="${k}" class="${k===per?"on":""}" aria-selected="${k===per}">${l}</button>`).join("")}</div>
     <div class="sxgrid">${S.sx.P?sxBox("sxMain"):""}<div>${show.map(row).join("")}<div class="sxmore"><button type="button" data-sxall>${S.sx.all?"Show fewer":"Show all 11 sectors"}</button>${pick.length?`<button type="button" data-sxclear>Clear</button>`:""}</div></div></div>`; }
 /* the card: tabs, so that every question has its own place. Without the daily data (inside Claude) only the chart part exists */
@@ -5126,7 +5132,7 @@ document.addEventListener("click",e=>{ const t=e.target.closest("[data-sxt]"); i
 document.addEventListener("keydown",e=>{ if(e.key==="Enter"){ const t=e.target.closest&&e.target.closest("tr[data-secgo],tr[data-etf]"); if(t) t.click(); } });
 { let t=null; addEventListener("resize",()=>{ clearTimeout(t); t=setTimeout(()=>{ if(S.tab==="markets") sxPaint(); },200); }); }
 /* prices every minute while the market is open and the page is in view; twice an hour otherwise */
-setInterval(()=>{ if(document.hidden||S.tab!=="markets"||!S.mcp||!S.sx.at) return; const k=nySession().k; if(Date.now()-S.sx.at>(k==="reg"||k==="post"&&Date.now()-S.sx.at<25*60e3?58e3:30*60e3)) sxLoad(); },15e3);
+setInterval(()=>{ if(document.hidden||S.tab!=="markets"||!S.mcp||!S.sx.at) return; const k=nySession().k; if(Date.now()-S.sx.at>(S.sx.tries&&S.sx.tries<12?20e3:k==="reg"||k==="post"&&Date.now()-S.sx.at<25*60e3?58e3:30*60e3)) sxLoad(); },15e3);
 
 /* v45 · Index dealer gamma (SPX, SPY, QQQ) from Phoenix's MME map: all expiries, levels computed at the close each morning.
    The flip, EM and walls are Phoenix's own numbers (not recomputed from a 0DTE chain). What moves intraday is the PRICE,

@@ -138,3 +138,13 @@ def test_an_impossible_price_is_left_out():
     run = "const num=v=>v==null||v===''?null:+v;" + HTML[a:b] + "const t=" + json.dumps(t) + ";console.log(JSON.stringify([otGood(t),otGood({...t,l_pnl:-57.36}),otGood({...t,l_pnl:null,pth:null}),otCan(t,1072),otCan(t,-1436),otCan(t,-1600)]))"
     r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
     assert r == [{"pth": [[351, -750], [358, 785]], "l_pnl": 785}, {"pth": [[351, -750], [358, 785]], "l_pnl": -57.36}, {"pth": [], "l_pnl": None}, True, True, False]
+
+
+def test_the_sector_line_of_the_day_comes_back_by_itself():
+    """1 Jan 2027: one lost answer left the chart empty for half an hour, and on a holiday it would have drawn a flat line."""
+    core = open("web/px-core.js", encoding="utf-8").read()
+    day = core[core.index("  sector_day: {"):core.index("\n", core.index("  sector_day: {"))]
+    assert "from prices_live where ticker='SPY'), now())" in day                       # the last day with a real price, not the last day on the calendar
+    assert 'localStorage.setItem("pxt_sxday"' in HTML and "if(!S.sx.day) sxKept();" in HTML
+    assert "S.sx.tries<4) setTimeout(" in HTML and "S.sx.tries&&S.sx.tries<12?20e3:" in HTML
+    assert '"sectors",null,{fresh:!S.sx.P||' in HTML                                   # an empty answer isn't kept as the answer
