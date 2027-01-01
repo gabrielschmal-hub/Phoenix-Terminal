@@ -139,9 +139,11 @@ def test_out_a_week_after_with_the_next_morning_kept(monkeypatch, tmp_path):
     p, push = record(monkeypatch, tmp_path, dict(row), ch, 100.0, day="2027-01-14"); assert "status" not in p and "21" not in p["result"] and push == []       # the morning of the report itself
     p, push = record(monkeypatch, tmp_path, dict(row), ch, 100.0, day="2027-01-15"); assert p["result"]["21"] > 0 and "status" not in p and push == []
     row["result"] = p["result"]; row["marks"] = p["marks"]
-    p, push = record(monkeypatch, tmp_path, dict(row), ch, 100.0, day="2027-01-22"); assert p["status"] == "closed" and p["result"]["14"] > 0 and p["result"]["21"] > 0 and p["result"]["last"]["dte"] == 14
-    assert push == [("Earnings grenade \u00b7 close TLT (planned exit (14 days to expiry))", "earn_fly")]
-    row["role"] = "earn_fly_log"; assert record(monkeypatch, tmp_path, dict(row, marks=p["marks"][:-1]), ch, 100.0, day="2027-01-22")[1] == []                                       # a followed report sends nothing
+    p, push = record(monkeypatch, tmp_path, dict(row), ch, 100.0, day="2027-01-22"); assert "status" not in p and p["marks"][-1]["old_price"]     # the very same quotes as a week before: an old file, the exit waits
+    ch2 = chain(S=100.5, vol=0.2, exps=("2027-02-05",)); row["marks"] = p["marks"]
+    p, push = record(monkeypatch, tmp_path, dict(row), ch2, 100.5, day="2027-01-25"); assert p["status"] == "closed" and p["result"]["14"] > 0 and p["result"]["21"] > 0 and p["result"]["last"]["dte"] == 11 and "old_price" not in p["marks"][-1]
+    assert push == [("Earnings grenade \u00b7 close TLT (planned exit (11 days to expiry))", "earn_fly")]
+    row["role"] = "earn_fly_log"; assert record(monkeypatch, tmp_path, dict(row, marks=p["marks"][:-1]), ch2, 100.5, day="2027-01-25")[1] == []                                       # a followed report sends nothing
 
 
 def test_the_replay_trades_the_archive_with_the_same_code(monkeypatch, tmp_path):
@@ -150,7 +152,8 @@ def test_the_replay_trades_the_archive_with_the_same_code(monkeypatch, tmp_path)
     import requests; monkeypatch.setattr(requests, "post", lambda *a, **k: types.SimpleNamespace(status_code=200, json=lambda: [{"name": d + ".json.gz"} for d in days]))
     def arch(path):
         d = path[7:17]; rows = fx() if d <= "2027-01-14" else fx(0.25, 0.25)                     # the report is out on the 14th: its volatility is gone from the 15th on
-        return {"names": {"TSM": {"spot": 100.0, "rows": rows, "check": {"prices": True}}, "SPY": {"spot": 100.0, "rows": rows}}, "groups": {"SPY": "etf"}}
+        rows = [[*r[:6], r[6] + k, r[7] + k] for r in rows] if (k := days.index(d) * 0.01) else rows
+        return {"names": {"TSM": {"spot": 100.0 + days.index(d) / 10, "rows": rows, "check": {"prices": True}}, "SPY": {"spot": 100.0, "rows": rows}}, "groups": {"SPY": "etf"}}
     monkeypatch.setattr(P, "_sb_storage_get", arch); monkeypatch.setattr(P, "_gr_reports", lambda tk: [("2027-01-14", "bmo"), ("2026-10-14", "bmo")])
     out = P.run_grenade_backtest(); x = out["butterfly"]["meets the rules"]
     b = json.load(open(tmp_path / "grenade_backtest.json")); t = b["trades"][0]
@@ -167,6 +170,20 @@ def test_the_grenade_and_the_condors_keep_out_of_each_others_way(monkeypatch, tm
     posts, _, push, _ = morning(monkeypatch, tmp_path, {"TSM": ("2027-01-14", "bmo")}, held)
     assert [r["role"] for r in posts] == ["earn_fly"] and push[0][0] == "Earnings grenade \u00b7 open TSM"
     assert len({P.CONDOR_V1.get("role", "condor_v1"), P.CONDOR_V2["role"], P.CONDOR_V3["role"], P.GRENADE["role"], P.GRENADE["log_role"]}) == 5
+
+
+def test_the_replay_leaves_out_old_files(monkeypatch, tmp_path):
+    """1 Jan 2027: from 24 November to 10 December about 70% of the archived chains were old files, and a chain saved the evening after a report already knows it."""
+    monkeypatch.setattr(P, "OUTPUTS_DIR", str(tmp_path)); monkeypatch.setattr(P, "_sb_env", lambda: ("u", "k")); monkeypatch.setattr(P, "_gr_usual", lambda *a, **k: (0.02, 8))
+    days = ["2027-01-12", "2027-01-13", "2027-01-15", "2027-01-22"]; import requests
+    monkeypatch.setattr(requests, "post", lambda *a, **k: types.SimpleNamespace(status_code=200, json=lambda: [{"name": d + ".json.gz"} for d in days]))
+    spot = {"OLD": [100.0, 100.0, 101.0, 102.0], "LATE": [100.0, 108.0, 109.0, 110.0], "STUCK": [99.0, 100.0, 100.0, 100.0], "FINE": [99.0, 100.0, 101.0, 102.0]}
+    close = {"2027-01-11": 99.5, "2027-01-12": 100.2, "2027-01-13": 100.1, "2027-01-14": 101.0, "2027-01-15": 101.0, "2027-01-21": 102.0, "2027-01-22": 102.0}
+    monkeypatch.setattr(P, "_sb_storage_get", lambda path: {"names": {t: {"spot": v[days.index(path[7:17])], "rows": fx(), "check": {"prices": True}} for t, v in spot.items()}, "groups": {}})
+    monkeypatch.setattr(P, "_gr_reports", lambda tk: [("2027-01-14", "bmo")]); monkeypatch.setattr(P, "_ic_closes_long", lambda tk, years=3: list(close.values())); monkeypatch.setattr(P, "_IC_LONG_D", {t: list(close) for t in spot})
+    P.run_grenade_backtest(); b = json.load(open(tmp_path / "grenade_backtest.json"))
+    got = {t["ticker"]: sorted(t["res"]) for t in b["trades"] if t["shape"] == "butterfly"}
+    assert got == {"FINE": ["next", "week"], "STUCK": []} and b["dropped"]["old quotes"] == 1 and b["dropped"]["price does not match the close"] == 1 and b["old_marks_skipped"] == 4
 
 
 # ---------- Condor V3: a company's options must expire before its next report ----------

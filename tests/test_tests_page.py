@@ -62,12 +62,12 @@ const R=otRows(); console.log(JSON.stringify(R.map(t=>[t.id,t.pe,t.done,t.pnl,t.
 
 
 def test_every_condor_test_shows_on_mission_control():
-    assert 'OT_NOW=["condor_v3","condor_v2","condor_v1","earn_fly","coach","mine"]' in PART and "opt=otMiniHtml()" in HTML
+    assert 'OT_NOW=["condor_v3","condor_v2","earn_fly","coach","mine"]' in PART and "opt=otMiniHtml()" in HTML
 
 
 def test_v2_and_v3_run_side_by_side_on_the_page():
     """31 Dec 2026, "keep both versions going to see which one is best"."""
-    assert 'OT_TABS=["condor_v3","condor_v2","condor_v1","earn_fly","coach","proposed"]' in PART and "op=R?OT_TABS.map" in PART
+    assert 'OT_TABS=["condor_v3","condor_v2","earn_fly","coach","proposed"]' in PART and "op=R?OT_TABS.map" in PART
     assert "condor_v3:[[" in PART and '/^(condor_v[23]|earn_fly)/.test(t.role)?kv("Stop","none")' in PART and "skipped" not in PART
     assert "x.ticker===t.ticker).length>1?OTN[t.role]:null" in HTML                             # the same stock in two tests: the row says which
 
@@ -124,3 +124,8 @@ def test_the_scorecard_adds_closed_and_open():
     assert r[0] == [[9, 0], [10, -20], [12, 40], [14, 90], [16, 120], [20, 133]] and r[1] is None and r[2:] == [0, 365]
     core = open("web/px-core.js", encoding="utf-8").read()
     assert 'PTH_ROLES = ["condor_v1","condor_v2","condor_v3","earn_fly","coach","proposed"]' in core
+
+
+def test_v1_is_an_old_test_and_old_price_trades_count_nowhere():
+    assert 'OT_OLD=["condor_v1",' in PART and 'condor_v1:"The first, strict condor rules. Stopped' in PART
+    assert 'vd=R.filter(t=>t.status==="void").length' in PART and PART.count("otVoid(") == 2 and 'live:!done&&t.status==="open"' in PART

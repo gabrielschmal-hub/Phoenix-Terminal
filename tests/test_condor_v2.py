@@ -216,3 +216,21 @@ def test_the_three_year_history_stops_at_the_last_closed_session(monkeypatch):
     monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(Ticker=Ticker)); monkeypatch.setattr(P, "_IC_LONG", {}); monkeypatch.setattr(P, "_closed_cutoff", lambda: "2026-12-30")
     assert P._ic_closes_long("KO") == [10.0, 11.0] and P._ic_closes_long("KO") == [10.0, 11.0] and asked == [("KO", "5y")]     # the running day and the gap are out, and it asks once
     assert P._ic_closes_long("BAD") is None
+
+
+def test_an_exit_waits_for_a_real_price(monkeypatch, tmp_path):
+    """1 Jan 2027: 70 older trades were settled on option files that had stopped updating. A mark on such a file is kept and flagged, the exit waits."""
+    assert P._ic_session("2026-11-30") == P._ic_session("2026-11-28") == "2026-11-27" and P._ic_session("2026-11-27") == "2026-11-25"      # a weekend and Thanksgiving: same close, nothing old about it
+    c = chain(vol=0.3); pnl = P._ic_mark(v2_row()["legs"], 6.0, 8.0, P._ic_quotes(c, "2027-02-19"), 100.0, 17)
+    row = v2_row(); row["marks"] = [{"date": "2027-02-01", "dte": 18, "spot": 100.0, "pnl_1": pnl}]; row["model"]["exits"] = [17]; row["model"]["best_exit_dte"] = 17
+    p, push = record(monkeypatch, tmp_path, dict(row, marks=list(row["marks"])), c, 100.0, day="2027-02-02")
+    assert "status" not in p and "17" not in p["result"] and p["marks"][-1]["old_price"] and push == []                                     # nothing moved since the session before
+    p, _ = record(monkeypatch, tmp_path, dict(row, marks=list(p["marks"])), chain(S=101.0, vol=0.3), 101.0, day="2027-02-03")
+    assert p["status"] == "closed" and p["result"]["17"] == p["marks"][-1]["pnl_1"] and "old_price" not in p["marks"][-1]
+    monkeypatch.setattr(P, "_ic_frozen", lambda *a: True); q, _ = record(monkeypatch, tmp_path, dict(row, marks=[]), c, 100.0, day="2027-02-17"); assert q["status"] == "closed"      # two days before expiry it no longer waits
+
+
+def test_v1_has_stopped_but_stays_the_base(monkeypatch, tmp_path):
+    ran = []; monkeypatch.setattr(P, "_cv1_run", lambda d, ch, ctx, notes, R=None: ran.append((R or {}).get("role", "condor_v1")) or "x")
+    record(monkeypatch, tmp_path, v2_row(), chain(vol=0.3), 100.0)
+    assert ran == ["condor_v2", "condor_v3"] and P.CONDOR_V1_ON is False and P.CONDOR_V2["sector"]["QQQ"] == P.CONDOR_V1["sector"]["QQQ"]

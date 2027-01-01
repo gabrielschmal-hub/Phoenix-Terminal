@@ -13572,6 +13572,19 @@ def _ic_quotes(chain_rows, expiry):
     return out
 
 
+def _ic_session(d):
+    """The US session whose close a morning's prices come from: the last trading day before date d (ISO text in and out)."""
+    from datetime import date, timedelta
+    return last_trading_day(date.fromisoformat(str(d)[:10]) - timedelta(days=1)).isoformat()
+
+
+def _ic_frozen(marks, d, spot, pnl):
+    """True when nothing moved since a mark of an EARLIER session: same stock price to the cent and the same result. That is a file that was not
+    refreshed, not a market (24 Nov to 10 Dec 2026: CBOE stopped rebuilding about 95 names and Phoenix kept reading the old files)."""
+    prev = next((m for m in reversed(marks or []) if m.get("pnl_1") is not None and _ic_session(m["date"]) < _ic_session(d)), None)
+    return bool(prev and spot and prev.get("spot") == spot and pnl is not None and abs(prev["pnl_1"] - pnl) < 0.005)
+
+
 def _ic_legs(legs):
     """[(cp, K, signed quantity)] for a row's legs: the four named legs of a condor or spread, or a free list
     {"list": [{"cp": "C", "K": 190, "q": -2}, ...]} for butterflies and other multi-leg trades (credit < 0 = debit)."""
@@ -15320,6 +15333,7 @@ IC_FORWARD_LAST_OPEN = "2026-11-30"   # last morning run that opens options forw
 # Open decisions in the doc taken at the recommended defaults until Gabriel ticks them: ETFs plus a fixed megacap
 # list, short strike at the money, take profit at 25% of the credit, no delta hedge, start now.
 # ============================================================
+CONDOR_V1_ON = False                     # False since 1 Jan 2027 (see run_ic_record)
 CONDOR_V1 = {
     "etf": ["SPY", "QQQ", "IWM", "DIA", "EFA", "EWZ", "EWY", "FXI", "KWEB", "GLD", "SLV", "GDX", "USO", "XLE", "XLF",
             "XLU", "XLK", "SMH", "XBI", "IYR", "TLT", "IEF", "IBIT"],
@@ -16215,15 +16229,27 @@ def run_grenade_backtest():
                 entry, react = _gr_days(ds, h); back = [x for x in days if (entry - timedelta(days=3)).isoformat() <= x <= entry.isoformat()]
                 if back:
                     ev.append({"ticker": tk, "report": ds, "hour": h, "react": react, "day": back[-1]})
-    shapes = {"butterfly": (0.0, P["wings"]), "condor": (1.0, 1.0)}; live, done, drop = [], [], {}
+    shapes = {"butterfly": (0.0, P["wings"]), "condor": (1.0, 1.0)}; live, done, drop, seen = [], [], {}, {}
+
+    def real(tk, d, spot, before=None):
+        """None when a chain can be trusted, else why not: its price must have moved since the session before (24 Nov to 10 Dec 2026 about 70% of the
+        files were old) and sit within 3% of the close before that morning or of its own day (some early runs were in the afternoon). before: the
+        session that holds the report's reaction, whose close must not be used for an entry (a chain saved the evening after the report)."""
+        s0 = _ic_session(d); old = [p for x, p in seen.get(tk, []) if x < s0]
+        if old and abs(old[-1] - spot) < 0.005:
+            return "old quotes"
+        C, D = _ic_closes_long(tk) or [], _IC_LONG_D.get(tk) or []; near = [c for x, c in zip(D[-90:], C[-90:]) if x in (s0, d) and (not before or x < before)] if len(C) == len(D) else []
+        return "price does not match the close" if near and all(abs(spot / c - 1) > 0.03 for c in near) else None
+
+    n_old = 0
     for d in days:
         new = [e for e in ev if e["day"] == d]
-        if not new and not live:
-            continue
         ch = _sb_storage_get(f"chains/{d}.json.gz") or {}; N = ch.get("names") or {}; today = date.fromisoformat(d)
         for t in list(live):
             c = N.get(t["ticker"]); dte = (date.fromisoformat(t["expiry"]) - today).days
             since = (today - t["react"]).days
+            if c and since >= 1 and c.get("spot") and dte > 0 and real(t["ticker"], d, float(c["spot"])):
+                n_old += 1; c = None
             if c and since >= 1:
                 q = _ic_quotes(c.get("rows"), t["expiry"]); net = _ic_mark(t["legs"], t["credit"], t["fees_1"], q, c.get("spot"), dte)
                 if net is not None:
@@ -16236,7 +16262,10 @@ def run_grenade_backtest():
         for e in new:
             c = N.get(e["ticker"])
             if not c or not c.get("spot") or not (c.get("check") or {}).get("prices", True):
-                drop["no verified chain"] = drop.get("no verified chain", 0) + 1; continue
+                drop["no chain for the name yet"] = drop.get("no chain for the name yet", 0) + 1; continue
+            why = real(e["ticker"], d, float(c["spot"]), e["react"].isoformat())
+            if why:
+                drop[why] = drop.get(why, 0) + 1; continue
             move = _gr_move(_gr_term(c.get("rows"), float(c["spot"])), today, e["react"])
             if move is None:
                 drop["no expiry to compare"] = drop.get("no expiry to compare", 0) + 1; continue
@@ -16247,6 +16276,9 @@ def run_grenade_backtest():
                     drop[f"{nm}: {why}"] = drop.get(f"{nm}: {why}", 0) + 1; continue
                 t.pop("entry_quotes"); live.append(dict(t, shape=nm, ticker=e["ticker"], report=e["report"], hour=e["hour"], react=e["react"], opened=d, move=round(move, 4),
                                                         usual=round(usual, 4) if usual else None, past_reports=n, left_out=_gr_judge(t, move, usual, n, P), res={}))
+        for tk, c in N.items():
+            if c.get("spot"):
+                seen[tk] = (seen.get(tk) or [])[-3:] + [(_ic_session(d), float(c["spot"]))]
     done += live
     def add(T, k, f):
         v = [t["res"][k][f] for t in T if k in t["res"]]
@@ -16256,13 +16288,14 @@ def run_grenade_backtest():
         T = [t for t in done if t["shape"] == nm]
         G = {"all": T, "meets the rules": [t for t in T if not t["left_out"]], "left out": [t for t in T if t["left_out"]], "cheap to trade": [t for t in T if t["cost"] <= P["cost_max"]],
              "options expect more than usual": [t for t in T if t["usual"] and t["past_reports"] >= P["reports"][0] and 0.8 * t["move"] > t["usual"]],
-             "options expect less than usual": [t for t in T if t["usual"] and t["past_reports"] >= P["reports"][0] and 0.8 * t["move"] <= t["usual"]]}
+             "options expect less than usual": [t for t in T if t["usual"] and t["past_reports"] >= P["reports"][0] and 0.8 * t["move"] <= t["usual"]],
+             "options expect over 7%": [t for t in T if t["move"] > 0.07], "options expect 7% or less": [t for t in T if t["move"] <= 0.07]}
         out[nm] = {g: {k: {"mid": add(x, k, "mid"), "after costs": add(x, k, "net")} for k in ("next", "week", "two_weeks")} for g, x in G.items()}
     for t in done:
         t["react"] = t["react"].isoformat()
-    write_json("grenade_backtest", {"asof": _now(), "days": [days[0], days[-1], len(days)], "names": len(names), "reports": len(ev), "no_report_dates": none, "dropped": drop, "summary": out,
+    write_json("grenade_backtest", {"asof": _now(), "days": [days[0], days[-1], len(days)], "names": len(names), "reports": len(ev), "no_report_dates": none, "dropped": drop, "old_marks_skipped": n_old, "summary": out,
                                     "note": "results as a share of the risk per contract", "trades": done})
-    print(f"[grbt] {len(days)} mornings, {len(ev)} reports, {len(done)} trades, dropped {drop}, no report dates for {len(none)} names")
+    print(f"[grbt] {len(days)} mornings, {len(ev)} reports, {len(done)} trades, dropped {drop}, {n_old} marks on old quotes skipped, no report dates for {len(none)} names")
     for nm, G in out.items():
         for g, x in G.items():
             print(f"[grbt] {nm:9} {g:32} " + " | ".join(f"{k}: " + ", ".join(f"{f} {v['won']}/{v['n']} {v['avg'] * 100:+.1f}%" for f, v in y.items() if v["n"]) for k, y in x.items()))
@@ -16383,6 +16416,10 @@ def run_ic_record():
             post = row.get("status") == "closed"
             res = dict(row.get("result") or {})
             patch = {}
+            # AN EXIT NEEDS A REAL PRICE (1 Jan 2027, Gabriel: "options data is always 100% correct"). 70 older trades were settled on files that had
+            # not been refreshed. Now a mark on such a file, or on a chain that failed its check, is kept and flagged, and the exit waits for the
+            # next good morning. In the last two days before expiry it no longer waits.
+            waits = dte > 2 and (not (c.get("check") or {}).get("prices", True) or _ic_frozen(marks, d, c.get("spot"), pnl))
             mr = mmrows.get(row["ticker"]) or {}
             extra = {"post_exit": True} if post else {}
             try:
@@ -16404,6 +16441,8 @@ def run_ic_record():
                 continue
             if n_est:
                 extra["est_legs"] = n_est                         # flagged: this mark priced n legs from the neighbours
+            if waits:
+                extra["old_price"] = True
             if pnl is None:
                 marks.append({"date": d, "dte": dte, "spot": c.get("spot"), "pnl_1": None})   # stays open; counted as unmarked
             else:
@@ -16413,7 +16452,7 @@ def run_ic_record():
                 # LIVE EXITS (Condor v1, 6 Dec 2026): rows that carry live_exits close for real at the take profit
                 # (a quarter of the credit) or the stop (two thirds of the max loss), on the daily closing mark
                 _mdl = row.get("model") or {}
-                if _mdl.get("live_exits") and "exit" not in res and not n_est and (c.get("check") or {}).get("prices", True):
+                if _mdl.get("live_exits") and "exit" not in res and not n_est and not waits and (c.get("check") or {}).get("prices", True):
                     _tp = _mdl.get("take_profit"); _sf = _mdl.get("stop_loss_frac")
                     _why = ("take profit" if _tp is not None and pnl >= float(_tp) else
                             ("stop" if _sf and row.get("max_loss_1") and pnl <= -float(_sf) * float(row["max_loss_1"]) else None))
@@ -16422,8 +16461,8 @@ def run_ic_record():
                         for x in _vx:
                             res.setdefault(str(x), pnl)
                 for x in _vx:
-                    if str(x) not in res and dte <= x:
-                        res[str(x)] = pnl                        # first mark at or inside each exit
+                    if str(x) not in res and dte <= x and not waits:
+                        res[str(x)] = pnl                        # first good mark at or inside each exit
                 if all(str(x) in res for x in _vx) or dte <= 0:
                     patch.update({"status": "closed", "closed": d}); closed += 1
                     if row.get("role") in ("condor_v1", "condor_v2", "condor_v3", "earn_fly"):
@@ -16477,11 +16516,13 @@ def run_ic_record():
         notes.append(f"decisions {_log_decisions('options', d, dec)}")
     except Exception as e:
         notes.append(f"decisions failed: {e}")
-    # CONDOR v1 (6 Dec 2026, Gabriel): its own arm, not bound by the old arms' last-open date
-    try:
-        notes.append(_cv1_run(d, ch, ctx, notes))
-    except Exception as e:
-        notes.append(f"condor_v1 failed: {e}")
+    # CONDOR v1 (6 Dec 2026, Gabriel): its own arm, not bound by the old arms' last-open date. STOPPED 1 Jan 2027: in eight decision mornings (16 Dec to
+    # 1 Jan, 1,132 checks) not one name passed its gates, so it could never be compared with anything. V2 and V3 inherit their base from CONDOR_V1.
+    if CONDOR_V1_ON:
+        try:
+            notes.append(_cv1_run(d, ch, ctx, notes))
+        except Exception as e:
+            notes.append(f"condor_v1 failed: {e}")
     # CONDOR V2 (29 Dec 2026, Gabriel): the Juri-style rule set on paper beside V1, its own trades, caps and scorecard
     try:
         notes.append(_cv1_run(d, ch, ctx, notes, CONDOR_V2))
