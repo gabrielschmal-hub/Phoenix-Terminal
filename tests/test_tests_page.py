@@ -110,4 +110,17 @@ def test_an_open_trade_follows_the_market():
     assert 'PXCore.get("quotes",tk)' in tick and "icApply(); icShow();" in tick
     assert "Date.now()-(parseTs(q.quote_ts)||0)<35*6e4" in HTML      # never "Live" on a holiday
     core = (ROOT / "web" / "px-core.js").read_text(encoding="utf-8") if "ROOT" in globals() else open("web/px-core.js", encoding="utf-8").read()
-    assert '"out","se","eq"]' in core and "spot_entry,case when status='open' then entry_quotes end)" in core
+    assert '"out","se","eq","pth"]' in core and "spot_entry,case when status='open' then entry_quotes end," in core
+
+
+def test_the_scorecard_adds_closed_and_open():
+    """1 Jan 2027, "add also the pnl not only closed but open": the line of a card is both together by day and ends on the big number."""
+    a, b = HTML.index("const dayN=d=>"), HTML.index("/* a line starts at the left on the first day")
+    T = [{"a": 10, "z": 14, "v": 100, "m": [[10, -20], [12, 50], [14, 90], [15, 999]]},      # closed on day 14: its result counts from then on
+         {"a": 12, "z": None, "v": 33, "m": [[12, -10], [16, 20], [20, 77]]},                # open: the last point is the price of now, not today's mark
+         {"a": 20, "z": None, "v": None, "m": []}]                                           # not priced yet: left out
+    run = HTML[a:b] + "const T=" + json.dumps(T) + ";console.log(JSON.stringify([tDaily(T,20),tDaily([T[2]],20),dayN('2026-01-01'),dayN('2027-01-01')]))"
+    r = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+    assert r[0] == [[9, 0], [10, -20], [12, 40], [14, 90], [16, 120], [20, 133]] and r[1] is None and r[2:] == [0, 365]
+    core = open("web/px-core.js", encoding="utf-8").read()
+    assert 'PTH_ROLES = ["condor_v1","condor_v2","condor_v3","earn_fly","coach","proposed"]' in core

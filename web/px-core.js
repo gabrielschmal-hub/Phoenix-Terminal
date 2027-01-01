@@ -23,7 +23,9 @@ const SCR_F = [["t","->>'ticker'"],["n","->>'name'"],["ind","->>'industry'"],["m
   ["sup","->'levels'->'support'"],["res","->'levels'->'resistance'"],["ma50","->'levels'->'ma50'"],["hi","->'pos_vs_high'"],["mcap","->'mcap_B'"],["d1","->'daily_pct'"],["im3","->'industry_mom_3m'"]];
 const IC_F = ["ticker","label","structure","bias","group","dte","expiry","expiry_type","tier","credit","width","max_loss_1","max_profit_1","ev_pct","ev_cons_pct","ev_1","pop_exit","pop_cons","best_exit_dte","exit_date",
   "iv30","hv","iv_atm","next_earnings","legs","be_low","be_high","why","chart_why","put_wall","call_wall","flip","spot","credit_to_width"];
-const IC_T = ["id","opened","ticker","expiry","role","structure","status","closed","credit","max_loss_1","label","bias","ev_pct","dte","l_date","l_dte","l_spot","l_pnl","x10","x18","x25","hits","legs","exits","be","tp","slf","res","out","se","eq"];
+/* the tests on the Tests page whose profit per day is sent along, for the line on their card (1 Jan 2027) */
+const PTH_ROLES = ["condor_v1","condor_v2","condor_v3","earn_fly","coach","proposed"];
+const IC_T = ["id","opened","ticker","expiry","role","structure","status","closed","credit","max_loss_1","label","bias","ev_pct","dte","l_date","l_dte","l_spot","l_pnl","x10","x18","x25","hits","legs","exits","be","tp","slf","res","out","se","eq","pth"];
 const unpack = (a, cols) => (a||[]).map(r => { const o={}; cols.forEach((c,i)=>o[c]=r[i]===undefined?null:r[i]); return o; });
 const getPath = (o, path) => { let v=o; for(const m of path.matchAll(/->>?'([^']+)'/g)){ if(v==null) return null; v=v[m[1]]; } return v==null?null:v; };
 
@@ -52,11 +54,13 @@ const T = {
   screener(s){ const rows=((s&&s.stocks)||[]).map(x=>{ const o={}; for(const [k,p] of SCR_F) o[k]=getPath(x,p); return o; });
     return {meta:s&&s.meta, asof:s&&s.asof, at:s&&s.asof, rows, tr:((s&&s.trade_ranked)||[]).map(x=>x.ticker), ir:((s&&s.invest_ranked)||[]).map(x=>x.ticker)}; },
   icScreen(s){ return {asof:s&&s.asof, at:s&&s.asof, counts:s&&s.counts, exits:s&&s.rules&&s.rules.exits, picks:((s&&s.picks)||[]).map(x=>{ const o={}; for(const k of IC_F) o[k]=x[k]==null?null:x[k]; return o; }), prop:((s&&s.proposed)||[]).map(x=>x.ticker)}; },
+  pth(mk,d,v){ const A=(Array.isArray(mk)?mk:[]).filter(x=>x&&x[v]!=null).map(x=>[Math.round((Date.parse(x[d])-Date.UTC(2026,0,1))/864e5),Math.round(+x[v])]); return A.length?A:null; },
   icTrades(rows){ return (rows||[]).map(r=>{ const m=r.model||{}, mk=r.marks||[], L=mk.length?mk[mk.length-1]:{}, R=(r.result&&typeof r.result==="object")?r.result:{}, hits={};
     for(const [k,v] of Object.entries(R)) if(v&&typeof v==="object"&&v.kind&&v.stopped&&typeof v.stopped==="object") hits[k]=v.stopped.date;
     return {id:r.id,opened:r.opened,ticker:r.ticker,expiry:r.expiry,role:r.role,structure:r.structure,status:r.status,closed:r.closed,credit:r.credit,max_loss_1:r.max_loss_1,label:m.label,bias:m.bias,ev_pct:m.ev_pct,dte:m.dte_entry,
       l_date:L.date||null,l_dte:L.dte??null,l_spot:L.spot??null,l_pnl:L.pnl_1??null,x10:R["10"]??null,x18:R["18"]??null,x25:R["25"]??null,hits:Object.keys(hits).length?hits:null,
-      legs:r.legs||null,exits:m.exits||null,be:m.best_exit_dte??null,tp:m.take_profit??null,slf:m.stop_loss_frac??null,res:Object.fromEntries(Object.entries(R).filter(([k,v])=>typeof v==="number")),out:[(R.exit||{}).date||null,(R.exit||{}).reason||null],se:r.spot_entry??null,eq:r.status==="open"?r.entry_quotes||null:null}; }); },
+      legs:r.legs||null,exits:m.exits||null,be:m.best_exit_dte??null,tp:m.take_profit??null,slf:m.stop_loss_frac??null,res:Object.fromEntries(Object.entries(R).filter(([k,v])=>typeof v==="number")),out:[(R.exit||{}).date||null,(R.exit||{}).reason||null],se:r.spot_entry??null,eq:r.status==="open"?r.entry_quotes||null:null,
+      pth:PTH_ROLES.includes(r.role)?T.pth(mk.filter(x=>!x.post_exit),"date","pnl_1"):null}; }); },
   tapeAgg(rows){ const by={}; for(const r of rows||[]){ const d=new Date(r.ts).toLocaleDateString("en-CA",{timeZone:"America/New_York"}), k=r.ticker+"|"+d, v=+r.last; const b=by[k]||(by[k]={ticker:r.ticker,d,lo:v,hi:v,last:v,last_ts:r.ts}); b.lo=Math.min(b.lo,v); b.hi=Math.max(b.hi,v); if(r.ts>b.last_ts){ b.last=v; b.last_ts=r.ts; } } return Object.values(by).sort((a,b)=>(a.ticker+a.d).localeCompare(b.ticker+b.d)); }
 };
 
@@ -66,8 +70,8 @@ const LOW = new Set(["street","heatmap","screener","triggers","signals","opt_scr
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
 const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,sectors:30,sector_weeks:30,sector_flows:60,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
-  trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at from mme_ft_trades order by d_open desc, id desc limit 300",
-              phx:A=>A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300") },
+  trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at, (select jsonb_agg(jsonb_build_array((m->>'d')::date-date '2026-01-01',round((m->>'open_pnl')::numeric)) order by m->>'d') from jsonb_array_elements(case when jsonb_typeof(marks)='array' then marks else '[]'::jsonb end) m where jsonb_typeof(m->'open_pnl')='number') pth from mme_ft_trades order by d_open desc, id desc limit 300",
+              phx:async A=>(await A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,marks,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300")).map(({marks,...t})=>({...t,pth:T.pth(marks,"d","open_pnl")})) },
   funnel:   { maxAgeH:80, ageOf:r=>r[0]&&r[0].updated_at, req:[], sql:()=>"select d, kind, data, updated_at from mme_ft_days where kind='decide' or kind like 'check_%' order by d desc, updated_at desc limit 1",
               phx:A=>A.rows("/rest/v1/mme_ft_days?select=d,kind,data,updated_at&or=(kind.eq.decide,kind.like.check_*)&order=d.desc,updated_at.desc&limit=1") },
   /* the WSP forward test (28 Dec 2026): trades, the latest evening, and one line a day for the curve */
@@ -178,7 +182,8 @@ const VIEWS = {
         marks->-1->>'date',marks->-1->'dte',marks->-1->'spot',marks->-1->'pnl_1',result->'10',result->'18',result->'25',
         (select jsonb_object_agg(k, v->'stopped'->>'date') from jsonb_each(case when jsonb_typeof(result)='object' then result else '{}'::jsonb end) e(k,v) where jsonb_typeof(v)='object' and v ? 'kind' and jsonb_typeof(v->'stopped')='object'),
         legs,model->'exits',model->'best_exit_dte',model->'take_profit',model->'stop_loss_frac',
-        (select jsonb_object_agg(k,v) from jsonb_each(case when jsonb_typeof(result)='object' then result else '{}'::jsonb end) e(k,v) where jsonb_typeof(v)='number'),jsonb_build_array(result->'exit'->>'date',result->'exit'->>'reason'),spot_entry,case when status='open' then entry_quotes end) order by opened desc, id desc) from ic_forward) trades`,
+        (select jsonb_object_agg(k,v) from jsonb_each(case when jsonb_typeof(result)='object' then result else '{}'::jsonb end) e(k,v) where jsonb_typeof(v)='number'),jsonb_build_array(result->'exit'->>'date',result->'exit'->>'reason'),spot_entry,case when status='open' then entry_quotes end,
+        case when role in (${PTH_ROLES.map(r=>`'${r}'`).join(",")}) then (select jsonb_agg(jsonb_build_array((m->>'date')::date-date '2026-01-01',round((m->>'pnl_1')::numeric)) order by m->>'date') from jsonb_array_elements(case when jsonb_typeof(marks)='array' then marks else '[]'::jsonb end) m where jsonb_typeof(m->'pnl_1')='number' and m->>'post_exit' is distinct from 'true') end) order by opened desc, id desc) from ic_forward) trades`,
               post:r=>r.map(o=>({...o,trades:unpack(o.trades,IC_T)})),
               phx:async A=>{ const [r,t]=await Promise.all([A.json("ic_recap"),A.rows("/rest/v1/ic_forward?select=id,opened,ticker,expiry,role,structure,status,closed,credit,max_loss_1,legs,model,marks,result,spot_entry,entry_quotes&order=opened.desc,id.desc&limit=3000")]); return [{recap:r,at:r&&r.asof,trades:T.icTrades(t)}]; } },
   pf_engine:{ maxAgeH:80, one:true, ageOf:r=>r[0]&&r[0].at, req:["pp"], sql:()=>`select ${snap("phoenix_portfolios.json")} pp, ${snap("promotions.json")} promo, ${snap("pf_book.json")} pfb, ${snapAt("phoenix_portfolios.json")} at`,
