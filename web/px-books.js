@@ -38,7 +38,7 @@ function compute(trades, px, acct){
     const qty=+t.qty||0, entry=+t.entry||0, stop=+t.stop||0;
     const pnl=(last-entry)*qty, ret=entry?last/entry-1:0, risk=(entry-stop)*qty, R=risk>0?pnl/risk:0, val=qty*entry;
     const dit = t.status==="closed" ? dayDiff(t.entry_date,t.exit_date) : dayDiff(t.entry_date,today());
-    return {ticker:t.ticker,status:t.status,entry,stop,target:+t.target||0,qty,managed:!!t.managed,industry:t.industry||"",
+    return {id:t.id,ticker:t.ticker,status:t.status,entry,stop,target:+t.target||0,qty,managed:!!t.managed,industry:t.industry||"",
             exitDate:t.exit_date,entryDate:t.entry_date,reason:((t.exit_reason||"")+" "+(t.exit_notes||"")).trim(),last,pnl,ret,risk,R,val,dit,
             initial_stop:t.initial_stop};
   });
