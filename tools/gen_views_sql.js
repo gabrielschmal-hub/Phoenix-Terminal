@@ -15,6 +15,7 @@ for (const [name, v] of Object.entries(V)) {
   let q = v.tk ? v.sql(TK) : v.tks ? v.sql([TKS]) : v.sql();
   q = q.split(`array['${TKS}']`).join("$1").split(`'${TK}'`).join("$2");
   if (q.includes(TK) || q.includes(TKS)) throw new Error(`view ${name}: ticker used outside a plain literal`);
+  if (/px_row_/.test(q)) throw new Error(`view ${name}: px_row_ is the wrapper's own name`);
   if (/\$q\$/.test(q)) throw new Error(`view ${name}: contains $q$`);
   cases.push(`    when '${name}' then $q$${q}$q$`);
 }
@@ -40,7 +41,8 @@ begin
 ${cases.join("\n")}
     else null end;
   if q is null then raise exception 'unknown view %', p_name using errcode = '22023'; end if;
-  execute 'select coalesce(jsonb_agg(t), ''[]''::jsonb) from (' || q || ') t' into out using p_tks, p_tk;
+  -- the row's name must not be a column's: with "t" a view that has a column t came back as a bare list of that column (sector_day, sector_weeks, intra, until 2 Jan 2027)
+  execute 'select coalesce(jsonb_agg(to_jsonb(px_row_)), ''[]''::jsonb) from (' || q || ') px_row_' into out using p_tks, p_tk;
   return out;
 end $fn$;
 

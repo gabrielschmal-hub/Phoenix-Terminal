@@ -127,6 +127,16 @@ async function chartBars(sym: string): Promise<Q | null> {
   return { last: cl[k]!, prev: barBefore(ts, cl, off, day).c, idle: false, cur: q.cur, qd: day, ts: new Date(ts[k] * 1000).toISOString() };
 }
 
+const SECT = ["SPY", "XLK", "XLF", "XLV", "XLY", "XLC", "XLI", "XLP", "XLE", "XLU", "XLRE", "XLB"];
+// One point of the sectors' line: {d: New York day, m: minutes since the open, px}, or null when SPY has no price of this session's today.
+function sectorPoint(got: Record<string, Q>, now: number): { d: string; m: number; px: Record<string, number> } | null {
+  const ny = (t: number) => { const s = new Date(t).toLocaleString("sv-SE", { timeZone: "America/New_York" }); return { d: s.slice(0, 10), m: +s.slice(11, 13) * 60 + +s.slice(14, 16) - 570 }; };
+  const s = got.SPY; if (!s?.ts) return null; const q = ny(Date.parse(s.ts)), today = ny(now).d;
+  if (q.d !== today || q.m < 0 || q.m > 390) return null;
+  const px = Object.fromEntries(SECT.filter((t) => got[t]?.last > 0 && got[t].qd === today).map((t) => [t, got[t].last]));
+  return Object.keys(px).length >= 8 ? { d: today, m: q.m, px } : null;
+}
+
 const newer = (a: Q, b: Q | undefined) => !b?.ts || (!!a.ts && Date.parse(a.ts) > Date.parse(b.ts));
 
 async function pool<T>(items: T[], n: number, fn: (t: T) => Promise<void>, until: number) {
@@ -205,6 +215,12 @@ Deno.serve(async (req) => {
       const { error: e } = await SB.from("prices_universe").upsert(part.slice(k, k + 500), { onConflict: "ticker" });
       if (e) werr = e.message; else written += Math.min(500, part.length - k);
     }
+  // 2 Jan 2027: the sectors' line of the day, a point a minute (view sector_day). The minute is the exchange's own time of SPY's price, so a holiday
+  // (Yahoo then repeats the last session) or a slow answer never writes a point where nothing traded.
+  if (tier === "top") try {
+    const p = sectorPoint(got, t0);
+    if (p) { const { error: e } = await SB.from("sector_minutes").upsert(p); if (e) werr = werr || "sector line: " + e.message; }
+  } catch (e) { sparkErr = sparkErr || "sector line: " + (e as Error).message; }
   // 24 Dec 2026: the S&P 500, the Dow and Bitcoin on Mission Control, every minute with the top tier. They had only the 5-minute
   // lane (quotes), which still covers them outside US hours. An older answer never replaces a newer price.
   if (tier === "top" && !blocked) try {

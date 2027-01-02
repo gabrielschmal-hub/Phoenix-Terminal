@@ -5101,7 +5101,7 @@ const sxDayOk=()=>!!S.sx.day&&S.sx.day.d>=lastSessionDate(), sxMiss=()=>OWN()&&(
 function sxKept(){ try{ const d=JSON.parse(localStorage.getItem("pxt_sxday")||"null"); if(d&&d.p&&d.p.SPY&&d.d>=lastSessionDate()) S.sx.day=d; }catch(e){} }
 async function sxLoad(){ if(S.sx.busy||!S.mcp) return; S.sx.busy=true; try{
     if(OWN()){ if(!S.sx.day) sxKept(); const r=await PXCore.get("sectors",null,{fresh:!S.sx.P||Date.now()-S.sx.pat>30*60e3}).catch(()=>null); S.sx.pat=Date.now(); if(r&&r[0]&&r[0].p) S.sx.P=r[0].p;
-      const d=await PXCore.get("sector_day",null,{fresh:true}).catch(()=>null); if(d&&d.length){ S.sx.day={d:d[0].d,p:Object.fromEntries(d.map(x=>[x.t,x.p]))}; try{ localStorage.setItem("pxt_sxday",JSON.stringify(S.sx.day)); }catch(e){} } }
+      const d=await PXCore.get("sector_day",null,{fresh:true}).catch(()=>null); if(d&&d.length&&d[0].p){ S.sx.day={d:d[0].d,p:Object.fromEntries(d.map(x=>[x.t,x.p]))}; try{ localStorage.setItem("pxt_sxday",JSON.stringify(S.sx.day)); }catch(e){} } }
     if(OWN()){ const w=await PXCore.get("sector_weeks").catch(()=>null); if(w&&w.length) S.sx.W=w; const f=await PXCore.get("sector_flows").catch(()=>null); if(f&&f[0]&&f[0].p) S.sx.F=f[0]; }
     if(!S.sx.P&&!S.sx.top){ const m={}; for(const x of await PXCore.get("etf_top")||[]) m[x.etf]=(Array.isArray(x.top)?x.top:[]).map(t=>({t:t==="GOOGL"?"GOOG":t})); S.sx.top=m; }
     const F=S.sx.P?Object.values(S.sx.P.funds).flatMap(f=>f.top.map(x=>x.t)):Object.values(S.sx.top||{}).flatMap(a=>a.map(x=>x.t)), T=[...new Set(["SPY",...Object.keys(SXN),...F])].filter(okTk);
@@ -5120,9 +5120,12 @@ function sxWhen(){ const ns=nySession(), spy=sxOf("SPY"), d=spy.day; return ns.k
 /* ---- the lines: every fund and the S&P 500 from the same starting point, in % ---- */
 const sxBack=(d,m)=>{ const [y,mo,q]=d.split("-").map(Number), k=y*12+mo-1-m, Y=Math.floor(k/12), M=((k%12)+12)%12; return `${Y}-${String(M+1).padStart(2,"0")}-${String(Math.min(q,new Date(Date.UTC(Y,M+1,0)).getUTCDate())).padStart(2,"0")}`; };
 function sxLines(per,T){ const P=S.sx.P, out={x:[],L:{},ticks:[]}, dl=(d,o)=>new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",o);
-  if(per==="d1"){ const D=S.sx.day; if(!D||!D.p.SPY||!sxDayOk()) return null; const pc=t=>{ const q=S.sx.q[t], o=sxOf(t); return q&&+q.prev_close>0&&o.day===D.d?+q.prev_close:D.p[t]&&D.p[t][0]?+D.p[t][0][1]:null; }, n=Math.min(78,Math.max(...D.p.SPY.map(p=>Math.round(p[0]/5))));
-    out.x=Array.from({length:n+1},(_,i)=>{ const m=570+i*5; return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")} New York`; }); out.span=78; out.ticks=[[0,"09:30"],[30,"12:00"],[54,"14:00"],[78,"16:00"]].filter(t=>t[0]<=Math.max(n,78));
-    for(const t of T){ const a=D.p[t], b=pc(t); if(!a||!b) continue; const M=new Map(a.map(p=>[Math.min(78,Math.round(p[0]/5)),+p[1]])); let c=+a[0][1]; const o=sxOf(t), L=out.x.map((_,i)=>{ c=M.get(i)||c; return (c/b-1)*100; }); if(o.d1!=null&&o.day===D.d) L[L.length-1]=o.d1; out.L[t]=L; } return out; }
+  if(per==="d1"){ const D=S.sx.day; if(!D||!D.p.SPY||!sxDayOk()) return null; const pc=t=>{ const q=S.sx.q[t], o=sxOf(t); return q&&+q.prev_close>0&&o.day===D.d?+q.prev_close:D.p[t]&&D.p[t][0]?+D.p[t][0][1]:null; },
+      /* a point a minute since 4 Jan 2027; a day stored every 5 minutes keeps its 5-minute steps, or it would look like a staircase */
+      sp=D.p.SPY, st=sp.length>2&&(sp[sp.length-1][0]-sp[0][0])/(sp.length-1)>2.5?5:1, N=390/st, n=Math.min(N,Math.max(...sp.map(p=>Math.round(p[0]/st))));
+    out.x=Array.from({length:n+1},(_,i)=>{ const m=570+i*st; return `${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")} New York`; }); out.span=N; out.ticks=[[0,"09:30"],[150/st,"12:00"],[270/st,"14:00"],[N,"16:00"]];
+    for(const t of T){ const a=D.p[t], b=pc(t); if(!a||!b) continue; const M=new Map(a.map(p=>[Math.min(N,Math.round(p[0]/st)),+p[1]])); const o=sxOf(t), I=[...M.keys()].sort((p,q)=>p-q); let j=0;
+      const L=out.x.map((_,i)=>{ while(j<I.length-1&&I[j+1]<=i) j++; const u=I[j], w=I[j+1], c=i<u||w==null?M.get(u):M.get(u)+(M.get(w)-M.get(u))*(i-u)/(w-u); return (c/b-1)*100; });      /* a missing minute is a straight line to the next one */ if(o.d1!=null&&o.day===D.d) L[L.length-1]=o.d1; out.L[t]=L; } return out; }
   if(!P) return null; const spy=sxOf("SPY"), live=spy.next&&spy.day>P.session, ref=live?spy.day:P.session, D=P.dates, before=D.filter(d=>d<ref), cl=t=>t==="SPY"?P.spy:(P.funds[t]||{}).cl;
   if(per==="w1"&&P.h&&P.h.t.length){ const d0=before[before.length-5], hd=P.h.t.map(x=>new Date(x*1000).toLocaleDateString("en-CA",{timeZone:"America/New_York"})), ix=hd.map((d,i)=>d>d0?i:-1).filter(i=>i>=0), i0=D.indexOf(d0); if(ix.length<3) return null;
     out.x=[dShort(d0),...ix.map(i=>dShort(hd[i])),...(live?[dShort(ref)]:[])]; let was=""; ix.forEach((i,k)=>{ if(hd[i]!==was){ was=hd[i]; out.ticks.push([k+1,dl(was,{weekday:"short"})]); } });
