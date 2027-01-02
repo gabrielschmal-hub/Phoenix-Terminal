@@ -2277,7 +2277,7 @@ def _wire_parse_weekly(raw):
 
 
 def run_wire():
-    """Publish outputs/wire.json: the newest daily wire AND weekly brief per account."""
+    """Publish outputs/wire.json: the newest daily wire, weekly AND monthly brief per account."""
     import glob as _g, re as _re, os as _os
     # Glob everything and let the regex decide, so a name that does not match is REPORTED.
     # 4 Sep 2026: the glob was "phoenix-*-*.html" and the morning chat began writing
@@ -2289,26 +2289,27 @@ def run_wire():
     if not files:
         print(f"[wire] no files under {WIRE_DIR}/ — nothing to publish. Commit "
               f"phoenix-wire-<account>-YYYY-MM-DD.html (daily) or "
-              f"phoenix-weekly-<account>-YYYY-MM-DD.html (weekend) to feed it.")
+              f"phoenix-weekly-<account>-YYYY-MM-DD.html (weekend) or "
+              f"phoenix-monthly-<account>-YYYY-MM-DD.html (month's last session) to feed it.")
         return
-    best, best_wk, skipped = {}, {}, []
+    best, best_wk, best_mo, skipped = {}, {}, {}, []      # 2 Jan 2027: the monthly brief joined the daily and the weekly
     for p in sorted(files):
         # 17 Nov 2026: files saved from the phone arrived as "phoenix wire gabriel 2026-11-16.html" (spaces)
         # and were skipped, so the app kept showing the 12 Nov brief. Spaces are accepted too now.
-        m = _re.search(r"phoenix[-_ ]+(wire|weekly)[-_ ]+([a-z0-9]+)[-_ ]+"
+        m = _re.search(r"phoenix[-_ ]+(wire|weekly|monthly)[-_ ]+([a-z0-9]+)[-_ ]+"
                        r"(\d{4}-\d{2}-\d{2})\.html$", _os.path.basename(p), _re.I)
         if not m:
             skipped.append(p)
             print(f"[wire] SKIPPED {p} — name must be phoenix-wire-<account>-"
-                  f"YYYY-MM-DD.html or phoenix-weekly-<account>-YYYY-MM-DD.html "
+                  f"YYYY-MM-DD.html, phoenix-weekly-<account>-YYYY-MM-DD.html or phoenix-monthly-<account>-YYYY-MM-DD.html "
                   f"(hyphens or underscores, either is fine)")
             continue
         kind, acct, d = m.group(1).lower(), m.group(2).lower(), m.group(3)
-        tgt = best if kind == "wire" else best_wk
+        tgt = {"wire": best, "weekly": best_wk, "monthly": best_mo}[kind]
         if acct not in tgt or d > tgt[acct][0]:
             tgt[acct] = (d, p)
     print(f"[wire] {len(files)} file(s) in {WIRE_DIR}/, {len(skipped)} unparseable, "
-          f"daily accounts {sorted(best)}, weekly accounts {sorted(best_wk)}")
+          f"daily accounts {sorted(best)}, weekly accounts {sorted(best_wk)}, monthly accounts {sorted(best_mo)}")
     for _a, (_d, _p) in sorted(best.items()):
         print(f"[wire] {_a}: newest daily is {_d} ({_os.path.basename(_p)})")
     if not best:
@@ -2353,21 +2354,22 @@ def run_wire():
               f"headline {'ok' if payload.get('headline') else 'MISSING'}, "
               f"{len(payload.get('themes') or [])} themes, {n_items} items")
 
-    # ---- the weekly brief: same folder, its own cadence --------------------
-    for acct, (d, p) in sorted(best_wk.items()):
+    # ---- the weekly and the monthly brief: same folder, their own cadence --
+    for cad, acct, (d, p) in ([("weekly", a, v) for a, v in sorted(best_wk.items())]
+                              + [("monthly", a, v) for a, v in sorted(best_mo.items())]):
         try:
             raw = open(p, encoding="utf-8", errors="ignore").read()
         except Exception as e:
-            print(f"[wire] {acct} weekly: cannot read {p}: {e}")
+            print(f"[wire] {acct} {cad}: cannot read {p}: {e}")
             continue
         wk = _wire_parse_weekly(raw)
         wk.update({"date": d, "file": p})
         if not wk["sections"] and not wk.get("headline"):
-            print(f"[wire] {acct} weekly: nothing recognised in {p} — skipped")
+            print(f"[wire] {acct} {cad}: nothing recognised in {p} — skipped")
             continue
-        accounts.setdefault(acct, {"date": None, "parser": "weekly-only"})
-        accounts[acct]["weekly"] = wk
-        print(f"[wire] {acct}: weekly {d} — {len(wk['sections'])} sections "
+        accounts.setdefault(acct, {"date": None, "parser": f"{cad}-only"})
+        accounts[acct][cad] = wk
+        print(f"[wire] {acct}: {cad} {d} — {len(wk['sections'])} sections "
               f"({', '.join(s['kicker'] for s in wk['sections'][:4])})")
     data = {"asof": _now(),
             "date": max((v["date"] for v in accounts.values()), default=None),
@@ -2381,7 +2383,7 @@ def run_wire():
             n = (len((v.get("positions") or {}).get("items") or [])
                  + sum(len(t.get("items") or []) for t in (v.get("themes") or []))
                  + len((v.get("world") or {}).get("items") or []))
-            if not v.get("headline") and n == 0 and not v.get("weekly"):
+            if not v.get("headline") and n == 0 and not v.get("weekly") and not v.get("monthly"):
                 probs.append(f"{a}: no headline and no items — the parser found "
                              f"nothing it recognises in {v.get('file')}")
         return probs

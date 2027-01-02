@@ -18,6 +18,7 @@ def _discover(dirname):
     body = textwrap.dedent(body).replace("    return", "    raise SystemExit")
     ns = {"_g": glob, "_os": os, "_re": re, "WIRE_DIR": dirname, "print": lambda *a, **k: None}
     exec("import glob as _g, re as _re, os as _os\n" + body, ns)
+    _discover.monthly = ns["best_mo"]
     return ns["best"], ns["best_wk"], ns["skipped"]
 
 
@@ -41,6 +42,15 @@ def test_hyphen_weeklies_still_work(tmp_path):
     d = _mk(tmp_path, ["phoenix-weekly-gabriel-2026-08-31.html", "phoenix-weekly-gabriel-2026-08-22.html"])
     _, wk, _ = _discover(d)
     assert wk["gabriel"][0] == "2026-08-31"
+
+
+def test_the_monthly_brief_has_its_own_place(tmp_path):
+    """2 Jan 2027: the monthly joined. It must never count as a daily or a weekly, and the newest month wins."""
+    d = _mk(tmp_path, ["phoenix-monthly-gabriel-2026-12-31.html", "phoenix-monthly-gabriel-2026-11-30.html",
+                       "phoenix-weekly-gabriel-2026-12-31.html", "phoenix_wire_gabriel_2026-12-31.html"])
+    best, wk, skipped = _discover(d)
+    assert skipped == [] and best["gabriel"][1].endswith("phoenix_wire_gabriel_2026-12-31.html") and "weekly" in wk["gabriel"][1]
+    assert _discover.monthly["gabriel"][0] == "2026-12-31"
 
 
 def test_a_name_that_cannot_be_parsed_is_reported_not_ignored(tmp_path):

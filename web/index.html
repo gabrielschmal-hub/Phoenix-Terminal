@@ -1755,7 +1755,7 @@ html.light .wbx .ed-w .w-tag{color:#FFFDF9}
 .wbx .ed-cal .c-tag.c-cb{background:var(--gold);color:#fff}
 .wbx .ed-cal>span:nth-child(n+3){font:12px var(--mono);color:var(--inkFade);white-space:nowrap}
 .wfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 24px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--inkFade)}
-@media(max-width:600px){.wbx .ed-page{padding:16px 16px 26px}.wbx .ed-call{font-size:23px}.wbar .wt small{display:none}}
+@media(max-width:600px){.wbx .ed-page{padding:16px 16px 26px}.wbx .ed-call{font-size:23px}.wbar .wt small,.wbar .wt .wk{display:none}}
 
 /* 22 Dec 2026 · Big money: politicians and funds, trades of $50k or more */
 .bigm .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
@@ -3256,8 +3256,8 @@ function renderMarkets(){
   if(S.mk.err){ host.innerHTML=`<div class="panel"><div class="warn">${esc(S.mk.err)}</div></div>`; return; }
   const a=(S.brief&&S.brief.auto)||{}, w=wireAcct();
   const sec=k=>a[k]&&(a[k].note||a[k].title)?`<div class="kick">${esc(a[k].kicker||k)}</div>${a[k].title?`<b style="font:700 16px var(--serif)">${esc(a[k].title)}</b>`:""}<p class="sf" style="font-size:14.5px">${richText(a[k].note||"")}</p>`:"";
-  const bp=`<div class="pills" style="float:right;margin:-4px 0 6px 10px"><button data-mcbrief="daily" class="${S.mcBrief==="daily"?"on":""}">Daily</button><button data-mcbrief="weekly" class="${S.mcBrief==="weekly"?"on":""}">Weekly</button></div>`;
-  const brief=S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}<div class="sxbr" data-kind="weekly"></div></div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
+  const bp=`<div class="pills" style="float:right;margin:-4px 0 6px 10px"><button data-mcbrief="daily" class="${S.mcBrief==="daily"?"on":""}">Daily</button><button data-mcbrief="weekly" class="${S.mcBrief==="weekly"?"on":""}">Weekly</button>${wireMonthly()?`<button data-mcbrief="monthly" class="${S.mcBrief==="monthly"?"on":""}">Monthly</button>`:""}</div>`;
+  const brief=S.mcBrief==="monthly"&&wireMonthly()?`<div class="panel brief s7">${bp}${monthlyBriefHtml()}</div>`:S.mcBrief==="weekly"?`<div class="panel brief s7">${bp}${weeklyBriefHtml()}<div class="sxbr" data-kind="weekly"></div></div>`:`<div class="panel brief s7">${bp}<div class="kick" style="margin-top:0">Morning brief · ${esc(a.date?dShort(a.date):"")}${S.brief&&parseTs(S.brief.at)?` <span class="mut" style="text-transform:none;letter-spacing:0;font-weight:400">· written ${esc(agoTxt(parseTs(S.brief.at)))}</span>`:""}</div><h2>${esc(a.headline||"")}</h2><p class="sf">${richText(a.standfirst||"")}</p>
     ${a.markets&&a.markets.items?`<div class="chips2">${a.markets.items.map(it=>`<span class="${it.tone==="up"?"up":it.tone==="dn"?"dn":""}">${richText(it.html)}</span>`).join("")}</div>`:""}
     <div class="sxbr" data-kind="daily"></div>
     ${todayHtml()}
@@ -5342,16 +5342,19 @@ function wireAcct(){ const W=S.brief&&S.brief.wire; return W&&(W[S.acct]||W.gabr
 function wireWeekly(){ const w=wireAcct(), k=w&&w.weekly; if(!k||!(k.headline||(k.sections||[]).length)) return null;
   const age=(Date.parse(nyToday())-Date.parse(k.date||""))/864e5; return isFinite(age)&&age<=9?k:null; }
 function wireClean(h){ return String(h||"").replace(/<(script|style|iframe|object|embed|foreignObject)\b[\s\S]*?<\/\1>/gi,"").replace(/<(script|style|iframe|object|embed|link|meta)\b[^>]*>/gi,"").replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/(href|src)\s*=\s*(["'])\s*javascript:[^"']*\2/gi,'$1="#"'); }
-function wireDoc(kind){ const w=wireAcct(); if(!w) return null; return kind==="weekly"?wireWeekly():(w.headline||(w.sections||[]).length?w:null); }
+function wireMonthly(){ const w=wireAcct(), k=w&&w.monthly; if(!k||!(k.headline||(k.sections||[]).length)) return null;   /* 2 Jan 2027: stays until the next one is due */
+  const age=(Date.parse(nyToday())-Date.parse(k.date||""))/864e5; return isFinite(age)&&age<=40?k:null; }
+const wireMonth=d=>{ const t=Date.parse(String(d||"").slice(0,10)+"T12:00:00Z"); return isFinite(t)?new Date(t).toLocaleDateString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"}):""; };
+function wireDoc(kind){ const w=wireAcct(); if(!w) return null; return kind==="monthly"?wireMonthly():kind==="weekly"?wireWeekly():(w.headline||(w.sections||[]).length?w:null); }
 function wireFrag(h){ const t=document.createElement("template"); t.innerHTML=wireClean(h); return t.innerHTML; }   /* parsing alone drops a section's stray closing tags, which otherwise close the reader's own boxes */
 function wireBody(d){ const secs=(d.sections||[]).map(x=>`<div class="ed-sec"><div class="ed-k"><span>${esc(x.kicker||"")}</span><span class="ed-n">${esc(x.right||"")}</span></div>${wireFrag(x.html)}</div>`).join("");
   return `<div class="ed-page">${d.headline?`<div class="ed-call">${wireClean(d.headline)}</div>`:""}${d.standfirst?`<div class="ed-vwhy">${wireClean(d.standfirst)}</div>`:""}${secs||'<p class="mut">This brief has no sections Phoenix could read.</p>'}</div>`; }
-function openWire(kind){ const dd=wireDoc("daily"), wk=wireDoc("weekly"); if(kind==="weekly"&&!wk) kind="daily"; if(kind==="daily"&&!dd&&wk) kind="weekly"; const d=kind==="weekly"?wk:dd;
+function openWire(kind){ const dd=wireDoc("daily"), wk=wireDoc("weekly"), mo=wireDoc("monthly"), D={daily:dd,weekly:wk,monthly:mo}; if(!D[kind]) kind=dd?"daily":wk?"weekly":mo?"monthly":"daily"; const d=D[kind], has=["daily","weekly","monthly"].filter(k=>D[k]);
   const md=$("modal"); md.classList.add("wirem");
-  const when=d&&d.date?dShort(d.date):"";
-  $("sheet").innerHTML=`<div class="wbar"><div class="wt" id="mTitle">${kind==="weekly"?"Phoenix weekly":"Phoenix wire"}<small>${esc(when)}</small></div>${dd&&wk?`<div class="pills"><button data-wireopen="daily" class="${kind==="daily"?"on":""}">Daily</button><button data-wireopen="weekly" class="${kind==="weekly"?"on":""}">Weekly</button></div>`:""}<button class="wx" data-wireclose="1" aria-label="Back to Mission Control">&#215;</button></div>
+  const when=d&&d.date?(kind==="monthly"?wireMonth(d.date):dShort(d.date)):"";
+  $("sheet").innerHTML=`<div class="wbar"><div class="wt" id="mTitle">Phoenix<span class="wk"> ${kind==="daily"?"wire":kind}</span><small>${esc(when)}</small></div>${has.length>1?`<div class="pills">${has.map(k=>`<button data-wireopen="${k}" class="${kind===k?"on":""}">${k[0].toUpperCase()+k.slice(1)}</button>`).join("")}</div>`:""}<button class="wx" data-wireclose="1" aria-label="Back to Mission Control">&#215;</button></div>
     <div class="wscroll"><div class="wbx">${d?wireBody(d)+(kind==="weekly"||kind==="daily"?`<div class="ed-page" style="padding-top:0"><div class="ed-sec"><div class="ed-k"><span>Sector trends</span><span class="ed-n">added by Terminal</span></div><div class="sxbr" data-kind="${kind}" data-bare="1"></div></div></div>`:""):'<div class="ed-page"><p class="mut">No brief has been uploaded to wire/ yet.</p></div>'}</div>
-    <div class="wfoot"><span>${kind==="weekly"?"Your weekly brief":"Your daily brief"}${d&&d.date?" · "+esc(d.date):""}</span><button class="mini" data-wireclose="1">Back to Mission Control</button></div></div>`;
+    <div class="wfoot"><span>${kind==="monthly"?"Your monthly brief":kind==="weekly"?"Your weekly brief":"Your daily brief"}${d&&d.date?" · "+esc(kind==="monthly"?when:d.date):""}</span><button class="mini" data-wireclose="1">Back to Mission Control</button></div></div>`;
   md.classList.add("show"); sxBriefs(); const sc=$("sheet").querySelector(".wscroll"); if(sc) sc.scrollTop=0; }
 new MutationObserver(()=>{ if(!$("sheet").querySelector(".wbx")) $("modal").classList.remove("wirem"); }).observe($("sheet"),{childList:true});
 document.addEventListener("click",e=>{ const o=e.target.closest("[data-wireopen]"); if(o){ e.preventDefault(); openWire(o.dataset.wireopen); return; }
@@ -5362,6 +5365,10 @@ weeklyBriefHtml=(function(orig){ return function(){ const k=wireWeekly(); if(!k)
   return `<div class="kick" style="margin-top:0">Your weekly brief · ${esc(dShort(k.date))}</div>${k.headline?`<h2>${wireClean(k.headline)}</h2>`:""}${k.standfirst?`<p class="sf">${wireClean(k.standfirst)}</p>`:""}
     ${(k.sections||[]).length?`<p class="mut" style="font-size:13px;margin:6px 0 10px">${k.sections.map(x=>esc(x.kicker)).filter(Boolean).join(" · ")}</p>`:""}
     <p><button class="mini" data-wireopen="weekly">Read the full weekly &#8594;</button></p>`; }; })(weeklyBriefHtml);
+function monthlyBriefHtml(){ const k=wireMonthly(); if(!k) return "";
+  return `<div class="kick" style="margin-top:0">Your monthly brief · ${esc(wireMonth(k.date))}</div>${k.headline?`<h2 style="clear:both">${wireClean(k.headline)}</h2>`:""}${k.standfirst?`<p class="sf">${wireClean(k.standfirst)}</p>`:""}
+    ${(k.sections||[]).length?`<p class="mut" style="font-size:13px;margin:6px 0 10px">${k.sections.map(x=>esc(x.kicker)).filter(Boolean).join(" · ")}</p>`:""}
+    <p><button class="mini" data-wireopen="monthly">Read the full monthly &#8594;</button></p>`; }
 
 /* 20 Dec 2026: the SPX/SPY/QQQ gamma card uses the same price as the watchlist. Outside the session it showed the dealer
    map's own close (the map is built each morning from the PREVIOUS close, so on a weekend it showed Thursday while the
