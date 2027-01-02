@@ -126,6 +126,15 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.29 · 2 Jan 2027 · who can get in (live 2 Jan)
+Gabriel, 2 Jan: Aldemar couldn't get in; only Aldemar may sign in, everyone else needs an approved link from Gabriel to register, nobody else gets in.
+- **What happened to Aldemar**: he was on the list but never made his account. He tried to sign in on the normal page; the first time needs his personal link (`#join=` and a code that works once, for his e-mail only). In Settings, Who can use Phoenix, "Send link".
+- **`sql/016_doors.sql`**: who isn't on the list is switched off in the sign-in service itself (`auth.users.banned_until`) and signed out everywhere; a trigger on `wealth_admin.invites` keeps that in step when Gabriel lets someone in or blocks them. Nothing is deleted. The admin is never switched off.
+- Four accounts from November (before the list existed, no budgets) were switched off that way.
+- **From a trip nobody makes an account by themselves any more**: guests ask with their e-mail (`pw_trip_signup` answers have, sent or asked), Gabriel gets the notification, says yes and sends the link. The trip waits on their device (`phoenix.wealth.tripAsked`) and moves in when they open it. Using a trip through its private link still needs no account.
+- The sign-in page says what someone without an account needs, and what it means when an account is switched off.
+- Tests: `tests/doors.sql` (21), `tests/invites.sql`, `tests/invites.py` (48).
+
 ## v2.28 · 2 Jan 2027 · adding a transaction, scheduled payments that say so, a bar for what's left (live 2 Jan)
 Gabriel, 2 Jan, from his iPhone: show what's left in a category while adding; pull the page down to close it; the AMEX check lay under the keyboard; letters slid sideways; different versions of the transaction page; his rent had been added without a word; a full green bar on a line with nothing left looked like money to spend.
 - **The quick page** (`openQuickAdd`, `qaPaint`): he chose the tiles (the five categories used most, and "All categories"). The two others, a version close to the old page and one in two steps, are in the history of this file's commit of 2 January.

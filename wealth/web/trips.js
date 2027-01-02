@@ -3,13 +3,14 @@
    a key for that one trip, kept on their device. The database checks every call again (sql/006_trips.sql). */
 "use strict";
 const TP = { list: null, t: null, id: null, link: null, peek: null, err: "", up: "", X: null };
-const TP_KEYS = "phoenix.wealth.trips", TP_RTA = "phoenix.wealth.rta", TP_PEND = "phoenix.wealth.tripLink", TP_ME = "phoenix.wealth.tripMe", TP_OWN = "phoenix.wealth.ownAsked";
+const TP_KEYS = "phoenix.wealth.trips", TP_RTA = "phoenix.wealth.rta", TP_PEND = "phoenix.wealth.tripLink", TP_ME = "phoenix.wealth.tripMe", TP_ASK = "phoenix.wealth.tripAsked", TP_OWN = "phoenix.wealth.ownAsked";
 const TP_PHOTOS = [["sea", "Sea"], ["rock", "Mountains"], ["city", "City"], ["market", "Market"], ["dunes", "Desert"], ["", "No photo"]];
 const tpStore = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (_) { return d; } };
 const tpKeep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} };
 const tpGuest = () => S.mode === "guest", tpKey = id => tpGuest() ? (tpStore(TP_KEYS, {})[id] || {}).key || "" : null;
 /* A guest on the way to an account: which trip and which name in it. Kept for this tab only. */
-const tpPend = () => { try { return JSON.parse(sessionStorage.getItem(TP_ME)); } catch (_) { return null; } }, tpPendSet = o => { try { o ? sessionStorage.setItem(TP_ME, JSON.stringify(o)) : sessionStorage.removeItem(TP_ME); } catch (_) {} };
+/* the trip somebody is taking along into an account; after asking for one, it waits on this device until their personal link is opened */
+const tpPend = () => { try { const o = JSON.parse(sessionStorage.getItem(TP_ME)); return o || (S.invite || S.askedIn ? tpStore(TP_ASK, null) : null); } catch (_) { return null; } }, tpPendSet = o => { try { o ? sessionStorage.setItem(TP_ME, JSON.stringify(o)) : sessionStorage.removeItem(TP_ME); } catch (_) {} };
 const tpHash = () => { const h = location.hash.slice(1).toLowerCase(); return { link: (h.match(/^t=([0-9a-f]{32})$/) || [])[1] || null, id: (h.match(/^trip\/([0-9a-z-]{4,40})$/) || [])[1] || null }; };
 
 document.head.insertAdjacentHTML("beforeend", `<style>
@@ -161,7 +162,7 @@ function tpTakes(){
 /* Runs once per sign-in and per budget: an invitation waiting, the list of trips, and trips that count in this budget. */
 async function tpUp(){
   let p = tpHash().link; try { p = p || sessionStorage.getItem(TP_PEND); sessionStorage.removeItem(TP_PEND); } catch (_) {}
-  const me = tpPend(); if (me && S.mode === "cloud"){ tpPendSet(null); S.authUp = undefined; S.authName = S.authAsked = undefined; await tpMoveIn(me); }
+  const me = tpPend(); if (me && S.mode === "cloud"){ tpPendSet(null); S.askedIn = false; tpKeep(TP_ASK, null); S.authUp = undefined; S.authName = S.authAsked = undefined; await tpMoveIn(me); }
   else if (p) tpOpenLink(p); else if (S.view === "trip") tpRoute();
   setTimeout(tpOwnAsk, 1500);
   try { await tpList(); } catch (_) { TP.listErr = true; if (S.view === "budgets") render(); }
@@ -296,7 +297,7 @@ function tpView(){
   <div class="tp-g"><div><section><h2>Expenses</h2>${list ? `<div class="list tp-e">${list}</div>` : `<div class="panel"><p style="margin:0">${alone ? "Invite your friends, then add the first thing someone paid for." : "Nothing yet. Add the first thing someone paid for."}</p></div>`}</section></div>
   <div class="tp-side"><section class="tp-me"><p>${mine > 0 ? "You’re owed" : mine < 0 ? "You owe" : t.items.length ? "You’re even" : "Balance"}</p><b class="tp-big ${mine > 0 ? "up" : mine < 0 ? "down" : ""}">${tpMoney(Math.abs(mine))}</b><p style="margin-top:6px">The trip cost ${tpMoney(spent)} so far. Your part is ${tpMoney(part)}.</p>${Object.values(b).some(Boolean) ? `<div class="row"><button class="btn primary" data-act="tpSettleUp">Settle up</button></div>` : t.owner && !t.closed && t.items.length ? `<p style="margin-top:12px">Everyone is even. Is the trip over?</p><div class="row"><button class="btn" data-act="tpDo" data-v="close">Finish trip</button></div>` : ""}</section>
   ${t.people.length > 1 ? `<section><h2>Balances</h2><div class="list">${rows}</div></section>` : ""}${g ? "" : tpBudgetBox(t, part, mine)}
-  ${g ? `<section class="panel tp-own"><h2 style="margin:0 0 6px">Your own account</h2><p style="margin:0">Free. This trip moves into it, you can make trips yourself, and you get a budget that only you see.</p><div class="row"><button class="btn primary" data-act="tpSignup">Create my account</button><button class="btn ghost" data-act="tpSignup" data-v="in">I have one</button></div></section>` : ""}
+  ${g ? `<section class="panel tp-own"><h2 style="margin:0 0 6px">Your own account</h2><p style="margin:0">Free, with a yes from Gabriel. This trip moves into it, you can make trips yourself, and you get a budget that only you see.</p><div class="row"><button class="btn primary" data-act="tpSignup">Ask for an account</button><button class="btn ghost" data-act="tpSignup" data-v="in">I have one</button></div></section>` : ""}
   ${g ? `<section class="muted small" style="padding:0 4px">You're here as <b>${esc((t.people.find(p => p.id === t.me) || {}).name || "")}</b>. This page opens only this trip. <button class="lnk" data-act="tpNotMe">That's not me</button></section>` : ""}</div></div>
   <footer class="pxfoot">Phoenix, ${g ? "a trip shared with you" : "only people in this trip can see it"}</footer>`;
 }
@@ -304,7 +305,7 @@ V26.tpSignup = (id, v) => { const t = TP.t; if (BACKEND === "demo" || !t) return
   tpPendSet({ trip: t.id, link: t.link, person: t.me, key: tpKey(t.id), title: t.name, name: (t.people.find(p => p.id === t.me) || {}).name || "", fresh: v !== "in" });
   S.authUp = v !== "in"; S.authMsg = S.authNote = ""; S.authAsked = S.authName = undefined; document.documentElement.classList.remove("tp-guest"); S.mode = "auth"; location.hash = "signin"; render(); window.scrollTo(0, 0); };
 V26.tpBack = () => { const t = tpPend(); tpPendSet(null); S.authUp = undefined; S.authMsg = S.authNote = ""; S.authAsked = S.authName = undefined; if (t) location.hash = "trip/" + t.trip; };
-/* Asks the database for this person's one-time code (sql/008). */
+/* Asks Gabriel for an account (sql/016). */
 async function tpInvite(T, email){
   const r = await fetch(SUPA.url + "/rest/v1/rpc/pw_trip_signup", { method: "POST", headers: { apikey: SUPA.key, "Content-Type": "application/json" }, body: JSON.stringify({ p_trip: T.trip, p_key: T.key, p_email: email }) }), j = await r.json().catch(() => null);
   if (!r.ok) throw new Error(j && j.code === "42501" ? "This trip isn't open to you any more. Ask your friend for a new link." : (j && j.message) || "No connection. Try again."); return j;
@@ -318,7 +319,7 @@ function tpJoinView(){
   return `<section class="tp-join">${tpTop(p)}<h1>${esc(p.name)}</h1><p class="muted" style="font-size:17px;margin:0">${taken.length ? `${esc(taken.length > 1 ? taken.slice(0, -1).join(", ") + say(" and ") + taken.at(-1) : taken[0])} ${taken.length > 1 ? "are" : "is"} in this trip. ` : ""}Which one are you?</p>
     <div class="tp-w">${free.map(x => `<button class="btn" data-act="tpJoin" data-id="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div>
     ${p.closed ? "" : `<label class="f">${free.length ? "Not on the list? Add your name" : "Your name"}<input id="tp-jn" maxlength="40" autocomplete="given-name"></label><button class="btn${free.length ? "" : " primary"}" data-act="tpJoin" style="min-height:46px">Join with this name</button>`}
-    <p class="muted small" style="margin-top:26px">${tpGuest() ? `No account needed. You'll see this trip's expenses and nothing else. You can create your own account from inside the trip. <button class="lnk" data-act="tpSignin">I have a Phoenix account</button><br>Your name and what you add are kept for the people in this trip. <button class="lnk" data-act="acLegal" data-v="privacy">Privacy notice</button>` : "It joins your account. The others see your name and this trip's expenses, never your budget."}</p></section>`;
+    <p class="muted small" style="margin-top:26px">${tpGuest() ? `No account needed. You'll see this trip's expenses and nothing else. You can ask for your own account from inside the trip. <button class="lnk" data-act="tpSignin">I have a Phoenix account</button><br>Your name and what you add are kept for the people in this trip. <button class="lnk" data-act="acLegal" data-v="privacy">Privacy notice</button>` : "It joins your account. The others see your name and this trip's expenses, never your budget."}</p></section>`;
 }
 V26.tpSignin = () => { try { sessionStorage.setItem(TP_PEND, TP.link); } catch (_) {} TP.link = TP.peek = null; document.documentElement.classList.remove("tp-guest"); S.mode = "auth"; location.hash = "signin"; render(); };
 V26.tpJoin = async (id, v, e, el) => {
@@ -643,4 +644,4 @@ async function tpDemo(fn, a){
   if (fn === "pw_trip_hide") t.hidden = a.p_hide;
 }
 
-window.Trips = { takes: tpTakes, render: tpRender, guest: tpGuestStart, fromTx: tpFromTx, pending: tpPend, invite: tpInvite };
+window.Trips = { takes: tpTakes, render: tpRender, guest: tpGuestStart, fromTx: tpFromTx, pending: tpPend, invite: tpInvite, keep: o => tpKeep(TP_ASK, o) };

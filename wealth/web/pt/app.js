@@ -2269,7 +2269,7 @@ const agoTxt = d => { if (!d) return "nunca entrou"; const n = daysBetween(d.sli
 V26.adOpen = async () => {
   let D; try { D = await rpc("pw_admin_people", {}); } catch (e){ toast(rpcMsg(e)); return; }
   S.adminWaiting = D.requests.length; S.adPeople = D.people;
-  openSheet(`<h2>Quem pode usar o Phoenix</h2><p class="muted" style="margin-top:-6px">Uma conta precisa do seu sim: aqui, ao compartilhar um orçamento, ou por estar em uma viagem criada por você. Você vê quem são, nunca o dinheiro delas.</p>
+  openSheet(`<h2>Quem pode usar o Phoenix</h2><p class="muted" style="margin-top:-6px">Só estas pessoas podem entrar. Todas as outras precisam primeiro do seu sim, aqui ou ao compartilhar um orçamento, e depois do link pessoal que você envia. Você vê quem são, nunca o dinheiro delas.</p>
     ${D.requests.length ? `<h3>Pedindo para entrar</h3>${D.requests.map(q => `<div class="td"><p><b>${esc(q.name || q.email)}</b><br><span class="muted small">${esc(q.email)}, ${esc(dateLabel(q.at.slice(0, 10)))}${q.via ? `, convite para um plano por ${esc(q.via)}` : ""}</span>${q.note ? `<br>“${esc(viaTxt(q.note))}”` : ""}</p><div class="row" style="gap:8px"><button class="btn sm primary" data-act="adSet" data-v="approve" data-id="${esc(q.email)}">Liberar</button><button class="btn sm" data-act="adSet" data-v="decline" data-id="${esc(q.email)}">Recusar</button></div></div>`).join("")}` : ""}
     <h3 style="margin-top:16px">Liberar alguém</h3><div class="row" style="gap:8px;flex-wrap:wrap"><input id="ad-e" class="fld" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px"><button class="btn primary" data-act="adInvite">Liberar</button></div>
     <h3 style="margin-top:20px">Pessoas</h3><div class="list">${D.people.map(p => `<div class="li ad-p"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span>${p.name ? `<span class="s">${esc(p.email)}</span>` : ""}<span class="s">${p.joined ? agoTxt(p.seen) + adUse(p) : "ainda não criou a conta"}</span>${p.via ? `<span class="s">via ${esc(viaTxt(p.via))}</span>` : ""}</span>${p.admin ? `<span class="muted small">Administrador</span>` : `<span class="ad-b">${p.joined ? `<button class="btn sm" data-act="adSpace" data-id="${esc(p.email)}" data-v="${p.space || ""}">Espaço</button>${p.codes ? `<button class="btn sm" data-act="adCodes" data-id="${esc(p.email)}">Redefinir códigos</button>` : ""}<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Bloquear</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}" data-v="${esc(p.code || "")}">Enviar link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Desfazer</button>`}</span>`}</div>`).join("")}</div>
@@ -2651,26 +2651,28 @@ async function doAuth(kind){
       try { await supaLoad(); if (flushing) await flushing; } catch(e){ S.authBusy = false; S.mode = "auth"; if (e.net) S.authMsg = e.message; render(); return; }
       S.mode = "cloud"; render(); acAsk(); if (!dirty.size) toast("Você entrou · tudo está salvo"); return;
     }
+    if (kind === "ask" && T){                                                     // from a trip: no account without Gabriel's yes
+      const r = await Trips.invite(T, email); S.authBusy = false;
+      if (r.state === "have"){ S.authUp = false; S.authNote = `Esse e-mail já tem conta. Entre e “${T.title}” vai para ela.`; }
+      else if (r.state === "asked"){ S.authAsked = email; Trips.keep({ ...T, email: email.toLowerCase() }); }
+      else { S.authMsg = "Esse e-mail já tem um convite. Abra o link pessoal que enviaram para você."; Trips.keep({ ...T, email: email.toLowerCase() }); }
+      render(); return;
+    }
     if (kind === "signup"){
       S.authOk = agreed; if (!agreed) throw new Error("Marque a caixa para aceitar os termos primeiro.");
       const bad = await pwProblem(pw, email); if (bad) throw new Error(bad);
-      let inv = S.invite || "";
-      if (!inv && T){ const r = await Trips.invite(T, email);
-        if (r.state === "have"){ S.authUp = false; S.authNote = `Esse e-mail já tem conta. Entre e “${T.title}” vai para ela.`; S.authBusy = false; render(); return; }
-        if (r.state === "asked"){ S.authAsked = email; S.authBusy = false; render(); return; }
-        if (r.state !== "go") throw new Error("Esse e-mail já tem um convite próprio. Abra o link que foi enviado, ou use outro e-mail.");
-        inv = r.code; }
-      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: inv } });
+      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: S.invite || "" } });
       S.termsOk = true;
-      if (j.access_token){ acceptSession(j); S.invite = ""; if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "loading"; S.userName = nm || email.split("@")[0]; render(); if (nm) await rpc("pw_set_name", { p_name: nm }).catch(() => {}); await supaLoad(); S.mode = "cloud"; render(); acAsk(); return; }
+      if (j.access_token){ acceptSession(j); S.invite = ""; S.askedIn = !!T && T.email === email.toLowerCase(); if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "loading"; S.userName = nm || email.split("@")[0]; render(); if (nm) await rpc("pw_set_name", { p_name: nm }).catch(() => {}); await supaLoad(); S.mode = "cloud"; render(); acAsk(); return; }
       S.authNote = `Confira ${email} e confirme seu endereço, depois entre aqui.`;
     }
     if (kind === "link"){ await supaAuth("otp?redirect_to=" + encodeURIComponent(back), { email, create_user: true }); S.authNote = `Enviamos um link de acesso para ${email}. Abra neste aparelho.`; }
     if (kind === "reset"){ await supaAuth("recover?redirect_to=" + encodeURIComponent(back), { email }); S.authNote = `Se ${email} tem uma conta, um link para trocar a senha está a caminho.`; }
-  } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "O e-mail e a senha não conferem."
+  } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "O e-mail e a senha não conferem. Ainda não tem conta? Você precisa do link pessoal que o Gabriel envia."
+    : /banned/i.test(e.message) ? "Esta conta não pode abrir o Phoenix. Peça ao Gabriel para liberar você."
     : /rate limit/i.test(e.message) ? "Muitos e-mails de acesso foram enviados na última hora. Espere um pouco e tente de novo; se você já tem conta, entre com sua senha."
     : /invite_code/i.test(e.message) || kind === "signup" && /database error/i.test(e.message) ? "É preciso o link que o Gabriel enviou e o e-mail que ele liberou. Abra o link de novo, ou peça um novo a ele."
-    : /database error saving new user|signups_closed/i.test(e.message) ? "O Phoenix está em beta e, por enquanto, só com convite. Se você já tem conta, entre com sua senha."
+    : /database error saving new user|signups_closed/i.test(e.message) ? "Ainda não há conta com este e-mail. Para criar uma, abra o link pessoal que o Gabriel enviou, ou peça a ele."
     : /not authorized/i.test(e.message) ? "Ainda não dá para enviar e-mails para este endereço. Use sua senha, ou peça ao Gabriel."
     : /not confirmed/i.test(e.message) ? "Confirme seu e-mail primeiro: abra o link que enviamos, depois entre aqui."
     : /already registered/i.test(e.message) ? "Esse e-mail já tem conta. Entre com sua senha, ou use “Esqueci a senha”."
@@ -3005,10 +3007,10 @@ function auBg(gone){
 function authIsUp(){ return S.needCode && session ? false : S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
   if (authIntro()) return "";          // landing.js opens the page
-  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T;
+  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T, ask = up && T && !S.invite;
   const known = authKnown();
-  const h = code ? "Mais um passo" : up ? "Crie sua conta" : known || T ? "Olá de novo" : "Entrar";
-  const sub = code ? "A senha está certa. Agora o código do seu celular." : T ? (up ? `“${esc(T.title)}” vai para ela, e você ganha um orçamento próprio que só você vê.` : `“${esc(T.title)}” vai para a sua conta quando você entrar.`) : up ? S.invite ? "Use o e-mail que o Gabriel liberou e escolha uma senha." : "É preciso um link pessoal." : known ? "Seu plano só abre para você e para quem faz parte dele." : `O Phoenix está em beta. ${more ? "Primeira vez aqui? Role para ver o que ele faz." : "É um orçamento para você e para quem mora com você."}`;
+  const h = code ? "Mais um passo" : ask ? "Pedir uma conta" : up ? "Crie sua conta" : known || T ? "Olá de novo" : "Entrar";
+  const sub = code ? "A senha está certa. Agora o código do seu celular." : ask ? `O Gabriel libera uma pessoa de cada vez. Quando ele disser sim, envia um link pessoal, e “${esc(T.title)}” vai para a sua conta.` : T ? (up ? `“${esc(T.title)}” vai para ela, e você ganha um orçamento próprio que só você vê.` : `“${esc(T.title)}” vai para a sua conta quando você entrar.`) : up ? S.invite ? "Use o e-mail que o Gabriel liberou e escolha uma senha." : "É preciso um link pessoal." : known ? "Seu plano só abre para você e para quem faz parte dele." : `O Phoenix está em beta. ${more ? "Primeira vez aqui? Role para ver o que ele faz." : "É um orçamento para você e para quem mora com você."}`;
   return `<section class="welcome au">
     <div class="au-t"><div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix</div>
     ${T ? `<button type="button" class="au-back" data-act="tpBack">‹ Voltar para ${esc(T.title)}</button>` : ""}<h1>${h}</h1>
@@ -3017,13 +3019,13 @@ function authView(){
       ${more ? `<div class="actions au-ask" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="authHome" data-v="ask">Entrar na beta</button></div>` : ""}<p class="au-sw">Já tem conta? <button class="lnk" data-act="authUp" data-v="">Entrar</button></p></div>` : `<div class="panel">
       ${S.authNote ? `<div class="banner gold" role="status">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" role="alert" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
-      ${up && T ? `<label class="f">Seu nome<input id="au-name" autocomplete="name" maxlength="40" value="${esc(S.authName ?? T.name)}"></label>` : ""}
+      ${up && T && !ask ? `<label class="f">Seu nome<input id="au-name" autocomplete="name" maxlength="40" value="${esc(S.authName ?? T.name)}"></label>` : ""}
       <label class="f">E-mail<input id="au-email" type="email" autocomplete="email" inputmode="email" value="${esc(S.authEmail || "")}" placeholder="nome@example.com"></label>
-      <label class="f">Senha<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "Pelo menos 10 caracteres" : ""}"></label>
-      ${up ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>Tenho 18 anos ou mais e aceito os <button type="button" class="lnk" data-act="acLegal" data-v="terms">termos de uso</button>. O <button type="button" class="lnk" data-act="acLegal" data-v="privacy">aviso de privacidade</button> diz o que é guardado sobre mim.</span></label>` : ""}
-      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "Um momento…" : up ? "Criar conta" : "Entrar"}</button></div>
+      ${ask ? "" : `<label class="f">Senha<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "Pelo menos 10 caracteres" : ""}"></label>`}
+      ${up && !ask ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>Tenho 18 anos ou mais e aceito os <button type="button" class="lnk" data-act="acLegal" data-v="terms">termos de uso</button>. O <button type="button" class="lnk" data-act="acLegal" data-v="privacy">aviso de privacidade</button> diz o que é guardado sobre mim.</span></label>` : ""}
+      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${ask ? "ask" : up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "Um momento…" : ask ? "Pedir ao Gabriel" : up ? "Criar conta" : "Entrar"}</button></div>
       ${up ? "" : `<div class="authlinks"><button data-act="auth" data-v="link" ${busy}>Receber um link por e-mail</button><button data-act="auth" data-v="reset" ${busy}>Esqueci a senha</button></div>`}
-      ${up || T || S.invite ? `<p class="au-sw">${up ? "Já tem conta?" : "Primeira vez aqui?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Entrar" : "Crie sua conta"}</button></p>` : ""}
+      ${up || T || S.invite ? `<p class="au-sw">${up ? "Já tem conta?" : "Primeira vez aqui?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Entrar" : T && !S.invite ? "Pedir uma conta" : "Crie sua conta"}</button></p>` : ""}
     </div>`}
     ${more ? `<button type="button" class="au-cue" data-act="authHome">O que o Phoenix faz<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>` : ""}
   </section>`;
@@ -3604,7 +3606,7 @@ V26.lang = (id, v) => setLang(v);
 function pageTexts(){
   $(".pxprof").insertAdjacentHTML("beforebegin", langMenu());
   if (LANG === "en") return;
-  for (const [q, at, t] of [["#pxnav .pxbrand", "aria-label", "Phoenix, visão geral"], ["#bdBtn", "aria-label", "Seus orçamentos e viagens"], ["#gsUp", "", "Criar conta"], ["#fab", "", "+ Transação"], ["#pxNm", "", "Perfil"], ["#saveBtn", "", "Salvo"], ["#hdBtn", "aria-label", "Ocultar valores"], ["#app > .empty p", "", "Carregando seu orçamento…"], [".thsw", "aria-label", "Tema"], ["#thLight", "", "Claro"], ["#thDark", "", "Escuro"], [".thbtn", "aria-label", "Alternar claro e escuro"], ["#qsBtn", "aria-label", "Buscar (⌘K)"], ["#qsBtn", "title", "Buscar · ⌘K ou /"], [".pxprof", "aria-label", "Perfil e ajustes"]]){
+  for (const [q, at, t] of [["#pxnav .pxbrand", "aria-label", "Phoenix, visão geral"], ["#bdBtn", "aria-label", "Seus orçamentos e viagens"], ["#gsUp", "", "Pedir conta"], ["#fab", "", "+ Transação"], ["#pxNm", "", "Perfil"], ["#saveBtn", "", "Salvo"], ["#hdBtn", "aria-label", "Ocultar valores"], ["#app > .empty p", "", "Carregando seu orçamento…"], [".thsw", "aria-label", "Tema"], ["#thLight", "", "Claro"], ["#thDark", "", "Escuro"], [".thbtn", "aria-label", "Alternar claro e escuro"], ["#qsBtn", "aria-label", "Buscar (⌘K)"], ["#qsBtn", "title", "Buscar · ⌘K ou /"], [".pxprof", "aria-label", "Perfil e ajustes"]]){
     const e = $(q); if (e) at ? e.setAttribute(at, t) : e.textContent = t; }
   document.title = "Phoenix"; const d = document.querySelector('meta[name="description"]'); if (d) d.content = "Um app de orçamento para você e para quem mora com você. Veja se está tudo certo até o próximo salário, planeje o que recebe e divida viagens com amigos. Grátis durante a beta.";
 }

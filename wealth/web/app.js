@@ -2269,7 +2269,7 @@ const agoTxt = d => { if (!d) return "never signed in"; const n = daysBetween(d.
 V26.adOpen = async () => {
   let D; try { D = await rpc("pw_admin_people", {}); } catch (e){ toast(rpcMsg(e)); return; }
   S.adminWaiting = D.requests.length; S.adPeople = D.people;
-  openSheet(`<h2>Who can use Phoenix</h2><p class="muted" style="margin-top:-6px">An account needs your yes: here, by sharing a budget, or by being in a trip you made. You see who they are, never their money.</p>
+  openSheet(`<h2>Who can use Phoenix</h2><p class="muted" style="margin-top:-6px">Only these people can sign in. Everyone else needs your yes first, here or by sharing a budget, and then the personal link you send them. You see who they are, never their money.</p>
     ${D.requests.length ? `<h3>Asking to join</h3>${D.requests.map(q => `<div class="td"><p><b>${esc(q.name || q.email)}</b><br><span class="muted small">${esc(q.email)}, ${esc(dateLabel(q.at.slice(0, 10)))}${q.via ? `, added to a plan by ${esc(q.via)}` : ""}</span>${q.note ? `<br>“${esc(viaTxt(q.note))}”` : ""}</p><div class="row" style="gap:8px"><button class="btn sm primary" data-act="adSet" data-v="approve" data-id="${esc(q.email)}">Let them in</button><button class="btn sm" data-act="adSet" data-v="decline" data-id="${esc(q.email)}">Decline</button></div></div>`).join("")}` : ""}
     <h3 style="margin-top:16px">Let someone in</h3><div class="row" style="gap:8px;flex-wrap:wrap"><input id="ad-e" class="fld" type="email" inputmode="email" autocomplete="off" placeholder="their@email.com" style="flex:1;min-width:180px"><button class="btn primary" data-act="adInvite">Let them in</button></div>
     <h3 style="margin-top:20px">People</h3><div class="list">${D.people.map(p => `<div class="li ad-p"><span class="fd-av" aria-hidden="true">${esc((p.name || p.email)[0].toUpperCase())}</span><span class="grow1"><span class="t">${esc(p.name || p.email)}</span>${p.name ? `<span class="s">${esc(p.email)}</span>` : ""}<span class="s">${p.joined ? agoTxt(p.seen) + adUse(p) : "hasn't signed up yet"}</span>${p.via ? `<span class="s">came through ${esc(viaTxt(p.via))}</span>` : ""}</span>${p.admin ? `<span class="muted small">Admin</span>` : `<span class="ad-b">${p.joined ? `<button class="btn sm" data-act="adSpace" data-id="${esc(p.email)}" data-v="${p.space || ""}">Space</button>${p.codes ? `<button class="btn sm" data-act="adCodes" data-id="${esc(p.email)}">Reset codes</button>` : ""}<button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Block</button>` : `<button class="btn sm" data-act="adLink" data-id="${esc(p.email)}" data-v="${esc(p.code || "")}">Send link</button><button class="btn sm ghost" data-act="adSet" data-v="remove" data-id="${esc(p.email)}">Undo</button>`}</span>`}</div>`).join("")}</div>
@@ -2651,26 +2651,28 @@ async function doAuth(kind){
       try { await supaLoad(); if (flushing) await flushing; } catch(e){ S.authBusy = false; S.mode = "auth"; if (e.net) S.authMsg = e.message; render(); return; }
       S.mode = "cloud"; render(); acAsk(); if (!dirty.size) toast("Signed in · everything is saved"); return;
     }
+    if (kind === "ask" && T){                                                     // from a trip: no account without Gabriel's yes
+      const r = await Trips.invite(T, email); S.authBusy = false;
+      if (r.state === "have"){ S.authUp = false; S.authNote = `That e-mail already has an account. Sign in and “${T.title}” moves into it.`; }
+      else if (r.state === "asked"){ S.authAsked = email; Trips.keep({ ...T, email: email.toLowerCase() }); }
+      else { S.authMsg = "That e-mail already has an invitation. Open the personal link that was sent to you."; Trips.keep({ ...T, email: email.toLowerCase() }); }
+      render(); return;
+    }
     if (kind === "signup"){
       S.authOk = agreed; if (!agreed) throw new Error("Tick the box to agree to the terms first.");
       const bad = await pwProblem(pw, email); if (bad) throw new Error(bad);
-      let inv = S.invite || "";
-      if (!inv && T){ const r = await Trips.invite(T, email);
-        if (r.state === "have"){ S.authUp = false; S.authNote = `That e-mail already has an account. Sign in and “${T.title}” moves into it.`; S.authBusy = false; render(); return; }
-        if (r.state === "asked"){ S.authAsked = email; S.authBusy = false; render(); return; }
-        if (r.state !== "go") throw new Error("That e-mail already has an invitation of its own. Open the link that was sent to you, or use another e-mail.");
-        inv = r.code; }
-      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: inv } });
+      const j = await supaAuth("signup?redirect_to=" + encodeURIComponent(back), { email, password: pw, data: { invite: S.invite || "" } });
       S.termsOk = true;
-      if (j.access_token){ acceptSession(j); S.invite = ""; if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "loading"; S.userName = nm || email.split("@")[0]; render(); if (nm) await rpc("pw_set_name", { p_name: nm }).catch(() => {}); await supaLoad(); S.mode = "cloud"; render(); acAsk(); return; }
+      if (j.access_token){ acceptSession(j); S.invite = ""; S.askedIn = !!T && T.email === email.toLowerCase(); if (/^#join/.test(location.hash)) history.replaceState(null, "", location.pathname + "#overview"); S.authBusy = false; S.mode = "loading"; S.userName = nm || email.split("@")[0]; render(); if (nm) await rpc("pw_set_name", { p_name: nm }).catch(() => {}); await supaLoad(); S.mode = "cloud"; render(); acAsk(); return; }
       S.authNote = `Check ${email} and confirm your address, then sign in here.`;
     }
     if (kind === "link"){ await supaAuth("otp?redirect_to=" + encodeURIComponent(back), { email, create_user: true }); S.authNote = `We sent a sign-in link to ${email}. Open it on this device.`; }
     if (kind === "reset"){ await supaAuth("recover?redirect_to=" + encodeURIComponent(back), { email }); S.authNote = `If ${email} has an account, a reset link is on its way.`; }
-  } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "That e-mail and password don't match."
+  } catch (e){ S.authMsg = /invalid login/i.test(e.message) ? "That e-mail and password don't match. No account yet? You need the personal link Gabriel sends you."
+    : /banned/i.test(e.message) ? "This account can't open Phoenix. Ask Gabriel to let you in."
     : /rate limit/i.test(e.message) ? "Too many sign-in e-mails were sent in the last hour. Please wait a little and try again — if you already have an account, sign in with your password instead."
     : /invite_code/i.test(e.message) || kind === "signup" && /database error/i.test(e.message) ? "This needs the link Gabriel sent you, and the e-mail he let in. Open the link again, or ask him for a new one."
-    : /database error saving new user|signups_closed/i.test(e.message) ? "Phoenix is in beta and invite-only for now. If you already have an account, sign in with your password."
+    : /database error saving new user|signups_closed/i.test(e.message) ? "There's no account with this e-mail yet. To create one, open the personal link Gabriel sent you, or ask him for it."
     : /not authorized/i.test(e.message) ? "E-mails can't be sent to this address yet. Use your password, or ask Gabriel."
     : /not confirmed/i.test(e.message) ? "Confirm your e-mail first: open the link we sent you, then sign in here."
     : /already registered/i.test(e.message) ? "That e-mail already has an account. Sign in with your password, or use “Forgot password”."
@@ -3005,10 +3007,10 @@ function auBg(gone){
 function authIsUp(){ return S.needCode && session ? false : S.authUp ?? /^#join/.test(location.hash); }
 function authView(){
   if (authIntro()) return "";          // landing.js opens the page
-  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T;
+  const busy = S.authBusy ? "disabled" : "", up = authIsUp(), code = S.needCode && !!session, more = wantLanding(), T = !code && window.Trips ? Trips.pending() : null, form = !up || S.invite || T, ask = up && T && !S.invite;
   const known = authKnown();
-  const h = code ? "One more step" : up ? "Create your account" : known || T ? "Welcome back" : "Sign in";
-  const sub = code ? "Your password is right. Now the code from your phone." : T ? (up ? `“${esc(T.title)}” moves into it, and you get a budget of your own that only you see.` : `“${esc(T.title)}” moves into your account when you sign in.`) : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link." : known ? "Your plan opens only for you and the people in it." : `Phoenix is in beta. ${more ? "New here? Scroll down to see what it does." : "It's a budget for you and the people you live with."}`;
+  const h = code ? "One more step" : ask ? "Ask for an account" : up ? "Create your account" : known || T ? "Welcome back" : "Sign in";
+  const sub = code ? "Your password is right. Now the code from your phone." : ask ? `Gabriel lets people in one by one. When he says yes, he sends you a personal link, and “${esc(T.title)}” moves into your account.` : T ? (up ? `“${esc(T.title)}” moves into it, and you get a budget of your own that only you see.` : `“${esc(T.title)}” moves into your account when you sign in.`) : up ? S.invite ? "Use the e-mail Gabriel let in, and choose a password." : "It takes a personal link." : known ? "Your plan opens only for you and the people in it." : `Phoenix is in beta. ${more ? "New here? Scroll down to see what it does." : "It's a budget for you and the people you live with."}`;
   return `<section class="welcome au">
     <div class="au-t"><div class="mark"><svg viewBox="0 0 89 69" aria-hidden="true">${document.querySelector(".pxbrand svg").innerHTML}</svg>Phoenix</div>
     ${T ? `<button type="button" class="au-back" data-act="tpBack">‹ Back to ${esc(T.title)}</button>` : ""}<h1>${h}</h1>
@@ -3017,13 +3019,13 @@ function authView(){
       ${more ? `<div class="actions au-ask" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="authHome" data-v="ask">Join the beta</button></div>` : ""}<p class="au-sw">Already have an account? <button class="lnk" data-act="authUp" data-v="">Sign in</button></p></div>` : `<div class="panel">
       ${S.authNote ? `<div class="banner gold" role="status">${esc(S.authNote)}</div>` : ""}
       ${S.authMsg ? `<div class="banner" role="alert" style="background:var(--redBg);border-color:transparent">${esc(S.authMsg)}</div>` : ""}
-      ${up && T ? `<label class="f">Your name<input id="au-name" autocomplete="name" maxlength="40" value="${esc(S.authName ?? T.name)}"></label>` : ""}
+      ${up && T && !ask ? `<label class="f">Your name<input id="au-name" autocomplete="name" maxlength="40" value="${esc(S.authName ?? T.name)}"></label>` : ""}
       <label class="f">E-mail<input id="au-email" type="email" autocomplete="email" inputmode="email" value="${esc(S.authEmail || "")}" placeholder="you@example.com"></label>
-      <label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 10 characters" : ""}"></label>
-      ${up ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>I'm 18 or older and I agree to the <button type="button" class="lnk" data-act="acLegal" data-v="terms">terms of use</button>. The <button type="button" class="lnk" data-act="acLegal" data-v="privacy">privacy notice</button> says what is kept about me.</span></label>` : ""}
-      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : up ? "Create account" : "Sign in"}</button></div>
+      ${ask ? "" : `<label class="f">Password<input id="au-pw" type="password" autocomplete="${up ? "new-password" : "current-password"}" placeholder="${up ? "At least 10 characters" : ""}"></label>`}
+      ${up && !ask ? `<label class="ac-ok"><input type="checkbox" id="au-ok" ${S.authOk ? "checked" : ""}><span>I'm 18 or older and I agree to the <button type="button" class="lnk" data-act="acLegal" data-v="terms">terms of use</button>. The <button type="button" class="lnk" data-act="acLegal" data-v="privacy">privacy notice</button> says what is kept about me.</span></label>` : ""}
+      <div class="actions" style="justify-content:stretch"><button class="btn primary" style="flex:1;min-height:48px" data-act="auth" data-v="${ask ? "ask" : up ? "signup" : "signin"}" ${busy}>${S.authBusy ? "One moment…" : ask ? "Ask Gabriel" : up ? "Create account" : "Sign in"}</button></div>
       ${up ? "" : `<div class="authlinks"><button data-act="auth" data-v="link" ${busy}>E-mail me a sign-in link</button><button data-act="auth" data-v="reset" ${busy}>Forgot password</button></div>`}
-      ${up || T || S.invite ? `<p class="au-sw">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : "Create your account"}</button></p>` : ""}
+      ${up || T || S.invite ? `<p class="au-sw">${up ? "Already have an account?" : "First time here?"} <button class="lnk" data-act="authUp" data-v="${up ? "" : "1"}">${up ? "Sign in" : T && !S.invite ? "Ask for an account" : "Create your account"}</button></p>` : ""}
     </div>`}
     ${more ? `<button type="button" class="au-cue" data-act="authHome">What Phoenix does<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 7 7l5.5-5.5"/></svg></button>` : ""}
   </section>`;
@@ -3604,7 +3606,7 @@ V26.lang = (id, v) => setLang(v);
 function pageTexts(){
   $(".pxprof").insertAdjacentHTML("beforebegin", langMenu());
   if (LANG === "en") return;
-  for (const [q, at, t] of [["#pxnav .pxbrand", "aria-label", "Phoenix, overview"], ["#bdBtn", "aria-label", "Your budgets and trips"], ["#gsUp", "", "Create account"], ["#fab", "", "+ Transaction"], ["#pxNm", "", "Profile"], ["#saveBtn", "", "Saved"], ["#hdBtn", "aria-label", "Hide amounts"], ["#app > .empty p", "", "Loading your budget…"], [".thsw", "aria-label", "Theme"], ["#thLight", "", "Light"], ["#thDark", "", "Dark"], [".thbtn", "aria-label", "Switch light or dark"], ["#qsBtn", "aria-label", "Search (⌘K)"], ["#qsBtn", "title", "Search · ⌘K or /"], [".pxprof", "aria-label", "Profile and settings"]]){
+  for (const [q, at, t] of [["#pxnav .pxbrand", "aria-label", "Phoenix, overview"], ["#bdBtn", "aria-label", "Your budgets and trips"], ["#gsUp", "", "Get an account"], ["#fab", "", "+ Transaction"], ["#pxNm", "", "Profile"], ["#saveBtn", "", "Saved"], ["#hdBtn", "aria-label", "Hide amounts"], ["#app > .empty p", "", "Loading your budget…"], [".thsw", "aria-label", "Theme"], ["#thLight", "", "Light"], ["#thDark", "", "Dark"], [".thbtn", "aria-label", "Switch light or dark"], ["#qsBtn", "aria-label", "Search (⌘K)"], ["#qsBtn", "title", "Search · ⌘K or /"], [".pxprof", "aria-label", "Profile and settings"]]){
     const e = $(q); if (e) at ? e.setAttribute(at, t) : e.textContent = t; }
   document.title = "Phoenix"; const d = document.querySelector('meta[name="description"]'); if (d) d.content = "A budgeting app for you and the people you live with. See if you’re fine until payday, plan your pay and split trips with friends. Free while it’s in beta.";
 }
