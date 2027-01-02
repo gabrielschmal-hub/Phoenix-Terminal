@@ -664,9 +664,9 @@ function recentCombos(){
 }
 function recentCats(){
   const since = addDays(today(), -90), n = {};
-  for (const t of allTx()) if (t.date >= since && t.cat && cat(t.cat) && !cat(t.cat).ccAccount && t.amount < 0) n[t.cat] = (n[t.cat] || 0) + 1;
+  for (const t of allTx()) if (t.date >= since && t.cat && cat(t.cat) && !cat(t.cat).ccAccount && !cat(t.cat).owed && t.amount < 0) n[t.cat] = (n[t.cat] || 0) + 1;
   const top = Object.entries(n).sort((a, b) => b[1] - a[1]).map(x => x[0]);
-  for (const c of cats()) if (top.length < 8 && !c.ccAccount && !c.hidden && !top.includes(c.id)) top.push(c.id);
+  for (const c of cats()) if (top.length < 8 && !c.ccAccount && !c.owed && !c.hidden && !top.includes(c.id)) top.push(c.id);
   return top.slice(0, 8);
 }
 function lastAccount(){ let a = null; try { a = localStorage.getItem("phoenix.wealth.lastAcc"); } catch(_) {} return acct(a) && !acct(a).closed ? a : (accts().find(x => x.onBudget && !x.closed) || accts()[0] || {}).id; }
@@ -690,20 +690,16 @@ function twinOf(amount, payee, date, ex){
   return allTx().find(t => t.sched && t.id !== ex && Math.abs(daysBetween(t.date, date)) <= 6 && (t.amount === amount || (n && normPayee(t.payee) === n && Math.abs(t.amount - amount) <= Math.abs(amount) * .25))) || null;
 }
 const twinHtml = t => `<div class="banner qa-tw"><span><b>${esc(t.payee)} já está lá.</b> Seu pagamento agendado adicionou ${money(Math.abs(t.amount))} em ${esc(dShort(t.date))}.</span></div>`;
-const QV = () => (window.PX_TRY && PX_TRY.qa) || 2;                    // which of the three pages
 function openQuickAdd(){
-  QA = { digits: "", kind: "out", payee: "", cat: null, account: lastAccount(), date: today(), paidBy: null, step: 1, rc: recentCats(), cb: recentCombos() };
-  const V = QV(), open = accts().filter(a => !a.closed);
+  QA = { digits: "", kind: "out", payee: "", cat: null, account: lastAccount(), date: today(), paidBy: null, rc: recentCats(), cb: recentCombos() };
+  const open = accts().filter(a => !a.closed);
   const kind = `<div class="seg qa-kind" role="group" aria-label="Dinheiro que sai ou entra"><button data-act="qaKind" data-v="out" aria-pressed="true">Gasto</button><button data-act="qaKind" data-v="in" aria-pressed="false">Recebido</button></div>`, more = `<button class="btn ghost sm" data-act="qaMore">Mais opções</button>`;
   const amt = `<div class="qa-amt" id="qa-amt" aria-live="polite">${money(0)}</div>`, pad = padHtml("qaKey"), left = `<div class="qa-left" id="qa-left" aria-live="polite"></div>`, save = `<button class="btn primary qa-save" id="qa-go" data-act="qaSave">Salvar</button>`;
   const payee = `<input id="qa-payee" class="qa-payee" placeholder="Onde? (favorecido)" aria-label="Onde? (favorecido)" autocomplete="off" list="qa-payees"><datalist id="qa-payees">${Object.values(payeeMemory()).sort((a, b) => b.n - a.n).slice(0, 80).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>`;
   const row = `<div class="qa-row"><select id="qa-acc" aria-label="Conta">${open.map(a => `<option value="${a.id}" ${a.id === QA.account ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
       <input id="qa-date" type="date" value="${QA.date}" aria-label="Data">${splitOn() ? `<select id="qa-paid" aria-label="Pago por">${S.members.map(m => `<option value="${esc(m.user_id)}" ${m.user_id === myUid() ? "selected" : ""}>Pago por ${esc(m.name)}</option>`).join("")}</select>` : ""}</div>`;
   const combos = `<div class="qa-combos" id="qa-combos"></div>`, top = `<div class="qa-top">${kind}${more}</div>`;
-  openSheet(V === 1 ? `<div class="qa qa1">${top}${amt}${left}${combos}${payee}<div class="qa-cats" id="qa-cats"></div>${row}${pad}${save}</div>`
-    : V === 2 ? `<div class="qa qa2">${top}${amt}${payee}<div class="qt-g" id="qa-tiles"></div><div class="qa-mid">${left}${combos}</div>${row}${pad}${save}</div>`
-    : `<div class="qa qa3" data-step="1"><div class="q3-1">${top}${amt}${combos}${pad}<button class="btn primary qa-save" data-act="qaNext">Avançar: de qual categoria?</button></div>
-      <div class="q3-2"><div class="qa-top"><button class="btn ghost sm" data-act="qaBack">‹ Valor</button><b class="q3-a" id="qa-amt2"></b></div>${payee}${row}${left}<div id="qa-list"></div><button class="btn primary qa-save" id="qa-go" data-act="qaSave">Salvar</button></div></div>`, el => {
+  openSheet(`<div class="qa">${top}${amt}${payee}<div class="qt-g" id="qa-tiles"></div><div class="qa-mid">${left}${combos}</div>${row}${pad}${save}</div>`, el => {
     el.querySelector("#qa-payee").addEventListener("input", e => { QA.payee = e.target.value; const c = learnedCat(QA.payee); if (c && !QA.catTouched){ QA.cat = c === "rta" ? null : c; if (c === "rta") QA.kind = "in"; } qaPaint(); });
     el.querySelector("#qa-acc").addEventListener("change", e => { QA.account = e.target.value; qaPaint(); });
     el.querySelector("#qa-date").addEventListener("change", e => { QA.date = e.target.value || today(); qaPaint(); });
@@ -714,24 +710,15 @@ function qaCents(){ return padCents(QA.digits); }
 const qaNeeds = () => QA.kind === "out" && !!acct(QA.account)?.onBudget;
 function qaPaint(){
   const el = $("#qa-amt"); if (!el) return; const cents = qaCents(), txt = (QA.kind === "out" ? "−" : "+") + money(cents).replace("-", ""), need = qaNeeds(), rc = QA.rc;
-  el.textContent = txt; el.classList.toggle("qa-in", QA.kind === "in"); const a2 = $("#qa-amt2"); if (a2){ a2.textContent = txt; a2.classList.toggle("up", QA.kind === "in"); }
+  el.textContent = txt; el.classList.toggle("qa-in", QA.kind === "in");
   document.querySelectorAll('[data-act="qaKind"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === QA.kind));
   const note = QA.kind === "in" ? `<span class="qa-note">Entra no dinheiro a planejar</span>` : !need ? `<span class="qa-note">Esta conta não faz parte do seu orçamento, então não precisa de categoria</span>` : "";
-  const left = id => { const v = leftIn(id, QA.date); return v == null ? "" : `<small class="${leftCls(v)}">${money(v)}</small>`; };
-  const all = `<select class="qa-chip qa-all" data-qa="all" aria-label="Todas as categorias">${catOptions(rc.includes(QA.cat) ? "" : (QA.cat || ""), false, QA.date).replace("Escolha uma categoria", "Todas as categorias…")}</select>`;
-  const cs = $("#qa-cats"); if (cs) cs.innerHTML = note || rc.map(id => { const c = cat(id); return c ? `<button class="qa-chip qa-c2${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}">${emo(c, true)}<span>${esc(c.name)}${left(id)}</span></button>` : ""; }).join("") + all;
-  const ts = $("#qa-tiles"); if (ts){ const l = rc.slice(0, 5); if (QA.cat && !l.includes(QA.cat) && cat(QA.cat)) l[4] = QA.cat;
-    ts.innerHTML = note || l.map(id => { const c = cat(id), v = leftIn(id, QA.date), r = (LEFTS[mk(QA.date)] || {})[id], had = r ? r.available - Math.min(0, r.activity) : 0; return `<button class="qt${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}" aria-pressed="${QA.cat === id}"><span class="qt-n">${emo(c, true)}<b class="${leftCls(v)}">${moneyR(v)}</b></span><span class="qt-c">${esc(c.name)}</span><i class="bar" aria-hidden="true"><i style="width:${had > 0 ? Math.max(0, Math.min(100, v / had * 100)).toFixed(0) : 0}%"></i></i></button>`; }).join("") + `<label class="qt qt-all"><span class="qt-n"><b>${cats().filter(c => !c.hidden && !c.ccAccount).length} ›</b></span><span class="qt-c">Todas as categorias</span><select data-qa="all" aria-label="Todas as categorias">${catOptions(QA.cat || "", false, QA.date)}</select></label>`; }
-  const ls = $("#qa-list"); if (ls && QA.step === 2){ const li = id => { const c = cat(id), v = leftIn(id, QA.date); return v == null ? "" : `<button class="q3-r" data-act="qaPick" data-v="${id}">${emo(c, true)}<span class="grow1">${esc(c.name)}</span><span class="q3-v"><b class="${leftCls(v)}">${money(v)}</b><small>${v >= cents ? `depois ${money(v - cents)}` : `${money(cents - Math.max(0, v))} a mais`}</small></span></button>`; };
-    const first = [...new Set([QA.cat, ...rc.slice(0, 5)])].filter(x => x && cat(x)); ls.innerHTML = note || `<h3>As que você mais usa</h3>${first.map(li).join("")}${groups().filter(g => g.sys !== "cc").map(g => { const x = cats().filter(c => c.group === g.id && !c.hidden && !first.includes(c.id)).map(c => li(c.id)).join(""); return x ? `<h3>${esc(g.name)}</h3>${x}` : ""; }).join("")}`; }
-  const cb = QA.cb, cw = $("#qa-combos"); if (cw) cw.innerHTML = QA.kind === "out" && cb.length && !(QV() === 2 && (cents || QA.cat)) ? cb.map((o, i) => `<button class="qa-combo" data-act="qaCombo" data-v="${i}">${esc(o.payee || cat(o.cat)?.name || "")} · ${money(o.amount)}</button>`).join("") : "";
+  const l = rc.slice(0, 5); if (QA.cat && !l.includes(QA.cat) && cat(QA.cat)) l[4] = QA.cat;
+  $("#qa-tiles").innerHTML = note || l.map(id => { const c = cat(id), v = leftIn(id, QA.date), r = (LEFTS[mk(QA.date)] || {})[id], had = r ? r.available - Math.min(0, r.activity) : 0; return `<button class="qt${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}" aria-pressed="${QA.cat === id}"><span class="qt-n">${emo(c, true)}<b class="${leftCls(v)}">${moneyR(v)}</b></span><span class="qt-c">${esc(c.name)}</span><i class="bar" aria-hidden="true"><i style="width:${had > 0 ? Math.max(0, Math.min(100, v / had * 100)).toFixed(0) : 0}%"></i></i></button>`; }).join("") + `<label class="qt qt-all"><span class="qt-n"><b>${cats().filter(c => !c.hidden && !c.ccAccount).length} ›</b></span><span class="qt-c">Todas as categorias</span><select data-qa="all" aria-label="Todas as categorias">${catOptions(QA.cat || "", false, QA.date)}</select></label>`;
+  const cb = QA.cb, cw = $("#qa-combos"); if (cw) cw.innerHTML = QA.kind === "out" && cb.length && !cents && !QA.cat ? cb.map((o, i) => `<button class="qa-combo" data-act="qaCombo" data-v="${i}">${esc(o.payee || cat(o.cat)?.name || "")} · ${money(o.amount)}</button>`).join("") : "";
   const tw = twinOf(QA.kind === "out" ? -cents : cents, QA.payee, QA.date), L = $("#qa-left"), go2 = $("#qa-go");
-  if (L) L.innerHTML = tw ? twinHtml(tw) : need && V3off() ? QA.cat ? leftLine(QA.cat, cents, QA.date) : cents || QV() === 1 || !cb.length ? "Toque na categoria de onde sai" : "" : ""; if (go2){ go2.textContent = tw ? "Adicionar de novo" : "Salvar"; go2.hidden = QV() === 3 && !note; }
+  if (L) L.innerHTML = tw ? twinHtml(tw) : need ? QA.cat ? leftLine(QA.cat, cents, QA.date) : cents || !cb.length ? "Toque na categoria de onde sai" : "" : ""; if (go2){ go2.textContent = tw ? "Adicionar de novo" : "Salvar"; }
 }
-const V3off = () => QV() !== 3;
-V26.qaNext = () => { if (!qaCents()) return toast("Digite o valor"); QA.step = 2; $(".qa3").dataset.step = "2"; $(".sheet").scrollTop = 0; qaPaint(); };
-V26.qaBack = () => { QA.step = 1; $(".qa3").dataset.step = "1"; $(".sheet").scrollTop = 0; qaPaint(); };
-V26.qaPick = (id, v) => { QA.cat = v; QA.catTouched = true; qaSave(); };
 function qaSave(){
   const amt = qaCents(); if (!amt){ toast("Digite o valor"); return; }
   if (!QA.account){ toast("Adicione uma conta primeiro"); return; }
@@ -3091,7 +3078,7 @@ function budgetView(){
     if (S.editCats) html += `<div class="gtools">${g.sys ? `<span class="muted small">As categorias de pagamento do cartão são criadas para cada conta de cartão de crédito.</span>` : `<button class="btn sm" data-act="addCat" data-id="${g.id}">+ Categoria</button><button class="btn sm" data-act="renameGroup" data-id="${g.id}">Renomear</button><button class="btn sm" data-act="moveGroup" data-id="${g.id}" data-v="-1" aria-label="Mover grupo para cima">↑</button><button class="btn sm" data-act="moveGroup" data-id="${g.id}" data-v="1" aria-label="Mover grupo para baixo">↓</button><button class="btn sm danger" data-act="deleteGroup" data-id="${g.id}">Excluir</button>`}</div>`;
     if (!col) for (const c of cs){
       const r = B.rows[c.id], tl = targetLine(c, r);
-      const nb = BV() ? leftBar(c, r, tl) : null; if (nb) Object.assign(tl, nb); const barc = nb ? nb.col : tl.cls === "zero" ? "var(--faint)" : tl.cls === "pos" ? "var(--green)" : tl.cls === "warn" ? "var(--amber)" : "var(--red)";
+      const nb = leftBar(c, r, tl); if (nb) Object.assign(tl, nb); const barc = nb ? nb.col : tl.cls === "zero" ? "var(--faint)" : tl.cls === "pos" ? "var(--green)" : tl.cls === "warn" ? "var(--amber)" : "var(--red)";
       html += `<div class="crow" data-cid="${c.id}"${c.hidden ? ' style="opacity:.55"' : ""}>
         <div class="cname">${emo(c)}<div class="ctext"><button class="cn" data-act="catSheet" data-id="${c.id}"><span class="mobemo" aria-hidden="true">${iconStyle() === "line" ? `<svg class="ic-mob" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${lineIcon(c)}</svg>` : esc(catEmoji(c))} </span>${esc(c.name)}${c.hidden ? " (oculta)" : ""}</button>
           ${tl.pct !== null ? `<div class="bar"><i style="width:${(tl.pct*100).toFixed(0)}%;background:${barc}"></i></div>` : ""}
@@ -3280,7 +3267,7 @@ function compact(c){ return new Intl.NumberFormat(locale(), {notation:"compact",
 /* ---------------- sheets (modals) ---------------- */
 let sheetClose = null, LEFTS = {};
 /* pages with something to lose: pulled away by accident, they can come back */
-const SHEET_KEEP = ["saveTx", "qaSave", "qaNext", "scSave", "pySave", "tpSave", "blSave", "tpCreate"].map(a => `[data-act="${a}"]`).join(",");
+const SHEET_KEEP = ["saveTx", "qaSave", "scSave", "pySave", "tpSave", "blSave", "tpCreate"].map(a => `[data-act="${a}"]`).join(",");
 function openSheet(html, onMount, opts){
   const layer = $("#layer"); LEFTS = {}; document.querySelectorAll(".toast.do").forEach(x => x.remove());
   layer.innerHTML = `<div class="overlay" data-act="overlay"><div class="sheet${opts && opts.wide ? " wide" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
@@ -4086,7 +4073,6 @@ function targetLine(c, r){
 }
 /* The bar on a budget line. Green is money still there to spend: full when nothing is spent, empty when it's all gone. Money saved up for a goal is
    another colour, because that one should grow. */
-const BV = () => window.PX_TRY && PX_TRY.bar !== undefined ? PX_TRY.bar : 1;
 function leftBar(c, r, tl){
   if (c.owed) return null; if (c.ccAccount) return r.available < 0 ? null : { ...tl, col: tl.cls === "warn" ? "var(--amber)" : "var(--accent)" };   // money waiting to pay the card isn't there to spend
   const t = c.target, spent = Math.max(0, -r.activity), had = r.available + spent, more = `Faltam ${moneyR(r.need)}`;

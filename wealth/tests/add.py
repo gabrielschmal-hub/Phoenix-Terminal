@@ -16,9 +16,9 @@ FIX = r"""() => { const C = (id, name, emoji, target) => ({ id, group: 'g', name
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        async def new(lang="en", w=393, h=852, try_=None, touch=True, fix=True, opt=None):
+        async def new(lang="en", w=393, h=852, touch=True, fix=True, opt=None):
             c = await b.new_context(viewport={"width": w, "height": h}, has_touch=touch, is_mobile=touch, locale="en-GB", timezone_id="Europe/Rome", **(opt or {})); g = await c.new_page(); g.errs = []; g.on("pageerror", lambda e: g.errs.append(str(e)))
-            await g.clock.set_fixed_time(NOW); await g.add_init_script("localStorage.setItem('phoenix.wealth.closed.demo', '2026-12'); localStorage.setItem('phoenix.wealth.guide', '{\"no\":1}');" + (f"window.PX_TRY = {try_};" if try_ else ""))
+            await g.clock.set_fixed_time(NOW); await g.add_init_script("localStorage.setItem('phoenix.wealth.closed.demo', '2026-12'); localStorage.setItem('phoenix.wealth.guide', '{\"no\":1}');")
             await g.goto(f"http://localhost:8765/index.html?demo&lang={lang}#overview"); await g.wait_for_selector(".ov-now"); await g.wait_for_timeout(300)
             if fix: await g.evaluate(FIX)
             g.cdp = await c.new_cdp_session(g); return g
@@ -34,26 +34,23 @@ async def main():
         sheet = lambda g: g.locator(".sheet").count()
 
         # ---------- what's left while you add, on each of the pages ----------
-        for v in VARIANTS:
-            g = await new(try_=f"{{qa:{v}}}"); n = f"page {v}: "; await g.tap("#fab"); await keys(g, "24")
-            if v == 3: await g.tap("[data-act=qaNext]"); t = await T(g, "#qa-list"); check(n + "every category says what it has and what it will have", "€120.00" in t and "€96.00 after" in t and "€24.00 too much" in t and "€34.09" in t, t); await g.tap('[data-act=qaPick][data-v="food"]')
-            else:
-                check(n + "says to pick one first", "Tap the category" in await T(g, "#qa-left"), await T(g, "#qa-left")); t = await T(g, "#qa-tiles" if v == 2 else "#qa-cats"); check(n + "the categories say what they have", ("€120" if v == 2 else "€120.00") in t and "Food" in t, t)
+        if True:
+            g = await new(); n = ""; await g.tap("#fab"); await keys(g, "24")
+            if True:
+                check(n + "says to pick one first", "Tap the category" in await T(g, "#qa-left"), await T(g, "#qa-left")); t = await T(g, "#qa-tiles"); check(n + "the categories say what they have", "€120" in t and "Food" in t, t)
                 await g.tap('[data-act=qaCat][data-v="food"]'); t = await T(g, "#qa-left"); check(n + "now and after", t == "Food: €120.00 now, €96.00 after this", t)
                 await keys(g, "0"); t = await T(g, "#qa-left"); check(n + "and when it's too much", t == "Food has €120.00. This is €120.00 too much.", t); await keys(g, "⌫")
                 await J(g, "(() => { const s = document.querySelector('[data-qa=all]'); s.value = 'coach'; s.dispatchEvent(new Event('change', { bubbles: true })); })()"); t = await T(g, "#qa-left"); check(n + "one from the long list", t.startswith("Coach: €34.09 now, €10.09"), t)
                 o = await J(g, "[...document.querySelectorAll('[data-qa=all] option')].map(x => x.textContent).join('|')"); check(n + "the long list says it too", "Coach · €34.09" in o and "Gym · €120.00" in o, o)
-                if v == 2: check(n + "the chosen one is among the tiles", await g.locator('.qt.on[data-v="coach"]').count() == 1)
+                check(n + "the chosen one is among the tiles", await g.locator('.qt.on[data-v="coach"]').count() == 1)
                 await g.tap('[data-act=qaCat][data-v="food"]'); await g.tap("[data-act=qaSave]")
             check(n + "saved, and the message says what's left", "€24.00" in await T(g, ".toast") and "€96.00" in await T(g, ".toast"), await T(g, ".toast")); check(n + "it's in", await J(g, "budgetFor('2027-01').rows.food.available") == 9600); check(n + "closed", await sheet(g) == 0)
             # money in, an account that isn't in the budget
             await g.tap("#fab"); await keys(g, "5"); await g.tap('[data-act=qaKind][data-v="in"]')
-            if v == 3: await g.tap("[data-act=qaNext]")
             check(n + "money in needs no category", "Adds to the money left to plan" in await T(g)); await g.tap("[data-act=qaSave]"); check(n + "money in is saved", "Received €5.00" in await T(g, ".toast"))
             await g.tap("#fab"); await keys(g, "7")
-            if v == 3: await g.tap("[data-act=qaNext]")
             await g.select_option("#qa-acc", "inv"); check(n + "an account outside the budget", "isn't part of your budget" in await T(g)); await g.tap("[data-act=qaSave]"); check(n + "saved without a category", await J(g, "allTx().find(t => t.account === 'inv' && t.amount === -700)?.cat") is None)
-            s = await J(g, "openQuickAdd(), (() => { const s = document.querySelector('.sheet'); return [s.scrollWidth - s.clientWidth, s.scrollHeight - s.clientHeight] })()"); check(n + "fits the screen", s[0] <= 0 and (v == 3 or s[1] <= 0), s); await end(g, f"page {v}")
+            s = await J(g, "openQuickAdd(), (() => { const s = document.querySelector('.sheet'); return [s.scrollWidth - s.clientWidth, s.scrollHeight - s.clientHeight] })()"); check(n + "fits the screen", s == [0, 0], s); await end(g, "adding")
         # small phone, larger text, other languages
         for lang in ("en", "it", "pt"):
             for w, h in ((320, 568), (375, 667), (430, 932), (768, 1024)):
@@ -127,5 +124,4 @@ async def main():
             g = await new(lang); await J(g, "go('budget')"); await g.wait_for_selector(".crow"); r = await J(g, "[...document.querySelectorAll('.crow .meta')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent)"); check(f"{lang}: the line under the bar isn't cut off", not r, r); await end(g, lang + " bar")
         await b.close()
     print("\n".join("FAIL " + x for x in F)); print(f"{len(P)} passed, {len(F)} failed"); sys.exit(bool(F))
-VARIANTS = (1, 2, 3)
 asyncio.run(main())
