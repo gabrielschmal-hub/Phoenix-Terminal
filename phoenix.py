@@ -6568,6 +6568,198 @@ def override_caps():
     return _OVERRIDE_CAPS
 
 
+# ============================================================
+# MARKET CAPS THAT FOLLOW THE PRICE (2 Jan 2027)
+# universe.csv carries one market cap per name and no date. Matched against prices, the US caps were from 22 June 2026: NVDA
+# stood at $5.0T with the stock a third lower, INTC at $708B instead of $279B. They weight every sector and industry, size the
+# heatmap and decide the $1B and $2B gates. Now every daily run moves them with the price it has just pulled.
+# ============================================================
+CAP_EXPORTS = {"universe.csv": "2026-06-22"}     # the session the US caps in universe.csv are from (44% of names match it to 0.5%, the next best day 14%)
+_CAPS_MEMO = {}
+
+
+def _cap_export_day(source):
+    """The session an export's caps are from: in the file name for the European one, known for the US one."""
+    import re
+    m = re.search(r"_(\d{4}-\d\d-\d\d)_", source or "")
+    return m.group(1) if m else CAP_EXPORTS.get(source or "universe.csv")
+
+
+def _close_on(closes, day, within=7):
+    """The close of `day`, or of the last session up to `within` days before it. closes: [(date, close)] in date order."""
+    from datetime import date
+    hit = None
+    for d, c in closes:
+        if d > day:
+            break
+        if c and c > 0:
+            hit = (d, c)
+    if not hit:
+        return None
+    return hit[1] if (date.fromisoformat(day) - date.fromisoformat(hit[0])).days <= within else None
+
+
+def _new_export_day(changed, rows, closes):
+    """universe.csv was exported again: the session its caps are from is the one where most of them equal yesterday's caps moved
+    with the price. None when no day stands out."""
+    from collections import Counter
+    hits, n = Counter(), 0
+    for tk, csv_b in changed.items():
+        row, cs = rows.get(tk), closes.get(tk)
+        ref = _close_on(cs, row[2]) if row and cs else None
+        if not ref:
+            continue
+        n += 1
+        for d, c in cs[-130:]:
+            if c and abs(csv_b / (row[0] * c / ref) - 1) < 0.01:
+                hits[d] += 1
+    if n < 50 or not hits:
+        return None
+    day, k = hits.most_common(1)[0]
+    return day if k / n >= 0.15 else None
+
+
+def fresh_market_caps(universe, bars, prev=None, filing_shares=None, asked=None):
+    """
+    PURE. Market caps moved with the price. Returns ({ticker: [cap $B, close, its date, the export's cap $B, how]}, report).
+
+    Yesterday's cap x today's close / yesterday's close, both closes from the SAME adjusted pull, so a split cannot break it
+    (SNDK, 8 for 1). The first time, and after a new export, it starts from the export's cap on the export's day.
+    how: "filing" when shares from the company's latest 10-Q or 10-K x price agree within 10%: then that number is used, which also
+    brings in buybacks and new shares. "price" otherwise: a company with more than one share class, or a split since the filing
+    (the filing counts Visa's class A only, a quarter of the company). "export" when there is no price to move it with.
+    Where the two disagree only a third number can settle it: a part of the company spun off (HON, CTVA) leaves the filing right
+    and the price wrong, a split the other way round. Those names are in report["ask"]; `asked` has Yahoo's own caps ($B) for them,
+    taken ("yahoo") when it is within 15% of one of the two.
+    """
+    old = ((prev or {}).get("caps") or {}) if (prev or {}).get("schema") == 2 else {}
+    rows, closes = {}, {t: [(str(b[0])[:10], b[4]) for b in v if b[4]] for t, v in (bars or {}).items() if v}
+    csvb = {t: round(float(i.get("cap_csv") or i.get("market_cap") or 0) / 1e9, 4) for t, i in universe.items()}
+    changed = {t: c for t, c in csvb.items() if t in old and c and not i_same(c, old[t][3])}
+    redo = _new_export_day(changed, old, closes) if len(changed) >= 50 else None
+    rep = {"names": 0, "filing": 0, "price": 0, "export": 0, "no_price": 0, "export_changed": len(changed), "export_day": redo, "biggest": [], "yahoo": 0, "ask": [], "odd": []}
+    moved = []
+    for tk, info in universe.items():
+        if info.get("asset_type") == "etf" or not csvb[tk]:
+            continue
+        rep["names"] += 1
+        cs, row = closes.get(tk), old.get(tk)
+        if not cs:
+            rep["no_price"] += 1
+            rows[tk] = row if row and tk not in changed else [csvb[tk], None, None, csvb[tk], "export"]
+            continue
+        day, last = cs[-1]
+        if row and row[2] and tk not in changed:
+            base, since = row[0], row[2]
+        else:
+            base, since = csvb[tk], (redo or day) if tk in changed else info.get("cap_day")
+        # the names of universe_overrides.csv only have an estimate until their filing is read: any sane number from it is better
+        est = bool(info.get("cap_est")) and (not row or row[4] == "export")
+        if est and not row:
+            base = float(info.get("market_cap") or 0) / 1e9 or base
+        ref = _close_on(cs, since) if since else None
+        cap, how = (base * last / ref, "export" if est else "price") if ref else (base, "export")
+        sh = (filing_shares or {}).get(tk)
+        if sh and sh >= 0.1 and abs(sh * last / cap - 1) <= (2 if est else 0.10):          # under 0.1B shares the filing's rounding is too coarse
+            cap, how = sh * last, "filing"
+        elif sh and sh >= 0.1:
+            rep["ask"].append(tk)
+            y = (asked or {}).get(tk)
+            if y and (abs(y / cap - 1) <= 0.15 or abs(y / (sh * last) - 1) <= 0.15):
+                cap, how = y, "yahoo"
+        if how == "price" and not row and cap > 4 * csvb[tk]:          # a delisted line with a stray price (CTRYQ, 40 times its cap)
+            cap, how = csvb[tk], "export"; rep["odd"].append(tk)
+        rows[tk] = [round(cap, 3), last, day, csvb[tk], how]
+        rep[how] += 1
+        moved.append((tk, (cap / csvb[tk] - 1) * 100, cap))
+    moved.sort(key=lambda x: -abs(x[1]) * x[2])
+    rep["biggest"] = [{"ticker": t, "pct": round(p_, 1), "cap_B": round(c, 1)} for t, p_, c in moved[:10]]
+    return rows, rep
+
+
+def _yahoo_caps(tickers):
+    """{ticker: market cap in $B} as Yahoo gives it: all share classes, after splits and spin-offs."""
+    import time
+    out = {}
+    try:
+        import yfinance as yf
+    except Exception as e:
+        print(f"[caps] yfinance not available: {e}")
+        return out
+    for tk in tickers:
+        try:
+            i = yf.Ticker(tk).info or {}
+            if i.get("marketCap") and (i.get("currency") or "USD") == "USD":
+                out[tk] = float(i["marketCap"]) / 1e9
+        except Exception as e:
+            print(f"[caps] {tk}: Yahoo's market cap not read ({type(e).__name__})")
+            if "429" in str(e) or "RateLimit" in type(e).__name__:
+                break
+        time.sleep(0.3)
+    return out
+
+
+def i_same(a, b):
+    return bool(b) and abs(a / b - 1) < 1e-4
+
+
+def _caps_file():
+    """outputs/market_caps.json of the last run, read once per version of the file."""
+    import os, json
+    fp = os.path.join(OUTPUTS_DIR, "market_caps.json")
+    try:
+        k = (fp, os.path.getmtime(fp))
+        if k not in _CAPS_MEMO:
+            _CAPS_MEMO.clear()
+            _CAPS_MEMO[k] = json.load(open(fp))
+        j = _CAPS_MEMO[k]
+        return j if j.get("schema") == 2 else {}
+    except Exception:
+        return {}
+
+
+def _put_caps(universe, rows):
+    """Put the fresh caps on the universe rows. A cap worked out from another export than the one on disk is left alone."""
+    for tk, row in (rows or {}).items():
+        i = universe.get(tk)
+        if i and row and row[1] and i_same(round(float(i.get("cap_csv") or 0) / 1e9, 4) or 1, row[3]):
+            i["market_cap"] = row[0] * 1e9
+    return universe
+
+
+def update_market_caps(universe, bars):
+    """Step of run_stocks: move the caps of `universe` (changed in place) with the bars just pulled and keep them for the next run."""
+    from datetime import date, timedelta
+    shares = {}
+    try:
+        for x in _sb_get("sec_fin", {"select": "ticker,sh:f->shares_B", "f->shares_B": "not.is.null"}, limit=20000) or []:
+            if x.get("sh"):
+                shares[x["ticker"]] = float(x["sh"])
+    except Exception as e:
+        print(f"[caps] share counts from the filings not read, prices only: {e}")
+    prev = _caps_file()
+    rows, rep = fresh_market_caps(universe, bars, prev, shares)
+    # the few that two numbers cannot settle (58 of 2,634 on 17 Dec): Yahoo's own cap, each name once a week, the largest first
+    seen, now = dict(prev.get("asked") or {}), _now()[:10]
+    due = [t for t in sorted(rep["ask"], key=lambda t: -(rows[t][0] or 0)) if (seen.get(t) or "") <= str(date.fromisoformat(now) - timedelta(days=7))][:80]
+    if due:
+        got = _yahoo_caps(due)
+        seen.update({t: now for t in got})
+        if got:
+            rows, rep = fresh_market_caps(universe, bars, prev, shares, got)
+    rep["ask"] = rep["ask"][:80]
+    keep = {t: v for t, v in (prev.get("caps") or {}).items() if t not in universe}      # the other market, pulled on its own
+    day = max((v[2] for v in rows.values() if v[2]), default=None)
+    fresh = sum(1 for v in rows.values() if v[2] and v[2] == day)
+    write_json("market_caps", {"schema": 2, "asof": _now(), "date": max(x for x in (day, prev.get("date")) if x) if (day or prev.get("date")) else None,
+        "note": "caps: ticker -> [market cap $B, the close it was worked out at, that session, the export's cap $B, how]. See fresh_market_caps.",
+        "report": {**(prev.get("report") or {}), next((i.get("market") for i in universe.values()), None) or "US": rep}, "asked": seen, "caps": {**keep, **rows}})
+    _put_caps(universe, rows)
+    print(f"[caps] {rep['names']} market caps at {day}: {fresh} on that close, {rep['filing']} from filings, {rep['price']} moved with the price, {rep['yahoo']} from Yahoo, "
+          f"{rep['no_price']} without a price" + (f"; new export from {rep['export_day'] or 'an unknown day'}" if rep["export_changed"] else ""))
+    return rep
+
+
 def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("stock",)):
     """Load ticker -> {sector, industry, market_cap, name, ...} from a committed CSV.
     PROVENANCE (B4, closed 2026-07-20): sector/industry labels are exported
@@ -6620,6 +6812,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                     "sector": row.get("sector", "") or "",
                     "industry": row.get("industry", "") or "",
                     "market_cap": float(row.get("market_cap") or 0),
+                    "cap_csv": float(row.get("market_cap") or 0), "cap_day": _cap_export_day(row.get("source")),
                     "name": row.get("name", "") or row.get("longName", "") or "",
                     "cap_primary": str(row.get("cap_primary", "1") or "1").strip() != "0",
                     "primary_ticker": (row.get("primary_ticker") or "").strip(),
@@ -6677,6 +6870,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                     uni[tk] = {"sector": (row.get("sector") or "").strip(),
                                "industry": (row.get("industry") or "").strip(),
                                "market_cap": override_caps().get(tk) or float(row.get("market_cap") or 0),
+                               "cap_csv": float(row.get("market_cap") or 0), "cap_est": True,
                                "name": (row.get("name") or "").strip(),
                                "cap_primary": True, "primary_ticker": "", "market": "US",
                                "asset_type": "stock", "currency": "USD", "exchange": "",
@@ -6686,7 +6880,7 @@ def load_universe_from_csv(path="universe.csv", markets=("US",), asset_types=("s
                 print(f"[universe] {ov}: filled {added} gap(s) the export missed")
         except Exception as e:
             print(f"[universe] {ov} unreadable: {e}")
-    return uni
+    return _put_caps(uni, _caps_file().get("caps"))          # the caps of the last daily run; the export's own are months old
 
 
 def run_universe_gaps():
@@ -7632,9 +7826,10 @@ def run_rotation_daily():
           if dd else "[rotd] daily CSV: NOT FOUND at stock_daily.csv[.gz] "
                      "(repo root) — the chart will stay on the weekly series")
     if dd:
-        # refresh the caps FIRST: universe.csv ships a market cap with no date,
-        # and every weight below depends on it being current
+        # the caps behind this history (until 2 Jan 2027 they were also written to market_caps.json, at the CSV's last close
+        # of 14 August; that file now comes from run_stocks, see fresh_market_caps)
         uni = load_universe_from_csv()
+        uni = {t: dict(i, market_cap=i.get("cap_csv") or i["market_cap"]) for t, i in uni.items()}   # the history runs to the CSV's last day: the export's caps belong to it
         uni, caprep = refresh_universe_caps(uni, dd, load_shares_outstanding())
         print(f"[rotd] market caps: {caprep['source']} \u00b7 "
               f"{caprep['measured']} measured, {caprep['implied']} implied, "
@@ -7653,20 +7848,6 @@ def run_rotation_daily():
             print("[rotd] biggest cap moves: " +
                   ", ".join(f"{b['ticker']} {b['pct']:+.1f}%"
                             for b in caprep["biggest"][:5]))
-        write_json("market_caps", {
-            "asof": _now(), "source": caprep["source"],
-            "note": ("Market cap recomputed each run as shares x latest "
-                     "committed close. 'implied' means shares were derived "
-                     "from universe.csv's cap and today's price — the level is "
-                     "unchanged, but past sessions still get real weights."),
-            "measured": caprep["measured"], "implied": caprep["implied"],
-            "rejected": caprep["rejected"],
-            "rejected_names": caprep["rejected_names"][:40],
-            "inconsistent": caprep["inconsistent"],
-            "inconsistent_names": caprep["inconsistent_names"][:60],
-            "moved_5pct": caprep["moved_5pct"], "biggest": caprep["biggest"],
-            "caps": {tk: round(float(v.get("market_cap") or 0) / 1e9, 3)
-                     for tk, v in uni.items() if v.get("market_cap")}})
         cdates, series = compute_rotation_series_daily(dd, uni)
         # ---- SPLICE: the CSV is a snapshot that ends when Colab last ran.
         # Every engine run already computes a cap-weighted 1-day move per
@@ -8278,6 +8459,43 @@ def _score_ext_books(universe_ext, ohlcv_ext, fx):
     return out
 
 
+MOVES_DAYS = 120
+
+
+def write_moves(bars, universe):
+    """
+    outputs/moves.json: the daily moves (hundredths of a percent) of every name a test can hold, for "trades that are really one
+    bet" on the Tests page (2 Jan 2027). The names of the option screen and the MME map, the 400 largest US stocks (WSP picks from
+    the 60 largest) and the 150 largest US ETFs.
+    """
+    import os, json
+    want = set()
+    for f, get in (("ic_universe", lambda j: list(j.get("names") or {})),
+                   ("mme_map", lambda j: [r.get("ticker") for g in (j.get("groups") or {}).values() for r in g])):
+        try:
+            want |= {t for t in get(json.load(open(os.path.join(OUTPUTS_DIR, f + ".json")))) if t}
+        except Exception as e:
+            print(f"[moves] {f}.json not read: {e}")
+    us = [(t, i) for t, i in universe.items() if i.get("market") == "US"]
+    for kind, n in (("stock", 400), ("etf", 150)):
+        want |= {t for t, _ in sorted((x for x in us if x[1].get("asset_type") == kind), key=lambda x: -(x[1].get("market_cap") or 0))[:n]}
+    dot = lambda t: t.replace("-", ".")
+    want = {dot(t) for t in want}
+    have = {dot(t): {str(b[0])[:10]: b[4] for b in v if b[4]} for t, v in bars.items() if dot(t) in want}
+    days = sorted({d for v in have.values() for d in v})
+    days = [d for d in days if sum(d in v for v in have.values()) >= len(have) * 0.5][-(MOVES_DAYS + 1):]       # sessions, not a lone stray date
+    out = {}
+    for t, v in have.items():
+        m = [round((v[b] / v[a] - 1) * 1e4) if a in v and b in v else None for a, b in zip(days, days[1:])]
+        if sum(x is not None for x in m) >= 40:
+            out[t] = m
+    path = os.path.join(OUTPUTS_DIR, "moves.json")
+    with open(path, "w") as f:
+        json.dump({"asof": _now(), "date": days[-1] if days else None, "days": days[1:], "r": out}, f, separators=(",", ":"))
+    print(f"[moves] {len(out)} names, {len(days) - 1} sessions to {days[-1] if days else '-'} ({len(want) - len(out)} without prices)")
+    return out
+
+
 def run_stocks(auto_pull=True):
     """
     Run the stock engine and write stocks.json.
@@ -8337,6 +8555,12 @@ def run_stocks(auto_pull=True):
             note = f"auto-pull failed: {e}"
             print(f"[stocks] {note}; trying committed daily_recent.csv")
 
+    if ohlcv:
+        try:
+            update_market_caps(universe, ohlcv)          # before anything is ranked, gated or weighted by size
+        except Exception as e:
+            print(f"[caps] FAILED, the caps of the last run stay: {type(e).__name__}: {e}")
+
     # --- universe v3: EU stocks + ETFs, pulled and scored as their own books ---
     # Separate pull (2y, they have no committed weekly history), separate
     # scoring, separate output key. The US book above never sees them.
@@ -8362,6 +8586,10 @@ def run_stocks(auto_pull=True):
                     print(f"[ext] pull unusable ({ext_got}/{len(ext_tickers)}) \u2014 ext books skipped this run")
                     ohlcv_ext = {}
                 else:
+                    try:
+                        update_market_caps(universe_ext, ohlcv_ext)
+                    except Exception as e:
+                        print(f"[caps] European caps not updated: {type(e).__name__}: {e}")
                     ext = _score_ext_books(universe_ext, ohlcv_ext, fx)
                     missing = sorted(t for t in ext_tickers if t not in ohlcv_ext)
                     ext["meta"]["pull"] = {"period": EXT_PERIOD, "requested": len(ext_tickers),
@@ -8375,6 +8603,11 @@ def run_stocks(auto_pull=True):
         except Exception as e:
             print(f"[ext] FAILED (non-fatal, US book unaffected): {e}")
             ext, ohlcv_ext = None, {}
+
+    try:
+        write_moves({**ohlcv_ext, **ohlcv}, {**universe_ext, **universe})
+    except Exception as e:
+        print(f"[moves] FAILED (non-fatal): {e}")
 
     # collapse OHLCV -> (date, close, vol) for the scoring engine, which only
     # needs closes and volume. The full OHLC stays in `ohlcv` for the charts.
@@ -12898,6 +13131,36 @@ def _pat_summary(chart, pats):
 
 
 
+# The volatility of the next month, from a stock's own daily bars (2 Jan 2027). Volatility comes back to normal: after a quiet month
+# the last 30 days say too little, after a storm too much. So the last week, month and quarter are each compared with the year, and
+# the answer leans part of the way back to it. Each day's volatility is measured from its open, high, low and close.
+# Weights fitted once on 158 stocks, 2014 to 2026, against the next 21 sessions with the earnings days taken out. Tested year by year
+# on years it had not seen, 2019 to 2026 (45,510 checks): off by 7.7 points on average, against 8.4 for hv30s and 8.3 for hv60s.
+# The gain is largest after a storm (12 points off instead of 24) and small in normal times. It was also better on SPY, QQQ, IWM, GLD, SLV and TLT,
+# which it was not fitted on. Two in three outcomes fall between 0.71 and 1.27 times the forecast.
+# The sessions from 24 December to 2 January are left out: they are so quiet that, over eleven New Years, the forecast came out at 24%
+# where 27% followed; without them it says 26%.
+# web/index.html has the same sum (volFc): tests/test_forecast.py keeps the two equal.
+VOL_FC = {"const": -0.1203, "w5": 0.2749, "w22": 0.2128, "w66": 0.2003, "mean": 1.0451, "lo": 0.71, "hi": 1.27, "min_bars": 200}
+
+
+def vol_forecast(O, H, L, C, D):
+    """PURE. (forecast, low, high) of the annualised volatility over the next 21 sessions outside earnings, or None. D: the dates."""
+    import math
+    g = []
+    for i in range(1, len(C)):
+        o, h, l, c, p = O[i], H[i], L[i], C[i], C[i - 1]
+        if not all(x and x > 0 for x in (o, h, l, c, p)) or h < l or not "01-02" < str(D[i])[5:10] < "12-24":
+            continue
+        g.append(0.5 * math.log(h / l) ** 2 - (2 * math.log(2) - 1) * math.log(c / o) ** 2 + math.log(o / p) ** 2)
+    if len(g) < VOL_FC["min_bars"]:
+        return None
+    v = lambda n: math.sqrt(max(sum(g[-n:]) / len(g[-n:]), 1e-12) * 252)
+    y = v(250)
+    f = y * VOL_FC["mean"] * math.exp(VOL_FC["const"] + sum(VOL_FC[f"w{n}"] * math.log(v(n) / y) for n in (5, 22, 66)))
+    return round(f, 4), round(f * VOL_FC["lo"], 4), round(f * VOL_FC["hi"], 4)
+
+
 def _ic_hist(tickers, today):
     """{ticker: {hv30s, hv60s, hv_cons, hv30, close, chart, patterns, bars}} from Yahoo daily OHLC bars, one batch request.
       hv30s    30-day realised vol with event days stripped: what the screen compares implied vol against
@@ -12948,7 +13211,9 @@ def _ic_hist(tickers, today):
                 pats = _pat_candles(O, H, L, C, D) + _pat_charts(H, L, C, D)
             except Exception as e:
                 pats = []; print(f"[ic] {tk}: pattern scan failed ({e})")
-            out[tk] = {"hv30s": round(h30, 4) if h30 else None, "hv60s": round(h60, 4) if h60 else None,
+            fc = vol_forecast(O, H, L, C, D)
+            out[tk] = {"fc30": fc[0] if fc else None, "fc_lo": fc[1] if fc else None, "fc_hi": fc[2] if fc else None,
+                       "hv30s": round(h30, 4) if h30 else None, "hv60s": round(h60, 4) if h60 else None,
                        "hv_cons": round(max(x for x in (h30, h60) if x), 4) if (h30 or h60) else None,
                        "hv30": round(raw30 / 100, 4) if raw30 else None, "close": round(C[-1], 2), "last_bar": D[-1],
                        "chart": chart, "patterns": pats, "pattern_view": _pat_summary(chart, pats)}
@@ -13220,6 +13485,7 @@ def run_ic_screen(variant=None):
         earn = (e_info or {}).get("date")
         vol[tk] = {"group": grp, "spot": S, "iv30": iv30, "iv30_wk": iv30_wk, "ivr": ivr, "ivr_wk": ivr_wk, "ivr_days": len(allv),
                    "hv30s": hv, "hv60s": h.get("hv60s"), "hv_cons": hv_cons, "hv30": h.get("hv30"), "bias": bias, "chart_why": chart.get("why"),
+                   "fc30": h.get("fc30"), "fc_lo": h.get("fc_lo"), "fc_hi": h.get("fc_hi"),      # shown and recorded, no rule reads it
                    "patterns": [{k: p_.get(k) for k in ("kind", "name", "label", "date", "end", "tested_direction", "direction", "rate", "confirmed", "confirm_line", "target", "note")}
                                 for p_ in (h.get("patterns") or [])][:6],
                    "pattern_view": h.get("pattern_view"),
@@ -13436,7 +13702,7 @@ def run_ic_screen(variant=None):
                      "spot": S, "regime": mr.get("regime"), "flip": mr.get("flip"), "put_wall": mr.get("support"),
                      "call_wall": mr.get("resist"), "next_earnings": earn, "bias": bias, "chart_why": chart.get("why"),
                      "support": chart.get("support"), "resistance": chart.get("resistance"),
-                     "iv30": iv30, "iv30_wk": iv30_wk, "ivr": ivr, "ivr_wk": ivr_wk, "hv30s": hv,
+                     "iv30": iv30, "iv30_wk": iv30_wk, "ivr": ivr, "ivr_wk": ivr_wk, "hv30s": hv, "fc30": h.get("fc30"),
                      "be_low": round(L["short_put"] - win_["credit"], 2) if "short_put" in L else None,
                      "be_high": round(L["short_call"] + win_["credit"], 2) if "short_call" in L else None,
                      "board": top, "by_structure": {s_: next((r for r in board if r["structure"] == s_), None) for s_ in IC["structures"]}})
@@ -13769,6 +14035,15 @@ def run_health():
         age = (today - datetime.strptime(a, "%Y-%m-%d").date()).days if a[:4].isdigit() else None
         st = "pass" if age is not None and age <= 1 else ("warn" if age is not None and age <= 3 else "fail")
         add(f"file.{n}", "files", st if (crit or st == "pass") else "warn", f"outputs/{n}.json as of {a or 'unknown'}" + (f" ({age} days old)" if age else ""), f"step {step}")
+    # 2 Jan 2027: the market caps were six months old and nothing said so
+    try:
+        cj_ = rd("market_caps") or {}; cr_ = [v for v in (cj_.get("caps") or {}).values()] if cj_.get("schema") == 2 else []
+        old_ = str(today - timedelta(days=6)); ok_ = sum(1 for v in cr_ if v[2] and v[2] >= old_)
+        sh_ = round(100 * ok_ / len(cr_), 1) if cr_ else 0
+        add("caps.fresh", "data", "pass" if sh_ >= 90 else ("warn" if sh_ >= 75 else "fail"),
+            f"{sh_}% of {len(cr_)} market caps are at a close of the last six days" if cr_ else "no market caps worked out yet", "step stocks (update_market_caps)")
+    except Exception as e:
+        add("caps.fresh", "data", "warn", f"could not be checked: {e}", "step stocks (update_market_caps)")
     # 23 Dec 2026: is the last closed session in the prices, or did Yahoo leave the run a day behind?
     try:
         cut_, sm_ = _closed_cutoff(), (rd("stocks") or {}).get("meta") or {}
@@ -15857,7 +16132,7 @@ def _cv1_run(d, ch, ctx, notes, P=None):
                      "structure": "IC", "grp": t["group"], "legs": L, "entry_quotes": t["entry_quotes"], "spot_entry": t["spot"],
                      "credit": t["credit"], "max_loss_1": t["max_loss_1"], "fees_1": t["fees_1"],
                      "iv_atm": round(t["iv_exp"] * 100, 1), "hv": round(t["hv_forecast"] * 100, 1),
-                     "model": {"ruleset": role, "label": lab, "structure": "IC", "group": t["group"], "lean": t["lean"],
+                     "model": {"ruleset": role, "label": lab, "structure": "IC", "group": t["group"], "lean": t["lean"], "fc30": (volm.get(t["ticker"]) or {}).get("fc30"),
                                "atm_side": t["atm_side"], "exits": [P["exit_dte"]], "best_exit_dte": P["exit_dte"], "dte_entry": t["dte"],
                                "live_exits": True, "take_profit": round(P["tp_frac"] * t["credit"] * 100, 2),
                                "stop_loss_frac": round(P["stop_frac"], 4) if P["stop_frac"] else None, "size_note": P["size_note"],
@@ -16577,7 +16852,7 @@ def run_ic_record():
                                   "net_delta": p.get("net_delta"), "deltas": p.get("deltas"), "label": p.get("label"),
                                   "ev_pct": p.get("ev_pct"), "rank_measure": p.get("rank_measure"), "dte_entry": p.get("dte"),
                                   "structure": p.get("structure", "IC"), "group": p.get("group"), "bias": p.get("bias"), "chart_why": p.get("chart_why"),
-                                  "iv30": p.get("iv30"), "hv30s": p.get("hv30s"), "ev_cons_pct": p.get("ev_cons_pct"),
+                                  "iv30": p.get("iv30"), "hv30s": p.get("hv30s"), "fc30": p.get("fc30"), "ev_cons_pct": p.get("ev_cons_pct"),
                                   "expiry_type": p.get("expiry_type"), "context": ctx, "iv30_wk": p.get("iv30_wk"),
                                   "ruleset": "B" if role_ == "rules_b" else "A"},
                         "iv_atm": p.get("iv_atm"), "hv": p.get("hv")})

@@ -23,6 +23,7 @@ def test_file_is_clean_and_uses_phoenix_labels():
 def load(monkeypatch, caps, gone=()):
     monkeypatch.chdir(ROOT)
     monkeypatch.setattr(phoenix, "_RETIRED", set(gone)); monkeypatch.setattr(phoenix, "_OVERRIDE_CAPS", caps)
+    monkeypatch.setattr(phoenix, "_caps_file", lambda: {})          # the caps of the last run (2 Jan 2027) go over these
     return phoenix.load_universe_from_csv()
 
 

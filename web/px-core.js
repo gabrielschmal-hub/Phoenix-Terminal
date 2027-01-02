@@ -22,7 +22,7 @@ const SCR_F = [["t","->>'ticker'"],["n","->>'name'"],["ind","->>'industry'"],["m
   ["g","->'gates_passed'"],["miss","->'missing_gate'"],["bo","->'breakout'"],["pass","->'passer'"],["vol","->>'vol_state'"],["surge","->'surge'"],["last","->'levels'->'last'"],["atr","->'levels'->'atr_pct'"],
   ["sup","->'levels'->'support'"],["res","->'levels'->'resistance'"],["ma50","->'levels'->'ma50'"],["hi","->'pos_vs_high'"],["mcap","->'mcap_B'"],["d1","->'daily_pct'"],["im3","->'industry_mom_3m'"]];
 const IC_F = ["ticker","label","structure","bias","group","dte","expiry","expiry_type","tier","credit","width","max_loss_1","max_profit_1","ev_pct","ev_cons_pct","ev_1","pop_exit","pop_cons","best_exit_dte","exit_date",
-  "iv30","hv","iv_atm","next_earnings","legs","be_low","be_high","why","chart_why","put_wall","call_wall","flip","spot","credit_to_width"];
+  "iv30","hv","fc30","iv_atm","next_earnings","legs","be_low","be_high","why","chart_why","put_wall","call_wall","flip","spot","credit_to_width"];
 /* the tests on the Tests page whose profit per day is sent along, for the line on their card (1 Jan 2027) */
 const PTH_ROLES = ["condor_v1","condor_v2","condor_v3","earn_fly","coach","proposed"];
 const IC_T = ["id","opened","ticker","expiry","role","structure","status","closed","credit","max_loss_1","label","bias","ev_pct","dte","l_date","l_dte","l_spot","l_pnl","x10","x18","x25","hits","legs","exits","be","tp","slf","res","out","se","eq","pth"];
@@ -66,9 +66,9 @@ const T = {
 
 /* ---------- views: one contract, two ways to fetch ---------- */
 const LV_F = ["ticker","spot","support","flip","resist","em","net_gex_B","regime","status","asof","chain_src","support_tiered","resist_tiered","flip_side","contracts","thin"];
-const LOW = new Set(["street","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
+const LOW = new Set(["comove","street","heatmap","screener","triggers","signals","opt_screen","opt_test","returns","monthly","inbox","research"]);
 /* views that change at most a few times a day can be kept in this browser for a while (minutes) */
-const CACHE_MIN = {fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,sectors:30,sector_weeks:30,sector_flows:60,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
+const CACHE_MIN = {comove:240,cap:60,fin_sec:240,ins_sec:60,gex_idx:20,big_moves:120,etf_top:720,sectors:30,sector_weeks:30,sector_flows:60,vol:240,macro_series:240,news:30,earnings:240,fred:240,street:120,heatmap:20,my_opts:15,opt_one:15,mme_list:20,mme_one:20,levels:20,fin:240,smart:120,markets:20,brief:20,research:240,comm:60,pf_engine:20,screener:30,opt_screen:30,scr_one:30,opt_test:15,returns:240,monthly:240};
 const VIEWS = {
   trades:   { maxAgeH:null, req:[], sql:()=>"select id, arm, acct, ticker, d_open, status, dry, entry, qty, fill, stop, stop_hist, exits, pnl, r, d_close, exit_reason, updated_at, (select jsonb_agg(jsonb_build_array((m->>'d')::date-date '2026-01-01',round((m->>'open_pnl')::numeric)) order by m->>'d') from jsonb_array_elements(case when jsonb_typeof(marks)='array' then marks else '[]'::jsonb end) m where jsonb_typeof(m->'open_pnl')='number') pth from mme_ft_trades order by d_open desc, id desc limit 300",
               phx:async A=>(await A.rows("/rest/v1/mme_ft_trades?select=id,arm,acct,ticker,d_open,status,dry,entry,qty,fill,stop,stop_hist,exits,marks,pnl,r,d_close,exit_reason,updated_at&order=d_open.desc,id.desc&limit=300")).map(({marks,...t})=>({...t,pth:T.pth(marks,"d","open_pnl")})) },
@@ -96,6 +96,13 @@ const VIEWS = {
   /* 17 Dec 2026: SEC data for the whole US universe (edge function sec_data). Terminal database only: no phx adapter,
      so the claude.ai copy (which reads Phoenix's database) never asks for them. Used when Phoenix's own snapshot has nothing. */
   fin_sec:  { tk:true, sql:tk=>`select f from sec_fin where ticker='${tk}'` },
+  /* 2 Jan 2027: the market cap of the morning run, [cap $B, the close it was worked out at, its date, the export's cap, how]. Every share class, and right after
+     a split or a spin-off, which shares x price from a filing is not (Visa: $204B instead of $820B) */
+  cap:      { tk:true, sql:tk=>`select coalesce(c->'${tk}', c->replace('${tk}','.','-')) c from (select ${snap("market_caps.json")}->'caps' c) x`,
+              phx:async(A,tk)=>{ const c=((await A.json("market_caps"))||{}).caps||{}; return [{c:c[tk]||c[tk.replace(".","-")]||null}]; } },
+  /* 2 Jan 2027: daily moves in hundredths of a percent, the last 120 sessions, for "separate bets" on the Tests page */
+  comove:   { tks:true, sql:tks=>`select k t, p->'r'->k m from (select ${snap("moves.json")} p) x, unnest(${arr(tks)}::text[]) k`,
+              phx:async(A,tks)=>{ const r=((await A.json("moves"))||{}).r||{}; return tks.map(t=>({t,m:r[t]||null})); } },
   ins_sec:  { tk:true, sql:tk=>`select coalesce((select jsonb_agg(to_jsonb(x) - 'n' - 'ticker' order by x.filed desc, x.date desc) from (select * from sec_insider_tx where ticker='${tk}' and date >= current_date - 180 order by filed desc, date desc limit 80) x),'[]'::jsonb) rows, (select max(filed) from sec_insider_tx where ticker='${tk}') last_filed` },
   fin:      { tk:true, sql:tk=>`select ${snap("fin_bundle.json")}->'tickers'->'${tk}' f`, phx:async(A,tk)=>{ const b=await A.json("fin_bundle"); return [{f:(b&&b.tickers&&b.tickers[tk])||null}]; } },
   smart:    { tk:true, sql:tk=>`select ${snap("insider_trades.json")}->'tickers'->'${tk}'->'rows' insiders, (select jsonb_agg(t) from jsonb_each(${snap("politicians.json")}->'members') m, jsonb_array_elements(m.value->'trades') t where t->>'ticker' in ('${tk}', case '${tk}' when 'GOOG' then 'GOOGL' when 'BNY' then 'BK' end)) politicians, coalesce(${snap("institutional_holdings.json")}->'tickers'->'${tk}', case when '${tk}'='GOOG' then ${snap("institutional_holdings.json")}->'tickers'->'GOOGL' end) funds, jsonb_build_object('ins',${snap("insider_trades.json")}->>'asof','pol',${snap("politicians.json")}->>'asof','inst',${snap("institutional_holdings.json")}->>'asof') asof`,
