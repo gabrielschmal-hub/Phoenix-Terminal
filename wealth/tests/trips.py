@@ -1,5 +1,6 @@
 # Trips end to end: the real app against a real throwaway Postgres (never the live database).
 # Needs http.server 8765 in web/, and a local database "w5" with 001 to 006 loaded (see HANDOVER). python3 tests/trips.py
+import noclose
 import asyncio, json, subprocess, uuid
 from playwright.async_api import async_playwright
 P, F = [], []
@@ -28,7 +29,7 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"]); lock = asyncio.Lock()
         async def person(who, w=390, h=844, start="signin"):
-            c = await b.new_context(viewport={"width": w, "height": h}, locale="en-GB", timezone_id="Europe/Rome", service_workers="block"); g = await c.new_page(); g.errs, g.calls, g.off = [], [], False; g.on("pageerror", lambda e: g.errs.append(str(e))); g.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
+            c = await b.new_context(viewport={"width": w, "height": h}, locale="en-GB", timezone_id="Europe/Rome", service_workers="block"); g = await c.new_page(); await g.clock.set_fixed_time("2026-12-29T10:00:00+01:00"); g.errs, g.calls, g.off = [], [], False; g.on("pageerror", lambda e: g.errs.append(str(e))); g.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
             async def h_(r):
                 u = r.request.url; fn = u.split("/")[-1].split("?")[0]
                 if g.off: return await r.abort()

@@ -1,5 +1,6 @@
 # Signed-in and signed-out flows against a pretend server (no real account, no real data). Run from wealth/web with
 # python3 -m http.server 8765 going; usage: python3 ../tests/people.py outdir
+import noclose
 import asyncio, sys, json, pathlib
 from playwright.async_api import async_playwright
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/people"); OUT.mkdir(exist_ok=True); P, F = [], []

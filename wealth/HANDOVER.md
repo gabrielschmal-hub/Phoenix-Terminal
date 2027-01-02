@@ -126,6 +126,18 @@ Gabriel wants his name out of the privacy notice. Later he creates an account fo
 - **Published** 23 Dec: `006_trips.sql` as migration `wealth_006_trips`, then the app. Publish in that order when rebuilding. Tests: `tests/trips.sql` (74 rules) and `tests/trips.py` (40, the real app against a local Postgres; `tests/fresh.sh` makes the database).
 
 
+## v2.28 · 2 Jan 2027 · adding a transaction, scheduled payments that say so, a bar for what's left (NOT live, waiting for Gabriel's yes)
+Gabriel, 2 Jan, from his iPhone: show what's left in a category while adding; pull the page down to close it; the AMEX check lay under the keyboard; letters slid sideways; different versions of the transaction page; his rent had been added without a word; a full green bar on a line with nothing left looked like money to spend.
+- **Waiting for his choice**: three transaction pages (`QV()`: 1 close to today, 2 tiles, 3 two steps) and the bar (`BV()`: 0 old, 1 new). Without `window.PX_TRY` the app uses tiles and the new bar. **When he has chosen, delete the other pages, `QV`, `BV`, `PX_TRY` and the old bar.** He can try them in a private copy with sample data: https://claude.ai/artifact/Mg1harve2zdG1ZaJDLi3WJ (built by a script outside the repo; delete it after the choice).
+- **What's left** (`leftIn`, `leftLine`): now and after, on the quick page, the full page (an entry being changed is given back first), Apple Pay purchases and payments that ask first. The category pickers say it too (`catOptions(sel, in, day, ex)`).
+- **Sheets** (`openSheet`): pull down to close (`sheetPull`), from the top only; with something typed, "Open it again" brings the same page back (`sheetAway`, `SHEET_KEEP`). `sheetFit` lifts a sheet above the iPhone's keyboard with visualViewport. Sideways scrolling is off; the letter's table fits the page.
+- **Balance check**: on phones with Phoenix's own number pad, so no keyboard opens.
+- **Scheduled payments**: a message of 2.6 seconds was all there was, and in the first week of a month "December is closed" opened on top of it. Now a card on the overview stays until it's seen (`scCard`, `t.told`). On the day: add and tell, ask first (`s.ask`, with `auto: false` so older copies of the app leave it alone), or calendar only. Adding the same payment by hand warns (`twinOf`). `scThere` also recognises the same name at nearly the same price.
+- **Notification on the morning**: `sql/015_due.sql` (column `push_subs.due`, `pw_push_due`, `pw_push_due_set`, daily job 06:20 UTC) and `due.ts` in `wealth-letters-push`. **Order when publishing: database, function, app.** Names and amounts, unless the person chose discreet.
+- **The bar** (`leftBar`): green is what's left of what there was this month, empty when all is spent; goals, yearly costs, tax and card payments are blue.
+- **Tests**: `tests/add.py` (184), `tests/due.mjs` (70, same days as the app), `tests/due.sql` (14). `tests/noclose.py` keeps the new-month greeting out of tests that use today's date; `features.py` and `trips.py` now run on a fixed day.
+- Not tried on a real iPhone: the keyboard fix, pulling down, the morning notification.
+
 ## v2.27 · 29 Dec 2026 · How Phoenix works: a tour, a routine, tips (live 29 Dec)
 Gabriel, 29 Dec: a small walkthrough of the sections, with tips and tricks on how to use the app best.
 - **`web/guide.js`** (new script, `gd-`; loaded with the others, translated and kept offline like them: `i18n/tool.js` FILES, `tests/stamp.py` counts 18).

@@ -1,5 +1,6 @@
 # The app in Italian and Brazilian Portuguese against the English one, with sample data and with a pretend server.
 # python3 tests/lang.py  (http.server 8765 running in web/)
+import noclose
 import asyncio, json, pathlib, subprocess, sys
 from playwright.async_api import async_playwright
 P, F = [], []; ROOT = pathlib.Path(__file__).resolve().parent.parent; U = "http://localhost:8765/"

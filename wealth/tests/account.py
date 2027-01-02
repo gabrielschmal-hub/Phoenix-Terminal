@@ -1,5 +1,6 @@
 # Terms, invitations, passwords, two-step login, sessions and the service page, against a pretend server (no real account, no real data).
 # Run from wealth/web with python3 -m http.server 8765 going; usage: python3 ../tests/account.py outdir
+import noclose
 import asyncio, sys, json, pathlib, hashlib, subprocess, base64, tempfile
 from playwright.async_api import async_playwright
 OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/account"); OUT.mkdir(exist_ok=True); P, F = [], []

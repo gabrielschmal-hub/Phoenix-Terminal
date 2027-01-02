@@ -1,5 +1,6 @@
 # Phoenix without a connection: real service worker, real store in the browser, pretend servers that can go silent. python3 tests/offline.py [part] [folder for pictures]
 # The random hour: python3 tests/offline.py soak "" 1,2,3       With the real database code: add pg at the end (see tests/fresh.sh)
+import noclose
 import asyncio, json, sys, copy, shutil, tempfile, pathlib, subprocess, re, random, time, hashlib
 from playwright.async_api import async_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent; PART = sys.argv[1] if len(sys.argv) > 1 else ""; SHOTS = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else None

@@ -1,4 +1,5 @@
 # python3 tests/landing.py  (http.server 8765 running in web/). The product page, with LANDING switched on for the test.
+import noclose
 import asyncio, json, pathlib
 from playwright.async_api import async_playwright
 SRC = (pathlib.Path(__file__).parent.parent / "web/index.html").read_text().replace("const LANDING = false;", "const LANDING = true;")

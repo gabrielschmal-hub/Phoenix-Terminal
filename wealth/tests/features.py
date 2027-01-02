@@ -7,7 +7,7 @@ OUT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/pw-feat"); OUT.mk
 fails, passes = [], []
 def check(name, ok, detail=""):
     (passes if ok else fails).append(name + ("" if ok else f" — {detail}"))
-async def page(b, w=390, when=None):
+async def page(b, w=390, when="2026-12-29T10:00:00+01:00"):                # always the same day: near the end of a month there is the most to say
     ctx = await b.new_context(viewport={"width": w, "height": 844}, timezone_id="Europe/Rome", locale="en-GB", device_scale_factor=2)
     pg = await ctx.new_page(); errs = []
     pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
@@ -21,17 +21,17 @@ async def main():
         ctx, pg, errs = await page(b)
         n0 = await pg.evaluate("allTx().length")
         await pg.click("#fab"); await pg.wait_for_timeout(300)
+        check("quick add shows usual combos", await pg.locator(".qa-combo").count() > 0)
         for k in ["1", "2", ",", "5"]: await pg.click(f'[data-act="qaKey"][data-v="{k}"]')
         amt = await pg.text_content("#qa-amt"); check("quick add amount reads €12.50", "12.50" in amt, amt)
-        check("quick add shows usual combos", await pg.locator(".qa-combo").count() > 0)
         await pg.screenshot(path=str(OUT / "quickadd.png"))
-        await pg.locator(".qa-chip[data-act=qaCat]").first.click(); await pg.click('[data-act="qaSave"]'); await pg.wait_for_timeout(300)
+        await pg.locator("[data-act=qaCat]").first.click(); await pg.click('[data-act="qaSave"]'); await pg.wait_for_timeout(300)
         check("quick add saves a transaction", await pg.evaluate("allTx().length") == n0 + 1)
         # 3 payee memory
         cid = await pg.evaluate("learnedCat('Esselunga')"); name = await pg.evaluate(f"cat('{cid}')?.name") if cid else None
         check("payee memory: Esselunga → Groceries", name == "Groceries", str(name))
         await pg.click("#fab"); await pg.fill("#qa-payee", "Esselunga"); await pg.dispatch_event("#qa-payee", "input"); await pg.wait_for_timeout(150)
-        check("quick add picks the learned category", await pg.locator(".qa-chip.on").count() == 1)
+        check("quick add picks the learned category", await pg.locator("[data-act=qaCat].on").count() == 1)
         await pg.evaluate("closeSheet()")
         # 2 import matching: a bank row that matches a manual entry is skipped and lends its payee
         r = await pg.evaluate("""() => { const t = allTx().find(x => x.payee === 'Landlord'); const acc = acct(t.account).name;
@@ -126,7 +126,7 @@ async def main():
         # 5 payday
         left1 = await pg.evaluate("safeToSpend().left"); await pg.evaluate("S.meta.settings.payday = 27; invalidate()"); left2 = await pg.evaluate("safeToSpend().left")
         import datetime, calendar
-        d = datetime.date.today(); last = calendar.monthrange(d.year, d.month)[1]
+        d = datetime.date(2026, 12, 29); last = calendar.monthrange(d.year, d.month)[1]
         check("pay on the 27th is for the next month: this month's money still lasts to its end", left1 == left2 == last - d.day + 1, f"{left1}, {left2}")
         await pg.evaluate("S.meta.settings.payday = 1; invalidate()")
         # 6 goal dates
@@ -285,7 +285,7 @@ async def main():
         check("taking 12.50 for another category moves exactly that", a2 == [a1[0] - 1250, a1[1] + 1250, a1[2]], f"{a1} {a2}")
         check("both sides are in the list of moves", await pg.evaluate("(([g, e]) => { const l = S.moves.slice(-2); return l.some(x => x.c === g && x.d === -1250 && x.o === e) && l.some(x => x.c === e && x.d === 1250 && x.o === g) })", [gid, eid]))
         for e in errs: fails.append("console: " + e)
-        await ctx.close(); ctx = await b.new_context(viewport={"width": 390, "height": 763}, has_touch=True, is_mobile=True, timezone_id="Europe/Rome", locale="en-GB"); pg = await ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
+        await ctx.close(); ctx = await b.new_context(viewport={"width": 390, "height": 763}, has_touch=True, is_mobile=True, timezone_id="Europe/Rome", locale="en-GB"); pg = await ctx.new_page(); await pg.clock.set_fixed_time("2026-12-29T10:00:00+01:00"); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
         await pg.goto(BASE + "?demo#budget"); await pg.wait_for_timeout(700); b0 = await pg.evaluate(now); fit = "(() => { const e = document.querySelector('.sheet'); return e.scrollWidth <= e.clientWidth && e.scrollHeight <= e.clientHeight + 1 })()"
         async def keys(t):
             for k in t: await pg.tap(f'[data-act="asKey"][data-v="{k}"]')

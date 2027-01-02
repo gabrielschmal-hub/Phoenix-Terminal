@@ -59,11 +59,11 @@ V26.pyEdit = id => {
   openSheet(`<h2>${esc(x.name || "Uma compra")}</h2><p class="muted small" style="margin-top:-6px">${esc(x.when[0].toUpperCase() + x.when.slice(1))}${p.card ? `, pago com ${esc(p.card)}` : ""}</p>
     ${x.dup ? `<div class="banner"><span>Você já tem ${money(-x.dup.amount)}${x.dup.payee ? ` em ${esc(x.dup.payee)}` : ""} em ${esc(dShort(x.dup.date))}. Se for esta compra, pule.</span></div>` : ""}${x.foreign ? `<div class="banner"><span>Você pagou ${esc(p.amount)}. O app do banco mostra quanto isso deu em ${esc(cur)}.</span></div>` : ""}
     <div class="f2"><label class="f">Valor em ${esc(cur)}<input id="py-amt" inputmode="decimal" value="${x.cents ? plain(x.cents) : ""}" placeholder="0,00"></label><label class="f">Loja<input id="py-shop" value="${esc(x.name)}" autocomplete="off"></label></div>
-    <label class="f" id="py-cat-w">Categoria<select id="py-cat">${catOptions(x.cat || "", false)}</select></label>
+    <label class="f" id="py-cat-w">Categoria<select id="py-cat">${catOptions(x.cat || "", false, x.day)}</select></label><div class="qa-left t-left" id="py-left" aria-live="polite"></div>
     <div class="f2"><label class="f">Conta<select id="py-acc">${x.acc ? "" : `<option value="">De qual conta é este cartão?</option>`}${accts().filter(a => !a.closed).map(a => `<option value="${a.id}" ${a.id === x.acc ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label><label class="f">Data<input id="py-day" type="date" value="${x.day}"></label></div>
     <p class="muted small">Na próxima vez, esta loja e este cartão já vêm preenchidos.</p>
     <div class="actions"><button class="btn" data-act="pySkip" data-id="${esc(id)}">Pular</button><button class="btn primary" data-act="pySave" data-id="${esc(id)}">Adicionar</button></div>`, el => {
-    const a = el.querySelector("#py-acc"), f = () => { el.querySelector("#py-cat-w").hidden = !!(a.value && !acct(a.value).onBudget); }; a.addEventListener("change", f); f(); });
+    const a = el.querySelector("#py-acc"), f = () => { const no = el.querySelector("#py-cat-w").hidden = !!(a.value && !acct(a.value).onBudget), c = el.querySelector("#py-cat").value; el.querySelector("#py-left").innerHTML = no || !c ? "" : leftLine(c, Math.abs(parseAmount(el.querySelector("#py-amt").value)), el.querySelector("#py-day").value); }; for (const i of ["#py-acc", "#py-cat", "#py-amt", "#py-day"]) el.querySelector(i).addEventListener("input", f); f(); });
 };
 V26.pySave = id => {
   const p = PY.list.find(x => x.id === id); if (!p) return closeSheet(); const x = pyInfo(p), cents = Math.abs(parseAmount($("#py-amt").value)), acc = $("#py-acc").value, c = $("#py-cat").value, name = $("#py-shop").value.trim();
@@ -142,11 +142,16 @@ V26.pyOff = async () => { if (!canRpc()) return demoOnly(); if (!confirm(`Deslig
 const bkAmt = (t, a) => t.account === a ? t.amount : t.xfer === a ? -t.amount : 0, bkOwe = a => a.type === "credit" || a.type === "loan";
 const bkLine = a => { const c = a.chk; if (!c) return "Ainda não conferida com o banco"; const n = daysBetween(c.d, today()); return `Conferida com o banco ${n < 1 ? "hoje" : n === 1 ? "ontem" : `em ${dShort(c.d)}`}`; };
 let BK = null;
-V26.bkOpen = id => { const a = acct(id); if (!a) return; BK = { id };
+V26.bkOpen = id => { const a = acct(id); if (!a) return; const pad = asTouch(); BK = { id, digits: "", neg: false };
   openSheet(`<h2>Conferir ${esc(a.name)}</h2><p>Abra ${a.type === "cash" ? "a carteira e conte o que há nela" : bkOwe(a) ? "o app do banco e digite quanto você deve agora" : "o app do banco e digite o saldo que ele mostra agora"}.</p>
-    <label class="f">${bkOwe(a) ? "Quanto você deve" : a.type === "cash" ? "Quanto você tem" : "Saldo no banco"}<input id="bk-v" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><div id="bk-out" aria-live="polite"></div>
-    <div class="actions" id="bk-act"><button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="bkGo">Comparar</button></div>`, el => { const i = el.querySelector("#bk-v"); i.focus(); i.addEventListener("keydown", e => { if (e.key === "Enter") V26.bkGo(); }); i.addEventListener("input", () => { if (BK.d !== undefined){ BK.d = undefined; $("#bk-out").innerHTML = ""; $("#bk-act").innerHTML = `<button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="bkGo">Comparar</button>`; } }); });
+    ${pad ? `<input type="hidden" id="bk-v"><div class="bk-a"><span class="muted small">${bkOwe(a) ? "Quanto você deve" : a.type === "cash" ? "Quanto você tem" : "Saldo no banco"}</span><button class="qa-amt" id="bk-amt" data-act="bkAgain" aria-live="polite">${money(0)}</button></div><div id="bk-pad">${!bkOwe(a) && a.type !== "cash" ? `<button class="btn ghost sm bk-neg" data-act="bkNeg" aria-pressed="false">Está negativo</button>` : ""}${padHtml("bkKey")}</div>`
+    : `<label class="f">${bkOwe(a) ? "Quanto você deve" : a.type === "cash" ? "Quanto você tem" : "Saldo no banco"}<input id="bk-v" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>`}<div id="bk-out" aria-live="polite"></div>
+    <div class="actions" id="bk-act"><button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="bkGo">Comparar</button></div>`, el => { const i = el.querySelector("#bk-v"); if (!pad) i.focus(); i.addEventListener("keydown", e => { if (e.key === "Enter") V26.bkGo(); }); i.addEventListener("input", () => { if (BK.d !== undefined){ BK.d = undefined; $("#bk-out").innerHTML = ""; $("#bk-act").innerHTML = `<button class="btn" data-act="cancel">Cancelar</button><button class="btn primary" data-act="bkGo">Comparar</button>`; } }); });
 };
+const bkType = () => { const c = padCents(BK.digits) * (BK.neg ? -1 : 1), i = $("#bk-v"); $("#bk-amt").textContent = money(c); i.value = BK.digits ? plain(c) : ""; i.dispatchEvent(new Event("input", { bubbles: true })); };
+V26.bkKey = (id, v) => { BK.digits = padKey(BK.digits, v); bkType(); };
+V26.bkNeg = (id, v, e, el) => { BK.neg = !BK.neg; el.setAttribute("aria-pressed", BK.neg); bkType(); };
+V26.bkAgain = () => { $("#bk-pad").hidden = false; if (BK.d !== undefined) bkType(); };                    // a tap on the amount brings the keys back
 /* Which of the not yet cleared ones explain the difference, if any: up to 12 of them, every combination. */
 function bkPending(list, need){ const l = list.slice(0, 12); for (let m = 1; m < 1 << l.length; m++){ let s = 0; for (let i = 0; i < l.length; i++) if (m >> i & 1) s += l[i].v; if (s === need) return l.filter((_, i) => m >> i & 1).map(x => x.t); } return null; }
 function bkResult(a, bank){
@@ -159,7 +164,7 @@ function bkResult(a, bank){
 const bkRow = (t, a, s) => `<button class="li" data-act="bkTx" data-id="${esc(t.id)}"><span class="grow1"><span class="t">${esc(t.xfer ? "Transferência" : t.payee || catLabel(t))}</span><span class="s">${esc(dateLabel(t.date))}${s ? ". " + s : ""}</span></span><b>${money(bkAmt(t, a))}</b></button>`;
 V26.bkGo = () => {
   const a = acct(BK?.id), raw = $("#bk-v").value.trim(); if (!a) return; if (!/\d/.test(raw)) return toast("Digite o saldo que o banco mostra"); const bank = bkOwe(a) ? -Math.abs(parseAmount(raw)) : parseAmount(raw), r = bkResult(a, bank); Object.assign(BK, r, { bank });
-  const out = $("#bk-out"), act = $("#bk-act"), ed = canEdit(), M = money(Math.abs(r.d));
+  const out = $("#bk-out"), act = $("#bk-act"), ed = canEdit(), M = money(Math.abs(r.d)); if ($("#bk-pad")) $("#bk-pad").hidden = true;
   if (r.k !== "off"){
     if (ed){ a.chk = { d: today(), v: bank }; save("meta"); const wait = new Set((r.pend || []).map(t => t.id)); for (const t of allTx().filter(t => (t.account === a.id || t.xfer === a.id) && !t.cleared && !wait.has(t.id) && t.date <= today())){ t.cleared = true; save("tx-" + mk(t.date)); } invalidate(); }
     out.innerHTML = `<div class="banner gold"><span><b>${r.k === "same" ? "Está igual." : "Fica igual quando estes forem lançados."}</b> ${r.k === "same" ? "Tudo desta conta está no seu orçamento." : `O banco ainda não considerou ${r.pend.length === 1 ? "este" : `estes ${r.pend.length}`}.`}</span></div>${r.pend ? `<div class="list">${r.pend.map(t => bkRow(t, a.id)).join("")}</div>` : ""}`;

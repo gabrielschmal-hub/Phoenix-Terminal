@@ -1,4 +1,5 @@
 # How Phoenix works: the page, the tips and the tour (v2.27). Usage: python3 tests/guide.py  (web server on 8765)
+import noclose
 import asyncio
 from playwright.async_api import async_playwright
 P, F = [], []

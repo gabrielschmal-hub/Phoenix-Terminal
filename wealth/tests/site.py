@@ -1,5 +1,6 @@
 # The website around the app: every page, every width, the films, the menu, the links and the split calculator.
 # Needs: python3 -m playwright, Chrome, and web/ served on localhost:8765 with /pricing answering pricing.html (as on Vercel) and vercel.json's headers. python3 tests/site.py [folder for screenshots]
+import noclose
 import asyncio, pathlib, random, re, sys
 from playwright.async_api import async_playwright
 U = "http://localhost:8765/"; PG = ["what-you-get", "trips", "pricing", "your-data", "about"]; OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None; P, F = [], []

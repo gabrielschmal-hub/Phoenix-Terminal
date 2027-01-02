@@ -1,5 +1,6 @@
 # Bills, swiping, news and reminders: the real app against a real throwaway Postgres; the photo reader and notifications are pretend.
 # Needs the web folder on 8765 and "w5" with 001 to 013 (tests/fresh.sh). python3 tests/bill.py
+import noclose
 import asyncio, base64, io, json, random, sys
 from PIL import Image, ImageDraw
 from playwright.async_api import async_playwright

@@ -35,6 +35,8 @@ function parseAmount(s){
   return isNaN(v) ? 0 : (neg ? -v : v);
 }
 function toast(msg){ document.querySelectorAll(".toast").forEach(x => x.remove()); const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role","status"); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); }
+/* a message with something to tap */
+function toastDo(msg, label, go2){ toast(msg); const t = document.querySelector(".toast"); if (!t) return; const n = t.cloneNode(true), b = document.createElement("button"); n.classList.add("do"); b.type = "button"; b.textContent = label; b.addEventListener("click", () => { n.remove(); go2(); }); n.append(b); t.replaceWith(n); setTimeout(() => n.remove(), 6500); }
 const PALETTE = ["--c1","--c2","--c3","--c4","--c5","--c6","--c7","--c8"];
 
 /* ---------------- state ---------------- */
@@ -524,7 +526,7 @@ function subsView(){
     ${rises.length ? `<div class="banner" style="margin:12px 0 0;background:var(--amberBg);border-color:transparent"><b>${rises.length} price rise${rises.length === 1 ? "" : "s"}:</b> ${rises.map(r => `${esc(r.name)} +${money(r.rise)}`).join(" · ")}</div>` : ""}</div>
   <div class="sect"><span class="clabel">Scheduled by you</span><button class="btn sm primary" data-act="scAdd">+ Schedule a payment</button></div>
   <div class="list">${SC.length ? SC.slice().sort((a, b) => (scOccurrences(a, today(), "9999-12-31")[0] || "9").localeCompare(scOccurrences(b, today(), "9999-12-31")[0] || "9")).map(s => { const nx = scOccurrences(s, today(), "9999-12-31")[0];
-      return `<button class="li" data-act="scEdit" data-id="${s.id}"><span class="grow1"><span class="t">${esc(s.name)}${s.auto ? ` <span class="sc-auto">auto</span>` : ""}</span><span class="s">${esc(SC_FREQ[s.freq][0])} · ${nx ? "next " + esc(dateLabel(nx)) : "no more dates"}${s.cat && cat(s.cat) ? " · " + esc(cat(s.cat).name) : ""}</span></span><b class="${s.amount > 0 ? "up" : ""}">${s.amount > 0 ? "+" : ""}${money(Math.abs(s.amount))}</b></button>`; }).join("")
+      return `<button class="li" data-act="scEdit" data-id="${s.id}"><span class="grow1"><span class="t">${esc(s.name)}${s.auto ? ` <span class="sc-auto">auto</span>` : s.ask ? ` <span class="sc-auto">asks first</span>` : ""}</span><span class="s">${esc(SC_FREQ[s.freq][0])} · ${nx ? "next " + esc(dateLabel(nx)) : "no more dates"}${s.cat && cat(s.cat) ? " · " + esc(cat(s.cat).name) : ""}</span></span><b class="${s.amount > 0 ? "up" : ""}">${s.amount > 0 ? "+" : ""}${money(Math.abs(s.amount))}</b></button>`; }).join("")
     : `<div class="li muted">Add rent, bills, subscriptions or salary with the day they come out. They show on the calendar and can be recorded for you on the day.</div>`}</div>
   ${rnView()}
   <div class="sect"><span class="clabel">Found in your transactions</span></div>
@@ -649,6 +651,7 @@ function payeeMemory(){
 function learnedCat(payee){ const m = payeeMemory()[normPayee(payee)]; return m ? m.cat : null; }
 
 /* ---------- 1. quick add: number pad first, learned suggestions ---------- */
+const V26 = {};                                                        // what a tap does, by name: every later block adds its own
 let QA = null;
 function recentCombos(){
   const since = addDays(today(), -120), cnt = {};
@@ -667,46 +670,79 @@ function recentCats(){
   return top.slice(0, 8);
 }
 function lastAccount(){ let a = null; try { a = localStorage.getItem("phoenix.wealth.lastAcc"); } catch(_) {} return acct(a) && !acct(a).closed ? a : (accts().find(x => x.onBudget && !x.closed) || accts()[0] || {}).id; }
+/* What a category still has in the month of that day. `ex` is the entry being changed: what it took is given back first. */
+function leftIn(id, date, ex){
+  const c = cat(id); if (!c || c.ccAccount || c.owed) return null;
+  const m = mk(date || today()), rows = LEFTS[m] = LEFTS[m] || budgetFor(m).rows; let v = rows[id] ? rows[id].available : null; if (v == null) return null;
+  if (ex && mk(ex.date) === m) v -= isSplit(ex) ? ex.parts.filter(p => p.cat === id).reduce((s, p) => s + p.amount, 0) : ex.cat === id ? ex.amount : 0;
+  return v;
+}
+const leftCls = v => v < 0 ? "neg" : v === 0 ? "zero" : "pos";
+/* "€200.00 left in Food, €176.00 after this" */
+function leftLine(id, cents, date, ex){
+  const v = leftIn(id, date, ex); if (v == null) return ""; const n = `<b>${esc(cat(id).name)}</b>`, far = mk(date || today()) !== curMonth() ? ` (${esc(monthLabel(mk(date)))})` : "";
+  if (!cents) return v < 0 ? `<span class="down">${n} is already ${money(-v)} over</span>${far}` : `${money(v)} left in ${n}${far}`;
+  return v >= cents ? `${n}${far}: ${money(v)} now, <b class="up">${money(v - cents)}</b> after this` : `<span class="down">${n}${far} has ${money(Math.max(0, v))}. This is <b>${money(cents - Math.max(0, v))}</b> too much.</span>`;
+}
+/* The same payment, already put in by its schedule a few days ago: so nobody adds their rent twice. */
+function twinOf(amount, payee, date, ex){
+  if (!amount) return null; const n = normPayee(payee || "");
+  return allTx().find(t => t.sched && t.id !== ex && Math.abs(daysBetween(t.date, date)) <= 6 && (t.amount === amount || (n && normPayee(t.payee) === n && Math.abs(t.amount - amount) <= Math.abs(amount) * .25))) || null;
+}
+const twinHtml = t => `<div class="banner qa-tw"><span><b>${esc(t.payee)} is already in.</b> Your scheduled payment added ${money(Math.abs(t.amount))} on ${esc(dShort(t.date))}.</span></div>`;
+const QV = () => (window.PX_TRY && PX_TRY.qa) || 2;                    // which of the three pages
 function openQuickAdd(){
-  QA = { digits: "", kind: "out", payee: "", cat: null, account: lastAccount(), date: today(), paidBy: null };
-  openSheet(`<div class="qa">
-    <div class="qa-top"><div class="seg qa-kind" role="group" aria-label="Money out or in"><button data-act="qaKind" data-v="out" aria-pressed="true">Spent</button><button data-act="qaKind" data-v="in" aria-pressed="false">Received</button></div>
-      <button class="btn ghost sm" data-act="qaMore">More options</button></div>
-    <div class="qa-amt" id="qa-amt" aria-live="polite">${money(0)}</div>
-    <div class="qa-combos" id="qa-combos"></div>
-    <input id="qa-payee" class="qa-payee" placeholder="Where? (payee)" autocomplete="off" list="qa-payees">
-    <datalist id="qa-payees">${Object.values(payeeMemory()).sort((a, b) => b.n - a.n).slice(0, 80).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>
-    <div class="qa-cats" id="qa-cats"></div>
-    <div class="qa-row"><select id="qa-acc" aria-label="Account">${accts().filter(a => !a.closed).map(a => `<option value="${a.id}" ${a.id === QA.account ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
-      <input id="qa-date" type="date" value="${QA.date}" aria-label="Date">${splitOn() ? `<select id="qa-paid" aria-label="Paid by">${S.members.map(m => `<option value="${esc(m.user_id)}" ${m.user_id === myUid() ? "selected" : ""}>Paid by ${esc(m.name)}</option>`).join("")}</select>` : ""}</div>
-    ${padHtml("qaKey")}
-    <button class="btn primary qa-save" data-act="qaSave">Save</button></div>`, el => {
-    el.querySelector("#qa-payee").addEventListener("input", e => { QA.payee = e.target.value; const c = learnedCat(QA.payee); if (c && !QA.catTouched){ QA.cat = c === "rta" ? null : c; if (c === "rta") QA.kind = "in"; qaPaint(); } });
-    el.querySelector("#qa-acc").addEventListener("change", e => { QA.account = e.target.value; });
-    el.querySelector("#qa-date").addEventListener("change", e => { QA.date = e.target.value || today(); });
+  QA = { digits: "", kind: "out", payee: "", cat: null, account: lastAccount(), date: today(), paidBy: null, step: 1, rc: recentCats(), cb: recentCombos() };
+  const V = QV(), open = accts().filter(a => !a.closed);
+  const kind = `<div class="seg qa-kind" role="group" aria-label="Money out or in"><button data-act="qaKind" data-v="out" aria-pressed="true">Spent</button><button data-act="qaKind" data-v="in" aria-pressed="false">Received</button></div>`, more = `<button class="btn ghost sm" data-act="qaMore">More options</button>`;
+  const amt = `<div class="qa-amt" id="qa-amt" aria-live="polite">${money(0)}</div>`, pad = padHtml("qaKey"), left = `<div class="qa-left" id="qa-left" aria-live="polite"></div>`, save = `<button class="btn primary qa-save" id="qa-go" data-act="qaSave">Save</button>`;
+  const payee = `<input id="qa-payee" class="qa-payee" placeholder="Where? (payee)" aria-label="Where? (payee)" autocomplete="off" list="qa-payees"><datalist id="qa-payees">${Object.values(payeeMemory()).sort((a, b) => b.n - a.n).slice(0, 80).map(p => `<option value="${esc(p.name)}">`).join("")}</datalist>`;
+  const row = `<div class="qa-row"><select id="qa-acc" aria-label="Account">${open.map(a => `<option value="${a.id}" ${a.id === QA.account ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select>
+      <input id="qa-date" type="date" value="${QA.date}" aria-label="Date">${splitOn() ? `<select id="qa-paid" aria-label="Paid by">${S.members.map(m => `<option value="${esc(m.user_id)}" ${m.user_id === myUid() ? "selected" : ""}>Paid by ${esc(m.name)}</option>`).join("")}</select>` : ""}</div>`;
+  const combos = `<div class="qa-combos" id="qa-combos"></div>`, top = `<div class="qa-top">${kind}${more}</div>`;
+  openSheet(V === 1 ? `<div class="qa qa1">${top}${amt}${left}${combos}${payee}<div class="qa-cats" id="qa-cats"></div>${row}${pad}${save}</div>`
+    : V === 2 ? `<div class="qa qa2">${top}${amt}${payee}<div class="qt-g" id="qa-tiles"></div><div class="qa-mid">${left}${combos}</div>${row}${pad}${save}</div>`
+    : `<div class="qa qa3" data-step="1"><div class="q3-1">${top}${amt}${combos}${pad}<button class="btn primary qa-save" data-act="qaNext">Next: from which category?</button></div>
+      <div class="q3-2"><div class="qa-top"><button class="btn ghost sm" data-act="qaBack">‹ Amount</button><b class="q3-a" id="qa-amt2"></b></div>${payee}${row}${left}<div id="qa-list"></div><button class="btn primary qa-save" id="qa-go" data-act="qaSave">Save</button></div></div>`, el => {
+    el.querySelector("#qa-payee").addEventListener("input", e => { QA.payee = e.target.value; const c = learnedCat(QA.payee); if (c && !QA.catTouched){ QA.cat = c === "rta" ? null : c; if (c === "rta") QA.kind = "in"; } qaPaint(); });
+    el.querySelector("#qa-acc").addEventListener("change", e => { QA.account = e.target.value; qaPaint(); });
+    el.querySelector("#qa-date").addEventListener("change", e => { QA.date = e.target.value || today(); qaPaint(); });
     qaPaint();
   });
 }
 function qaCents(){ return padCents(QA.digits); }
+const qaNeeds = () => QA.kind === "out" && !!acct(QA.account)?.onBudget;
 function qaPaint(){
-  const el = $("#qa-amt"); if (!el) return;
-  el.textContent = (QA.kind === "out" ? "−" : "+") + money(qaCents()).replace("-", ""); el.classList.toggle("qa-in", QA.kind === "in");
+  const el = $("#qa-amt"); if (!el) return; const cents = qaCents(), txt = (QA.kind === "out" ? "−" : "+") + money(cents).replace("-", ""), need = qaNeeds(), rc = QA.rc;
+  el.textContent = txt; el.classList.toggle("qa-in", QA.kind === "in"); const a2 = $("#qa-amt2"); if (a2){ a2.textContent = txt; a2.classList.toggle("up", QA.kind === "in"); }
   document.querySelectorAll('[data-act="qaKind"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.v === QA.kind));
-  $("#qa-cats").innerHTML = QA.kind === "in" ? `<span class="qa-note">Adds to the money left to plan</span>`
-    : recentCats().map(id => { const c = cat(id); return c ? `<button class="qa-chip${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}">${emo(c, true)}${esc(c.name)}</button>` : ""; }).join("") + `<select class="qa-chip qa-all" data-qa="all" aria-label="All categories">${catOptions(recentCats().includes(QA.cat) ? "" : (QA.cat || ""), false).replace("Choose a category", "All categories…")}</select>`;
-  const cb = recentCombos();
-  $("#qa-combos").innerHTML = QA.kind === "out" && cb.length ? cb.map((o, i) => `<button class="qa-combo" data-act="qaCombo" data-v="${i}">${esc(o.payee || cat(o.cat)?.name || "")} · ${money(o.amount)}</button>`).join("") : "";
+  const note = QA.kind === "in" ? `<span class="qa-note">Adds to the money left to plan</span>` : !need ? `<span class="qa-note">This account isn't part of your budget, so no category is needed</span>` : "";
+  const left = id => { const v = leftIn(id, QA.date); return v == null ? "" : `<small class="${leftCls(v)}">${money(v)}</small>`; };
+  const all = `<select class="qa-chip qa-all" data-qa="all" aria-label="All categories">${catOptions(rc.includes(QA.cat) ? "" : (QA.cat || ""), false, QA.date).replace("Choose a category", "All categories…")}</select>`;
+  const cs = $("#qa-cats"); if (cs) cs.innerHTML = note || rc.map(id => { const c = cat(id); return c ? `<button class="qa-chip qa-c2${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}">${emo(c, true)}<span>${esc(c.name)}${left(id)}</span></button>` : ""; }).join("") + all;
+  const ts = $("#qa-tiles"); if (ts){ const l = rc.slice(0, 5); if (QA.cat && !l.includes(QA.cat) && cat(QA.cat)) l[4] = QA.cat;
+    ts.innerHTML = note || l.map(id => { const c = cat(id), v = leftIn(id, QA.date), r = (LEFTS[mk(QA.date)] || {})[id], had = r ? r.available - Math.min(0, r.activity) : 0; return `<button class="qt${QA.cat === id ? " on" : ""}" data-act="qaCat" data-v="${id}" aria-pressed="${QA.cat === id}"><span class="qt-n">${emo(c, true)}<b class="${leftCls(v)}">${moneyR(v)}</b></span><span class="qt-c">${esc(c.name)}</span><i class="bar" aria-hidden="true"><i style="width:${had > 0 ? Math.max(0, Math.min(100, v / had * 100)).toFixed(0) : 0}%"></i></i></button>`; }).join("") + `<label class="qt qt-all"><span class="qt-n"><b>${cats().filter(c => !c.hidden && !c.ccAccount).length} ›</b></span><span class="qt-c">All categories</span><select data-qa="all" aria-label="All categories">${catOptions(QA.cat || "", false, QA.date)}</select></label>`; }
+  const ls = $("#qa-list"); if (ls && QA.step === 2){ const li = id => { const c = cat(id), v = leftIn(id, QA.date); return v == null ? "" : `<button class="q3-r" data-act="qaPick" data-v="${id}">${emo(c, true)}<span class="grow1">${esc(c.name)}</span><span class="q3-v"><b class="${leftCls(v)}">${money(v)}</b><small>${v >= cents ? `${money(v - cents)} after` : `${money(cents - Math.max(0, v))} too much`}</small></span></button>`; };
+    const first = [...new Set([QA.cat, ...rc.slice(0, 5)])].filter(x => x && cat(x)); ls.innerHTML = note || `<h3>You use these most</h3>${first.map(li).join("")}${groups().filter(g => g.sys !== "cc").map(g => { const x = cats().filter(c => c.group === g.id && !c.hidden && !first.includes(c.id)).map(c => li(c.id)).join(""); return x ? `<h3>${esc(g.name)}</h3>${x}` : ""; }).join("")}`; }
+  const cb = QA.cb, cw = $("#qa-combos"); if (cw) cw.innerHTML = QA.kind === "out" && cb.length && !(QV() === 2 && (cents || QA.cat)) ? cb.map((o, i) => `<button class="qa-combo" data-act="qaCombo" data-v="${i}">${esc(o.payee || cat(o.cat)?.name || "")} · ${money(o.amount)}</button>`).join("") : "";
+  const tw = twinOf(QA.kind === "out" ? -cents : cents, QA.payee, QA.date), L = $("#qa-left"), go2 = $("#qa-go");
+  if (L) L.innerHTML = tw ? twinHtml(tw) : need && V3off() ? QA.cat ? leftLine(QA.cat, cents, QA.date) : cents || QV() === 1 || !cb.length ? "Tap the category it comes from" : "" : ""; if (go2){ go2.textContent = tw ? "Add it again" : "Save"; go2.hidden = QV() === 3 && !note; }
 }
+const V3off = () => QV() !== 3;
+V26.qaNext = () => { if (!qaCents()) return toast("Type the amount"); QA.step = 2; $(".qa3").dataset.step = "2"; $(".sheet").scrollTop = 0; qaPaint(); };
+V26.qaBack = () => { QA.step = 1; $(".qa3").dataset.step = "1"; $(".sheet").scrollTop = 0; qaPaint(); };
+V26.qaPick = (id, v) => { QA.cat = v; QA.catTouched = true; qaSave(); };
 function qaSave(){
   const amt = qaCents(); if (!amt){ toast("Type the amount"); return; }
   if (!QA.account){ toast("Add an account first"); return; }
   const a = acct(QA.account);
   if (QA.kind === "out" && a.onBudget && !QA.cat){ toast("Pick a category"); return; }
-  const payee = ($("#qa-payee")?.value || "").trim(), paid = $("#qa-paid")?.value;
+  const payee = ($("#qa-payee")?.value || "").trim(), paid = $("#qa-paid")?.value, v = qaNeeds() ? leftIn(QA.cat, QA.date) : null;
   const t = { id: newId(), ts: Date.now(), date: QA.date || today(), account: QA.account, amount: QA.kind === "out" ? -amt : amt, payee, cat: a.onBudget ? (QA.kind === "in" ? "rta" : QA.cat) : null, cleared: false };
   if (paid) t.paidBy = paid;
   try { localStorage.setItem("phoenix.wealth.lastAcc", QA.account); } catch(_) {}
-  putTx(t); closeSheet(); render(); toast(`${QA.kind === "out" ? "Spent" : "Received"} ${money(amt)}${t.cat && cat(t.cat) ? " · " + cat(t.cat).name : ""}`);
+  putTx(t); closeSheet(); render(); const n = t.cat && cat(t.cat) ? cat(t.cat).name : "";
+  toast(QA.kind === "in" ? `Received ${money(amt)}` : v == null ? `Spent ${money(amt)}` : v >= amt ? `Spent ${money(amt)}. ${n} has ${money(v - amt)} left` : `Spent ${money(amt)}. ${n} is ${money(amt - v)} over`);
 }
 
 /* ---------- 4. can I afford it? ---------- */
@@ -879,7 +915,7 @@ function pushNoLetters(){ try { localStorage.setItem(PUSH_L, "0"); } catch (_) {
 async function pushDisable(){
   try { const reg = await navigator.serviceWorker.getRegistration(); const sub = reg && await reg.pushManager.getSubscription();
     if (sub){ await rpc("pw_push_unsubscribe", { p_endpoint: sub.endpoint }).catch(() => {}); await sub.unsubscribe(); } } catch(_) {}
-  try { localStorage.removeItem("phoenix.wealth.push"); localStorage.removeItem(PUSH_L); } catch(_) {} toast("Notifications off"); openSettings();
+  try { localStorage.removeItem("phoenix.wealth.push"); localStorage.removeItem(PUSH_L); localStorage.removeItem(PUSH_DUE); } catch(_) {} toast("Notifications off"); openSettings();
 }
 async function pushSyncPrefs(){
   let ep = null; try { ep = localStorage.getItem("phoenix.wealth.push"); } catch(_) {} if (!ep || BACKEND !== "supabase") return;
@@ -889,6 +925,12 @@ async function pushSyncPrefs(){
 }
 /* after a change of language the notices follow */
 const pushLang = () => { try { if (pushIsOn() && (localStorage.getItem("phoenix.wealth.pushlang") || "en") !== LANG) pushSyncPrefs(); } catch (_) {} };
+/* the morning a scheduled payment is due: its own switch on this device, on unless someone turned it off */
+const PUSH_DUE = "phoenix.wealth.pushdue", pushDueOn = () => { try { return pushIsOn() && localStorage.getItem(PUSH_DUE) !== "0"; } catch (_) { return false; } };
+V26.pushDue = async () => {
+  const on = !pushDueOn(); if (on && !pushIsOn()){ try { localStorage.setItem(PUSH_L, "0"); } catch (_) {} if (!await pushTurn()) return openSettings(); }
+  try { await rpc("pw_push_due_set", { p_endpoint: localStorage.getItem("phoenix.wealth.push"), p_on: on }); localStorage.setItem(PUSH_DUE, on ? "1" : "0"); toast(on ? "You'll hear about it that morning" : "You won't be told about scheduled payments"); } catch (e){ toast(rpcMsg(e)); } openSettings();
+};
 const pushIsOn = () => { try { return !!localStorage.getItem("phoenix.wealth.push"); } catch(_) { return false; } };
 
 /* ---------- 13. line icons (optional; emoji stay the default) ---------- */
@@ -1159,38 +1201,74 @@ function openScheduleSheet(id, preset){
     <label class="f">Account<select id="sc-acc">${accts().filter(a => !a.closed).map(a => `<option value="${a.id}" ${a.id === s.account ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label></div>
     <label class="f" id="sc-cat-w">Category<select id="sc-cat">${catOptions(s.cat, kind === "in")}</select></label>
     <label class="f">Ends (optional)<input id="sc-end" type="date" value="${s.end || ""}"></label>
-    <label class="row small" style="margin:4px 0 12px;font-weight:600;gap:8px"><input type="checkbox" id="sc-auto" ${s.auto ? "checked" : ""} style="width:20px;height:20px"> Record it in my transactions on the day</label>
+    <label class="f">On the day<select id="sc-auto"><option value="1" ${s.auto ? "selected" : ""}>Add it to my budget and tell me</option><option value="ask" ${!s.auto && s.ask ? "selected" : ""}>Ask me before adding it</option><option value="0" ${!s.auto && !s.ask ? "selected" : ""}>Only show it in the calendar</option></select></label>
     <div class="actions">${s0 ? `<button class="btn danger" data-act="scDel" data-id="${s.id}">Delete</button>` : ""}<button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="scSave" data-id="${s.id}" data-v="${kind}">Save</button></div>`);
 }
 function scSave(id, kind){
   const name = $("#sc-name").value.trim(), amt = Math.abs(parseAmount($("#sc-amt").value)), start = $("#sc-start").value;
   if (!name){ toast("Give it a name"); return; } if (!amt){ toast("Enter the amount"); return; } if (!start){ toast("Pick the next date"); return; }
   const kd = document.querySelector('[data-act="scKind"][aria-pressed="true"]')?.dataset.v || kind;
-  const s = { id, name, amount: kd === "in" ? amt : -amt, cat: $("#sc-cat").value || (kd === "in" ? "rta" : ""), account: $("#sc-acc").value, freq: $("#sc-freq").value, start, auto: $("#sc-auto").checked };
+  const s = { id, name, amount: kd === "in" ? amt : -amt, cat: $("#sc-cat").value || (kd === "in" ? "rta" : ""), account: $("#sc-acc").value, freq: $("#sc-freq").value, start, auto: $("#sc-auto").value === "1" }; if ($("#sc-auto").value === "ask") s.ask = true;
   if ($("#sc-end").value) s.end = $("#sc-end").value;
   if (kd === "out" && acct(s.account)?.onBudget && !s.cat){ toast("Pick a category"); return; }
   const old = scList().find(x => x.id === id); if (old && old.done && old.start === s.start) s.done = old.done;
+  else if (old && (s.auto || s.ask) && !old.auto && !old.ask && s.start < today()) s.done = addDays(today(), -1);           // switched on later: the past stays as it was
   const l = (S.meta.scheduled = S.meta.scheduled || []), i = l.findIndex(x => x.id === id);
   if (i > -1) l[i] = s; else l.push(s);
   save("meta"); closeSheet(); render(); toast(`${name} scheduled · ${SC_FREQ[s.freq][0].toLowerCase()}`);
 }
+/* Already there, from the bank or by hand: the same amount, or the same name and nearly the same amount, within three days. */
+const scThere = (s, d) => { const n = normPayee(s.name); return allTx().some(t => t.account === s.account && !t.xfer && Math.abs(daysBetween(t.date, d)) <= 3 && (t.amount === s.amount || (normPayee(t.payee || "") === n && Math.abs(t.amount - s.amount) <= Math.abs(s.amount) * .25))); };
+function scPut(s, d, amount, n = 0){
+  const tid = `s${s.id}-${d.replace(/-/g, "")}`, on = acct(s.account)?.onBudget;
+  const t = { id: findTx(tid) ? newId() : tid, ts: Date.now() + n, date: d, account: s.account, amount, payee: s.name, cat: on ? (s.cat || (amount > 0 ? "rta" : null)) : null, cleared: false, memo: "Scheduled", sched: s.id }; putTx(t); return t;
+}
 /* record due scheduled payments once, on or after their day; skip if the bank import already has it. The payment and its day make the entry's id,
-   so two phones that open at the same moment write the same entry, not two. */
+   so two phones that open at the same moment write the same entry, not two. What was added stands on the overview until someone has seen it. */
 function scRunDue(){
   if (!canEdit() || !S.meta || !scList().length) return;
   let made = 0, changed = false; const td = today();
   for (const s of scList()){
     if (!s.auto) continue;
     const from = s.done ? addDays(s.done, 1) : s.start;
-    for (const d of scOccurrences(s, from, td)){
-      const dup = allTx().find(t => t.account === s.account && t.amount === s.amount && Math.abs(daysBetween(t.date, d)) <= 3 && !t.xfer);
-      if (!dup){ const tid = `s${s.id}-${d.replace(/-/g, "")}`; putTx({ id: findTx(tid) ? newId() : tid, ts: Date.now() + made, date: d, account: s.account, amount: s.amount, payee: s.name, cat: acct(s.account)?.onBudget ? (s.cat || (s.amount > 0 ? "rta" : null)) : null, cleared: false, memo: "Scheduled", sched: s.id }); made++; }
-      s.done = d; changed = true;
-    }
+    for (const d of scOccurrences(s, from, td)){ if (!scThere(s, d)) scPut(s, d, s.amount, made++); s.done = d; changed = true; }
   }
   if (changed) save("meta");
-  if (made){ render(); toast(`${made} scheduled payment${made === 1 ? "" : "s"} recorded`); }
+  if (made) render();
 }
+/* the payments that ask first: the oldest open day of each, up to a month back */
+function scAsk(){
+  const td = today(), out = [];
+  for (const s of scList()) if (s.ask && !s.auto){ const from = s.done ? addDays(s.done, 1) : s.start, back = addDays(td, -31), d = scOccurrences(s, from > back ? from : back, td).find(x => !scThere(s, x)); if (d) out.push({ s, d }); }
+  return out;
+}
+const scNews = () => allTx().filter(t => t.sched && !t.told && t.date >= addDays(today(), -10) && t.date <= today()).sort((x, y) => y.date.localeCompare(x.date));
+const scDay = d => { const n = daysBetween(d, today()); return n === 0 ? "today" : n === 1 ? "yesterday" : `on ${dShort(d)}`; };
+function scCard(){
+  if (!canEdit() || !accts().length) return ""; const ask = scAsk(), add = scNews(); if (!ask.length && !add.length) return "";
+  const icon = id => cat(id) ? emo(cat(id)) : `<span class="emo" aria-hidden="true">📅</span>`, amt = a => `<b class="py-a${a > 0 ? " up" : ""}">${a > 0 ? "+" : ""}${money(a > 0 ? a : -a)}</b>`;
+  return `<section class="panel py sc-n" aria-label="Scheduled payments"><div class="py-h"><span class="grow1"><h2 class="ov-h">${ask.length ? "Scheduled payments" : add.length === 1 ? "A scheduled payment was added" : `${add.length} scheduled payments were added`}</h2><span class="muted small">${ask.length ? `${ask.length} waiting for your OK` : "Phoenix put it in your budget for you"}</span></span>${add.length ? `<button class="btn" data-act="scSeen">${ask.length ? "Seen" : "OK"}</button>` : ""}</div>
+    ${ask.map(({ s, d }) => `<button class="py-r" data-act="scAskOpen" data-id="${esc(s.id)}" data-v="${d}">${icon(s.cat)}<span class="grow1"><b>${esc(s.name)}</b><span><em>${s.amount > 0 ? "Did it come in?" : "Add it?"}</em> Due ${scDay(d)}</span></span>${amt(s.amount)}</button>`).join("")}
+    ${add.map(t => `<button class="py-r" data-act="scNewOpen" data-id="${esc(t.id)}">${icon(t.cat)}<span class="grow1"><b>${esc(t.payee)}</b><span>Added ${scDay(t.date)}, ${esc(acct(t.account)?.name || "")}</span></span>${amt(t.amount)}</button>`).join("")}</section>`;
+}
+const scTold = l => { const ms = new Set(); for (const t of l){ const f = findTx(t.id); if (f){ f.t.told = 1; ms.add("tx-" + f.m); } } if (ms.size) save(...ms); };
+V26.scSeen = () => { scTold(scNews()); render(); };
+V26.scNewOpen = id => {
+  const t = findTx(id)?.t; if (!t) return; const s = scList().find(x => x.id === t.sched), v = t.amount < 0 && t.cat ? leftIn(t.cat, t.date) : null;
+  openSheet(`<h2>${esc(t.payee)}, ${money(Math.abs(t.amount))}</h2><p>Phoenix added this ${scDay(t.date)}${s ? `, because you scheduled it: ${esc(SC_FREQ[s.freq][0].toLowerCase())}` : ""}. If you've already put it in by hand, take this one out.</p>
+    <div class="list"><div class="li"><span class="grow1 t">Account</span><b>${esc(acct(t.account)?.name || "")}</b></div>${cat(t.cat) ? `<div class="li"><span class="grow1 t">Category</span><b>${esc(cat(t.cat).name)}</b></div>` : ""}${v == null ? "" : `<div class="li"><span class="grow1 t">Left in it now</span><b class="${v < 0 ? "down" : ""}">${money(v)}</b></div>`}</div>
+    <div class="sc-x"><button class="btn sm" data-act="editTx" data-id="${esc(t.id)}">Change it</button>${s ? `<button class="btn sm" data-act="scEdit" data-id="${esc(s.id)}">Change the schedule</button>` : ""}</div>
+    <div class="actions"><button class="btn" data-act="scOut" data-id="${esc(t.id)}">Take it out</button><button class="btn primary" data-act="scOk" data-id="${esc(t.id)}">It's right</button></div>`);
+};
+V26.scOk = id => { const f = findTx(id); if (f) scTold([f.t]); closeSheet(); render(); };
+V26.scOut = id => { const f = findTx(id); if (!f) return; const t = { ...f.t }; removeTx(id); closeSheet(); render(); toastDo(`${t.payee} taken out`, "Undo", () => { putTx({ ...t, told: 1 }); render(); }); };
+V26.scAskOpen = (id, d) => {
+  const s = scList().find(x => x.id === id); if (!s) return; const a = Math.abs(s.amount);
+  openSheet(`<h2>${esc(s.name)}</h2><p>${s.amount > 0 ? `Due ${scDay(d)}. Did it come in?` : `Due ${scDay(d)}. Is it paid?`}</p><label class="f">Amount<input id="sk-amt" inputmode="decimal" value="${plain(a)}"></label><div class="qa-left t-left" id="sk-left" aria-live="polite"></div>
+    <div class="actions"><button class="btn" data-act="scSkip" data-id="${esc(id)}" data-v="${d}">Not this time</button><button class="btn primary" data-act="scYes" data-id="${esc(id)}" data-v="${d}">Add it</button></div>`, el => { const i = el.querySelector("#sk-amt"), f = () => { $("#sk-left").innerHTML = s.amount < 0 && s.cat ? leftLine(s.cat, Math.abs(parseAmount(i.value)), d) : ""; }; i.addEventListener("input", f); f(); });
+};
+V26.scSkip = (id, d) => { const s = scList().find(x => x.id === id); if (s){ s.done = d; save("meta"); } closeSheet(); render(); toast("Left out this time"); };
+V26.scYes = (id, d) => { const s = scList().find(x => x.id === id), c = Math.abs(parseAmount($("#sk-amt").value)); if (!s) return closeSheet(); if (!c) return toast("Enter the amount"); const t = scPut(s, d, s.amount > 0 ? c : -c); t.told = 1; s.done = d; save("meta", "tx-" + mk(d)); closeSheet(); render(); toast(`${s.name} added, ${money(c)}`); };
 
 /* ---------- search (magnifier, ⌘K / Ctrl+K, or "/") ---------- */
 const QSW = { sel: 0, items: [] };
@@ -1291,7 +1369,6 @@ function letterReport(kind, back = 0){
 /* ================= v2.6: 90-day radar (r9-), payday plan (pp-), goals (go-), essential or optional (es-),
    refunds and duplicates (td-), renewals (rn-), life events (le-), what to do now (nx-) =================
    All of it is worked out on this device from the plan already loaded. */
-const V26 = {};
 const ordinal = n => LANG !== "en" ? String(n) : n + (n % 10 === 1 && n !== 11 ? "st" : n % 10 === 2 && n !== 12 ? "nd" : n % 10 === 3 && n !== 13 ? "rd" : "th");
 const dayLong = d => new Date(d + "T12:00:00").toLocaleDateString(locale(), { weekday: "short", day: "numeric", month: "short" }).replace(PT_DOT, "");
 const dShort = d => new Date(d + "T12:00:00").toLocaleDateString(locale(), { day: "numeric", month: "short" }).replace(PT_DOT, "");      // near dates need no year
@@ -1893,7 +1970,7 @@ function overviewView(){
     <div class="ov-m ov-w"><span class="ov-l">Spent in ${esc(monthLabel(m, true))}</span><b class="ov-b">${money(spentTotal)}</b><span class="ov-s">of ${money(earned)} earned</span></div>
     <div class="ov-m ov-w"><span class="ov-l">Net worth</span><b class="ov-b">${money(nw)}</b><span class="ov-s">${delta}</span></div>
   </div>
-  <div class="ov-2"><div class="ov-c">${window.Pay ? Pay.card() : ""}${todoCard()}${letterCard()}</div>${r9Card()}</div>
+  <div class="ov-2"><div class="ov-c">${scCard()}${window.Pay ? Pay.card() : ""}${todoCard()}${letterCard()}</div>${r9Card()}</div>
   <h2 class="ov-h mr-h">Everything else</h2>
   <div class="panel mr-l">
     ${row(`data-act="rpOpen" data-v="spending"`, `Spent in ${esc(monthLabel(m, true))}`, earned ? `of ${money(earned)} earned` : "By category", money(spentTotal), " ov-n")}
@@ -3014,11 +3091,11 @@ function budgetView(){
     if (S.editCats) html += `<div class="gtools">${g.sys ? `<span class="muted small">Card payment categories are created for each credit card account.</span>` : `<button class="btn sm" data-act="addCat" data-id="${g.id}">+ Category</button><button class="btn sm" data-act="renameGroup" data-id="${g.id}">Rename</button><button class="btn sm" data-act="moveGroup" data-id="${g.id}" data-v="-1" aria-label="Move group up">↑</button><button class="btn sm" data-act="moveGroup" data-id="${g.id}" data-v="1" aria-label="Move group down">↓</button><button class="btn sm danger" data-act="deleteGroup" data-id="${g.id}">Delete</button>`}</div>`;
     if (!col) for (const c of cs){
       const r = B.rows[c.id], tl = targetLine(c, r);
-      const barc = tl.cls === "zero" ? "var(--faint)" : tl.cls === "pos" ? "var(--green)" : tl.cls === "warn" ? "var(--amber)" : "var(--red)";
+      const nb = BV() ? leftBar(c, r, tl) : null; if (nb) Object.assign(tl, nb); const barc = nb ? nb.col : tl.cls === "zero" ? "var(--faint)" : tl.cls === "pos" ? "var(--green)" : tl.cls === "warn" ? "var(--amber)" : "var(--red)";
       html += `<div class="crow" data-cid="${c.id}"${c.hidden ? ' style="opacity:.55"' : ""}>
         <div class="cname">${emo(c)}<div class="ctext"><button class="cn" data-act="catSheet" data-id="${c.id}"><span class="mobemo" aria-hidden="true">${iconStyle() === "line" ? `<svg class="ic-mob" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${lineIcon(c)}</svg>` : esc(catEmoji(c))} </span>${esc(c.name)}${c.hidden ? " (hidden)" : ""}</button>
           ${tl.pct !== null ? `<div class="bar"><i style="width:${(tl.pct*100).toFixed(0)}%;background:${barc}"></i></div>` : ""}
-          ${tl.text ? `<div class="meta">${esc(tl.text)}</div>` : ""}</div></div>
+          ${tl.text ? `<div class="meta${nb && nb.cls === "warn" ? " warn" : nb && nb.cls === "neg" ? " neg" : ""}">${esc(tl.text)}</div>` : ""}</div></div>
         <span class="num">${touch ? `<button class="assign-in" data-act="asOpen" data-id="${c.id}" aria-label="Change what's set aside for ${esc(c.name)}, now ${money(r.assigned)}">${plain(r.assigned)}</button>` : `<input class="assign-in" inputmode="decimal" aria-label="Set aside for ${esc(c.name)}" data-assign="${c.id}" value="${plain(r.assigned)}">`}</span>
         <span class="num col-act muted">${money(r.activity)}</span>
         <span class="num"><span class="chip ${chipCls(c, r)}">${money(r.available)}</span></span>
@@ -3201,14 +3278,53 @@ function barChart(labels, series, opts = {}){
 function compact(c){ return new Intl.NumberFormat(locale(), {notation:"compact", maximumFractionDigits:1}).format(c/100); }
 
 /* ---------------- sheets (modals) ---------------- */
-let sheetClose = null;
+let sheetClose = null, LEFTS = {};
+/* pages with something to lose: pulled away by accident, they can come back */
+const SHEET_KEEP = ["saveTx", "qaSave", "qaNext", "scSave", "pySave", "tpSave", "blSave", "tpCreate"].map(a => `[data-act="${a}"]`).join(",");
 function openSheet(html, onMount, opts){
-  const layer = $("#layer");
+  const layer = $("#layer"); LEFTS = {}; document.querySelectorAll(".toast.do").forEach(x => x.remove());
   layer.innerHTML = `<div class="overlay" data-act="overlay"><div class="sheet${opts && opts.wide ? " wide" : ""}" role="dialog" aria-modal="true">${html}</div></div>`;
-  const first = layer.querySelector("input:not([type=hidden]):not([hidden]),select,textarea"); if (first && window.innerWidth > 700) first.focus();
+  const s = layer.querySelector(".sheet"), first = layer.querySelector("input:not([type=hidden]):not([hidden]),select,textarea"); if (first && window.innerWidth > 700) first.focus();
   sheetClose = () => { layer.innerHTML = ""; sheetClose = null; };
-  onMount && onMount(layer.querySelector(".sheet")); layer.querySelectorAll(".qa-pad").forEach(tickOn);
+  s.addEventListener("input", () => { s.typed = true; }); s.addEventListener("click", e => { if (e.target.closest(".qa-key")) s.typed = true; }); sheetPull(s);
+  onMount && onMount(s); layer.querySelectorAll(".qa-pad").forEach(tickOn);
 }
+/* closed by pulling it down or by a tap beside it */
+function sheetAway(){
+  const layer = $("#layer"), o = layer.firstElementChild, s = o && o.querySelector(".sheet"); if (!s) return closeSheet();
+  const shut = sheetClose, keep = s.typed && s.querySelector(SHEET_KEEP); if (document.activeElement && o.contains(document.activeElement)) document.activeElement.blur(); closeSheet();
+  if (keep) toastDo("Closed without saving", "Open it again", () => { if (layer.firstElementChild) return; s.style.cssText = o.style.cssText = ""; o.classList.remove("off", "kb"); layer.append(o); sheetClose = shut; });
+}
+function sheetPull(s){
+  let y0 = null, x0 = 0, dy = 0, on = false, last = [0, 0], v = 0; const o = s.parentElement;
+  s.addEventListener("touchstart", e => {
+    y0 = null; if (e.touches.length > 1 || window.innerWidth > 700 || e.target.closest("input[type=range],.r9-svg,textarea")) return;
+    for (let n = e.target; n && n !== o; n = n.parentElement) if (n.scrollTop > 0) return;              // first back to the top, then down
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; dy = v = 0; on = false; last = [y0, e.timeStamp];
+  }, { passive: true });
+  s.addEventListener("touchmove", e => {
+    if (y0 == null) return; const t = e.touches[0], dx = Math.abs(t.clientX - x0); dy = t.clientY - y0;
+    if (!on){ if (Math.max(dx, Math.abs(dy)) < 4) return; if (dy <= 0 || dx > dy || !e.cancelable){ y0 = null; return; } on = true; s.style.animation = "none"; s.style.transition = "none"; }
+    e.preventDefault(); const gap = e.timeStamp - last[1]; if (gap > 0) v = (t.clientY - last[0]) / gap; last = [t.clientY, e.timeStamp];
+    s.style.transform = `translateY(${Math.max(0, dy)}px)`; o.style.background = `rgba(1,8,18,${(.5 * Math.max(0, 1 - dy / s.offsetHeight)).toFixed(3)})`;
+  }, { passive: false });
+  const end = () => {
+    if (!on){ y0 = null; return; } on = false; y0 = null; const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (dy > Math.min(130, s.offsetHeight * .3) || (v > .5 && dy > 36)){ if (calm) return sheetAway(); s.style.transition = ""; o.classList.add("off"); s.style.transform = "translateY(105%)"; o.style.background = "rgba(1,8,18,0)"; setTimeout(() => { if (o.isConnected) sheetAway(); }, 190); }
+    else { s.style.transition = ""; s.classList.add("back"); s.style.transform = ""; o.style.background = ""; setTimeout(() => s.classList.remove("back"), 280); }
+  };
+  s.addEventListener("touchend", end); s.addEventListener("touchcancel", end);
+}
+/* An iPhone lays its keyboard over the page and doesn't make the page shorter. The open sheet moves up to sit on top of it, with the field in view. */
+function sheetFit(){
+  const w = window.visualViewport, o = document.querySelector("#layer .overlay"); if (!w || !o) return;
+  const s = o.querySelector(".sheet"), a = document.activeElement, typing = a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && o.contains(a) && w.scale < 1.05, h = typing ? Math.round(o.getBoundingClientRect().bottom - w.offsetTop - w.height) : 0, up = h > 80, was = o.classList.contains("kb");
+  o.classList.toggle("kb", up); if (!up){ if (was){ o.style.removeProperty("--kb"); o.style.removeProperty("--vv"); } return; }
+  o.style.setProperty("--kb", h + "px"); o.style.setProperty("--vv", Math.round(w.height) + "px");
+  const r = a.getBoundingClientRect(), q = s.getBoundingClientRect(); if (r.top < q.top + 40 || r.bottom > q.bottom - 70) s.scrollTop += r.top - q.top - Math.max(40, (q.height - r.height) / 2 - 30);
+}
+if (window.visualViewport) for (const e of ["resize", "scroll"]) visualViewport.addEventListener(e, sheetFit);
+for (const e of ["focusin", "focusout"]) document.addEventListener(e, () => { if ($("#layer .overlay")) for (const t of [0, 120, 400]) setTimeout(sheetFit, t); });
 function closeSheet(){ sheetClose && sheetClose(); }
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
 
@@ -3251,7 +3367,7 @@ function deleteAccount(id){
 function cleanAssign(cid){ let ch = false; for (const m in S.assign){ if (cid in S.assign[m]){ delete S.assign[m][cid]; ch = true; if (!Object.keys(S.assign[m]).length) delete S.assign[m]; } } if (ch) save("assign"); }
 
 /* transaction sheet */
-let TXK = "out", TXS = null;          // TXS: the lines of a split being edited, or null
+let TXO = null, TXK = "out", TXS = null;          // TXS: the lines of a split being edited, or null
 function splitPaint(allowed){
   const w = $("#t-split"); if (!w) return;
   $("#t-cat-w").hidden = !!TXS || !allowed;
@@ -3274,11 +3390,12 @@ function splitAct(act, v){
   else if (act === "splitAdd") TXS.push({ cat: "", amt: "" });
   else if (act === "splitDel"){ TXS.splice(Number(v), 1); if (TXS.length < 2){ const c = TXS[0]?.cat || ""; TXS = null; refreshTx(c); return; } }
   else if (act === "splitFill"){ const l = TXS[TXS.length - 1], d = total - splitSum(); l.amt = plain(Math.abs(parseAmount(l.amt)) + d); }
-  splitPaint(true);
+  splitPaint(true); txLeft();
 }
-function catOptions(sel, inflow){
+function catOptions(sel, inflow, left, ex){                                  // left: a day; each category then says what it has in that month
+  const has = c => { const v = left ? leftIn(c.id, left, ex) : null; return v == null ? "" : ` · ${money(v)}`; };
   let o = inflow ? `<option value="rta" ${sel==="rta"?"selected":""}>Income</option>` : `<option value="">Choose a category</option>`;
-  for (const g of groups()){ if (g.sys === "cc") continue; const cs = cats().filter(c => c.group === g.id && (!c.hidden || c.id === sel)); if (!cs.length) continue; o += `<optgroup label="${esc(g.name)}">${cs.map(c => `<option value="${c.id}" ${sel===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</optgroup>`; }
+  for (const g of groups()){ if (g.sys === "cc") continue; const cs = cats().filter(c => c.group === g.id && (!c.hidden || c.id === sel)); if (!cs.length) continue; o += `<optgroup label="${esc(g.name)}">${cs.map(c => `<option value="${c.id}" ${sel===c.id?"selected":""}>${esc(c.name)}${has(c)}</option>`).join("")}</optgroup>`; }
   return o;
 }
 function openTxSheet(t, preset){
@@ -3296,13 +3413,14 @@ function openTxSheet(t, preset){
     <label class="f" id="t-to-w">To account<select id="t-to" data-act="txRefresh">${accOpts(to)}</select></label>
     <label class="f" id="t-payee-w">Payee<input id="t-payee" list="payees" value="${esc(t?.payee || "")}" autocomplete="off" placeholder="Who did you pay?"><datalist id="payees">${payees.map(p => `<option value="${esc(p)}">`).join("")}</datalist></label>
     <label class="f" id="t-cat-w">Category<select id="t-cat"></select></label>
+    <div class="qa-left t-left" id="t-left" aria-live="polite"></div>
     <div id="t-split"></div>
     ${S.members && S.members.length > 1 ? `<label class="f" id="t-paid-w">Paid by<select id="t-paid">${S.members.map(x => `<option value="${esc(x.user_id)}" ${(t?.paidBy || t?.by || myUid()) === x.user_id ? "selected" : ""}>${esc(x.user_id === myUid() ? "You" : x.name)}</option>`).join("")}</select></label>` : ""}
     <label class="f">Date<input id="t-date" type="date" value="${t?.date || today()}"></label>
     <label class="f">Memo<input id="t-memo" value="${esc(t?.memo || "")}" autocomplete="off"></label>
     <label class="row small" style="margin:4px 0 12px;font-weight:600"><input type="checkbox" id="t-clr" ${t?.cleared ? "checked" : ""}> Cleared (shows on your bank statement)</label>
     <div class="actions">${t ? `<button class="btn danger" data-act="deleteTx" data-id="${t.id}">Delete</button>` : ""}<button class="btn" data-act="cancel">Cancel</button><button class="btn primary" data-act="saveTx" data-id="${t?.id || ""}">Save</button></div>`,
-    () => { TXS = t && isSplit(t) ? t.parts.map(p => ({ cat: p.cat, amt: plain(Math.abs(p.amount)) })) : null; $("#t-amt").addEventListener("input", splitLeft); refreshTx(t?.cat ?? preset?.cat ?? (TXK === "in" ? "rta" : "")); });
+    () => { TXS = t && isSplit(t) ? t.parts.map(p => ({ cat: p.cat, amt: plain(Math.abs(p.amount)) })) : null; TXO = t || null; $("#t-amt").addEventListener("input", splitLeft); for (const i of ["#t-amt", "#t-payee"]) $(i).addEventListener("input", txLeft); $("#t-cat").addEventListener("change", txLeft); $("#t-date").addEventListener("change", () => refreshTx()); refreshTx(t?.cat ?? preset?.cat ?? (TXK === "in" ? "rta" : "")); });
 }
 function refreshTx(selCat){
   const from = acct($("#t-acc").value), to = acct($("#t-to").value);
@@ -3312,10 +3430,14 @@ function refreshTx(selCat){
   let needCat;
   if (TXK === "xfer") needCat = from && to && from.onBudget !== to.onBudget; else needCat = from && from.onBudget;
   $("#t-cat-w").hidden = !needCat;
-  if (needCat){ const inflow = TXK === "in" || (TXK === "xfer" && to && to.onBudget); $("#t-cat").innerHTML = catOptions(cur, inflow); }
+  if (needCat){ const inflow = TXK === "in" || (TXK === "xfer" && to && to.onBudget); $("#t-cat").innerHTML = catOptions(cur, inflow, $("#t-date").value, TXO); }
   if (TXK === "xfer" || !needCat) TXS = null;
   if (TXS && TXK === "out") TXS.forEach(l => { if (l.cat === "rta") l.cat = ""; });
-  splitPaint(needCat && TXK !== "xfer");
+  splitPaint(needCat && TXK !== "xfer"); txLeft();
+}
+function txLeft(){
+  const o = $("#t-left"); if (!o) return; const c = $("#t-cat").value, d = $("#t-date").value || today(), cents = Math.abs(parseAmount($("#t-amt").value)), tw = TXO || TXK === "xfer" ? null : twinOf(TXK === "in" ? cents : -cents, $("#t-payee").value, d), b = document.querySelector('.sheet [data-act="saveTx"]');
+  o.innerHTML = tw ? twinHtml(tw) : TXK !== "out" || TXS || $("#t-cat-w").hidden || !c ? "" : leftLine(c, cents, d, TXO); if (b && !TXO) b.textContent = tw ? "Add it again" : "Save";
 }
 function saveTx(id){
   const amt = Math.abs(parseAmount($("#t-amt").value)); if (!amt){ toast("Enter an amount"); return; }
@@ -3323,7 +3445,7 @@ function saveTx(id){
   if (!from){ toast("Add an account first"); return; }
   const old = id ? findTx(id)?.t : null;
   const t = {id: id || newId(), ts: old?.ts || Date.now(), date, memo: $("#t-memo").value.trim(), cleared: $("#t-clr").checked};
-  for (const k of ["by", "paidBy", "sched", "refundOf", "refundOk", "dupOk"]) if (old && old[k] !== undefined) t[k] = old[k];   // keep what this form doesn't show
+  for (const k of ["by", "paidBy", "sched", "told", "refundOf", "refundOk", "dupOk"]) if (old && old[k] !== undefined) t[k] = old[k];   // keep what this form doesn't show
   if ($("#t-paid") && ($("#t-paid").value !== (old?.by || myUid()) || t.paidBy)) t.paidBy = $("#t-paid").value;
   const catSel = $("#t-cat-w").hidden ? null : ($("#t-cat").value || null);
   if (TXK === "xfer"){
@@ -3438,6 +3560,7 @@ const ST_PG = {
   letters: ["Letters and notifications", () => { const L = letterPrefs();
     return `<p class="pf-p">A short review of how it went. It stays on the Overview until you've read it.</p>` + [["weekly", "Weekly", "Every Monday: last week and what's coming"], ["monthly", "Monthly", "On the 1st: the month that ended"], ["quarterly", "Quarterly", "Every 3 months: the bigger picture"]].map(([k, l, d]) => stRow(l, d, stSwitch(L[k], "ltrToggle", l, k))).join("")
       + `<h3 class="pf-h">Notifications</h3>` + stRow("Tell me when a letter is ready", pushIsOn() || isStandalone() ? "On this device" : "Open Phoenix from your Home Screen to turn this on", stSwitch(pushLettersOn(), pushLettersOn() ? "pushNoLetters" : "pushOn", "Tell me when a letter is ready")) + stRow("Name the category that moved most", "Never an amount. Turn it off to hear only that a letter is ready", stSwitch(!L.quiet, "pushQuiet", "Name the category that moved most"))
+      + stRow("Scheduled payments", "On the morning one is due", stSwitch(pushDueOn(), "pushDue", "Tell me when a scheduled payment is due"))
       + stRow("Trips and shared budgets", "In Your budgets, swipe one to the left to hear about new expenses", `<button class="btn sm" data-act="bdOpen">Your budgets</button>`) + (pushIsOn() ? stRow("Everything on this device", "", `<button class="btn sm" data-act="pushOff">Turn off</button>`) : ""); }],
   look: ["Look", () => stRow("Language", "", stSel("lang", LANGS, LANG)) + stRow("Theme", "", stSel("theme", [["", "Match my device"], ["light", "Light"], ["dark", "Dark"]], storedTheme() || "")) + stRow("Text size", "", stSel("text", [["", "Standard"], ["large", "Larger"]], DISP.text || "")) + stRow("Contrast", "", stSel("contrast", [["", "Standard"], ["more", "Higher"]], DISP.contrast || "")) + stRow("Up and down", "Blue and orange is easier to tell apart if you're colour-blind", stSel("cb", [["", "Green and red"], ["on", "Blue and orange"]], DISP.cb || "")) + stRow("Motion", "", stSel("motion", [["", "Match my device"], ["reduce", "Less"]], DISP.motion || "")) + `<p class="muted small">These are for this device only.</p>`],
   privacy: ["Privacy and lock", () => stRow("Face ID lock", "Asks for your face when the app opens on this device", stSwitch(lockCfg(), lockCfg() ? "lockOff" : "lockOn", "Face ID lock")) + (BACKEND === "supabase" ? stRow("Open without a connection", "Keeps a copy of your budget on this device until you sign out", stSwitch(!!Copy.on(), Copy.on() ? "copyOff" : "copyOn", "Open without a connection")) : "") + stRow("Hide amounts", "The eye at the top does the same", stSwitch(hideOn(), "hide", "Hide amounts")) + stRow("Who can see what", "And how your data is looked after", `<button class="btn sm" data-act="pvOpen">Read</button>`)],
@@ -3961,6 +4084,19 @@ function targetLine(c, r){
   const pct = Math.min(1, Math.max(0, r.available) / t.amount);
   return r.need > 0 ? {text:`${money(r.need)} to go of ${money(t.amount)}${etaText(c)}`, cls:"warn", pct} : {text:`Goal reached · ${money(t.amount)}`, cls:"pos", pct:1};
 }
+/* The bar on a budget line. Green is money still there to spend: full when nothing is spent, empty when it's all gone. Money saved up for a goal is
+   another colour, because that one should grow. */
+const BV = () => window.PX_TRY && PX_TRY.bar !== undefined ? PX_TRY.bar : 1;
+function leftBar(c, r, tl){
+  if (c.owed) return null; if (c.ccAccount) return r.available < 0 ? null : { ...tl, col: tl.cls === "warn" ? "var(--amber)" : "var(--accent)" };   // money waiting to pay the card isn't there to spend
+  const t = c.target, spent = Math.max(0, -r.activity), had = r.available + spent, more = `${moneyR(r.need)} more needed`;
+  if (r.available < 0) return { text: `${money(-r.available)} over`, cls: "neg", pct: 1, col: "var(--red)" };
+  if ((t && t.type === "share") || (!t && c.year)) return { pct: tl.pct, cls: tl.cls === "warn" ? "warn" : "pos", text: tl.text, col: "var(--accent)" };   // tax, or a yearly cost: these lines say where the money comes from
+  const goal = t && (t.type === "balance" || t.type === "bydate") ? t.amount : 0;
+  if (goal) return { pct: tl.pct, cls: t.type === "bydate" && r.need > 0 ? "warn" : "pos", text: r.available >= goal ? `All ${moneyR(goal)} saved` : t.type === "bydate" && r.need > 0 ? more : `${moneyR(r.available)} of ${moneyR(goal)} saved`, col: "var(--accent)" };
+  if (had <= 0) return r.need > 0 ? { text: more, cls: "warn", pct: 0, col: "var(--green)" } : { text: "", cls: "zero", pct: null, col: "" };
+  return { pct: Math.max(0, Math.min(1, r.available / had)), col: "var(--green)", cls: r.need > 0 ? "warn" : "pos", text: r.need > 0 ? more : !spent ? "Nothing spent yet" : r.available === 0 ? `All ${moneyR(spent)} spent` : `Spent ${moneyR(spent)} of ${moneyR(had)}` };
+}
 function openTargetSheet(cid){
   const c = cat(cid); if (!c) return;
   const t = c.target || { type: "setaside", amount: 0 };
@@ -4206,7 +4342,7 @@ function closeCtxMenu(){ const m = document.querySelector(".ctxmenu"); if (m && 
 document.addEventListener("click", e => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const act = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
-  if (act === "overlay"){ if (e.target === el) closeSheet(); return; }
+  if (act === "overlay"){ if (e.target === el) sheetAway(); return; }
   if (["search","period","repMonth","txRefresh"].includes(act)) return;
   switch (act){
     case "tab": go(v); break;

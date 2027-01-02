@@ -1,5 +1,6 @@
 # Purchases from Apple Pay, the check against the bank, and the colours of Safari's bars: the real app against a throwaway Postgres (never the live database).
 # Same set-up as trips.py, with 001 to 009 loaded. python3 tests/pay.py [folder for pictures]
+import noclose
 import pathlib, sys
 exec((pathlib.Path(__file__).parent / "trips.py").read_text().split("async def main")[0])
 SHOTS = sys.argv[1] if len(sys.argv) > 1 else ""
