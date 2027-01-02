@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02 08:37 UTC",
+ "asof": "2027-01-02 11:50 UTC",
  "date": "2027-01-02",
  "parser": "phoenix-auto",
  "headline": "Nasdaq 100 -1.06%: industrials weakest at -1.49%",
@@ -27,7 +27,7 @@
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (32 stories), Oil & energy (10 stories), China & trade (10 stories), Tech & AI (5 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (33 stories), Oil & energy (10 stories), China & trade (10 stories), Tech & AI (4 stories).",
     "tone": "",
     "when": ""
    }
@@ -123,21 +123,21 @@
    {
     "tag": "TAC",
     "ticker": "CAH",
-    "html": "<b>CAH</b> rank 72.0 \u2014 industry leading (rank 5/120, +4.0% vs SPX over a month); stop raised to 277.2, just under the put wall 280.0 (was 268.15)",
+    "html": "<b>CAH</b> rank 72.0 \u2014 industry leading (rank 6/120, +4.0% vs SPX over a month); stop raised to 277.2, just under the put wall 280.0 (was 268.15)",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
     "ticker": "ARDT",
-    "html": "<b>ARDT</b> rank 70.0 \u2014 industry leading (rank 8/120, +8.3% vs SPX over a month); stop raised to 17.32, just under the put wall 17.5 (was 16.21)",
+    "html": "<b>ARDT</b> rank 70.0 \u2014 industry leading (rank 8/120, +8.5% vs SPX over a month); stop raised to 17.32, just under the put wall 17.5 (was 16.21)",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TAC",
     "ticker": "BIP",
-    "html": "<b>BIP</b> rank 70.0 \u2014 industry leading (rank 1/120, +7.6% vs SPX over a month); stop raised to 49.5, just under the put wall 50.0 (was 46.78)",
+    "html": "<b>BIP</b> rank 70.0 \u2014 industry leading (rank 1/120, +8.1% vs SPX over a month); stop raised to 49.5, just under the put wall 50.0 (was 46.78)",
     "tone": "",
     "when": ""
    }
@@ -158,17 +158,11 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (32), Oil & energy (10), China & trade (10), Tech & AI (5), Fed & rates (3), Earnings season (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (33), Oil & energy (10), China & trade (10), Tech & AI (4), Fed & rates (3), Earnings season (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
-   {
-    "tag": "NEW",
-    "html": "New on the options list: NEE, WMT",
-    "tone": "",
-    "when": ""
-   },
    {
     "tag": "TEST",
     "html": "Options forward test: this week <b>+$509</b>, this month <b>\u2212$1,222</b>; 131 closed at plan.",

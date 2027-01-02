@@ -1,8 +1,8 @@
 {
- "asof": "2027-01-02 08:44 UTC",
+ "asof": "2027-01-02 11:57 UTC",
  "date": "2027-01-02",
  "summary": {
-  "pass": 36,
+  "pass": 37,
   "warn": 3,
   "fail": 0
  },
@@ -83,6 +83,13 @@
    "status": "pass",
    "detail": "outputs/dayscore.json as of 2027-01-02",
    "where": "step dayscore"
+  },
+  {
+   "id": "caps.fresh",
+   "area": "data",
+   "status": "pass",
+   "detail": "99.3% of 3819 market caps are at a close of the last six days",
+   "where": "step stocks (update_market_caps)"
   },
   {
    "id": "bars.last_session",
@@ -277,7 +284,7 @@
    "id": "heartbeats",
    "area": "pipeline",
    "status": "warn",
-   "detail": "34 steps reported today; not ok: senate_efd: 12 PTRs parsed \u00b7 0 rows \u00b7 12 zero-row \u00b7 0 paper \u00b7 rejects {'no_ticker': 142} \u00b7 no-ticker sample: Other: MH B",
+   "detail": "39 steps reported today; not ok: context_backfill: 0 rows over 0 days \u00b7 185 were missing context | group_backfill: 0 rows over 0 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026- | senate_efd: 12 PTRs parsed \u00b7 0 rows \u00b7 12 zero-row \u00b7 0 paper \u00b7 rejects {'no_ticker': 142} \u00b7 no-ticker sample: Other: MH B",
    "where": "heartbeats table"
   }
  ]

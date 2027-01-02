@@ -1,7 +1,7 @@
 {
  "schema": "phoenix-fact-pack/1",
  "date": "2027-01-02",
- "asof": "2027-01-02 08:44 UTC",
+ "asof": "2027-01-02 11:57 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 2,
@@ -20,7 +20,7 @@
    "net_B": -48.43,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": 1.6,
+   "dist_to_flip_pct": 1.74,
    "call_wall": null,
    "put_wall": null,
    "spot": 7265.61
@@ -147,7 +147,7 @@
     "industry": "Medical distributors",
     "trade_score": 67,
     "atr14_pct": 1.52,
-    "mcap_B": 52.17,
+    "mcap_B": 64.9,
     "breakout": false,
     "days_on_list": 146,
     "profitability": "profitable",
@@ -161,7 +161,7 @@
     "industry": "Hospital/Nursing management",
     "trade_score": 65,
     "atr14_pct": 2.97,
-    "mcap_B": 1.29,
+    "mcap_B": 2.51,
     "breakout": false,
     "days_on_list": 34,
     "profitability": "unknown",
@@ -175,7 +175,7 @@
     "industry": "Alternative power generation",
     "trade_score": 65,
     "atr14_pct": 2.28,
-    "mcap_B": 16.75,
+    "mcap_B": 23.72,
     "breakout": false,
     "days_on_list": 40,
     "profitability": "marginal",
@@ -189,7 +189,7 @@
     "industry": "Miscellaneous commercial services",
     "trade_score": 64,
     "atr14_pct": 1.96,
-    "mcap_B": 67.79,
+    "mcap_B": 89.58,
     "breakout": false,
     "days_on_list": 74,
     "profitability": "profitable",
@@ -203,7 +203,7 @@
     "industry": "Hospital/Nursing management",
     "trade_score": 63,
     "atr14_pct": 2.17,
-    "mcap_B": 83.63,
+    "mcap_B": 106.33,
     "breakout": false,
     "days_on_list": 54,
     "profitability": "profitable",
@@ -231,7 +231,7 @@
     "industry": "Medical distributors",
     "trade_score": 62,
     "atr14_pct": 1.83,
-    "mcap_B": 52.78,
+    "mcap_B": 69.13,
     "breakout": false,
     "days_on_list": 59,
     "profitability": "profitable",
@@ -245,7 +245,7 @@
     "industry": "Broadcasting",
     "trade_score": 62,
     "atr14_pct": 2.04,
-    "mcap_B": 19.76,
+    "mcap_B": 28.97,
     "breakout": false,
     "days_on_list": 110,
     "profitability": "profitable",
@@ -497,7 +497,7 @@
  },
  "news": {
   "date": "2026-12-31",
-  "asof": "2027-01-02 07:59 UTC",
+  "asof": "2027-01-02 11:16 UTC",
   "headline": "Oil jumped 6%, and stocks ended the year on a four-day slide",
   "standfirst": "A report that Trump is weighing new strikes on Iran sent oil up overnight. Bond yields followed, and stocks slid until the early afternoon. Part of that came back by the close, but December still went down as the S&P 500\u2019s fourth losing month in a row.",
   "themes": [
@@ -564,23 +564,23 @@
  },
  "provenance": {
   "macro": {
-   "asof": "2027-01-02 07:57 UTC",
+   "asof": "2027-01-02 11:13 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2027-01-02 07:59 UTC",
+   "asof": "2027-01-02 11:16 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2027-01-02 08:08 UTC",
+   "asof": "2027-01-02 11:28 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2027-01-02 08:21 UTC",
+   "asof": "2027-01-02 11:36 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2027-01-02 08:13 UTC",
+   "asof": "2027-01-02 11:34 UTC",
    "status": {
     "written": "2027-01-02",
     "dropped_impossible_dates": 0,
@@ -611,7 +611,7 @@
    }
   },
   "wire": {
-   "asof": "2027-01-02 07:59 UTC"
+   "asof": "2027-01-02 11:16 UTC"
   }
  },
  "missing": [],

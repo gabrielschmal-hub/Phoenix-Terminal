@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02 08:37 UTC",
+ "asof": "2027-01-02 11:50 UTC",
  "date": "2027-01-02",
  "rules": {
   "accounts_eur": [
@@ -101,7 +101,7 @@
    "gex_regime": "negative",
    "gex_net_B": -48.43,
    "gex_flip": 7392.04,
-   "gex_dist_to_flip_pct": 1.6,
+   "gex_dist_to_flip_pct": 1.74,
    "spx_close": 7265.61,
    "spx_vs_50d_pct": -1.52,
    "spx_vs_200d_pct": -1.88,
@@ -298,9 +298,17 @@
     "price": 96.16
    },
    {
+    "t": "CDNA",
+    "name": "CareDx, Inc.",
+    "score": 80,
+    "industry": "Medical specialties",
+    "sector": "Health technology",
+    "price": 80.4
+   },
+   {
     "t": "HNGE",
     "name": "Hinge Health, Inc.",
-    "score": 80,
+    "score": 79,
     "industry": "Packaged software",
     "sector": "Technology services",
     "price": 130.89
@@ -316,18 +324,10 @@
    {
     "t": "FRO",
     "name": "Frontline Plc",
-    "score": 74,
+    "score": 73,
     "industry": "Marine shipping",
     "sector": "Transportation",
     "price": 54.87
-   },
-   {
-    "t": "RBRK",
-    "name": "Rubrik, Inc.",
-    "score": 73,
-    "industry": "Information technology services",
-    "sector": "Technology services",
-    "price": 167.97
    }
   ]
  },
@@ -350,7 +350,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 5/120, +4.0% vs SPX over a month)",
+    "industry leading (rank 6/120, +4.0% vs SPX over a month)",
     "stop raised to 277.2, just under the put wall 280.0 (was 268.15)"
    ],
    "rank_score": 72.0,
@@ -381,7 +381,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 8/120, +8.3% vs SPX over a month)",
+    "industry leading (rank 8/120, +8.5% vs SPX over a month)",
     "stop raised to 17.32, just under the put wall 17.5 (was 16.21)"
    ],
    "rank_score": 70.0,
@@ -412,7 +412,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 1/120, +7.6% vs SPX over a month)",
+    "industry leading (rank 1/120, +8.1% vs SPX over a month)",
     "stop raised to 49.5, just under the put wall 50.0 (was 46.78)"
    ],
    "rank_score": 70.0,
@@ -443,7 +443,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 16/120, +4.7% vs SPX over a month)",
+    "industry leading (rank 17/120, +6.1% vs SPX over a month)",
     "stop raised to 222.75, just under the put wall 225.0 (was 212.38)"
    ],
    "rank_score": 69.0,
@@ -474,7 +474,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 8/120, +8.3% vs SPX over a month)",
+    "industry leading (rank 8/120, +8.5% vs SPX over a month)",
     "stop raised to 495.0, just under the put wall 500.0 (was 475.64)"
    ],
    "rank_score": 68.0,
@@ -505,7 +505,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 2/120, +5.9% vs SPX over a month)",
+    "industry leading (rank 2/120, +6.3% vs SPX over a month)",
     "stop raised to 64.35, just under the put wall 65.0 (was 61.55)"
    ],
    "rank_score": 67.0,
@@ -539,7 +539,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 16/120, +4.7% vs SPX over a month)"
+    "industry leading (rank 17/120, +6.1% vs SPX over a month)"
    ],
    "rank_score": 67.0,
    "size_mult": 1.0,
@@ -571,7 +571,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 16/120, +4.7% vs SPX over a month)"
+    "industry leading (rank 17/120, +6.1% vs SPX over a month)"
    ],
    "rank_score": 65.0,
    "size_mult": 1.0,
@@ -601,7 +601,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 33/120, +9.1% vs SPX over a month)",
+    "industry leading (rank 31/120, +8.7% vs SPX over a month)",
     "no dealer levels (no option chain on file)"
    ],
    "rank_score": 65.0,
@@ -626,7 +626,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 6/120, +0.2% vs SPX over a month)",
+    "industry leading (rank 7/120, +0.4% vs SPX over a month)",
     "stop raised to 237.6, just under the put wall 240.0 (was 226.65)"
    ],
    "rank_score": 65.0,
@@ -657,7 +657,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 34/120, +2.1% vs SPX over a month)"
+    "industry leading (rank 44/120, +2.0% vs SPX over a month)"
    ],
    "rank_score": 65.0,
    "size_mult": 1.0,
@@ -687,7 +687,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 3/120, +3.3% vs SPX over a month)"
+    "industry leading (rank 3/120, +3.8% vs SPX over a month)"
    ],
    "rank_score": 64.0,
    "size_mult": 1.0,
@@ -717,7 +717,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry leading (rank 5/120, +4.0% vs SPX over a month)",
+    "industry leading (rank 6/120, +4.0% vs SPX over a month)",
     "call wall 370.0 within one expected move above: capped upside",
     "stop raised to 346.5, just under the put wall 350.0 (was 343.87)"
    ],
@@ -749,7 +749,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry not leading (rank 36/120)",
+    "industry not leading (rank 37/120)",
     "stop raised to 89.1, just under the put wall 90.0 (was 82.02)"
    ],
    "rank_score": 54.0,
@@ -782,7 +782,7 @@
    "sector_ok": false,
    "gates": [],
    "notes": [
-    "industry not leading (rank 53/120)",
+    "industry not leading (rank 59/120)",
     "call wall 35.0 within one expected move above: capped upside",
     "stop raised to 33.66, just under the put wall 34.0 (was 30.34)"
    ],

@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02 08:32 UTC",
+ "asof": "2027-01-02 11:46 UTC",
  "date": "2027-01-02",
  "session": "2026-12-31",
  "asked": 161,
@@ -241,6 +241,15 @@
    "near": 1.0,
    "forward": 1.0013,
    "iv30": 0.4106,
+   "why": null
+  },
+  "CDNA": {
+   "src": "yahoo close",
+   "prices": true,
+   "levels": true,
+   "near": 1.0,
+   "forward": 1.0056,
+   "iv30": 0.7129,
    "why": null
   },
   "CEG": {
@@ -1024,15 +1033,6 @@
    "near": 1.0,
    "forward": 1.0035,
    "iv30": 0.209,
-   "why": null
-  },
-  "RBRK": {
-   "src": "yahoo close",
-   "prices": true,
-   "levels": true,
-   "near": 1.0,
-   "forward": 1.0035,
-   "iv30": 0.7203,
    "why": null
   },
   "RTX": {

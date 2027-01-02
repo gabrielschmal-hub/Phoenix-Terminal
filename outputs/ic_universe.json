@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02 08:32 UTC",
+ "asof": "2027-01-02 11:46 UTC",
  "date": "2027-01-02",
  "names": {
   "AAPL": {
@@ -347,6 +347,11 @@
    "spot": 567.74,
    "file": "CAT"
   },
+  "CDNA": {
+   "group": "stock",
+   "spot": 80.4,
+   "file": "CDNA"
+  },
   "CEG": {
    "group": "mme",
    "spot": 267.2,
@@ -617,11 +622,6 @@
    "spot": 158.28,
    "file": "QCOM"
   },
-  "RBRK": {
-   "group": "stock",
-   "spot": 167.97,
-   "file": "RBRK"
-  },
   "RTX": {
    "group": "mme",
    "spot": 207.66,
@@ -833,6 +833,7 @@
   "C",
   "CAH",
   "CAT",
+  "CDNA",
   "CEG",
   "CHT",
   "COIN",
@@ -920,7 +921,6 @@
   "PYPL",
   "QCOM",
   "QQQ",
-  "RBRK",
   "RTX",
   "SBUX",
   "SHEL",

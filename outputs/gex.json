@@ -1,12 +1,12 @@
 {
- "asof": "2027-01-02 07:59 UTC",
+ "asof": "2027-01-02 11:16 UTC",
  "source": "CBOE delayed chain (free) - real SPX OI, full chain (MME spec)",
  "overview": {
   "spx_spot": 7265.61,
   "net_gex_B": -48.43,
   "regime": "negative",
   "gamma_flip": 7392.04,
-  "dist_to_flip_pct": 1.6,
+  "dist_to_flip_pct": 1.74,
   "net_vanna_B_per_volpt": 15.68,
   "net_charm_B_per_day": -4.93
  },
@@ -2574,5 +2574,6 @@
   "put_wall_pin": true
  },
  "levels_date": "2027-01-02",
- "levels_engine": "2026-08-10.mme-spec.bs-resolve-flip+closest-wall"
+ "levels_engine": "2026-08-10.mme-spec.bs-resolve-flip+closest-wall",
+ "levels_locked": true
 }

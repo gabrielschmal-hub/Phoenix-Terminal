@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-02 08:37 UTC",
+ "asof": "2027-01-02 11:50 UTC",
  "date": "2027-01-02",
  "context": {
   "regime": "NO_CLEAR",
@@ -7,7 +7,7 @@
   "gex_regime": "negative",
   "gex_net_B": -48.43,
   "gex_flip": 7392.04,
-  "gex_dist_to_flip_pct": 1.6,
+  "gex_dist_to_flip_pct": 1.74,
   "spx_close": 7265.61,
   "spx_vs_50d_pct": -1.52,
   "spx_vs_200d_pct": -1.88,
@@ -1428,25 +1428,25 @@
    },
    "news": [
     {
+     "h": "Prediction: AMD Will Be a $1 Trillion Company in 2027",
+     "src": "Yahoo",
+     "t": "2027-01-02 09:50",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=e647802e6e67abeecdf1aff628f37ed173268b872bb851b85d019fc77abacd4d"
+    },
+    {
+     "h": "3 US AI Infrastructure Stocks as Marvell, Cadence and AMD Face a Strong Dollar",
+     "src": "Yahoo",
+     "t": "2027-01-02 09:07",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=d6166f57dc550214422e6dc34670493f11a3828311c6387f1a702bbc77e3aa75"
+    },
+    {
      "h": "Broadcom's AI Business Is Growing at a 245% Pace. Is the Stock Still a Buy for 2027?",
      "src": "Yahoo",
      "t": "2027-01-02 07:35",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=952ad779bcc352b9a5ec1a9939e4f7960d868731cf06e606e3c14124e82a5b01"
-    },
-    {
-     "h": "AMD Was an $11 Stock 10 Years Ago. Here\u2019s What a $1,000 Investment Became",
-     "src": "Yahoo",
-     "t": "2027-01-01 23:07",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=54a7555163f1f1ddbd2f1a1db2be9a4fe95f438019d419f3d20632c11208be39"
-    },
-    {
-     "h": "EXCLUSIVE: \u2018It\u2019s Been All Nvidia\u2019 \u2014 but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
-     "src": "Yahoo",
-     "t": "2027-01-01 19:00",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=35359f9565ff2893f82eb014eecfd861d6c58b8009fef927a26f7903cdbe304c"
     }
    ],
    "stock": null
@@ -2311,6 +2311,13 @@
    },
    "news": [
     {
+     "h": "Arm Holdings (NASDAQ:ARM) Is a High-Growth Quality Stock, but Valuation Leaves Little Room for Error",
+     "src": "ChartMill",
+     "t": "2027-01-02 10:21",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=ad9d5ed635859cab7031b1fc2a7f26f780cf34dd016fb38ffb23a65f763ec226"
+    },
+    {
      "h": "Arm: Data Center Royalties Doubles, But FCF Collapses - Down To Hold",
      "src": "SeekingAlpha",
      "t": "2026-12-31 11:54",
@@ -2323,13 +2330,6 @@
      "t": "2026-12-30 19:07",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=412221e07ec2249ba333aa828f978a1b57c5a71ca46317a00cdf3798d4abbc36"
-    },
-    {
-     "h": "Arm Is Up 56% in 2026 but Slipped This Week. Our Model Sees 42% More Upside",
-     "src": "Yahoo",
-     "t": "2026-12-30 16:03",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=e0ce52b15263a7e848047c6b9c74d4e1d7fa9d5fd4b1dc922bc95839b2b97c2c"
     }
    ],
    "stock": null
@@ -3957,6 +3957,13 @@
    },
    "news": [
     {
+     "h": "Caterpillar Stock And Other U.S. Manufacturers That Could Gain From Higher Tariffs",
+     "src": "Yahoo",
+     "t": "2027-01-02 08:09",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=3fafb950b5bfd78d2497e9d7de01196687e35b5b05e08cb9b19705887c680836"
+    },
+    {
      "h": "Is Caterpillar (CAT) Reasonable After A 178% Five Year Run?",
      "src": "Yahoo",
      "t": "2027-01-01 14:09",
@@ -3969,15 +3976,149 @@
      "t": "2027-01-01 12:35",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=4a3db2af041e639456568478b402f6756940987c1cfd9c590b2e88698d373a58"
-    },
-    {
-     "h": "The Compute Gap Is \u201cStill Hugely Under-Appreciated,\u201d Says Microsoft\u2019s AI CEO. That\u2019s Great News for Nvidia",
-     "src": "Yahoo",
-     "t": "2027-01-01 11:10",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=7c4b700688bf14f54733e6a254dd3599ffd15435eb2d865eccbacab6e235112a"
     }
    ],
+   "stock": null
+  },
+  "CDNA": {
+   "group": "stock",
+   "price": {
+    "close": 80.4,
+    "bar": "2026-12-31",
+    "src": "yahoo daily"
+   },
+   "chart": {
+    "support": 78.1,
+    "resistance": 87.98,
+    "swings_high": [
+     [
+      "2026-10-06",
+      72.51
+     ],
+     [
+      "2026-10-21",
+      72.71
+     ],
+     [
+      "2026-10-30",
+      90.87
+     ],
+     [
+      "2026-12-02",
+      88.22
+     ],
+     [
+      "2026-12-09",
+      87.98
+     ],
+     [
+      "2026-12-21",
+      93.53
+     ]
+    ],
+    "swings_low": [
+     [
+      "2026-08-31",
+      46.69
+     ],
+     [
+      "2026-10-08",
+      61.19
+     ],
+     [
+      "2026-11-05",
+      75.81
+     ],
+     [
+      "2026-11-20",
+      69.26
+     ],
+     [
+      "2026-12-11",
+      78.1
+     ],
+     [
+      "2026-12-23",
+      75.5
+     ]
+    ],
+    "bias": "neutral",
+    "why": "range: no clean trend in the swings between 78.10 and 87.98",
+    "src": "_ic_chart_read"
+   },
+   "patterns": [],
+   "pattern_view": {
+    "agree": [],
+    "conflict": []
+   },
+   "vol": {
+    "iv30": 0.7129,
+    "iv30_wk": 0.8234,
+    "ivr": null,
+    "hv30s": 0.6181,
+    "hv60s": 0.5976,
+    "hv_cons": 0.6181,
+    "hv30_raw": 0.6181,
+    "src": "CBOE chain / Yahoo bars"
+   },
+   "dealer": {
+    "regime": "amber",
+    "flip": 79.62,
+    "put_wall": 80.0,
+    "call_wall": 90.0,
+    "dist_flip_em": 0.2,
+    "src": "mme_map 2027-01-02"
+   },
+   "earnings": {
+    "date": "2027-02-22",
+    "src": "earnings state"
+   },
+   "events": [
+    {
+     "date": "2027-01-08",
+     "label": "NFP"
+    },
+    {
+     "date": "2027-01-13",
+     "label": "CPI"
+    },
+    {
+     "date": "2027-01-15",
+     "label": "Monthly OPEX"
+    },
+    {
+     "date": "2027-01-18",
+     "label": "Closed"
+    },
+    {
+     "date": "2027-01-27",
+     "label": "FOMC"
+    },
+    {
+     "date": "2027-01-28",
+     "label": "PCE"
+    },
+    {
+     "date": "2027-01-28",
+     "label": "GDP"
+    },
+    {
+     "date": "2027-02-05",
+     "label": "NFP"
+    },
+    {
+     "date": "2027-02-11",
+     "label": "CPI"
+    },
+    {
+     "date": "2027-02-15",
+     "label": "Closed"
+    }
+   ],
+   "options": {
+    "skipped": "no structure qualified \u2014 1 no quotes, 1 earnings"
+   },
+   "news": [],
    "stock": null
   },
   "CEG": {
@@ -11250,8 +11391,8 @@
     "resistance": 76.04,
     "swings_high": [
      [
-      "2026-08-27",
-      77.93
+      "2026-09-22",
+      77.16
      ],
      [
       "2026-10-12",
@@ -12114,8 +12255,8 @@
     "resistance": 268.88,
     "swings_high": [
      [
-      "2026-08-28",
-      298.4
+      "2026-09-04",
+      294.22
      ],
      [
       "2026-09-22",
@@ -12524,6 +12665,13 @@
    },
    "news": [
     {
+     "h": "ORIC Pharmaceuticals: Still In The 'Potential' Stage",
+     "src": "SeekingAlpha",
+     "t": "2027-01-02 05:04",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=c45d649ebee5cf958250c60150f12e74fa38226dfdc58ed0e51acde3ab4b8ef7"
+    },
+    {
      "h": "Abivax: Too Much Is Priced In Here, Without Proving Standard-Of-Care Status",
      "src": "SeekingAlpha",
      "t": "2027-01-01 16:17",
@@ -12536,16 +12684,6 @@
      "t": "2027-01-01 13:30",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=c74085e6af9256061756ef7f2de819f75382bb3d284cfb96a1da2e4dcb3f6cb0"
-    },
-    {
-     "h": "My Top 3 Dividend Stocks to Buy for 2027 and Hold Forever",
-     "src": "Yahoo",
-     "t": "2026-12-31 20:08",
-     "tags": [
-      "M&A",
-      "capital"
-     ],
-     "url": "https://finnhub.io/api/news?id=84fdc8beea1cf62708a38ef47438290ec046a2a4be14e35ad24f5acc40828b58"
     }
    ],
    "stock": null
@@ -14420,6 +14558,15 @@
    },
    "news": [
     {
+     "h": "McDonald's (NYSE:MCD) Dividend Quality Makes It a Durable Income Pick",
+     "src": "ChartMill",
+     "t": "2027-01-02 09:30",
+     "tags": [
+      "capital"
+     ],
+     "url": "https://finnhub.io/api/news?id=e9a2bad52f2583ccd7554b3fff699ea5f5fbbd3417f32172d201bfcc969e5c42"
+    },
+    {
      "h": "Starbucks makes a surprising move beyond coffee in 2027",
      "src": "Yahoo",
      "t": "2027-01-02 02:37",
@@ -14434,13 +14581,6 @@
       "capital"
      ],
      "url": "https://finnhub.io/api/news?id=6d21b4b6f22625d72462a01b6c6f2e23969d1cf0973f4854b92b35e9e9bb1153"
-    },
-    {
-     "h": "Here is What to Know Beyond Why McDonald's Corporation (MCD) is a Trending Stock",
-     "src": "Yahoo",
-     "t": "2027-01-01 13:00",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=8cdafd2cdf8ccc9a5a6886cce2db90cd0c6739b37a230c7e0ae9e646cda3ac18"
     }
    ],
    "stock": null
@@ -15405,6 +15545,13 @@
    },
    "news": [
     {
+     "h": "3 US AI Infrastructure Stocks as Marvell, Cadence and AMD Face a Strong Dollar",
+     "src": "Yahoo",
+     "t": "2027-01-02 09:07",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=d6166f57dc550214422e6dc34670493f11a3828311c6387f1a702bbc77e3aa75"
+    },
+    {
      "h": "Opinion: Broadcom, Micron and Nvidia \u201cShould Do Very Well Next Year,\u201d per Bryn Talkington. The Market\u2019s Earnings Growth Lives There",
      "src": "Yahoo",
      "t": "2027-01-01 18:36",
@@ -15419,13 +15566,6 @@
      "t": "2027-01-01 15:20",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=d4307525d1ed51491ffb23f7d7f77d63b0086da31f7d48d08c6b790450fb13ae"
-    },
-    {
-     "h": "Is Trending Stock Marvell Technology, Inc. (MRVL) a Buy Now?",
-     "src": "Yahoo",
-     "t": "2027-01-01 13:00",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=488dacb1c6f51dc68c424e91389e0b9f321d8bab0f0deba2a43bbd30532edfc7"
     }
    ],
    "stock": null
@@ -17073,27 +17213,27 @@
    },
    "news": [
     {
-     "h": "Broadcom's AI Business Is Growing at a 245% Pace. Is the Stock Still a Buy for 2027?",
+     "h": "Prediction: AMD Will Be a $1 Trillion Company in 2027",
      "src": "Yahoo",
-     "t": "2027-01-02 07:35",
+     "t": "2027-01-02 09:50",
      "tags": [],
-     "url": "https://finnhub.io/api/news?id=952ad779bcc352b9a5ec1a9939e4f7960d868731cf06e606e3c14124e82a5b01"
+     "url": "https://finnhub.io/api/news?id=e647802e6e67abeecdf1aff628f37ed173268b872bb851b85d019fc77abacd4d"
     },
     {
-     "h": "Here's How Many Shares of Realty Income You'd Need for $500 in Monthly Dividends",
+     "h": "The 4 Best Growth Stocks to Buy for 2027 If You're Done With Chip Stocks",
      "src": "Yahoo",
-     "t": "2027-01-02 07:20",
+     "t": "2027-01-02 09:29",
      "tags": [
-      "capital"
+      "M&A"
      ],
-     "url": "https://finnhub.io/api/news?id=a8e9448d2200d318aa91524c5ddf92a411e4733c4306a547dcb5b88f89c1c325"
+     "url": "https://finnhub.io/api/news?id=27ee0dac97148813f20aee1e7d09e740b2e85ed4ca25ff5e9e45d40f9ff575d2"
     },
     {
-     "h": "Elon Musk's Grok 5 Could Trigger AI Compute Boom, Gavin Baker Says \u2014 'Scaling Laws' Are Back",
+     "h": "A New Inflation Report Portends Disaster for President Donald Trump's Economy and the AI-Driven Bull Market in 2027",
      "src": "Yahoo",
-     "t": "2027-01-02 07:09",
+     "t": "2027-01-02 09:26",
      "tags": [],
-     "url": "https://finnhub.io/api/news?id=33cdbfd64217f057fd16e197fdf779cff2b34e539d97664baa3f3451e61db2cb"
+     "url": "https://finnhub.io/api/news?id=a5fcf59fcc8718a2e260abad13c5c4d38d9c509b8c47bebfdd3404fad2cac77e"
     }
    ],
    "stock": null
@@ -18049,6 +18189,13 @@
    },
    "news": [
     {
+     "h": "ORIC Pharmaceuticals: Still In The 'Potential' Stage",
+     "src": "SeekingAlpha",
+     "t": "2027-01-02 05:04",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=c45d649ebee5cf958250c60150f12e74fa38226dfdc58ed0e51acde3ab4b8ef7"
+    },
+    {
      "h": "Want to Make $10,000 in Passive Income in 2027? Here's How Much to Invest in These 4 Ultra-High-Yield Stocks.",
      "src": "Yahoo",
      "t": "2027-01-02 00:05",
@@ -18061,13 +18208,6 @@
      "t": "2027-01-01 16:17",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=b822bf49a380d5fac34e9e6848047efa04b54fffbc7467c429f3baf0abe7916d"
-    },
-    {
-     "h": "Is Pfizer Stock Still Worth Holding?",
-     "src": "Yahoo",
-     "t": "2027-01-01 13:31",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=e4659d7ab51bef115ccc3182f567e327f056cd6ae1330cbbc16fd410e8a20661"
     }
    ],
    "stock": null
@@ -18416,6 +18556,13 @@
    },
    "news": [
     {
+     "h": "Progyny (NASDAQ:PGNY): Strong Growth Meets a High-Quality Technical Setup",
+     "src": "ChartMill",
+     "t": "2027-01-02 11:01",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=628c3a839b921dfb83df40680ffe1c162107bcd07d2c1d1b34c2a8cc91e72c02"
+    },
+    {
      "h": "New Strong Buy Stocks for December 31st",
      "src": "Yahoo",
      "t": "2026-12-31 09:24",
@@ -18430,13 +18577,6 @@
       "upgrade"
      ],
      "url": "https://finnhub.io/api/news?id=e7e16c9bba63fbfc973be9cc696e423322498d250fc162f8a7d05c8d2ab4cb4f"
-    },
-    {
-     "h": "Is Encompass Health Stock a Buy Amid Strong Patient Volume Growth?",
-     "src": "Yahoo",
-     "t": "2026-12-30 12:52",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=dc2c2adb70010e2e4cb71278788571ca2361e3e5eaa19db76dac37e617589529"
     }
    ],
    "stock": null
@@ -19563,209 +19703,6 @@
     "skipped": "no structure qualified \u2014 137 thin, 129 budget"
    },
    "news": [],
-   "stock": null
-  },
-  "RBRK": {
-   "group": "stock",
-   "price": {
-    "close": 167.97,
-    "bar": "2026-12-31",
-    "src": "yahoo daily"
-   },
-   "chart": {
-    "support": 106.92,
-    "resistance": null,
-    "swings_high": [
-     [
-      "2026-09-23",
-      116.12
-     ],
-     [
-      "2026-10-06",
-      127.9
-     ],
-     [
-      "2026-10-28",
-      139.92
-     ],
-     [
-      "2026-11-11",
-      116.0
-     ],
-     [
-      "2026-11-19",
-      123.65
-     ],
-     [
-      "2026-12-04",
-      122.65
-     ]
-    ],
-    "swings_low": [
-     [
-      "2026-09-28",
-      105.9
-     ],
-     [
-      "2026-10-15",
-      106.92
-     ],
-     [
-      "2026-11-06",
-      104.12
-     ],
-     [
-      "2026-11-17",
-      97.85
-     ],
-     [
-      "2026-12-02",
-      96.94
-     ],
-     [
-      "2026-12-15",
-      98.54
-     ]
-    ],
-    "bias": "bullish",
-    "why": "breakout: closed 167.97 above the highest swing high of the window (139.92)",
-    "src": "_ic_chart_read"
-   },
-   "patterns": [
-    {
-     "kind": "candle",
-     "name": "rising_window",
-     "label": "rising window",
-     "date": "2026-12-29",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "continuation",
-     "note": "gap up: continues 75%",
-     "trend_in": "up",
-     "pattern_high": 150.64,
-     "pattern_low": 144.21,
-     "breakout": "up",
-     "confirmed": false,
-     "rule": "enter only on a close above 150.64"
-    },
-    {
-     "kind": "candle",
-     "name": "rising_window",
-     "label": "rising window",
-     "date": "2026-12-30",
-     "bars": 1,
-     "tested_direction": "bullish",
-     "rate": 0.75,
-     "type": "continuation",
-     "note": "gap up: continues 75%",
-     "trend_in": "up",
-     "pattern_high": 167.15,
-     "pattern_low": 152.1,
-     "breakout": "up",
-     "confirmed": false,
-     "rule": "enter only on a close above 167.15"
-    }
-   ],
-   "pattern_view": {
-    "agree": [
-     "rising window",
-     "rising window"
-    ],
-    "conflict": []
-   },
-   "vol": {
-    "iv30": 0.7203,
-    "iv30_wk": 0.8587,
-    "ivr": null,
-    "hv30s": 1.0392,
-    "hv60s": 0.8853,
-    "hv_cons": 1.0392,
-    "hv30_raw": 1.0392,
-    "src": "CBOE chain / Yahoo bars"
-   },
-   "dealer": {
-    "regime": "green",
-    "flip": null,
-    "put_wall": 165.0,
-    "call_wall": 170.0,
-    "dist_flip_em": 99.0,
-    "src": "mme_map 2027-01-02"
-   },
-   "earnings": {
-    "date": "2027-03-15",
-    "src": "earnings state"
-   },
-   "events": [
-    {
-     "date": "2027-01-08",
-     "label": "NFP"
-    },
-    {
-     "date": "2027-01-13",
-     "label": "CPI"
-    },
-    {
-     "date": "2027-01-15",
-     "label": "Monthly OPEX"
-    },
-    {
-     "date": "2027-01-18",
-     "label": "Closed"
-    },
-    {
-     "date": "2027-01-27",
-     "label": "FOMC"
-    },
-    {
-     "date": "2027-01-28",
-     "label": "PCE"
-    },
-    {
-     "date": "2027-01-28",
-     "label": "GDP"
-    },
-    {
-     "date": "2027-02-05",
-     "label": "NFP"
-    },
-    {
-     "date": "2027-02-11",
-     "label": "CPI"
-    },
-    {
-     "date": "2027-02-15",
-     "label": "Closed"
-    }
-   ],
-   "options": {
-    "skipped": "no structure qualified \u2014 2 no quotes, 1 thin, 2 spread"
-   },
-   "news": [
-    {
-     "h": "Why Rubrik Stock Surged 17.6% This Week",
-     "src": "Yahoo",
-     "t": "2027-01-01 19:38",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=4c4c9ab9189dba5a235c090d4ab91ff0a0414f3f06bc69ae233b437c23bcb412"
-    },
-    {
-     "h": "Why Is Salesforce (CRM) Down 16.6% Since Last Earnings Report?",
-     "src": "Yahoo",
-     "t": "2027-01-01 15:30",
-     "tags": [
-      "earnings"
-     ],
-     "url": "https://finnhub.io/api/news?id=cf1bdbb28171865292202616af2d2c2802d61801ac17d12a455c849c9066c8e3"
-    },
-    {
-     "h": "Rubrik Stock Nearly Quadrupled From Its Low. Time to Take Profits?",
-     "src": "Yahoo",
-     "t": "2027-01-01 14:52",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=494677917a77703adbd52aef620d212160a3a949bf6fd2c1799b0398f457cc00"
-    }
-   ],
    "stock": null
   },
   "RTX": {
@@ -21257,6 +21194,15 @@
    },
    "news": [
     {
+     "h": "Sandisk's Nearly $94 Billion in Contracted Revenue Could Signal a New Era for Memory Stocks",
+     "src": "Yahoo",
+     "t": "2027-01-02 08:00",
+     "tags": [
+      "earnings"
+     ],
+     "url": "https://finnhub.io/api/news?id=531c9b7eaa4f3e02bbfbfa96d4b1894b78bfe6233b0097ec30661c554d98cf33"
+    },
+    {
      "h": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027",
      "src": "Yahoo",
      "t": "2027-01-01 16:07",
@@ -21271,13 +21217,6 @@
      "t": "2027-01-01 14:51",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=641cdf3696468a8f4c22b0a27acfa5bec813da28fed94f5493543175ecd32a4d"
-    },
-    {
-     "h": "Opinion: Nvidia and Micron Are \u201cGrossly Under Appreciated\u201d While Carrying Half of 2027 Profit Growth, per Daniel Newman",
-     "src": "Yahoo",
-     "t": "2027-01-01 14:42",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=9303449f187bfee9258136afdc9fc42f53b074973ceb3668760992b34be56f53"
     }
    ],
    "stock": null
@@ -22227,6 +22166,13 @@
    },
    "news": [
     {
+     "h": "Anthropic vs. SpaceX: Which 2026 IPO Is the Best Pick for 2027?",
+     "src": "Yahoo",
+     "t": "2027-01-02 09:05",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=9a1bf33ce6b528ded08f6a6db12aee21467c8ab9e7f8ba78ca3a7150b85ad01b"
+    },
+    {
      "h": "Elon Musk's Grok 5 Could Trigger AI Compute Boom, Gavin Baker Says \u2014 'Scaling Laws' Are Back",
      "src": "Yahoo",
      "t": "2027-01-02 07:09",
@@ -22239,13 +22185,6 @@
      "t": "2027-01-02 03:30",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=ae67b5f26c2c148dd86c73e9199a5325a44e32c810580a809b4669fb5f38eb36"
-    },
-    {
-     "h": "SpaceX Is \u2018All In\u2019 on Orbital AI Data Centers, but Former Executive Questions Elon Musk\u2019s Vision: \u2018It\u2019s Hard to Make Them Cost-Competitive\u2019",
-     "src": "Yahoo",
-     "t": "2027-01-02 02:30",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=f55d82c3c8136acb6f52dde7f9d8cfcf64fa1045a2f22046aed11206bbba5a49"
     }
    ],
    "stock": null
@@ -23251,6 +23190,13 @@
    },
    "news": [
     {
+     "h": "TKO Group (NYSE:TKO): High Growth Momentum Meets a Breakout Setup",
+     "src": "ChartMill",
+     "t": "2027-01-02 09:10",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=6501ee63350ad0189e6b0d7197b135431d934f8b14b67b4965e264898f1c127b"
+    },
+    {
      "h": "The Dealmaking 3: Top 3 Sports Tech Stories of 2026 \u2013 WHOOP, Genius Sports & MLB ABS",
      "src": "Yahoo",
      "t": "2026-12-30 22:27",
@@ -23972,6 +23918,13 @@
    },
    "news": [
     {
+     "h": "TotalEnergies: Another Growth Pathway Opens Up",
+     "src": "SeekingAlpha",
+     "t": "2027-01-02 06:24",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=3e9c0ed421e949ef53d3aa8c67b5ef72a2ddbade3c69067d2a729b638a86bbda"
+    },
+    {
      "h": "A $15 Billion Fund Bought These 3 Dividend Stocks Last Quarter",
      "src": "Yahoo",
      "t": "2026-12-31 16:23",
@@ -23986,13 +23939,6 @@
      "t": "2026-12-31 10:51",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=e5dfe57c662578d9de8ac3ebbfe1702b2c8def015411130fddff2b6bb64d7a97"
-    },
-    {
-     "h": "Market Chatter: BP, TotalEnergies Offshore Wind Projects in Europe Poised to Face Delays, Cancellation",
-     "src": "Yahoo",
-     "t": "2026-12-31 10:19",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=3f58ec0d73566bbcb4754fe52020425c12353c7379cd1e64750ba6a3190fddb5"
     }
    ],
    "stock": null
@@ -24378,6 +24324,13 @@
    },
    "news": [
     {
+     "h": "Texas Instruments (NASDAQ:TXN) Offers Strong Growth and a High-Quality Technical Setup",
+     "src": "ChartMill",
+     "t": "2027-01-02 10:31",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=55857236bcf2d4d28e7e008359c48d4a5b009ce43a5c0203bb75dbab813af814"
+    },
+    {
      "h": "Trump\u2019s Best Big Stock Buy of 2026 Nearly Tripled",
      "src": "Yahoo",
      "t": "2027-01-01 17:43",
@@ -24392,13 +24345,6 @@
       "earnings"
      ],
      "url": "https://finnhub.io/api/news?id=916315cad035ba22a9606bb8b9642a9e85373c0e910332e42c8034fb96230656"
-    },
-    {
-     "h": "ON Semiconductor Could Be an Interesting Contrarian Semiconductor Bet",
-     "src": "Yahoo",
-     "t": "2027-01-01 15:04",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=c5fbb61bb6e3faa2d2f513bc5127d5a71d733f90c10a91e32c3f8b27fa1243d7"
     }
    ],
    "stock": null
@@ -25355,6 +25301,13 @@
    },
    "news": [
     {
+     "h": "Valero Energy (NYSE:VLO) Delivers High Growth and Improving Fundamentals",
+     "src": "ChartMill",
+     "t": "2027-01-02 10:10",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=a70b50ef5ac7f5645ae5d5896021c3603f9d53767dcde39d7d8e9cfb2af71b19"
+    },
+    {
      "h": "3 Oil Stocks Retail Investors Are Screening As Strait Of Hormuz Risk Returns",
      "src": "Yahoo",
      "t": "2027-01-01 16:06",
@@ -25367,13 +25320,6 @@
      "t": "2027-01-01 13:00",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=07bfe5f45c2b531300da3210fb0ce68906f54f792c4139ef66e98d82fd4582db"
-    },
-    {
-     "h": "An Oil Spike Isn't A Raise For ExxonMobil Owners",
-     "src": "Yahoo",
-     "t": "2027-01-01 12:40",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=0aa0acb597960f66820ff60b9044aee729fceb99c29e9d7f4a9d617e0232ef18"
     }
    ],
    "stock": null
@@ -28402,6 +28348,13 @@
    },
    "news": [
     {
+     "h": "TotalEnergies: Another Growth Pathway Opens Up",
+     "src": "SeekingAlpha",
+     "t": "2027-01-02 06:24",
+     "tags": [],
+     "url": "https://finnhub.io/api/news?id=3e9c0ed421e949ef53d3aa8c67b5ef72a2ddbade3c69067d2a729b638a86bbda"
+    },
+    {
      "h": "The Dow Kicked Out Exxon in 2020 and Verizon in 2026. Both Beat Their Replacements",
      "src": "Yahoo",
      "t": "2027-01-01 20:32",
@@ -28414,13 +28367,6 @@
      "t": "2027-01-01 16:05",
      "tags": [],
      "url": "https://finnhub.io/api/news?id=1b660cef813938cc9536bf0466c28b82c9283c93f0d669b330893a8564fb500a"
-    },
-    {
-     "h": "Oil Ends 2026 With \u201cLittle Stock Buffer\u201d as Brent Jumps 7%. That\u2019s Good News for Exxon",
-     "src": "Yahoo",
-     "t": "2027-01-01 14:20",
-     "tags": [],
-     "url": "https://finnhub.io/api/news?id=f052ad0763f290c662f9d37cff73455b3064772723deab0bf77364624388e3b5"
     }
    ],
    "stock": null
