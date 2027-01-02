@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 05:39 UTC",
+ "asof": "2027-01-02 08:13 UTC",
  "spx_m1": -1.87,
  "spx_m3": -5.23,
  "note": "m1/m3 = cap-weighted 1-month / 3-month return. vs_spx = that minus SPX over the same window. above_50 = the group's index is above its 10-week average (~50 trading days). ok = above its trend AND beating the index over a month \u2014 the gate the ten-year test validated. rank_m3 = 1 is the strongest.",
@@ -152,7 +152,7 @@
    "above_50": true,
    "rising_50": true,
    "rank_m3": 19,
-   "rank_m1": 30,
+   "rank_m1": 31,
    "of": 120,
    "n": 4,
    "ok": true,
@@ -353,6 +353,21 @@
    "ok": false,
    "sector": "Transportation"
   },
+  "Publishing: books/magazines": {
+   "m1": -0.46,
+   "m3": 1.26,
+   "w1": -1.22,
+   "vs_spx_m1": 1.41,
+   "vs_spx_m3": 6.49,
+   "above_50": false,
+   "rising_50": false,
+   "rank_m3": 55,
+   "rank_m1": 30,
+   "of": 120,
+   "n": 3,
+   "ok": false,
+   "sector": "Consumer services"
+  },
   "Services to the health industry": {
    "m1": -0.17,
    "m3": 13.07,
@@ -367,21 +382,6 @@
    "n": 2,
    "ok": true,
    "sector": "Health services"
-  },
-  "Publishing: books/magazines": {
-   "m1": -0.49,
-   "m3": 1.23,
-   "w1": -1.25,
-   "vs_spx_m1": 1.38,
-   "vs_spx_m3": 6.46,
-   "above_50": false,
-   "rising_50": false,
-   "rank_m3": 55,
-   "rank_m1": 31,
-   "of": 120,
-   "n": 3,
-   "ok": false,
-   "sector": "Consumer services"
   },
   "Electronics/Appliance stores": {
    "m1": -14.9,

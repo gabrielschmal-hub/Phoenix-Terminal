@@ -1,7 +1,7 @@
 {
  "schema": "phoenix-fact-pack/1",
- "date": "2027-01-01",
- "asof": "2027-01-01 06:01 UTC",
+ "date": "2027-01-02",
+ "asof": "2027-01-02 08:44 UTC",
  "market": {
   "regime": "NO_CLEAR",
   "regime_held_weeks": 2,
@@ -17,10 +17,10 @@
   "gold": null,
   "wti": null,
   "gex": {
-   "net_B": -47.37,
+   "net_B": -48.43,
    "regime": "negative",
    "flip": null,
-   "dist_to_flip_pct": 1.59,
+   "dist_to_flip_pct": 1.6,
    "call_wall": null,
    "put_wall": null,
    "spot": 7265.61
@@ -64,10 +64,10 @@
    "m1_pct": -6.41
   },
   "btc": {
-   "last": 49938.0,
-   "d1_pct": 3.97,
-   "w1_pct": 4.07,
-   "m1_pct": -16.12
+   "last": 49323.0,
+   "d1_pct": -1.23,
+   "w1_pct": 4.95,
+   "m1_pct": -17.27
   },
   "dxy": {
    "last": 107.44,
@@ -149,7 +149,7 @@
     "atr14_pct": 1.52,
     "mcap_B": 52.17,
     "breakout": false,
-    "days_on_list": 145,
+    "days_on_list": 146,
     "profitability": "profitable",
     "pos_vs_high": -0.7,
     "surge": 4,
@@ -163,7 +163,7 @@
     "atr14_pct": 2.97,
     "mcap_B": 1.29,
     "breakout": false,
-    "days_on_list": 33,
+    "days_on_list": 34,
     "profitability": "unknown",
     "pos_vs_high": -1.3,
     "surge": 1,
@@ -177,7 +177,7 @@
     "atr14_pct": 2.28,
     "mcap_B": 16.75,
     "breakout": false,
-    "days_on_list": 39,
+    "days_on_list": 40,
     "profitability": "marginal",
     "pos_vs_high": -1.4,
     "surge": 31,
@@ -191,7 +191,7 @@
     "atr14_pct": 1.96,
     "mcap_B": 67.79,
     "breakout": false,
-    "days_on_list": 73,
+    "days_on_list": 74,
     "profitability": "profitable",
     "pos_vs_high": -1.3,
     "surge": 9,
@@ -205,7 +205,7 @@
     "atr14_pct": 2.17,
     "mcap_B": 83.63,
     "breakout": false,
-    "days_on_list": 53,
+    "days_on_list": 54,
     "profitability": "profitable",
     "pos_vs_high": -5.2,
     "surge": 1,
@@ -217,9 +217,9 @@
     "industry": "Telecommunications equipment",
     "trade_score": 63,
     "atr14_pct": 4.01,
-    "mcap_B": 4.33,
+    "mcap_B": 4.52,
     "breakout": false,
-    "days_on_list": 5,
+    "days_on_list": 6,
     "profitability": "profitable",
     "pos_vs_high": 0.0,
     "surge": 16,
@@ -233,7 +233,7 @@
     "atr14_pct": 1.83,
     "mcap_B": 52.78,
     "breakout": false,
-    "days_on_list": 58,
+    "days_on_list": 59,
     "profitability": "profitable",
     "pos_vs_high": -1.6,
     "surge": 14,
@@ -247,7 +247,7 @@
     "atr14_pct": 2.04,
     "mcap_B": 19.76,
     "breakout": false,
-    "days_on_list": 109,
+    "days_on_list": 110,
     "profitability": "profitable",
     "pos_vs_high": -0.9,
     "surge": 26,
@@ -262,54 +262,56 @@
   "quarter": "2026-09-30",
   "accumulating": [
    {
-    "sector": "Commercial services",
-    "net_moves": 5,
-    "net_usd": -4080987555
+    "sector": "Finance",
+    "net_moves": 13,
+    "net_usd": -22627750916
    },
    {
-    "sector": "Finance",
+    "sector": "Commercial services",
     "net_moves": 5,
-    "net_usd": -1124740555
+    "net_usd": -4109647639
    },
    {
     "sector": "Distribution services",
-    "net_moves": 4,
-    "net_usd": 932233281
-   },
-   {
-    "sector": "Energy minerals",
     "net_moves": 2,
-    "net_usd": 4789029091
+    "net_usd": 347355300
    }
   ],
   "distributing": [
    {
     "sector": "Technology services",
-    "net_moves": -21,
-    "net_usd": 9328120761
-   },
-   {
-    "sector": "Health technology",
-    "net_moves": -15,
-    "net_usd": -2618101918
+    "net_moves": -29,
+    "net_usd": 8637010844
    },
    {
     "sector": "Electronic technology",
-    "net_moves": -15,
-    "net_usd": 4544526952
-   },
-   {
-    "sector": "Process industries",
-    "net_moves": -11,
-    "net_usd": -667802874
+    "net_moves": -17,
+    "net_usd": 2376301297
    },
    {
     "sector": "Industrial services",
-    "net_moves": -11,
-    "net_usd": -213727222
+    "net_moves": -12,
+    "net_usd": -41444355
+   },
+   {
+    "sector": "Health technology",
+    "net_moves": -10,
+    "net_usd": -2196082289
+   },
+   {
+    "sector": "Process industries",
+    "net_moves": -8,
+    "net_usd": -804461312
    }
   ],
   "notable": [
+   {
+    "ticker": "BAC",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 24812509222,
+    "sector": "Finance"
+   },
    {
     "ticker": "GE",
     "manager": "TCI Fund (Hohn)",
@@ -358,107 +360,100 @@
     "action": "ADD",
     "value_usd": 4305233363,
     "sector": "Electronic technology"
-   },
-   {
-    "ticker": "GOOGL",
-    "manager": "TCI Fund (Hohn)",
-    "action": "ADD",
-    "value_usd": 4242816725,
-    "sector": "Technology services"
    }
   ],
   "congress_recent": [
    {
-    "ticker": "MPC",
-    "member": "David J. Taylor",
+    "ticker": "NFLX",
+    "member": "Cleo Fields",
     "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-28",
-    "sector": "Energy minerals"
+    "amount": "$50,001 - $100,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
    },
    {
-    "ticker": "NVDA",
-    "member": "Dwight Evans",
-    "side": "sell",
+    "ticker": "NFLX",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "MSFT",
+    "member": "Cleo Fields",
+    "side": "buy",
     "amount": "$1,001 - $15,000",
-    "filed": "2026-12-23",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "MSFT",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "INTC",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
     "sector": "Electronic technology"
    },
    {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
     "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
+    "amount": "$100,001 - $250,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
    },
    {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
     "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
+    "amount": "$50,001 - $100,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
    },
    {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$250,001 - $500,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
     "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
+    "amount": "$5,000,001 - $25,000,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
    },
    {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
     "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
-   },
-   {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
-    "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
-   },
-   {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
-    "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
-   },
-   {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
-    "side": "buy",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
-   },
-   {
-    "ticker": "ACN",
-    "member": "Lucia Kay Ms McBath",
-    "side": "sell",
-    "amount": "$1,001 - $15,000",
-    "filed": "2026-12-22",
-    "sector": "Technology services"
+    "amount": "$1,000,001 - $5,000,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
    }
   ],
   "note": null,
   "congress_status": {
-   "written": "2027-01-01",
+   "written": "2027-01-02",
    "dropped_impossible_dates": 0,
    "sources": {
     "House Clerk PTR": {
-     "rows": 13165,
-     "last_30d": 59,
+     "rows": 13205,
+     "last_30d": 67,
      "newest_tx": "2026-12-21",
-     "newest_filed": "2026-12-28"
+     "newest_filed": "2026-12-31"
     },
     "OGE 278-T via Open Cabinet": {
      "rows": 8376,
@@ -501,48 +496,41 @@
   "over_cap": false
  },
  "news": {
-  "date": "2026-12-30",
-  "asof": "2027-01-01 05:21 UTC",
-  "headline": "The Fed got the blame, but stocks were already falling",
-  "standfirst": "The S&P 500 was down 1% before the Fed minutes came out, and it closed a little higher than where they found it. Almost the whole market fell with it, while cybersecurity went the other way. The index is back under its gamma flip with one session left in the year.",
+  "date": "2026-12-31",
+  "asof": "2027-01-02 07:59 UTC",
+  "headline": "Oil jumped 6%, and stocks ended the year on a four-day slide",
+  "standfirst": "A report that Trump is weighing new strikes on Iran sent oil up overnight. Bond yields followed, and stocks slid until the early afternoon. Part of that came back by the close, but December still went down as the S&P 500\u2019s fourth losing month in a row.",
   "themes": [
    {
     "kicker": "The line to watch",
     "right": "S&P 500 and its gamma flip",
-    "title": "Three closes above the flip, then back under it",
+    "title": "A third close under the flip, and further away each day",
     "items": [],
-    "note": "The gamma flip is the level where dealers change sides. Above it their hedging tends to calm the market down. Below it, the same hedging tends to make moves bigger. That is the red area, and it is where the S&P 500 spent most of December."
+    "note": "On Tuesday the S&P 500 closed 7 points under its flip, on Wednesday 71 and on Thursday 158. In the red area dealers\u2019 hedging tends to add to a move. That fits a week in which every fall was bigger than the one before."
    },
    {
     "kicker": "The MME stocks",
-    "right": "10 up, 63 down",
-    "title": "Okta won the day, Lam Research lost it",
+    "right": "12 up, 61 down",
+    "title": "Freeport won by a mile, GE Aerospace lost the most",
     "items": [],
-    "note": "<b>Why Okta won.</b> Google says a hacker copied code from two of its AI models after getting in with an employee\u2019s login. Protecting logins is what Okta sells. The whole security group rose for a second day, CrowdStrike with it. Palantir touched a 52-week high of 216.19 after William Blair said its biggest Pentagon contract could roughly double to $2 billion in 2027."
+    "note": "<b>Why Freeport won.</b> The tariff protects copper refined in the US, and Freeport makes about 70% of it. It was the stock\u2019s best day since April 2025. Chevron and ExxonMobil rose with oil and Newmont with gold. Snowflake went up for a fifth day in a row without news of its own."
    },
    {
     "kicker": "The sectors",
     "right": "2 LEADING \u00b7 5 BASE \u00b7 4 DOWNHILL",
-    "title": "A month ago seven sectors were LEADING. Now it\u2019s two",
+    "title": "Only energy rose, and the year\u2019s worst sector is now its strongest",
     "items": [],
-    "note": "Leadership has thinned out. At the end of November the list also held health care, staples, utilities, financials, materials and consumer discretionary. All six lost the label in the week of 14 December, after the S&P 500 had dropped 5% in four sessions."
+    "note": "The year and the month tell opposite stories. Over 2026 energy was far ahead with a gain of 40%, even after ten weak weeks, as the war kept oil expensive. Communication services came last, down 3.2%. In December it was the best of the 11, up 4.3%, and it is the one pulling away in the chart."
    },
    {
     "kicker": "What's next",
-    "right": "Thursday to Monday",
-    "title": "The S&P needs 13 points to save December",
+    "right": "the long weekend, then Monday",
+    "title": "Three days of headlines will land on Monday at once",
     "items": [
      {
       "tone": "",
-      "tag": "CLAIMS",
-      "html": "US weekly jobless claims",
-      "when": "Thu 31 Dec",
-      "kind": "calendar"
-     },
-     {
-      "tone": "",
-      "tag": "CLOSED",
-      "html": "New Year\u2019s Day, no US trading. The chip export law takes effect",
+      "tag": "TODAY",
+      "html": "US markets closed. The chip export law and the copper tariff take effect",
       "when": "Fri 1 Jan",
       "kind": "calendar"
      },
@@ -552,42 +540,56 @@
       "html": "First session of 2027",
       "when": "Mon 4 Jan",
       "kind": "calendar"
+     },
+     {
+      "tone": "",
+      "tag": "JOLTS",
+      "html": "US job openings",
+      "when": "Tue 5 Jan",
+      "kind": "calendar"
+     },
+     {
+      "tone": "",
+      "tag": "PAYROLLS",
+      "html": "US jobs report for December",
+      "when": "Fri 8 Jan",
+      "kind": "calendar"
      }
     ],
-    "note": "November ended at 7,344.73. If the index finishes Thursday below that, December is its fourth losing month in a row, something last seen in 2011. The level sits between the two gamma walls Phoenix shows, 7,300 below and 7,350 above."
+    "note": "Late on Thursday Trump told reporters that \u201cnothing imminent\u201d is planned against Iran. If that holds through the weekend, oil could hand back part of its jump, and yields would have room to come down with it. If it doesn\u2019t, Monday opens with the same problem and a bigger gap to close."
    }
   ],
-  "ondeck": "November ended at 7,344.73. If the index finishes Thursday below that, December is its fourth losing month in a row, something last seen in 2011. The level sits between the two gamma walls Phoenix shows, 7,300 below and 7,350 above.",
+  "ondeck": "Late on Thursday Trump told reporters that \u201cnothing imminent\u201d is planned against Iran. If that holds through the weekend, oil could hand back part of its jump, and yields would have room to come down with it. If it doesn\u2019t, Monday opens with the same problem and a bigger gap to close.",
   "note": null
  },
  "provenance": {
   "macro": {
-   "asof": "2027-01-01 05:20 UTC",
+   "asof": "2027-01-02 07:57 UTC",
    "age_min": null
   },
   "gex": {
-   "asof": "2027-01-01 05:21 UTC",
+   "asof": "2027-01-02 07:59 UTC",
    "age_min": null
   },
   "stocks": {
-   "asof": "2027-01-01 05:33 UTC",
+   "asof": "2027-01-02 08:08 UTC",
    "age_min": null
   },
   "institutional_holdings": {
-   "asof": "2027-01-01 05:41 UTC",
+   "asof": "2027-01-02 08:21 UTC",
    "quarter": "2026-09-30"
   },
   "congress_trades": {
-   "asof": "2027-01-01 05:39 UTC",
+   "asof": "2027-01-02 08:13 UTC",
    "status": {
-    "written": "2027-01-01",
+    "written": "2027-01-02",
     "dropped_impossible_dates": 0,
     "sources": {
      "House Clerk PTR": {
-      "rows": 13165,
-      "last_30d": 59,
+      "rows": 13205,
+      "last_30d": 67,
       "newest_tx": "2026-12-21",
-      "newest_filed": "2026-12-28"
+      "newest_filed": "2026-12-31"
      },
      "OGE 278-T via Open Cabinet": {
       "rows": 8376,
@@ -609,21 +611,13 @@
    }
   },
   "wire": {
-   "asof": "2027-01-01 05:21 UTC"
+   "asof": "2027-01-02 07:59 UTC"
   }
  },
  "missing": [],
  "changed": {
   "first_pack": false,
-  "prev_date": "2026-12-31",
-  "changes": [
-   {
-    "kind": "screener",
-    "what": "new in the top setups",
-    "was": null,
-    "now": "EXTR, COR",
-    "why": "names the engine ranked highest that were not there yesterday"
-   }
-  ]
+  "prev_date": "2027-01-01",
+  "changes": []
  }
 }

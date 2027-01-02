@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 05:33 UTC",
+ "asof": "2027-01-02 08:08 UTC",
  "meta": {
   "gate_passers": 117,
   "near_misses": 253,
@@ -10,7 +10,7 @@
   "tickers_refreshed": 2569,
   "latest_bar": "2026-12-31",
   "last_session": "2026-12-31",
-  "last_session_pct": 99.6,
+  "last_session_pct": 99.8,
   "data_is_fresh": true
  },
  "stocks": [
@@ -793,7 +793,7 @@
    "ticker": "EXTR",
    "name": "Extreme Networks",
    "industry": "Telecommunications equipment",
-   "mcap_B": 4.33,
+   "mcap_B": 4.52,
    "surge": 1,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -948,7 +948,7 @@
    "ticker": "INSW",
    "name": "International Seaways",
    "industry": "Marine shipping",
-   "mcap_B": 5.59,
+   "mcap_B": 6.02,
    "surge": -3,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -2405,7 +2405,7 @@
    "ticker": "PLMR",
    "name": "Palomar Holdings",
    "industry": "Property/Casualty insurance",
-   "mcap_B": 4.61,
+   "mcap_B": 4.65,
    "surge": -26,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -3243,7 +3243,7 @@
    "name": "Olaplex Holdings, Inc.",
    "industry": "Medical distributors",
    "mcap_B": 1.38,
-   "surge": 215,
+   "surge": 105,
    "vol_state": "ACCUM",
    "breakout": false,
    "passer": false,
@@ -3335,7 +3335,7 @@
    "ticker": "PANW",
    "name": "Palo Alto Networks",
    "industry": "Packaged software",
-   "mcap_B": 411.28,
+   "mcap_B": 422.13,
    "surge": -14,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -5195,7 +5195,7 @@
    "ticker": "KYMR",
    "name": "Kymera Therapeutics",
    "industry": "Biotechnology",
-   "mcap_B": 13.08,
+   "mcap_B": 12.95,
    "surge": -39,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -5443,7 +5443,7 @@
    "ticker": "LOAR",
    "name": "Loar Holdings",
    "industry": "Aerospace & defense",
-   "mcap_B": 7.5,
+   "mcap_B": 7.1,
    "surge": -6,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -6218,7 +6218,7 @@
    "ticker": "XMTR",
    "name": "Xometry",
    "industry": "Miscellaneous commercial services",
-   "mcap_B": 5.54,
+   "mcap_B": 5.29,
    "surge": -33,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -6652,7 +6652,7 @@
    "ticker": "DOCU",
    "name": "DocuSign",
    "industry": "Packaged software",
-   "mcap_B": 14.98,
+   "mcap_B": 15.31,
    "surge": -16,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -8109,7 +8109,7 @@
    "ticker": "DLTR",
    "name": "Dollar Tree",
    "industry": "Discount stores",
-   "mcap_B": 27.39,
+   "mcap_B": 27.41,
    "surge": -23,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -10124,7 +10124,7 @@
    "ticker": "PCOR",
    "name": "Procore Technologies",
    "industry": "Packaged software",
-   "mcap_B": 11.21,
+   "mcap_B": 11.28,
    "surge": -39,
    "vol_state": "NEUTRAL",
    "breakout": false,
@@ -11562,7 +11562,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 77,
    "continuous": false,
    "rank": 1,
@@ -11646,7 +11646,7 @@
     }
    ],
    "first_seen": "2026-11-30",
-   "days_on_list": 33,
+   "days_on_list": 34,
    "appearances": 15,
    "continuous": false,
    "rank": 2,
@@ -11730,7 +11730,7 @@
     }
    ],
    "first_seen": "2026-11-24",
-   "days_on_list": 39,
+   "days_on_list": 40,
    "appearances": 27,
    "continuous": false,
    "rank": 3,
@@ -11814,7 +11814,7 @@
     }
    ],
    "first_seen": "2026-10-21",
-   "days_on_list": 73,
+   "days_on_list": 74,
    "appearances": 40,
    "continuous": false,
    "rank": 4,
@@ -11898,7 +11898,7 @@
     }
    ],
    "first_seen": "2026-11-10",
-   "days_on_list": 53,
+   "days_on_list": 54,
    "appearances": 14,
    "continuous": false,
    "rank": 5,
@@ -11910,7 +11910,7 @@
    "ticker": "EXTR",
    "name": "Extreme Networks",
    "industry": "Telecommunications equipment",
-   "mcap_B": 4.33,
+   "mcap_B": 4.52,
    "daily_pct": -2.79,
    "atr14_pct": 4.01,
    "levels": {
@@ -11940,7 +11940,7 @@
    "capex_pct_of_ocf": 20.0,
    "debt_equity": 2.99,
    "current_ratio": 0.91,
-   "pe_ttm": 216.5,
+   "pe_ttm": 226.0,
    "trade_score": 63,
    "ext_pct": 22.5,
    "trade_parts": [
@@ -11988,7 +11988,7 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 4,
    "continuous": false,
    "rank": 6,
@@ -12072,7 +12072,7 @@
     }
    ],
    "first_seen": "2026-11-05",
-   "days_on_list": 58,
+   "days_on_list": 59,
    "appearances": 34,
    "continuous": false,
    "rank": 7,
@@ -12156,7 +12156,7 @@
     }
    ],
    "first_seen": "2026-09-15",
-   "days_on_list": 109,
+   "days_on_list": 110,
    "appearances": 22,
    "continuous": false,
    "rank": 8,
@@ -12240,7 +12240,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 39,
    "continuous": false,
    "rank": 9,
@@ -12324,7 +12324,7 @@
     }
    ],
    "first_seen": "2026-11-18",
-   "days_on_list": 45,
+   "days_on_list": 46,
    "appearances": 24,
    "continuous": false,
    "rank": 10,
@@ -12408,7 +12408,7 @@
     }
    ],
    "first_seen": "2026-09-21",
-   "days_on_list": 103,
+   "days_on_list": 104,
    "appearances": 15,
    "continuous": false,
    "rank": 11,
@@ -12492,7 +12492,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 48,
    "continuous": false,
    "rank": 12,
@@ -12576,7 +12576,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 35,
    "continuous": false,
    "rank": 13,
@@ -12660,7 +12660,7 @@
     }
    ],
    "first_seen": "2026-12-22",
-   "days_on_list": 11,
+   "days_on_list": 12,
    "appearances": 8,
    "continuous": false,
    "rank": 14,
@@ -12744,7 +12744,7 @@
     }
    ],
    "first_seen": "2026-12-03",
-   "days_on_list": 30,
+   "days_on_list": 31,
    "appearances": 21,
    "continuous": false,
    "rank": 15,
@@ -12828,7 +12828,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 30,
    "continuous": false,
    "rank": 16,
@@ -12912,7 +12912,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 60,
    "continuous": false,
    "rank": 17,
@@ -12996,7 +12996,7 @@
     }
    ],
    "first_seen": "2026-12-15",
-   "days_on_list": 18,
+   "days_on_list": 19,
    "appearances": 8,
    "continuous": false,
    "rank": 18,
@@ -13080,7 +13080,7 @@
     }
    ],
    "first_seen": "2026-08-15",
-   "days_on_list": 140,
+   "days_on_list": 141,
    "appearances": 21,
    "continuous": false,
    "rank": 19,
@@ -13170,7 +13170,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 10,
    "continuous": false,
    "rank": 20,
@@ -13254,7 +13254,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 45,
    "continuous": false,
    "rank": 21,
@@ -13338,7 +13338,7 @@
     }
    ],
    "first_seen": "2026-12-08",
-   "days_on_list": 25,
+   "days_on_list": 26,
    "appearances": 13,
    "continuous": false,
    "rank": 22,
@@ -13422,7 +13422,7 @@
     }
    ],
    "first_seen": "2026-11-03",
-   "days_on_list": 60,
+   "days_on_list": 61,
    "appearances": 42,
    "continuous": false,
    "rank": 23,
@@ -13506,7 +13506,7 @@
     }
    ],
    "first_seen": "2026-09-02",
-   "days_on_list": 122,
+   "days_on_list": 123,
    "appearances": 54,
    "continuous": false,
    "rank": 24,
@@ -13590,7 +13590,7 @@
     }
    ],
    "first_seen": "2026-12-24",
-   "days_on_list": 9,
+   "days_on_list": 10,
    "appearances": 6,
    "continuous": false,
    "rank": 25,
@@ -13674,7 +13674,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 21,
    "continuous": false,
    "rank": 26,
@@ -13686,7 +13686,7 @@
    "ticker": "LOAR",
    "name": "Loar Holdings",
    "industry": "Aerospace & defense",
-   "mcap_B": 7.5,
+   "mcap_B": 7.1,
    "daily_pct": -2.37,
    "atr14_pct": 3.05,
    "levels": {
@@ -13716,7 +13716,7 @@
    "capex_pct_of_ocf": 13.0,
    "debt_equity": 0.81,
    "current_ratio": 4.56,
-   "pe_ttm": 107.1,
+   "pe_ttm": 101.4,
    "trade_score": 54,
    "ext_pct": 4.2,
    "trade_parts": [
@@ -13758,9 +13758,9 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 5,
-   "continuous": true,
+   "continuous": false,
    "rank": 27,
    "mk": "US",
    "at": "stock",
@@ -13842,7 +13842,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 30,
    "continuous": false,
    "rank": 28,
@@ -13926,7 +13926,7 @@
     }
    ],
    "first_seen": "2026-11-05",
-   "days_on_list": 58,
+   "days_on_list": 59,
    "appearances": 17,
    "continuous": false,
    "rank": 29,
@@ -14010,7 +14010,7 @@
     }
    ],
    "first_seen": "2026-08-20",
-   "days_on_list": 135,
+   "days_on_list": 136,
    "appearances": 31,
    "continuous": false,
    "rank": 30,
@@ -14094,7 +14094,7 @@
     }
    ],
    "first_seen": "2026-08-14",
-   "days_on_list": 141,
+   "days_on_list": 142,
    "appearances": 17,
    "continuous": false,
    "rank": 31,
@@ -14178,7 +14178,7 @@
     }
    ],
    "first_seen": "2026-10-16",
-   "days_on_list": 78,
+   "days_on_list": 79,
    "appearances": 18,
    "continuous": false,
    "rank": 32,
@@ -14262,7 +14262,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 24,
    "continuous": false,
    "rank": 33,
@@ -14346,7 +14346,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 29,
    "continuous": false,
    "rank": 34,
@@ -14430,7 +14430,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 61,
    "continuous": false,
    "rank": 35,
@@ -14514,7 +14514,7 @@
     }
    ],
    "first_seen": "2026-09-15",
-   "days_on_list": 109,
+   "days_on_list": 110,
    "appearances": 22,
    "continuous": false,
    "rank": 36,
@@ -14598,7 +14598,7 @@
     }
    ],
    "first_seen": "2026-09-15",
-   "days_on_list": 109,
+   "days_on_list": 110,
    "appearances": 21,
    "continuous": false,
    "rank": 37,
@@ -14682,7 +14682,7 @@
     }
    ],
    "first_seen": "2026-10-27",
-   "days_on_list": 67,
+   "days_on_list": 68,
    "appearances": 20,
    "continuous": false,
    "rank": 38,
@@ -14766,7 +14766,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 44,
    "continuous": false,
    "rank": 39,
@@ -14850,7 +14850,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 45,
    "continuous": false,
    "rank": 40,
@@ -14934,7 +14934,7 @@
     }
    ],
    "first_seen": "2026-09-09",
-   "days_on_list": 115,
+   "days_on_list": 116,
    "appearances": 17,
    "continuous": false,
    "rank": 41,
@@ -15018,7 +15018,7 @@
     }
    ],
    "first_seen": "2026-12-21",
-   "days_on_list": 12,
+   "days_on_list": 13,
    "appearances": 9,
    "continuous": false,
    "rank": 42,
@@ -15102,7 +15102,7 @@
     }
    ],
    "first_seen": "2026-11-27",
-   "days_on_list": 36,
+   "days_on_list": 37,
    "appearances": 21,
    "continuous": false,
    "rank": 43,
@@ -15186,7 +15186,7 @@
     }
    ],
    "first_seen": "2026-11-30",
-   "days_on_list": 33,
+   "days_on_list": 34,
    "appearances": 13,
    "continuous": false,
    "rank": 44,
@@ -15270,7 +15270,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 52,
    "continuous": false,
    "rank": 45,
@@ -15354,7 +15354,7 @@
     }
    ],
    "first_seen": "2026-09-03",
-   "days_on_list": 121,
+   "days_on_list": 122,
    "appearances": 38,
    "continuous": false,
    "rank": 46,
@@ -15438,7 +15438,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 47,
    "continuous": false,
    "rank": 47,
@@ -15522,7 +15522,7 @@
     }
    ],
    "first_seen": "2026-11-17",
-   "days_on_list": 46,
+   "days_on_list": 47,
    "appearances": 31,
    "continuous": false,
    "rank": 48,
@@ -15606,7 +15606,7 @@
     }
    ],
    "first_seen": "2026-12-08",
-   "days_on_list": 25,
+   "days_on_list": 26,
    "appearances": 15,
    "continuous": false,
    "rank": 49,
@@ -15690,7 +15690,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 63,
    "continuous": false,
    "rank": 50,
@@ -15774,9 +15774,9 @@
     }
    ],
    "first_seen": "2026-12-29",
-   "days_on_list": 4,
+   "days_on_list": 5,
    "appearances": 4,
-   "continuous": true,
+   "continuous": false,
    "rank": 51,
    "mk": "US",
    "at": "stock",
@@ -15858,7 +15858,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 47,
    "continuous": false,
    "rank": 52,
@@ -15942,7 +15942,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 21,
    "continuous": false,
    "rank": 53,
@@ -16026,7 +16026,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 38,
    "continuous": false,
    "rank": 54,
@@ -16110,7 +16110,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 17,
    "continuous": false,
    "rank": 55,
@@ -16194,7 +16194,7 @@
     }
    ],
    "first_seen": "2026-12-02",
-   "days_on_list": 31,
+   "days_on_list": 32,
    "appearances": 16,
    "continuous": false,
    "rank": 56,
@@ -16278,7 +16278,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 19,
    "continuous": false,
    "rank": 57,
@@ -16362,7 +16362,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 52,
    "continuous": false,
    "rank": 58,
@@ -16374,7 +16374,7 @@
    "ticker": "XMTR",
    "name": "Xometry",
    "industry": "Miscellaneous commercial services",
-   "mcap_B": 5.54,
+   "mcap_B": 5.29,
    "daily_pct": -0.34,
    "atr14_pct": 4.81,
    "levels": {
@@ -16446,9 +16446,9 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 5,
-   "continuous": true,
+   "continuous": false,
    "rank": 59,
    "mk": "US",
    "at": "stock",
@@ -16530,7 +16530,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 25,
    "continuous": false,
    "rank": 60,
@@ -16614,7 +16614,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 33,
    "continuous": false,
    "rank": 61,
@@ -16698,7 +16698,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 27,
    "continuous": false,
    "rank": 62,
@@ -16866,7 +16866,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 32,
    "continuous": false,
    "rank": 64,
@@ -16895,7 +16895,7 @@
    "breakout": false,
    "surge": 161,
    "pos_vs_high": -14.5,
-   "dollar_vol_M": 27.2,
+   "dollar_vol_M": 20.9,
    "profitability": "unknown",
    "profitability_why": "no quarterly data",
    "net_margin": null,
@@ -17118,7 +17118,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 24,
    "continuous": false,
    "rank": 67,
@@ -17202,7 +17202,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 20,
    "continuous": false,
    "rank": 68,
@@ -17286,7 +17286,7 @@
     }
    ],
    "first_seen": "2026-09-01",
-   "days_on_list": 123,
+   "days_on_list": 124,
    "appearances": 8,
    "continuous": false,
    "rank": 69,
@@ -17370,7 +17370,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 27,
    "continuous": false,
    "rank": 70,
@@ -17538,7 +17538,7 @@
     }
    ],
    "first_seen": "2026-11-30",
-   "days_on_list": 33,
+   "days_on_list": 34,
    "appearances": 13,
    "continuous": false,
    "rank": 72,
@@ -17622,7 +17622,7 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 2,
    "continuous": false,
    "rank": 73,
@@ -17706,7 +17706,7 @@
     }
    ],
    "first_seen": "2026-08-28",
-   "days_on_list": 127,
+   "days_on_list": 128,
    "appearances": 11,
    "continuous": false,
    "rank": 74,
@@ -17790,7 +17790,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 39,
    "continuous": false,
    "rank": 75,
@@ -17874,7 +17874,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 28,
    "continuous": false,
    "rank": 76,
@@ -18042,7 +18042,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 49,
    "continuous": false,
    "rank": 78,
@@ -18126,7 +18126,7 @@
     }
    ],
    "first_seen": "2026-09-15",
-   "days_on_list": 109,
+   "days_on_list": 110,
    "appearances": 15,
    "continuous": false,
    "rank": 79,
@@ -18300,7 +18300,7 @@
     }
    ],
    "first_seen": "2026-08-16",
-   "days_on_list": 139,
+   "days_on_list": 140,
    "appearances": 5,
    "continuous": false,
    "rank": 81,
@@ -18564,7 +18564,7 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 3,
    "continuous": false,
    "rank": 84,
@@ -18654,7 +18654,7 @@
     }
    ],
    "first_seen": "2026-11-27",
-   "days_on_list": 36,
+   "days_on_list": 37,
    "appearances": 10,
    "continuous": false,
    "rank": 85,
@@ -18822,7 +18822,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 9,
    "continuous": false,
    "rank": 87,
@@ -18906,7 +18906,7 @@
     }
    ],
    "first_seen": "2026-09-04",
-   "days_on_list": 120,
+   "days_on_list": 121,
    "appearances": 19,
    "continuous": false,
    "rank": 88,
@@ -18990,7 +18990,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 49,
    "continuous": false,
    "rank": 89,
@@ -19074,7 +19074,7 @@
     }
    ],
    "first_seen": "2026-09-04",
-   "days_on_list": 120,
+   "days_on_list": 121,
    "appearances": 31,
    "continuous": false,
    "rank": 90,
@@ -19158,7 +19158,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 15,
    "continuous": false,
    "rank": 91,
@@ -19242,7 +19242,7 @@
     }
    ],
    "first_seen": "2026-10-21",
-   "days_on_list": 73,
+   "days_on_list": 74,
    "appearances": 7,
    "continuous": false,
    "rank": 92,
@@ -19326,7 +19326,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 9,
    "continuous": false,
    "rank": 93,
@@ -19662,7 +19662,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 41,
    "continuous": false,
    "rank": 97,
@@ -19746,7 +19746,7 @@
     }
    ],
    "first_seen": "2026-10-20",
-   "days_on_list": 74,
+   "days_on_list": 75,
    "appearances": 32,
    "continuous": false,
    "rank": 98,
@@ -19926,7 +19926,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 2,
    "continuous": false,
    "rank": 100,
@@ -20094,7 +20094,7 @@
     }
    ],
    "first_seen": "2026-08-31",
-   "days_on_list": 124,
+   "days_on_list": 125,
    "appearances": 1,
    "continuous": false,
    "rank": 102,
@@ -20346,7 +20346,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 11,
    "continuous": false,
    "rank": 105,
@@ -20430,7 +20430,7 @@
     }
    ],
    "first_seen": "2026-11-11",
-   "days_on_list": 52,
+   "days_on_list": 53,
    "appearances": 21,
    "continuous": false,
    "rank": 106,
@@ -20514,7 +20514,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 19,
    "continuous": false,
    "rank": 107,
@@ -20682,7 +20682,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 36,
    "continuous": false,
    "rank": 109,
@@ -20862,7 +20862,7 @@
    "ticker": "PLMR",
    "name": "Palomar Holdings",
    "industry": "Property/Casualty insurance",
-   "mcap_B": 4.61,
+   "mcap_B": 4.65,
    "daily_pct": -1.21,
    "atr14_pct": 2.13,
    "levels": {
@@ -20892,7 +20892,7 @@
    "capex_pct_of_ocf": 2.0,
    "debt_equity": 0.31,
    "current_ratio": null,
-   "pe_ttm": 23.1,
+   "pe_ttm": 23.2,
    "trade_score": 57,
    "ext_pct": 7.9,
    "trade_parts": [
@@ -21018,7 +21018,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 28,
    "continuous": false,
    "rank": 113,
@@ -21102,7 +21102,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 31,
    "continuous": false,
    "rank": 114,
@@ -21186,7 +21186,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 23,
    "continuous": false,
    "rank": 115,
@@ -21270,7 +21270,7 @@
     }
    ],
    "first_seen": "2026-12-29",
-   "days_on_list": 4,
+   "days_on_list": 5,
    "appearances": 2,
    "continuous": false,
    "rank": 116,
@@ -21438,7 +21438,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 39,
    "continuous": false,
    "rank": 118,
@@ -21606,7 +21606,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 50,
    "continuous": false,
    "rank": 120,
@@ -21774,7 +21774,7 @@
     }
    ],
    "first_seen": "2026-12-22",
-   "days_on_list": 11,
+   "days_on_list": 12,
    "appearances": 7,
    "continuous": false,
    "rank": 122,
@@ -21858,7 +21858,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 15,
    "continuous": false,
    "rank": 123,
@@ -21942,7 +21942,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 29,
    "continuous": false,
    "rank": 124,
@@ -22026,7 +22026,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 13,
    "continuous": false,
    "rank": 125,
@@ -22116,7 +22116,7 @@
     }
    ],
    "first_seen": "2026-10-13",
-   "days_on_list": 81,
+   "days_on_list": 82,
    "appearances": 5,
    "continuous": false,
    "rank": 126,
@@ -22200,7 +22200,7 @@
     }
    ],
    "first_seen": "2026-11-17",
-   "days_on_list": 46,
+   "days_on_list": 47,
    "appearances": 17,
    "continuous": false,
    "rank": 127,
@@ -22284,7 +22284,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 28,
    "continuous": false,
    "rank": 128,
@@ -22368,7 +22368,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 29,
    "continuous": false,
    "rank": 129,
@@ -22452,7 +22452,7 @@
     }
    ],
    "first_seen": "2026-10-16",
-   "days_on_list": 78,
+   "days_on_list": 79,
    "appearances": 9,
    "continuous": false,
    "rank": 130,
@@ -22620,7 +22620,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 53,
    "continuous": false,
    "rank": 132,
@@ -22704,7 +22704,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 28,
    "continuous": false,
    "rank": 133,
@@ -22788,7 +22788,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 6,
    "continuous": false,
    "rank": 134,
@@ -22872,7 +22872,7 @@
     }
    ],
    "first_seen": "2026-11-17",
-   "days_on_list": 46,
+   "days_on_list": 47,
    "appearances": 20,
    "continuous": false,
    "rank": 135,
@@ -22956,7 +22956,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 21,
    "continuous": false,
    "rank": 136,
@@ -23040,7 +23040,7 @@
     }
    ],
    "first_seen": "2026-12-08",
-   "days_on_list": 25,
+   "days_on_list": 26,
    "appearances": 3,
    "continuous": false,
    "rank": 137,
@@ -23124,7 +23124,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 25,
    "continuous": false,
    "rank": 138,
@@ -23208,7 +23208,7 @@
     }
    ],
    "first_seen": "2026-09-04",
-   "days_on_list": 120,
+   "days_on_list": 121,
    "appearances": 20,
    "continuous": false,
    "rank": 139,
@@ -23292,7 +23292,7 @@
     }
    ],
    "first_seen": "2026-10-14",
-   "days_on_list": 80,
+   "days_on_list": 81,
    "appearances": 9,
    "continuous": false,
    "rank": 140,
@@ -23460,7 +23460,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 41,
    "continuous": false,
    "rank": 142,
@@ -23628,7 +23628,7 @@
     }
    ],
    "first_seen": "2026-08-27",
-   "days_on_list": 128,
+   "days_on_list": 129,
    "appearances": 7,
    "continuous": false,
    "rank": 144,
@@ -23712,7 +23712,7 @@
     }
    ],
    "first_seen": "2026-09-25",
-   "days_on_list": 99,
+   "days_on_list": 100,
    "appearances": 24,
    "continuous": false,
    "rank": 145,
@@ -23796,7 +23796,7 @@
     }
    ],
    "first_seen": "2026-08-25",
-   "days_on_list": 130,
+   "days_on_list": 131,
    "appearances": 53,
    "continuous": false,
    "rank": 146,
@@ -24048,7 +24048,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 30,
    "continuous": false,
    "rank": 149,
@@ -24132,7 +24132,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 51,
    "continuous": false,
    "rank": 150,
@@ -24216,7 +24216,7 @@
     }
    ],
    "first_seen": "2026-10-21",
-   "days_on_list": 73,
+   "days_on_list": 74,
    "appearances": 34,
    "continuous": false,
    "rank": 151,
@@ -24300,7 +24300,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 14,
    "continuous": false,
    "rank": 152,
@@ -24390,7 +24390,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 50,
    "continuous": false,
    "rank": 153,
@@ -24558,7 +24558,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 62,
    "continuous": false,
    "rank": 155,
@@ -24642,7 +24642,7 @@
     }
    ],
    "first_seen": "2026-11-11",
-   "days_on_list": 52,
+   "days_on_list": 53,
    "appearances": 26,
    "continuous": false,
    "rank": 156,
@@ -24726,7 +24726,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 53,
    "continuous": false,
    "rank": 157,
@@ -24810,7 +24810,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 22,
    "continuous": false,
    "rank": 158,
@@ -24894,7 +24894,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 8,
    "continuous": false,
    "rank": 159,
@@ -25062,7 +25062,7 @@
     }
    ],
    "first_seen": "2026-10-27",
-   "days_on_list": 67,
+   "days_on_list": 68,
    "appearances": 32,
    "continuous": false,
    "rank": 161,
@@ -25146,7 +25146,7 @@
     }
    ],
    "first_seen": "2026-11-10",
-   "days_on_list": 53,
+   "days_on_list": 54,
    "appearances": 25,
    "continuous": false,
    "rank": 162,
@@ -25314,7 +25314,7 @@
     }
    ],
    "first_seen": "2026-08-22",
-   "days_on_list": 133,
+   "days_on_list": 134,
    "appearances": 12,
    "continuous": false,
    "rank": 164,
@@ -25398,7 +25398,7 @@
     }
    ],
    "first_seen": "2026-09-15",
-   "days_on_list": 109,
+   "days_on_list": 110,
    "appearances": 6,
    "continuous": false,
    "rank": 165,
@@ -25482,7 +25482,7 @@
     }
    ],
    "first_seen": "2026-10-16",
-   "days_on_list": 78,
+   "days_on_list": 79,
    "appearances": 41,
    "continuous": false,
    "rank": 166,
@@ -25740,7 +25740,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 30,
    "continuous": false,
    "rank": 169,
@@ -25824,7 +25824,7 @@
     }
    ],
    "first_seen": "2026-09-04",
-   "days_on_list": 120,
+   "days_on_list": 121,
    "appearances": 1,
    "continuous": false,
    "rank": 170,
@@ -25908,7 +25908,7 @@
     }
    ],
    "first_seen": "2026-09-10",
-   "days_on_list": 114,
+   "days_on_list": 115,
    "appearances": 1,
    "continuous": false,
    "rank": 171,
@@ -25992,7 +25992,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 44,
    "continuous": false,
    "rank": 172,
@@ -26076,7 +26076,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 46,
    "continuous": false,
    "rank": 173,
@@ -26328,7 +26328,7 @@
     }
    ],
    "first_seen": "2026-11-25",
-   "days_on_list": 38,
+   "days_on_list": 39,
    "appearances": 8,
    "continuous": false,
    "rank": 176,
@@ -26412,7 +26412,7 @@
     }
    ],
    "first_seen": "2026-11-05",
-   "days_on_list": 58,
+   "days_on_list": 59,
    "appearances": 23,
    "continuous": false,
    "rank": 177,
@@ -26496,7 +26496,7 @@
     }
    ],
    "first_seen": "2026-11-05",
-   "days_on_list": 58,
+   "days_on_list": 59,
    "appearances": 17,
    "continuous": false,
    "rank": 178,
@@ -26664,7 +26664,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 19,
    "continuous": false,
    "rank": 180,
@@ -26748,7 +26748,7 @@
     }
    ],
    "first_seen": "2026-11-24",
-   "days_on_list": 39,
+   "days_on_list": 40,
    "appearances": 18,
    "continuous": false,
    "rank": 181,
@@ -26838,7 +26838,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 53,
    "continuous": false,
    "rank": 182,
@@ -26922,7 +26922,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 44,
    "continuous": false,
    "rank": 183,
@@ -27192,7 +27192,7 @@
    "ticker": "PANW",
    "name": "Palo Alto Networks",
    "industry": "Packaged software",
-   "mcap_B": 411.28,
+   "mcap_B": 422.13,
    "daily_pct": -1.67,
    "atr14_pct": 3.98,
    "levels": {
@@ -27222,7 +27222,7 @@
    "capex_pct_of_ocf": 10.0,
    "debt_equity": 0.07,
    "current_ratio": 0.86,
-   "pe_ttm": 489.6,
+   "pe_ttm": 502.5,
    "trade_score": 49,
    "ext_pct": 24.8,
    "trade_parts": [
@@ -27354,7 +27354,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 8,
    "continuous": false,
    "rank": 188,
@@ -27438,7 +27438,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 49,
    "continuous": false,
    "rank": 189,
@@ -27522,7 +27522,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 27,
    "continuous": false,
    "rank": 190,
@@ -27606,7 +27606,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 15,
    "continuous": false,
    "rank": 191,
@@ -27690,7 +27690,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 26,
    "continuous": false,
    "rank": 192,
@@ -27774,7 +27774,7 @@
     }
    ],
    "first_seen": "2026-12-15",
-   "days_on_list": 18,
+   "days_on_list": 19,
    "appearances": 6,
    "continuous": false,
    "rank": 193,
@@ -27858,7 +27858,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 50,
    "continuous": false,
    "rank": 194,
@@ -28110,7 +28110,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 43,
    "continuous": false,
    "rank": 197,
@@ -28194,7 +28194,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 12,
    "continuous": false,
    "rank": 198,
@@ -28278,7 +28278,7 @@
     }
    ],
    "first_seen": "2026-10-13",
-   "days_on_list": 81,
+   "days_on_list": 82,
    "appearances": 2,
    "continuous": false,
    "rank": 199,
@@ -28368,7 +28368,7 @@
     }
    ],
    "first_seen": "2026-12-14",
-   "days_on_list": 19,
+   "days_on_list": 20,
    "appearances": 3,
    "continuous": false,
    "rank": 200,
@@ -28452,7 +28452,7 @@
     }
    ],
    "first_seen": "2026-11-25",
-   "days_on_list": 38,
+   "days_on_list": 39,
    "appearances": 3,
    "continuous": false,
    "rank": 201,
@@ -28536,7 +28536,7 @@
     }
    ],
    "first_seen": "2026-11-05",
-   "days_on_list": 58,
+   "days_on_list": 59,
    "appearances": 16,
    "continuous": false,
    "rank": 202,
@@ -28620,7 +28620,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 31,
    "continuous": false,
    "rank": 203,
@@ -28710,7 +28710,7 @@
     }
    ],
    "first_seen": "2026-08-14",
-   "days_on_list": 141,
+   "days_on_list": 142,
    "appearances": 10,
    "continuous": false,
    "rank": 204,
@@ -28794,7 +28794,7 @@
     }
    ],
    "first_seen": "2026-12-09",
-   "days_on_list": 24,
+   "days_on_list": 25,
    "appearances": 4,
    "continuous": false,
    "rank": 205,
@@ -28878,7 +28878,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 26,
    "continuous": false,
    "rank": 206,
@@ -28962,7 +28962,7 @@
     }
    ],
    "first_seen": "2026-10-20",
-   "days_on_list": 74,
+   "days_on_list": 75,
    "appearances": 11,
    "continuous": false,
    "rank": 207,
@@ -29046,7 +29046,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 16,
    "continuous": false,
    "rank": 208,
@@ -29214,7 +29214,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 10,
    "continuous": false,
    "rank": 210,
@@ -29298,7 +29298,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 37,
    "continuous": false,
    "rank": 211,
@@ -29382,7 +29382,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 15,
    "continuous": false,
    "rank": 212,
@@ -29466,7 +29466,7 @@
     }
    ],
    "first_seen": "2026-12-02",
-   "days_on_list": 31,
+   "days_on_list": 32,
    "appearances": 4,
    "continuous": false,
    "rank": 213,
@@ -29478,7 +29478,7 @@
    "ticker": "DOCU",
    "name": "DocuSign",
    "industry": "Packaged software",
-   "mcap_B": 14.98,
+   "mcap_B": 15.31,
    "daily_pct": 0.17,
    "atr14_pct": 2.9,
    "levels": {
@@ -29508,7 +29508,7 @@
    "capex_pct_of_ocf": 9.0,
    "debt_equity": 0.1,
    "current_ratio": 0.66,
-   "pe_ttm": 46.8,
+   "pe_ttm": 47.8,
    "trade_score": 46,
    "ext_pct": 2.0,
    "trade_parts": [
@@ -29634,7 +29634,7 @@
     }
    ],
    "first_seen": "2026-10-29",
-   "days_on_list": 65,
+   "days_on_list": 66,
    "appearances": 13,
    "continuous": false,
    "rank": 215,
@@ -29718,7 +29718,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 71,
    "continuous": false,
    "rank": 216,
@@ -29802,7 +29802,7 @@
     }
    ],
    "first_seen": "2026-12-03",
-   "days_on_list": 30,
+   "days_on_list": 31,
    "appearances": 3,
    "continuous": false,
    "rank": 217,
@@ -29886,7 +29886,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 33,
    "continuous": false,
    "rank": 218,
@@ -30054,7 +30054,7 @@
     }
    ],
    "first_seen": "2026-08-20",
-   "days_on_list": 135,
+   "days_on_list": 136,
    "appearances": 23,
    "continuous": false,
    "rank": 220,
@@ -30138,7 +30138,7 @@
     }
    ],
    "first_seen": "2026-08-20",
-   "days_on_list": 135,
+   "days_on_list": 136,
    "appearances": 5,
    "continuous": false,
    "rank": 221,
@@ -30306,7 +30306,7 @@
     }
    ],
    "first_seen": "2026-12-28",
-   "days_on_list": 5,
+   "days_on_list": 6,
    "appearances": 3,
    "continuous": false,
    "rank": 223,
@@ -30480,7 +30480,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 30,
    "continuous": false,
    "rank": 225,
@@ -30564,9 +30564,9 @@
     }
    ],
    "first_seen": "2026-12-31",
-   "days_on_list": 2,
+   "days_on_list": 3,
    "appearances": 1,
-   "continuous": true,
+   "continuous": false,
    "rank": 226,
    "mk": "US",
    "at": "stock",
@@ -30732,7 +30732,7 @@
     }
    ],
    "first_seen": "2026-08-25",
-   "days_on_list": 130,
+   "days_on_list": 131,
    "appearances": 3,
    "continuous": false,
    "rank": 228,
@@ -30816,7 +30816,7 @@
     }
    ],
    "first_seen": "2026-10-21",
-   "days_on_list": 73,
+   "days_on_list": 74,
    "appearances": 36,
    "continuous": false,
    "rank": 229,
@@ -31068,7 +31068,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 8,
    "continuous": false,
    "rank": 232,
@@ -31152,7 +31152,7 @@
     }
    ],
    "first_seen": "2026-08-22",
-   "days_on_list": 133,
+   "days_on_list": 134,
    "appearances": 37,
    "continuous": false,
    "rank": 233,
@@ -31236,7 +31236,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 24,
    "continuous": false,
    "rank": 234,
@@ -31320,7 +31320,7 @@
     }
    ],
    "first_seen": "2026-10-07",
-   "days_on_list": 87,
+   "days_on_list": 88,
    "appearances": 1,
    "continuous": false,
    "rank": 235,
@@ -31404,7 +31404,7 @@
     }
    ],
    "first_seen": "2026-12-01",
-   "days_on_list": 32,
+   "days_on_list": 33,
    "appearances": 13,
    "continuous": false,
    "rank": 236,
@@ -31572,7 +31572,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 70,
    "continuous": false,
    "rank": 238,
@@ -31656,7 +31656,7 @@
     }
    ],
    "first_seen": "2026-08-13",
-   "days_on_list": 142,
+   "days_on_list": 143,
    "appearances": 22,
    "continuous": false,
    "rank": 239,
@@ -31740,7 +31740,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 11,
    "continuous": false,
    "rank": 240,
@@ -31992,7 +31992,7 @@
     }
    ],
    "first_seen": "2026-11-10",
-   "days_on_list": 53,
+   "days_on_list": 54,
    "appearances": 22,
    "continuous": false,
    "rank": 243,
@@ -32076,7 +32076,7 @@
     }
    ],
    "first_seen": "2026-08-15",
-   "days_on_list": 140,
+   "days_on_list": 141,
    "appearances": 19,
    "continuous": false,
    "rank": 244,
@@ -32160,7 +32160,7 @@
     }
    ],
    "first_seen": "2026-12-01",
-   "days_on_list": 32,
+   "days_on_list": 33,
    "appearances": 9,
    "continuous": false,
    "rank": 245,
@@ -32172,7 +32172,7 @@
    "ticker": "DLTR",
    "name": "Dollar Tree",
    "industry": "Discount stores",
-   "mcap_B": 27.39,
+   "mcap_B": 27.41,
    "daily_pct": -1.3,
    "atr14_pct": 3.17,
    "levels": {
@@ -32328,7 +32328,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 29,
    "continuous": false,
    "rank": 247,
@@ -32412,7 +32412,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 12,
    "continuous": false,
    "rank": 248,
@@ -32496,7 +32496,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 12,
    "continuous": false,
    "rank": 249,
@@ -32580,7 +32580,7 @@
     }
    ],
    "first_seen": "2026-08-25",
-   "days_on_list": 130,
+   "days_on_list": 131,
    "appearances": 5,
    "continuous": false,
    "rank": 250,
@@ -32664,7 +32664,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 42,
    "continuous": false,
    "rank": 251,
@@ -32754,7 +32754,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 21,
    "continuous": false,
    "rank": 252,
@@ -32838,7 +32838,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 12,
    "continuous": false,
    "rank": 253,
@@ -32922,7 +32922,7 @@
     }
    ],
    "first_seen": "2026-08-12",
-   "days_on_list": 143,
+   "days_on_list": 144,
    "appearances": 53,
    "continuous": false,
    "rank": 254,
@@ -33006,7 +33006,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 21,
    "continuous": false,
    "rank": 255,
@@ -33096,7 +33096,7 @@
     }
    ],
    "first_seen": "2026-09-01",
-   "days_on_list": 123,
+   "days_on_list": 124,
    "appearances": 12,
    "continuous": false,
    "rank": 256,
@@ -33264,7 +33264,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 6,
    "continuous": false,
    "rank": 258,
@@ -33432,7 +33432,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 26,
    "continuous": false,
    "rank": 260,
@@ -33516,7 +33516,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 1,
    "continuous": false,
    "rank": 261,
@@ -33600,7 +33600,7 @@
     }
    ],
    "first_seen": "2026-11-17",
-   "days_on_list": 46,
+   "days_on_list": 47,
    "appearances": 23,
    "continuous": false,
    "rank": 262,
@@ -33684,7 +33684,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 25,
    "continuous": false,
    "rank": 263,
@@ -33768,7 +33768,7 @@
     }
    ],
    "first_seen": "2026-08-26",
-   "days_on_list": 129,
+   "days_on_list": 130,
    "appearances": 14,
    "continuous": false,
    "rank": 264,
@@ -33852,7 +33852,7 @@
     }
    ],
    "first_seen": "2026-08-11",
-   "days_on_list": 144,
+   "days_on_list": 145,
    "appearances": 9,
    "continuous": false,
    "rank": 265,
@@ -33948,7 +33948,7 @@
    "ticker": "PCOR",
    "name": "Procore Technologies",
    "industry": "Packaged software",
-   "mcap_B": 11.21,
+   "mcap_B": 11.28,
    "daily_pct": 0.0,
    "atr14_pct": 2.59,
    "levels": {
@@ -34104,7 +34104,7 @@
     }
    ],
    "first_seen": "2026-08-28",
-   "days_on_list": 127,
+   "days_on_list": 128,
    "appearances": 17,
    "continuous": false,
    "rank": 268,
@@ -34188,7 +34188,7 @@
     }
    ],
    "first_seen": "2026-08-21",
-   "days_on_list": 134,
+   "days_on_list": 135,
    "appearances": 58,
    "continuous": false,
    "rank": 269,
@@ -34272,7 +34272,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 18,
    "continuous": false,
    "rank": 270,
@@ -34440,7 +34440,7 @@
     }
    ],
    "first_seen": "2026-11-11",
-   "days_on_list": 52,
+   "days_on_list": 53,
    "appearances": 15,
    "continuous": false,
    "rank": 272,
@@ -34524,7 +34524,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 25,
    "continuous": false,
    "rank": 273,
@@ -34692,7 +34692,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 28,
    "continuous": false,
    "rank": 275,
@@ -34776,7 +34776,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 42,
    "continuous": false,
    "rank": 276,
@@ -34860,7 +34860,7 @@
     }
    ],
    "first_seen": "2026-11-25",
-   "days_on_list": 38,
+   "days_on_list": 39,
    "appearances": 13,
    "continuous": false,
    "rank": 277,
@@ -34944,7 +34944,7 @@
     }
    ],
    "first_seen": "2026-10-13",
-   "days_on_list": 81,
+   "days_on_list": 82,
    "appearances": 12,
    "continuous": false,
    "rank": 278,
@@ -35028,7 +35028,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 49,
    "continuous": false,
    "rank": 279,
@@ -35112,7 +35112,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 16,
    "continuous": false,
    "rank": 280,
@@ -35196,7 +35196,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 30,
    "continuous": false,
    "rank": 281,
@@ -35280,7 +35280,7 @@
     }
    ],
    "first_seen": "2026-08-10",
-   "days_on_list": 145,
+   "days_on_list": 146,
    "appearances": 40,
    "continuous": false,
    "rank": 282,
@@ -35364,7 +35364,7 @@
     }
    ],
    "first_seen": "2026-08-19",
-   "days_on_list": 136,
+   "days_on_list": 137,
    "appearances": 32,
    "continuous": false,
    "rank": 283,
@@ -35448,7 +35448,7 @@
     }
    ],
    "first_seen": "2026-12-22",
-   "days_on_list": 11,
+   "days_on_list": 12,
    "appearances": 4,
    "continuous": false,
    "rank": 284,
@@ -35532,7 +35532,7 @@
     }
    ],
    "first_seen": "2026-10-16",
-   "days_on_list": 78,
+   "days_on_list": 79,
    "appearances": 19,
    "continuous": false,
    "rank": 285,
@@ -35616,7 +35616,7 @@
     }
    ],
    "first_seen": "2026-10-16",
-   "days_on_list": 78,
+   "days_on_list": 79,
    "appearances": 22,
    "continuous": false,
    "rank": 286,
@@ -35700,7 +35700,7 @@
     }
    ],
    "first_seen": "2026-08-22",
-   "days_on_list": 133,
+   "days_on_list": 134,
    "appearances": 19,
    "continuous": false,
    "rank": 287,
@@ -39912,7 +39912,7 @@
   }
  ],
  "v2_meta": {
-  "asof": "2027-01-01 05:33 UTC",
+  "asof": "2027-01-02 08:08 UTC",
   "trade_candidates": 62,
   "trade_near_misses": 225,
   "trade_breakouts": 0,
@@ -39945,12 +39945,12 @@
   "eu": {
    "scored": 1231,
    "universe": 1237,
-   "gate_passers": 251,
-   "breakouts": 8,
-   "industries_passing": 58,
+   "gate_passers": 255,
+   "breakouts": 6,
+   "industries_passing": 59,
    "trade_candidates": 117,
-   "trade_near_misses": 209,
-   "trade_breakouts": 3,
+   "trade_near_misses": 210,
+   "trade_breakouts": 2,
    "invest_candidates": 0
   },
   "pull": {

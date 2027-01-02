@@ -1,6 +1,6 @@
 {
- "asof": "2027-01-01 05:46 UTC",
- "date": "2027-01-01",
+ "asof": "2027-01-02 08:32 UTC",
+ "date": "2027-01-02",
  "session": "2026-12-31",
  "asked": 161,
  "tradable": 160,
@@ -33,7 +33,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0027,
-   "iv30": 0.2681,
+   "iv30": 0.2738,
    "why": null
   },
   "ABBV": {
@@ -42,7 +42,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.997,
-   "iv30": 0.2796,
+   "iv30": 0.2812,
    "why": null
   },
   "ABNB": {
@@ -51,7 +51,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0041,
-   "iv30": 0.3414,
+   "iv30": 0.3505,
    "why": null
   },
   "ADBE": {
@@ -60,7 +60,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0041,
-   "iv30": 0.3676,
+   "iv30": 0.3663,
    "why": null
   },
   "ADT": {
@@ -69,7 +69,7 @@
    "levels": true,
    "near": 0.833,
    "forward": null,
-   "iv30": 0.4669,
+   "iv30": 0.4501,
    "why": "no strike quotes both a call and a put"
   },
   "AEP": {
@@ -78,7 +78,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0005,
-   "iv30": 0.2079,
+   "iv30": 0.2082,
    "why": null
   },
   "ALAB": {
@@ -87,7 +87,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.999,
-   "iv30": 0.8348,
+   "iv30": 0.8379,
    "why": null
   },
   "AMD": {
@@ -96,7 +96,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0024,
-   "iv30": 0.633,
+   "iv30": 0.6424,
    "why": null
   },
   "AMT": {
@@ -105,7 +105,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0066,
-   "iv30": 0.219,
+   "iv30": 0.2183,
    "why": null
   },
   "AMZN": {
@@ -114,7 +114,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0042,
-   "iv30": 0.3401,
+   "iv30": 0.3546,
    "why": null
   },
   "ANT": {
@@ -123,7 +123,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0145,
-   "iv30": 0.6833,
+   "iv30": 0.6841,
    "why": null
   },
   "ARDT": {
@@ -132,7 +132,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.3945,
+   "iv30": 0.3953,
    "why": "no strike quotes both a call and a put"
   },
   "ARKK": {
@@ -141,7 +141,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0035,
-   "iv30": 0.3792,
+   "iv30": 0.3783,
    "why": null
   },
   "ARM": {
@@ -150,7 +150,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0048,
-   "iv30": 0.712,
+   "iv30": 0.7289,
    "why": null
   },
   "AVGO": {
@@ -159,7 +159,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.4334,
+   "iv30": 0.4345,
    "why": null
   },
   "AXP": {
@@ -168,7 +168,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0005,
-   "iv30": 0.2992,
+   "iv30": 0.2979,
    "why": null
   },
   "BA": {
@@ -177,7 +177,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0033,
-   "iv30": 0.3991,
+   "iv30": 0.3968,
    "why": null
   },
   "BAC": {
@@ -186,7 +186,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0015,
-   "iv30": 0.2998,
+   "iv30": 0.2979,
    "why": null
   },
   "BHP": {
@@ -195,7 +195,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0025,
-   "iv30": 0.3455,
+   "iv30": 0.346,
    "why": null
   },
   "BIP": {
@@ -204,7 +204,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.2454,
+   "iv30": 0.2437,
    "why": "no strike quotes both a call and a put"
   },
   "BRK.B": {
@@ -213,7 +213,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0018,
-   "iv30": 0.1685,
+   "iv30": 0.1703,
    "why": null
   },
   "C": {
@@ -222,7 +222,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0018,
-   "iv30": 0.3308,
+   "iv30": 0.3309,
    "why": null
   },
   "CAH": {
@@ -231,7 +231,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0026,
-   "iv30": 0.2638,
+   "iv30": 0.2676,
    "why": null
   },
   "CAT": {
@@ -240,7 +240,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0013,
-   "iv30": 0.4066,
+   "iv30": 0.4106,
    "why": null
   },
   "CEG": {
@@ -249,7 +249,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0043,
-   "iv30": 0.4136,
+   "iv30": 0.4108,
    "why": null
   },
   "CHT": {
@@ -267,7 +267,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0057,
-   "iv30": 0.7116,
+   "iv30": 0.7154,
    "why": null
   },
   "CON": {
@@ -276,7 +276,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.4327,
+   "iv30": 0.4342,
    "why": "no strike quotes both a call and a put"
   },
   "COP": {
@@ -285,7 +285,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.999,
-   "iv30": 0.2917,
+   "iv30": 0.2935,
    "why": null
   },
   "COR": {
@@ -294,7 +294,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0017,
-   "iv30": 0.2986,
+   "iv30": 0.2993,
    "why": null
   },
   "COST": {
@@ -303,7 +303,7 @@
    "levels": true,
    "near": 0.991,
    "forward": 1.0026,
-   "iv30": 0.2064,
+   "iv30": 0.205,
    "why": null
   },
   "CRM": {
@@ -312,7 +312,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0046,
-   "iv30": 0.3978,
+   "iv30": 0.3989,
    "why": null
   },
   "CRWD": {
@@ -321,7 +321,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0058,
-   "iv30": 0.6007,
+   "iv30": 0.6054,
    "why": null
   },
   "CSCO": {
@@ -330,7 +330,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0007,
-   "iv30": 0.3649,
+   "iv30": 0.3603,
    "why": null
   },
   "CTAS": {
@@ -339,7 +339,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.2562,
+   "iv30": 0.2542,
    "why": null
   },
   "CVX": {
@@ -348,7 +348,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9976,
-   "iv30": 0.2943,
+   "iv30": 0.3032,
    "why": null
   },
   "DE": {
@@ -357,7 +357,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0006,
-   "iv30": 0.2957,
+   "iv30": 0.2924,
    "why": null
   },
   "DELL": {
@@ -366,7 +366,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0064,
-   "iv30": 0.6454,
+   "iv30": 0.647,
    "why": null
   },
   "DIA": {
@@ -375,7 +375,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0028,
-   "iv30": 0.1423,
+   "iv30": 0.1431,
    "why": null
   },
   "DIS": {
@@ -384,7 +384,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.2505,
+   "iv30": 0.2594,
    "why": null
   },
   "DRI": {
@@ -393,7 +393,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9988,
-   "iv30": 0.2621,
+   "iv30": 0.2616,
    "why": null
   },
   "DUK": {
@@ -402,7 +402,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0011,
-   "iv30": 0.1897,
+   "iv30": 0.1906,
    "why": null
   },
   "ECL": {
@@ -411,7 +411,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0055,
-   "iv30": 0.2371,
+   "iv30": 0.2381,
    "why": null
   },
   "ECO": {
@@ -420,7 +420,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0012,
-   "iv30": 0.463,
+   "iv30": 0.4643,
    "why": null
   },
   "EEM": {
@@ -429,7 +429,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0048,
-   "iv30": 0.2447,
+   "iv30": 0.2456,
    "why": null
   },
   "EFA": {
@@ -438,7 +438,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0062,
-   "iv30": 0.1438,
+   "iv30": 0.1437,
    "why": null
   },
   "EQIX": {
@@ -447,7 +447,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0037,
-   "iv30": 0.298,
+   "iv30": 0.2994,
    "why": null
   },
   "EWY": {
@@ -456,7 +456,7 @@
    "levels": true,
    "near": 0.647,
    "forward": 1.0036,
-   "iv30": 0.4563,
+   "iv30": 0.4635,
    "why": "prices for only 65% of the contracts near the price"
   },
   "EWZ": {
@@ -465,7 +465,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0072,
-   "iv30": 0.2902,
+   "iv30": 0.292,
    "why": null
   },
   "EXTR": {
@@ -474,7 +474,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9883,
-   "iv30": 0.6608,
+   "iv30": 0.6655,
    "why": null
   },
   "FCX": {
@@ -483,7 +483,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0035,
-   "iv30": 0.4904,
+   "iv30": 0.5102,
    "why": null
   },
   "FOX": {
@@ -492,7 +492,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.3724,
+   "iv30": 0.3721,
    "why": "no strike quotes both a call and a put"
   },
   "FRO": {
@@ -501,7 +501,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0037,
-   "iv30": 0.4993,
+   "iv30": 0.4995,
    "why": null
   },
   "FXI": {
@@ -510,7 +510,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.995,
-   "iv30": 0.2028,
+   "iv30": 0.2083,
    "why": null
   },
   "GDX": {
@@ -519,7 +519,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0047,
-   "iv30": 0.4085,
+   "iv30": 0.4097,
    "why": null
   },
   "GE": {
@@ -528,7 +528,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0019,
-   "iv30": 0.3792,
+   "iv30": 0.3773,
    "why": null
   },
   "GEV": {
@@ -537,7 +537,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0005,
-   "iv30": 0.5319,
+   "iv30": 0.5332,
    "why": null
   },
   "GLD": {
@@ -546,7 +546,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0042,
-   "iv30": 0.2596,
+   "iv30": 0.2601,
    "why": null
   },
   "GM": {
@@ -555,7 +555,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0053,
-   "iv30": 0.4852,
+   "iv30": 0.4894,
    "why": null
   },
   "GOOG": {
@@ -564,7 +564,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0041,
-   "iv30": 0.3609,
+   "iv30": 0.3749,
    "why": null
   },
   "GS": {
@@ -582,7 +582,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0037,
-   "iv30": 0.3323,
+   "iv30": 0.3347,
    "why": null
   },
   "HD": {
@@ -591,7 +591,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0019,
-   "iv30": 0.2578,
+   "iv30": 0.2561,
    "why": null
   },
   "HNGE": {
@@ -600,7 +600,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0039,
-   "iv30": 0.5569,
+   "iv30": 0.5608,
    "why": null
   },
   "HOOD": {
@@ -609,7 +609,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0049,
-   "iv30": 0.62,
+   "iv30": 0.6244,
    "why": null
   },
   "HYG": {
@@ -618,7 +618,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0026,
-   "iv30": 0.0558,
+   "iv30": 0.0536,
    "why": null
   },
   "IBIT": {
@@ -627,7 +627,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0029,
-   "iv30": 0.5502,
+   "iv30": 0.5486,
    "why": null
   },
   "IBM": {
@@ -636,7 +636,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0019,
-   "iv30": 0.423,
+   "iv30": 0.4236,
    "why": null
   },
   "IEF": {
@@ -654,7 +654,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0022,
-   "iv30": 0.7837,
+   "iv30": 0.7739,
    "why": null
   },
   "IWM": {
@@ -663,7 +663,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0022,
-   "iv30": 0.1709,
+   "iv30": 0.1713,
    "why": null
   },
   "IYR": {
@@ -672,7 +672,7 @@
    "levels": true,
    "near": 0.986,
    "forward": 1.0058,
-   "iv30": 0.2519,
+   "iv30": 0.2664,
    "why": null
   },
   "JNJ": {
@@ -681,7 +681,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0019,
-   "iv30": 0.2518,
+   "iv30": 0.2513,
    "why": null
   },
   "JPM": {
@@ -690,7 +690,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9977,
-   "iv30": 0.2802,
+   "iv30": 0.2791,
    "why": null
   },
   "KO": {
@@ -699,7 +699,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.003,
-   "iv30": 0.186,
+   "iv30": 0.1843,
    "why": null
   },
   "KRE": {
@@ -708,7 +708,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0041,
-   "iv30": 0.2726,
+   "iv30": 0.2741,
    "why": null
   },
   "KWEB": {
@@ -717,7 +717,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0049,
-   "iv30": 0.3043,
+   "iv30": 0.303,
    "why": null
   },
   "LIN": {
@@ -726,7 +726,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0059,
-   "iv30": 0.2108,
+   "iv30": 0.2115,
    "why": null
   },
   "LLY": {
@@ -735,7 +735,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0027,
-   "iv30": 0.3427,
+   "iv30": 0.3492,
    "why": null
   },
   "LOW": {
@@ -744,7 +744,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9981,
-   "iv30": 0.2617,
+   "iv30": 0.2596,
    "why": null
   },
   "LQD": {
@@ -753,7 +753,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0049,
-   "iv30": 0.0626,
+   "iv30": 0.0628,
    "why": null
   },
   "LRCX": {
@@ -762,7 +762,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0029,
-   "iv30": 0.7165,
+   "iv30": 0.7131,
    "why": null
   },
   "MA": {
@@ -771,7 +771,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0051,
-   "iv30": 0.2578,
+   "iv30": 0.2567,
    "why": null
   },
   "MCD": {
@@ -780,7 +780,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0014,
-   "iv30": 0.2016,
+   "iv30": 0.2014,
    "why": null
   },
   "META": {
@@ -789,7 +789,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0042,
-   "iv30": 0.4649,
+   "iv30": 0.4645,
    "why": null
   },
   "MPC": {
@@ -798,7 +798,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.003,
-   "iv30": 0.4144,
+   "iv30": 0.4149,
    "why": null
   },
   "MPLX": {
@@ -807,7 +807,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9979,
-   "iv30": 0.1902,
+   "iv30": 0.1916,
    "why": null
   },
   "MRK": {
@@ -816,7 +816,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0004,
-   "iv30": 0.2858,
+   "iv30": 0.2916,
    "why": null
   },
   "MRVL": {
@@ -825,7 +825,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0018,
-   "iv30": 0.6594,
+   "iv30": 0.6628,
    "why": null
   },
   "MS": {
@@ -834,7 +834,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9987,
-   "iv30": 0.3602,
+   "iv30": 0.3654,
    "why": null
   },
   "MSFT": {
@@ -843,7 +843,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0039,
-   "iv30": 0.415,
+   "iv30": 0.4126,
    "why": null
   },
   "MU": {
@@ -852,7 +852,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.5877,
+   "iv30": 0.5861,
    "why": null
   },
   "NEE": {
@@ -861,7 +861,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0027,
-   "iv30": 0.2235,
+   "iv30": 0.224,
    "why": null
   },
   "NEM": {
@@ -870,7 +870,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0059,
-   "iv30": 0.3984,
+   "iv30": 0.4005,
    "why": null
   },
   "NFLX": {
@@ -879,7 +879,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0023,
-   "iv30": 0.509,
+   "iv30": 0.5039,
    "why": null
   },
   "NKE": {
@@ -888,7 +888,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0033,
-   "iv30": 0.3516,
+   "iv30": 0.3544,
    "why": null
   },
   "NOW": {
@@ -897,7 +897,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9998,
-   "iv30": 0.6516,
+   "iv30": 0.6467,
    "why": null
   },
   "NVDA": {
@@ -906,7 +906,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0037,
-   "iv30": 0.5028,
+   "iv30": 0.5041,
    "why": null
   },
   "OKTA": {
@@ -915,7 +915,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0042,
-   "iv30": 0.671,
+   "iv30": 0.6674,
    "why": null
   },
   "ORCL": {
@@ -924,7 +924,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9965,
-   "iv30": 0.5221,
+   "iv30": 0.5222,
    "why": null
   },
   "OXY": {
@@ -933,7 +933,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0042,
-   "iv30": 0.3392,
+   "iv30": 0.3524,
    "why": null
   },
   "PEP": {
@@ -942,7 +942,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.2211,
+   "iv30": 0.2206,
    "why": null
   },
   "PFE": {
@@ -951,7 +951,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0009,
-   "iv30": 0.218,
+   "iv30": 0.216,
    "why": null
   },
   "PG": {
@@ -960,7 +960,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9985,
-   "iv30": 0.2152,
+   "iv30": 0.221,
    "why": null
   },
   "PGNY": {
@@ -969,7 +969,7 @@
    "levels": true,
    "near": 1.0,
    "forward": null,
-   "iv30": 0.4474,
+   "iv30": 0.4478,
    "why": "no strike quotes both a call and a put"
   },
   "PLD": {
@@ -978,7 +978,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0059,
-   "iv30": 0.2364,
+   "iv30": 0.2371,
    "why": null
   },
   "PLTR": {
@@ -987,7 +987,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0052,
-   "iv30": 0.5171,
+   "iv30": 0.5399,
    "why": null
   },
   "PM": {
@@ -996,7 +996,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0003,
-   "iv30": 0.2652,
+   "iv30": 0.275,
    "why": null
   },
   "PYPL": {
@@ -1005,7 +1005,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.005,
-   "iv30": 0.3289,
+   "iv30": 0.3507,
    "why": null
   },
   "QCOM": {
@@ -1014,7 +1014,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0025,
-   "iv30": 0.5038,
+   "iv30": 0.5154,
    "why": null
   },
   "QQQ": {
@@ -1022,8 +1022,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0027,
-   "iv30": 0.2087,
+   "forward": 1.0035,
+   "iv30": 0.209,
    "why": null
   },
   "RBRK": {
@@ -1032,7 +1032,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0035,
-   "iv30": 0.715,
+   "iv30": 0.7203,
    "why": null
   },
   "RTX": {
@@ -1041,7 +1041,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0019,
-   "iv30": 0.3046,
+   "iv30": 0.3042,
    "why": null
   },
   "SBUX": {
@@ -1050,7 +1050,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0023,
-   "iv30": 0.3452,
+   "iv30": 0.3399,
    "why": null
   },
   "SHEL": {
@@ -1059,7 +1059,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0009,
-   "iv30": 0.2666,
+   "iv30": 0.2706,
    "why": null
   },
   "SHOP": {
@@ -1068,7 +1068,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0031,
-   "iv30": 0.5042,
+   "iv30": 0.5068,
    "why": null
   },
   "SHW": {
@@ -1077,7 +1077,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.3003,
+   "iv30": 0.3016,
    "why": null
   },
   "SLB": {
@@ -1086,7 +1086,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0038,
-   "iv30": 0.3766,
+   "iv30": 0.3753,
    "why": null
   },
   "SLV": {
@@ -1094,8 +1094,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0057,
-   "iv30": 0.4753,
+   "forward": 1.0067,
+   "iv30": 0.4776,
    "why": null
   },
   "SMH": {
@@ -1104,7 +1104,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0029,
-   "iv30": 0.4433,
+   "iv30": 0.444,
    "why": null
   },
   "SNDK": {
@@ -1113,7 +1113,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0051,
-   "iv30": 0.9226,
+   "iv30": 0.9268,
    "why": null
   },
   "SNOW": {
@@ -1122,7 +1122,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0038,
-   "iv30": 0.4986,
+   "iv30": 0.4998,
    "why": null
   },
   "SO": {
@@ -1131,7 +1131,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0013,
-   "iv30": 0.1984,
+   "iv30": 0.1931,
    "why": null
   },
   "SOFI": {
@@ -1140,7 +1140,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0065,
-   "iv30": 0.5868,
+   "iv30": 0.5842,
    "why": null
   },
   "SOXX": {
@@ -1149,7 +1149,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0008,
-   "iv30": 0.4964,
+   "iv30": 0.4972,
    "why": null
   },
   "SPCX": {
@@ -1158,7 +1158,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.4811,
+   "iv30": 0.4837,
    "why": null
   },
   "SPG": {
@@ -1167,7 +1167,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0014,
-   "iv30": 0.2147,
+   "iv30": 0.215,
    "why": null
   },
   "SPY": {
@@ -1175,8 +1175,8 @@
    "prices": true,
    "levels": true,
    "near": 1.0,
-   "forward": 1.0022,
-   "iv30": 0.1465,
+   "forward": 1.003,
+   "iv30": 0.1469,
    "why": null
   },
   "TER": {
@@ -1185,7 +1185,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0009,
-   "iv30": 0.755,
+   "iv30": 0.7661,
    "why": null
   },
   "TGT": {
@@ -1194,7 +1194,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0006,
-   "iv30": 0.3205,
+   "iv30": 0.3211,
    "why": null
   },
   "TJX": {
@@ -1203,7 +1203,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0024,
-   "iv30": 0.2568,
+   "iv30": 0.2563,
    "why": null
   },
   "TKO": {
@@ -1212,7 +1212,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0045,
-   "iv30": 0.3218,
+   "iv30": 0.3219,
    "why": null
   },
   "TLT": {
@@ -1221,7 +1221,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0024,
-   "iv30": 0.1157,
+   "iv30": 0.1159,
    "why": null
   },
   "TMUS": {
@@ -1230,7 +1230,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0043,
-   "iv30": 0.3267,
+   "iv30": 0.3252,
    "why": null
   },
   "TSLA": {
@@ -1239,7 +1239,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0031,
-   "iv30": 0.4904,
+   "iv30": 0.4888,
    "why": null
   },
   "TTE": {
@@ -1248,7 +1248,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0056,
-   "iv30": 0.2487,
+   "iv30": 0.2489,
    "why": null
   },
   "TTWO": {
@@ -1257,7 +1257,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.4128,
+   "iv30": 0.4243,
    "why": null
   },
   "TXN": {
@@ -1266,7 +1266,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0004,
-   "iv30": 0.4892,
+   "iv30": 0.4912,
    "why": null
   },
   "UBER": {
@@ -1275,7 +1275,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0035,
-   "iv30": 0.3569,
+   "iv30": 0.359,
    "why": null
   },
   "UNH": {
@@ -1284,7 +1284,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0016,
-   "iv30": 0.4004,
+   "iv30": 0.396,
    "why": null
   },
   "USO": {
@@ -1293,7 +1293,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0017,
-   "iv30": 0.4002,
+   "iv30": 0.3996,
    "why": null
   },
   "V": {
@@ -1302,7 +1302,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0047,
-   "iv30": 0.261,
+   "iv30": 0.2639,
    "why": null
   },
   "VLO": {
@@ -1311,7 +1311,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.4631,
+   "iv30": 0.4621,
    "why": null
   },
   "VSAT": {
@@ -1320,7 +1320,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0281,
-   "iv30": 0.6838,
+   "iv30": 0.688,
    "why": null
   },
   "VZ": {
@@ -1329,7 +1329,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9901,
-   "iv30": 0.2476,
+   "iv30": 0.2451,
    "why": null
   },
   "WCN": {
@@ -1338,7 +1338,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0061,
-   "iv30": 0.2446,
+   "iv30": 0.2456,
    "why": null
   },
   "WELL": {
@@ -1347,7 +1347,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0089,
-   "iv30": 0.2409,
+   "iv30": 0.2422,
    "why": null
   },
   "WFC": {
@@ -1356,7 +1356,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0009,
-   "iv30": 0.3116,
+   "iv30": 0.3102,
    "why": null
   },
   "WMB": {
@@ -1365,7 +1365,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.001,
-   "iv30": 0.2572,
+   "iv30": 0.2599,
    "why": null
   },
   "WMT": {
@@ -1374,7 +1374,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0025,
-   "iv30": 0.2559,
+   "iv30": 0.2626,
    "why": null
   },
   "XBI": {
@@ -1383,7 +1383,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0011,
-   "iv30": 0.275,
+   "iv30": 0.276,
    "why": null
   },
   "XLB": {
@@ -1392,7 +1392,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0085,
-   "iv30": 0.277,
+   "iv30": 0.2738,
    "why": null
   },
   "XLE": {
@@ -1401,7 +1401,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0061,
-   "iv30": 0.2456,
+   "iv30": 0.2458,
    "why": null
   },
   "XLF": {
@@ -1410,7 +1410,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0056,
-   "iv30": 0.1679,
+   "iv30": 0.1692,
    "why": null
   },
   "XLI": {
@@ -1419,7 +1419,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0031,
-   "iv30": 0.1856,
+   "iv30": 0.1859,
    "why": null
   },
   "XLK": {
@@ -1428,7 +1428,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0052,
-   "iv30": 0.2879,
+   "iv30": 0.2782,
    "why": null
   },
   "XLP": {
@@ -1437,7 +1437,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0024,
-   "iv30": 0.1542,
+   "iv30": 0.1544,
    "why": null
   },
   "XLU": {
@@ -1446,7 +1446,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0014,
-   "iv30": 0.1706,
+   "iv30": 0.1675,
    "why": null
   },
   "XLV": {
@@ -1455,7 +1455,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0034,
-   "iv30": 0.1743,
+   "iv30": 0.1754,
    "why": null
   },
   "XLY": {
@@ -1464,7 +1464,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 1.0066,
-   "iv30": 0.1916,
+   "iv30": 0.1913,
    "why": null
   },
   "XOM": {
@@ -1473,7 +1473,7 @@
    "levels": true,
    "near": 1.0,
    "forward": 0.9983,
-   "iv30": 0.2808,
+   "iv30": 0.2809,
    "why": null
   }
  },

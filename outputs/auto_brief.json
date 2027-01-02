@@ -1,6 +1,6 @@
 {
- "asof": "2027-01-01 05:51 UTC",
- "date": "2027-01-01",
+ "asof": "2027-01-02 08:37 UTC",
+ "date": "2027-01-02",
  "parser": "phoenix-auto",
  "headline": "Nasdaq 100 -1.06%: industrials weakest at -1.49%",
  "standfirst": "The market dial reads 55/100 (caution): SPX dealer gamma negative: dealers amplify moves; SPX vs 200-day below its 200-day: a downtrend; SPX vs 50-day below its 50-day. No position needs action today.",
@@ -15,7 +15,7 @@
    },
    {
     "tag": "2",
-    "html": "<b>Biggest moves Phoenix follows:</b> <b>FCX</b> +12.53%; <b>USO</b> +4.56%; <b>SLV</b> +4.42%; <b>GE</b> -2.98%.",
+    "html": "<b>Biggest moves Phoenix follows:</b> <b>FCX</b> +12.53% \u2014 results beat estimates; <b>USO</b> +4.56%; <b>SLV</b> +4.42%; <b>GE</b> -2.98%.",
     "tone": "",
     "when": ""
    },
@@ -27,7 +27,7 @@
    },
    {
     "tag": "4",
-    "html": "<b>What the market news was about:</b> War & geopolitics (29 stories), Oil & energy (10 stories), Fed & rates (7 stories), China & trade (7 stories).",
+    "html": "<b>What the market news was about:</b> War & geopolitics (32 stories), Oil & energy (10 stories), China & trade (10 stories), Tech & AI (5 stories).",
     "tone": "",
     "when": ""
    }
@@ -101,22 +101,22 @@
   "items": [
    {
     "tag": "OPT",
+    "ticker": "WMT",
+    "html": "<b>WMT</b> IC Feb19 120/130 \u00b110 \u00b7 43% \u2014 EV 18.0%, 7.9% at the conservative vol",
+    "tone": "",
+    "when": ""
+   },
+   {
+    "tag": "OPT",
     "ticker": "AAPL",
-    "html": "<b>AAPL</b> Feb05 \u2212345C +370C \u00b7 6.73 \u2014 EV 6.7%, 5.2% at the conservative vol",
+    "html": "<b>AAPL</b> Feb05 \u2212345C +370C \u00b7 6.73 \u2014 EV 7.0%, 5.6% at the conservative vol",
     "tone": "",
     "when": ""
    },
    {
     "tag": "OPT",
-    "ticker": "CRM",
-    "html": "<b>CRM</b> Feb19 \u2212160C +175C \u00b7 3.82 \u2014 EV 2.9%, 2.9% at the conservative vol; news: M&A: a deal reported",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "OPT",
-    "ticker": "KO",
-    "html": "<b>KO</b> Jan29 \u221294C +99C \u00b7 1.34 \u2014 EV 2.9%, -0.3% at the conservative vol",
+    "ticker": "MSFT",
+    "html": "<b>MSFT</b> IC Jan29 430/480 \u00b130 \u00b7 44% \u2014 EV 3.7%, 3.7% at the conservative vol",
     "tone": "",
     "when": ""
    },
@@ -150,7 +150,7 @@
    {
     "tag": "GOOG",
     "ticker": "GOOG",
-    "html": "-0.26% on the day; chart bearish; below its gamma flip 281.08; results beat estimates",
+    "html": "-0.26% on the day; chart bearish; below its gamma flip 281.59",
     "tone": "",
     "when": ""
    }
@@ -158,26 +158,20 @@
  },
  "world": {
   "kicker": "The world",
-  "note": "Most-covered themes in today's market news: War & geopolitics (29), Oil & energy (10), Fed & rates (7), China & trade (7), Tech & AI (6), Inflation (2)."
+  "note": "Most-covered themes in today's market news: War & geopolitics (32), Oil & energy (10), China & trade (10), Tech & AI (5), Fed & rates (3), Earnings season (2)."
  },
  "changed": {
   "kicker": "What changed",
   "items": [
    {
     "tag": "NEW",
-    "html": "New on the options list: CRM, GOOG, OXY",
-    "tone": "",
-    "when": ""
-   },
-   {
-    "tag": "OFF",
-    "html": "Off the options list: AMZN, BA, NFLX, VZ, WMT, XOM",
+    "html": "New on the options list: NEE, WMT",
     "tone": "",
     "when": ""
    },
    {
     "tag": "TEST",
-    "html": "Options forward test: this week <b>+$511</b>, this month <b>\u2212$1,220</b>; 178 closed at plan.",
+    "html": "Options forward test: this week <b>+$509</b>, this month <b>\u2212$1,222</b>; 131 closed at plan.",
     "tone": "",
     "when": ""
    }
@@ -187,10 +181,10 @@
   "kicker": "What would change this",
   "note": "The dial moving into stress (risk-on \u2265 70, caution 45\u201369, stress < 45). Inputs: macro regime, SPX dealer gamma, VIX level and curve, SPX against its 50- and 200-day."
  },
- "ondeck": "Fri 01 Jan Market closed \u00b7 New Year's Day; Fri 08 Jan Payrolls (NFP)",
+ "ondeck": "Fri 08 Jan Payrolls (NFP)",
  "sources": {
   "prices": "Yahoo daily bars (Phoenix)",
-  "news": "Finnhub (free tier), 155 names with news, condensed by rules",
+  "news": "Finnhub (free tier), 150 names with news, condensed by rules",
   "data": "dossier, market dial, ledger, locked book, options screen, forward-test recap"
  },
  "_state": {
@@ -201,7 +195,9 @@
    "GOOG",
    "KO",
    "MSFT",
-   "OXY"
+   "NEE",
+   "OXY",
+   "WMT"
   ]
  }
 }

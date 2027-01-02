@@ -1,153 +1,153 @@
 {
  "trade_book": {
   "lane": "trade_book",
-  "ts": "2027-01-01T05:20:47.540242+00:00",
+  "ts": "2027-01-02T07:57:05.224416+00:00",
   "ok": true,
   "note": "50 rows \u00b7 aldemar closed:20 \u00b7 gabriel closed:29 \u00b7 gabriel open:1"
  },
  "house_ptr": {
   "lane": "house_ptr",
-  "ts": "2027-01-01T05:39:23.284137+00:00",
-  "ok": false,
-  "note": "2027FD.zip HTTP 404 \u00b7 <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r <html xml"
+  "ts": "2027-01-02T08:13:30.928494+00:00",
+  "ok": true,
+  "note": "2 PDFs \u00b7 50 rows \u00b7 14 tickers \u00b7 29 failures {'pdftotext empty': 29}"
  },
  "senate_efd": {
   "lane": "senate_efd",
-  "ts": "2027-01-01T05:39:26.490401+00:00",
+  "ts": "2027-01-02T08:13:39.410073+00:00",
   "ok": false,
   "note": "12 PTRs parsed \u00b7 0 rows \u00b7 12 zero-row \u00b7 0 paper \u00b7 rejects {'no_ticker': 142} \u00b7 no-ticker sample: Other: MH Built to Last LLC Company: MH Built t x45; Other: MH Four Winds LLC Company: MH Four Winds x16; Other: Not Fade Away LLC Company: Not Fade Away x8; Municipal Security: Metropolitan Atlanta Rapid Transit Auth  x4"
  },
  "executive": {
   "lane": "executive",
-  "ts": "2027-01-01T05:39:28.289694+00:00",
+  "ts": "2027-01-02T08:13:41.190637+00:00",
   "ok": true,
   "note": "8427 rows \u00b7 merged 0 \u00b7 export 2026-12-18"
  },
  "insider": {
   "lane": "insider",
-  "ts": "2027-01-01T05:40:33.697883+00:00",
+  "ts": "2027-01-02T08:14:21.359151+00:00",
   "ok": true,
-  "note": "136 tickers \u00b7 174 new Form 4s \u00b7 280 rows \u00b7 162 new P/S \u00b7 4 no CIK \u00b7 0 failures"
+  "note": "136 tickers \u00b7 38 new Form 4s \u00b7 5 rows \u00b7 2 new P/S \u00b7 4 no CIK \u00b7 0 failures"
  },
  "iv_em": {
   "lane": "iv_em",
-  "ts": "2027-01-01T05:43:50.016973+00:00",
+  "ts": "2027-01-02T08:27:59.976731+00:00",
   "ok": true,
-  "note": "160 requested (160 tier A) \u00b7 149 straddle \u00b7 0 iv-proxy \u00b7 11 no chain \u00b7 0 failures \u00b7 1015 on file \u00b7 101s"
+  "note": "617 requested (160 tier A, S&P 500 refreshed) \u00b7 605 straddle \u00b7 0 iv-proxy \u00b7 12 no chain \u00b7 0 failures \u00b7 1016 on file \u00b7 353s"
  },
  "group_strength": {
   "lane": "group_strength",
-  "ts": "2027-01-01T05:39:12.587780+00:00",
+  "ts": "2027-01-02T08:13:21.569358+00:00",
   "ok": true,
   "note": "27/120 industries ok \u00b7 0/20 sectors ok"
  },
  "signal_log": {
   "lane": "signal_log",
-  "ts": "2027-01-01T05:33:35.765201+00:00",
+  "ts": "2027-01-02T08:08:19.233120+00:00",
   "ok": true,
-  "note": "2027-01-01 not a trading day \u2014 skipped"
+  "note": "2027-01-02 not a trading day \u2014 skipped"
  },
  "context_backfill": {
   "lane": "context_backfill",
-  "ts": "2027-01-01T06:01:59.019272+00:00",
-  "ok": false,
-  "note": "0 rows over 0 days \u00b7 185 were missing context"
+  "ts": "2027-01-02T08:44:18.978182+00:00",
+  "ok": true,
+  "note": "2 rows over 1 days \u00b7 187 were missing context"
  },
  "gex_stocks": {
   "lane": "gex_stocks",
-  "ts": "2027-01-01T05:26:06.425781+00:00",
+  "ts": "2027-01-02T08:03:29.263371+00:00",
   "ok": true,
   "note": "29 written \u00b7 0 thin \u00b7 121 failed of 150 \u00b7 first names GOOG,AAPL,ALAB,AMD,AMZN,ARM,AVGO,CRWD,HOOD,IBIT,IBM,INTC \u00b7 files present 12/12 \u00b7 first failure: ALAB: stale file (quoted 2026-11-23, needs 2026-12-31)"
  },
  "group_backfill": {
   "lane": "group_backfill",
-  "ts": "2027-01-01T06:01:58.246397+00:00",
-  "ok": false,
-  "note": "0 rows over 0 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026-08-16 -> 2027-01-01 (94 sessions)"
+  "ts": "2027-01-02T08:44:17.505046+00:00",
+  "ok": true,
+  "note": "6 rows over 2 days rebuilt from daily group returns \u00b7 259 rows lacked 22 sessions of history \u00b7 log 2026-08-16 -> 2027-01-01 (94 sessions)"
  },
  "mme_map": {
   "lane": "mme_map",
-  "ts": "2027-01-02T05:36:34.961105+00:00",
+  "ts": "2027-01-02T08:32:09.182235+00:00",
   "ok": true,
   "note": "78/77 \u00b7 0 from upload \u00b7 65 standouts \u00b7 missing 0"
  },
  "mme_chains": {
   "lane": "mme_chains",
-  "ts": "2027-01-01T05:46:07.249320+00:00",
+  "ts": "2027-01-02T08:32:04.563126+00:00",
   "ok": true,
-  "note": "161/161 names \u00b7 85319 contracts \u00b7 failed 0 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 86} \u00b7 from Yahoo 108 \u00b7 stale re-fetched 0 \u00b7 still stale 164"
+  "note": "161/161 names \u00b7 85319 contracts \u00b7 failed 0 \u00b7 429s 0 \u00b7 hosts {'cdn-api.cboe.com': 86} \u00b7 from Yahoo 108 \u00b7 stale re-fetched 0 \u00b7 still stale 161"
  },
  "ic_screen": {
   "lane": "ic_screen",
-  "ts": "2027-01-01T05:46:24.706346+00:00",
+  "ts": "2027-01-02T08:32:21.057588+00:00",
   "ok": true,
-  "note": "160 names \u00b7 31 winners \u00b7 6 proposed \u00b7 129 skipped"
+  "note": "160 names \u00b7 32 winners \u00b7 8 proposed \u00b7 128 skipped"
  },
  "ic_record": {
   "lane": "ic_record",
-  "ts": "2027-01-01T05:47:53.984674+00:00",
+  "ts": "2027-01-02T08:33:28.128937+00:00",
   "ok": true,
-  "note": "marked 140 \u00b7 closed 0 \u00b7 archived, vol 161, decisions 160, condor_v1: 0 passed the gates, opened 0 \u00b7 blocked: shock not calming yet 58, no 40/50 EMA cross in the last 60 sessions 12, no shock in the last 15 sessions 10, option data not verified 8, condor_v2: 8 passed the gates, opened 0 \u00b7 blocked: no strikes fit the structure 40, no shock in the last 15 sessions 10, IV history too short for a rank "
+  "note": "marked 136 \u00b7 archived, vol 161, no opens (workflow_dispatch run without scheduled=true \u2014 the forward test opens in the morning run only)"
  },
  "dossier": {
   "lane": "dossier",
-  "ts": "2027-01-01T05:51:24.635396+00:00",
+  "ts": "2027-01-02T08:37:04.774076+00:00",
   "ok": true,
   "note": "160 names \u00b7 archived 160 \u00b7 missing chart 1, vol 1, dealer 1, earnings 1"
  },
  "portfolios": {
   "lane": "portfolios",
-  "ts": "2027-01-01T05:51:26.156060+00:00",
+  "ts": "2027-01-02T08:37:06.178304+00:00",
   "ok": true,
-  "note": "regime NO_CLEAR \u00b7 tactical 15 \u00b7 options 6 \u00b7 core 4"
+  "note": "regime NO_CLEAR \u00b7 tactical 15 \u00b7 options 8 \u00b7 core 4"
  },
  "health": {
   "lane": "health",
-  "ts": "2027-01-01T06:02:01.857852+00:00",
+  "ts": "2027-01-02T08:44:21.703211+00:00",
   "ok": true,
   "note": "36 pass \u00b7 3 warn \u00b7 0 fail"
  },
  "pf_track": {
   "lane": "pf_track",
-  "ts": "2027-01-01T05:51:27.172580+00:00",
+  "ts": "2027-01-02T08:37:07.448711+00:00",
   "ok": true,
   "note": "no active book \u00b7 0 option trades"
  },
  "news": {
   "lane": "news",
-  "ts": "2027-01-01T05:51:15.403381+00:00",
+  "ts": "2027-01-02T08:36:56.858456+00:00",
   "ok": true,
-  "note": "169 calls \u00b7 155/168 names with news \u00b7 0 failed"
+  "note": "169 calls \u00b7 150/168 names with news \u00b7 0 failed"
  },
  "ic_recap": {
   "lane": "ic_recap",
-  "ts": "2027-01-01T05:51:21.970364+00:00",
+  "ts": "2027-01-02T08:37:02.613039+00:00",
   "ok": true,
-  "note": "227 trades \u00b7 week +511$ \u00b7 month -1220$"
+  "note": "227 trades \u00b7 week +509$ \u00b7 month -1222$"
  },
  "auto_brief": {
   "lane": "auto_brief",
-  "ts": "2027-01-01T05:51:27.712062+00:00",
+  "ts": "2027-01-02T08:37:07.677871+00:00",
   "ok": true,
   "note": "Nasdaq 100 -1.06%: industrials weakest at -1.49%"
  },
  "run_full": {
   "lane": "run_full",
-  "ts": "2027-01-01T06:02:02.347895+00:00",
+  "ts": "2027-01-02T08:44:22.395836+00:00",
   "ok": true,
-  "note": "finished in 41.3 min; every step ok"
+  "note": "finished in 47.3 min; every step ok"
  },
  "ic_screen_b": {
   "lane": "ic_screen_b",
-  "ts": "2027-01-01T05:46:35.616083+00:00",
+  "ts": "2027-01-02T08:32:31.339659+00:00",
   "ok": true,
-  "note": "160 names \u00b7 35 winners \u00b7 7 proposed \u00b7 125 skipped"
+  "note": "160 names \u00b7 36 winners \u00b7 8 proposed \u00b7 124 skipped"
  },
  "earnings_calendar": {
   "lane": "earnings_calendar",
-  "ts": "2027-01-01T05:41:35.525391+00:00",
+  "ts": "2027-01-02T08:21:35.860988+00:00",
   "ok": true,
-  "note": "18 calls, 4992 upcoming in the market, 184 dates changed, 0 past dates replaced, 103 tracked names still without an upcoming date"
+  "note": "18 calls, 4991 upcoming in the market, 0 dates changed, 0 past dates replaced, 103 tracked names still without an upcoming date"
  },
  "step:gex": {
   "lane": "step:gex",
@@ -163,13 +163,13 @@
  },
  "gex_yahoo": {
   "lane": "gex_yahoo",
-  "ts": "2027-01-01T05:46:10.069975+00:00",
+  "ts": "2027-01-02T08:32:06.742781+00:00",
   "ok": true,
   "note": "75 names from Yahoo chains \u00b7 32 too thin"
  },
  "option_data": {
   "lane": "option_data",
-  "ts": "2027-01-01T05:46:04.858900+00:00",
+  "ts": "2027-01-02T08:32:02.552669+00:00",
   "ok": true,
   "note": "153/160 names with checked prices \u00b7 yahoo at the close 106, overnight 2 \u00b7 1 thin \u00b7 not used: ARDT, BIP, CON, EWY, FOX, PGNY, ADT"
  }

@@ -1,64 +1,64 @@
 {
- "asof": "2027-01-01 05:21 UTC",
+ "asof": "2027-01-02 07:59 UTC",
  "source": "CBOE delayed chain (free) - real SPX OI, full chain (MME spec)",
  "overview": {
   "spx_spot": 7265.61,
-  "net_gex_B": -47.37,
+  "net_gex_B": -48.43,
   "regime": "negative",
-  "gamma_flip": 7392.42,
-  "dist_to_flip_pct": 1.59,
-  "net_vanna_B_per_volpt": 16.19,
-  "net_charm_B_per_day": -5.01
+  "gamma_flip": 7392.04,
+  "dist_to_flip_pct": 1.6,
+  "net_vanna_B_per_volpt": 15.68,
+  "net_charm_B_per_day": -4.93
  },
  "raw": {
-  "net_gex_B": -37.003,
-  "net_vanna_B": 16.191,
-  "net_charm_B": -5.008,
+  "net_gex_B": -38.27,
+  "net_vanna_B": 15.68,
+  "net_charm_B": -4.928,
   "calibrated": false
  },
  "levels": {
   "pin": 7250.0,
   "call_wall": 7300.0,
   "put_wall": 7000.0,
-  "gamma_flip": 7392.42,
+  "gamma_flip": 7392.04,
   "supports": [
    {
     "strike": 7250,
-    "net_gex_B": -2.321,
-    "call_gex_B": 2.894,
-    "put_gex_B": 5.216,
+    "net_gex_B": -2.41,
+    "call_gex_B": 3.029,
+    "put_gex_B": 5.439,
     "coi": 44930,
     "poi": 86352
    },
    {
     "strike": 7200,
-    "net_gex_B": -4.114,
-    "call_gex_B": 3.79,
-    "put_gex_B": 7.903,
+    "net_gex_B": -4.128,
+    "call_gex_B": 3.891,
+    "put_gex_B": 8.019,
     "coi": 77433,
     "poi": 178480
    },
    {
     "strike": 7150,
-    "net_gex_B": -2.612,
-    "call_gex_B": 2.304,
-    "put_gex_B": 4.915,
+    "net_gex_B": -2.629,
+    "call_gex_B": 2.333,
+    "put_gex_B": 4.962,
     "coi": 50382,
     "poi": 99274
    },
    {
     "strike": 7100,
-    "net_gex_B": -2.674,
-    "call_gex_B": 2.062,
-    "put_gex_B": 4.737,
+    "net_gex_B": -2.641,
+    "call_gex_B": 2.072,
+    "put_gex_B": 4.713,
     "coi": 60881,
     "poi": 122939
    },
    {
     "strike": 7050,
-    "net_gex_B": -1.315,
-    "call_gex_B": 1.41,
-    "put_gex_B": 2.725,
+    "net_gex_B": -1.288,
+    "call_gex_B": 1.411,
+    "put_gex_B": 2.7,
     "coi": 44245,
     "poi": 79672
    }
@@ -66,41 +66,41 @@
   "resistances": [
    {
     "strike": 7300,
-    "net_gex_B": -5.287,
-    "call_gex_B": 4.172,
-    "put_gex_B": 9.459,
+    "net_gex_B": -5.487,
+    "call_gex_B": 4.313,
+    "put_gex_B": 9.801,
     "coi": 73057,
     "poi": 164286
    },
    {
     "strike": 7350,
-    "net_gex_B": -0.781,
-    "call_gex_B": 5.039,
-    "put_gex_B": 5.82,
+    "net_gex_B": -0.749,
+    "call_gex_B": 5.104,
+    "put_gex_B": 5.852,
     "coi": 73488,
     "poi": 90614
    },
    {
     "strike": 7400,
-    "net_gex_B": 0.623,
-    "call_gex_B": 8.284,
-    "put_gex_B": 7.66,
+    "net_gex_B": 0.577,
+    "call_gex_B": 8.239,
+    "put_gex_B": 7.662,
     "coi": 159596,
     "poi": 162019
    },
    {
     "strike": 7450,
-    "net_gex_B": 1.411,
-    "call_gex_B": 4.907,
-    "put_gex_B": 3.496,
+    "net_gex_B": 1.304,
+    "call_gex_B": 4.792,
+    "put_gex_B": 3.488,
     "coi": 104152,
     "poi": 82699
    },
    {
     "strike": 7600,
-    "net_gex_B": 3.061,
-    "call_gex_B": 5.202,
-    "put_gex_B": 2.141,
+    "net_gex_B": 3.007,
+    "call_gex_B": 5.109,
+    "put_gex_B": 2.103,
     "coi": 193070,
     "poi": 82743
    }
@@ -108,17 +108,17 @@
   "magnets": {
    "put": {
     "strike": 7000,
-    "net_gex_B": -4.023,
-    "call_gex_B": 31.884,
-    "put_gex_B": 35.907,
+    "net_gex_B": -3.974,
+    "call_gex_B": 31.869,
+    "put_gex_B": 35.843,
     "coi": 1148733,
     "poi": 1340851
    },
    "call": {
     "strike": 7500,
-    "net_gex_B": 2.966,
-    "call_gex_B": 7.318,
-    "put_gex_B": 4.353,
+    "net_gex_B": 2.848,
+    "call_gex_B": 7.173,
+    "put_gex_B": 4.324,
     "coi": 204361,
     "poi": 127274
    }
@@ -2464,7 +2464,7 @@
  "assumptions": {
   "spot": 7265.61,
   "spot_source": "spx_daily close (2026-12-31)",
-  "scrape_date": "2027-01-01",
+  "scrape_date": "2027-01-02",
   "day_count": "business days / 262 (T floored at 1 business day)",
   "iv": "sticky-strike: each contract priced from its own vendor IV",
   "expiries": "strictly AFTER the scrape date \u2014 contracts expiring today are EXCLUDED",
@@ -2573,6 +2573,6 @@
   "call_wall_pin": true,
   "put_wall_pin": true
  },
- "levels_date": "2027-01-01",
+ "levels_date": "2027-01-02",
  "levels_engine": "2026-08-10.mme-spec.bs-resolve-flip+closest-wall"
 }

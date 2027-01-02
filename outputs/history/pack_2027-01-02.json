@@ -1,0 +1,623 @@
+{
+ "schema": "phoenix-fact-pack/1",
+ "date": "2027-01-02",
+ "asof": "2027-01-02 08:44 UTC",
+ "market": {
+  "regime": "NO_CLEAR",
+  "regime_held_weeks": 2,
+  "spx": {
+   "last": 7265.61,
+   "chg_1d_pct": -0.9,
+   "vs_50d_pct": -1.52,
+   "vs_200d_pct": -1.88
+  },
+  "vix": 17.69,
+  "dxy": null,
+  "us10y": null,
+  "gold": null,
+  "wti": null,
+  "gex": {
+   "net_B": -48.43,
+   "regime": "negative",
+   "flip": null,
+   "dist_to_flip_pct": 1.6,
+   "call_wall": null,
+   "put_wall": null,
+   "spot": 7265.61
+  }
+ },
+ "macro": {
+  "spx": {
+   "last": 7265.61,
+   "d1_pct": -0.9,
+   "w1_pct": -1.53,
+   "m1_pct": -1.87
+  },
+  "ndx": {
+   "last": 24493.17,
+   "d1_pct": -0.96,
+   "w1_pct": -2.14,
+   "m1_pct": -1.24
+  },
+  "dow": {
+   "last": 49520.78,
+   "d1_pct": -0.88,
+   "w1_pct": -1.17,
+   "m1_pct": -2.78
+  },
+  "rut": {
+   "last": 2621.44,
+   "d1_pct": -0.9,
+   "w1_pct": -2.5,
+   "m1_pct": -5.23
+  },
+  "gold": {
+   "last": 3596.7,
+   "d1_pct": 1.79,
+   "w1_pct": -0.61,
+   "m1_pct": -0.85
+  },
+  "wti": {
+   "last": 80.87,
+   "d1_pct": 5.91,
+   "w1_pct": -0.52,
+   "m1_pct": -6.41
+  },
+  "btc": {
+   "last": 49323.0,
+   "d1_pct": -1.23,
+   "w1_pct": 4.95,
+   "m1_pct": -17.27
+  },
+  "dxy": {
+   "last": 107.44,
+   "d1_pct": 0.41,
+   "w1_pct": 1.01,
+   "m1_pct": 2.6
+  },
+  "vix": {
+   "last": 17.69,
+   "d1_pct": 5.17,
+   "w1_pct": 12.82,
+   "m1_pct": -8.15
+  },
+  "usdjpy": {
+   "last": 162.43,
+   "d1_pct": -0.19,
+   "w1_pct": 0.51,
+   "m1_pct": 1.76
+  },
+  "tnx": {
+   "last": 5.2,
+   "d1_bp": 14,
+   "w1_bp": 17,
+   "m1_bp": 15
+  },
+  "us02": {
+   "last": 4.83,
+   "d1_bp": 0,
+   "w1_bp": -3,
+   "m1_bp": -1
+  },
+  "real10": {
+   "last": 2.9,
+   "d1_bp": 0,
+   "w1_bp": 4,
+   "m1_bp": 2
+  },
+  "hy": {
+   "last": 3.56,
+   "d1_bp": 0,
+   "w1_bp": 0,
+   "m1_bp": 0
+  },
+  "cpi_yoy": {
+   "last": 3.73,
+   "prev_print": 3.72
+  },
+  "curve_2s10s_bp": 37,
+  "curve_2s10s_chg_1m_bp": 16,
+  "absent": [],
+  "rows": 251
+ },
+ "regime_gates": {
+  "regime": "NO_CLEAR",
+  "held_weeks": 2,
+  "since": "2026-12-21",
+  "drivers": [],
+  "watch": [],
+  "runner_up": {
+   "regime": "ENERGY_GRIND",
+   "score": null,
+   "gates_missing": 1,
+   "needs": [
+    {
+     "label": "CPI 3m change",
+     "need": "> 0.3",
+     "now": 0.009999999999999787
+    }
+   ]
+  }
+ },
+ "screener": {
+  "n_candidates": 287,
+  "top": [
+   {
+    "ticker": "CAH",
+    "industry": "Medical distributors",
+    "trade_score": 67,
+    "atr14_pct": 1.52,
+    "mcap_B": 52.17,
+    "breakout": false,
+    "days_on_list": 146,
+    "profitability": "profitable",
+    "pos_vs_high": -0.7,
+    "surge": 4,
+    "dollar_vol_M": 471.4,
+    "stop_pct_2_5atr": 3.8
+   },
+   {
+    "ticker": "ARDT",
+    "industry": "Hospital/Nursing management",
+    "trade_score": 65,
+    "atr14_pct": 2.97,
+    "mcap_B": 1.29,
+    "breakout": false,
+    "days_on_list": 34,
+    "profitability": "unknown",
+    "pos_vs_high": -1.3,
+    "surge": 1,
+    "dollar_vol_M": 16.2,
+    "stop_pct_2_5atr": 7.43
+   },
+   {
+    "ticker": "BIP",
+    "industry": "Alternative power generation",
+    "trade_score": 65,
+    "atr14_pct": 2.28,
+    "mcap_B": 16.75,
+    "breakout": false,
+    "days_on_list": 40,
+    "profitability": "marginal",
+    "pos_vs_high": -1.4,
+    "surge": 31,
+    "dollar_vol_M": 123.7,
+    "stop_pct_2_5atr": 5.7
+   },
+   {
+    "ticker": "CTAS",
+    "industry": "Miscellaneous commercial services",
+    "trade_score": 64,
+    "atr14_pct": 1.96,
+    "mcap_B": 67.79,
+    "breakout": false,
+    "days_on_list": 74,
+    "profitability": "profitable",
+    "pos_vs_high": -1.3,
+    "surge": 9,
+    "dollar_vol_M": 455.1,
+    "stop_pct_2_5atr": 4.9
+   },
+   {
+    "ticker": "HCA",
+    "industry": "Hospital/Nursing management",
+    "trade_score": 63,
+    "atr14_pct": 2.17,
+    "mcap_B": 83.63,
+    "breakout": false,
+    "days_on_list": 54,
+    "profitability": "profitable",
+    "pos_vs_high": -5.2,
+    "surge": 1,
+    "dollar_vol_M": 550.9,
+    "stop_pct_2_5atr": 5.42
+   },
+   {
+    "ticker": "EXTR",
+    "industry": "Telecommunications equipment",
+    "trade_score": 63,
+    "atr14_pct": 4.01,
+    "mcap_B": 4.52,
+    "breakout": false,
+    "days_on_list": 6,
+    "profitability": "profitable",
+    "pos_vs_high": 0.0,
+    "surge": 16,
+    "dollar_vol_M": 55.3,
+    "stop_pct_2_5atr": 10.02
+   },
+   {
+    "ticker": "COR",
+    "industry": "Medical distributors",
+    "trade_score": 62,
+    "atr14_pct": 1.83,
+    "mcap_B": 52.78,
+    "breakout": false,
+    "days_on_list": 59,
+    "profitability": "profitable",
+    "pos_vs_high": -1.6,
+    "surge": 14,
+    "dollar_vol_M": 464.0,
+    "stop_pct_2_5atr": 4.58
+   },
+   {
+    "ticker": "FOX",
+    "industry": "Broadcasting",
+    "trade_score": 62,
+    "atr14_pct": 2.04,
+    "mcap_B": 19.76,
+    "breakout": false,
+    "days_on_list": 110,
+    "profitability": "profitable",
+    "pos_vs_high": -0.9,
+    "surge": 26,
+    "dollar_vol_M": 81.6,
+    "stop_pct_2_5atr": 5.1
+   }
+  ],
+  "leaning": [],
+  "counts": {}
+ },
+ "smart_money": {
+  "quarter": "2026-09-30",
+  "accumulating": [
+   {
+    "sector": "Finance",
+    "net_moves": 13,
+    "net_usd": -22627750916
+   },
+   {
+    "sector": "Commercial services",
+    "net_moves": 5,
+    "net_usd": -4109647639
+   },
+   {
+    "sector": "Distribution services",
+    "net_moves": 2,
+    "net_usd": 347355300
+   }
+  ],
+  "distributing": [
+   {
+    "sector": "Technology services",
+    "net_moves": -29,
+    "net_usd": 8637010844
+   },
+   {
+    "sector": "Electronic technology",
+    "net_moves": -17,
+    "net_usd": 2376301297
+   },
+   {
+    "sector": "Industrial services",
+    "net_moves": -12,
+    "net_usd": -41444355
+   },
+   {
+    "sector": "Health technology",
+    "net_moves": -10,
+    "net_usd": -2196082289
+   },
+   {
+    "sector": "Process industries",
+    "net_moves": -8,
+    "net_usd": -804461312
+   }
+  ],
+  "notable": [
+   {
+    "ticker": "BAC",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 24812509222,
+    "sector": "Finance"
+   },
+   {
+    "ticker": "GE",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 14792625484,
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "V",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 10917930511,
+    "sector": "Finance"
+   },
+   {
+    "ticker": "MCO",
+    "manager": "TCI Fund (Hohn)",
+    "action": "TRIM",
+    "value_usd": 6484531807,
+    "sector": "Commercial services"
+   },
+   {
+    "ticker": "DAL",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "ADD",
+    "value_usd": 5378997000,
+    "sector": "Transportation"
+   },
+   {
+    "ticker": "DVA",
+    "manager": "Berkshire Hathaway (Buffett)",
+    "action": "TRIM",
+    "value_usd": 5019719296,
+    "sector": "Health services"
+   },
+   {
+    "ticker": "IEP",
+    "manager": "Icahn Capital",
+    "action": "ADD",
+    "value_usd": 4447740626,
+    "sector": "Energy minerals"
+   },
+   {
+    "ticker": "TSM",
+    "manager": "Coatue (Laffont)",
+    "action": "ADD",
+    "value_usd": 4305233363,
+    "sector": "Electronic technology"
+   }
+  ],
+  "congress_recent": [
+   {
+    "ticker": "NFLX",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$50,001 - $100,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "NFLX",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "MSFT",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$1,001 - $15,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "MSFT",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
+    "sector": "Technology services"
+   },
+   {
+    "ticker": "INTC",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$15,001 - $50,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$100,001 - $250,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$50,001 - $100,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "buy",
+    "amount": "$250,001 - $500,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "sell",
+    "amount": "$5,000,001 - $25,000,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   },
+   {
+    "ticker": "NVDA",
+    "member": "Cleo Fields",
+    "side": "sell",
+    "amount": "$1,000,001 - $5,000,000",
+    "filed": "2026-12-31",
+    "sector": "Electronic technology"
+   }
+  ],
+  "note": null,
+  "congress_status": {
+   "written": "2027-01-02",
+   "dropped_impossible_dates": 0,
+   "sources": {
+    "House Clerk PTR": {
+     "rows": 13205,
+     "last_30d": 67,
+     "newest_tx": "2026-12-21",
+     "newest_filed": "2026-12-31"
+    },
+    "OGE 278-T via Open Cabinet": {
+     "rows": 8376,
+     "last_30d": 0,
+     "newest_tx": "2026-09-24",
+     "newest_filed": "2026-11-01"
+    },
+    "Senate eFD": {
+     "rows": 1073,
+     "last_30d": 0,
+     "newest_tx": "2026-12-01",
+     "newest_filed": "2026-12-22"
+    }
+   },
+   "quiet": [
+    "OGE 278-T via Open Cabinet",
+    "Senate eFD"
+   ]
+  }
+ },
+ "portfolio": {
+  "open": [
+   {
+    "ticker": "GOOG",
+    "entry": 325.86,
+    "stop": 305.67,
+    "last": null,
+    "R": null,
+    "managed": true,
+    "unsized": false,
+    "dist_stop_pct": null,
+    "sector": null,
+    "event_in_days": null
+   }
+  ],
+  "heat_R": 1.01,
+  "cap_R": 3.0,
+  "unsized": 0,
+  "note": null,
+  "over_cap": false
+ },
+ "news": {
+  "date": "2026-12-31",
+  "asof": "2027-01-02 07:59 UTC",
+  "headline": "Oil jumped 6%, and stocks ended the year on a four-day slide",
+  "standfirst": "A report that Trump is weighing new strikes on Iran sent oil up overnight. Bond yields followed, and stocks slid until the early afternoon. Part of that came back by the close, but December still went down as the S&P 500\u2019s fourth losing month in a row.",
+  "themes": [
+   {
+    "kicker": "The line to watch",
+    "right": "S&P 500 and its gamma flip",
+    "title": "A third close under the flip, and further away each day",
+    "items": [],
+    "note": "On Tuesday the S&P 500 closed 7 points under its flip, on Wednesday 71 and on Thursday 158. In the red area dealers\u2019 hedging tends to add to a move. That fits a week in which every fall was bigger than the one before."
+   },
+   {
+    "kicker": "The MME stocks",
+    "right": "12 up, 61 down",
+    "title": "Freeport won by a mile, GE Aerospace lost the most",
+    "items": [],
+    "note": "<b>Why Freeport won.</b> The tariff protects copper refined in the US, and Freeport makes about 70% of it. It was the stock\u2019s best day since April 2025. Chevron and ExxonMobil rose with oil and Newmont with gold. Snowflake went up for a fifth day in a row without news of its own."
+   },
+   {
+    "kicker": "The sectors",
+    "right": "2 LEADING \u00b7 5 BASE \u00b7 4 DOWNHILL",
+    "title": "Only energy rose, and the year\u2019s worst sector is now its strongest",
+    "items": [],
+    "note": "The year and the month tell opposite stories. Over 2026 energy was far ahead with a gain of 40%, even after ten weak weeks, as the war kept oil expensive. Communication services came last, down 3.2%. In December it was the best of the 11, up 4.3%, and it is the one pulling away in the chart."
+   },
+   {
+    "kicker": "What's next",
+    "right": "the long weekend, then Monday",
+    "title": "Three days of headlines will land on Monday at once",
+    "items": [
+     {
+      "tone": "",
+      "tag": "TODAY",
+      "html": "US markets closed. The chip export law and the copper tariff take effect",
+      "when": "Fri 1 Jan",
+      "kind": "calendar"
+     },
+     {
+      "tone": "",
+      "tag": "Q1",
+      "html": "First session of 2027",
+      "when": "Mon 4 Jan",
+      "kind": "calendar"
+     },
+     {
+      "tone": "",
+      "tag": "JOLTS",
+      "html": "US job openings",
+      "when": "Tue 5 Jan",
+      "kind": "calendar"
+     },
+     {
+      "tone": "",
+      "tag": "PAYROLLS",
+      "html": "US jobs report for December",
+      "when": "Fri 8 Jan",
+      "kind": "calendar"
+     }
+    ],
+    "note": "Late on Thursday Trump told reporters that \u201cnothing imminent\u201d is planned against Iran. If that holds through the weekend, oil could hand back part of its jump, and yields would have room to come down with it. If it doesn\u2019t, Monday opens with the same problem and a bigger gap to close."
+   }
+  ],
+  "ondeck": "Late on Thursday Trump told reporters that \u201cnothing imminent\u201d is planned against Iran. If that holds through the weekend, oil could hand back part of its jump, and yields would have room to come down with it. If it doesn\u2019t, Monday opens with the same problem and a bigger gap to close.",
+  "note": null
+ },
+ "provenance": {
+  "macro": {
+   "asof": "2027-01-02 07:57 UTC",
+   "age_min": null
+  },
+  "gex": {
+   "asof": "2027-01-02 07:59 UTC",
+   "age_min": null
+  },
+  "stocks": {
+   "asof": "2027-01-02 08:08 UTC",
+   "age_min": null
+  },
+  "institutional_holdings": {
+   "asof": "2027-01-02 08:21 UTC",
+   "quarter": "2026-09-30"
+  },
+  "congress_trades": {
+   "asof": "2027-01-02 08:13 UTC",
+   "status": {
+    "written": "2027-01-02",
+    "dropped_impossible_dates": 0,
+    "sources": {
+     "House Clerk PTR": {
+      "rows": 13205,
+      "last_30d": 67,
+      "newest_tx": "2026-12-21",
+      "newest_filed": "2026-12-31"
+     },
+     "OGE 278-T via Open Cabinet": {
+      "rows": 8376,
+      "last_30d": 0,
+      "newest_tx": "2026-09-24",
+      "newest_filed": "2026-11-01"
+     },
+     "Senate eFD": {
+      "rows": 1073,
+      "last_30d": 0,
+      "newest_tx": "2026-12-01",
+      "newest_filed": "2026-12-22"
+     }
+    },
+    "quiet": [
+     "OGE 278-T via Open Cabinet",
+     "Senate eFD"
+    ]
+   }
+  },
+  "wire": {
+   "asof": "2027-01-02 07:59 UTC"
+  }
+ },
+ "missing": [],
+ "changed": {
+  "first_pack": false,
+  "prev_date": "2027-01-01",
+  "changes": []
+ }
+}

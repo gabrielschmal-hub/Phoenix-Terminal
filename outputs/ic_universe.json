@@ -1,6 +1,6 @@
 {
- "asof": "2027-01-01 05:46 UTC",
- "date": "2027-01-01",
+ "asof": "2027-01-02 08:32 UTC",
+ "date": "2027-01-02",
  "names": {
   "AAPL": {
    "group": "mme",
@@ -127,11 +127,6 @@
    "spot": 54.9,
    "file": "XLF"
   },
-  "XLP": {
-   "group": "etf",
-   "spot": 87.88,
-   "file": "XLP"
-  },
   "KRE": {
    "group": "etf",
    "spot": 59.86,
@@ -246,6 +241,11 @@
    "group": "etf",
    "spot": 62.74,
    "file": "XLE"
+  },
+  "XLP": {
+   "group": "etf",
+   "spot": 87.88,
+   "file": "XLP"
   },
   "SMH": {
    "group": "etf",

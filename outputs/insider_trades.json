@@ -1,10 +1,10 @@
 {
- "asof": "2027-01-01 05:40 UTC",
+ "asof": "2027-01-02 08:14 UTC",
  "source": "SEC Form 4 via EDGAR (data.sec.gov submissions + raw XML)",
  "note": "Non-derivative transactions only. Open-market purchases (P) and sales (S) carry a side; awards (A), option exercises (M), tax withholding (F) and gifts (G) are listed with a blank side. Filed within two business days of the trade \u2014 the most timely of the disclosure feeds. Role comes from the filing itself (director / officer title / 10% owner).",
  "lookback_days": 180,
  "ticker_count": 136,
- "row_count": 2864,
+ "row_count": 2868,
  "tickers": {
   "AAPL": {
    "rows": [
@@ -13580,7 +13580,7 @@
     }
    ],
    "n_buy_90d": 3,
-   "n_sell_90d": 63,
+   "n_sell_90d": 60,
    "buy_usd_90d": 0,
    "sell_usd_90d": 206329,
    "buyers_90d": [
@@ -14953,15 +14953,15 @@
      "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000496/xslF345X06/primary_doc.xml"
     }
    ],
-   "n_buy_90d": 24,
-   "n_sell_90d": 40,
-   "buy_usd_90d": 250889,
-   "sell_usd_90d": 195530,
+   "n_buy_90d": 21,
+   "n_sell_90d": 38,
+   "buy_usd_90d": 248986,
+   "sell_usd_90d": 194484,
    "buyers_90d": [
     "BANK OF AMERICA CORP /DE/; MERRILL LYNCH, PIERCE, FENNER &amp; SMITH INC."
    ],
-   "officer_buys_90d": 24,
-   "discretionary_sells_90d": 40,
+   "officer_buys_90d": 21,
+   "discretionary_sells_90d": 38,
    "last_filed": "2026-12-31"
   },
   "PLTR": {
@@ -44513,6 +44513,40 @@
      "accession": "0000030697-26-000118",
      "amended": false,
      "url": "https://www.sec.gov/Archives/edgar/data/30697/000003069726000118/xslF345X06/form4.xml"
+    },
+    {
+     "name": "Wunsch E.J.",
+     "role": "President, International",
+     "date": "2026-08-05",
+     "code": "M",
+     "acq_disp": "A",
+     "side": null,
+     "shares": 5529.0,
+     "price": null,
+     "value": null,
+     "held_after": 81356.0,
+     "plan_10b5_1": false,
+     "filed": "2026-08-07",
+     "accession": "0000030697-26-000117",
+     "amended": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/30697/000003069726000117/xslF345X06/form4.xml"
+    },
+    {
+     "name": "Wunsch E.J.",
+     "role": "President, International",
+     "date": "2026-08-05",
+     "code": "F",
+     "acq_disp": "D",
+     "side": null,
+     "shares": 1568.0,
+     "price": 7.99,
+     "value": 12528.32,
+     "held_after": 79788.0,
+     "plan_10b5_1": false,
+     "filed": "2026-08-07",
+     "accession": "0000030697-26-000117",
+     "amended": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/30697/000003069726000117/xslF345X06/form4.xml"
     }
    ],
    "n_buy_90d": 0,
@@ -49412,12 +49446,12 @@
     }
    ],
    "n_buy_90d": 0,
-   "n_sell_90d": 93,
+   "n_sell_90d": 69,
    "buy_usd_90d": 0,
-   "sell_usd_90d": 1572788,
+   "sell_usd_90d": 1455043,
    "buyers_90d": [],
    "officer_buys_90d": 0,
-   "discretionary_sells_90d": 16,
+   "discretionary_sells_90d": 14,
    "last_filed": "2026-12-29"
   },
   "BRZE": {
@@ -50284,6 +50318,40 @@
      "accession": "0001760581-26-000050",
      "amended": false,
      "url": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000050/xslF345X06/wk-form4_1788367815.xml"
+    },
+    {
+     "name": "Malady Kyle",
+     "role": "EVP and Group CEO-VZ Business",
+     "date": "2026-08-25",
+     "code": "S",
+     "acq_disp": "D",
+     "side": "sell",
+     "shares": 1100.0,
+     "price": 50.06,
+     "value": 55066.0,
+     "held_after": 108766.0,
+     "plan_10b5_1": true,
+     "filed": "2026-08-26",
+     "accession": "0001760581-26-000046",
+     "amended": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000046/xslF345X06/wk-form4_1787762238.xml"
+    },
+    {
+     "name": "Malady Kyle",
+     "role": "EVP and Group CEO-VZ Business",
+     "date": "2026-08-18",
+     "code": "S",
+     "acq_disp": "D",
+     "side": "sell",
+     "shares": 1100.0,
+     "price": 48.68,
+     "value": 53548.0,
+     "held_after": 109866.0,
+     "plan_10b5_1": true,
+     "filed": "2026-08-19",
+     "accession": "0001760581-26-000044",
+     "amended": false,
+     "url": "https://www.sec.gov/Archives/edgar/data/732712/000176058126000044/xslF345X06/wk-form4_1787163796.xml"
     }
    ],
    "n_buy_90d": 0,
